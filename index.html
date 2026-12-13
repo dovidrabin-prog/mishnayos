@@ -200,6 +200,8 @@ body.rtl .sp a{padding:4px 26px 4px 14px}
 @media print{#side,#scrim,#menuBtn{display:none!important}body{padding:0!important}}
 /* kids */
 #kidbar{margin-top:10px}
+.vl{display:grid;gap:4px;font-weight:700;margin:10px 0}
+.vl select{font:inherit;font-size:15px;padding:8px;border:2px solid var(--line);border-radius:10px}
 .kidchip{background:#fff5d6;border:2px solid #e0a100;color:#5b4718;border-radius:999px;padding:7px 16px;font-weight:800;font-size:15px}
 .kidchip u{color:var(--blue)}
 .kbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
@@ -295,6 +297,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
   <div class="searchrow">
     <input id="q" type="search" autocomplete="off">
     <button class="btn ghost" id="printBtn"></button>
+    <button class="btn ghost" id="voiceBtn" title="Voice">🔊⚙️</button>
   </div>
   <div class="view" id="view"></div>
   <div class="filters" id="filters"></div>
@@ -1440,6 +1443,12 @@ function voiceFor(l){
   const vs=speechSynthesis.getVoices(),want=l==="en"?"en":"he";
   return vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(l==="yi"?"yi":want))||vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(want))||vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(want==="he"?"iw":want))||null;
 }
+let VC={dev:"",claude:"rounded",rate:0.85};try{Object.assign(VC,JSON.parse(localStorage.getItem("mish-voice")||"{}"))}catch(e){}
+const MALE=/(David|Asaf|Avri|Male|Daniel|Guy|Ryan|Aaron|Fred|Alex|Tom|Christopher|Eric|Mark|George|James|Brian|Andrew|Roger|Steffan|Davis|Tony|Jason)/i;
+const FEMALE=/(Carmit|Hila|Female|Zira|Samantha|Victoria|Karen|Moira|Tessa|Susan|Hazel|Aria|Jenny|Michelle|Sonia|Libby|Emma|Ava|Allison)/i;
+function pickVoice(want){const vs=speechSynthesis.getVoices().filter(x=>(x.lang||"").toLowerCase().startsWith(want)||(want==="he"&&/^iw/i.test(x.lang||"")));
+  if(VC.dev){const v=vs.find(x=>x.name===VC.dev);if(v)return v}
+  return vs.find(x=>MALE.test(x.name))||vs.find(x=>!FEMALE.test(x.name))||vs[0]||null}
 let TTS=null,TTSP=null;
 try{if(window.claude&&window.claude.use){TTSP=window.claude.use("tts").then(t=>{TTS=t;if(t)t.onState(({state})=>{if(state==="idle"&&speaking&&speaking.dataset.eng==="claude")resetBtns()});return t}).catch(()=>null)}}catch(e){}
 function resetBtns(){document.querySelectorAll(".speak.on,.speakP.on").forEach(b=>{b.classList.remove("on");b.textContent=T[lang].read;delete b.dataset.eng});speaking=null;if(keepAlive){clearInterval(keepAlive);keepAlive=null}}
@@ -1451,16 +1460,16 @@ function browserSay(texts,btn){
   if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){noVoice(btn);return}
   const want=lang==="en"?"en":"he";
   const vs=speechSynthesis.getVoices();
-  const v=vs.find(x=>(x.lang||"").toLowerCase().startsWith(want))||vs.find(x=>want==="he"&&/^iw/i.test(x.lang||""))||null;
+  const v=pickVoice(want);
   if(vs.length&&!v){noVoice(btn);return}
   btn.dataset.eng="browser";
-  const parts=[];texts.forEach(t=>pieces(t,180).forEach(x=>parts.push(x)));
+  const parts=[];texts.forEach(t=>pieces(t,240).forEach(x=>parts.push(x)));
   let i=0;try{speechSynthesis.cancel()}catch(e){}
   const next=()=>{
     if(speaking!==btn)return;
     if(i>=parts.length){resetBtns();return}
     const u=new SpeechSynthesisUtterance(parts[i++]);
-    u.lang=v?v.lang:(want==="he"?"he-IL":"en-US");if(v)u.voice=v;u.rate=lang==="en"?.95:.9;
+    u.lang=v?v.lang:(want==="he"?"he-IL":"en-US");if(v)u.voice=v;u.rate=VC.rate;u.pitch=0.9;
     u.onend=next;u.onerror=ev=>{const er=ev&&ev.error;if(er==="not-allowed"||er==="language-unavailable"||er==="voice-unavailable"||er==="synthesis-unavailable"){noVoice(btn);return}next()};
     speechSynthesis.speak(u);
   };
@@ -1471,7 +1480,7 @@ function browserSay(texts,btn){
 function claudeSay(t,texts,btn){
   btn.dataset.eng="claude";
   const language=lang==="en"?"en":"he";
-  const lines=[];texts.forEach(x=>pieces(x,1800).forEach(c=>lines.push({text:c,language})));
+  const lines=[];texts.forEach(x=>pieces(x,1800).forEach(c=>lines.push({text:c,language,voice:VC.claude,rate:VC.rate})));
   t.speak(lines).catch(err=>{
     if(speaking!==btn)return;
     const code=(err&&err.code)||"";
@@ -1521,6 +1530,27 @@ document.addEventListener("click",e=>{
 });
 $("#q").addEventListener("input",renderMain);
 document.addEventListener("mouseover",e=>{const wd=e.target.closest(".w");if(wd&&matchMedia("(hover:hover)").matches)showTip(wd)});
+$("#voiceBtn").addEventListener("click",openVoice);
+function openVoice(){
+  const L={en:["Voice settings","Computer voice on this device","Claude voice","Speed","Test","Close","(no voices for this language on this device)","For a real Chassidish sound, record your own explanation with 🎙 on each mishna."],
+           he:["הגדרות קול","קול במכשיר","קול Claude","מהירות","נסה","סגור","(אין קולות לשפה זו במכשיר)","לצליל חסידי אמיתי – הקליטו הסבר בקולכם עם 🎙 בכל משנה."],
+           yi:["קול איינשטעלונגען","קאמפיוטער קול אויף דעם מכשיר","Claude קול","גיכקייט","פרובירן","צומאכן","(קיין קולות פאר דער שפראך אויף דעם מכשיר)","פאר א אמת׳ן חסידישן קלאנג – רעקארדירט אייער אייגענע הסבר מיט 🎙 ביי יעדע משנה."]}[lang];
+  const want=lang==="en"?"en":"he";let vs=[];try{vs=speechSynthesis.getVoices().filter(x=>(x.lang||"").toLowerCase().startsWith(want)||(want==="he"&&/^iw/i.test(x.lang||"")))}catch(e){}
+  const cur=(pickVoice(want)||{}).name||"";
+  let h='<h2>'+L[0]+'</h2>';
+  if(TTS)h+='<label class="vl">'+L[2]+'<select id="vClaude">'+["rounded","buttery","glassy","airy"].map(v=>'<option'+(VC.claude===v?" selected":"")+'>'+v+'</option>').join("")+'</select></label>';
+  h+='<label class="vl">'+L[1]+(vs.length?'<select id="vDev">'+vs.map(v=>'<option value="'+esc(v.name)+'"'+(v.name===cur?" selected":"")+'>'+esc(v.name)+(MALE.test(v.name)?" ♂":"")+'</option>').join("")+'</select>':'<small>'+L[6]+'</small>')+'</label>';
+  h+='<label class="vl">'+L[3]+' <b id="vRateV">'+VC.rate+'</b><input id="vRate" type="range" min="0.6" max="1.3" step="0.05" value="'+VC.rate+'"></label>';
+  h+='<p class="khint">'+L[7]+'</p><div class="krow"><button class="kbtn" id="vTest">🔊 '+L[4]+'</button><button class="klink" id="vClose">'+L[5]+'</button></div>';
+  let m=document.getElementById("kmodal");if(!m){m=document.createElement("div");m.id="kmodal";document.body.appendChild(m)}
+  m.innerHTML='<div class="kbox">'+h+'</div>';m.style.display="flex";
+  const sv=()=>{try{localStorage.setItem("mish-voice",JSON.stringify(VC))}catch(e){}};
+  const vd=m.querySelector("#vDev");if(vd)vd.onchange=()=>{VC.dev=vd.value;sv()};
+  const vc=m.querySelector("#vClaude");if(vc)vc.onchange=()=>{VC.claude=vc.value;sv()};
+  const vr=m.querySelector("#vRate");vr.oninput=()=>{VC.rate=+vr.value;m.querySelector("#vRateV").textContent=VC.rate;sv()};
+  m.querySelector("#vTest").onclick=e=>{const x=M().D[0];say([mishnaSpeech(x).slice(0,220)],e.currentTarget)};
+  m.querySelector("#vClose").onclick=()=>{stopSpeak();m.style.display="none"};
+}
 $("#printBtn").addEventListener("click",()=>{stopSpeak();window.print()});
 try{if("speechSynthesis" in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}}catch(e){}
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude\.ai|claudeusercontent/.test(location.host))navigator.serviceWorker.register("sw.js")}catch(e){}
