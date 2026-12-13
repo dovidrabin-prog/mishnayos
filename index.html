@@ -983,6 +983,8 @@ r_eshesachiaviv:{t:["5. His father's brother's wife","5. אשת אחי אביו"
 r_eshesachiv:{t:["6. Wife of his brother from his father","6. אשת אחיו מאביו","6. די ווייב פון זיין ברודער פון טאטנס זייט"],n:[_Y,_S,_L,["B","brotherB",3.6,1,"other"],["A","bwife",4.7,1,"erva"]],e:[["Y","S","c!"],["Y","L","c!"],["Y","B","c!"],["B","A","w!"]]}
 };
 
+const WNAME={R:["Rochel","רחל","רחל"],L:["Leah","לאה","לאה"],Z:["Zilpa","זלפה","זלפה"]};
+function NAMEOF(id,n){if(n[4]==="widow")return WNAME.R;if(/^tz/.test(n[4]))return n[1]==="tzara2"?WNAME.Z:WNAME.L;return null}
 window.drawDiagram=function(id,li){
  const d=DG[id];if(!d)return"";
  const BW=120,BH=48,DX=128,DY=94;let curve=false;
@@ -1030,6 +1032,8 @@ window.drawDiagram=function(id,li){
   const p=P[n[0]];let lab;
   if(n[1].includes("+")){const[k1,k2]=n[1].split("+");lab=[(LB[k1]||["?","?","?"])[li].split("|")[0],(LB[k2]||["?","?","?"])[li]]}
   else lab=(LB[n[1]]||["?","?","?"])[li].split("|");
+  // names as Rashi uses them (Yevamos 9b): the women are Rochel, Leah (and Zilpa when a third is needed)
+  {const NM=NAMEOF(id,n);if(NM&&!/^(n_rochel|n_leah|n_dina)/.test(n[1]))lab=[NM[li]+" · "+lab[0],...lab.slice(1)];}
   let l2=lab[1]||"";
   if(n[4]==="erva"&&!l2)l2=LB.erva2[li];
   if(n[4]==="widow"&&!l2)l2=["= Levi's widow","= אלמנת לוי","= לוי׳ס אלמנה"][li];
@@ -1596,7 +1600,59 @@ mk("eruvin",["Eruvin","עירובין","עירובין"],"Mishnah_Eruvin",[null,
 
 </script>
 <script>
+// ביאור משולב: cut = end word index (exclusive) of each mishna piece; he/yi/en = the explanation after that piece.
 window.BM=window.BM||{};
+Object.assign(window.BM,{
+"yevamos:1:1":{cut:[14,16,17,19,21,23,25,27,28,30,32,34,36,38,41,46,47,60,72,85],
+he:["– חמש עשרה קרובות של היבם פוטרות את הצרות שלהן, ואפילו את הצרות של הצרות, מחליצה ומייבום לעולם.","– ואלו הן:",
+"– הבת שלו,","– הנכדה מבתו,","– הנכדה מבנו,","– הבת של אשתו (מאיש אחר),","– הנכדה של אשתו מבנה,","– הנכדה של אשתו מבתה,","– אם אשתו,","– הסבתא של אשתו מצד אמה,","– הסבתא של אשתו מצד אביה,",
+"– אחותו מאמא בלבד (אבא אחר),","– אחות של אמו,","– אחות של אשתו,","– אשת אחיו מאמא בלבד,","– אשת אחיו שמת לפני שהוא נולד,","– ואשת בנו.",
+"– כל אלו פוטרות את צרותיהן וצרות צרותיהן לעולם.","– אבל אם הקרובה מתה, או מיאנה (בטלה את נישואיה כשהייתה קטנה), או התגרשה, או שהתברר שלא יכלה ללדת (אילונית – הנישואין היו בטעות) לפני שמת הבעל – הצרה מותרת לייבום.",
+"– אבל בחמותו, ובאם חמותו ובאם חמיו אי אפשר לומר שנמצאו אילוניות או שמיאנו – כי הן כבר ילדו, והן גדולות."],
+yi:["– פופצן קרובות פון דעם יבם פּטר׳ן זייערע צרות, און אפילו די צרות פון די צרות, פון חליצה און פון יבום – אויף אייביג.","– און דאס זענען זיי:",
+"– זיין טאכטער,","– זיין טאכטערס טאכטער,","– זיין זונס טאכטער,","– זיין ווייבס טאכטער (פון אן אנדערן מאן),","– זיין ווייבס זונס טאכטער,","– זיין ווייבס טאכטערס טאכטער,","– זיין שוויגער,","– די מאמע פון זיין שוויגער,","– די מאמע פון זיין שווער,",
+"– זיין שוועסטער נאר פון דער מאמע,","– זיין מאמעס שוועסטער,","– זיין ווייבס שוועסטער,","– זיין ברודערס ווייב, א ברודער נאר פון דער מאמע,","– די ווייב פון א ברודער וואס איז געשטארבן איידער ער איז געבוירן געווארן,","– און זיין שנור.",
+"– די אלע פּטר׳ן זייערע צרות און די צרות פון זייערע צרות – אויף אייביג.","– אבער אויב די קרובה איז געשטארבן, אדער זי האט געמיאנט (אויפגעלייזט איר חתונה ווען זי איז געווען קליין), אדער זי האט באקומען א גט, אדער מ׳האט געזען אז זי האט קיינמאל נישט געקענט האבן קינדער (אילונית – די חתונה איז געווען א טעות) – פאר׳ן מאנס טויט, איז די צרה מותר צו יבום.",
+"– אבער ביי זיין שוויגער, איר מאמע, און זיין שווערס מאמע קען מען נישט זאגן אז זיי זענען אילוניות אדער האבן געמיאנט – ווייל זיי האבן שוין געהאט קינדער, און זיי זענען גרויס."],
+en:["Fifteen relatives of the yavam free their tzaros – and even the tzaros of their tzaros – from chalitza and yibum forever.","And these are they:",
+"his daughter,","his daughter's daughter,","his son's daughter,","his wife's daughter (from another husband),","his wife's son's daughter,","his wife's daughter's daughter,","his mother-in-law,","his mother-in-law's mother,","his father-in-law's mother,",
+"his sister from his mother only,","his mother's sister,","his wife's sister,","the wife of his brother from his mother only,","the wife of a brother who died before he was born,","and his daughter-in-law.",
+"All these free their tzaros and their tzaros' tzaros forever.","But if the relative died, did mi'un (cancelled her marriage when she was young), was divorced, or turned out unable to ever have children (aylonis – the marriage was a mistake) before the husband died – her tzara may do yibum.",
+"But for his mother-in-law, her mother, and his father-in-law's mother you can't say aylonis or mi'un – they already had children and are grown up."]},
+
+"yevamos:1:2":{cut:[3,16,22,32,43,48,64,70,79],
+he:["– איך הן פוטרות את צרותיהן?","– אם בתו (או אחת מכל העריות האלו) הייתה נשואה לאחיו, והיה לו לאח אשה נוספת, והאח מת בלי ילדים –",
+"– כמו שבתו פטורה (היא ערוה לו), כך גם הצרה שלה פטורה.","– אם הצרה של בתו הלכה ונישאה (ביבום) לאח שני שלו, והיתה לו אשה נוספת, והוא מת –",
+"– כמו שצרת בתו פטורה, כך גם הצרה של הצרה פטורה – אפילו מאה צרות!","– איך זה שאם הן מתו – הצרות מותרות?",
+"– אם בתו (או אחת מהעריות) הייתה נשואה לאחיו עם אשה נוספת, ובתו מתה או התגרשה –","– ורק אחר כך מת אחיו – הצרה מותרת, כי בשעה שנפלה ליבום כבר לא הייתה צרת ערוה.",
+"– וכל קטנה שיכלה למאן ולא מיאנה – צרתה חולצת (כי הייתה יכולה למאן ואז הצרה הייתה מותרת), אבל לא מתייבמת (כי עכשיו היא צרת ערוה)."],
+yi:["– ווי אזוי פּטר׳ן זיי זייערע צרות?","– אויב זיין טאכטער (אדער איינע פון די אלע עריות) איז געווען חתונה מיט זיין ברודער, און דער ברודער האט געהאט נאך א ווייב, און ער איז געשטארבן אן קינדער –",
+"– פונקט ווי זיין טאכטער איז פטור (זי איז א ערוה פאר אים), אזוי איז אויך איר צרה פטור.","– אויב די צרה פון זיין טאכטער איז געגאנגען און חתונה געהאט (מיט יבום) מיט זיין צווייטן ברודער, און ער האט געהאט נאך א ווייב, און ער איז געשטארבן –",
+"– פונקט ווי די צרה פון זיין טאכטער איז פטור, אזוי איז אויך די צרה פון דער צרה פטור – אפילו הונדערט!","– ווי אזוי איז עס אז אויב זיי זענען געשטארבן, זענען די צרות מותר?",
+"– אויב זיין טאכטער (אדער איינע פון די עריות) איז געווען חתונה מיט זיין ברודער מיט נאך א ווייב, און די טאכטער איז געשטארבן אדער האט באקומען א גט –","– און ערשט דערנאך איז דער ברודער געשטארבן – איז די צרה מותר, ווייל ווען זי איז געפאלן צו יבום איז זי שוין נישט געווען קיין צרת ערוה.",
+"– און יעדע קליינע וואס האט געקענט מיאנ׳ען און האט נישט – טוט איר צרה חליצה (ווייל זי האט געקענט מיאנ׳ען, און דאן וואלט די צרה געווען מותר), אבער נישט יבום (ווייל יעצט איז זי א צרת ערוה)."],
+en:["How do they free their tzaros?","If his daughter (or any of these relatives) was married to his brother, who had another wife, and the brother died with no children –",
+"just as his daughter is free (she is an ervah to him), so is her tzara.","If his daughter's tzara then married (through yibum) his second brother, who had another wife, and he died –",
+"just as his daughter's tzara is free, so is the tzara's tzara – even a hundred of them!","How is it that if they died, their tzaros are allowed?",
+"If his daughter (or one of the relatives) was married to his brother with another wife, and the daughter died or was divorced –","and only afterwards his brother died – the tzara is allowed, because when she fell to yibum she was no longer a tzara of an ervah.",
+"And any young girl who could do mi'un and didn't – her tzara does chalitza (because she could have done mi'un, and then the tzara would be allowed) but not yibum (because right now she is a tzara of an ervah)."]},
+
+"yevamos:1:3":{cut:[4,9,10,12,14,16,19,22],
+he:["– יש שש עריות חמורות עוד יותר מאלו,","– אבל מפני שהן נשואות לאחרים (לא לאחיו), הצרות שלהן מותרות:","– אמו (נשואה לאביו),","– ואשת אביו,","– ואחות אביו,","– אחותו מאביו,","– ואשת אחי אביו,","– ואשת אחיו מאביו – כל אלו אסורות גם על האח, ולכן לעולם לא יהיו נשואות לאח שמת – ואין כאן צרה בכלל."],
+yi:["– ס׳איז דא זעקס עריות וואס זענען נאך שטרענגער פון די,","– אבער ווייל זיי זענען חתונה מיט אנדערע (נישט מיט זיין ברודער), זענען זייערע צרות מותר:","– זיין מאמע (חתונה מיט זיין טאטן),","– זיין טאטנס ווייב,","– זיין טאטנס שוועסטער,","– זיין שוועסטער פון טאטן,","– די ווייב פון זיין טאטנס ברודער,","– די ווייב פון זיין ברודער פון טאטן – די אלע זענען אסור אויך פאר׳ן ברודער, דעריבער קענען זיי קיינמאל נישט זיין חתונה מיט דעם ברודער וואס איז געשטארבן – און ס׳איז בכלל נישטא קיין צרה."],
+en:["There are six arayos that are even stricter than these,","but because they are married to others (not to his brother), their tzaros are allowed:","his mother (married to his father),","his father's wife,","his father's sister,","his sister from his father,","his father's brother's wife,","and his paternal brother's wife – all of these are forbidden to the brother too, so they can never be married to the brother who died – there is no tzara at all."]},
+
+"yevamos:1:4":{cut:[8,17,24,48,64],
+he:["– בית שמאי מתירים לצרות להתייבם לאחים, ובית הלל אוסרים.","– אם הצרות עשו חליצה: לבית שמאי הן פסולות לכהונה (חלוצות), ולבית הלל כשרות (החליצה לא הייתה צריכה).",
+"– אם התייבמו: לבית שמאי הן כשרות, ולבית הלל פסולות (כי נישאו באיסור).","– ואף על פי שאלו אוסרים ואלו מתירים, אלו פוסלים ואלו מכשירים – בית שמאי לא נמנעו מלשאת נשים ממשפחות בית הלל, ולא בית הלל ממשפחות בית שמאי.",
+"– וגם בדיני טהרה וטומאה – אף שאלו מטהרים ואלו מטמאים – לא נמנעו להשתמש בכלים טהורים אלו של אלו. כי היו מודיעים זה לזה – ושמרו על אהבה ושלום!"],
+yi:["– בית שמאי זאגן אז די צרות מעגן מייבם ווערן מיט די ברידער, און בית הלל זאגן אסור.","– אויב די צרות האבן געטון חליצה: לויט בית שמאי זענען זיי פסול צו א כהן (חלוצות), לויט בית הלל כשר (די חליצה איז נישט געווען נויטיג).",
+"– אויב זיי זענען מייבם געווארן: לויט בית שמאי כשר, לויט בית הלל פסול (ווייל ס׳איז געווען אסור).","– און כאטש איינע זאגן אסור און די אנדערע מותר – האבן בית שמאי זיך נישט אפגעהאלטן פון חתונה האבן מיט פרויען פון בית הלל׳ס משפחות, און בית הלל נישט פון בית שמאי.",
+"– און אויך ביי טהרה און טומאה – כאטש איינע זאגן טהור און די אנדערע טמא – האבן זיי זיך נישט אפגעהאלטן צו נוצן איינער דעם אנדערנס טהור׳ע כלים. זיי האבן זיך געזאגט – און זיי האבן געהיטן אהבה און שלום!"],
+en:["Beis Shammai allow the tzaros to do yibum with the brothers; Beis Hillel forbid it.","If the tzaros did chalitza: Beis Shammai say they may not marry a kohen (chalutzos); Beis Hillel say they may (the chalitza wasn't needed).",
+"If they did yibum: Beis Shammai say they may marry a kohen; Beis Hillel say they may not (the marriage was forbidden).","Even though one side forbade and the other allowed – Beis Shammai did not hold back from marrying women from Beis Hillel's families, and Beis Hillel didn't hold back from Beis Shammai's.",
+"And in tahara and tumah too – even though one said tahor and the other tamei – they still used each other's tahor keilim, because they told each other. They kept love and peace!"]}
+});
 
 </script>
 <script>
