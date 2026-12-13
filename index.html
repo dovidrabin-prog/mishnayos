@@ -1453,7 +1453,7 @@ let TTS=null,TTSP=null;
 try{if(window.claude&&window.claude.use){TTSP=window.claude.use("tts").then(t=>{TTS=t;if(t)t.onState(({state})=>{if(state==="idle"&&speaking&&speaking.dataset.eng==="claude")resetBtns()});return t}).catch(()=>null)}}catch(e){}
 function resetBtns(){document.querySelectorAll(".speak.on,.speakP.on").forEach(b=>{b.classList.remove("on");b.textContent=T[lang].read;delete b.dataset.eng});speaking=null;if(keepAlive){clearInterval(keepAlive);keepAlive=null}}
 let keepAlive=null;
-function stopSpeak(){try{if(window.REC)REC.stop()}catch(e){}try{if(TTS)TTS.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}resetBtns()}
+function stopSpeak(){try{if(window.__aud){window.__aud.pause();window.__aud=null}}catch(e){}try{if(window.REC)REC.stop()}catch(e){}try{if(TTS)TTS.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}resetBtns()}
 function pieces(t,max){const out=[];let cur="";for(const part of t.split(/(?<=[.!?:;,])\s+/)){if((cur+" "+part).length>max&&cur){out.push(cur);cur=part}else cur=cur?cur+" "+part:part}if(cur)out.push(cur);return out}
 function noVoice(btn){btn.textContent=({en:"🔇 No voice on this device",he:"🔇 אין קול במכשיר זה",yi:"🔇 קיין קול אויף דעם מכשיר"})[lang];btn.classList.remove("on");speaking=null;setTimeout(()=>{if(!btn.classList.contains("on"))btn.textContent=T[lang].read},3500)}
 function browserSay(texts,btn){
@@ -1522,6 +1522,13 @@ document.addEventListener("click",e=>{
   const sp=e.target.closest(".speak");
   if(sp){const [c,m]=sp.dataset.k.split("-").map(Number);
     if(window.REC&&REC.has(c,m)){if(speaking===sp){stopSpeak();return}stopSpeak();speaking=sp;sp.classList.add("on");sp.textContent=T[lang].stop;REC.play(c,m,sp,resetBtns);return}
+    // 2nd choice: an MP3 made with the cloned voice (audio/<masechta>/<lang>/<perek>-<mishna>.mp3)
+    if(/^https?:/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.host)){
+      if(speaking===sp){stopSpeak();return}
+      stopSpeak();speaking=sp;sp.classList.add("on");sp.textContent=T[lang].stop;
+      const a=new Audio("audio/"+mas+"/"+lang+"/"+c+"-"+m+".mp3");let fell=false;
+      const fb=()=>{if(fell||speaking!==sp)return;fell=true;resetBtns();say([mishnaSpeech(M().D.find(x=>x.c===c&&x.m===m))],sp)};
+      a.onerror=fb;a.onended=()=>{if(speaking===sp)resetBtns()};window.__aud=a;a.play().catch(fb);return}
     say([mishnaSpeech(M().D.find(x=>x.c===c&&x.m===m))],sp);return}
   const spp=e.target.closest(".speakP");
   if(spp){const c=+spp.dataset.c;say(M().D.filter(x=>x.c===c&&levelOn[x.l]).map(mishnaSpeech),spp);return}
