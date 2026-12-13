@@ -129,6 +129,7 @@ figure.dg svg{width:100%;height:auto;display:block;margin:auto}
 .nd.tzhalf rect{fill:#fff5d6;stroke:#e0a100;stroke-width:3}
 .nd.path rect{fill:#fff5d6;stroke:#e0a100;stroke-width:2}
 .nd.gone rect{fill:#f3f4f6;stroke:#9ca3af;stroke-dasharray:5 4;stroke-width:2}
+.dx{stroke:#9ca3af;stroke-width:2;opacity:.45;fill:none}
 .ec{fill:none;stroke:#374151;stroke-width:2}
 .er{fill:none;stroke:#dc2626;stroke-width:4}
 .ew{fill:none;stroke:#d6336c;stroke-width:6}
@@ -884,7 +885,9 @@ window.drawDiagram=function(id,li){
   let l2=lab[1]||"";
   if(n[4]==="erva"&&!l2)l2=LB.erva2[li];
   if(n[4]==="widow"&&!l2)l2=["= Levi's widow","= אלמנת לוי","= לוי׳ס אלמנה"][li];
-  nd+='<g class="nd '+n[4]+'"><rect x="'+(p.x-BW/2)+'" y="'+(p.y-BH/2)+'" width="'+BW+'" height="'+BH+'" rx="9"/>'+
+  const X0=p.x-BW/2+6,X1=p.x+BW/2-6,Y0=p.y-BH/2+5,Y1=p.y+BH/2-5;
+  const dx=(n[4]==="met"||n[4]==="gone")?'<path class="dx" d="M'+X0+' '+Y0+' L'+X1+' '+Y1+' M'+X1+' '+Y0+' L'+X0+' '+Y1+'"/>':'';
+  nd+='<g class="nd '+n[4]+'"><rect x="'+(p.x-BW/2)+'" y="'+(p.y-BH/2)+'" width="'+BW+'" height="'+BH+'" rx="9"/>'+dx+
    '<text x="'+p.x+'" y="'+(p.y+(l2?-4:4))+'" class="t1"'+fit(lab[0],11.5)+'>'+esc(lab[0])+'</text>'+(l2?'<text x="'+p.x+'" y="'+(p.y+12)+'" class="t2"'+fit(l2,9.5)+'>'+esc(l2)+'</text>':'')+'</g>';
  });
  const HH=H+(curve?DY*0.5:0),wide=(maxx-minx)>4.2;
@@ -1150,7 +1153,7 @@ const YPEREK=[null,
  ["Rabban Gamliel","רבן גמליאל"],["HaBa Al Yevimto","הבא על יבמתו"],["Almanah L'Kohen Gadol","אלמנה לכהן גדול"],["HeArel","הערל"],
  ["Yesh Mutaros","יש מותרות"],["HaIsha Rabbah","האשה רבה"],["Nos'in Al HaAnusa","נושאין על האנוסה"],["Mitzvas Chalitzah","מצות חליצה"],
  ["Beis Shammai","בית שמאי"],["Cheresh SheNasa","חרש שנשא"],["HaIsha Shalom","האשה שלום"],["HaIsha Basra","האשה בתרא"]];
-const YMETA={en:{kW:"married",kR:"how she is related to Shimon",kC:"parent → child",kD:"dashed = died / divorced before",viewF:"📋 Full – every case",viewS:"⚡ Short summary",bFull:"Full",bShort:"Summary",title:"Mishnayos Yevamos",sub:"Every mishna as a flowchart, for kids · 16 perakim · 123 mishnayos",itTitle:"What is Yevamos about?",intro:["A man passes away with no children","The Torah says (Devarim 25): his brother should marry the widow",{b:["YIBUM – the brother marries her","CHALITZA – a ceremony with a shoe that frees her"]},"This masechta teaches all the rules!"]},he:{kW:"נשואים",kR:"איך היא קרובה לשמעון",kC:"הורה → ילד",kD:"מקווקו = מת / התגרש קודם",viewF:"📋 מלא – כל המקרים",viewS:"⚡ סיכום קצר",bFull:"מלא",bShort:"סיכום",title:"משניות יבמות",sub:"כל משנה בתרשים זרימה, לילדים · ט״ז פרקים · קכ״ג משניות",itTitle:"במה עוסקת מסכת יבמות?",intro:["אדם נפטר בלי ילדים","התורה אומרת (דברים כה): אחיו ישא את האלמנה",{b:["יבום – האח נושא אותה","חליצה – טקס עם נעל שמשחרר אותה"]},"המסכת מלמדת את כל הדינים!"]},yi:{kW:"חתונה",kR:"ווי זי איז א קרובה פון שמעון",kC:"עלטערן → קינד",kD:"געשטריכלט = געשטארבן / געגט פריער",viewF:"📋 פולשטענדיג – אלע פאלן",viewS:"⚡ קורצע סיכום",bFull:"פולשטענדיג",bShort:"סיכום",title:"משניות יבמות",sub:"יעדע משנה אלס א פלאו-טשארט, פאר קינדער · ט״ז פרקים · קכ״ג משניות",itTitle:"וועגן וואס רעדט מסכת יבמות?",intro:["א מאן ווערט נפטר אן קינדער","די תורה זאגט (דברים כה): זיין ברודער זאל חתונה האבן מיט די אלמנה",{b:["יבום – דער ברודער נעמט זי","חליצה – א צערעמאניע מיט א שוך וואס באפרייט איר"]},"די מסכתא לערנט אלע דינים!"]}};
+const YMETA={en:{kW:"married",kR:"how she is related to Shimon",kC:"parent → child",kD:"light ✕ = passed away · dashed = died / divorced before",viewF:"📋 Full – every case",viewS:"⚡ Short summary",bFull:"Full",bShort:"Summary",title:"Mishnayos Yevamos",sub:"Every mishna as a flowchart, for kids · 16 perakim · 123 mishnayos",itTitle:"What is Yevamos about?",intro:["A man passes away with no children","The Torah says (Devarim 25): his brother should marry the widow",{b:["YIBUM – the brother marries her","CHALITZA – a ceremony with a shoe that frees her"]},"This masechta teaches all the rules!"]},he:{kW:"נשואים",kR:"איך היא קרובה לשמעון",kC:"הורה → ילד",kD:"✕ בהיר = נפטר · מקווקו = מת / התגרש קודם",viewF:"📋 מלא – כל המקרים",viewS:"⚡ סיכום קצר",bFull:"מלא",bShort:"סיכום",title:"משניות יבמות",sub:"כל משנה בתרשים זרימה, לילדים · ט״ז פרקים · קכ״ג משניות",itTitle:"במה עוסקת מסכת יבמות?",intro:["אדם נפטר בלי ילדים","התורה אומרת (דברים כה): אחיו ישא את האלמנה",{b:["יבום – האח נושא אותה","חליצה – טקס עם נעל שמשחרר אותה"]},"המסכת מלמדת את כל הדינים!"]},yi:{kW:"חתונה",kR:"ווי זי איז א קרובה פון שמעון",kC:"עלטערן → קינד",kD:"לייכטער ✕ = נפטר געווארן · געשטריכלט = געשטארבן / געגט פריער",viewF:"📋 פולשטענדיג – אלע פאלן",viewS:"⚡ קורצע סיכום",bFull:"פולשטענדיג",bShort:"סיכום",title:"משניות יבמות",sub:"יעדע משנה אלס א פלאו-טשארט, פאר קינדער · ט״ז פרקים · קכ״ג משניות",itTitle:"וועגן וואס רעדט מסכת יבמות?",intro:["א מאן ווערט נפטר אן קינדער","די תורה זאגט (דברים כה): זיין ברודער זאל חתונה האבן מיט די אלמנה",{b:["יבום – דער ברודער נעמט זי","חליצה – א צערעמאניע מיט א שוך וואס באפרייט איר"]},"די מסכתא לערנט אלע דינים!"]}};
 window.MAS=window.MAS||{};
 MAS.yevamos={key:"yevamos",D:window.D,F:window.F||[],PEREK:YPEREK,meta:YMETA,sef:"Mishnah_Yevamot",name:["Yevamos","יבמות","יבמות"]};
 const ORDER=["yevamos","sukkah","eruvin"];
@@ -1277,7 +1280,7 @@ function render(){
   $("#i-title").textContent=t.itTitle;$("#i-flow").innerHTML=flowHTML(t.intro);
   $("#legend").innerHTML=[1,2,3,4].map(l=>'<span class="chip l'+l+'">'+EMO[l]+" "+t.levels[l-1]+'</span>').join("");
   $("#keyrow").style.display=t.kW?"":"none";
-  if(t.kW)$("#keyrow").innerHTML=[["#d6336c",t.kW],["#dc2626",t.kR],["#374151",t.kC]].map(k=>'<span><i style="border-color:'+k[0]+'"></i>'+k[1]+'</span>').join("")+'<span>▭ '+t.kD+'</span>';
+  if(t.kW)$("#keyrow").innerHTML=[["#d6336c",t.kW],["#dc2626",t.kR],["#374151",t.kC]].map(k=>'<span><i style="border-color:'+k[0]+'"></i>'+k[1]+'</span>').join("")+'<span>'+t.kD+'</span>';
   $("#q").placeholder=t.search;$("#printBtn").textContent=t.print;
   $("#filters").innerHTML='<span class="chip" style="border-color:#1d4e89;color:#1d4e89" data-l="0">'+t.all+'</span>'+[1,2,3,4].map(l=>'<span class="chip l'+l+(levelOn[l]?"":" off")+'" data-l="'+l+'">'+EMO[l]+" "+t.levels[l-1]+'</span>').join("");
   $("#view").innerHTML=(hasF()?'<button data-v="1" class="'+(mode==="flow"&&full?"on":"")+'">'+t.viewF+'</button><button data-v="0" class="'+(mode==="flow"&&!full?"on":"")+'">'+t.viewS+'</button>':'')+(TX()?'<button data-v="daf" class="'+(mode==="daf"?"on":"")+'">'+t.vDaf+'</button>':'');
