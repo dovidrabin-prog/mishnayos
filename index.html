@@ -84,6 +84,10 @@ main{max-width:900px;margin:auto;padding:0 14px 60px}
 .ctitle{font-weight:800;font-size:19px;flex:1;min-width:180px}
 .ctop .chip{font-size:12px;padding:3px 9px}
 .speak{background:#eef3fb;border:2px solid var(--blue);color:var(--blue);border-radius:999px;padding:4px 11px;font-weight:700;font-size:13px}
+.speak.mine{background:#fff5d6;border-color:#e0a100;color:#5b4718}
+.speak.mine::after{content:" 🎙"}
+.recb,.recd{border:2px solid #c62828;background:#fff;color:#c62828;border-radius:999px;padding:4px 10px;font-weight:700;font-size:13px}
+.recb.on{background:#c62828;color:#fff}
 .speak.on{background:var(--blue);color:#fff}
 .src{font-size:13px;color:var(--blue)}
 
@@ -129,6 +133,8 @@ figure.dg svg{width:100%;height:auto;display:block;margin:auto}
 .nd.tzhalf rect{fill:#fff5d6;stroke:#e0a100;stroke-width:3}
 .nd.path rect{fill:#fff5d6;stroke:#e0a100;stroke-width:2}
 .nd.gone rect{fill:#f3f4f6;stroke:#9ca3af;stroke-dasharray:5 4;stroke-width:2}
+.grp{fill:rgba(46,158,91,.06);stroke:#2e9e5b;stroke-width:3;stroke-dasharray:none}
+.grpt{font:800 10px Heebo,sans-serif;fill:#2e9e5b}
 .dx{stroke:#9ca3af;stroke-width:2;opacity:.45;fill:none}
 .ec{fill:none;stroke:#374151;stroke-width:2}
 .er{fill:none;stroke:#dc2626;stroke-width:4}
@@ -163,6 +169,80 @@ figure.dg svg{width:100%;height:auto;display:block;margin:auto}
 .dm .go{font:700 13px Heebo,sans-serif;background:#eef3fb;border:2px solid var(--blue);color:var(--blue);border-radius:999px;padding:3px 10px;margin-inline-start:6px}
 @media(max-width:600px){.dm .bt{column-count:1}.dm .mt{font-size:20px}}
 .ed{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
+/* side directory */
+#menuBtn{position:absolute;inset-inline-start:10px;top:8px;border:2px solid rgba(255,255,255,.6)!important;padding:4px 12px!important;font-size:18px!important}
+#langbar{position:sticky}
+#side{position:fixed;top:0;bottom:0;inset-inline-start:0;width:300px;max-width:86vw;background:#fff;border-inline-end:2px solid var(--line);z-index:40;overflow-y:auto;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.15)}
+body.rtl #side{transform:translateX(105%)}
+body.side-open #side{transform:none}
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:35;display:none}
+body.side-open #scrim{display:block}
+#side .sh{position:sticky;top:0;background:var(--blue);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font-size:17px}
+#side .sh button{background:none;border:0;color:#fff;font-size:18px}
+.sm{border-bottom:1px solid var(--line)}
+.sm>.mh{display:block;width:100%;text-align:start;background:#eef3fb;border:0;padding:10px 12px;font:800 16px "Frank Ruhl Libre",serif;color:var(--blue)}
+.sm>.mh.cur{background:var(--blue);color:#fff}
+.sm .soon{font:600 12px Heebo,sans-serif;opacity:.7}
+.sp summary{padding:7px 14px;font-weight:800;font-size:14.5px;cursor:pointer;list-style:none}
+.sp summary::before{content:"▸ ";color:var(--muted)}
+.sp[open] summary::before{content:"▾ "}
+.sp a{display:flex;gap:8px;align-items:baseline;padding:4px 14px 4px 26px;color:var(--ink);text-decoration:none;font-size:13.5px;line-height:1.3}
+body.rtl .sp a{padding:4px 26px 4px 14px}
+.sp a:hover{background:#fff5d6}
+.sp a .dn{flex:none;width:30px;height:20px;border-radius:6px;color:#fff;font-weight:800;font-size:11.5px;display:grid;place-items:center}
+@media(min-width:1180px){
+  #side{transform:none!important;box-shadow:none;top:0}
+  body.rtl #side{transform:none!important}
+  #scrim{display:none!important}
+  #menuBtn{display:none}
+  body{padding-inline-start:300px}
+}
+@media print{#side,#scrim,#menuBtn{display:none!important}body{padding:0!important}}
+/* kids */
+#kidbar{margin-top:10px}
+.kidchip{background:#fff5d6;border:2px solid #e0a100;color:#5b4718;border-radius:999px;padding:7px 16px;font-weight:800;font-size:15px}
+.kidchip u{color:var(--blue)}
+.kbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.kchk{display:inline-flex;gap:6px;align-items:center;border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px;cursor:pointer;background:#fff}
+.kchk.on{background:var(--resb);border-color:var(--res);color:var(--res)}
+.kchk input{width:18px;height:18px;accent-color:#15803d}
+.kquiz{background:var(--l4b);border:2px solid var(--l4);color:var(--l4);border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
+.kscore{font-size:13px;font-weight:700;color:var(--muted)}
+.card.isdone{box-shadow:0 0 0 3px var(--resb)}
+.tick{color:#15803d;margin-inline-start:auto}
+.pc{color:#15803d;font-weight:800}
+#kmodal{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:60;display:none;align-items:center;justify-content:center;padding:14px}
+.kbox{background:#fff;border-radius:18px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:18px 18px 20px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.kbox h2{font-size:24px;margin-bottom:12px;color:var(--blue);text-align:center}
+.kbox h3{font-size:19px;margin:8px 0 12px}
+.klist{display:grid;gap:8px;margin-bottom:12px}
+.kcard{display:flex;gap:6px}
+.kpick{flex:1;display:grid;gap:3px;text-align:start;border:2px solid var(--line);background:#fbf8f1;border-radius:14px;padding:10px 12px;font-size:14px}
+.kcard.cur .kpick{border-color:var(--blue);background:#eef3fb}
+.kpick b{font-size:18px}
+.kprog{height:8px;background:#eee;border-radius:9px;overflow:hidden}.kprog i{display:block;height:100%;background:#2e9e5b}
+.kedit{border:2px solid var(--line);background:#fff;border-radius:12px;padding:0 12px}
+.kbtn{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:11px 16px;font-weight:800;font-size:16px;width:100%;margin-top:6px}
+.klink{background:none;border:0;color:var(--blue);font-weight:700;text-decoration:underline;padding:10px;width:100%}
+.kdel{color:#c62828}
+.khint{font-size:13px;color:var(--muted);text-align:center;margin:6px 0}
+#kform label{display:grid;gap:4px;font-weight:700;margin-bottom:10px}
+#kform input[type=text],#kform input:not([type]),#kform input[type=number]{font:inherit;font-size:16px;padding:9px 12px;border:2px solid var(--line);border-radius:10px}
+#kform fieldset{border:2px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0 12px}
+#kform legend{font-weight:800;padding:0 6px}
+.klev{display:grid!important;grid-template-columns:auto 1fr;gap:2px 8px!important;align-items:start;padding:6px 0;border-bottom:1px dashed var(--line)}
+.klev small{grid-column:2;font-weight:400;color:var(--muted);font-size:13px}
+.krow{display:flex;gap:8px;flex-wrap:wrap}
+.krow>*{flex:1}
+.kqh{font-weight:800;color:var(--muted);font-size:13px}
+.kopts{display:grid;gap:8px}
+.kopt{text-align:start;border:2px solid var(--line);background:#fff;border-radius:12px;padding:11px 12px;font-size:15.5px}
+.kopt.ok{background:var(--resb);border-color:var(--res)}
+.kopt.no{background:#fde2e2;border-color:#c62828}
+.kfb p{font-weight:700;margin:10px 0 4px}
+.kstars{font-size:34px;text-align:center}
+.kgood{text-align:center;font-weight:800;color:var(--res)}
+@media print{.kbar,#kidbar,#kmodal{display:none!important}}
 .empty{text-align:center;color:var(--muted);padding:40px}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
 
@@ -189,15 +269,19 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
 </head>
 <body>
 <nav id="langbar" aria-label="Language">
+  <button id="menuBtn" aria-label="Directory">☰</button>
   <button data-lang="yi">אידיש</button>
   <button data-lang="he">עברית</button>
   <button data-lang="en">English</button>
   <span id="masbar"></span>
 </nav>
 
+<aside id="side" aria-label="Directory"><div class="sh"><b id="sideTitle"></b><button id="sideClose" aria-label="Close">✕</button></div><div id="sidelist"></div></aside>
+<div id="scrim"></div>
 <header>
   <h1 id="h-title"></h1>
   <div class="sub" id="h-sub"></div>
+  <div id="kidbar"></div>
 </header>
 
 <section class="intro"><div class="introbox">
@@ -214,7 +298,6 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
   </div>
   <div class="view" id="view"></div>
   <div class="filters" id="filters"></div>
-  <details class="dir" id="dir"><summary id="dir-sum"></summary><div class="dirgrid" id="dirgrid"></div></details>
 </section>
 
 <main id="main"></main>
@@ -822,24 +905,24 @@ const _Y=["Y","yaakov",1.75,0,"other"],_S=["S","shimon",1,1,"yavam"],_L=["L","le
 const _base=[["Y","S","c"],["Y","L","c"],["L","T","w"]];
 window.DG={
 family:{t:["Meet the family","הכירו את המשפחה","לאמיר קענען די משפחה"],n:[_Y,_S,_L,_T,["W","widow",2.5,2,"widow"]],e:[..._base,["L","W","w"]]},
-bat:{t:["1. His daughter","1. בתו","1. זיין טאכטער"],n:[_Y,_S,_L,_T,["W","bat",1,2,"widow"]],e:[..._base,["S","W","c!"],["L","W","w"]]},
+bat:{t:["1. His daughter","1. בתו","1. זיין טאכטער"],n:[_Y,_S,_L,_T,["W","bat",2.5,2,"widow"]],e:[..._base,["S","W","c!"],["L","W","w"]]},
 basbat:{t:["2. His daughter's daughter","2. בת בתו","2. זיין טאכטערס טאכטער"],n:[_Y,_S,_L,_T,["D","bat",1,2,"path"],["W","basbat",2.5,3,"widow"]],e:[..._base,["S","D","c!"],["D","W","c!"],["L","W","w"]]},
 basben:{t:["3. His son's daughter","3. בת בנו","3. זיין זונס טאכטער"],n:[_Y,_S,_L,_T,["B","ben",1,2,"path"],["W","basben",2.5,3,"widow"]],e:[..._base,["S","B","c!"],["B","W","c!"],["L","W","w"]]},
-basishto:{t:["4. His wife's daughter","4. בת אשתו","4. זיין ווייבס טאכטער"],n:[_Y,_S,_L,_T,["E","wife",0,1,"path"],["W","wifedaughter",0,2,"widow"]],e:[..._base,["S","E","w!"],["E","W","c!"],["L","W","w"]]},
-basbnah:{t:["5. His wife's son's daughter","5. בת בנה","5. זיין ווייבס זונס טאכטער"],n:[_Y,_S,_L,_T,["E","wife",0,1,"path"],["B","herson",0,2,"path"],["W","hersonsdaughter",1.25,3,"widow"]],e:[..._base,["S","E","w!"],["E","B","c!"],["B","W","c!"],["L","W","w"]]},
-basbitah:{t:["6. His wife's daughter's daughter","6. בת בתה","6. זיין ווייבס טאכטערס טאכטער"],n:[_Y,_S,_L,_T,["E","wife",0,1,"path"],["D","herdaughter",0,2,"path"],["W","herdaughtersdaughter",1.25,3,"widow"]],e:[..._base,["S","E","w!"],["E","D","c!"],["D","W","c!"],["L","W","w"]]},
+basishto:{t:["4. His wife's daughter","4. בת אשתו","4. זיין ווייבס טאכטער"],n:[_Y,_S,_L,_T,["E","wife",0,1,"path"],["W","wifedaughter",2.5,2,"widow"]],e:[..._base,["S","E","w!"],["E","W","c!"],["L","W","w"]]},
+basbnah:{t:["5. His wife's son's daughter","5. בת בנה","5. זיין ווייבס זונס טאכטער"],n:[_Y,_S,_L,_T,["E","wife",0,1,"path"],["B","herson",0,2,"path"],["W","hersonsdaughter",2.5,3,"widow"]],e:[..._base,["S","E","w!"],["E","B","c!"],["B","W","c!"],["L","W","w"]]},
+basbitah:{t:["6. His wife's daughter's daughter","6. בת בתה","6. זיין ווייבס טאכטערס טאכטער"],n:[_Y,_S,_L,_T,["E","wife",0,1,"path"],["D","herdaughter",0,2,"path"],["W","herdaughtersdaughter",2.5,3,"widow"]],e:[..._base,["S","E","w!"],["E","D","c!"],["D","W","c!"],["L","W","w"]]},
 chamoso:{t:["7. His mother-in-law","7. חמותו","7. זיין שוויגער"],n:[_Y,_S,_L,_T,["E","wife",0,1,"path"],["W","mil",0,0,"widow"]],e:[..._base,["S","E","w!"],["W","E","c!"],["L","W","w"]]},
 emchamoso:{t:["8. His mother-in-law's mother","8. אם חמותו","8. זיין שוויגערס מאמע"],n:[_Y,_S,_L,_T,["E","wife",0,1,"path"],["M","mil",0,0,"path"],["W","milmother",0,-1,"widow"]],e:[..._base,["S","E","w!"],["M","E","c!"],["W","M","c!"],["L","W","w"]]},
 emchamiv:{t:["9. His father-in-law's mother","9. אם חמיו","9. זיין שווערס מאמע"],n:[_Y,_S,_L,_T,["E","wife",0,1,"path"],["F","fil",0,0,"path"],["W","filmother",0,-1,"widow"]],e:[..._base,["S","E","w!"],["F","E","c!"],["W","F","c!"],["L","W","w"]]},
-achosomeimo:{t:["10. His sister from his mother","10. אחותו מאמו","10. זיין שוועסטער פון דער מאמע׳ס זייט"],n:[_Y,_S,_L,_T,["M","mother",0.6,0,"path"],["O","otherman",-0.6,0,"other"],["W","sistermother",-0.25,2,"widow"]],e:[["M+Y","S","c!"],["Y","L","c"],["L","T","w"],["M","Y","w"],["O","M","wx"],["O+M","W","c!"],["L","W","w"]]},
+achosomeimo:{t:["10. His sister from his mother","10. אחותו מאמו","10. זיין שוועסטער פון דער מאמע׳ס זייט"],n:[_Y,_S,_L,_T,["M","mother",0.6,0,"path"],["O","otherman",-0.6,0,"other"],["W","sistermother",2.5,2,"widow"]],e:[["M+Y","S","c!"],["Y","L","c"],["L","T","w"],["M","Y","w"],["O","M","wx"],["O+M","W","c!"],["L","W","w"]]},
 achosimo:{t:["11. His mother's sister","11. אחות אמו","11. זיין מאמעס שוועסטער"],n:[_Y,_S,_L,_T,["M","mother",0.6,0,"path"],["G","grandma",0,-1,"path"],["W","mothersister",-0.6,0,"widow"]],e:[["M+Y","S","c!"],["Y","L","c"],["L","T","w"],["M","Y","w"],["G","M","c!"],["G","W","c!"],["L","W","w"]]},
 achosishto:{t:["12. His wife's sister","12. אחות אשתו","12. זיין ווייבס שוועסטער"],n:[_Y,_S,_L,_T,["E","wife",0,1,"path"],["P","wifeparent",-0.5,0,"path"],["W","wifesister",-1,1,"widow"]],e:[..._base,["S","E","w!"],["P","E","c!"],["P","W","c!"],["L","W","w"]]},
 eshesachivmeimo:{t:["13. Wife of his brother from his mother","13. אשת אחיו מאמו","13. די ווייב פון זיין ברודער פון מאמע׳ס זייט"],n:[_Y,_S,_L,_T,["M","mother",0.6,0,"path"],["O","otherman",-0.6,0,"other"],["R","mbrother",-0.25,1,"path"],["W","mbrotherwife",-1.35,1,"widow"]],e:[["M+Y","S","c!"],["Y","L","c"],["L","T","w"],["M","Y","w"],["O","M","wx"],["O+M","R","c!"],["R","W","wx!"],["L","W","w"]]},
-shelohaya:{t:["14. Wife of a brother who wasn't alive with him","14. אשת אחיו שלא היה בעולמו","14. די ווייב פון א ברודער וואס האט נישט געלעבט מיט אים"],n:[_Y,["R","reuvengone",0,1,"gone"],["S","shimonlater",1,1,"yavam"],_L,_T,["W","reuvenwife",1.75,2.2,"widow"]],e:[["Y","R","c"],["Y","S","c"],["Y","L","c"],["L","T","w"],["R","W","wx!"],["L","W","w"]]},
+shelohaya:{t:["14. Wife of a brother who wasn't alive with him","14. אשת אחיו שלא היה בעולמו","14. די ווייב פון א ברודער וואס האט נישט געלעבט מיט אים"],n:[_Y,["R","reuvengone",0,1,"gone"],["S","shimonlater",1,1,"yavam"],_L,_T,["W","reuvenwife",2.5,2.2,"widow"]],e:[["Y","R","c"],["Y","S","c"],["Y","L","c"],["L","T","w"],["R","W","wx!"],["L","W","w"]]},
 kalaso:{t:["15. His daughter-in-law","15. כלתו","15. זיין שנור"],n:[_Y,_S,_L,_T,["B","ben",1,2,"path"],["W","kallah",2.5,2,"widow"]],e:[..._base,["S","B","c!"],["B","W","wx!"],["L","W","w"]]},
-tzaraok:{t:["The tzara is free too","גם הצרה פטורה","די צרה איז אויך פטור"],n:[_Y,_S,_L,["T","tzaraok",3.5,1,"tzok"],["W","bat",1,2,"widow"]],e:[..._base,["S","W","c!"],["L","W","w"]]},
+tzaraok:{t:["The tzara is free too","גם הצרה פטורה","די צרה איז אויך פטור"],n:[_Y,_S,_L,["T","tzaraok",3.5,1,"tzok"],["W","bat",2.5,2,"widow"]],e:[..._base,["S","W","c!"],["L","W","w"]]},
 gone:{t:["The relative was gone BEFORE Levi died","הקרובה כבר לא היתה לפני מות לוי","די קרובה איז שוין נישט געווען פאר לוי איז געשטארבן"],n:[_Y,_S,_L,["T","tzarayibum",3.5,1,"tzyes"],["W","batgone",1,2,"gone"]],e:[..._base,["S","W","c"],["L","W","wx"]]},
-miun:{t:["Could have done mi'un – but didn't","יכלה למאן ולא מיאנה","האט געקענט מיאון טון – און נישט"],n:[_Y,_S,_L,["T","tzarachalitza",3.5,1,"tzhalf"],["W","batmiun",1,2,"widow"]],e:[..._base,["S","W","c!"],["L","W","w"]]},
+miun:{t:["Could have done mi'un – but didn't","יכלה למאן ולא מיאנה","האט געקענט מיאון טון – און נישט"],n:[_Y,_S,_L,["T","tzarachalitza",3.5,1,"tzhalf"],["W","batmiun",2.5,2,"widow"]],e:[..._base,["S","W","c!"],["L","W","w"]]},
 chain:{t:["The chain: tzara of a tzara","השרשרת: צרת צרה","די קייט: א צרה׳ס צרה"],n:[["Y","yaakov",2,0,"other"],["S","shimon",0.6,1,"yavam"],["L","levi",2,1,"met"],["J","yehuda",3.5,1,"met"],["W","bat",1,2,"widow"],["T1","tzara1",2.4,2.2,"tzok"],["T2","tzara2",3.9,2.2,"tzok"]],e:[["Y","S","c"],["Y","L","c"],["Y","J","c"],["S","W","c!"],["L","W","w"],["L","T1","w"],["J","T1","w"],["J","T2","w"]]},
 // 1:3 – six arayos connected through the FATHER, so they hit Levi too
 r_em:{t:["1. His mother","1. אמו","1. זיין מאמע"],n:[_Y,_S,_L,["M","mother",0.6,0,"erva"]],e:[["M+Y","S","c!"],["Y","L","c!"],["M","Y","w!"]]},
@@ -855,10 +938,25 @@ window.drawDiagram=function(id,li){
  const BW=120,BH=48,DX=128,DY=94;let curve=false;
  const xs=d.n.map(n=>n[2]),ys=d.n.map(n=>n[3]);
  const minx=Math.min(...xs),miny=Math.min(...ys),maxx=Math.max(...xs),maxy=Math.max(...ys);
- const P={};d.n.forEach(n=>P[n[0]]={x:(n[2]-minx)*DX+BW/2+6,y:(n[3]-miny)*DY+BH/2+6,n});
- const W=(maxx-minx)*DX+BW+12,H=(maxy-miny)*DY+BH+12;
+ const P={};d.n.forEach(n=>P[n[0]]={x:(n[2]-minx)*DX+BW/2+32,y:(n[3]-miny)*DY+BH/2+32,n});
+ const W=(maxx-minx)*DX+BW+64,H=(maxy-miny)*DY+BH+64;
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
  let ed="";
+ // Levi's family frame: Levi + the wives still married to him (widow, tzara)
+ const Ln=d.n.find(n=>n[0]==="L"&&n[4]==="met");
+ if(Ln){
+  const mem=new Set(["L"]);
+  d.e.forEach(([a,b,t])=>{if(t.replace("!","")!=="w")return;if(a==="L"&&P[b])mem.add(b);if(b==="L"&&P[a])mem.add(a)});
+  if(mem.size>1){
+   const box=k=>({x0:P[k].x-BW/2,x1:P[k].x+BW/2,y0:P[k].y-BH/2,y1:P[k].y+BH/2});
+   const bs=[...mem].map(box);const pad=9;
+   const R={x0:Math.min(...bs.map(b=>b.x0))-pad,x1:Math.max(...bs.map(b=>b.x1))+pad,y0:Math.min(...bs.map(b=>b.y0))-pad,y1:Math.max(...bs.map(b=>b.y1))+pad+12};
+   const clash=d.n.some(n=>!mem.has(n[0])&&(()=>{const b=box(n[0]);return b.x1>R.x0&&b.x0<R.x1&&b.y1>R.y0&&b.y0<R.y1})());
+   const lab=["Levi's family","משפחת לוי","לוי׳ס משפחה"][li];
+   if(!clash){ed+='<rect class="grp" x="'+R.x0+'" y="'+R.y0+'" width="'+(R.x1-R.x0)+'" height="'+(R.y1-R.y0)+'" rx="14"/><text class="grpt" x="'+(R.x0+10)+'" y="'+(R.y0+12)+'">'+lab+'</text>'}
+   else bs.forEach(b=>{ed+='<rect class="grp" x="'+(b.x0-6)+'" y="'+(b.y0-6)+'" width="'+(BW+12)+'" height="'+(BH+12)+'" rx="13"/>'});
+  }
+ }
  d.e.forEach(([a,b,t])=>{
   const red=t.endsWith("!"),ty=t.replace("!","");
   const q=P[b];
@@ -1153,7 +1251,7 @@ const YPEREK=[null,
  ["Rabban Gamliel","רבן גמליאל"],["HaBa Al Yevimto","הבא על יבמתו"],["Almanah L'Kohen Gadol","אלמנה לכהן גדול"],["HeArel","הערל"],
  ["Yesh Mutaros","יש מותרות"],["HaIsha Rabbah","האשה רבה"],["Nos'in Al HaAnusa","נושאין על האנוסה"],["Mitzvas Chalitzah","מצות חליצה"],
  ["Beis Shammai","בית שמאי"],["Cheresh SheNasa","חרש שנשא"],["HaIsha Shalom","האשה שלום"],["HaIsha Basra","האשה בתרא"]];
-const YMETA={en:{kW:"married",kR:"how she is related to Shimon",kC:"parent → child",kD:"light ✕ = passed away · dashed = died / divorced before",viewF:"📋 Full – every case",viewS:"⚡ Short summary",bFull:"Full",bShort:"Summary",title:"Mishnayos Yevamos",sub:"Every mishna as a flowchart, for kids · 16 perakim · 123 mishnayos",itTitle:"What is Yevamos about?",intro:["A man passes away with no children","The Torah says (Devarim 25): his brother should marry the widow",{b:["YIBUM – the brother marries her","CHALITZA – a ceremony with a shoe that frees her"]},"This masechta teaches all the rules!"]},he:{kW:"נשואים",kR:"איך היא קרובה לשמעון",kC:"הורה → ילד",kD:"✕ בהיר = נפטר · מקווקו = מת / התגרש קודם",viewF:"📋 מלא – כל המקרים",viewS:"⚡ סיכום קצר",bFull:"מלא",bShort:"סיכום",title:"משניות יבמות",sub:"כל משנה בתרשים זרימה, לילדים · ט״ז פרקים · קכ״ג משניות",itTitle:"במה עוסקת מסכת יבמות?",intro:["אדם נפטר בלי ילדים","התורה אומרת (דברים כה): אחיו ישא את האלמנה",{b:["יבום – האח נושא אותה","חליצה – טקס עם נעל שמשחרר אותה"]},"המסכת מלמדת את כל הדינים!"]},yi:{kW:"חתונה",kR:"ווי זי איז א קרובה פון שמעון",kC:"עלטערן → קינד",kD:"לייכטער ✕ = נפטר געווארן · געשטריכלט = געשטארבן / געגט פריער",viewF:"📋 פולשטענדיג – אלע פאלן",viewS:"⚡ קורצע סיכום",bFull:"פולשטענדיג",bShort:"סיכום",title:"משניות יבמות",sub:"יעדע משנה אלס א פלאו-טשארט, פאר קינדער · ט״ז פרקים · קכ״ג משניות",itTitle:"וועגן וואס רעדט מסכת יבמות?",intro:["א מאן ווערט נפטר אן קינדער","די תורה זאגט (דברים כה): זיין ברודער זאל חתונה האבן מיט די אלמנה",{b:["יבום – דער ברודער נעמט זי","חליצה – א צערעמאניע מיט א שוך וואס באפרייט איר"]},"די מסכתא לערנט אלע דינים!"]}};
+const YMETA={en:{kW:"married",kR:"how she is related to Shimon",kC:"parent → child",kG:"green frame = Levi's family (Levi, his widow, the tzara)",kD:"light ✕ = passed away · dashed = died / divorced before",viewF:"📋 Full – every case",viewS:"⚡ Short summary",bFull:"Full",bShort:"Summary",title:"Mishnayos Yevamos",sub:"Every mishna as a flowchart, for kids · 16 perakim · 123 mishnayos",itTitle:"What is Yevamos about?",intro:["A man passes away with no children","The Torah says (Devarim 25): his brother should marry the widow",{b:["YIBUM – the brother marries her","CHALITZA – a ceremony with a shoe that frees her"]},"This masechta teaches all the rules!"]},he:{kW:"נשואים",kR:"איך היא קרובה לשמעון",kC:"הורה → ילד",kG:"מסגרת ירוקה = משפחת לוי (לוי, אלמנתו והצרה)",kD:"✕ בהיר = נפטר · מקווקו = מת / התגרש קודם",viewF:"📋 מלא – כל המקרים",viewS:"⚡ סיכום קצר",bFull:"מלא",bShort:"סיכום",title:"משניות יבמות",sub:"כל משנה בתרשים זרימה, לילדים · ט״ז פרקים · קכ״ג משניות",itTitle:"במה עוסקת מסכת יבמות?",intro:["אדם נפטר בלי ילדים","התורה אומרת (דברים כה): אחיו ישא את האלמנה",{b:["יבום – האח נושא אותה","חליצה – טקס עם נעל שמשחרר אותה"]},"המסכת מלמדת את כל הדינים!"]},yi:{kW:"חתונה",kR:"ווי זי איז א קרובה פון שמעון",kC:"עלטערן → קינד",kG:"גרינע ראם = לוי׳ס משפחה (לוי, זיין אלמנה, די צרה)",kD:"לייכטער ✕ = נפטר געווארן · געשטריכלט = געשטארבן / געגט פריער",viewF:"📋 פולשטענדיג – אלע פאלן",viewS:"⚡ קורצע סיכום",bFull:"פולשטענדיג",bShort:"סיכום",title:"משניות יבמות",sub:"יעדע משנה אלס א פלאו-טשארט, פאר קינדער · ט״ז פרקים · קכ״ג משניות",itTitle:"וועגן וואס רעדט מסכת יבמות?",intro:["א מאן ווערט נפטר אן קינדער","די תורה זאגט (דברים כה): זיין ברודער זאל חתונה האבן מיט די אלמנה",{b:["יבום – דער ברודער נעמט זי","חליצה – א צערעמאניע מיט א שוך וואס באפרייט איר"]},"די מסכתא לערנט אלע דינים!"]}};
 window.MAS=window.MAS||{};
 MAS.yevamos={key:"yevamos",D:window.D,F:window.F||[],PEREK:YPEREK,meta:YMETA,sef:"Mishnah_Yevamot",name:["Yevamos","יבמות","יבמות"]};
 const ORDER=["yevamos","sukkah","eruvin"];
@@ -1184,8 +1282,10 @@ let full=true;let mode="flow";
 let mas=params.get("m")||(()=>{try{return localStorage.getItem("yev-mas")}catch(e){return null}})()||"yevamos";
 if(!MAS[mas])mas="yevamos";
 const M=()=>MAS[mas];
+Object.defineProperty(window,'lang',{get:()=>lang,configurable:true});Object.defineProperty(window,'mas',{get:()=>mas,configurable:true});
 const FMS={};const FMx=()=>FMS[mas]||(FMS[mas]=(()=>{const o={};(M().F||[]).forEach(f=>o[f.c+"-"+f.m]=f);return o})());
 const V=x=>(full&&FMx()[x.c+"-"+x.m])?FMx()[x.c+"-"+x.m][lang]:x[lang];
+window.V=V;
 const isFull=x=>full&&!!FMx()[x.c+"-"+x.m];
 const hasF=()=>(M().F||[]).length>0;
 const $=s=>document.querySelector(s);
@@ -1269,6 +1369,29 @@ function showTip(el){
   tp.style.left=x+"px";tp.style.top=(r.bottom+window.scrollY+6)+"px";
 }
 
+function renderSide(){
+  const t=Object.assign({},T[lang],M().meta[lang]);
+  $("#sideTitle").textContent=({en:"📖 Directory",he:"📖 תוכן העניינים",yi:"📖 אינהאלט"})[lang];
+  const nm={yevamos:["Yevamos","יבמות","יבמות"],sukkah:["Sukkah","סוכה","סוכה"],eruvin:["Eruvin","עירובין","עירובין"]};
+  const soon=({en:"coming soon",he:"בקרוב",yi:"באלד"})[lang];
+  let h="";
+  ORDER.forEach(k=>{
+    const ok=!!MAS[k];
+    h+='<div class="sm"><button class="mh'+(k===mas?" cur":"")+'" data-smas="'+k+'"'+(ok?"":" disabled")+'>'+(lang==="en"?"Mishnayos ":"משניות ")+nm[k][LI()]+(ok?"":' <span class="soon">('+soon+')</span>')+'</button>';
+    if(ok&&k===mas){
+      const MM=MAS[k];
+      for(let c=1;c<MM.PEREK.length;c++){
+        const ms=MM.D.filter(x=>x.c===c);
+        h+='<details class="sp"'+(c===curPerek?" open":"")+'><summary>'+t.perek+" "+(lang==="en"?c:HEB(c))+" – "+MM.PEREK[c][lang==="en"?0:1]+(window.KIDS&&KIDS.kid()?' <small class="pc">'+KIDS.countPerek(c)+"/"+ms.length+' ✓</small>':'')+'</summary>'+
+          ms.map(x=>'<a href="#m'+c+'-'+x.m+'" data-go="'+c+'-'+x.m+'"><span class="dn bg'+x.l+'">'+numLabel(c,x.m)+'</span><span>'+esc(V(x).t)+'</span>'+(window.KIDS&&KIDS.isDone(c,x.m)?'<b class="tick">✓</b>':'')+'</a>').join("")+'</details>';
+      }
+    }
+    h+='</div>';
+  });
+  $("#sidelist").innerHTML=h;
+}
+let curPerek=1;
+
 function render(){
   const t=Object.assign({},T[lang],M().meta[lang]);
   $("#masbar").innerHTML=ORDER.filter(k=>MAS[k]).map(k=>'<button data-mas="'+k+'" class="'+(k===mas?"on":"")+'">'+(lang==="en"?"Mishnayos ":"משניות ")+MAS[k].name[LI()]+'</button>').join("");
@@ -1280,19 +1403,14 @@ function render(){
   $("#i-title").textContent=t.itTitle;$("#i-flow").innerHTML=flowHTML(t.intro);
   $("#legend").innerHTML=[1,2,3,4].map(l=>'<span class="chip l'+l+'">'+EMO[l]+" "+t.levels[l-1]+'</span>').join("");
   $("#keyrow").style.display=t.kW?"":"none";
-  if(t.kW)$("#keyrow").innerHTML=[["#d6336c",t.kW],["#dc2626",t.kR],["#374151",t.kC]].map(k=>'<span><i style="border-color:'+k[0]+'"></i>'+k[1]+'</span>').join("")+'<span>'+t.kD+'</span>';
+  if(t.kW)$("#keyrow").innerHTML=[["#d6336c",t.kW],["#dc2626",t.kR],["#374151",t.kC]].map(k=>'<span><i style="border-color:'+k[0]+'"></i>'+k[1]+'</span>').join("")+'<span><i style="border-color:#2e9e5b;border-top-width:3px"></i>'+t.kG+'</span><span>'+t.kD+'</span>';
   $("#q").placeholder=t.search;$("#printBtn").textContent=t.print;
   $("#filters").innerHTML='<span class="chip" style="border-color:#1d4e89;color:#1d4e89" data-l="0">'+t.all+'</span>'+[1,2,3,4].map(l=>'<span class="chip l'+l+(levelOn[l]?"":" off")+'" data-l="'+l+'">'+EMO[l]+" "+t.levels[l-1]+'</span>').join("");
   $("#view").innerHTML=(hasF()?'<button data-v="1" class="'+(mode==="flow"&&full?"on":"")+'">'+t.viewF+'</button><button data-v="0" class="'+(mode==="flow"&&!full?"on":"")+'">'+t.viewS+'</button>':'')+(TX()?'<button data-v="daf" class="'+(mode==="daf"?"on":"")+'">'+t.vDaf+'</button>':'');
-  $("#dir-sum").textContent=t.dir;
-  let dg="";
-  for(let c=1;c<M().PEREK.length;c++){
-    const ms=M().D.filter(x=>x.c===c);
-    dg+='<div class="dirp"><a class="pn" href="#p'+c+'">'+t.perek+" "+(lang==="en"?c:HEB(c))+" – "+M().PEREK[c][lang==="en"?0:1]+'</a><div class="ms">'+
-      ms.map(x=>'<a class="bg'+x.l+'" href="#m'+c+'-'+x.m+'" title="'+esc(V(x).t)+'">'+(lang==="en"?x.m:HEB(x.m))+'</a>').join("")+'</div></div>';
-  }
-  $("#dirgrid").innerHTML=dg;
+
   $("#foot").textContent=t.foot;
+  renderSide();
+  if(window.KIDS)$("#kidbar").innerHTML=KIDS.chip();
   renderMain();
 }
 
@@ -1310,7 +1428,7 @@ function renderMain(){
       h+='<section class="perek" id="p'+cur+'"><div class="perek-h"><div><h2>'+t.perek+" "+(lang==="en"?cur:HEB(cur))+" – "+(lang==="en"?M().PEREK[cur][0]:M().PEREK[cur][1])+'</h2>'+(lang==="en"?'<div class="pheb">'+M().PEREK[cur][1]+'</div>':'')+'</div></div>';
     }
     const d=V(x);
-    h+='<article class="card l'+x.l+'" id="m'+x.c+'-'+x.m+'"><div class="ctop"><span class="num">'+numLabel(x.c,x.m)+'</span><span class="ctitle">'+esc(d.t)+'</span><span class="chip l'+x.l+'">'+EMO[x.l]+" "+t.levels[x.l-1]+'</span>'+(hasF()?'<span class="badge">'+(isFull(x)?t.bFull:t.bShort)+'</span>':'')+'<button class="speak" data-k="'+x.c+'-'+x.m+'">'+t.read+'</button><a class="src noprint" target="_blank" rel="noopener" href="https://www.sefaria.org/'+M().sef+'.'+x.c+'.'+x.m+'?lang=he">'+t.src+'</a></div>'+(mtext(x.c,x.m)?'<div class="mtext"><span class="lbl">'+t.mt+'</span>'+wordsHTML(mtext(x.c,x.m),x.c,x.m)+'</div>':'')+'<div class="flow">'+flowHTML(d.s)+'</div></article>';
+    h+='<article class="card l'+x.l+(window.KIDS&&KIDS.isDone(x.c,x.m)?' isdone':'')+'" id="m'+x.c+'-'+x.m+'"><div class="ctop"><span class="num">'+numLabel(x.c,x.m)+'</span><span class="ctitle">'+esc(d.t)+'</span><span class="chip l'+x.l+'">'+EMO[x.l]+" "+t.levels[x.l-1]+'</span>'+(hasF()?'<span class="badge">'+(isFull(x)?t.bFull:t.bShort)+'</span>':'')+'<button class="speak'+(window.REC&&REC.has(x.c,x.m)?' mine':'')+'" data-k="'+x.c+'-'+x.m+'">'+t.read+'</button>'+(window.REC?REC.bar(x.c,x.m):'')+'<a class="src noprint" target="_blank" rel="noopener" href="https://www.sefaria.org/'+M().sef+'.'+x.c+'.'+x.m+'?lang=he">'+t.src+'</a></div>'+(window.KIDS?KIDS.cardBar(x.c,x.m):'')+(mtext(x.c,x.m)?'<div class="mtext"><span class="lbl">'+t.mt+'</span>'+wordsHTML(mtext(x.c,x.m),x.c,x.m)+'</div>':'')+'<div class="flow">'+flowHTML(d.s)+'</div></article>';
   });
   h+="</section>";
   $("#main").innerHTML=h;
@@ -1326,14 +1444,14 @@ let TTS=null,TTSP=null;
 try{if(window.claude&&window.claude.use){TTSP=window.claude.use("tts").then(t=>{TTS=t;if(t)t.onState(({state})=>{if(state==="idle"&&speaking&&speaking.dataset.eng==="claude")resetBtns()});return t}).catch(()=>null)}}catch(e){}
 function resetBtns(){document.querySelectorAll(".speak.on,.speakP.on").forEach(b=>{b.classList.remove("on");b.textContent=T[lang].read;delete b.dataset.eng});speaking=null;if(keepAlive){clearInterval(keepAlive);keepAlive=null}}
 let keepAlive=null;
-function stopSpeak(){try{if(TTS)TTS.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}resetBtns()}
+function stopSpeak(){try{if(window.REC)REC.stop()}catch(e){}try{if(TTS)TTS.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}resetBtns()}
 function pieces(t,max){const out=[];let cur="";for(const part of t.split(/(?<=[.!?:;,])\s+/)){if((cur+" "+part).length>max&&cur){out.push(cur);cur=part}else cur=cur?cur+" "+part:part}if(cur)out.push(cur);return out}
 function noVoice(btn){btn.textContent=({en:"🔇 No voice on this device",he:"🔇 אין קול במכשיר זה",yi:"🔇 קיין קול אויף דעם מכשיר"})[lang];btn.classList.remove("on");speaking=null;setTimeout(()=>{if(!btn.classList.contains("on"))btn.textContent=T[lang].read},3500)}
 function browserSay(texts,btn){
   if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){noVoice(btn);return}
   const want=lang==="en"?"en":"he";
   const vs=speechSynthesis.getVoices();
-  const v=vs.find(x=>(x.lang||"").toLowerCase().startsWith(lang==="yi"?"yi":want))||vs.find(x=>(x.lang||"").toLowerCase().startsWith(want))||vs.find(x=>want==="he"&&/^iw/i.test(x.lang||""))||null;
+  const v=vs.find(x=>(x.lang||"").toLowerCase().startsWith(want))||vs.find(x=>want==="he"&&/^iw/i.test(x.lang||""))||null;
   if(vs.length&&!v){noVoice(btn);return}
   btn.dataset.eng="browser";
   const parts=[];texts.forEach(t=>pieces(t,180).forEach(x=>parts.push(x)));
@@ -1352,7 +1470,7 @@ function browserSay(texts,btn){
 }
 function claudeSay(t,texts,btn){
   btn.dataset.eng="claude";
-  const language=lang==="en"?"en":lang==="he"?"he":"yi";
+  const language=lang==="en"?"en":"he";
   const lines=[];texts.forEach(x=>pieces(x,1800).forEach(c=>lines.push({text:c,language})));
   t.speak(lines).catch(err=>{
     if(speaking!==btn)return;
@@ -1378,7 +1496,11 @@ function mishnaSpeech(x){return speechScript(V(x),lang,DG,LI())}
 
 document.addEventListener("click",e=>{
   const wd=e.target.closest(".w");if(wd){showTip(wd);return}
-  const go=e.target.closest("[data-go]");if(go){const [c,m]=go.dataset.go.split("-");hideTip();mode="flow";$("#q").value="";render();setTimeout(()=>{const el=document.getElementById("m"+c+"-"+m);if(el)el.scrollIntoView()},30);return}
+  if(e.target.closest("#menuBtn")){document.body.classList.add("side-open");return}
+  if(e.target.closest("#sideClose")||e.target.closest("#scrim")){document.body.classList.remove("side-open");return}
+  const sm=e.target.closest("[data-smas]");if(sm){if(sm.dataset.smas!==mas){stopSpeak();mas=sm.dataset.smas;$("#q").value="";levelOn=[0,1,1,1,1];render();window.scrollTo(0,0)}return}
+  const go=e.target.closest("[data-go]");if(go){e.preventDefault();document.body.classList.remove("side-open");curPerek=+go.dataset.go.split("-")[0];const [c,m]=go.dataset.go.split("-");hideTip();mode="flow";$("#q").value="";render();setTimeout(()=>{const el=document.getElementById("m"+c+"-"+m);if(el)el.scrollIntoView()},30);return}
+  if(e.target.closest("#kmodal")||e.target.closest("[data-quiz]")||e.target.closest("[data-done]")||e.target.closest("[data-kid-open]"))return;
   if(e.target.closest("[data-x]")||!e.target.closest("#tip"))hideTip();
   const lb=e.target.closest("#langbar button");
   if(lb){stopSpeak();lang=lb.dataset.lang;try{localStorage.setItem("yev-lang",lang)}catch(_){}render();return}
@@ -1389,7 +1511,9 @@ document.addEventListener("click",e=>{
   const vb=e.target.closest("#view button");
   if(vb){hideTip();if(vb.dataset.v==="daf")mode="daf";else{mode="flow";full=vb.dataset.v==="1"}render();return}
   const sp=e.target.closest(".speak");
-  if(sp){const [c,m]=sp.dataset.k.split("-").map(Number);say([mishnaSpeech(M().D.find(x=>x.c===c&&x.m===m))],sp);return}
+  if(sp){const [c,m]=sp.dataset.k.split("-").map(Number);
+    if(window.REC&&REC.has(c,m)){if(speaking===sp){stopSpeak();return}stopSpeak();speaking=sp;sp.classList.add("on");sp.textContent=T[lang].stop;REC.play(c,m,sp,resetBtns);return}
+    say([mishnaSpeech(M().D.find(x=>x.c===c&&x.m===m))],sp);return}
   const spp=e.target.closest(".speakP");
   if(spp){const c=+spp.dataset.c;say(M().D.filter(x=>x.c===c&&levelOn[x.l]).map(mishnaSpeech),spp);return}
   const a=e.target.closest(".dirp a");
@@ -1400,8 +1524,200 @@ document.addEventListener("mouseover",e=>{const wd=e.target.closest(".w");if(wd&
 $("#printBtn").addEventListener("click",()=>{stopSpeak();window.print()});
 try{if("speechSynthesis" in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}}catch(e){}
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude\.ai|claudeusercontent/.test(location.host))navigator.serviceWorker.register("sw.js")}catch(e){}
+window.onKidChange=()=>{const v=window.KIDS&&KIDS.viewForKid();if(v&&mode!=="daf")full=(v==="full");render()};
 render();
 if(location.hash)setTimeout(()=>{const el=document.querySelector(location.hash);if(el)el.scrollIntoView()},50);
+</script>
+<script>
+// Children profiles, progress, check-offs and quizzes (saved on this device)
+(function(){
+const KEY="mish-kids-v1";
+const LV={
+ easy:{n:[ "Easy","קל","גרינג"],q:3,opts:3,view:"short",
+   d:["Short summary of each mishna. Quiz: 3 questions, 3 choices each, mostly 'what is the ruling?'. Good for about ages 7–9.",
+      "סיכום קצר לכל משנה. בוחן: 3 שאלות, 3 תשובות לבחירה, בעיקר ״מה הדין?״. מתאים בערך לגיל 7–9.",
+      "א קורצע סיכום פון יעדע משנה. פארהער: 3 שאלות, 3 תשובות, מערסטנס ״וואס איז דער דין?״. פאסיג בערך פאר 7–9 יאר."]},
+ medium:{n:["Medium","בינוני","מיטל"],q:5,opts:3,view:"full",
+   d:["Full flowchart with every case. Quiz: 5 questions, 3 choices – rulings and which step belongs to this mishna. About ages 9–11.",
+      "תרשים מלא עם כל המקרים. בוחן: 5 שאלות, 3 תשובות – דינים, ואיזה שלב שייך למשנה. בערך גיל 9–11.",
+      "פולער טשארט מיט אלע פאלן. פארהער: 5 שאלות, 3 תשובות – דינים, און וועלכער שריט געהערט צו דער משנה. בערך 9–11 יאר."]},
+ hard:{n:["Hard","קשה","שווער"],q:8,opts:4,view:"full",
+   d:["Full flowchart plus the mishna text. Quiz: 8 questions, 4 choices – rulings, who says what (Beis Shammai / Beis Hillel / Tannaim) and the lists. Ages 11+.",
+      "תרשים מלא וגם לשון המשנה. בוחן: 8 שאלות, 4 תשובות – דינים, מי אומר מה (ב״ש / ב״ה / תנאים) והרשימות. גיל 11 ומעלה.",
+      "פולער טשארט מיט די משנה. פארהער: 8 שאלות, 4 תשובות – דינים, ווער זאגט וואס (ב״ש / ב״ה / תנאים) און די רשימות. 11 יאר און העכער."]}
+};
+const TX={
+ en:{who:"Who is learning today?",add:"➕ Add a child",name:"Name",age:"Age",level:"Level",qs:"Quiz questions",save:"Save",cancel:"Cancel",start:"Start learning",edit:"✏️",del:"Remove",guest:"Continue without a name",done:"finished",ofT:"of",understood:"Finished & understood",quiz:"🧠 Quiz",switchK:"Change",q:"Question",next:"Next ➜",finish:"Finish",right:"Right! ✓",wrong:"Not quite – the answer is:",score:"Score",again:"Try again",close:"Close",markIt:"Great job! Marked as finished ✓",ruling:"What is the ruling (the end result)?",belongs:"Which of these is part of THIS mishna?",says:"What does {X} say?",inList:"Which of these is in this mishna's list?",title:"What is this mishna about?",best:"best",saved:"Saved on this device",progress:"Progress",ageHint:"The level is picked from the age – you can change it."},
+ he:{who:"מי לומד היום?",add:"➕ הוסף ילד",name:"שם",age:"גיל",level:"רמה",qs:"שאלות בבוחן",save:"שמור",cancel:"ביטול",start:"להתחיל ללמוד",edit:"✏️",del:"הסר",guest:"להמשיך בלי שם",done:"סיים",ofT:"מתוך",understood:"סיימתי והבנתי",quiz:"🧠 בוחן",switchK:"החלף",q:"שאלה",next:"הבא ➜",finish:"סיום",right:"נכון! ✓",wrong:"לא בדיוק – התשובה:",score:"ציון",again:"נסה שוב",close:"סגור",markIt:"כל הכבוד! סומן כנלמד ✓",ruling:"מה הדין (התוצאה)?",belongs:"איזה מאלה שייך למשנה הזאת?",says:"מה אומר {X}?",inList:"מה מאלה נמצא ברשימה של המשנה?",title:"במה עוסקת המשנה?",best:"הכי טוב",saved:"נשמר במכשיר הזה",progress:"התקדמות",ageHint:"הרמה נבחרת לפי הגיל – אפשר לשנות."},
+ yi:{who:"ווער לערנט היינט?",add:"➕ צולייגן א קינד",name:"נאמען",age:"עלטער",level:"שטאפל",qs:"שאלות אין פארהער",save:"אפהיטן",cancel:"צוריק",start:"אנהייבן לערנען",edit:"✏️",del:"אראפנעמען",guest:"ווייטער אן א נאמען",done:"פארטיג",ofT:"פון",understood:"געלערנט און פארשטאנען",quiz:"🧠 פארהער",switchK:"טוישן",q:"שאלה",next:"ווייטער ➜",finish:"ענדיגן",right:"ריכטיג! ✓",wrong:"נישט גאנץ – דער תירוץ:",score:"מארק",again:"נאכאמאל",close:"צומאכן",markIt:"יישר כח! אנגעצייכנט אלס געלערנט ✓",ruling:"וואס איז דער דין (דער סוף)?",belongs:"וועלכעס פון די געהערט צו דער משנה?",says:"וואס זאגט {X}?",inList:"וועלכעס פון די איז אין דער רשימה פון דער משנה?",title:"וועגן וואס רעדט די משנה?",best:"בעסטע",saved:"אפגעהיטן אויף דעם מכשיר",progress:"פארשריט",ageHint:"דער שטאפל ווערט אויסגעקליבן לויט דעם עלטער – מען קען טוישן."}
+};
+let ST={kids:[],active:null};
+try{ST=JSON.parse(localStorage.getItem(KEY))||ST}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+const tx=()=>TX[window.lang||"yi"];
+const LIx=()=>({en:0,he:1,yi:2})[window.lang||"yi"];
+const kid=()=>ST.kids.find(k=>k.id===ST.active)||null;
+const keyOf=(c,m)=>window.mas+":"+c+":"+m;
+const lvlForAge=a=>a<=8?"easy":a<=10?"medium":"hard";
+const E=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+window.KIDS={
+ kid,
+ isDone:(c,m)=>{const k=kid();return !!(k&&k.done&&k.done[keyOf(c,m)])},
+ score:(c,m)=>{const k=kid();return k&&k.scores?k.scores[keyOf(c,m)]:null},
+ viewForKid:()=>{const k=kid();return k?LV[k.level].view:null},
+ showText:()=>{const k=kid();return !k||k.level!=="easy"},
+ toggleDone:(c,m)=>{const k=kid();if(!k)return openPicker();k.done=k.done||{};const kk=keyOf(c,m);if(k.done[kk])delete k.done[kk];else k.done[kk]=Date.now();save()},
+ count:()=>{const k=kid();if(!k||!k.done)return 0;return Object.keys(k.done).filter(x=>x.startsWith(window.mas+":")).length},
+ countPerek:c=>{const k=kid();if(!k||!k.done)return 0;return Object.keys(k.done).filter(x=>x.startsWith(window.mas+":"+c+":")).length},
+ chip:()=>{const k=kid(),t=tx();if(!k)return '<button class="kidchip" data-kid-open="1">👤 '+t.who+'</button>';
+   const tot=(MAS[window.mas]||{D:[]}).D.length,n=KIDS.count();
+   return '<button class="kidchip" data-kid-open="1">👤 '+E(k.name)+' · '+LV[k.level].n[LIx()]+' · '+n+"/"+tot+' ✓ <u>'+t.switchK+'</u></button>'},
+ cardBar:(c,m)=>{const t=tx(),d=KIDS.isDone(c,m),s=KIDS.score(c,m);
+   return '<div class="kbar"><label class="kchk'+(d?" on":"")+'"><input type="checkbox" data-done="'+c+'-'+m+'"'+(d?" checked":"")+'> '+t.understood+'</label><button class="kquiz" data-quiz="'+c+'-'+m+'">'+t.quiz+'</button>'+(s?'<span class="kscore">'+t.best+': '+s.best+'%</span>':'')+'</div>'},
+ openPicker
+};
+function modal(html){let m=document.getElementById("kmodal");if(!m){m=document.createElement("div");m.id="kmodal";document.body.appendChild(m)}m.innerHTML='<div class="kbox">'+html+'</div>';m.style.display="flex";return m}
+function closeModal(){const m=document.getElementById("kmodal");if(m)m.style.display="none"}
+function openPicker(){
+ const t=tx(),li=LIx();
+ const tot=(MAS[window.mas]||{D:[]}).D.length;
+ let h='<h2>'+t.who+'</h2><div class="klist">';
+ ST.kids.forEach(k=>{const n=k.done?Object.keys(k.done).filter(x=>x.startsWith(window.mas+":")).length:0;
+   h+='<div class="kcard'+(k.id===ST.active?" cur":"")+'"><button class="kpick" data-pick="'+k.id+'"><b>'+E(k.name)+'</b><span>'+t.age+' '+E(k.age)+' · '+LV[k.level].n[li]+'</span><span class="kprog"><i style="width:'+Math.round(n/Math.max(1,tot)*100)+'%"></i></span><span>'+n+' '+t.ofT+' '+tot+' ✓</span></button><button class="kedit" data-edit="'+k.id+'">'+t.edit+'</button></div>'});
+ h+='</div><button class="kbtn" data-addkid="1">'+t.add+'</button>';
+ if(!ST.kids.length||ST.active)h+='<button class="klink" data-kclose="1">'+(ST.active?t.close:t.guest)+'</button>';
+ h+='<p class="khint">🔒 '+t.saved+'</p>';
+ modal(h);
+}
+function openForm(id){
+ const t=tx(),li=LIx(),k=ST.kids.find(x=>x.id===id)||{name:"",age:9,level:"medium",qcount:5};
+ let h='<h2>'+(id?E(k.name):t.add)+'</h2><form id="kform"><label>'+t.name+'<input name="name" required maxlength="30" value="'+E(k.name)+'"></label>'+
+  '<label>'+t.age+'<input name="age" type="number" min="4" max="99" value="'+E(k.age)+'"></label><p class="khint">'+t.ageHint+'</p><fieldset><legend>'+t.level+'</legend>';
+ for(const L of ["easy","medium","hard"])h+='<label class="klev"><input type="radio" name="level" value="'+L+'"'+(k.level===L?" checked":"")+'> <b>'+LV[L].n[li]+'</b><small>'+LV[L].d[li]+'</small></label>';
+ h+='</fieldset><label>'+t.qs+': <b id="qv">'+k.qcount+'</b><input name="qcount" type="range" min="3" max="12" value="'+k.qcount+'"></label>'+
+  '<div class="krow"><button class="kbtn" type="submit">'+t.save+'</button><button class="klink" type="button" data-kback="1">'+t.cancel+'</button>'+(id?'<button class="klink kdel" type="button" data-del="'+id+'">'+t.del+'</button>':'')+'</div></form>';
+ const m=modal(h),f=m.querySelector("#kform");
+ f.age.addEventListener("input",()=>{const L=lvlForAge(+f.age.value||9);f.querySelector('input[value="'+L+'"]').checked=true;f.qcount.value=LV[L].q;m.querySelector("#qv").textContent=LV[L].q});
+ f.level.forEach?0:0;
+ m.querySelectorAll('input[name=level]').forEach(r=>r.addEventListener("change",()=>{f.qcount.value=LV[r.value].q;m.querySelector("#qv").textContent=LV[r.value].q}));
+ f.qcount.addEventListener("input",()=>m.querySelector("#qv").textContent=f.qcount.value);
+ f.addEventListener("submit",e=>{e.preventDefault();const v={name:f.name.value.trim()||"?",age:+f.age.value||9,level:(m.querySelector('input[name=level]:checked')||{}).value||"medium",qcount:+f.qcount.value||5};
+   if(id)Object.assign(ST.kids.find(x=>x.id===id),v);else{const nk=Object.assign({id:"k"+Date.now(),done:{},scores:{}},v);ST.kids.push(nk);ST.active=nk.id}
+   save();closeModal();window.onKidChange&&window.onKidChange()});
+}
+// ---------- quiz ----------
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const SPK=/^(Beis |Chachamim|Tanna Kamma|Rabbanan|R' |Rabbi|בית שמאי|בית הלל|חכמים|תנא קמא|רבנן|ר׳ |רבי|רבן)/;
+const plain=s=>typeof s==="string"&&!/^(Case|Disagreement|מקרה|מחלוקת|פאל)/.test(s);
+const LABEL=/^(Result|Lesson|The rule|Basic rule|Exception|So in short|תוצאה|המסר|הכלל|אבל|רעזולטאט|דער לימוד|דער כלל|אבער|בקיצור)\s*:\s*/i;
+const unlab=s=>String(s).replace(LABEL,"").replace(/^./,c=>c.toUpperCase());
+function buildQuiz(c,m,level,n){
+ const t=tx(),V=window.V,MM=MAS[window.mas],all=MM.D.filter(x=>!(x.c===c&&x.m===m)),me=MM.D.find(x=>x.c===c&&x.m===m);
+ const d=V(me),O=LV[level].opts,out=[];
+ const others=shuffle(all.filter(x=>Math.abs(x.c-c)<=1).concat(shuffle(all).slice(0,10)));
+ const lastOf=x=>{const s=V(x).s;for(let i=s.length-1;i>=0;i--)if(plain(s[i]))return s[i];return null};
+ const myLast=lastOf(me);
+ const mk=(q,ans,pool)=>{ans=unlab(ans);pool=pool.filter(Boolean).map(unlab);const ds=[...new Set(pool.filter(p=>p&&p!==ans))].slice(0,O-1);if(ds.length<O-1)return null;return{q,ans,opts:shuffle([ans,...ds])}};
+ // 1. ruling
+ if(myLast){const q=mk(t.ruling,myLast,others.map(lastOf));if(q)out.push(q)}
+ // 2. title
+ {const q=mk(t.title,d.t,others.map(x=>V(x).t));if(q)out.push(q)}
+ // 3. which step belongs (several)
+ const mySteps=shuffle(d.s.filter(s=>plain(s)&&s!==myLast&&s.length<140));
+ const otherSteps=shuffle(others.flatMap(x=>V(x).s.filter(s=>plain(s)&&s.length<140)));
+ mySteps.slice(0,4).forEach((s,i)=>{const q=mk(t.belongs,s,otherSteps.slice(i*4,i*4+6));if(q)out.push(q)});
+ // 4. who says what (medium/hard)
+ if(level!=="easy")d.s.forEach(st=>{if(st&&st.b&&st.b.every(x=>SPK.test(x))){st.b.forEach((x,i)=>{const [who,...rest]=x.split(":");const said=rest.join(":").trim();const other=st.b[1-i]?st.b[1-i].split(":").slice(1).join(":").trim():null;
+   const pool=[other,...shuffle(otherSteps).slice(0,5)];const q=mk(t.says.replace("{X}",who.trim()),said,pool);if(q)out.push(q)})}});
+ // 5. lists (hard)
+ if(level==="hard"){const L=[];d.s.forEach(st=>{if(st&&st.li)L.push(...st.li);if(st&&st.grid)L.push(...st.grid.map(id=>DG[id].t[LIx()].replace(/^\d+\.\s*/,"")))});
+   const OL=others.flatMap(x=>V(x).s.flatMap(st=>st&&st.li?st.li:[]));
+   shuffle(L).slice(0,3).forEach(a=>{const q=mk(t.inList,a,shuffle(OL));if(q)out.push(q)})}
+ // order: easy → rulings/titles first
+ const head=out.slice(0,2),rest=shuffle(out.slice(2));
+ return head.concat(rest).slice(0,n);
+}
+function runQuiz(c,m){
+ const k=kid();const level=k?k.level:"medium",n=k?k.qcount:5;
+ const qs=buildQuiz(c,m,level,n),t=tx();let i=0,right=0;
+ const show=()=>{
+  if(i>=qs.length){const pct=Math.round(right/Math.max(1,qs.length)*100);
+   if(k){k.scores=k.scores||{};const kk=keyOf(c,m),old=k.scores[kk];k.scores[kk]={best:Math.max(pct,old?old.best:0),last:pct,date:Date.now()};if(pct>=80){k.done=k.done||{};k.done[kk]=k.done[kk]||Date.now()}save()}
+   modal('<h2>'+t.score+': '+right+' / '+qs.length+' ('+pct+'%)</h2><div class="kstars">'+"⭐".repeat(Math.max(1,Math.round(pct/20)))+'</div>'+(pct>=80&&k?'<p class="kgood">'+t.markIt+'</p>':'')+'<div class="krow"><button class="kbtn" data-requiz="'+c+'-'+m+'">'+t.again+'</button><button class="klink" data-kclose="1">'+t.close+'</button></div>');
+   window.onKidChange&&window.onKidChange();return}
+  const Q=qs[i];
+  const m2=modal('<div class="kqh">'+t.q+' '+(i+1)+' / '+qs.length+'</div><h3>'+E(Q.q)+'</h3><div class="kopts">'+Q.opts.map((o,j)=>'<button class="kopt" data-o="'+j+'">'+E(o)+'</button>').join("")+'</div><div class="kfb"></div>');
+  m2.querySelectorAll(".kopt").forEach(b=>b.addEventListener("click",()=>{
+   if(m2.querySelector(".kopt.ok,.kopt.no"))return;
+   const ok=Q.opts[+b.dataset.o]===Q.ans;if(ok)right++;
+   b.classList.add(ok?"ok":"no");if(!ok)m2.querySelectorAll(".kopt").forEach(x=>{if(Q.opts[+x.dataset.o]===Q.ans)x.classList.add("ok")});
+   m2.querySelector(".kfb").innerHTML='<p>'+(ok?t.right:t.wrong+' <b>'+E(Q.ans)+'</b>')+'</p><button class="kbtn">'+(i+1<qs.length?t.next:t.finish)+'</button>';
+   m2.querySelector(".kfb .kbtn").addEventListener("click",()=>{i++;show()});
+  }));
+ };
+ show();
+}
+document.addEventListener("click",e=>{
+ const g=x=>e.target.closest(x);
+ if(g("[data-kid-open]")){e.stopPropagation();openPicker();return}
+ const pk=g("[data-pick]");if(pk){ST.active=pk.dataset.pick;save();closeModal();window.onKidChange&&window.onKidChange();return}
+ const ed=g("[data-edit]");if(ed){openForm(ed.dataset.edit);return}
+ if(g("[data-addkid]")){openForm(null);return}
+ if(g("[data-kback]")){openPicker();return}
+ const dl=g("[data-del]");if(dl){ST.kids=ST.kids.filter(k=>k.id!==dl.dataset.del);if(ST.active===dl.dataset.del)ST.active=ST.kids[0]?ST.kids[0].id:null;save();openPicker();window.onKidChange&&window.onKidChange();return}
+ if(g("[data-kclose]")){closeModal();if(!ST.active)ST.active="";save();return}
+ const qz=g("[data-quiz]")||g("[data-requiz]");if(qz){const [c,m]=(qz.dataset.quiz||qz.dataset.requiz).split("-").map(Number);runQuiz(c,m);return}
+ if(e.target.id==="kmodal"){closeModal()}
+});
+document.addEventListener("change",e=>{const d=e.target.closest("[data-done]");if(d){const [c,m]=d.dataset.done.split("-").map(Number);KIDS.toggleDone(c,m);window.onKidChange&&window.onKidChange()}});
+// first visit: ask who is learning
+window.addEventListener("load",()=>{if(ST.active===null)setTimeout(openPicker,300)});
+})();
+
+</script>
+<script>
+// Record your own explanation per mishna (per language). Saved on this device in IndexedDB.
+(function(){
+const DB="mish-rec",ST="clips";
+let dbp=null;
+function db(){if(dbp)return dbp;dbp=new Promise((res,rej)=>{try{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(ST);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});return dbp}
+async function put(k,v){const d=await db();return new Promise((res,rej)=>{const t=d.transaction(ST,"readwrite");v===null?t.objectStore(ST).delete(k):t.objectStore(ST).put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+async function get(k){const d=await db();return new Promise((res)=>{const t=d.transaction(ST).objectStore(ST).get(k);t.onsuccess=()=>res(t.result||null);t.onerror=()=>res(null)})}
+async function keys(){const d=await db();return new Promise((res)=>{const t=d.transaction(ST).objectStore(ST).getAllKeys();t.onsuccess=()=>res(t.result||[]);t.onerror=()=>res([])})}
+const K=(c,m)=>window.mas+":"+c+":"+m+":"+window.lang;
+const has=new Set();
+const canRec=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)&&!/claude\.ai|claudeusercontent/.test(location.host);
+const TX={en:{rec:"🎙 Record",stop:"⏹ Stop recording",del:"🗑",mine:"🔊 My recording",hint:"Record your own explanation – it plays instead of the computer voice"},
+          he:{rec:"🎙 הקלט",stop:"⏹ עצור הקלטה",del:"🗑",mine:"🔊 ההקלטה שלי",hint:"הקליטו הסבר בקולכם – הוא יושמע במקום הקול הממוחשב"},
+          yi:{rec:"🎙 רעקארדירן",stop:"⏹ אפשטעלן",del:"🗑",mine:"🔊 מיין רעקארדירונג",hint:"רעקארדירט אייער אייגענע הסבר – עס וועט שפילן אנשטאט דעם קאמפיוטער קול"}};
+const tx=()=>TX[window.lang||"yi"];
+window.REC={
+ has:(c,m)=>has.has(K(c,m)),
+ bar:(c,m)=>{if(!canRec()&&!has.has(K(c,m)))return"";const t=tx(),h=has.has(K(c,m));
+   return '<span class="recbar">'+(canRec()?'<button class="recb" data-rec="'+c+'-'+m+'" title="'+t.hint+'">'+t.rec+'</button>':'')+(h?'<button class="recd" data-recdel="'+c+'-'+m+'">'+t.del+'</button>':'')+'</span>'},
+ play:async(c,m,btn,onEnd)=>{const b=await get(K(c,m));if(!b)return false;const a=new Audio(URL.createObjectURL(b));REC.cur=a;a.onended=onEnd;a.onerror=onEnd;try{await a.play()}catch(e){onEnd();return false}return true},
+ stop:()=>{if(REC.cur){try{REC.cur.pause()}catch(e){}REC.cur=null}},
+ cur:null
+};
+keys().then(ks=>{ks.forEach(k=>has.add(k));window.onKidChange&&window.onKidChange()}).catch(()=>{});
+let mr=null,chunks=[],recKey=null,recBtn=null;
+document.addEventListener("click",async e=>{
+ const r=e.target.closest("[data-rec]");
+ if(r){e.stopPropagation();
+  if(mr&&mr.state==="recording"){mr.stop();return}
+  try{
+   const s=await navigator.mediaDevices.getUserMedia({audio:true});
+   const [c,m]=r.dataset.rec.split("-").map(Number);recKey=K(c,m);recBtn=r;chunks=[];
+   mr=new MediaRecorder(s);mr.ondataavailable=ev=>{if(ev.data.size)chunks.push(ev.data)};
+   mr.onstop=async()=>{s.getTracks().forEach(t=>t.stop());const blob=new Blob(chunks,{type:mr.mimeType||"audio/webm"});await put(recKey,blob);has.add(recKey);mr=null;window.onKidChange&&window.onKidChange()};
+   mr.start();r.textContent=tx().stop;r.classList.add("on");
+  }catch(err){r.textContent="🎙 ✗";}
+  return}
+ const d=e.target.closest("[data-recdel]");
+ if(d){e.stopPropagation();const [c,m]=d.dataset.recdel.split("-").map(Number);await put(K(c,m),null);has.delete(K(c,m));window.onKidChange&&window.onKidChange()}
+},true);
+})();
+
 </script>
 </body>
 </html>
