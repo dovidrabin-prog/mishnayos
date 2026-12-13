@@ -314,6 +314,44 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
   .ctitle{font-size:15px}
   a{color:inherit;text-decoration:none}
 }
+@media print{
+@page{size:letter;margin:9mm 9mm 11mm}
+html,body{background:#fff!important}
+body{padding:0!important;margin:0!important;font-size:12px}
+header,.intro,.tools,#langbar,#masbar,#side,#scrim,#menuBtn,#foot,footer,#kidbar,#kmodal,.kbar,.speak,.recbar,.src,.badge,.noprint,#tip{display:none!important}
+#main{padding:0!important;margin:0!important;max-width:none!important}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none!important}
+.perek{break-before:auto!important;margin:0!important;padding:0!important}
+.perek-h{margin:4px 0 4px!important;padding:3px 8px!important;break-after:avoid;border-radius:6px!important}
+.perek-h h2{font-size:15px!important;margin:0!important}.pheb{font-size:11px!important}
+.card{margin:0 0 5px!important;padding:5px 7px 6px!important;border-width:1px!important;border-radius:7px!important;break-inside:auto!important;border-inline-start-width:4px!important}
+.ctop{gap:5px!important;margin:0 0 3px!important;break-after:avoid}
+.ctop .num{font-size:11px!important;padding:1px 6px!important}
+.ctitle{font-size:13.5px!important}
+.chip{font-size:9.5px!important;padding:0 6px!important}
+.mtext{font-size:14.5px!important;line-height:1.55!important;padding:4px 7px!important;margin:3px 0 4px!important;border-width:1px!important}
+.mtext .lbl{display:none!important}
+.flow{gap:0!important}
+.box,.tag{font-size:11.5px!important;line-height:1.35!important;padding:3px 8px!important;border-width:1px!important;margin:0!important;max-width:100%!important;break-inside:avoid}
+.arrow{height:8px!important;margin:1px auto!important}
+.arrow::after{border-width:4px!important}
+.branch{gap:5px!important}
+.box.list ol{columns:2;margin:2px 0!important;padding-inline-start:16px!important}
+figure.dg svg{max-height:2.4in!important;width:auto!important;max-width:100%!important;margin:auto!important}
+figure.dg{padding:3px!important;border-width:1px!important;break-inside:avoid;width:100%!important}
+figure.dg figcaption{font-size:11px!important;margin:0!important}
+.dgrid{grid-template-columns:1fr 1fr 1fr!important;gap:4px!important}
+.dgrid figure.dg.wide{grid-column:auto!important}
+.pics{grid-template-columns:repeat(4,1fr)!important;gap:4px!important}
+figure.pic{padding:2px 2px 4px!important;border-width:1px!important;border-radius:7px!important;break-inside:avoid}
+figure.pic figcaption{font-size:10px!important;line-height:1.25!important;margin-top:1px!important}
+.pv{font-size:9px!important;padding:0 6px!important;top:3px!important}
+.biur{padding:5px 8px!important;margin-top:3px!important;line-height:1.7!important;border-width:1px!important}
+.biur .bmw{font-size:14.5px!important}.biur .bmx{font-size:12px!important}
+.mk{font-size:1px;color:#fff;line-height:0;height:0;overflow:hidden;display:block}
+.w.kw{text-decoration:none!important;border:0!important}
+}
+.bookrow{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}.bookrow a{font-weight:700;font-size:14px;border:2px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--blue);text-decoration:none;background:#fff}
 </style>
 </head>
 <body>
@@ -346,6 +384,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
     <button class="btn ghost" id="printBtn"></button>
     <button class="btn ghost" id="voiceBtn" title="Voice">🔊⚙️</button>
   </div>
+  <div class="bookrow noprint" id="bookrow"></div>
   <div class="view" id="view"></div>
   <div class="filters" id="filters"></div>
 </section>
@@ -1324,7 +1363,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const G=200; // ground line
 const txt=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||11}" font-weight="${o.fw||700}" fill="${o.c||"#334"}" text-anchor="${o.a||"middle"}" ${o.rot?`transform="rotate(${o.rot} ${x} ${y})"`:""}>${esc(s)}</text>`;
 // vertical measure arrow
-const vdim=(x,y1,y2,s,c="#c62828")=>`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${c}" stroke-width="1.6" marker-start="url(#ah)" marker-end="url(#ah)"/>`+txt(x+6,(y1+y2)/2+4,s,{c,a:"start",fs:10.5});
+const vdim=(x,y1,y2,s,c="#c62828")=>`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${c}" stroke-width="1.6" marker-start="url(#ah)" marker-end="url(#ah)"/>`+txt(Math.min(x+8+String(s).length*2.9,276-String(s).length*2.9),(y1+y2)/2+4,s,{c,fs:10.5});
 const hdim=(x1,x2,y,s,c="#c62828")=>`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${c}" stroke-width="1.6" marker-start="url(#ah)" marker-end="url(#ah)"/>`+txt((x1+x2)/2,y-4,s,{c,fs:10.5});
 const kid=(x,h=52)=>{const y=G;return `<g><circle cx="${x}" cy="${y-h+8}" r="8" fill="#f3c9a0" stroke="#8a5a3b"/><rect x="${x-8}" y="${y-h+16}" width="16" height="${h*0.45}" rx="5" fill="#3d6fb6"/><rect x="${x-7}" y="${y-h+16+h*0.45}" width="5" height="${h*0.4-4}" fill="#333"/><rect x="${x+2}" y="${y-h+16+h*0.45}" width="5" height="${h*0.4-4}" fill="#333"/><path d="M${x-9} ${y-h+3} q9 -8 18 0" fill="#222"/></g>`;};
 const man=(x,col="#5b4a3a",flip=0)=>{const y=G;return `<g><circle cx="${x}" cy="${y-62}" r="9" fill="#f3c9a0" stroke="#8a5a3b"/><path d="M${x-9} ${y-68} h18 v-5 h-18z" fill="#111"/><rect x="${x-10}" y="${y-52}" width="20" height="34" rx="6" fill="${col}"/><rect x="${x-8}" y="${y-18}" width="6" height="18" fill="#222"/><rect x="${x+2}" y="${y-18}" width="6" height="18" fill="#222"/></g>`;};
@@ -1653,6 +1692,24 @@ en:["Beis Shammai allow the tzaros to do yibum with the brothers; Beis Hillel fo
 "If they did yibum: Beis Shammai say they may marry a kohen; Beis Hillel say they may not (the marriage was forbidden).","Even though one side forbade and the other allowed – Beis Shammai did not hold back from marrying women from Beis Hillel's families, and Beis Hillel didn't hold back from Beis Shammai's.",
 "And in tahara and tumah too – even though one said tahor and the other tamei – they still used each other's tahor keilim, because they told each other. They kept love and peace!"]}
 });
+// smoother Yiddish (spoken style, with Rashi's names), Perek 1
+BM["yevamos:1:1"].yi=["– פופצן פרויען, וואס זענען נאנטע קרובות פונעם ברודער, פּטר׳ן זייערע צרות, און אפילו די צרות פון זייערע צרות, פון חליצה און פון יבום – אויף אייביג.","– און ווער זענען זיי?",
+"– זיין טאכטער,","– זיין אייניקל פון דער טאכטער,","– זיין אייניקל פונעם זון,","– זיין ווייבס טאכטער,","– איר זונס טאכטער,","– און איר טאכטערס טאכטער,","– זיין שוויגער,","– איר מאמע,","– און זיין שווערס מאמע,",
+"– זיין שוועסטער פון דער מאמע,","– זיין מאמעס שוועסטער,","– זיין ווייבס שוועסטער,","– זיין ברודערס ווייב פון דער מאמע,","– די ווייב פון א ברודער וואס איז געשטארבן נאך איידער ער איז געבוירן געווארן,","– און זיין שנור.",
+"– די אלע פּטר׳ן זייערע צרות, און די צרות פון די צרות – אויף אייביג. למשל: לוי איז חתונה מיט רחל, שמעונס טאכטער, און מיט לאה. לוי שטארבט אן קינדער – איז רחל פטור פאר שמעון, און לאה, די צרה, אויך.",
+"– אבער אויב די קרובה איז געשטארבן, אדער זי האט געמיאנט, אדער באקומען א גט, אדער מ׳האט געזען אז זי איז אן אילונית – נאך פאר׳ן מאנס טויט – איז די צרה מותר.",
+"– נאר ביי דער שוויגער און ביי די צוויי באבעס קען מען נישט זאגן מיאון אדער אילונית, ווייל זיי האבן שוין קינדער."];
+BM["yevamos:1:2"].yi=["– ווי אזוי פּטר׳ן זיי זייערע צרות?","– אויב זיין טאכטער רחל, אדער איינע פון די אלע עריות, איז געווען חתונה מיט זיין ברודער לוי, און לוי האט געהאט נאך א ווייב, לאה, און לוי איז געשטארבן –",
+"– פונקט ווי רחל איז פטור, אזוי איז לאה, איר צרה, אויך פטור.","– איז לאה געגאנגען און האט חתונה געהאט מיט א צווייטן ברודער, יהודה, וואס האט געהאט נאך א ווייב, זלפה, און יהודה איז אויך געשטארבן –",
+"– פונקט ווי לאה איז פטור, אזוי איז זלפה, די צרה פון דער צרה, אויך פטור – אפילו הונדערט מאל.","– און ווי אזוי איז עס אז אויב זיי זענען געשטארבן, זענען די צרות מותר?",
+"– אויב רחל איז געווען חתונה מיט לוי, מיט לאה אלס צווייטע ווייב, און רחל איז געשטארבן אדער האט באקומען א גט –","– און ערשט דערנאך איז לוי געשטארבן – איז לאה מותר, ווייל ווען לוי איז געשטארבן איז זי שוין נישט געווען קיין צרה פון א ערוה.",
+"– און אויב רחל איז געווען א קליין מיידל וואס האט געקענט מיאנ׳ען, און זי האט נישט געמיאנט – טוט לאה חליצה, אבער נישט יבום."];
+BM["yevamos:1:3"].yi=["– ס׳איז דא זעקס עריות וואס זענען נאך שטרענגער פון די,","– אבער ווייל זיי זענען חתונה מיט אנדערע, און קענען קיינמאל נישט זיין חתונה מיט זיין ברודער, זענען זייערע צרות מותר:",
+"– זיין מאמע,","– זיין טאטנס ווייב,","– זיין טאטנס שוועסטער,","– זיין שוועסטער פון טאטן,","– זיין טאטנס ברודערס ווייב,","– און זיין ברודערס ווייב פון טאטן. די אלע זענען אויך פאר׳ן ברודער אסור – און אויב ס׳איז נישטא קיין חתונה, איז אויך נישטא קיין צרה."];
+BM["yevamos:1:4"].yi=["– בית שמאי זאגן: די צרות מעגן טון יבום מיט די ברידער. בית הלל זאגן: ניין.","– אויב זיי האבן געטון חליצה: לויט בית שמאי מעגן זיי נישט חתונה האבן מיט א כהן, ווייל זיי זענען חלוצות; לויט בית הלל מעגן זיי יא, ווייל די חליצה איז געווען אומזיסט.",
+"– אויב זיי האבן געטון יבום: לויט בית שמאי מעגן זיי שפעטער חתונה האבן מיט א כהן; לויט בית הלל נישט, ווייל דאס יבום איז געווען אסור.",
+"– און כאטש איינע האבן געזאגט אסור און די אנדערע מותר, האבן בית שמאי חתונה געהאט מיט פרויען פון בית הלל׳ס משפחות, און בית הלל מיט פרויען פון בית שמאי׳ס.",
+"– און אויך ביי טהרה און טומאה – כאטש איינע זאגן טהור און די אנדערע טמא – האבן זיי זיך געטרויט איינער דעם אנדערן, ווייל זיי האבן זיך געזאגט דעם אמת און ליב געהאט. מ׳קען זיך קריגן אין לערנען, און בלייבן גוטע פריינד."];
 
 </script>
 <script>
@@ -1834,6 +1891,9 @@ function render(){
   $("#keyrow").style.display=t.kW?"":"none";
   if(t.kW)$("#keyrow").innerHTML=[["#d6336c",t.kW],["#dc2626",t.kR],["#374151",t.kC]].map(k=>'<span><i style="border-color:'+k[0]+'"></i>'+k[1]+'</span>').join("")+'<span><i style="border-color:#2e9e5b;border-top-width:3px"></i>'+t.kG+'</span><span>'+t.kD+'</span>';
   $("#q").placeholder=t.search;$("#printBtn").textContent=t.print;
+  {const BK={en:["📕 Booklet (read on screen)","🖨️ Booklet to fold & staple"],he:["📕 חוברת (לקריאה)","🖨️ חוברת להדפסה וקיפול"],yi:["📕 בראשור (צו לייענען)","🖨️ בראשור צו דרוקן און צונויפלייגן"]}[lang];
+   const base="pdf/"+mas.charAt(0).toUpperCase()+mas.slice(1)+"-"+lang;
+   $("#bookrow").innerHTML='<a href="'+base+'-booklet.pdf" target="_blank" rel="noopener">'+BK[0]+'</a><a href="'+base+'-FOLD-print.pdf" target="_blank" rel="noopener">'+BK[1]+'</a>';}
   $("#filters").innerHTML='<span class="chip" style="border-color:#1d4e89;color:#1d4e89" data-l="0">'+t.all+'</span>'+[1,2,3,4].map(l=>'<span class="chip l'+l+(levelOn[l]?"":" off")+'" data-l="'+l+'">'+EMO[l]+" "+t.levels[l-1]+'</span>').join("");
   $("#view").innerHTML=(hasF()?'<button data-v="1" class="'+(mode==="flow"&&full?"on":"")+'">'+t.viewF+'</button><button data-v="0" class="'+(mode==="flow"&&!full?"on":"")+'">'+t.viewS+'</button>':'')+(TX()?'<button data-v="biur" class="'+(mode==="biur"?"on":"")+'">'+t.vBiur+'</button><button data-v="daf" class="'+(mode==="daf"?"on":"")+'">'+t.vDaf+'</button>':'');
 
