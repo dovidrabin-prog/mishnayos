@@ -242,6 +242,7 @@ body.rtl .sp a{padding:4px 26px 4px 14px}
 .kopt.ok{background:var(--resb);border-color:var(--res)}
 .kopt.no{background:#fde2e2;border-color:#c62828}
 .kfb p{font-weight:700;margin:10px 0 4px}
+.kwhy{font-weight:500!important;background:#fff5d6;border-radius:10px;padding:8px 10px}
 .kstars{font-size:34px;text-align:center}
 .kgood{text-align:center;font-weight:800;color:var(--res)}
 @media print{.kbar,#kidbar,#kmodal{display:none!important}}
@@ -1566,27 +1567,131 @@ render();
 if(location.hash)setTimeout(()=>{const el=document.querySelector(location.hash);if(el)el.scrollIntoView()},50);
 </script>
 <script>
+// Hand-written quiz questions. l: 1 easy, 2 medium, 3 hard. a = right answer, w = wrong answers, y = why (shown after answering)
+window.QB=Object.assign(window.QB||{},{
+"yevamos:1:1":[
+{l:1,en:{q:"A man dies with no children. What does his brother usually do?",a:"Yibum or chalitza",w:["Nothing at all","He must divorce his own wife","He becomes a Kohen"],y:"That is the Torah's rule (Devarim 25)."},
+     he:{q:"אדם מת בלי ילדים. מה אחיו עושה בדרך כלל?",a:"יבום או חליצה",w:["כלום","מגרש את אשתו","נעשה כהן"],y:"כך אומרת התורה (דברים כה)."},
+     yi:{q:"א מאן שטארבט אן קינדער. וואס טוט זיין ברודער געווענליך?",a:"יבום אדער חליצה",w:["גארנישט","ער גיט א גט פאר זיין ווייב","ער ווערט א כהן"],y:"אזוי זאגט די תורה (דברים כה)."}},
+{l:1,en:{q:"Levi's widow is Shimon's own daughter. Does Shimon do yibum?",a:"No – she is forbidden to him, so she is free",w:["Yes, like always","Only if she wants","Only after a year"],y:"A man may never marry his own daughter – so no yibum and no chalitza."},
+     he:{q:"אלמנת לוי היא בתו של שמעון. האם שמעון מייבם?",a:"לא – היא אסורה עליו, ולכן פטורה",w:["כן, כרגיל","רק אם היא רוצה","רק אחרי שנה"],y:"אסור לאדם לשאת את בתו – לכן אין יבום ואין חליצה."},
+     yi:{q:"לוי׳ס אלמנה איז שמעונ׳ס אייגענע טאכטער. טוט שמעון יבום?",a:"ניין – זי איז אים אסור, דעריבער איז זי פטור",w:["יא, ווי שטענדיג","נאר אויב זי וויל","נאר נאך א יאר"],y:"מען טאר נישט חתונה האבן מיט זיין אייגענע טאכטער – דעריבער נישט יבום און נישט חליצה."}},
+{l:1,en:{q:"How many women does this mishna list?",a:"15",w:["6","10","4"],y:"The mishna begins: 'Chamesh esreh nashim' – fifteen women."},
+     he:{q:"כמה נשים מונה המשנה?",a:"15",w:["6","10","4"],y:"המשנה פותחת: ״חמש עשרה נשים״."},
+     yi:{q:"וויפיל פרויען רעכנט אויס די משנה?",a:"15",w:["6","10","4"],y:"די משנה הייבט אן: ״חמש עשרה נשים״."}},
+{l:2,en:{q:"Levi had a second wife (the tzara). What happens to her?",a:"She is free too",w:["She must do yibum","She must do chalitza","She must wait 10 years"],y:"The tzara is tied to the forbidden relative, so she goes free with her."},
+     he:{q:"ללוי היתה אשה שניה (צרה). מה דינה?",a:"גם היא פטורה",w:["חייבת ביבום","חייבת בחליצה","ממתינה עשר שנים"],y:"הצרה קשורה לערוה – ולכן נפטרת יחד איתה."},
+     yi:{q:"לוי האט געהאט א צווייטע ווייב (די צרה). וואס איז מיט איר?",a:"זי איז אויך פטור",w:["זי מוז טון יבום","זי מוז טון חליצה","זי מוז ווארטן צען יאר"],y:"די צרה איז צוגעבונדן צו דער ערוה – דעריבער ווערט זי פטור צוזאמען מיט איר."}},
+{l:2,en:{q:"Which of these is one of the 15 women?",a:"His mother-in-law",w:["His mother","His father's sister","A stranger"],y:"His mother-in-law is #7. His mother and his father's sister are in the 6 of mishna 3."},
+     he:{q:"מי מאלה היא אחת מט״ו הנשים?",a:"חמותו",w:["אמו","אחות אביו","אשה זרה"],y:"חמותו היא מספר 7. אמו ואחות אביו הן מהשש שבמשנה ג׳."},
+     yi:{q:"ווער פון די איז איינע פון די 15 פרויען?",a:"זיין שוויגער",w:["זיין מאמע","זיין טאטנס שוועסטער","א פרעמדע"],y:"די שוויגער איז נומער 7. די מאמע און די טאטנס שוועסטער זענען אין די 6 פון משנה ג׳."}},
+{l:3,en:{q:"Shimon's daughter was divorced from Levi BEFORE Levi died. What does the tzara do?",a:"Yibum or chalitza – she is not free",w:["She is free","She must leave the family","Only yibum, never chalitza"],y:"The exemption only works if the relative was still Levi's wife when he died."},
+     he:{q:"בת שמעון התגרשה מלוי לפני שמת. מה הצרה עושה?",a:"יבום או חליצה – אינה פטורה",w:["פטורה","יוצאת מהמשפחה","רק יבום, לא חליצה"],y:"הפטור רק אם הערוה היתה אשתו בשעת מיתתו."},
+     yi:{q:"שמעונ׳ס טאכטער איז געגט געווארן פון לוי פאר ער איז געשטארבן. וואס טוט די צרה?",a:"יבום אדער חליצה – זי איז נישט פטור",w:["זי איז פטור","זי גייט אוועק פון דער משפחה","נאר יבום, קיינמאל נישט חליצה"],y:"דער פטור איז נאר אויב די ערוה איז געווען זיין ווייב ווען ער איז געשטארבן."}}],
+"yevamos:1:2":[
+{l:1,en:{q:"Is the tzara of the tzara also free?",a:"Yes – even 100 in a row",w:["No","Only the first one","Only if she is a Kohenes"],y:"The chain keeps going: 'even if they are 100'."},
+     he:{q:"האם צרת הצרה גם פטורה?",a:"כן – אפילו הן מאה",w:["לא","רק הראשונה","רק אם היא כהנת"],y:"השרשרת ממשיכה: ״אפילו הן מאה״."},
+     yi:{q:"איז די צרה׳ס צרה אויך פטור?",a:"יא – אפילו הונדערט",w:["ניין","נאר די ערשטע","נאר אויב זי איז א כהנת"],y:"די קייט גייט ווייטער: ״אפילו הן מאה״."}},
+{l:2,en:{q:"Shimon's daughter died before Levi. What about Levi's other wife?",a:"She is permitted – yibum or chalitza",w:["She is free from everything","She is forbidden forever","She must become a Kohenes"],y:"The relative was not Levi's wife when he died, so nothing frees the tzara."},
+     he:{q:"בת שמעון מתה לפני לוי. מה דין אשתו השניה של לוי?",a:"מותרת – מתייבמת או חולצת",w:["פטורה מהכל","אסורה לעולם","נעשית כהנת"],y:"הערוה כבר לא היתה אשתו כשמת – לכן הצרה לא נפטרת."},
+     yi:{q:"שמעונ׳ס טאכטער איז געשטארבן פאר לוי. וואס איז מיט לוי׳ס צווייטע ווייב?",a:"זי איז מותר – יבום אדער חליצה",w:["זי איז פון אלעס פטור","זי איז אסור אויף אייביג","זי ווערט א כהנת"],y:"די ערוה איז שוין נישט געווען זיין ווייב ווען ער איז געשטארבן – דעריבער ווערט די צרה נישט פטור."}},
+{l:3,en:{q:"A young girl could have done mi'un but didn't. What does her tzara do?",a:"Chalitza, but not yibum",w:["Nothing – she is free","Only yibum","She must do mi'un too"],y:"Because she could have refused, it's a 'maybe' – so chalitza only."},
+     he:{q:"קטנה שיכלה למאן ולא מיאנה. מה צרתה עושה?",a:"חולצת ולא מתייבמת",w:["כלום – פטורה","רק מתייבמת","גם ממאנת"],y:"כיון שיכלה למאן – ספק, ולכן רק חליצה."},
+     yi:{q:"א יונג מיידל האט געקענט מיאון טון און האט נישט. וואס טוט איר צרה?",a:"חליצה, אבער נישט יבום",w:["גארנישט – זי איז פטור","נאר יבום","זי מוז אויך מיאון טון"],y:"ווייל זי האט געקענט מיאון טון – איז עס א ספק, דעריבער נאר חליצה."}}],
+"yevamos:1:3":[
+{l:1,en:{q:"How many 'even more severe' relatives are in this mishna?",a:"6",w:["15","3","10"],y:"'Shesh arayos chamuros mei'eilu' – six."},
+     he:{q:"כמה עריות ״חמורות מאלו״ יש במשנה?",a:"6",w:["15","3","10"],y:"״שש עריות חמורות מאלו״."},
+     yi:{q:"וויפיל ״שטרענגערע״ ערוות זענען אין דער משנה?",a:"6",w:["15","3","10"],y:"״שש עריות חמורות מאלו״."}},
+{l:2,en:{q:"Why are their tzaros permitted?",a:"They are forbidden to Levi too, so they were never his wives",w:["Because they are old","Because Shimon wants","Because it's Shabbos"],y:"The connection goes through the father, so Levi could never marry them."},
+     he:{q:"למה צרותיהן מותרות?",a:"הן אסורות גם ללוי, ולכן מעולם לא היו נשותיו",w:["כי הן זקנות","כי שמעון רוצה","כי זה שבת"],y:"הקשר עובר דרך האב – ולכן לוי לא יכול לשאתן."},
+     yi:{q:"פארוואס זענען זייערע צרות מותר?",a:"זיי זענען אויך אסור פאר לוי, דעריבער זענען זיי קיינמאל נישט געווען זיינע ווייבער",w:["ווייל זיי זענען אלט","ווייל שמעון וויל","ווייל ס׳איז שבת"],y:"די פארבינדונג גייט דורך דעם טאטע – דעריבער האט לוי זיי נישט געקענט חתונה האבן."}},
+{l:2,en:{q:"Which of these is one of the 6?",a:"His mother",w:["His daughter","His mother-in-law","His wife's sister"],y:"His mother is one of the 6. The others are from the 15."},
+     he:{q:"מי מאלה היא מן השש?",a:"אמו",w:["בתו","חמותו","אחות אשתו"],y:"אמו היא מן השש. האחרות מט״ו הנשים."},
+     yi:{q:"ווער פון די איז איינע פון די 6?",a:"זיין מאמע",w:["זיין טאכטער","זיין שוויגער","זיין ווייבס שוועסטער"],y:"די מאמע איז פון די 6. די אנדערע זענען פון די 15."}}],
+"yevamos:1:4":[
+{l:1,en:{q:"Did Beis Shammai and Beis Hillel stop marrying into each other's families?",a:"No – they stayed one family",w:["Yes, never again","Only on Shabbos","Only Beis Hillel stopped"],y:"Even with disagreements, they married each other's families and trusted each other."},
+     he:{q:"האם בית שמאי ובית הלל נמנעו מלהתחתן זה עם זה?",a:"לא – נשארו משפחה אחת",w:["כן, לעולם לא","רק בשבת","רק בית הלל נמנעו"],y:"למרות המחלוקת – התחתנו זה עם זה וסמכו זה על זה."},
+     yi:{q:"האבן בית שמאי און בית הלל אויפגעהערט חתונה צו האבן איינער מיט׳ן אנדערן?",a:"ניין – זיי זענען געבליבן איין משפחה",w:["יא, קיינמאל מער","נאר שבת","נאר בית הלל האבן אויפגעהערט"],y:"הגם זיי האבן זיך געקריגט – האבן זיי חתונה געהאט איינער מיט׳ן אנדערן און זיך געטרויט."}},
+{l:2,en:{q:"Who says the tzaros may do yibum?",a:"Beis Shammai",w:["Beis Hillel","Nobody","Rabbi Akiva"],y:"Beis Shammai permit; Beis Hillel forbid."},
+     he:{q:"מי מתיר את הצרות ליבום?",a:"בית שמאי",w:["בית הלל","אף אחד","ר׳ עקיבא"],y:"בית שמאי מתירין, ובית הלל אוסרין."},
+     yi:{q:"ווער מאכט מותר די צרות צו טון יבום?",a:"בית שמאי",w:["בית הלל","קיינער","ר׳ עקיבא"],y:"בית שמאי זאגן מותר; בית הלל זאגן אסור."}},
+{l:3,en:{q:"A tzara did chalitza. What do Beis Hillel say about her marrying a Kohen?",a:"She may – the chalitza meant nothing",w:["She may not","Only a Kohen Gadol","Only after yibum"],y:"For Beis Hillel she never needed chalitza, so she isn't a real chalutza."},
+     he:{q:"צרה שחלצה – מה אומרים בית הלל על נישואיה לכהן?",a:"מכשירין – החליצה לא היתה כלום",w:["פוסלין","רק לכהן גדול","רק אחרי יבום"],y:"לבית הלל לא היתה צריכה חליצה – ולכן אינה חלוצה."},
+     yi:{q:"א צרה האט געטון חליצה – וואס זאגן בית הלל וועגן חתונה האבן מיט א כהן?",a:"זי מעג – די חליצה איז גארנישט געווען",w:["זי טאר נישט","נאר מיט א כהן גדול","נאר נאך יבום"],y:"לויט בית הלל האט זי נישט געדארפט חליצה – דעריבער איז זי נישט קיין חלוצה."}}],
+"yevamos:2:1":[
+{l:1,en:{q:"Levi was born after Reuven died. Is Reuven's widow allowed to Levi?",a:"No – he never lived together with Reuven",w:["Yes, he must do yibum","Only chalitza","Only if she agrees"],y:"'Eishes achiv shelo haya b'olamo' – a brother who wasn't alive with him."},
+     he:{q:"לוי נולד אחרי שמת ראובן. האם אלמנת ראובן מותרת ללוי?",a:"לא – הוא לא היה בעולם יחד עם ראובן",w:["כן, חייב לייבם","רק חליצה","רק אם היא מסכימה"],y:"״אשת אחיו שלא היה בעולמו״."},
+     yi:{q:"לוי איז געבוירן געווארן נאכדעם וואס ראובן איז געשטארבן. מעג לוי חתונה האבן מיט ראובנ׳ס אלמנה?",a:"ניין – ער האט נישט געלעבט צוזאמען מיט ראובן",w:["יא, ער מוז טון יבום","נאר חליצה","נאר אויב זי וויל"],y:"״אשת אחיו שלא היה בעולמו״."}},
+{l:2,en:{q:"Shimon only did ma'amar (not full yibum) and died. What does his other wife do?",a:"Chalitza, not yibum",w:["She is totally free","Yibum only","Nothing"],y:"A ma'amar is only half – so it's not clear, and she does chalitza."},
+     he:{q:"שמעון עשה רק מאמר ומת. מה אשתו השניה עושה?",a:"חולצת ולא מתייבמת",w:["פטורה לגמרי","רק מתייבמת","כלום"],y:"מאמר הוא רק חצי – ולכן חליצה."},
+     yi:{q:"שמעון האט נאר געטון מאמר און איז געשטארבן. וואס טוט זיין צווייטע ווייב?",a:"חליצה, נישט יבום",w:["זי איז אינגאנצן פטור","נאר יבום","גארנישט"],y:"א מאמר איז נאר א האלבע זאך – דעריבער חליצה."}}],
+"yevamos:2:2":[
+{l:2,en:{q:"Levi was born after Shimon already did yibum. What does Rabbi Shimon say?",a:"Levi may do yibum or chalitza with either one",w:["Both are forbidden forever","Only the first is free","Levi must leave"],y:"By then she was already Shimon's wife, not 'Reuven's widow'."},
+     he:{q:"לוי נולד אחרי ששמעון כבר ייבם. מה אומר ר׳ שמעון?",a:"מייבם או חולץ לאיזו שירצה",w:["שתיהן אסורות לעולם","רק הראשונה פטורה","לוי צריך ללכת"],y:"כשנולד – היא כבר היתה אשת שמעון ולא ״אשת ראובן״."},
+     yi:{q:"לוי איז געבוירן נאכדעם וואס שמעון האט שוין געטון יבום. וואס זאגט ר׳ שמעון?",a:"לוי מעג טון יבום אדער חליצה מיט וועלכע ער וויל",w:["ביידע זענען אסור אויף אייביג","נאר די ערשטע איז פטור","לוי מוז אוועקגיין"],y:"דעמאלט איז זי שוין געווען שמעונ׳ס ווייב – נישט ״ראובנ׳ס ווייב״."}}],
+"yevamos:2:3":[
+{l:1,en:{q:"The widow is forbidden to the yavam as an ervah (close relative). What happens?",a:"No yibum and no chalitza – she is free",w:["Chalitza only","Yibum only","She must wait"],y:"An ervah is fully free."},
+     he:{q:"האלמנה אסורה ליבם באיסור ערוה. מה הדין?",a:"לא חולצת ולא מתייבמת",w:["רק חליצה","רק יבום","ממתינה"],y:"ערוה פטורה לגמרי."},
+     yi:{q:"די אלמנה איז אסור פארן יבם ווי א ערוה. וואס איז דער דין?",a:"נישט יבום און נישט חליצה – זי איז פטור",w:["נאר חליצה","נאר יבום","זי מוז ווארטן"],y:"א ערוה איז אינגאנצן פטור."}},
+{l:2,en:{q:"The widow is forbidden by a smaller issur (mitzva or kedusha). What happens?",a:"Chalitza, but not yibum",w:["Totally free","Yibum","Nothing changes"],y:"Only an ervah frees her completely; a smaller issur still needs chalitza."},
+     he:{q:"האלמנה אסורה באיסור מצוה או קדושה. מה הדין?",a:"חולצת ולא מתייבמת",w:["פטורה לגמרי","מתייבמת","אין הבדל"],y:"רק ערוה פוטרת לגמרי; איסור קטן – חליצה."},
+     yi:{q:"די אלמנה איז אסור מיט א קלענערן איסור (מצוה אדער קדושה). וואס איז דער דין?",a:"חליצה, נישט יבום",w:["אינגאנצן פטור","יבום","גארנישט טוישט זיך"],y:"נאר א ערוה פטר׳ט אינגאנצן; א קלענערער איסור – חליצה."}}],
+"yevamos:2:4":[
+{l:1,en:{q:"Which is an 'issur kedusha'?",a:"A widow to a Kohen Gadol",w:["A sister to her brother","A daughter to her father","A stranger to a Yisrael"],y:"A Kohen Gadol may not marry a widow – that's kedusha."},
+     he:{q:"מהו איסור קדושה?",a:"אלמנה לכהן גדול",w:["אחות לאחיה","בת לאביה","אשה זרה לישראל"],y:"כהן גדול אסור באלמנה – זה איסור קדושה."},
+     yi:{q:"וואס איז אן ״איסור קדושה״?",a:"אן אלמנה פאר א כהן גדול",w:["א שוועסטער פאר איר ברודער","א טאכטער פאר איר טאטע","א פרעמדע פאר א ישראל"],y:"א כהן גדול טאר נישט חתונה האבן מיט אן אלמנה – דאס איז קדושה."}}],
+"yevamos:2:5":[
+{l:1,en:{q:"A man died and left one son. Does his widow need yibum?",a:"No – one child is enough",w:["Yes","Only chalitza","Only if the son is big"],y:"Yibum is only when there are no children."},
+     he:{q:"אדם מת והשאיר בן אחד. האם אלמנתו צריכה יבום?",a:"לא – די בילד אחד",w:["כן","רק חליצה","רק אם הבן גדול"],y:"יבום רק כשאין ילדים."},
+     yi:{q:"א מאן איז געשטארבן און געלאזט איין זון. דארף די אלמנה יבום?",a:"ניין – איין קינד איז גענוג",w:["יא","נאר חליצה","נאר אויב דער זון איז גרויס"],y:"יבום איז נאר ווען ס׳איז נישטא קיין קינדער."}}],
+"yevamos:2:6":[
+{l:2,en:{q:"Reuven did kiddushin to one of two sisters and forgot which. What does he do?",a:"Gives a get to both",w:["Marries both","Picks one","Does nothing"],y:"We don't know which is his wife, so both get a get."},
+     he:{q:"ראובן קידש אחת משתי אחיות ושכח איזו. מה יעשה?",a:"נותן גט לשתיהן",w:["נושא את שתיהן","בוחר אחת","לא עושה כלום"],y:"לא יודעים מי אשתו – לכן לשתיהן גט."},
+     yi:{q:"ראובן האט מקדש געווען איינע פון צוויי שוועסטער און פארגעסן וועלכע. וואס טוט ער?",a:"ער גיט א גט פאר ביידע",w:["ער נעמט ביידע","ער קלייבט איינע","גארנישט"],y:"מען ווייסט נישט ווער איז זיין ווייב – דעריבער באקומען ביידע א גט."}},
+{l:3,en:{q:"Reuven died and has two brothers. What is the right order?",a:"First one brother does chalitza, then the other may do yibum",w:["First yibum, then chalitza","Both do yibum","Both are free"],y:"Chalitza first – so nobody marries the sister of his zekuka."},
+     he:{q:"ראובן מת ויש לו שני אחים. מה הסדר הנכון?",a:"קודם אחד חולץ, ואחר כך השני מייבם",w:["קודם יבום ואחר כך חליצה","שניהם מייבמים","שתיהן פטורות"],y:"חליצה קודם – שלא יישא אחות זקוקתו."},
+     yi:{q:"ראובן איז געשטארבן און האט צוויי ברידער. וואס איז דער ריכטיגער סדר?",a:"ערשט טוט איינער חליצה, דערנאך מעג דער אנדערער טון יבום",w:["ערשט יבום, דערנאך חליצה","ביידע טוען יבום","ביידע זענען פטור"],y:"ערשט חליצה – כדי קיינער זאל נישט חתונה האבן מיט ״אחות זקוקתו״."}}],
+"yevamos:2:7":[
+{l:2,en:{q:"Two men each did kiddushin to one of two sisters – nobody knows who has whom. How many gittin does each man give?",a:"Two",w:["One","None","Four"],y:"Each gives a get to both sisters, to be sure."},
+     he:{q:"שני אנשים קידשו שתי אחיות ולא יודעים מי של מי. כמה גיטין נותן כל אחד?",a:"שניים",w:["אחד","אף אחד","ארבעה"],y:"כל אחד נותן גט לשתיהן – מספק."},
+     yi:{q:"צוויי מענער האבן מקדש געווען צוויי שוועסטער, מען ווייסט נישט ווער מיט וועמען. וויפיל גיטין גיט יעדער?",a:"צוויי",w:["איינס","קיינס","פיר"],y:"יעדער גיט א גט פאר ביידע – פון ספק."}}],
+"yevamos:2:8":[
+{l:1,en:{q:"Who has the mitzva of yibum first?",a:"The oldest brother",w:["The youngest brother","The father","The Kohen"],y:"'Mitzva bagadol' – but if a younger one did it, it counts."},
+     he:{q:"על מי מצות יבום קודם?",a:"על האח הגדול",w:["על האח הקטן","על האב","על הכהן"],y:"״מצוה בגדול״ – ואם קדם הקטן, זכה."},
+     yi:{q:"אויף וועמען איז די מצוה פון יבום ערשט?",a:"אויפ׳ן עלטסטן ברודער",w:["אויפ׳ן יינגסטן ברודער","אויפ׳ן טאטע","אויפ׳ן כהן"],y:"״מצוה בגדול״ – אבער אויב א יינגערער האט עס געטון, גילט עס."}}],
+"yevamos:2:9":[
+{l:1,en:{q:"A man testified that a woman's husband died. May he marry her?",a:"No – people might think he lied to get her",w:["Yes, right away","Only if he is a Kohen","Only after 10 years"],y:"Stay far from anything that looks suspicious."},
+     he:{q:"אדם העיד שבעלה של אשה מת. האם מותר לו לשאתה?",a:"לא – שלא יחשדו שהעיד כדי לקחתה",w:["כן, מיד","רק אם הוא כהן","רק אחרי עשר שנים"],y:"להתרחק מן החשד."},
+     yi:{q:"א מאן האט עדות געזאגט אז א פרוי׳ס מאן איז געשטארבן. מעג ער זי חתונה האבן?",a:"ניין – מען וועט חושד זיין אז ער האט געליגן",w:["יא, גלייך","נאר אויב ער איז א כהן","נאר נאך צען יאר"],y:"מען דארף זיך האלטן ווייט פון חשד."}}],
+"yevamos:2:10":[
+{l:2,en:{q:"A judge was one of the three at a chalitza. May he marry the woman?",a:"Yes – he was only one of three",w:["No, never","Only if he's the oldest","Only after mi'un"],y:"Nobody suspects one judge out of a whole Beis Din."},
+     he:{q:"דיין היה אחד משלושה בחליצה. האם מותר לו לשאתה?",a:"כן – הוא רק אחד משלושה",w:["לא, לעולם","רק אם הוא הגדול","רק אחרי מיאון"],y:"אין חשד על דיין אחד מתוך בית דין."},
+     yi:{q:"א דיין איז געווען איינער פון די דריי ביי א חליצה. מעג ער זי חתונה האבן?",a:"יא – ער איז געווען נאר איינער פון דריי",w:["ניין, קיינמאל","נאר אויב ער איז דער עלטסטער","נאר נאך מיאון"],y:"מען איז נישט חושד איין דיין פון א גאנצן בית דין."}}]
+});
+
+</script>
+<script>
 // Children profiles, progress, check-offs and quizzes (saved on this device)
 (function(){
 const KEY="mish-kids-v1";
 const LV={
  easy:{n:[ "Easy","קל","גרינג"],q:3,opts:3,view:"short",
-   d:["Short summary of each mishna. Quiz: 3 questions, 3 choices each, mostly 'what is the ruling?'. Good for about ages 7–9.",
-      "סיכום קצר לכל משנה. בוחן: 3 שאלות, 3 תשובות לבחירה, בעיקר ״מה הדין?״. מתאים בערך לגיל 7–9.",
-      "א קורצע סיכום פון יעדע משנה. פארהער: 3 שאלות, 3 תשובות, מערסטנס ״וואס איז דער דין?״. פאסיג בערך פאר 7–9 יאר."]},
+   d:["Short summary of each mishna. Quiz: 3 simple questions, 3 choices. Good for about ages 7–9.",
+      "סיכום קצר לכל משנה. בוחן: 3 שאלות פשוטות, 3 תשובות. מתאים בערך לגיל 7–9.",
+      "א קורצע סיכום פון יעדע משנה. פארהער: 3 פשוטע שאלות, 3 תשובות. פאסיג בערך פאר 7–9 יאר."]},
  medium:{n:["Medium","בינוני","מיטל"],q:5,opts:3,view:"full",
-   d:["Full flowchart with every case. Quiz: 5 questions, 3 choices – rulings and which step belongs to this mishna. About ages 9–11.",
-      "תרשים מלא עם כל המקרים. בוחן: 5 שאלות, 3 תשובות – דינים, ואיזה שלב שייך למשנה. בערך גיל 9–11.",
-      "פולער טשארט מיט אלע פאלן. פארהער: 5 שאלות, 3 תשובות – דינים, און וועלכער שריט געהערט צו דער משנה. בערך 9–11 יאר."]},
+   d:["Full flowchart with every case. Quiz: up to 5 questions, 3 choices – the din and why. About ages 9–11.",
+      "תרשים מלא עם כל המקרים. בוחן: עד 5 שאלות, 3 תשובות – הדין והטעם. בערך גיל 9–11.",
+      "פולער טשארט מיט אלע פאלן. פארהער: ביז 5 שאלות, 3 תשובות – דער דין און פארוואס. בערך 9–11 יאר."]},
  hard:{n:["Hard","קשה","שווער"],q:8,opts:4,view:"full",
    d:["Full flowchart plus the mishna text. Quiz: 8 questions, 4 choices – rulings, who says what (Beis Shammai / Beis Hillel / Tannaim) and the lists. Ages 11+.",
       "תרשים מלא וגם לשון המשנה. בוחן: 8 שאלות, 4 תשובות – דינים, מי אומר מה (ב״ש / ב״ה / תנאים) והרשימות. גיל 11 ומעלה.",
       "פולער טשארט מיט די משנה. פארהער: 8 שאלות, 4 תשובות – דינים, ווער זאגט וואס (ב״ש / ב״ה / תנאים) און די רשימות. 11 יאר און העכער."]}
 };
 const TX={
- en:{who:"Who is learning today?",add:"➕ Add a child",name:"Name",age:"Age",level:"Level",qs:"Quiz questions",save:"Save",cancel:"Cancel",start:"Start learning",edit:"✏️",del:"Remove",guest:"Continue without a name",done:"finished",ofT:"of",understood:"Finished & understood",quiz:"🧠 Quiz",switchK:"Change",q:"Question",next:"Next ➜",finish:"Finish",right:"Right! ✓",wrong:"Not quite – the answer is:",score:"Score",again:"Try again",close:"Close",markIt:"Great job! Marked as finished ✓",ruling:"What is the ruling (the end result)?",belongs:"Which of these is part of THIS mishna?",says:"What does {X} say?",inList:"Which of these is in this mishna's list?",title:"What is this mishna about?",best:"best",saved:"Saved on this device",progress:"Progress",ageHint:"The level is picked from the age – you can change it."},
- he:{who:"מי לומד היום?",add:"➕ הוסף ילד",name:"שם",age:"גיל",level:"רמה",qs:"שאלות בבוחן",save:"שמור",cancel:"ביטול",start:"להתחיל ללמוד",edit:"✏️",del:"הסר",guest:"להמשיך בלי שם",done:"סיים",ofT:"מתוך",understood:"סיימתי והבנתי",quiz:"🧠 בוחן",switchK:"החלף",q:"שאלה",next:"הבא ➜",finish:"סיום",right:"נכון! ✓",wrong:"לא בדיוק – התשובה:",score:"ציון",again:"נסה שוב",close:"סגור",markIt:"כל הכבוד! סומן כנלמד ✓",ruling:"מה הדין (התוצאה)?",belongs:"איזה מאלה שייך למשנה הזאת?",says:"מה אומר {X}?",inList:"מה מאלה נמצא ברשימה של המשנה?",title:"במה עוסקת המשנה?",best:"הכי טוב",saved:"נשמר במכשיר הזה",progress:"התקדמות",ageHint:"הרמה נבחרת לפי הגיל – אפשר לשנות."},
- yi:{who:"ווער לערנט היינט?",add:"➕ צולייגן א קינד",name:"נאמען",age:"עלטער",level:"שטאפל",qs:"שאלות אין פארהער",save:"אפהיטן",cancel:"צוריק",start:"אנהייבן לערנען",edit:"✏️",del:"אראפנעמען",guest:"ווייטער אן א נאמען",done:"פארטיג",ofT:"פון",understood:"געלערנט און פארשטאנען",quiz:"🧠 פארהער",switchK:"טוישן",q:"שאלה",next:"ווייטער ➜",finish:"ענדיגן",right:"ריכטיג! ✓",wrong:"נישט גאנץ – דער תירוץ:",score:"מארק",again:"נאכאמאל",close:"צומאכן",markIt:"יישר כח! אנגעצייכנט אלס געלערנט ✓",ruling:"וואס איז דער דין (דער סוף)?",belongs:"וועלכעס פון די געהערט צו דער משנה?",says:"וואס זאגט {X}?",inList:"וועלכעס פון די איז אין דער רשימה פון דער משנה?",title:"וועגן וואס רעדט די משנה?",best:"בעסטע",saved:"אפגעהיטן אויף דעם מכשיר",progress:"פארשריט",ageHint:"דער שטאפל ווערט אויסגעקליבן לויט דעם עלטער – מען קען טוישן."}
+ en:{soonQ:"Questions for this mishna are coming soon. You can still mark it as finished.",who:"Who is learning today?",add:"➕ Add a child",name:"Name",age:"Age",level:"Level",qs:"Quiz questions",save:"Save",cancel:"Cancel",start:"Start learning",edit:"✏️",del:"Remove",guest:"Continue without a name",done:"finished",ofT:"of",understood:"Finished & understood",quiz:"🧠 Quiz",switchK:"Change",q:"Question",next:"Next ➜",finish:"Finish",right:"Right! ✓",wrong:"Not quite – the answer is:",score:"Score",again:"Try again",close:"Close",markIt:"Great job! Marked as finished ✓",ruling:"What is the ruling (the end result)?",belongs:"Which of these is part of THIS mishna?",says:"What does {X} say?",inList:"Which of these is in this mishna's list?",title:"What is this mishna about?",best:"best",saved:"Saved on this device",progress:"Progress",ageHint:"The level is picked from the age – you can change it."},
+ he:{soonQ:"שאלות למשנה זו יגיעו בקרוב. אפשר לסמן שסיימת.",who:"מי לומד היום?",add:"➕ הוסף ילד",name:"שם",age:"גיל",level:"רמה",qs:"שאלות בבוחן",save:"שמור",cancel:"ביטול",start:"להתחיל ללמוד",edit:"✏️",del:"הסר",guest:"להמשיך בלי שם",done:"סיים",ofT:"מתוך",understood:"סיימתי והבנתי",quiz:"🧠 בוחן",switchK:"החלף",q:"שאלה",next:"הבא ➜",finish:"סיום",right:"נכון! ✓",wrong:"לא בדיוק – התשובה:",score:"ציון",again:"נסה שוב",close:"סגור",markIt:"כל הכבוד! סומן כנלמד ✓",ruling:"מה הדין (התוצאה)?",belongs:"איזה מאלה שייך למשנה הזאת?",says:"מה אומר {X}?",inList:"מה מאלה נמצא ברשימה של המשנה?",title:"במה עוסקת המשנה?",best:"הכי טוב",saved:"נשמר במכשיר הזה",progress:"התקדמות",ageHint:"הרמה נבחרת לפי הגיל – אפשר לשנות."},
+ yi:{soonQ:"שאלות פאר די משנה קומען באלד. מען קען שוין אנצייכענען אז מען האט געלערנט.",who:"ווער לערנט היינט?",add:"➕ צולייגן א קינד",name:"נאמען",age:"עלטער",level:"שטאפל",qs:"שאלות אין פארהער",save:"אפהיטן",cancel:"צוריק",start:"אנהייבן לערנען",edit:"✏️",del:"אראפנעמען",guest:"ווייטער אן א נאמען",done:"פארטיג",ofT:"פון",understood:"געלערנט און פארשטאנען",quiz:"🧠 פארהער",switchK:"טוישן",q:"שאלה",next:"ווייטער ➜",finish:"ענדיגן",right:"ריכטיג! ✓",wrong:"נישט גאנץ – דער תירוץ:",score:"מארק",again:"נאכאמאל",close:"צומאכן",markIt:"יישר כח! אנגעצייכנט אלס געלערנט ✓",ruling:"וואס איז דער דין (דער סוף)?",belongs:"וועלכעס פון די געהערט צו דער משנה?",says:"וואס זאגט {X}?",inList:"וועלכעס פון די איז אין דער רשימה פון דער משנה?",title:"וועגן וואס רעדט די משנה?",best:"בעסטע",saved:"אפגעהיטן אויף דעם מכשיר",progress:"פארשריט",ageHint:"דער שטאפל ווערט אויסגעקליבן לויט דעם עלטער – מען קען טוישן."}
 };
 let ST={kids:[],active:null};
 try{ST=JSON.parse(localStorage.getItem(KEY))||ST}catch(e){}
@@ -1649,34 +1754,28 @@ const plain=s=>typeof s==="string"&&!/^(Case|Disagreement|מקרה|מחלוקת|
 const LABEL=/^(Result|Lesson|The rule|Basic rule|Exception|So in short|תוצאה|המסר|הכלל|אבל|רעזולטאט|דער לימוד|דער כלל|אבער|בקיצור)\s*:\s*/i;
 const unlab=s=>String(s).replace(LABEL,"").replace(/^./,c=>c.toUpperCase());
 function buildQuiz(c,m,level,n){
- const t=tx(),V=window.V,MM=MAS[window.mas],all=MM.D.filter(x=>!(x.c===c&&x.m===m)),me=MM.D.find(x=>x.c===c&&x.m===m);
- const d=V(me),O=LV[level].opts,out=[];
- const others=shuffle(all.filter(x=>Math.abs(x.c-c)<=1).concat(shuffle(all).slice(0,10)));
- const lastOf=x=>{const s=V(x).s;for(let i=s.length-1;i>=0;i--)if(plain(s[i]))return s[i];return null};
- const myLast=lastOf(me);
- const mk=(q,ans,pool)=>{ans=unlab(ans);pool=pool.filter(Boolean).map(unlab);const ds=[...new Set(pool.filter(p=>p&&p!==ans))].slice(0,O-1);if(ds.length<O-1)return null;return{q,ans,opts:shuffle([ans,...ds])}};
- // 1. ruling
- if(myLast){const q=mk(t.ruling,myLast,others.map(lastOf));if(q)out.push(q)}
- // 2. title
- {const q=mk(t.title,d.t,others.map(x=>V(x).t));if(q)out.push(q)}
- // 3. which step belongs (several)
- const mySteps=shuffle(d.s.filter(s=>plain(s)&&s!==myLast&&s.length<140));
- const otherSteps=shuffle(others.flatMap(x=>V(x).s.filter(s=>plain(s)&&s.length<140)));
- mySteps.slice(0,4).forEach((s,i)=>{const q=mk(t.belongs,s,otherSteps.slice(i*4,i*4+6));if(q)out.push(q)});
- // 4. who says what (medium/hard)
- if(level!=="easy")d.s.forEach(st=>{if(st&&st.b&&st.b.every(x=>SPK.test(x))){st.b.forEach((x,i)=>{const [who,...rest]=x.split(":");const said=rest.join(":").trim();const other=st.b[1-i]?st.b[1-i].split(":").slice(1).join(":").trim():null;
-   const pool=[other,...shuffle(otherSteps).slice(0,5)];const q=mk(t.says.replace("{X}",who.trim()),said,pool);if(q)out.push(q)})}});
- // 5. lists (hard)
- if(level==="hard"){const L=[];d.s.forEach(st=>{if(st&&st.li)L.push(...st.li);if(st&&st.grid)L.push(...st.grid.map(id=>DG[id].t[LIx()].replace(/^\d+\.\s*/,"")))});
-   const OL=others.flatMap(x=>V(x).s.flatMap(st=>st&&st.li?st.li:[]));
-   shuffle(L).slice(0,3).forEach(a=>{const q=mk(t.inList,a,shuffle(OL));if(q)out.push(q)})}
- // order: easy → rulings/titles first
- const head=out.slice(0,2),rest=shuffle(out.slice(2));
- return head.concat(rest).slice(0,n);
+ const L=window.lang||"yi",O=LV[level].opts,maxL=level==="easy"?1:level==="medium"?2:3;
+ const bank=((window.QB||{})[keyOf(c,m)]||[]);
+ let qs=bank.filter(x=>x.l<=maxL);
+ if(!qs.length)qs=bank.slice(0,1);
+ // easy questions first, then harder
+ qs=shuffle(qs.slice()).sort((a,b)=>a.l-b.l).slice(0,n);
+ const out=qs.map(x=>{const d=x[L];return{q:d.q,ans:d.a,why:d.y,opts:shuffle([d.a,...shuffle(d.w.slice()).slice(0,O-1)])}});
+ if(out.length)return out;
+ // no written questions yet: only "who says what" from the flowchart (real knowledge of the mishna)
+ const me=MAS[window.mas].D.find(x=>x.c===c&&x.m===m),d=window.V(me),t=tx();
+ d.s.forEach((st,si)=>{if(st&&st.b&&st.b.every(x=>SPK.test(x))){
+   let ctx="";for(let k=si-1;k>=0;k--){if(typeof d.s[k]==="string"){ctx=d.s[k].replace(/^(Disagreement \d+|מחלוקת [א-ת]׳|מחלוקת \d+)\s*:\s*/,"").replace(/[:：]\s*$/,"");break}}
+   st.b.forEach((x,i)=>{const [who,...rest]=x.split(":");const said=rest.join(":").trim(),other=st.b[1-i].split(":").slice(1).join(":").trim();
+   let w=who.trim(),q=t.says.replace("{X}",w);
+   if(L==="en"&&/^(Chachamim|Rabbanan|Beis)/.test(w))q="What do "+(/^Beis/.test(w)?"":"the ")+w+" say?";
+   if(said&&other&&said!==other)out.push({q:(ctx?ctx+" — ":"")+q,ans:said,opts:shuffle([said,other])})})}});
+ return out.slice(0,n);
 }
 function runQuiz(c,m){
  const k=kid();const level=k?k.level:"medium",n=k?k.qcount:5;
  const qs=buildQuiz(c,m,level,n),t=tx();let i=0,right=0;
+ if(!qs.length){modal('<h2>'+t.quiz+'</h2><p class="khint" style="font-size:16px">'+t.soonQ+'</p><div class="krow"><button class="klink" data-kclose="1">'+t.close+'</button></div>');return}
  const show=()=>{
   if(i>=qs.length){const pct=Math.round(right/Math.max(1,qs.length)*100);
    if(k){k.scores=k.scores||{};const kk=keyOf(c,m),old=k.scores[kk];k.scores[kk]={best:Math.max(pct,old?old.best:0),last:pct,date:Date.now()};if(pct>=80){k.done=k.done||{};k.done[kk]=k.done[kk]||Date.now()}save()}
@@ -1688,7 +1787,7 @@ function runQuiz(c,m){
    if(m2.querySelector(".kopt.ok,.kopt.no"))return;
    const ok=Q.opts[+b.dataset.o]===Q.ans;if(ok)right++;
    b.classList.add(ok?"ok":"no");if(!ok)m2.querySelectorAll(".kopt").forEach(x=>{if(Q.opts[+x.dataset.o]===Q.ans)x.classList.add("ok")});
-   m2.querySelector(".kfb").innerHTML='<p>'+(ok?t.right:t.wrong+' <b>'+E(Q.ans)+'</b>')+'</p><button class="kbtn">'+(i+1<qs.length?t.next:t.finish)+'</button>';
+   m2.querySelector(".kfb").innerHTML='<p>'+(ok?t.right:t.wrong+' <b>'+E(Q.ans)+'</b>')+'</p>'+(Q.why?'<p class="kwhy">💡 '+E(Q.why)+'</p>':'')+'<button class="kbtn">'+(i+1<qs.length?t.next:t.finish)+'</button>';
    m2.querySelector(".kfb .kbtn").addEventListener("click",()=>{i++;show()});
   }));
  };
