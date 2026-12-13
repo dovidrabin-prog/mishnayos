@@ -114,6 +114,12 @@ main{max-width:900px;margin:auto;padding:0 14px 60px}
 .view button.on{background:var(--blue);color:#fff}
 .badge{font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px;background:#eef3fb;color:var(--blue)}
 /* family trees */
+ .pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px;width:100%}
+figure.pic{margin:0;background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 6px 8px;position:relative;text-align:center;break-inside:avoid}
+figure.pic svg{width:100%;height:auto;display:block}
+figure.pic figcaption{font-size:14px;font-weight:600;line-height:1.35;margin-top:4px;color:#2b3140}
+.pv{position:absolute;top:6px;inset-inline-start:6px;color:#fff;font-weight:800;font-size:12.5px;padding:2px 9px;border-radius:999px}
+.qpic{max-width:280px;margin:6px auto}.qpic figure.pic{border:0;padding:0}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;width:100%}
 figure.dg{margin:0;background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px;width:min(620px,100%);text-align:center}
 .dgrid figure.dg{width:100%}
@@ -1263,6 +1269,8 @@ window.speechScript=function(d,lang,DG,LI){
  const out=[clean(d.t)+"."];
  d.s.forEach(st=>{
    if(st.dg)return;
+   if(st.pics){const VW={k:["kosher","כשר","כשר"],p:["pasul","פסול","פסול"],ok:["allowed","מותר","מותר"],no:["not allowed","אסור","אסור"],chiyuv:["chayav","חייב","חייב"],patur:["patur","פטור","פטור"],m:["there is a machlokes","יש מחלוקת","ס׳איז א מחלוקת"],fix:["must be fixed","צריך לתקן","מען דארף פאררעכטן"],good:["it is fine","כשר","ס׳איז גוט"]};
+     st.pics.forEach(p=>{const cap=Array.isArray(p[1])?p[1][LI]:p[1];if(cap)out.push(clean(cap)+(p[2]&&VW[p[2]]&&!/[–-]\s*\S+$/.test(cap)?W.so+VW[p[2]][LI]:"")+".")});return}
    if(st.grid){out.push(W.list+st.grid.map(id=>clean(DG[id].t[LI])).join(", ")+".");return}
    if(st.b){const op=st.b.every(x=>SPK.test(x));out.push((op?W.two:"")+st.b.map(opinion).join(". ")+".");return}
    if(st.li){out.push((st.h?clean(st.h)+" ":"")+st.li.map(clean).join(", ")+".");return}
@@ -1282,6 +1290,283 @@ window.TXT_ED=["Mishnah text with nekudos: Torat Emet 357 (CC-BY-NC), via Sefari
 
 </script>
 <script>
+// Picture diagrams for Sukkah, Shabbos and Eruvin.
+// A step {pics:[[id, captionIndex-or-text, verdict]]} draws a row of picture cards.
+// verdict: "k" kosher/allowed, "p" pasul/forbidden, "m" machlokes, "" none.
+(function(){
+const W=["en","he","yi"];
+const LW={
+ tf:["tefachim","טפחים","טפחים"],am:["amos","אמות","אמות"],
+ k:["Kosher ✓","כשר ✓","כשר ✓"],p:["Pasul ✗","פסול ✗","פסול ✗"],m:["Machlokes ⚖","מחלוקת ⚖","מחלוקת ⚖"],
+ ok:["Allowed ✓","מותר ✓","מותר ✓"],no:["Not allowed ✗","אסור ✗","אסור ✗"],chiyuv:["Chayav ✗","חייב ✗","חייב ✗"],patur:["Patur","פטור","פטור"],
+ sun:["sun","חמה","זון"],shade:["shade","צל","שאטן"],sechach:["sechach","סכך","סכך"],
+ inside:["inside (reshus hayachid)","בפנים (רשות היחיד)","אינעווייניג (רשות היחיד)"],outside:["street (reshus harabim)","בחוץ (רשות הרבים)","גאס (רשות הרבים)"],
+ ani:["poor man","עני","ארעמאן"],bh:["home owner","בעל הבית","בעל הבית"],
+ korah:["beam (korah)","קורה","קורה"],lechi:["side post (lechi)","לחי","לחי"],mavoi:["alley (mavoi)","מבוי","מבוי"],
+ house:["house","בית","הויז"],chatzer:["courtyard","חצר","חצר"],street:["street","רשות הרבים","גאס"],
+ days30:["made 30+ days before","נעשתה 30 יום לפני החג","געמאכט 30 טעג פאר'ן יום טוב"],forChag:["made for the chag","נעשתה לשם החג","געמאכט לשם יום טוב"],
+ tree:["tree","אילן","בוים"],sheet:["sheet","סדין","לייַלעך"],vine:["vine","גפן","ווינשטאק"],
+ bundle:["tied bundles","חבילות קשורות","געבונדענע בינטלעך"],loose:["untied","מותרות","אויפגעבונדן"],
+ board4:["board 4 tefachim wide","נסר רחב 4 טפחים","ברעט 4 טפחים ברייט"],board:["thin boards","נסרים דקים","דינע ברעטער"],
+ empty:["empty space","אויר","ליידיגער פלאץ"],equal:["space = sticks","הפרוץ כעומד","אזוי פיל ליידיג ווי פול"],
+ tp:["tzuras hapesach (door-frame)","צורת הפתח","צורת הפתח"],fix:["Must fix ✗","צריך לתקן ✗","מען דארף פאררעכטן ✗"],good:["OK ✓","כשר ✓","גוט ✓"],
+ lt10:["less than 10 tefachim","פחות מ־10 טפחים","ווייניגער ווי 10 טפחים"],gt20:["more than 20 amos","יותר מ־20 אמה","מער ווי 20 אמות"],
+ gt10am:["wider than 10 amos","יותר מ־10 אמות","ברייטער ווי 10 אמות"],upto10am:["up to 10 amos","עד 10 אמות","ביז 10 אמות"],
+ lt4:["less than 4 amos","פחות מ־4 אמות","ווייניגער ווי 4 אמות"],
+ roof:["house roof","תקרת הבית","דאך פון הויז"],
+};
+const lw=(k,li)=>LW[k]?LW[k][li]:k;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const G=200; // ground line
+const txt=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||11}" font-weight="${o.fw||700}" fill="${o.c||"#334"}" text-anchor="${o.a||"middle"}" ${o.rot?`transform="rotate(${o.rot} ${x} ${y})"`:""}>${esc(s)}</text>`;
+// vertical measure arrow
+const vdim=(x,y1,y2,s,c="#c62828")=>`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${c}" stroke-width="1.6" marker-start="url(#ah)" marker-end="url(#ah)"/>`+txt(x+6,(y1+y2)/2+4,s,{c,a:"start",fs:10.5});
+const hdim=(x1,x2,y,s,c="#c62828")=>`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${c}" stroke-width="1.6" marker-start="url(#ah)" marker-end="url(#ah)"/>`+txt((x1+x2)/2,y-4,s,{c,fs:10.5});
+const kid=(x,h=52)=>{const y=G;return `<g><circle cx="${x}" cy="${y-h+8}" r="8" fill="#f3c9a0" stroke="#8a5a3b"/><rect x="${x-8}" y="${y-h+16}" width="16" height="${h*0.45}" rx="5" fill="#3d6fb6"/><rect x="${x-7}" y="${y-h+16+h*0.45}" width="5" height="${h*0.4-4}" fill="#333"/><rect x="${x+2}" y="${y-h+16+h*0.45}" width="5" height="${h*0.4-4}" fill="#333"/><path d="M${x-9} ${y-h+3} q9 -8 18 0" fill="#222"/></g>`;};
+const man=(x,col="#5b4a3a",flip=0)=>{const y=G;return `<g><circle cx="${x}" cy="${y-62}" r="9" fill="#f3c9a0" stroke="#8a5a3b"/><path d="M${x-9} ${y-68} h18 v-5 h-18z" fill="#111"/><rect x="${x-10}" y="${y-52}" width="20" height="34" rx="6" fill="${col}"/><rect x="${x-8}" y="${y-18}" width="6" height="18" fill="#222"/><rect x="${x+2}" y="${y-18}" width="6" height="18" fill="#222"/></g>`;};
+const sun=(x,y)=>`<g><circle cx="${x}" cy="${y}" r="13" fill="#ffcf33" stroke="#e6a800"/>`+[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return `<line x1="${x+17*Math.cos(r)}" y1="${y+17*Math.sin(r)}" x2="${x+23*Math.cos(r)}" y2="${y+23*Math.sin(r)}" stroke="#e6a800" stroke-width="2"/>`}).join("")+`</g>`;
+// sechach row between x1..x2 at height y; style: leaves|sparse|bundle|boards|wide|spits|none
+function sech(x1,x2,y,st="leaves"){let h="";
+ if(st==="leaves"||st==="sparse"){for(let x=x1;x<x2;x+=10){if(st==="sparse"&&((x-x1)/10)%3!==0)continue;h+=`<path d="M${x} ${y} q5 -11 10 0 q-5 5 -10 0z" fill="#3e9b4f" stroke="#2d6e39" stroke-width=".8"/>`;}
+  h+=`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#8a6a3b" stroke-width="2"/>`;}
+ if(st==="bundle"){for(let x=x1;x<x2-14;x+=30){h+=`<rect x="${x}" y="${y-10}" width="28" height="10" rx="4" fill="#c9a24a" stroke="#8a6a3b"/><line x1="${x+9}" y1="${y-11}" x2="${x+9}" y2="${y+1}" stroke="#b33" stroke-width="2.4"/><line x1="${x+19}" y1="${y-11}" x2="${x+19}" y2="${y+1}" stroke="#b33" stroke-width="2.4"/>`;}}
+ if(st==="loose"){for(let x=x1;x<x2;x+=5)h+=`<line x1="${x}" y1="${y-1-(x%3)}" x2="${x+9}" y2="${y-5+(x%4)}" stroke="#b8923f" stroke-width="2"/>`;}
+ if(st==="boards"){for(let x=x1;x<x2;x+=14)h+=`<rect x="${x}" y="${y-6}" width="10" height="6" fill="#b07a45" stroke="#6b4423" stroke-width=".8"/>`;}
+ if(st==="wide"){for(let x=x1;x<x2;x+=42)h+=`<rect x="${x}" y="${y-7}" width="40" height="7" fill="#9b6436" stroke="#5c3b1e"/>`;}
+ if(st==="mat"){h+=`<rect x="${x1}" y="${y-8}" width="${x2-x1}" height="8" fill="#d8b56a" stroke="#8a6a3b"/>`;for(let x=x1+4;x<x2;x+=8)h+=`<line x1="${x}" y1="${y-8}" x2="${x}" y2="${y}" stroke="#a7863f"/>`;}
+ if(st==="oneboard"){h+=sech(x1,x2,y,"leaves")+`<rect x="${(x1+x2)/2-30}" y="${y-9}" width="60" height="9" fill="#9b6436" stroke="#5c3b1e"/>`;}
+ if(st==="ceiling"){for(let x=x1;x<x2;x+=16)h+=`<rect x="${x}" y="${y-7}" width="16" height="7" fill="#9b6436" stroke="#5c3b1e"/>`;}
+ if(st==="loosened"){for(let x=x1,i=0;x<x2;x+=16,i++)h+=`<rect x="${x}" y="${y-7-(i%2?3:0)}" width="16" height="7" fill="#9b6436" stroke="#5c3b1e" transform="rotate(${i%2?8:-6} ${x+8} ${y-4})"/>`;}
+ if(st==="removed"){for(let x=x1,i=0;x<x2;x+=16,i++)if(i%2===0)h+=`<rect x="${x}" y="${y-7}" width="16" height="7" fill="#9b6436" stroke="#5c3b1e"/>`;}
+ if(st==="spits"){for(let x=x1;x<x2;x+=16)h+=`<rect x="${x}" y="${y-5}" width="8" height="5" fill="#777" stroke="#444" stroke-width=".8"/>`;}
+ return h;}
+// back wall + side walls; walls = 2|3 ; top = y of roof
+function walls(x1,x2,top,o={}){const bot=G-(o.hang||0);let h="";
+ h+=`<rect x="${x1}" y="${top}" width="${x2-x1}" height="${bot-top}" fill="#f6ead2" stroke="#d6c29a"/>`;// back wall
+ h+=`<rect x="${x1-8}" y="${top}" width="8" height="${bot-top}" fill="#c89f68" stroke="#8a6a3b"/>`;
+ if(o.walls!==2)h+=`<rect x="${x2}" y="${top}" width="8" height="${bot-top}" fill="#c89f68" stroke="#8a6a3b"/>`;
+ else h+=`<rect x="${x2}" y="${top}" width="8" height="${bot-top}" fill="none" stroke="#c62828" stroke-dasharray="4 3"/>`;
+ return h;}
+// little top-down plan showing number of walls
+const plan=(n,x=125,y=6)=>{let h=`<rect x="${x}" y="${y}" width="30" height="30" fill="#fff" stroke="#ccc"/>`;
+ const s=[[x,y,x+30,y],[x,y,x,y+30],[x+30,y,x+30,y+30],[x,y+30,x+30,y+30]];
+ for(let i=0;i<3;i++){const l=s[i];h+=`<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}" stroke="${i<n?"#8a6a3b":"#c62828"}" stroke-width="${i<n?4:1.5}" ${i<n?"":'stroke-dasharray="3 2"'}/>`;}
+ return h;};
+
+// ---------- the scenes ----------
+const S={};
+// generic sukkah: o = {h:"low"|"ok"|"tall", st:sechach style, walls, sun, tree, upper, sheet:"over"|"under", vine, hang, gapTop, house, cone, lean, bed, label}
+S.sukkah=(o,li)=>{let h="",x1=60,x2=210;
+ const top=o.h==="low"?G-34:o.h==="tall"?28:G-118;
+ if(o.sun)h+=sun(36,30)+`<line x1="48" y1="40" x2="${o.sunHit||120}" y2="${G}" stroke="#ffcf33" stroke-width="5" opacity=".55"/>`;
+ if(o.tree)h+=`<rect x="226" y="60" width="12" height="${G-60}" fill="#7a4f2a"/><path d="M232 70 Q150 40 40 ${top-6}" stroke="#7a4f2a" stroke-width="6" fill="none"/><ellipse cx="150" cy="${top-20}" rx="110" ry="24" fill="#4caf50" opacity=".8"/>`+txt(240,54,lw("tree",li));
+ if(o.house){// dofen akumah: house walls with roof edges and sechach in middle
+  h+=`<rect x="20" y="${top}" width="10" height="${G-top}" fill="#9aa1ad"/><rect x="240" y="${top}" width="10" height="${G-top}" fill="#9aa1ad"/>`;
+  h+=`<rect x="20" y="${top-8}" width="${o.house}" height="8" fill="#6c7380"/><rect x="${250-o.house}" y="${top-8}" width="${o.house}" height="8" fill="#6c7380"/>`;
+  h+=sech(20+o.house,250-o.house,top,"leaves")+hdim(30,20+o.house,top+22,o.lt?lw("lt4",li):"4 "+lw("am",li),"#c62828")+txt(135,top+48,lw("roof",li)+" ↔ "+lw("sechach",li),{fs:10,c:"#555"});
+  h+=`<rect x="25" y="${top+60}" width="220" height="${G-top-60}" fill="#f6ead2" opacity=".5"/>`;
+  return h+kid(135);}
+ if(o.cone){h+=`<path d="M60 ${G} L135 40 L210 ${G}z" fill="#f0e2c0" stroke="#8a6a3b" stroke-width="3"/>`;for(let i=0;i<9;i++)h+=`<path d="M${66+i*8} ${G-12-i*17} q6 -6 9 2" fill="#3e9b4f"/>`;return h+kid(135,48);}
+ if(o.lean){h+=`<rect x="40" y="40" width="18" height="${G-40}" fill="#9aa1ad"/><path d="M58 40 L215 ${G}" stroke="#8a6a3b" stroke-width="4"/>`;for(let i=0;i<10;i++)h+=`<path d="M${64+i*15} ${46+i*15.5} q6 -8 10 0" fill="#3e9b4f"/>`;return h+kid(95,48);}
+ if(o.hay){h+=`<path d="M40 ${G} Q60 60 135 52 Q210 60 230 ${G}z" fill="#e3c35a" stroke="#a78a2b"/><path d="M85 ${G} V120 Q135 95 185 120 V${G}z" fill="#fff6d8" stroke="#a78a2b"/>`;return h+kid(135,48);}
+ h+=walls(x1,x2,top,o);
+ if(o.gapTop){h+=sech(x1+o.gapTop,x2,top,o.st||"leaves")+hdim(x1,x1+o.gapTop,top+16,"3 "+lw("tf",li));}
+ else h+=sech(x1-8,x2+8,top,o.st||"leaves");
+ if(o.sheet==="over")h+=`<path d="M${x1-10} ${top-14} Q135 ${top-28} ${x2+10} ${top-14}" fill="#b388ff" opacity=".75" stroke="#6a3fb5"/>`+txt(135,top-26,lw("sheet",li),{c:"#6a3fb5"});
+ if(o.sheet==="under")h+=`<path d="M${x1} ${top+6} Q135 ${top+22} ${x2} ${top+6}" fill="#b388ff" opacity=".75" stroke="#6a3fb5"/>`+txt(135,top+34,lw("sheet",li),{c:"#6a3fb5"});
+ if(o.vine)h+=`<path d="M230 ${G} C240 120 230 ${top-30} 135 ${top-8} S40 ${top-10} 50 ${top+30}" stroke="#2d6e39" stroke-width="3" fill="none"/>`+[80,110,140,170,200].map(x=>`<circle cx="${x}" cy="${top-9}" r="5" fill="#7b3fa0"/>`).join("")+txt(242,G-60,lw("vine",li),{c:"#2d6e39"});
+ if(o.upper){const t2=top-62;h+=walls(x1,x2,t2,{})+sech(x1-8,x2+8,t2,"leaves")+`<line x1="${x1-8}" y1="${top}" x2="${x2+8}" y2="${top}" stroke="#8a6a3b" stroke-width="4"/>`+txt(135,t2+40,o.upLbl||"",{c:"#2d6e39",fs:11})+txt(135,top+40,o.lowLbl||"",{c:"#c62828",fs:11});}
+ if(o.bed)h+=`<rect x="100" y="${G-26}" width="72" height="14" fill="#8d6e63"/><rect x="100" y="${G-12}" width="6" height="12" fill="#5d4037"/><rect x="166" y="${G-12}" width="6" height="12" fill="#5d4037"/>`+(o.bed==="canopy"?`<line x1="103" y1="${G-26}" x2="103" y2="${G-70}" stroke="#5d4037" stroke-width="3"/><line x1="169" y1="${G-26}" x2="169" y2="${G-70}" stroke="#5d4037" stroke-width="3"/><path d="M98 ${G-70} h76 v26 h-76z" fill="#b388ff" opacity=".7"/>`:`<path d="M96 ${G-26} Q136 ${G-58} 176 ${G-26}" fill="#b388ff" opacity=".7" stroke="#6a3fb5"/>`);
+ if(o.hang)h+=vdim(x2+22,G-o.hang,G,"3 "+lw("tf",li));
+ if(o.h==="low")h+=kid(240,62)+vdim(40,top,G,lw("lt10",li));
+ else if(o.h==="tall")h+=kid(135,30)+vdim(40,top,G,lw("gt20",li));
+ else if(!o.bed&&!o.upper)h+=kid(135);
+ if(o.dim)h+=vdim(40,top,G,"10 "+lw("tf",li)+" – 20 "+lw("am",li),"#2d6e39");
+ if(o.walls)h+=plan(o.walls);
+ if(o.cal)h+=`<rect x="226" y="${G-58}" width="44" height="40" rx="4" fill="#fff" stroke="#888"/><rect x="226" y="${G-58}" width="44" height="11" rx="3" fill="#c62828"/>`+txt(248,G-28,o.cal,{fs:12,c:"#333"});
+ return h;};
+// Shabbos: two reshuyos with a hand passing an object. o={from:"ani"|"bh", act:"out"|"in", who:"ani"|"bh"|"both", put:..}
+S.hotzaah=(o,li)=>{let h="";
+ h+=`<rect x="0" y="30" width="140" height="${G-30}" fill="#fff6d8" stroke="#c9a24a" stroke-width="2"/><path d="M0 30 L70 4 L140 30z" fill="#c96b4b"/>`+txt(70,G+16,lw("inside",li),{fs:9.5});
+ h+=`<rect x="146" y="30" width="134" height="${G-30}" fill="#e3f1fb"/>`+txt(212,G+16,lw("outside",li),{fs:9.5});
+ h+=`<rect x="134" y="30" width="12" height="${G-30}" fill="#8a6a3b"/><rect x="132" y="92" width="16" height="36" fill="#fff" stroke="#8a6a3b"/>`;
+ h+=man(60,"#5b4a3a")+txt(60,G-80,lw("bh",li),{fs:10})+man(222,"#7c8b5a")+txt(222,G-80,lw("ani",li),{fs:10});
+ const hx=o.arm==="ani"?100:178,hy=112;
+ const arm=(fx,tx)=>`<path d="M${fx} ${G-46} Q${(fx+tx)/2} ${hy-24} ${tx} ${hy}" stroke="#f3c9a0" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="${tx}" cy="${hy}" r="5" fill="#f3c9a0"/>`;
+ h+=o.arm==="ani"?arm(212,hx):arm(70,hx);
+ if(o.meet)h+=o.arm==="ani"?arm(70,hx-4):arm(212,hx+4);
+ h+=`<rect x="${hx-9}" y="${hy-22}" width="18" height="15" rx="2" fill="#e57373" stroke="#9a2f2f"/><line x1="${hx}" y1="${hy-22}" x2="${hx}" y2="${hy-7}" stroke="#fff" stroke-width="2"/>`;
+ h+=o.dir==="out"?`<path d="M112 76 L172 76" stroke="#2d6e39" stroke-width="3" marker-end="url(#ahg)"/>`:`<path d="M172 76 L112 76" stroke="#2d6e39" stroke-width="3" marker-end="url(#ahg)"/>`;
+ return h;};
+// Eruvin: alley seen from above/front. o={korahH:"ok"|"high", wide:bool, lechi:bool}
+S.mavoi=(o,li)=>{let h="";const a1=o.wide?62:98,a2=o.wide?218:182;
+ h+=`<rect x="0" y="40" width="${a1}" height="${G-40}" fill="#c9b7a0" stroke="#8a7"/><rect x="${a2}" y="40" width="${280-a2}" height="${G-40}" fill="#c9b7a0" stroke="#8a7"/>`;
+ h+=`<rect x="${a1}" y="${G-6}" width="${a2-a1}" height="6" fill="#bbb"/>`+txt(140,G+16,lw("mavoi",li),{fs:10});
+ for(const y of [70,120]){for(let x=10;x<a1-16;x+=26)h+=`<rect x="${x}" y="${y}" width="14" height="20" fill="#9ad0f5" stroke="#678"/>`;for(let x=a2+10;x<266;x+=26)h+=`<rect x="${x}" y="${y}" width="14" height="20" fill="#9ad0f5" stroke="#678"/>`;}
+ const ky=o.high?34:74;
+ if(o.korah!==0){h+=`<rect x="${a1-6}" y="${ky}" width="${a2-a1+12}" height="9" fill="#8a5a2b" stroke="#4d2f12"/>`+txt(140,ky+21,lw("korah",li),{fs:10,c:"#4d2f12"});
+  h+=`<line x1="${a2-8}" y1="${ky+11}" x2="${a2-8}" y2="${G}" stroke="${o.high?"#c62828":"#2d6e39"}" stroke-width="1.6" marker-start="url(#ah)" marker-end="url(#ah)"/>`;
+  if(o.high)h+=txt(a2-12,110,lw("gt20",li),{c:"#c62828",a:"end",fs:10});}
+ h+=hdim(a1,a2,G-62,lw(o.wide?"gt10am":"upto10am",li),o.wide?"#c62828":"#2d6e39");
+ if(o.lechi)h+=`<rect x="${a1}" y="60" width="7" height="${G-60}" fill="#6b4423"/>`+txt(a1+30,56,lw("lechi",li),{fs:10});
+ if(o.tp)h+=`<rect x="${a1}" y="60" width="6" height="${G-60}" fill="#6b4423"/><rect x="${a2-6}" y="60" width="6" height="${G-60}" fill="#6b4423"/><path d="M${a1+3} 60 H${a2-3}" stroke="#333" stroke-width="2"/>`+txt(140,54,lw("tp",li),{fs:10});
+ if(o.kid)h+=kid(140,46);
+ return h;};
+
+const DEF=`<defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#c62828"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#2d6e39"/></marker></defs>`;
+const VC={good:"#2e7d32",fix:"#c62828",k:"#2e7d32",ok:"#2e7d32",patur:"#2e7d32",p:"#c62828",no:"#c62828",chiyuv:"#c62828",m:"#e08a00"};
+window.PIC=window.PIC||{};
+window.drawPic=function(id,cap,v,li){const p=PIC[id];if(!p)return"";
+ const body=S[p.s](p,li);
+ const vb=v?`<div class="pv" style="background:${VC[v]||"#555"}">${esc(lw(v,li))}</div>`:"";
+ return `<figure class="pic">${vb}<svg viewBox="0 0 280 222" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(cap||"")}">${DEF}<rect x="0" y="${G}" width="280" height="22" fill="#d9c7a3"/>${body}</svg>${cap?`<figcaption>${esc(cap)}</figcaption>`:""}</figure>`;};
+window.picsHTML=function(st,li){return '<div class="pics">'+st.pics.map(p=>drawPic(p[0],Array.isArray(p[1])?p[1][li]:p[1],p[2],li)).join("")+'</div>'};
+})();
+
+</script><script>
+// Picture-first content for Sukkah, Shabbos and Eruvin.
+// Text steps are [en,he,yi]; {b:[[en,he,yi],...]} two sides; {pics:[[picId,[en,he,yi],verdict]]}
+(function(){
+const P=window.PIC;
+Object.assign(P,{
+ sk_tall:{s:"sukkah",h:"tall"}, sk_low:{s:"sukkah",h:"low"}, sk_2w:{s:"sukkah",walls:2}, sk_3w:{s:"sukkah",walls:3},
+ sk_sun:{s:"sukkah",st:"sparse",sun:1}, sk_good:{s:"sukkah",dim:1,walls:3},
+ sk_old:{s:"sukkah",cal:"30+"}, sk_chag:{s:"sukkah",cal:"🌿"},
+ sk_tree:{s:"sukkah",tree:1}, sk_upper:{s:"sukkah",upper:1},
+ sk_sheet_over:{s:"sukkah",sheet:"over",sun:1,sunHit:60}, sk_sheet_under:{s:"sukkah",sheet:"under"},
+ sk_bed_flat:{s:"sukkah",bed:"canopy"}, sk_bed_slope:{s:"sukkah",bed:"slope"},
+ sk_vine:{s:"sukkah",vine:1}, sk_leaves:{s:"sukkah"},
+ sk_bundle:{s:"sukkah",st:"bundle"}, sk_loose:{s:"sukkah",st:"loose"},
+ sk_boards:{s:"sukkah",st:"boards"}, sk_oneboard:{s:"sukkah",st:"oneboard"},
+ sk_ceiling:{s:"sukkah",st:"ceiling"}, sk_loosened:{s:"sukkah",st:"loosened"}, sk_removed:{s:"sukkah",st:"removed"},
+ sk_spits:{s:"sukkah",st:"spits"}, sk_hay:{s:"sukkah",hay:1},
+ sk_hang:{s:"sukkah",hang:20}, sk_gaptop:{s:"sukkah",gapTop:24},
+ sk_house4:{s:"sukkah",house:70}, sk_house3:{s:"sukkah",house:40,lt:1},
+ sk_cone:{s:"sukkah",cone:1}, sk_lean:{s:"sukkah",lean:1}, sk_mat:{s:"sukkah",st:"mat"},
+ sh_ani_in_give:{s:"hotzaah",arm:"ani",dir:"in"}, sh_ani_in_take:{s:"hotzaah",arm:"ani",dir:"out"},
+ sh_bh_out_give:{s:"hotzaah",arm:"bh",dir:"out"}, sh_bh_out_take:{s:"hotzaah",arm:"bh",dir:"in"},
+ sh_ani_meet_in:{s:"hotzaah",arm:"ani",meet:1,dir:"in"}, sh_ani_meet_out:{s:"hotzaah",arm:"ani",meet:1,dir:"out"},
+ sh_bh_meet_out:{s:"hotzaah",arm:"bh",meet:1,dir:"out"}, sh_bh_meet_in:{s:"hotzaah",arm:"bh",meet:1,dir:"in"},
+ ev_high:{s:"mavoi",high:1,kid:1}, ev_ok:{s:"mavoi",kid:1}, ev_wide:{s:"mavoi",wide:1,kid:1}, ev_tp:{s:"mavoi",wide:1,tp:1,korah:0},
+ ev_lechi:{s:"mavoi",lechi:1,korah:0}, ev_korah:{s:"mavoi"}, ev_both:{s:"mavoi",lechi:1},
+});
+const PX=window.PX=window.PX||{};
+const add=(mas,c,m,l,t,s)=>{(PX[mas]=PX[mas]||[]).push({c,m,l,en:{t:t[0],s:conv(s,0)},he:{t:t[1],s:conv(s,1)},yi:{t:t[2],s:conv(s,2)}})};
+const conv=(s,li)=>s.map(x=>x.pics?x:x.b?{b:x.b.map(a=>a[li])}:x.li?{h:x.h?x.h[li]:"",li:x.li.map(a=>a[li])}:x[li]);
+
+/* ============ SUKKAH PEREK 1 ============ */
+add("sukkah",1,1,1,["How a sukkah must look","איך צריכה להיראות סוכה","ווי א סוכה דארף אויסזען"],[
+ ["Let's look at sukkos and see which are kosher!","בואו נסתכל על סוכות ונראה אילו כשרות!","לאמיר קוקן אויף סוכות און זען וועלכע זענען כשר!"],
+ {pics:[["sk_tall",["Taller than 20 amos (R' Yehuda: kosher)","גבוהה יותר מעשרים אמה (רבי יהודה: כשרה)","העכער פון צוואנציג אמות (רבי יהודה: כשר)"],"p"],
+        ["sk_low",["Lower than 10 tefachim","נמוכה מעשרה טפחים","נידעריגער פון צען טפחים"],"p"],
+        ["sk_2w",["Only 2 walls","רק שתי דפנות","נאר צוויי ווענט"],"p"],
+        ["sk_sun",["More sun than shade","חמתה מרובה מצלתה","מער זון ווי שאטן"],"p"],
+        ["sk_good",["10 tefachim to 20 amos, 3 walls, more shade","בין 10 טפחים ל־20 אמה, 3 דפנות, צל מרובה","פון 10 טפחים ביז 20 אמות, 3 ווענט, מער שאטן"],"k"]]},
+ ["What about an old sukkah – built more than 30 days before Sukkos?","ומה עם סוכה ישנה – שנבנתה יותר מ־30 יום לפני החג?","און וואס איז מיט אן אלטע סוכה – געבויט מער ווי 30 טעג פאר סוכות?"],
+ {b:[["Beis Shammai: pasul","בית שמאי: פסולה","בית שמאי: פסול"],["Beis Hillel: kosher","בית הלל: כשרה","בית הלל: כשר"]]},
+ {pics:[["sk_old",["Built 30+ days before, not for Sukkos","נבנתה 30 יום לפני, לא לשם החג","געבויט 30 טעג פריער, נישט פאר סוכות"],"m"],
+        ["sk_chag",["Built for Sukkos – even at the start of the year","נבנתה לשם החג – אפילו מתחילת השנה","געבויט פאר סוכות – אפילו פון אנהייב יאר"],"k"]]},
+ ["Result: a sukkah made for the chag is always kosher","תוצאה: סוכה שנעשתה לשם החג – תמיד כשרה","רעזולטאט: א סוכה וואס מ׳האט געמאכט פאר יום טוב איז אלעמאל כשר"]]);
+
+add("sukkah",1,2,1,["Under a tree, and a sukkah on a sukkah","תחת האילן, וסוכה על גבי סוכה","אונטער א בוים, און א סוכה אויף א סוכה"],[
+ ["The sechach must be the only thing above you","הסכך צריך להיות הדבר היחיד מעליך","דער סכך דארף זיין דאס איינציגע איבער דיר"],
+ {pics:[["sk_tree",["Sukkah under a tree – like sitting inside a house","סוכה תחת האילן – כאילו עשאה בתוך הבית","סוכה אונטער א בוים – ווי אין שטוב"],"p"],
+        ["sk_upper",["Sukkah on top of a sukkah: the top one is kosher, the bottom one is pasul","סוכה על גבי סוכה: העליונה כשרה, התחתונה פסולה","א סוכה אויף א סוכה: די אויבערשטע כשר, די אונטערשטע פסול"],"m"]]},
+ ["Rabbi Yehuda: if nobody can live in the top one, the bottom one is kosher","רבי יהודה: אם אין דיורין בעליונה – התחתונה כשרה","רבי יהודה: אויב מ׳קען נישט וואוינען אין די אויבערשטע – איז די אונטערשטע כשר"]]);
+
+add("sukkah",1,3,1,["A sheet over or under the sechach","סדין מעל או מתחת לסכך","א לייַלעך איבער אדער אונטער'ן סכך"],[
+ ["A sheet is not sechach – it blocks the real sechach","סדין אינו סכך – הוא מפריע לסכך האמיתי","א לייַלעך איז נישט קיין סכך – עס שטערט דעם אמת׳ן סכך"],
+ {pics:[["sk_sheet_over",["Sheet on top because of the sun","סדין מעליה מפני החמה","א לייַלעך אויבן צוליב דער זון"],"p"],
+        ["sk_sheet_under",["Sheet underneath so leaves won't fall","סדין תחתיה מפני הנשר","א לייַלעך אונטן אז די בלעטער זאלן נישט פאלן"],"p"],
+        ["sk_bed_flat",["Sheet on a bed frame with a flat roof (kinof)","על גבי הקינוף – גג שטוח","אויף א בעט־ראם מיט א גלייכן דאך (קינוף)"],"p"],
+        ["sk_bed_slope",["Sheet sloping down from bed poles (niklitin)","על גבי נקליטי המטה – משופע","א שיפּועדיגע לייַלעך אויף די בעט־שטאנגען (נקליטין)"],"k"]]},
+ ["A sloping sheet has no roof, so it's not a 'tent' inside the sukkah","סדין משופע אין לו גג – ולכן אינו אוהל בתוך הסוכה","א שיפּועדיגע לייַלעך האט נישט קיין דאך – דעריבער איז עס נישט קיין אוהל"]]);
+
+add("sukkah",1,4,2,["What can be used for sechach?","במה מסככין?","מיט וואס מעג מען סככ'ן?"],[
+ {pics:[["sk_vine",["A vine still growing, with sechach on top","גפן מחוברת וסכך על גבה","א וואקסנדיגער ווינשטאק מיט סכך אויף אים"],"p"],
+        ["sk_leaves",["More sechach than vine – or the vine was cut","הסכך מרובה מהגפן – או שקצצה","מער סכך ווי ווינשטאק – אדער מ׳האט אים אפגעשניטן"],"k"]]},
+ {h:["The rule – good sechach must be:","הכלל – סכך כשר צריך להיות:","דער כלל – כשר'ער סכך דארף זיין:"],li:[["🌱 grown from the ground","🌱 גידולו מן הארץ","🌱 געוואקסן פון דער ערד"],["✂️ no longer attached","✂️ תלוש","✂️ שוין אפגעריסן"],["🚫 not able to become tamei (not a keili or food)","🚫 אינו מקבל טומאה (לא כלי ולא אוכל)","🚫 נישט מקבל טומאה (נישט קיין כלי און נישט קיין עסן)"]]},
+ ["Result: branches, reeds and leaves are kosher sechach","תוצאה: ענפים, קנים ועלים – סכך כשר","רעזולטאט: צווייגן, ראָר און בלעטער זענען כשר׳ער סכך"]]);
+
+add("sukkah",1,5,1,["Bundles of straw or wood","חבילות של קש ועצים","בינטלעך שטרוי אדער האלץ"],[
+ {pics:[["sk_bundle",["Sechach of tied bundles","סיכך בחבילות קשורות","סכך פון געבונדענע בינטלעך"],"p"],
+        ["sk_loose",["Untie them – now kosher!","התירן – כשרה!","אויפגעבונדן – יעצט כשר!"],"k"]]},
+ ["For walls – even tied bundles are fine","לדפנות – גם חבילות כשרות","פאר ווענט – אפילו בינטלעך זענען גוט"]]);
+
+add("sukkah",1,6,2,["Boards for sechach","סיכוך בנסרים","ברעטער פאר סכך"],[
+ {b:[["Rabbi Yehuda: you may use boards","רבי יהודה: מסככין בנסרים","רבי יהודה: מ׳מעג סככ׳ן מיט ברעטער"],["Rabbi Meir: no boards","רבי מאיר: אוסר","רבי מאיר: אסור"]]},
+ {pics:[["sk_boards",["Sechach of thin boards","סכך של נסרים","סכך פון ברעטער"],"m"],
+        ["sk_oneboard",["One board 4 tefachim wide – kosher, but don't sleep under it","נסר רחב 4 טפחים – כשרה, ובלבד שלא יישן תחתיו","איין ברעט 4 טפחים ברייט – כשר, נאר מ׳זאל נישט שלאפן דערונטער"],"k"]]}]);
+
+add("sukkah",1,7,3,["A ceiling of boards with no plaster","תקרה שאין עליה מעזיבה","א סטעליע פון ברעטער אן טינק"],[
+ ["A ceiling of nailed boards is like a house roof. How do you fix it?","תקרה של נסרים מסומרים היא כמו גג של בית. איך מתקנים?","א סטעליע פון צוגענאגלטע ברעטער איז ווי א דאך פון א הויז. ווי פאררעכט מען עס?"],
+ {pics:[["sk_ceiling",["Closed ceiling of boards","תקרה סגורה של נסרים","א פארמאכטע סטעליע פון ברעטער"],"p"],
+        ["sk_loosened",["Loosen them (shake them loose)","מפקפק – מזיז אותם","מפקפק – אויפלאזן זיי"],"m"],
+        ["sk_removed",["Take out every other board","נוטל אחת מבינתיים","ארויסנעמען יעדן צווייטן ברעט"],"m"]]},
+ {b:[["Rabbi Yehuda says Beis Shammai: loosen AND remove; Beis Hillel: loosen OR remove","רבי יהודה אומר: בית שמאי – מפקפק ונוטל; בית הלל – מפקפק או נוטל","רבי יהודה זאגט: בית שמאי – אויפלאזן און ארויסנעמען; בית הלל – אויפלאזן אדער ארויסנעמען"],["Rabbi Meir: only removing helps, not loosening","רבי מאיר: נוטל אחת מבינתיים ואינו מפקפק","רבי מאיר: נאר ארויסנעמען, נישט אויפלאזן"]]}]);
+
+add("sukkah",1,8,2,["Metal spits, bed boards, and a haystack","שפודים, ארוכות המטה, וגדיש","שפּיזן, בעט־ברעטער, און א הויפן היי"],[
+ {pics:[["sk_spits",["Spits or bed boards with as much space as there are sticks","שפודין עם רווח כמותן","שפּיזן מיט אזוי פיל ליידיג ווי די שפּיזן"],"k"],
+        ["sk_hay",["Digging a hole in a haystack","חוטט בגדיש","א לאך אויסגראבן אין א הויפן היי"],"p"]]},
+ ["The space is filled with kosher sechach, so it works","את הרווח ממלאים בסכך כשר – וכך היא כשרה","דעם ליידיגן פלאץ פילט מען מיט כשר׳ן סכך – און עס איז כשר"],
+ ["A haystack wasn't built to be a sukkah – it's just a hole","גדיש לא נעשה לשם סוכה – זה רק חור","א הויפן היי איז נישט געמאכט געווארן פאר א סוכה – ס׳איז נאר א לאך"]]);
+
+add("sukkah",1,9,2,["Hanging walls and a gap in the sechach","דפנות תלויות והרחקת הסכך","הענגענדע ווענט און א שפּאַלט אין סכך"],[
+ {pics:[["sk_hang",["Wall hangs down but stops 3 tefachim above the ground","דופן תלויה – גבוהה 3 טפחים מן הארץ","א וואנט הענגט אראפ, 3 טפחים איבער דער ערד"],"p"],
+        ["sk_good",["Wall built up from the ground 10 tefachim – kosher","דופן מלמטה למעלה – 10 טפחים – כשרה","א וואנט פון אונטן ארויף 10 טפחים – כשר"],"k"],
+        ["sk_gaptop",["Sechach 3 tefachim away from the wall","הרחיק את הסכך 3 טפחים מן הדופן","דער סכך איז 3 טפחים אוועק פון וואנט"],"p"]]},
+ ["Why 3? Less than 3 tefachim counts as closed (lavud)","למה 3? פחות מ־3 טפחים – כסתום (לבוד)","פארוואס 3? ווייניגער ווי 3 טפחים ווערט גערעכנט פארמאכט (לבוד)"],
+ ["Rabbi Yosi: a hanging wall is kosher if it is 10 tefachim tall","רבי יוסי: גם מלמעלה למטה – אם יש בה 10 טפחים","רבי יוסי: א הענגענדע וואנט איז כשר אויב זי איז 10 טפחים הויך"]]);
+
+add("sukkah",1,10,3,["A house with a hole in the roof","בית שנפחת","א הויז מיט א לאך אין דאך"],[
+ ["You put sechach in the hole. The roof between the wall and the sechach is like a 'bent wall' (dofen akumah)","שמים סכך בחור. התקרה שבין הכותל לסכך היא כדופן עקומה","מ׳לייגט סכך אין לאך. דער דאך צווישן וואנט און סכך איז ווי א געבויגענע וואנט (דופן עקומה)"],
+ {pics:[["sk_house4",["4 amos of roof between the wall and the sechach","4 אמות תקרה בין הכותל לסכך","4 אמות דאך צווישן וואנט און סכך"],"p"],
+        ["sk_house3",["Less than 4 amos","פחות מ־4 אמות","ווייניגער ווי 4 אמות"],"k"]]},
+ ["The same for a courtyard with a covered porch, and for a big sukkah with pasul sechach all around","וכן חצר המוקפת אכסדרה, וסוכה גדולה שהקיפוה בסכך פסול","די זעלבע איז ביי א הויף מיט א גאניק, און א גרויסע סוכה מיט פסול׳ן סכך ארום"]]);
+
+add("sukkah",1,11,2,["A pointed sukkah, and a reed mat","סוכה כמין צריף, ומחצלת","א שפּיציגע סוכה, און א מאטע"],[
+ {pics:[["sk_cone",["Shaped like a tent (no flat roof)","כמין צריף – בלי גג","ווי א געצעלט – אן א דאך"],"m"],
+        ["sk_lean",["Sechach leaning against a wall","סמכה לכותל","סכך אנגעלענט אויף א וואנט"],"m"]]},
+ {b:[["Rabbi Eliezer: pasul – it has no roof","רבי אליעזר: פסולה – אין לה גג","רבי אליעזר: פסול – ס׳האט נישט קיין דאך"],["Chachamim: kosher","חכמים: כשרה","חכמים: כשר"]]},
+ {pics:[["sk_mat",["A big reed mat – depends what it was made for","מחצלת קנים גדולה – תלוי לשם מה נעשתה","א גרויסע מאטע פון ראָר – ס׳ווענדט זיך פאר וואס מ׳האט זי געמאכט"],""]]},
+ {b:[["Made for lying on → can become tamei → not sechach","עשאה לשכיבה → מקבלת טומאה → אין מסככין בה","געמאכט צו ליגן → מקבל טומאה → נישט קיין סכך"],["Made for sechach → kosher sechach","עשאה לסכוך → מסככין בה","געמאכט פאר סכך → כשר׳ער סכך"]]},
+ ["Rabbi Eliezer: same for a small or big mat","רבי אליעזר: אחת קטנה ואחת גדולה","רבי אליעזר: סיי א קליינע סיי א גרויסע"]]);
+
+/* ============ SHABBOS 1:1 ============ */
+add("shabbos",1,1,3,["Passing things in and out on Shabbos","יציאות השבת – הוצאה מרשות לרשות","טראגן אריין און ארויס שבת"],[
+ ["A home owner is inside, a poor man is outside, with a window between them","בעל הבית בפנים, העני בחוץ, וחלון ביניהם","דער בעל הבית איז אינעווייניג, דער ארעמאן איז אינדרויסן, מיט א פענסטער צווישן זיי"],
+ ["The rule: one person must BOTH pick up (akirah) AND put down (hanachah) to be chayav","הכלל: חייב רק מי שעשה גם עקירה וגם הנחה","דער כלל: מ׳איז נאר חייב ווען דער זעלבער מענטש טוט סיי עקירה (אויפהייבן) סיי הנחה (אוועקלייגן)"],
+ {pics:[["sh_ani_in_give",["Poor man reaches in and puts it in the owner's hand → poor man chayav","העני פשט ידו לפנים ונתן לבעל הבית → העני חייב","דער ארעמאן שטרעקט אריין און גיט עס אין בעל הבית׳ס האנט → דער ארעמאן חייב"],"chiyuv"],
+        ["sh_ani_in_take",["Poor man reaches in, takes it from the owner's hand, brings it out → poor man chayav","העני נטל מיד בעל הבית והוציא → העני חייב","דער ארעמאן נעמט פון בעל הבית׳ס האנט און ברענגט ארויס → דער ארעמאן חייב"],"chiyuv"],
+        ["sh_bh_out_give",["Owner reaches out and puts it in the poor man's hand → owner chayav","בעל הבית פשט ידו לחוץ ונתן לעני → בעל הבית חייב","דער בעל הבית שטרעקט ארויס און גיט עס דעם ארעמאן → בעל הבית חייב"],"chiyuv"],
+        ["sh_bh_out_take",["Owner reaches out, takes from the poor man, brings it in → owner chayav","בעל הבית נטל מיד העני והכניס → בעל הבית חייב","דער בעל הבית נעמט פון ארעמאן און ברענגט אריין → בעל הבית חייב"],"chiyuv"]]},
+ ["Now: each one did only half the job","ועכשיו: כל אחד עשה רק חצי מלאכה","יעצט: יעדער האט געטון נאר א האלבע מלאכה"],
+ {pics:[["sh_ani_meet_in",["Poor man's hand is inside – the owner takes it from his hand","יד העני בפנים – ובעל הבית נטל מתוכה","דעם ארעמאנ׳ס האנט איז אינעווייניג – דער בעל הבית נעמט עס פון זיין האנט"],"patur"],
+        ["sh_ani_meet_out",["Owner puts it into the poor man's hand – the poor man brings it out","בעל הבית נתן לתוכה – והעני הוציא","דער בעל הבית לייגט עס אין זיין האנט – דער ארעמאן ברענגט ארויס"],"patur"],
+        ["sh_bh_meet_out",["Owner's hand is outside – the poor man takes it","יד בעל הבית בחוץ – והעני נטל מתוכה","דעם בעל הבית׳ס האנט איז אינדרויסן – דער ארעמאן נעמט עס"],"patur"],
+        ["sh_bh_meet_in",["Poor man puts it into the owner's hand – the owner brings it in","העני נתן לתוכה – ובעל הבית הכניס","דער ארעמאן לייגט עס אין בעל הבית׳ס האנט – דער בעל הבית ברענגט אריין"],"patur"]]},
+ ["Result: 2 inside + 2 outside = chayav; 2 + 2 more = patur, but still not allowed","תוצאה: ב׳ שהן ד׳ בפנים, וב׳ שהן ד׳ בחוץ; ובמקום שפטורים – עדיין אסור","רעזולטאט: 2 וואס זענען 4 אינעווייניג און 2 וואס זענען 4 אינדרויסן; וואו מ׳איז פטור – איז פונדעסטוועגן אסור"]]);
+
+/* ============ ERUVIN 1:1–1:2 ============ */
+add("eruvin",1,1,2,["How tall and how wide may an alley be?","מבוי – גובה ורוחב","ווי הויך און ווי ברייט מעג א געסל זיין?"],[
+ ["An alley (mavoi) gets a beam (korah) on top so you may carry in it on Shabbos","למבוי שמים קורה כדי שיהיה מותר לטלטל בו בשבת","אויף א געסל (מבוי) לייגט מען א קורה אז מ׳זאל מעגן טראגן שבת"],
+ {pics:[["ev_high",["Beam higher than 20 amos → must lower it","קורה גבוהה מעשרים אמה → ימעט","א קורה העכער פון 20 אמות → מען דארף אראפלאזן"],"fix"],
+        ["ev_ok",["Beam between 10 tefachim and 20 amos","קורה בין 10 טפחים ל־20 אמה","א קורה צווישן 10 טפחים און 20 אמות"],"good"],
+        ["ev_wide",["Alley wider than 10 amos → must make it narrower","רחב מעשר אמות → ימעט","א געסל ברייטער ווי 10 אמות → מען דארף פארשמעלערן"],"fix"],
+        ["ev_tp",["Wide alley with a door-frame (tzuras hapesach) → fine","רחב, אבל יש לו צורת הפתח → אין צריך למעט","א ברייט געסל מיט א צורת הפתח → גוט"],"good"]]},
+ ["Rabbi Yehuda: a high beam doesn't need lowering","רבי יהודה: גבוה – אינו צריך למעט","רבי יהודה: א הויכע קורה דארף מען נישט אראפלאזן"]]);
+
+add("eruvin",1,2,2,["Lechi or korah?","לחי או קורה?","לחי אדער קורה?"],[
+ ["What makes an alley ready for carrying?","מה מכשיר מבוי לטלטל בו?","מיט וואס ווערט א געסל כשר צו טראגן?"],
+ {pics:[["ev_lechi",["Only a side post (lechi)","לחי בלבד","נאר א לחי (זייט־שטאנג)"],"m"],
+        ["ev_korah",["Only a beam (korah)","קורה בלבד","נאר א קורה"],"m"],
+        ["ev_both",["Both lechi and korah","לחי וקורה","סיי לחי סיי קורה"],"good"]]},
+ {b:[["Beis Shammai: lechi AND korah","בית שמאי: לחי וקורה","בית שמאי: לחי און קורה"],["Beis Hillel: lechi OR korah","בית הלל: לחי או קורה","בית הלל: לחי אדער קורה"]]},
+ ["Rabbi Eliezer: two lechis","רבי אליעזר: לחיין","רבי אליעזר: צוויי לחיים"],
+ ["A student said for Rabbi Yishmael: they only argue on an alley 4–10 amos wide. Rabbi Akiva: they argue on both","תלמיד אמר משום רבי ישמעאל: נחלקו רק ברחב מ־4 עד 10 אמות. רבי עקיבא: על זה ועל זה נחלקו","א תלמיד האט געזאגט אין נאמען פון רבי ישמעאל: זיי קריגן זיך נאר ביי 4 ביז 10 אמות. רבי עקיבא: אויף ביידע"]]);
+})();
+
+</script><script>
 // Shabbos, Sukkah and Eruvin: perakim, intro, and one card per mishna (explanations are added perek by perek)
 (function(){
 window.MAS=window.MAS||{};
@@ -1291,6 +1576,7 @@ const mk=(key,name,sef,perek,meta)=>{
     const words=txt.replace(/[֑-ׇ]/g,"").replace(/[.,:;]/g,"").split(/\s+/).slice(0,5).join(" ");
     D.push({c,m:i+1,l:2,pending:1,en:{t:words,s:[]},he:{t:words,s:[]},yi:{t:words,s:[]}});
   });
+  ((window.PX||{})[key]||[]).forEach(e=>{const i=D.findIndex(x=>x.c===e.c&&x.m===e.m);if(i>=0)D[i]=e});
   window.MAS[key]={key,D,F:[],PEREK:perek,meta,sef,name};
 };
 mk("shabbos",["Shabbos","שבת","שבת"],"Mishnah_Shabbat",[null,
@@ -1375,6 +1661,7 @@ function flowHTML(steps){
     const last=i===steps.length-1;
     if(s&&s.b)h+='<div class="branch">'+s.b.map(x=>'<div class="box">'+esc(x)+'</div>').join("")+'</div>';
     else if(s&&s.dg)h+=drawDiagram(s.dg,LI());
+    else if(s&&s.pics)h+=picsHTML(s,LI());
     else if(s&&s.grid)h+='<div class="dgrid">'+s.grid.map(id=>drawDiagram(id,LI())).join("")+'</div>';
     else if(s&&s.li)h+='<div class="box list"><b>'+esc(s.h)+'</b><ol>'+s.li.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol></div>';
     else if(TAGRE.test(s))h+='<div class="tag">'+esc(s)+'</div>';
@@ -1384,7 +1671,7 @@ function flowHTML(steps){
 }
 const TAGRE=/^(Case [A-Z]|Disagreement \d|מקרה [א-ת]׳|מחלוקת [א-ת]׳|פאל [א-ת]׳|מחלוקת \d)/;
 const LI=()=>({en:0,he:1,yi:2})[lang];
-function stepsText(steps){return steps.map(s=>s.dg?DG[s.dg].t[LI()]:s.grid?s.grid.map(id=>DG[id].t[LI()]).join(". "):s.b?s.b.join(". "):s.li?s.h+" "+s.li.map((x,i)=>(i+1)+". "+x).join(". "):s).join(". ")}
+function stepsText(steps){return steps.map(s=>s.pics?s.pics.map(p=>Array.isArray(p[1])?p[1][LI()]:p[1]).join(". "):s.dg?DG[s.dg].t[LI()]:s.grid?s.grid.map(id=>DG[id].t[LI()]).join(". "):s.b?s.b.join(". "):s.li?s.h+" "+s.li.map((x,i)=>(i+1)+". "+x).join(". "):s).join(". ")}
 function numLabel(c,m){return lang==="en"?c+":"+m:HEB(c)+":"+HEB(m)}
 
 function parseNum(q){
@@ -1895,6 +2182,15 @@ function buildQuiz(c,m,level,n,kd){
  const out=pick.map(o=>{const d=o.x[L];return{qi:o.i,newRound,q:d.q,ans:d.a,why:d.y,opts:shuffle([d.a,...shuffle(d.w.slice()).slice(0,O-1)])}});
  if(out.length)return out;
  const me=MAS[window.mas].D.find(x=>x.c===c&&x.m===m),d=window.V(me),t=tx();
+ // picture questions: "Is this kosher?" from the picture cards
+ const LI=({en:0,he:1,yi:2})[L],PAIR={k:"p",p:"k",ok:"no",no:"ok",chiyuv:"patur",patur:"chiyuv",good:"fix",fix:"good"};
+ const VN={k:["Kosher","כשר","כשר"],p:["Pasul","פסול","פסול"],ok:["Allowed","מותר","מותר"],no:["Not allowed","אסור","אסור"],chiyuv:["Chayav","חייב","חייב"],patur:["Patur","פטור","פטור"],good:["It's fine","בסדר","ס׳איז גוט"],fix:["Must be fixed","צריך לתקן","מען דארף פאררעכטן"]};
+ const QP={en:"Look at the picture: {C}. What is the din?",he:"הסתכלו בתמונה: {C}. מה הדין?",yi:"קוקט אויפ׳ן בילד: {C}. וואס איז דער דין?"};
+ const pq=[];d.s.forEach(st=>{if(st&&st.pics)st.pics.forEach(p=>{if(!PAIR[p[2]])return;const cap=(Array.isArray(p[1])?p[1][LI]:p[1]).replace(/\s*(→|–)\s*[^→–]*$/,"").replace(/\s*\([^)]*\)\s*$/,"");
+   pq.push({pic:p[0],q:QP[L].replace("{C}",cap),ans:VN[p[2]][LI],opts:shuffle([VN[p[2]][LI],VN[PAIR[p[2]]][LI]])})})});
+ const seenP=new Set((kd&&kd.seen&&kd.seen[key+":p"])||[]);
+ let pf=pq.filter(q=>!seenP.has(q.pic));if(!pf.length)pf=pq;
+ shuffle(pf).forEach(q=>out.push(q));
  d.s.forEach((st,si)=>{if(st&&st.b&&st.b.every(x=>SPK.test(x))){
    let ctx="";for(let k=si-1;k>=0;k--){if(typeof d.s[k]==="string"){ctx=d.s[k].replace(/^(Disagreement \d+|מחלוקת [א-ת]׳|מחלוקת \d+)\s*:\s*/,"").replace(/[:：]\s*$/,"");break}}
    st.b.forEach((x,i)=>{const [who,...rest]=x.split(":");const said=rest.join(":").trim(),other=st.b[1-i].split(":").slice(1).join(":").trim();
@@ -1921,11 +2217,11 @@ function runQuiz(c,m){
    window.onKidChange&&window.onKidChange();return}
   const Q=qs[i],k=Q.kid;
   const who=g.length>1?'<div class="kturn">👉 '+t.turn.replace("{N}",E(k.name))+'</div>':'';
-  const m2=modal(who+'<div class="kqh">'+t.q+' '+(i+1)+' / '+qs.length+'</div><h3>'+E(Q.q)+'</h3><div class="kopts">'+Q.opts.map((o,j)=>'<button class="kopt" data-o="'+j+'">'+E(o)+'</button>').join("")+'</div><div class="kfb"></div>');
+  const m2=modal(who+'<div class="kqh">'+t.q+' '+(i+1)+' / '+qs.length+'</div>'+(Q.pic&&window.drawPic?'<div class="qpic">'+drawPic(Q.pic,"","",({en:0,he:1,yi:2})[window.lang||"yi"])+'</div>':'')+'<h3>'+E(Q.q)+'</h3><div class="kopts">'+Q.opts.map((o,j)=>'<button class="kopt" data-o="'+j+'">'+E(o)+'</button>').join("")+'</div><div class="kfb"></div>');
   m2.querySelectorAll(".kopt").forEach(b=>b.addEventListener("click",()=>{
    if(m2.querySelector(".kopt.ok,.kopt.no"))return;
    const ok=Q.opts[+b.dataset.o]===Q.ans;res[k.id].n++;if(ok)res[k.id].r++;
-   const kd=ST.kids.find(x=>x.id===k.id);if(kd&&Q.qi!==undefined){const kk=keyOf(c,m);kd.seen=kd.seen||{};if(Q.newRound&&!kd._reset){kd.seen[kk]=[];kd._reset=1}kd.seen[kk]=[...new Set([...(kd.seen[kk]||[]),Q.qi])];save()}
+   const kd=ST.kids.find(x=>x.id===k.id);if(kd&&Q.pic){const kp=keyOf(c,m)+":p";kd.seen=kd.seen||{};kd.seen[kp]=[...new Set([...(kd.seen[kp]||[]),Q.pic])]}if(kd&&Q.qi!==undefined){const kk=keyOf(c,m);kd.seen=kd.seen||{};if(Q.newRound&&!kd._reset){kd.seen[kk]=[];kd._reset=1}kd.seen[kk]=[...new Set([...(kd.seen[kk]||[]),Q.qi])];save()}
    b.classList.add(ok?"ok":"no");if(!ok)m2.querySelectorAll(".kopt").forEach(x=>{if(Q.opts[+x.dataset.o]===Q.ans)x.classList.add("ok")});
    m2.querySelector(".kfb").innerHTML='<p>'+(ok?t.right:t.wrong+' <b>'+E(Q.ans)+'</b>')+'</p>'+(Q.why?'<p class="kwhy">💡 '+E(Q.why)+'</p>':'')+'<button class="kbtn">'+(i+1<qs.length?t.next:t.finish)+'</button>';
    m2.querySelector(".kfb .kbtn").addEventListener("click",()=>{i++;show()});
