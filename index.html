@@ -403,6 +403,25 @@ figure.dg svg{width:100%!important;max-width:100%!important;height:auto;max-heig
 /* no difficulty labels */
 #legend,#filters,.ctop .chip{display:none!important}
 .card.l1,.card.l2,.card.l3,.card.l4{border-inline-start-color:var(--line)!important}
+
+/* ---- print: compact, no empty pages ---- */
+@media print{
+ .ov{break-inside:auto!important;padding:4px!important;border-width:1px!important}
+ .ov svg{max-height:3.4in;width:auto!important;max-width:100%!important;min-width:0!important;display:block;margin:0 auto;break-inside:avoid}
+ .ovscroll{overflow:visible!important}.ovleg{font-size:10px!important;margin:2px 0!important}
+ .ovpq{break-inside:avoid}.ovr{padding:1px 0!important}.ovp{font-size:12.5px!important}.ovns b{font-size:10px!important;min-width:16px!important}
+ .dgrid,.bmcharts{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+ .dgrid>figure.dg:last-child:nth-child(odd),.bmcharts>figure.dg:last-child:nth-child(even){grid-column:auto!important;width:100%!important;justify-self:stretch!important}
+ figure.dg{break-inside:avoid;padding:3px!important;border-width:1px!important}
+ figure.dg svg{max-height:2.1in!important}
+ figure.dg figcaption{font-size:10.5px!important}
+ .flow>figure.dg{width:55%!important}
+ .pair{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)!important;padding:5px 8px!important;gap:8px!important;border-width:1px!important}
+ .pair .pt .box,.pair .pt .tag{font-size:12px!important}
+ .pair figure.dg svg{max-height:2.3in!important}
+ .card{border:1px solid #ccc!important;border-inline-start-width:1px!important}
+ .xsteps{grid-template-columns:repeat(4,minmax(0,1fr))!important;padding:4px!important}.xsteps figure.dg svg{max-height:1.4in!important}
+}
 </style>
 </head>
 <body>
