@@ -5281,6 +5281,51 @@ for(const [k,b] of Object.entries(BM)){
 }
 })();
 
+</script><script>
+// תשאל רבי משנה – chat panel (answers come from /api/ask)
+(function(){
+const T={yi:{b:"💬 פרעג רבי משנה",h:"💬 תשאל רבי משנה",ph:"למשל: וועלכע זענען די 15 עריות?",send:"שיק",hi:"שלום עליכם! איך בין רבי משנה. פרעג מיר יעדע שאלה אויף די משניות – וואס איז דער דין, וואו שטייט עס, וואס מיינט א ווארט.",wait:"…רבי משנה טראכט",err:"ס׳איז נישט געלונגען – פרובירט נאכאמאל.",off:"דאס ארבעט נאר אויפ׳ן וועבזייטל אנליין."},
+ he:{b:"💬 תשאל רבי משנה",h:"💬 תשאל רבי משנה",ph:"למשל: מהן חמש עשרה העריות?",send:"שלח",hi:"שלום! אני רבי משנה. שאל אותי כל שאלה על המשניות – מה הדין, איפה זה כתוב, מה פירוש מילה.",wait:"…רבי משנה חושב",err:"משהו השתבש – נסה שוב.",off:"זה עובד רק באתר המקוון."},
+ en:{b:"💬 Ask Reb Mishna",h:"💬 Ask Reb Mishna",ph:"e.g. What are the 15 arayos?",send:"Send",hi:"Shalom! I'm Reb Mishna. Ask me anything about the mishnayos – what the din is, where it says it, what a word means.",wait:"Reb Mishna is thinking…",err:"Something went wrong – please try again.",off:"This only works on the live website."}};
+const CUR=()=>{try{return {lang:lang,mas:mas}}catch(e){return {lang:"yi",mas:"yevamos"}}};const L=()=>T[CUR().lang]||T.yi;
+let H=[];
+const css=`#askp{position:fixed;inset:auto 16px 16px auto;width:min(420px,calc(100vw - 24px));height:min(600px,calc(100vh - 90px));background:#fffdf7;border:1px solid #d9cba8;border-radius:16px;box-shadow:0 12px 40px #0003;display:none;flex-direction:column;z-index:9998;font-family:Heebo,sans-serif}
+#askp.on{display:flex}#askp .ah{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#1d3e7a;color:#fff;border-radius:16px 16px 0 0;font-weight:800;font-size:16px}
+#askp .ah button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}#askp .am{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+#askp .bub{max-width:88%;padding:9px 12px;border-radius:14px;line-height:1.55;font-size:15px;white-space:pre-wrap}#askp .u{align-self:flex-end;background:#e3ecfb}#askp .b{align-self:flex-start;background:#f3ead4}
+#askp[dir=rtl] .u{align-self:flex-start}#askp[dir=rtl] .b{align-self:flex-end}
+#askp .ai{display:flex;gap:6px;padding:10px;border-top:1px solid #e6dcc4}#askp textarea{flex:1;resize:none;height:44px;border:1px solid #cfc2a2;border-radius:10px;padding:8px;font:15px Heebo,sans-serif}
+#askp .ai button{background:#1d3e7a;color:#fff;border:0;border-radius:10px;padding:0 14px;font-weight:700;cursor:pointer}
+#askp .ref{color:#1d3e7a;text-decoration:underline;cursor:pointer}
+#askBtn{display:block;width:100%;margin:6px 0;padding:10px;border-radius:12px;border:2px solid #1d3e7a;background:#eef3fc;color:#1d3e7a;font:800 15px Heebo,sans-serif;cursor:pointer}
+@media print{#askp,#askBtn{display:none!important}}`;
+function el(h){const d=document.createElement("div");d.innerHTML=h;return d.firstElementChild}
+function ui(){if(document.getElementById("askp"))return;const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+ const p=el('<div id="askp" role="dialog"><div class="ah"><span class="t"></span><button aria-label="close">✕</button></div><div class="am"></div><div class="ai"><textarea></textarea><button class="s"></button></div></div>');document.body.appendChild(p);
+ p.querySelector(".ah button").onclick=()=>p.classList.remove("on");
+ const ta=p.querySelector("textarea");p.querySelector(".s").onclick=send;ta.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
+ p.querySelector(".am").addEventListener("click",e=>{const r=e.target.closest(".ref");if(!r)return;const [m,c,n]=r.dataset.k.split(":");go(m,c,n)});}
+function go(m,c,n){try{if(CUR().mas!==m){const b=document.querySelector('[data-mas="'+m+'"]');if(b)b.click()}}catch(e){}setTimeout(()=>{const x=document.getElementById("m"+c+"-"+n);if(x){x.scrollIntoView({behavior:"smooth",block:"start"});if(innerWidth<700)document.getElementById("askp").classList.remove("on")}},350)}
+function relabel(){const p=document.getElementById("askp");if(!p)return;const t=L();p.dir=(CUR().lang==="en")?"ltr":"rtl";p.querySelector(".t").textContent=t.h;p.querySelector("textarea").placeholder=t.ph;p.querySelector(".s").textContent=t.send;const b=document.getElementById("askBtn");if(b)b.textContent=t.b}
+function add(cls,txt){const m=document.querySelector("#askp .am");const d=document.createElement("div");d.className="bub "+cls;d.dir="auto";
+ const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+ const NM={"יבמות":"yevamos","סוכה":"sukkah","עירובין":"eruvin","שבת":"shabbos","Yevamos":"yevamos","Sukkah":"sukkah","Eruvin":"eruvin","Shabbos":"shabbos"};
+ const HN={"א":1,"ב":2,"ג":3,"ד":4,"ה":5,"ו":6,"ז":7,"ח":8,"ט":9,"י":10,"יא":11,"יב":12,"יג":13,"יד":14,"טו":15,"טז":16};
+ let h=esc(txt).replace(/(יבמות|סוכה|עירובין|שבת|Yevamos|Sukkah|Eruvin|Shabbos)\s+([א-ט]{1,2}|\d+)[׳']?\s*[:,]\s*([א-ט]{1,2}|\d+)[׳']?/g,(a,m,c,n)=>{const cc=HN[c]||+c,nn=HN[n]||+n;return cc&&nn?'<span class="ref" data-k="'+NM[m]+':'+cc+':'+nn+'">'+a+'</span>':a});
+ h=h.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");d.innerHTML=h;m.appendChild(d);m.scrollTop=m.scrollHeight;return d}
+async function send(){const ta=document.querySelector("#askp textarea"),q=ta.value.trim();if(!q)return;ta.value="";add("u",q);
+ if(!/^https?:/.test(location.protocol)||/claude/.test(location.host)){add("b",L().off);return}
+ const w=add("b",L().wait);
+ try{const r=await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q,lang:CUR().lang,mas:CUR().mas,history:H.slice(-6)})});
+  const j=await r.json();w.remove();if(!r.ok||!j.answer){add("b",L().err);return}add("b",j.answer);H.push({role:"user",content:q},{role:"assistant",content:j.answer})}
+ catch(e){w.remove();add("b",L().err)}}
+window.openAsk=function(){ui();relabel();const p=document.getElementById("askp");p.classList.add("on");if(!p.querySelector(".bub"))add("b",L().hi);setTimeout(()=>p.querySelector("textarea").focus(),50);const s=document.getElementById("setp");if(s&&innerWidth<700)s.classList.remove("on","open")};
+function addBtn(){const sp=document.querySelector("#setp");if(!sp||document.getElementById("askBtn"))return;const sec=document.createElement("div");sec.className="sp-sec";sec.innerHTML='<button id="askBtn"></button>';sp.insertBefore(sec,sp.children[1]);document.getElementById("askBtn").onclick=window.openAsk;relabel()}
+const tick=()=>{addBtn();relabel()};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",tick);else tick();
+setInterval(()=>{const b=document.getElementById("askBtn");if(!b)addBtn();else if(b.textContent!==L().b)relabel()},1500);
+})();
+
 </script>
 <script>
 (function(){var z=document.createElement('div');z.id='zoomv';z.innerHTML='<div class="zb"><span class="zt"></span><span class="zbtns"><button type="button" class="zm" data-z="-1">−</button><button type="button" class="zm" data-z="1">+</button><button type="button" class="zx">✕</button></span></div><div class="zs"></div>';
