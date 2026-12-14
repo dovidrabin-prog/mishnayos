@@ -134,7 +134,7 @@ figure.dg figcaption{font-weight:800;font-size:14.5px;margin-bottom:4px;color:va
 figure.dg svg{width:100%;height:auto;display:block;margin:auto}
 .nd rect{fill:#fff;stroke:#9aa1ad;stroke-width:1.5}
 .nd .t1{font:700 14px Heebo,system-ui,sans-serif;text-anchor:middle;fill:#1f2433}
-.nd .t2{font:500 11.5px Heebo,system-ui,sans-serif;text-anchor:middle;fill:#4b5263}
+.nd .t2{font:600 12px Heebo,system-ui,sans-serif;text-anchor:middle;fill:#353b48}
 .nd.yavam rect{fill:#dbe8fb;stroke:#1d4e89;stroke-width:2.5}
 .nd.met rect{fill:#e5e7eb;stroke:#6b7280;stroke-width:2}
 .nd.widow rect{fill:#fde2e2;stroke:#c62828;stroke-width:3}
@@ -617,6 +617,19 @@ figure.seqfig::after{display:none!important}figure.seqfig{cursor:auto!important}
 
 .cn{color:#e08080!important;font-weight:600!important;font-size:.55em!important;opacity:.9;margin-inline-end:1px!important}
 .fnum{border:1.5px solid #eaa0a0!important;color:#d36b6b!important;font-weight:700!important;background:#fffafa!important}
+
+/* readability: big, clear charts */
+.dgrid>figure.dg,.bmcharts figure.dg{flex:0 0 100%!important;max-width:820px!important;margin-inline:auto}
+.dgrid>figure.dg figcaption,.bmcharts figure.dg figcaption{font-size:18px!important}
+.pics>figure.pic,.bmcharts figure.pic{flex:0 0 272px!important;max-width:100%!important}
+figure.pic figcaption{font-size:16px!important;line-height:1.4!important;font-weight:700!important;color:#1f2633!important}
+.fhd{font-size:16.5px!important}
+.pv{font-size:14px!important;padding:3px 10px!important}
+figure.dg,figure.ov,figure.pic{cursor:zoom-in}
+figure.dg::after,figure.ov::after,figure.pic::after{content:"🔍";position:absolute;bottom:6px;left:8px;font-size:16px;opacity:.8;background:#fff;border-radius:50%;padding:3px 5px;box-shadow:0 1px 3px rgba(0,0,0,.25);pointer-events:none}
+@media(max-width:700px){.pics>figure.pic,.bmcharts figure.pic{flex:0 0 100%!important;max-width:360px!important}}
+@media print{figure.dg::after,figure.ov::after,figure.pic::after{display:none}.pics>figure.pic{flex:none!important}figure.pic figcaption{font-size:11px!important}.dgrid>figure.dg,.bmcharts figure.dg{max-width:100%!important}}
+figure.pic figcaption{padding-inline:30px!important}
 </style>
 <style id="coverCss">
 .cover{display:none}
@@ -2901,7 +2914,7 @@ const _oldMinim=S.minim;S.minim=(o,li)=>{
  return _oldMinim(o,li);};
 
 window.drawPic=function(id,cap,v,li){const p=PIC[id];if(!p)return"";
- const body=S[p.s](p,li);
+ const body=S[p.s](p,li).replace(/font-size="(\d+(?:\.\d+)?)"/g,(m,n)=>+n<13.5?'font-size="13.5" font-weight="700"':m);
  const vb=v?`<div class="pv" style="background:${VC[v]||"#555"}">${esc(lw(v,li))}</div>`:"";
  return `<figure class="pic">${vb}<svg viewBox="0 0 280 222" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(cap||"")}">${DEF}<rect x="0" y="${G}" width="280" height="22" fill="#d9c7a3"/>${body}</svg>${cap?`<figcaption>${esc(cap)}</figcaption>`:""}</figure>`;};
 window.picsHTML=function(st,li){return '<div class="pics">'+st.pics.map(p=>drawPic(p[0],Array.isArray(p[1])?p[1][li]:p[1],p[2],li)).join("")+'</div>'};
@@ -3682,10 +3695,10 @@ function fitDg(){requestAnimationFrame(()=>{
  document.querySelectorAll("#main figure.dg svg").forEach(sv=>{if(sv.dataset.fit)return;try{const b=sv.getBBox();if(!b.width)return;const p=10;sv.setAttribute("viewBox",(b.x-p)+" "+(b.y-p)+" "+(b.width+2*p)+" "+(b.height+2*p));sv.dataset.fit=1;sv.dataset.w=b.width+2*p;sv.dataset.h=b.height+2*p}catch(e){}});
  document.querySelectorAll("#main .dgrid,#main .bmcharts").forEach(g=>{const F=[...g.querySelectorAll("figure.dg")].filter(f=>f.querySelector("svg[data-w]"));if(!F.length)return;
   const ws=F.map(f=>+f.querySelector("svg").dataset.w),srt=[...ws].sort((a,b)=>a-b),med=srt[srt.length>>1];
-  const full=g.clientWidth-24,col=innerWidth<700?full:(full-10)/2-24;
-  const normal=ws.filter(w=>w<=med*1.35),mx=Math.max(...normal);let sc=Math.min(1.25,col/mx);
-  F.forEach((f,k)=>{const sv=f.querySelector("svg"),w=ws[k],h=+sv.dataset.h,wide=w>med*1.35&&innerWidth>=700;f.classList.toggle("wide2",wide);
-   let W=w*sc;if(W>(wide?full:col))W=wide?full:col;sv.style.setProperty("width",W+"px","important");sv.style.setProperty("height",(W*h/w)+"px","important");sv.style.setProperty("max-height","none","important");sv.style.setProperty("margin","auto","important")})})})}
+  const full=g.clientWidth-24,col=Math.min(full,760);
+  const normal=ws.filter(w=>w<=med*1.35),mx=Math.max(...normal);let sc=Math.min(1.35,col/mx);
+  F.forEach((f,k)=>{const sv=f.querySelector("svg"),w=ws[k],h=+sv.dataset.h,wide=false;f.classList.toggle("wide2",wide);
+   const sci=Math.min(1.5,col/w,430/h);let W=w*sci;sv.style.setProperty("width",W+"px","important");sv.style.setProperty("height",(W*h/w)+"px","important");sv.style.setProperty("max-height","none","important");sv.style.setProperty("margin","auto","important")})})})}
 addEventListener("resize",()=>{clearTimeout(window.__fd);window.__fd=setTimeout(fitDg,200)});
 window.fitDg=fitDg;window.FNC=[0,0];
 function NL(n,c,m){c=c||window.FNC[0];m=m||window.FNC[1];if(!c)return String(n);const H=x=>HEB(x).replace(/["'״׳]/g,"");return lang==="en"?c+"."+m+"."+n:H(c)+"."+H(m)+"."+n}
@@ -4820,7 +4833,7 @@ z.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&b.
   sc=Math.max(1,Math.min(3,sc+(+b.dataset.z)*0.5));apply();zs.scrollLeft=cx*zs.scrollWidth-zs.clientWidth/2;zs.scrollTop=cy*zs.scrollHeight-zs.clientHeight/2;return}
  if(e.target===z.querySelector('.zs'))close()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-document.addEventListener('click',function(e){if(window.innerWidth>1100)return;var f=e.target.closest('figure.dg,figure.ov');if(!f||e.target.closest('a,button,input')||f.closest('#zoomv'))return;var sv=f.querySelector('svg');if(!sv)return;
+document.addEventListener('click',function(e){var f=e.target.closest('figure.dg,figure.ov,figure.pic');if(!f||e.target.closest('a,button,input')||f.closest('#zoomv'))return;var sv=f.querySelector('svg');if(!sv)return;
  var c=sv.cloneNode(true);c.removeAttribute('style');c.removeAttribute('width');c.removeAttribute('height');c.style.height='auto';c.style.maxWidth='none';c.style.display='block';
  var zs=z.querySelector('.zs');zs.innerHTML='';zs.appendChild(c);
  var cap=f.querySelector('figcaption');z.querySelector('.zt').textContent=cap?cap.textContent:'';
