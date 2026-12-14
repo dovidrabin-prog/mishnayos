@@ -424,7 +424,7 @@ figure.dg svg{width:100%!important;max-width:100%!important;height:auto;max-heig
 }
 
 /* responsive: phone + tablet */
-html,body{max-width:100%;overflow-x:hidden}
+html,body{max-width:100%;overflow-x:clip}
 @media (max-width:640px){
  #langbar{gap:4px;padding:6px 4px}
  #langbar button{padding:4px 10px;font-size:14px;border-width:1.5px}
@@ -540,6 +540,16 @@ body.set-open #scrim{display:block}
  .dgrid>figure.dg:last-child:nth-child(odd),.bmcharts>figure.dg:last-child:nth-child(even){width:100%!important}
 }
 .xsteps figure.dg figcaption{padding-inline:30px!important}
+
+#setBtn{display:inline-block!important;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.5);color:#fff;border-radius:10px;padding:3px 10px;font-size:17px;cursor:pointer}
+@media (min-width:641px){#langbar{position:sticky}#setBtn{position:absolute;inset-inline-end:10px;top:8px}}
+#setp .sp-view{display:flex;flex-direction:column;gap:6px}
+#setp .sp-view button{width:100%;text-align:start;border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:10px;padding:7px 10px;font-weight:700;font-size:14px}
+#setp .sp-view button.on{background:var(--blue);color:#fff}
+#setp .sp-view button br{display:none}
+#setp .spx{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#2d6a3e;padding:4px 2px}
+#setp .sp-tools{display:flex;flex-direction:column;gap:6px}#setp .sp-tools .btn{width:100%}
+#side{z-index:46}
 </style>
 </head>
 <body>
@@ -555,6 +565,8 @@ body.set-open #scrim{display:block}
 <aside id="setp" aria-label="Settings"><div class="sh"><b id="setTitle">⚙️</b><button id="setClose" aria-label="Close">✕</button></div>
 <div class="sp-sec"><div class="sp-h" data-l="lang"></div><div class="sp-lang"></div></div>
 <div class="sp-sec"><div class="sp-h" data-l="mas"></div><div class="sp-mas"></div></div>
+<div class="sp-sec"><div class="sp-h" data-l="view"></div><div class="sp-view"></div></div>
+<div class="sp-sec"><div class="sp-h" data-l="tools"></div><div class="sp-tools"></div></div>
 </aside>
 
 <aside id="side" aria-label="Directory"><div class="sh"><b id="sideTitle"></b><button id="sideClose" aria-label="Close">✕</button></div><div id="sidelist"></div></aside>
@@ -3514,7 +3526,11 @@ function place(){var e=els(),sp=document.getElementById('setp');if(!sp||!e.mas)r
 function labels(){var l=cur(),T=L[l]||L.yi,sp=document.getElementById('setp');if(!sp)return;
  sp.querySelector('#setTitle').textContent=T.set;sp.querySelectorAll('.sp-h').forEach(function(h){h.textContent=T[h.dataset.l]});
  var lw=sp.querySelector('.sp-lang');lw.innerHTML='';document.querySelectorAll('#langbar button[data-lang]').forEach(function(b){var x=document.createElement('button');x.type='button';x.textContent=b.textContent;x.className=b.classList.contains('on')?'on':'';x.onclick=function(){b.click();setTimeout(labels,60)};lw.appendChild(x)});
- var m=document.querySelector('#masbar button.on');document.getElementById('curlab').textContent=m?m.textContent:'';}
+ var m=document.querySelector('#masbar button.on');document.getElementById('curlab').textContent=m?m.textContent:'';
+ var vw=sp.querySelector('.sp-view');vw.innerHTML='';document.querySelectorAll('#view button').forEach(function(b){var x=document.createElement('button');x.type='button';x.innerHTML=b.innerHTML;x.className=b.classList.contains('on')?'on':'';x.onclick=function(){b.click();document.body.classList.remove('set-open');setTimeout(labels,80)};vw.appendChild(x)});
+ var xb=document.getElementById('xftBox');if(xb&&xb.offsetParent!==null||xb&&document.querySelector('#view label')){var lb=xb.closest('label');var x2=document.createElement('label');x2.className='spx';var cb=document.createElement('input');cb.type='checkbox';cb.checked=xb.checked;cb.onchange=function(){xb.click();setTimeout(labels,80)};x2.appendChild(cb);x2.appendChild(document.createTextNode(' '+(lb?lb.textContent.trim():'🌳')));vw.appendChild(x2)}
+ var tw=sp.querySelector('.sp-tools');tw.innerHTML='';['printBtn','voiceBtn'].forEach(function(id){var o=document.getElementById(id);if(!o)return;var x=document.createElement('button');x.type='button';x.className='btn';x.innerHTML=o.innerHTML;x.onclick=function(){document.body.classList.remove('set-open');o.click()};tw.appendChild(x)});
+}
 document.addEventListener('DOMContentLoaded',function(){place();mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place);
  new MutationObserver(function(){var m=document.querySelector('#masbar button.on');var c=document.getElementById('curlab');if(c)c.textContent=m?m.textContent:''}).observe(document.getElementById('masbar'),{childList:true,subtree:true,attributes:true});});
 document.addEventListener('click',function(ev){
