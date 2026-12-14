@@ -2430,6 +2430,8 @@ function sech(x1,x2,y,st="leaves"){let h="";
  if(st==="ceiling"){for(let x=x1;x<x2;x+=16)h+=`<rect x="${x}" y="${y-7}" width="16" height="7" fill="#9b6436" stroke="#5c3b1e"/>`;}
  if(st==="loosened"){for(let x=x1,i=0;x<x2;x+=16,i++)h+=`<rect x="${x}" y="${y-7-(i%2?3:0)}" width="16" height="7" fill="#9b6436" stroke="#5c3b1e" transform="rotate(${i%2?8:-6} ${x+8} ${y-4})"/>`;}
  if(st==="removed"){for(let x=x1,i=0;x<x2;x+=16,i++)if(i%2===0)h+=`<rect x="${x}" y="${y-7}" width="16" height="7" fill="#9b6436" stroke="#5c3b1e"/>`;}
+ if(st==="dublel"){for(let x=x1,i=0;x<x2;x+=12,i++)h+=`<line x1="${x}" y1="${y-(i%2?12:0)}" x2="${x+12}" y2="${y-(i%2?0:12)}" stroke="#3e9b4f" stroke-width="3"/>`;}
+ if(st==="thick"){for(let r=0;r<3;r++)for(let x=x1;x<x2;x+=8)h+=`<path d="M${x} ${y-r*7} q5 -11 10 0 q-5 5 -10 0z" fill="${r%2?"#2d6e39":"#3e9b4f"}"/>`;}
  if(st==="spits"){for(let x=x1;x<x2;x+=16)h+=`<rect x="${x}" y="${y-5}" width="8" height="5" fill="#777" stroke="#444" stroke-width=".8"/>`;}
  return h;}
 // back wall + side walls; walls = 2|3 ; top = y of roof
@@ -2505,6 +2507,91 @@ S.mavoi=(o,li)=>{let h="";const a1=o.wide?62:98,a2=o.wide?218:182;
  if(o.kid)h+=kid(140,46);
  return h;};
 
+// Emoji scene: o={sk:1 (sukkah frame), rain:1, it:[[emoji,x,y,size]], lb:[[x,y,[en,he,yi],color]]}
+S.emo=(o,li)=>{let h="";
+ if(o.sk){h+=walls(70,200,G-118,{})+sech(62,208,G-118,o.st||"leaves");}
+ if(o.house)h+=`<rect x="${o.house[0]}" y="${G-110}" width="${o.house[1]}" height="110" fill="#e8e1d6" stroke="#9aa1ad" stroke-width="2"/><path d="M${o.house[0]-6} ${G-110} L${o.house[0]+o.house[1]/2} ${G-150} L${o.house[0]+o.house[1]+6} ${G-110}z" fill="#c96b4b"/>`;
+ if(o.cart)h+=`<rect x="70" y="138" width="140" height="28" rx="4" fill="#a0703c" stroke="#5c3b1e" stroke-width="2"/>`;
+ if(o.rain){h+=`<ellipse cx="140" cy="22" rx="90" ry="16" fill="#9aa7b5"/>`;for(let x=60;x<230;x+=14)h+=`<line x1="${x}" y1="${44+(x%3)*6}" x2="${x-6}" y2="${64+(x%3)*6}" stroke="#4a90d9" stroke-width="2"/>`;}
+ (o.it||[]).forEach(e=>{h+=`<text x="${e[1]}" y="${e[2]}" font-size="${e[3]||48}" text-anchor="middle">${e[0]}</text>`;});
+ (o.lb||[]).forEach(l=>{h+=txt(l[0],l[1],Array.isArray(l[2])?l[2][li]:l[2],{c:l[3]||"#334",fs:l[4]||13});});
+ if(o.x)h+=`<path d="M${o.x[0]-22} ${o.x[1]-22} l44 44 M${o.x[0]+22} ${o.x[1]-22} l-44 44" stroke="#c62828" stroke-width="5" opacity=".55" stroke-linecap="round"/>`;
+ return h;};
+// Four minim: o={k:"lulav"|"esrog"|"hadas"|"aravah", dry, cut, split, sep, short, spots:"most"|"few", nopitom, peeled, hole:"through"|"small", kushi, green, size:"egg"|"nut", berries, round}
+S.minim=(o,li)=>{let h="";const dry=o.dry,col=dry?"#b08a4a":"#3e7d3a";
+ if(o.k==="lulav"){const top=o.short?128:o.cut?62:36;
+  h+=`<line x1="140" y1="${G-4}" x2="140" y2="${top}" stroke="${dry?"#8a6a3b":"#2f6b2c"}" stroke-width="7" stroke-linecap="round"/>`;
+  for(let y=top+8;y<G-30;y+=12){const sp=o.split?(y<110?26:8):o.sep&&y<90?18:4;
+   h+=`<path d="M138 ${y} Q${138-sp-10} ${y-26} ${138-sp-6} ${y-40}" stroke="${col}" stroke-width="3" fill="none"/><path d="M142 ${y} Q${142+sp+10} ${y-26} ${142+sp+6} ${y-40}" stroke="${col}" stroke-width="3" fill="none"/>`;}
+  if(o.cut)h+=`<path d="M128 ${top} l6 -6 l6 6 l6 -6 l6 6" stroke="#c62828" stroke-width="2.5" fill="none"/>`;
+  if(o.short)h+=vdim(196,top,G-4,"3+1 "+lw("tf",li),"#2d6e39");
+ }
+ if(o.k==="esrog"){const rx=o.size==="nut"?22:o.size==="egg"?30:48,ry=o.size==="nut"?26:o.size==="egg"?40:66,cy=G-ry-8;
+  const fill=o.kushi?"#3b3b3b":o.green?"#9ccc65":dry?"#c8a85a":"#f2d23c";
+  h+=`<ellipse cx="140" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="#b39500" stroke-width="2"/>`;
+  if(!o.nopitom)h+=`<rect x="137" y="${cy-ry-10}" width="6" height="12" rx="2" fill="#7a5a2b"/>`;else h+=`<circle cx="140" cy="${cy-ry+2}" r="6" fill="#fff" stroke="#c62828" stroke-width="2"/>`;
+  h+=`<rect x="136" y="${cy+ry-2}" width="8" height="8" fill="#6b4423"/>`;
+  if(o.spots){const n=o.spots==="most"?60:8;for(let i=0;i<n;i++){const a=i*2.4,r=(i%7)/7;const x=140+Math.cos(a)*rx*r*(o.spots==="most"?.95:.4),y=cy+Math.sin(a)*ry*r*(o.spots==="most"?.9:.3)+(o.spots==="most"?0:-ry*.4);h+=`<circle cx="${x}" cy="${y}" r="2.6" fill="#5d4037"/>`;}}
+  if(o.peeled)h+=`<ellipse cx="128" cy="${cy-8}" rx="${rx*.55}" ry="${ry*.45}" fill="#fff59d" stroke="#e0c341" stroke-dasharray="3 2"/>`;
+  if(o.hole)h+=`<circle cx="152" cy="${cy}" r="${o.hole==="through"?7:3}" fill="#333"/>`+(o.hole==="through"?`<line x1="100" y1="${cy}" x2="182" y2="${cy}" stroke="#333" stroke-width="1.5" stroke-dasharray="4 3"/>`:"");
+  if(o.size)h+=`<text x="215" y="${G-20}" font-size="34" text-anchor="middle">${o.size==="nut"?"🌰":"🥚"}</text>`;
+ }
+ if(o.k==="hadas"){const top=o.cut?70:40;h+=`<line x1="140" y1="${G-4}" x2="140" y2="${top}" stroke="#5d4037" stroke-width="4"/>`;
+  for(let y=top+6;y<G-20;y+=18)for(const a of [-1,0,1])h+=`<ellipse cx="${140+a*14}" cy="${y+ (a?4:-2)}" rx="${a?9:5}" ry="${a?5:9}" fill="${dry?"#a1887f":"#2e7d32"}" transform="rotate(${a*35} ${140+a*14} ${y})"/>`;
+  if(o.berries)for(let i=0;i<14;i++)h+=`<circle cx="${118+(i*13)%46}" cy="${top+14+i*9}" r="5" fill="${i%2?"#222":"#b71c1c"}"/>`;
+  if(o.cut)h+=`<path d="M130 ${top} l5 -5 l5 5 l5 -5 l5 5" stroke="#c62828" stroke-width="2.5" fill="none"/>`;}
+ if(o.k==="aravah"){const top=o.cut?70:36;h+=`<line x1="140" y1="${G-4}" x2="140" y2="${top}" stroke="#a0522d" stroke-width="4"/>`;
+  for(let y=top+6;y<G-20;y+=14)for(const d of [-1,1])h+=o.round?`<circle cx="${140+d*12}" cy="${y}" r="7" fill="#7cb342"/>`:`<path d="M140 ${y} q${d*18} -6 ${d*34} -26" stroke="${dry?"#b08a4a":"#7cb342"}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  if(o.cut)h+=`<path d="M130 ${top} l5 -5 l5 5 l5 -5 l5 5" stroke="#c62828" stroke-width="2.5" fill="none"/>`;}
+ if(o.tag)h+=`<text x="232" y="64" font-size="40" text-anchor="middle">${o.tag}</text>`;
+ return h;};
+// ---------- 3-D style sukkah scenes ----------
+const SKY=`<defs><linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fc8ef"/><stop offset="1" stop-color="#e3f0fb"/></linearGradient><linearGradient id="wood3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c8955a"/><stop offset=".5" stop-color="#d9a96b"/><stop offset="1" stop-color="#b98348"/></linearGradient><linearGradient id="woodD" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c6a35"/><stop offset="1" stop-color="#b47c43"/></linearGradient><linearGradient id="sea3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b8fc7"/><stop offset="1" stop-color="#2d5e94"/></linearGradient></defs>`;
+const bg3=(o)=>{let h=SKY+`<rect x="0" y="0" width="280" height="222" fill="url(#sky3)"/>`;
+ h+=`<ellipse cx="60" cy="28" rx="26" ry="8" fill="#fff" opacity=".85"/><ellipse cx="80" cy="24" rx="18" ry="7" fill="#fff" opacity=".85"/><ellipse cx="210" cy="36" rx="22" ry="7" fill="#fff" opacity=".7"/>`;
+ h+=`<path d="M0 118 L40 104 L80 114 L130 100 L180 112 L230 98 L280 110 V130 H0z" fill="#a9b7c9" opacity=".7"/>`;
+ if(o.sea)return h+`<rect x="0" y="122" width="280" height="100" fill="url(#sea3)"/>`+[140,160,180,200].map((y,i)=>`<path d="M${10+i*20} ${y} q10 -4 20 0 t20 0 M${150-i*15} ${y+6} q10 -4 20 0 t20 0" stroke="#cfe3f7" stroke-width="1.4" fill="none" opacity=".7"/>`).join("");
+ if(o.desert)return h+`<rect x="0" y="122" width="280" height="100" fill="#c9a26b"/>`+[150,175,200].map(y=>`<path d="M0 ${y} q70 -8 140 0 t140 0" stroke="#b08a55" fill="none"/>`).join("");
+ h+=`<rect x="0" y="122" width="280" height="100" fill="#7fb35a"/><path d="M60 222 L120 128 H230 L280 160 V222z" fill="#e7e3dc"/>`;
+ return h;};
+const tree3=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-5 0 Q-3 -40 -10 -70 L4 -70 Q2 -40 6 0z" fill="#6d4a2b"/><circle cx="-18" cy="-78" r="20" fill="#5f9e3f"/><circle cx="8" cy="-90" r="24" fill="#6db04a"/><circle cx="20" cy="-70" r="18" fill="#57943a"/><circle cx="-4" cy="-62" r="14" fill="#4f8a35"/></g>`;
+const house3=(x,w=60)=>{let h=`<rect x="${x}" y="54" width="${w}" height="${172-54}" fill="#d8cdb8" stroke="#a89a82"/>`;
+ for(let y=60;y<172;y+=10)for(let i=0;i<w;i+=16)h+=`<rect x="${x+i+((y/10)%2?8:0)}" y="${y}" width="14" height="8" fill="none" stroke="#b9ab92" stroke-width=".6"/>`;
+ h+=`<rect x="${x+10}" y="70" width="14" height="18" fill="#3e4a57" stroke="#7a6a52" stroke-width="2"/><rect x="${x+34}" y="70" width="14" height="18" fill="#3e4a57" stroke="#7a6a52" stroke-width="2"/><path d="M${x-4} 56 L${x+w/2} 34 L${x+w+4} 56z" fill="#c4583b"/>`;return h;};
+const frond=(x,y,len,ang,c="#3f8d3a")=>{const r=ang*Math.PI/180,ex=x+Math.cos(r)*len,ey=y+Math.sin(r)*len;let h=`<line x1="${x}" y1="${y}" x2="${ex}" y2="${ey}" stroke="#6b8f2a" stroke-width="1.6"/>`;
+ for(let t=.12;t<1;t+=.09){const px=x+(ex-x)*t,py=y+(ey-y)*t;h+=`<line x1="${px}" y1="${py}" x2="${px+Math.cos(r-1.1)*9}" y2="${py+Math.sin(r-1.1)*9}" stroke="${c}" stroke-width="1.8"/><line x1="${px}" y1="${py}" x2="${px+Math.cos(r+1.1)*9}" y2="${py+Math.sin(r+1.1)*9}" stroke="${c}" stroke-width="1.8"/>`;}return h;};
+// box sukkah: front opening x1..x2, top y1, floor y2; back is shrunk. o.sech: palm|dublel|thick|slats|none ; o.walls 2|3 ; o.poles (iron spits frame)
+const box3=(x1,x2,y1,y2,o={})=>{const cx=(x1+x2)/2,k=.66,bx1=cx-(cx-x1)*k,bx2=cx+(x2-cx)*k,by1=y1+16,by2=y2-18;let h="";
+ const wall=(pts,fill)=>`<polygon points="${pts}" fill="${fill}" stroke="#8a5f30" stroke-width="1"/>`;
+ h+=`<polygon points="${x1},${y2} ${x2},${y2} ${bx2},${by2} ${bx1},${by2}" fill="${o.floor||"#8d8a85"}"/>`;
+ h+=wall(`${bx1},${by1} ${bx2},${by1} ${bx2},${by2} ${bx1},${by2}`,"url(#wood3)");for(let x=bx1+10;x<bx2;x+=10)h+=`<line x1="${x}" y1="${by1}" x2="${x}" y2="${by2}" stroke="#a87a45" stroke-width=".7"/>`;
+ h+=wall(`${x1},${y1} ${bx1},${by1} ${bx1},${by2} ${x1},${y2}`,"url(#woodD)");
+ if(o.walls!==2)h+=wall(`${x2},${y1} ${bx2},${by1} ${bx2},${by2} ${x2},${y2}`,"url(#woodD)");
+ else h+=`<polygon points="${x2},${y1} ${bx2},${by1} ${bx2},${by2} ${x2},${y2}" fill="none" stroke="#c62828" stroke-dasharray="4 3" stroke-width="1.5"/>`;
+ if(o.poles)h+=[x1,x2,bx1,bx2].map((x,i)=>`<line x1="${x}" y1="${i<2?y1-4:by1-4}" x2="${x}" y2="${i<2?y2:by2}" stroke="#444" stroke-width="3"/>`).join("");
+ const st=o.sech||"palm";
+ if(st==="slats"||st==="dublel"){for(let i=0;i<=12;i++){const t=i/12,fx=x1+(x2-x1)*t,bx=bx1+(bx2-bx1)*t,up=st==="dublel"&&i%2?-9:0;h+=`<line x1="${fx}" y1="${y1-2+up}" x2="${bx}" y2="${by1-2+up}" stroke="#d8c08a" stroke-width="4"/>`;}}
+ if(st==="palm"||st==="thick"){const n=st==="thick"?26:14;for(let i=0;i<n;i++){const t=i/(n-1),x=x1-10+(x2-x1+20)*t;h+=frond(x,y1-2+((i*7)%5),46+(i%3)*8,-160+(i%2?14:-6)+(i%4)*4);h+=frond(x,y1+2,34,-20-(i%3)*8,"#4f9b44");}
+  if(st==="thick")h+=`<rect x="${x1-6}" y="${y1-14}" width="${x2-x1+12}" height="16" fill="#3f8d3a" opacity=".55"/>`;}
+ return {h,bx1,bx2,by1,by2};};
+const guy3=(x,y,s=1,sleep)=>sleep?`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-22" y="-8" width="40" height="10" rx="5" fill="#2b3a4a"/><circle cx="22" cy="-4" r="6" fill="#f3c9a0"/><path d="M17 -8 h10 v-3 h-10z" fill="#111"/></g>`:`<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-46" r="7" fill="#f3c9a0"/><path d="M-8 -52 h16 v-5 h-16z" fill="#111"/><rect x="-9" y="-39" width="18" height="26" rx="5" fill="#222"/><rect x="-7" y="-13" width="5" height="13" fill="#111"/><rect x="2" y="-13" width="5" height="13" fill="#111"/></g>`;
+S.sk3=(o,li)=>{let h=bg3(o);
+ if(o.treebg!==0&&!o.sea&&!o.desert)h+=tree3(34,176,.9);
+ if(o.house)h+=house3(214,62);
+ if(o.on==="ship"){h+=`<path d="M40 150 L240 150 L222 182 L58 182z" fill="#f4f4f2" stroke="#666"/><path d="M58 182 L222 182 L214 192 L66 192z" fill="#5b2e1e"/><rect x="80" y="126" width="80" height="24" fill="#e9e9e6" stroke="#888"/><rect x="92" y="112" width="40" height="14" fill="#e9e9e6" stroke="#888"/><line x1="200" y1="150" x2="200" y2="96" stroke="#777" stroke-width="2"/>`;h+=box3(168,214,112,150,{sech:"palm",floor:"#d9d4c9"}).h;return h;}
+ if(o.on==="tree"){h+=`<path d="M128 214 Q132 150 118 110 L150 110 Q138 150 150 214z" fill="#6d4a2b"/><path d="M122 118 Q92 96 70 70 M146 116 Q178 92 210 82 M140 112 Q150 80 170 60" stroke="#6d4a2b" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+  h+=box3(104,168,66,112,{sech:"palm",floor:"#b98348"}).h;for(let y=120;y<212;y+=12)h+=`<line x1="${158}" y1="${y}" x2="${176}" y2="${y}" stroke="#4a3220" stroke-width="2"/>`;h+=`<line x1="158" y1="114" x2="158" y2="214" stroke="#4a3220" stroke-width="2.5"/><line x1="176" y1="114" x2="176" y2="214" stroke="#4a3220" stroke-width="2.5"/>`;return h;}
+ if(o.on==="camel"){h+=`<g fill="#c99a5a" stroke="#8a6534"><ellipse cx="140" cy="150" rx="52" ry="26"/><path d="M186 140 Q206 120 204 96 L216 92 Q222 120 200 152z"/><ellipse cx="218" cy="94" rx="12" ry="7"/><rect x="104" y="168" width="9" height="44"/><rect x="122" y="170" width="9" height="42"/><rect x="152" y="170" width="9" height="42"/><rect x="170" y="168" width="9" height="44"/></g>`;h+=box3(106,172,70,132,{sech:"palm",floor:"#b98348"}).h;return h;}
+ if(o.on==="wagon"){h+=box3(120,206,80,160,{sech:"palm",floor:"#b98348"}).h;h+=`<rect x="110" y="158" width="104" height="12" fill="#8a5a2b"/><circle cx="130" cy="180" r="16" fill="none" stroke="#5c3b1e" stroke-width="4"/><circle cx="196" cy="180" r="16" fill="none" stroke="#5c3b1e" stroke-width="4"/><line x1="110" y1="166" x2="80" y2="166" stroke="#5c3b1e" stroke-width="3"/>`;
+  h+=`<g fill="#7a3f22"><ellipse cx="58" cy="160" rx="30" ry="14"/><path d="M30 150 Q20 130 28 118 L38 120 Q36 136 44 150z"/><rect x="38" y="168" width="6" height="34"/><rect x="72" y="168" width="6" height="34"/></g>`;return h;}
+ const r=box3(o.x1||70,o.x2||210,o.y1||70,o.y2||206,{sech:o.sech,walls:o.walls,poles:o.poles});h+=r.h;
+ if(o.bed){const bt=o.bed==="tall"?150:166;h+=`<polygon points="96,${bt} 184,${bt} 172,${bt-10} 108,${bt-10}" fill="#b07a45"/><rect x="96" y="${bt}" width="88" height="8" fill="#8a5a2b"/><rect x="98" y="${bt+8}" width="6" height="${200-bt-8}" fill="#6b4423"/><rect x="176" y="${bt+8}" width="6" height="${200-bt-8}" fill="#6b4423"/><rect x="116" y="${bt-18}" width="26" height="9" rx="3" fill="#7a3b5c"/>`;
+  if(o.under)h+=guy3(140,196,1,1);if(o.bed==="tall")h+=vdim(194,bt,200,"10 "+lw("tf",li));}
+ if(o.guy)h+=guy3(o.guy,204,1);
+ if(o.table)h+=`<rect x="226" y="176" width="34" height="5" fill="#8a5a2b"/><rect x="228" y="181" width="3" height="20" fill="#6b4423"/><rect x="255" y="181" width="3" height="20" fill="#6b4423"/>`+txt(243,168,"🍽️",{fs:14});
+ if(o.rain){h+=`<rect x="0" y="0" width="280" height="222" fill="#4a5a6a" opacity=".25"/>`;for(let x=6;x<280;x+=12)h+=`<line x1="${x}" y1="${(x*7)%60}" x2="${x-8}" y2="${(x*7)%60+22}" stroke="#2f6db0" stroke-width="1.6" opacity=".8"/>`;}
+ if(o.lb)(o.lb||[]).forEach(l=>{h+=`<rect x="${l[0]-l[2][li].length*3.4-6}" y="${l[1]-13}" width="${l[2][li].length*6.8+12}" height="18" rx="5" fill="#fff" opacity=".85"/>`+txt(l[0],l[1],l[2][li],{c:l[3]||"#334",fs:12});});
+ return h;};
 const DEF=`<defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#c62828"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#2d6e39"/></marker></defs>`;
 const VC={good:"#2e7d32",fix:"#c62828",k:"#2e7d32",ok:"#2e7d32",patur:"#2e7d32",p:"#c62828",no:"#c62828",chiyuv:"#c62828",m:"#e08a00"};
 window.PIC=window.PIC||{};
@@ -2656,6 +2743,135 @@ add("eruvin",1,2,2,["Lechi or korah?","לחי או קורה?","לחי אדער �
  {b:[["Beis Shammai: lechi AND korah","בית שמאי: לחי וקורה","בית שמאי: לחי און קורה"],["Beis Hillel: lechi OR korah","בית הלל: לחי או קורה","בית הלל: לחי אדער קורה"]]},
  ["Rabbi Eliezer: two lechis","רבי אליעזר: לחיין","רבי אליעזר: צוויי לחיים"],
  ["A student said for Rabbi Yishmael: they only argue on an alley 4–10 amos wide. Rabbi Akiva: they argue on both","תלמיד אמר משום רבי ישמעאל: נחלקו רק ברחב מ־4 עד 10 אמות. רבי עקיבא: על זה ועל זה נחלקו","א תלמיד האט געזאגט אין נאמען פון רבי ישמעאל: זיי קריגן זיך נאר ביי 4 ביז 10 אמות. רבי עקיבא: אויף ביידע"]]);
+})();
+
+</script><script>
+// Sukkah Perek 2 – pictures, flow, ביאור משולב and questions (Bartenura-based; English drawing on R' Alpert)
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+Object.assign(window.PIC=window.PIC||{},{
+ s2_underbed:{s:"sk3",bed:"tall",under:1,house:1},
+ s2_bedlegs:{s:"sk3",bed:"low",sech:"palm",house:1,x1:84,x2:196,y1:110},
+ s2_dublel:{s:"sk3",sech:"dublel",house:1},
+ s2_thick:{s:"sk3",sech:"thick",house:1},
+ s2_wagon:{s:"sk3",on:"wagon"},
+ s2_ship:{s:"sk3",on:"ship",sea:1},
+ s2_tree:{s:"sk3",on:"tree",treebg:0},
+ s2_camel:{s:"sk3",on:"camel",desert:1},
+ s2_treewalls:{s:"emo",it:[["🌳",62,196,92],["🌳",218,196,92],["🧒",140,196,40]],lb:[[140,92,R("trees = walls","האילנות דפנות","ביימער = ווענט"),"#2d6e39"]]},
+ s2_shaliach:{s:"emo",it:[["🚶",110,180,70],["📜",175,160,40]],lb:[[140,40,R("on a mitzva mission","שליח מצוה","אויף א מצוה שליחות")]]},
+ s2_sick:{s:"emo",it:[["🤒",110,170,64],["🧑‍⚕️",190,175,54]],lb:[[140,40,R("sick – and his helper","חולה ומשמשו","קראנק – און זיין העלפער")]]},
+ s2_snack:{s:"emo",house:[30,110],it:[["🍎",85,170,36],["🥤",120,172,30]],lb:[[200,60,R("a snack outside","אכילת עראי בחוץ","א שנעלע עסן אינדרויסן")]]},
+ s2_meal:{s:"emo",house:[30,110],it:[["🍲",85,172,36],["🍞",125,172,30]],lb:[[200,60,R("a real meal outside","סעודה קבועה בחוץ","א ריכטיגע סעודה אינדרויסן")]]},
+ s2_lessegg:{s:"emo",it:[["🥚",100,150,50],["🍞",175,150,30],["🧻",140,196,26]],lb:[[140,40,R("less than an egg – with a napkin","פחות מכביצה – במפה","ווייניגער ווי אן איי – מיט א טישטוך")]]},
+ s2_first:{s:"emo",sk:1,it:[["🌙",235,40,30],["🍞",135,190,34]],lb:[[135,112,R("first night","ליל יום טוב ראשון","דער ערשטער נאכט"),"#5b3596"]]},
+ s2_table:{s:"sk3",guy:180,table:1,house:1,x1:60,x2:200},
+ s2_women:{s:"emo",it:[["👩",80,170,56],["🧔",140,170,56],["🧒",200,176,46]],lb:[[140,40,R("women · slaves · children","נשים · עבדים · קטנים","פרויען · קנעכט · קינדער")]]},
+ s2_bigkid:{s:"sk3",guy:140,house:1},
+ s2_baby:{s:"emo",it:[["🛏️",140,190,74],["👶",140,150,30]],lb:[[140,52,R("sechach over the bed","סכך על גבי המטה","סכך איבער דער בעט"),"#2d6e39"]],st:"leaves"},
+ s2_rain:{s:"sk3",rain:1,house:1,guy:140},
+ s2_pitcher:{s:"emo",it:[["🧔",90,180,60],["🫗",170,110,48],["💦",130,140,34]],lb:[[140,30,R("master pours the pitcher in his face","שפך לו קיתון על פניו","דער האר גיסט אים דעם קרוג אין פנים")]]}
+});
+const PX=window.PX=window.PX||{};
+const conv=(s,li)=>s.map(x=>x.pics?x:x.b?{b:x.b.map(a=>a[li])}:x.li?{h:x.h?x.h[li]:"",li:x.li.map(a=>a[li])}:x[li]);
+const add=(c,m,l,t,s)=>{(PX.sukkah=PX.sukkah||[]).push({c,m,l,en:{t:t[0],s:conv(s,0)},he:{t:t[1],s:conv(s,1)},yi:{t:t[2],s:conv(s,2)}})};
+
+add(2,1,1,R("Sleeping under the bed","הישן תחת המטה","שלאפן אונטער דער בעט"),[
+ R("The main mitzva of sukkah: eating, drinking and sleeping there","עיקר מצות סוכה: אכילה, שתיה ושינה","די עיקר מצוה פון סוכה: עסן, טרינקען און שלאפן"),
+ {pics:[["s2_underbed",R("Sleeping under a bed 10 tefachim high – a 'tent' blocks the sechach","ישן תחת מטה גבוהה עשרה – אוהל מפסיק","שלאפט אונטער א בעט 10 טפחים – אן אוהל שטערט"),"p"]]},
+ {b:[R("R' Yehuda: we used to – a temporary tent doesn't cancel the sukkah","ר׳ יהודה: נהגנו כך – אוהל עראי לא מבטל","ר׳ יהודה: מיר האבן אזוי געטון – אן אוהל עראי שטערט נישט"),R("Halacha: not like R' Yehuda","הלכה: לא כר׳ יהודה","הלכה: נישט ווי ר׳ יהודה")]},
+ R("Tavi, Rabban Gamliel's slave, slept under the bed – since slaves are exempt from sukkah. From a casual remark we learned the halacha!","טבי עבד רבן גמליאל ישן תחת המטה – כי עבדים פטורים. ומשיחת חולין למדנו הלכה!","טבי, רבן גמליאל׳ס קנעכט, האט געשלאפן אונטער דער בעט – ווייל קנעכט זענען פטור. פון א פשוט׳ן שמועס האבן מיר געלערנט א הלכה!")]);
+add(2,2,1,R("Bed legs, messy and thick sechach","כרעי המטה, מדובללת ומעובה","בעט פיס, צעמישטער און געדיכטער סכך"),[
+ {pics:[["s2_bedlegs",R("Sukkah resting on bed legs","הסומך סוכתו בכרעי המטה","א סוכה געשטיצט אויף בעט פיס"),"k"],
+  ["s2_dublel",R("Messy sechach (sticks up and down) – view it as if flat: more shade = kosher","מדובללת – רואים כאילו שוכבים בשווה","צעמישט – מ׳קוקט ווי עס וואלט געלעגן גלייך"),"k"],
+  ["s2_thick",R("Thick like a house – no stars seen","מעובה כמין בית – אין הכוכבים נראים","געדיכט ווי א הויז – מ׳זעט נישט די שטערן"),"k"]]},
+ {b:[R("R' Yehuda: if it can't stand by itself – pasul (a sukkah must be permanent)","ר׳ יהודה: אם אינה עומדת בפני עצמה – פסולה","ר׳ יהודה: אויב זי שטייט נישט אליין – פסול"),R("Halacha: kosher","הלכה: כשרה","הלכה: כשר")]}]);
+add(2,3,1,R("On a wagon, ship, tree or camel","בראש העגלה, הספינה, האילן והגמל","אויף א וואגן, שיף, בוים אדער קעמל"),[
+ R("Kosher – if it can stand a normal land wind","כשרה – אם עומדת ברוח מצויה של יבשה","כשר – אויב זי האלט אויס א געווענליכן ווינט"),
+ {pics:[["s2_wagon",R("Wagon – kosher, may go up on Yom Tov","עגלה – כשרה ועולין ביום טוב","וואגן – כשר, מ׳מעג ארויף יום טוב"),"k"],
+  ["s2_ship",R("Ship – kosher, may go up on Yom Tov","ספינה – כשרה ועולין ביום טוב","שיף – כשר, מ׳מעג ארויף יום טוב"),"k"],
+  ["s2_tree",R("Tree – kosher, but not on Yom Tov","אילן – כשרה, ואין עולין ביום טוב","בוים – כשר, אבער נישט יום טוב"),"k"],
+  ["s2_camel",R("Camel – kosher, but not on Yom Tov","גמל – כשרה, ואין עולין ביום טוב","קעמל – כשר, אבער נישט יום טוב"),"k"]]},
+ R("Why not on Yom Tov? The Chachamim forbade using a tree on Yom Tov – lest he break a branch","למה לא ביום טוב? גזרו שלא להשתמש באילן – שמא יתלוש","פארוואס נישט יום טוב? די חכמים האבן אסור געמאכט זיך צו באנוצן מיט א בוים – טאמער ברעכט ער א צווייג"),
+ {h:R("The rule","זה הכלל","דער כלל"),li:[R("If you took the tree away and it would still stand – kosher, and may go up on Yom Tov","כל שנטל האילן ויכולה לעמוד בפני עצמה – כשרה ועולין לה ביום טוב","אויב מ׳נעמט אוועק דעם בוים און זי שטייט – כשר, און מ׳מעג ארויף יום טוב"),R("If it leans on the tree – kosher, but not on Yom Tov","אם נסמכת על האילן – כשרה, ואין עולין ביום טוב","אויב זי שטיצט זיך אויפן בוים – כשר, אבער נישט יום טוב")]}]);
+add(2,4,1,R("Trees as walls · who is exempt","אילנות דפנות · מי פטור","ביימער אלס ווענט · ווער איז פטור"),[
+ {pics:[["s2_treewalls",R("Trees as walls – if strong and don't sway in the wind (fill the gaps)","אילנות דפנות – אם חזקים ולא זזים ברוח","ביימער אלס ווענט – אויב שטארק און רירן זיך נישט"),"k"]]},
+ {pics:[["s2_shaliach",R("On a mitzva mission – exempt, even while resting","שלוחי מצוה – פטורים, אפילו בשעת חנייתם","אויף א מצוה שליחות – פטור, אפילו ווען ער רוהט"),"patur"],
+  ["s2_sick",R("Sick – even slightly – and his helpers","חולים – אפילו חולי מעט – ומשמשיהם","קראנקע – אפילו א ביסל – און זייערע העלפער"),"patur"],
+  ["s2_snack",R("A snack outside the sukkah","אכילת עראי חוץ לסוכה","א שנעלע עסן אינדרויסן"),"ok"]]},
+ R("Why? “Teshvu” – live in it as you live at home: whatever would make you leave your home, exempts you from the sukkah","למה? ״תשבו כעין תדורו״ – כל מה שבגללו היה יוצא מביתו, יוצא גם מסוכתו","פארוואס? ״תשבו כעין תדורו״ – וואס עס וואלט דיך ארויסגעטריבן פון דיין הויז, פטר׳ט דיך פון דער סוכה")]);
+add(2,5,1,R("The stories of the great Rabbis","מעשה ברבותינו","די מעשה פון די גדולים"),[
+ R("Rabban Yochanan ben Zakai was brought food to taste, and Rabban Gamliel two dates and a bucket of water – they said: “bring them up to the sukkah!”","לרבן יוחנן בן זכאי הביאו תבשיל לטעום, ולרבן גמליאל שתי כותבות ודלי מים – ואמרו: ״העלום לסוכה!״","רבן יוחנן בן זכאי האט מען געברענגט צו פארזוכן, און רבן גמליאל צוויי טייטלען און א עמער וואסער – זיי האבן געזאגט: ״ברענגט עס אין סוכה!״"),
+ R("Not required – they were stringent. Being careful even with a snack is praiseworthy","לא מן הדין – החמירו על עצמם. המחמיר אפילו באכילת עראי – משובח","נישט געמוזט – זיי האבן זיך מחמיר געווען. ווער ס׳איז מחמיר אפילו ביי א שנעלע עסן – איז געלויבט"),
+ {pics:[["s2_lessegg",R("R' Tzadok – less than an egg's worth: no washing and no bracha after","רבי צדוק – פחות מכביצה: בלי נטילה ובלי ברכה אחרונה","רבי צדוק – ווייניגער ווי אן איי: אן נטילה און אן ברכה אחרונה"),"ok"]]}]);
+add(2,6,1,R("How many meals in the sukkah?","כמה סעודות בסוכה?","וויפיל סעודות אין סוכה?"),[
+ {b:[R("R' Eliezer: 14 meals – one every day and every night","ר׳ אליעזר: ארבע עשרה סעודות – אחת ביום ואחת בלילה","ר׳ אליעזר: 14 סעודות – איינס יעדן טאג און יעדע נאכט"),R("Chachamim: no fixed number – except the first night","חכמים: אין לדבר קצבה – חוץ מליל יום טוב ראשון","חכמים: קיין באשטימטע צאל – חוץ די ערשטע נאכט")]},
+ {pics:[["s2_first",R("First night – a must! (like matzah on Pesach: “the fifteenth”)","ליל ראשון – חובה! (כמו מצה בפסח: ״חמשה עשר״)","די ערשטע נאכט – א חיוב! (ווי מצה פסח: ״חמשה עשר״)"),"k"]]},
+ {b:[R("R' Eliezer: missed the first night? make it up on the last night","ר׳ אליעזר: לא אכל בליל ראשון – ישלים בליל יום טוב האחרון","ר׳ אליעזר: נישט געגעסן די ערשטע נאכט – זאל ער נאכמאכן די לעצטע נאכט"),R("Chachamim: it can't be made up – “a crooked thing can't be straightened”","חכמים: אין לדבר תשלומין – ״מעוות לא יוכל לתקון״","חכמים: מ׳קען עס נישט נאכמאכן – ״מעוות לא יוכל לתקון״")]},
+ R("Halacha: not like R' Eliezer in either","הלכה: לא כר׳ אליעזר בשתיהן","הלכה: נישט ווי ר׳ אליעזר אין ביידע")]);
+add(2,7,1,R("Head in the sukkah, table in the house","ראשו ורובו בסוכה, ושולחנו בבית","קאפ אין סוכה, טיש אין שטוב"),[
+ {pics:[["s2_table",R("Head and most of him in the sukkah – table in the house","ראשו ורובו בסוכה – ושולחנו בתוך הבית","קאפ און רוב אין סוכה – דער טיש אין שטוב"),"p"]]},
+ {b:[R("Beis Shammai: pasul","בית שמאי: פוסלין","בית שמאי: פסול"),R("Beis Hillel: kosher","בית הלל: מכשירין","בית הלל: כשר")]},
+ R("Beis Hillel: the elders visited R' Yochanan ben HaChoroni, who sat like that, and said nothing! Beis Shammai: they did say – “you never kept the mitzva of sukkah!”","בית הלל: הזקנים ביקרו את ר׳ יוחנן בן החורני שישב כך, ולא אמרו דבר! בית שמאי: אדרבה – אמרו לו: ״לא קיימת מצות סוכה מימיך!״","בית הלל: די זקנים האבן באזוכט ר׳ יוחנן בן החורני וואס איז אזוי געזעסן, און גארנישט געזאגט! בית שמאי: פארקערט – זיי האבן געזאגט: ״דו האסט קיינמאל נישט מקיים געווען די מצוה!״"),
+ R("Halacha: like Beis Shammai – lest he be drawn after his table","הלכה כבית שמאי – גזירה שמא ימשך אחר שולחנו","הלכה ווי בית שמאי – טאמער וועט ער זיך ציען צום טיש")]);
+add(2,8,1,R("Who must sit in the sukkah?","מי חייב בסוכה?","ווער מוז זיצן אין סוכה?"),[
+ {pics:[["s2_women",R("Women, slaves and young children – exempt","נשים, עבדים וקטנים – פטורים","פרויען, קנעכט און קליינע קינדער – פטור"),"patur"],
+  ["s2_bigkid",R("A child who doesn't need his mother – must","קטן שאינו צריך לאמו – חייב","א קינד וואס דארף נישט די מאמע – חייב"),"k"]]},
+ R("“Doesn't need his mother” – when he wakes up he doesn't keep calling “Ima, Ima!”","״אינו צריך לאמו״ – כשמתעורר אינו קורא ״אמא, אמא!״ שוב ושוב","״דארף נישט זיין מאמע״ – ווען ער כאפט זיך אויף שרייט ער נישט ״מאמע, מאמע!״ נאכאנאנד"),
+ {pics:[["s2_baby",R("Shammai HaZaken made sechach over the bed of his newborn grandson","שמאי הזקן סיכך על גבי המטה בשביל הקטן","שמאי הזקן האט געמאכט סכך איבער דער בעט פאר׳ן קינד"),""]]}]);
+add(2,9,1,R("When it rains","ירדו גשמים","ווען עס רעגנט"),[
+ R("All 7 days the sukkah is your home: bring up your nice dishes and bedding","כל שבעת הימים – סוכתו קבע וביתו עראי: מעלה כלים נאים ומצעות נאות","אלע זיבן טעג – די סוכה איז דיין שטוב: ברענג ארויף די שיינע כלים און בעטגעוואנט"),
+ {pics:[["s2_rain",R("May leave when enough rain falls to spoil a porridge","מותר לפנות משתסרח המקפה","מ׳מעג ארויסגיין ווען ס׳וואלט קאליע געמאכט א קאשע"),"ok"]]},
+ {pics:[["s2_pitcher",R("A parable: a slave came to pour his master's cup – and the master poured the pitcher in his face","משל: עבד שבא למזוג כוס לרבו, ושפך לו קיתון על פניו","א משל: א קנעכט קומט אנגיסן דעם האר א כוס – און דער האר גיסט אים דעם קרוג אין פנים"),""]]},
+ R("The rain is a sign that Hashem is not pleased with us","הגשמים סימן שאין הקב״ה מקבל מעשיהם ברצון","דער רעגן ווייזט אז דער אויבערשטער איז נישט צופרידן")]);
+
+window.BM=window.BM||{};Object.assign(window.BM,{
+"sukkah:2:1":{cut:[8,23,36,52,57,67],
+he:["– מי שישן תחת המטה בסוכה – לא יצא ידי חובתו (כשהמטה גבוהה עשרה טפחים – היא אוהל, ומפסיקה בינו לבין הסכך; ועיקר מצות סוכה: אכילה, שתיה ושינה).","– רבי יהודה: נהגנו לישון תחת המטה לפני הזקנים, ולא אמרו לנו דבר (אוהל עראי אינו מבטל אוהל קבע) – ואין הלכה כמותו.","– רבי שמעון: מעשה בטבי, עבדו של רבן גמליאל, שישן תחת המטה,","– ואמר רבן גמליאל לזקנים: ראיתם את טבי עבדי – תלמיד חכם הוא, ויודע שעבדים פטורים מן הסוכה (מצות עשה שהזמן גרמא – כמו נשים),","– ולכן ישן תחת המטה.","– וכך, מתוך דבריו – אף שאמרם רק כשיחת חולין, שהשתבח בעבדו – למדנו: הישן תחת המטה לא יצא ידי חובתו."],
+yi:["– ווער עס שלאפט אונטער דער בעט אין דער סוכה – איז נישט יוצא (ווען די בעט איז 10 טפחים הויך – איז זי אן אוהל, און שטערט צווישן אים און דעם סכך; און דער עיקר מצוה פון סוכה: עסן, טרינקען און שלאפן).","– רבי יהודה: מיר האבן געשלאפן אונטער דער בעט פאר די זקנים, און זיי האבן אונז גארנישט געזאגט (אן אוהל עראי שטערט נישט דעם אוהל קבע) – די הלכה איז נישט ווי ער.","– רבי שמעון: עס איז געווען א מעשה מיט טבי, רבן גמליאל׳ס קנעכט, וואס האט געשלאפן אונטער דער בעט,","– און רבן גמליאל האט געזאגט צו די זקנים: האט איר געזען טבי מיין קנעכט – ער איז א תלמיד חכם, און ווייסט אז קנעכט זענען פטור פון סוכה (א מצות עשה שהזמן גרמא – ווי פרויען),","– דעריבער שלאפט ער אונטער דער בעט.","– און אזוי, פון זיינע ווערטער – כאטש ער האט עס נאר געזאגט ווי א שמועס, ער האט זיך באריימט מיט זיין קנעכט – האבן מיר געלערנט: ווער עס שלאפט אונטער דער בעט איז נישט יוצא."],
+en:["One who sleeps under a bed in the sukkah – hasn't fulfilled his duty (a bed ten tefachim high is a 'tent' between him and the sechach; and the main mitzva is eating, drinking and sleeping).","R' Yehuda: we used to sleep under the bed in front of the elders, and they said nothing (a temporary tent doesn't cancel the sukkah) – the halacha isn't like him.","R' Shimon: there was a story with Tavi, Rabban Gamliel's slave, who slept under the bed,","and Rabban Gamliel told the elders: you see my slave Tavi – he's a scholar, and knows slaves are exempt from sukkah (a time-bound mitzva – like women),","so he sleeps under the bed.","And so from his words – though said only as casual talk, praising his slave – we learned: one who sleeps under the bed hasn't fulfilled his duty."]},
+"sukkah:2:2":{cut:[5,15,21,32],
+he:["– מי שסומך את סוכתו על רגלי המטה – כשרה.","– רבי יהודה: אם אינה יכולה לעמוד בפני עצמה – פסולה (לשיטתו: סוכה צריכה להיות דירת קבע) – ואין הלכה כמותו.","– סוכה ״מדובללת״ (הקנים לא שוכבים בשווה – אחד עולה ואחד יורד), שצילה מרובה מחמתה – כשרה: רואים כאילו היו שוכבים בשווה, ואם אז צילה מרובה – כשרה.","– המעבה את הסכך כמו בית – אף שאין הכוכבים נראים מתוכה – כשרה."],
+yi:["– ווער עס שטיצט זיין סוכה אויף די פיס פון א בעט – איז כשר.","– רבי יהודה: אויב זי קען נישט שטיין אליין – איז פסול (לויט אים: א סוכה דארף זיין א פעסטע דירה) – די הלכה איז נישט ווי ער.","– א ״צעמישטע״ סוכה (די שטעקנס ליגן נישט גלייך – איינס ארויף, איינס אראפ), מיט מער שאטן ווי זון – איז כשר: מ׳קוקט ווי זיי וואלטן געלעגן גלייך, און אויב דאן איז מער שאטן – כשר.","– ווער עס מאכט דעם סכך געדיכט ווי א הויז – כאטש מ׳זעט נישט די שטערן – איז כשר."],
+en:["One who rests his sukkah on the legs of a bed – it's kosher.","R' Yehuda: if it can't stand on its own – pasul (in his view a sukkah must be a permanent dwelling) – the halacha isn't like him.","A “messy” sukkah (reeds not laid flat – one up, one down), with more shade than sun – kosher: we view them as if laid flat, and if then there's more shade – kosher.","One who makes the sechach thick like a house – even though the stars can't be seen through it – kosher."]},
+"sukkah:2:3":{cut:[12,24,41,51,65],
+he:["– העושה סוכתו על עגלה או על ספינה – כשרה (אף שזזה – נקראת דירה, אם עומדת ברוח מצויה של יבשה), ומותר לעלות אליה ביום טוב.","– בראש האילן או על גבי גמל – כשרה (בחול המועד), ואין עולים אליה ביום טוב (גזרו שלא להשתמש באילן – שמא יתלוש).","– שתי דפנות באילן ואחת בידי אדם, או שתים בידי אדם ואחת באילן – כשרה, ואין עולים לה ביום טוב (אם ייטל האילן – תיפול).","– שלוש בידי אדם ואחת באילן – כשרה, ועולים לה ביום טוב.","– זה הכלל: כל שאם ייטל האילן – יכולה לעמוד בפני עצמה – כשרה, ועולים לה ביום טוב."],
+yi:["– ווער עס מאכט זיין סוכה אויף א וואגן אדער אויף א שיף – איז כשר (כאטש זי רירט זיך – הייסט עס א דירה, אויב זי האלט אויס א געווענליכן ווינט אויף דער יבשה), און מ׳מעג ארויפגיין יום טוב.","– אויבן אויף א בוים אדער אויף א קעמל – איז כשר (חול המועד), אבער מ׳גייט נישט ארויף יום טוב (די חכמים האבן אסור געמאכט זיך באנוצן מיט א בוים – טאמער רייסט ער אפ).","– צוויי ווענט אינעם בוים און איינע פון מענטשן, אדער צוויי פון מענטשן און איינע אינעם בוים – כשר, אבער נישט ארויפגיין יום טוב (אן דעם בוים – פאלט זי).","– דריי פון מענטשן און איינע אינעם בוים – כשר, און מ׳מעג ארויף יום טוב.","– דער כלל: אויב מ׳וואלט אוועקגענומען דעם בוים און זי וואלט געשטאנען אליין – איז כשר, און מ׳מעג ארויף יום טוב."],
+en:["One who makes his sukkah on a wagon or a ship – kosher (though it moves, it's a dwelling, if it can withstand a normal land wind), and one may go up to it on Yom Tov.","On top of a tree or on a camel – kosher (on Chol HaMoed), but one may not go up on Yom Tov (the Chachamim forbade using a tree – lest he pluck it).","Two walls in a tree and one man-made, or two man-made and one in a tree – kosher, but not on Yom Tov (without the tree it would fall).","Three man-made and one in a tree – kosher, and one may go up on Yom Tov.","The rule: whenever, if the tree were removed, it could stand on its own – kosher, and one may go up on Yom Tov."]},
+"sukkah:2:4":{cut:[8,13,18,23],
+he:["– העושה סוכתו בין האילנות, והאילנות משמשים כדפנות – כשרה (כשהאילנות עבים ולא זזים ברוח מצויה, וממלאים בין הענפים בתבן וקש).","– שלוחי מצוה פטורים מן הסוכה (העוסק במצוה פטור מן המצוה – אפילו בשעה שאינו עוסק בה, כגון בשעת חנייתו).","– חולים (אפילו חולי קל) ומשמשיהם פטורים מן הסוכה (״תשבו – כעין תדורו״: כל דבר שבגללו היה יוצא מביתו – יוצא גם מסוכתו).","– אוכלים ושותים אכילת עראי (מעט, להסיר רעבונו) מחוץ לסוכה."],
+yi:["– ווער עס מאכט זיין סוכה צווישן ביימער, און די ביימער זענען די ווענט – איז כשר (ווען די ביימער זענען דיק און רירן זיך נישט אין א געווענליכן ווינט, און מ׳פילט אויס צווישן די צווייגן מיט שטרוי).","– מצוה שלוחים זענען פטור פון סוכה (ווער עס איז פארנומען מיט א מצוה איז פטור פון אן אנדערע מצוה – אפילו ווען ער רוהט אויפן וועג).","– קראנקע (אפילו א ביסל) און די וואס העלפן זיי זענען פטור פון סוכה (״תשבו – כעין תדורו״: וואס עס וואלט דיך ארויסגעטריבן פון דיין הויז, פטר׳ט דיך אויך פון דער סוכה).","– מ׳מעג עסן און טרינקען א שנעלע עסן (א ביסל, אז מ׳זאל נישט הונגעריג זיין) אינדרויסן פון דער סוכה."],
+en:["One who makes his sukkah among trees, with the trees as its walls – kosher (if the trees are thick and don't sway in a normal wind, and the gaps between branches are filled with straw).","People on a mitzva mission are exempt from sukkah (one busy with a mitzva is exempt from another – even while not actively busy, e.g. resting on the way).","The sick (even slightly) and their attendants are exempt (“dwell – as you live at home”: whatever would make you leave your home exempts you from the sukkah).","One may eat and drink a snack (a little, to ease hunger) outside the sukkah."]},
+"sukkah:2:5":{cut:[10,20,27,35],
+he:["– מעשה שהביאו לרבן יוחנן בן זכאי לטעום תבשיל,","– ולרבן גמליאל שתי תמרים ודלי מים, ואמרו: ״העלום לסוכה!״ (לא מן הדין – אלא החמירו על עצמם; והמחמיר אפילו באכילת עראי – משובח).","– וכשנתנו לרבי צדוק אוכל פחות מכביצה,","– לקחו במפה (בלי נטילת ידיים) ואכלו מחוץ לסוכה, ולא בירך אחריו (בגלל נטילה וברכה לקח פחות מכביצה; לענין סוכה – אכילת עראי מותרת אפילו יותר)."],
+yi:["– א מעשה: מ׳האט געברענגט פאר רבן יוחנן בן זכאי צו פארזוכן א געקעכטס,","– און פאר רבן גמליאל צוויי טייטלען און א עמער וואסער, און זיי האבן געזאגט: ״ברענגט עס ארויף אין סוכה!״ (נישט פון דין – נאר זיי האבן זיך מחמיר געווען; און ווער ס׳איז מחמיר אפילו ביי א שנעלע עסן – איז געלויבט).","– און ווען מ׳האט געגעבן רבי צדוק ווייניגער ווי אן איי עסן,","– האט ער עס גענומען מיט א טישטוך (אן נטילת ידים) און געגעסן אינדרויסן פון סוכה, און נישט געמאכט קיין ברכה אחרונה (צוליב נטילה און ברכה האט ער גענומען ווייניגער ווי אן איי; לגבי סוכה – א שנעלע עסן איז מותר אפילו מער)."],
+en:["A story: Rabban Yochanan ben Zakai was brought a cooked dish to taste,","and Rabban Gamliel two dates and a bucket of water, and they said: “bring them up to the sukkah!” (not required – they were stringent; being stringent even with a snack is praiseworthy).","And when R' Tzadok was given less than an egg's worth of food,","he took it in a napkin (without washing), ate it outside the sukkah, and made no bracha after (he took less than an egg because of washing and the bracha; for sukkah a snack is allowed even if larger)."]},
+"sukkah:2:6":{cut:[14,27,43,61],
+he:["– רבי אליעזר: ארבע עשרה סעודות חייב אדם לאכול בסוכה – אחת ביום ואחת בלילה (שתי סעודות בכל יום, שבעה ימים).","– וחכמים: אין לדבר קצבה (רצה לאכול – יאכל בסוכה; רצה להתענות – יתענה), חוץ מליל יום טוב הראשון בלבד (״חמשה עשר״ – כמו מצה בליל פסח: הלילה הראשון חובה).","– ועוד אמר רבי אליעזר: מי שלא אכל בליל יום טוב הראשון – ישלים בליל יום טוב האחרון (ליל שמיני עצרת).","– וחכמים: אין לדבר תשלומין, ועל זה נאמר: ״מעוות לא יוכל לתקון, וחסרון לא יוכל להימנות״ – ואין הלכה כרבי אליעזר בשתיהן."],
+yi:["– רבי אליעזר: פערצן סעודות מוז מען עסן אין סוכה – איינע ביי טאג און איינע ביי נאכט (צוויי סעודות יעדן טאג, זיבן טעג).","– און די חכמים: ס׳איז נישטא קיין באשטימטע צאל (וויל ער עסן – עסט ער אין סוכה; וויל ער פאסטן – מעג ער), חוץ די ערשטע נאכט פון יום טוב (״חמשה עשר״ – ווי מצה פסח ביינאכט: די ערשטע נאכט איז א חיוב).","– און רבי אליעזר זאגט נאך: ווער עס האט נישט געגעסן די ערשטע נאכט – זאל ער נאכמאכן די לעצטע נאכט פון יום טוב (שמיני עצרת ביינאכט).","– און די חכמים: מ׳קען עס נישט נאכמאכן, און דערויף שטייט: ״מעוות לא יוכל לתקון, וחסרון לא יוכל להימנות״ – די הלכה איז נישט ווי רבי אליעזר אין ביידע."],
+en:["R' Eliezer: one must eat fourteen meals in the sukkah – one by day and one by night (two each day, seven days).","The Chachamim: there's no fixed number (want to eat – eat in the sukkah; want to fast – fast), except the first night of Yom Tov alone (“the fifteenth” – like matzah on Pesach night: the first night is a must).","R' Eliezer also said: one who didn't eat on the first night – makes it up on the last night of Yom Tov (Shemini Atzeres night).","The Chachamim: it can't be made up, and about this it says: “a crooked thing can't be straightened, and what's missing can't be counted” – the halacha isn't like R' Eliezer in either."]},
+"sukkah:2:7":{cut:[14,37,50,69],
+he:["– מי שהיה ראשו ורוב גופו בסוכה, ושולחנו בתוך הבית – בית שמאי פוסלים, ובית הלל מכשירים.","– אמרו בית הלל לבית שמאי: הרי היה מעשה, שהלכו זקני בית שמאי וזקני בית הלל לבקר את רבי יוחנן בן החורני,","– ומצאוהו יושב ראשו ורובו בסוכה ושולחנו בתוך הבית – ולא אמרו לו דבר!","– אמרו להם בית שמאי: משם ראיה? אדרבה – הם אמרו לו: אם כך היית נוהג – לא קיימת מצות סוכה מימיך! (והלכה כבית שמאי – גזירה שמא יימשך אחר שולחנו.)"],
+yi:["– ווער עס איז געזעסן מיטן קאפ און רוב גוף אין סוכה, און דער טיש איז אין שטוב – בית שמאי זאגן פסול, און בית הלל זאגן כשר.","– בית הלל האבן געזאגט צו בית שמאי: ס׳איז דאך געווען א מעשה, די זקנים פון בית שמאי און בית הלל זענען געגאנגען באזוכן רבי יוחנן בן החורני,","– און האבן אים געטראפן זיצן מיטן קאפ און רוב אין סוכה און דער טיש אין שטוב – און האבן אים גארנישט געזאגט!","– בית שמאי האבן געענטפערט: פון דארט א ראיה? פארקערט – זיי האבן אים געזאגט: אויב אזוי האסטו זיך געפירט – האסטו קיינמאל נישט מקיים געווען די מצוה פון סוכה! (און די הלכה איז ווי בית שמאי – טאמער וועט ער זיך ציען צום טיש.)"],
+en:["One whose head and most of his body were in the sukkah, with his table in the house – Beis Shammai say pasul; Beis Hillel say kosher.","Beis Hillel said to Beis Shammai: there was a story – the elders of Beis Shammai and Beis Hillel went to visit R' Yochanan ben HaChoroni,","and found him sitting with his head and most of him in the sukkah and his table in the house – and they said nothing to him!","Beis Shammai answered: is that a proof? On the contrary – they told him: if that's how you behaved, you never kept the mitzva of sukkah in your life! (The halacha is like Beis Shammai – lest he be drawn after his table.)"]},
+"sukkah:2:8":{cut:[6,12,27],
+he:["– נשים, עבדים וקטנים – פטורים מן הסוכה (״כל האזרח בישראל״ – להוציא נשים; ועבד – כמו אשה).","– קטן שאינו צריך לאמו – חייב בסוכה (כשמתעורר משנתו ואינו קורא ״אמא, אמא״ שוב ושוב).","– מעשה שילדה כלתו של שמאי הזקן, ופתח את התקרה (המעזיבה) וסיכך מעל המיטה – בשביל התינוק."],
+yi:["– פרויען, קנעכט און קליינע קינדער – זענען פטור פון סוכה (״כל האזרח בישראל״ – נישט די פרויען; און א קנעכט – ווי א פרוי).","– א קינד וואס דארף נישט זיין מאמע – איז חייב אין סוכה (ווען ער כאפט זיך אויף און שרייט נישט ״מאמע, מאמע״ נאכאנאנד).","– א מעשה: שמאי הזקן׳ס שנור האט געהאט א קינד, און ער האט אויפגעמאכט דעם דאך און געמאכט סכך איבער דער בעט – צוליב דעם קינד."],
+en:["Women, slaves and young children – are exempt from sukkah (“every citizen in Israel” – excluding women; a slave is like a woman).","A child who doesn't need his mother – must sit in the sukkah (when he wakes up he doesn't keep calling “Ima, Ima”).","A story: Shammai HaZaken's daughter-in-law gave birth, and he opened the roof and put sechach over the bed – for the baby."]},
+"sukkah:2:9":{cut:[9,16,31],
+he:["– כל שבעת הימים אדם עושה את סוכתו קבע וביתו עראי (כלים נאים ומצעות נאות – מעלה לסוכה).","– ירדו גשמים – מאימתי מותר לפנות? משתסרח המקפה (כשהגשם היה מקלקל תבשיל סמיך כמו מקפה של גריסין – מותר לצאת מיד).","– משלו משל: למה הדבר דומה? לעבד שבא למזוג כוס לרבו, ושפך לו רבו קיתון על פניו – כלומר, איני רוצה בשירותך; כך הגשמים מראים שאין הקב״ה מקבל מעשיהם ברצון."],
+yi:["– אלע זיבן טעג מאכט מען די סוכה פאר די פעסטע שטוב, און די הויז נאר צייטווייליג (שיינע כלים און שיינע בעטגעוואנט – ברענגט מען ארויף אין סוכה).","– עס האט גערעגנט – פון ווען מעג מען ארויסגיין? ווען די קאשע וואלט קאליע געווארן (ווען דער רעגן וואלט קאליע געמאכט א געדיכט געקעכטס ווי א קאשע פון בעבלעך – מעג מען גלייך ארויס).","– א משל: צו וואס איז עס געגליכן? צו א קנעכט וואס קומט אנגיסן א כוס פאר זיין האר, און דער האר גיסט אים א קרוג אין פנים – ער וויל נישט זיין דינסט; אזוי ווייזט דער רעגן אז דער אויבערשטער נעמט נישט אן זייער מצוה מיט חן."],
+en:["All seven days one makes his sukkah his permanent home and his house temporary (nice dishes and bedding are brought up to the sukkah).","If it rains – from when may one leave? When a porridge would spoil (when the rain would ruin a thick dish like bean porridge – one may leave right away).","A parable: what is it like? A slave who came to pour his master's cup, and the master poured a pitcher in his face – meaning, I don't want your service; so the rain shows Hashem is not accepting their mitzva gladly."]}
+});
+window.QB=window.QB||{};Object.assign(window.QB,{
+"sukkah:2:1":[{l:1,en:{q:"Why is one who sleeps under a tall bed in the sukkah not yotzei?",a:"The bed is like a tent between him and the sechach",w:["Because beds are muktza","Because he must sleep on the floor","He is yotzei"],y:"A bed 10 tefachim high is an 'ohel'."},he:{q:"למה הישן תחת מטה גבוהה בסוכה לא יצא?",a:"המטה כאוהל שמפסיק בינו לבין הסכך",w:["כי המיטה מוקצה","כי צריך לישון על הרצפה","הוא יצא"],y:"מטה גבוהה עשרה – אוהל."},yi:{q:"פארוואס איז ווער עס שלאפט אונטער א הויכע בעט אין סוכה נישט יוצא?",a:"די בעט איז ווי אן אוהל צווישן אים און דעם סכך",w:["ווייל א בעט איז מוקצה","ווייל ער מוז שלאפן אויפן פלאר","ער איז יא יוצא"],y:"א בעט 10 טפחים – איז אן אוהל."}}],
+"sukkah:2:3":[{l:2,en:{q:"A sukkah on top of a tree – may one go up to it on Yom Tov?",a:"No – it's kosher, but one may not use a tree on Yom Tov",w:["Yes, always","It's pasul","Only at night"],y:"The Chachamim forbade using a tree on Yom Tov."},he:{q:"סוכה בראש האילן – האם עולים לה ביום טוב?",a:"לא – כשרה, אבל אין משתמשים באילן ביום טוב",w:["כן, תמיד","היא פסולה","רק בלילה"],y:"גזרו שלא להשתמש באילן ביום טוב."},yi:{q:"א סוכה אויבן אויף א בוים – מעג מען ארויפגיין יום טוב?",a:"ניין – זי איז כשר, אבער מ׳טאר זיך נישט באנוצן מיט א בוים יום טוב",w:["יא, שטענדיג","זי איז פסול","נאר ביינאכט"],y:"די חכמים האבן אסור געמאכט א בוים יום טוב."}}],
+"sukkah:2:4":[{l:1,en:{q:"Who is exempt from sukkah?",a:"Someone on a mitzva mission, and the sick",w:["Anyone who is busy","Anyone hungry","Nobody"],y:"Shluchei mitzva, cholim and their helpers."},he:{q:"מי פטור מן הסוכה?",a:"שלוחי מצוה וחולים",w:["כל מי שעסוק","כל מי שרעב","אף אחד"],y:"שלוחי מצוה, חולים ומשמשיהם."},yi:{q:"ווער איז פטור פון סוכה?",a:"מצוה שלוחים און קראנקע",w:["יעדער וואס איז פארנומען","יעדער וואס איז הונגעריג","קיינער"],y:"שלוחי מצוה, חולים און זייערע העלפער."}}],
+"sukkah:2:6":[{l:1,en:{q:"According to the Chachamim, when must one eat in the sukkah?",a:"Only on the first night – the rest is up to him",w:["All 14 meals","Only on Shabbos","Never"],y:"Like matzah on the first night of Pesach."},he:{q:"לפי חכמים, מתי חובה לאכול בסוכה?",a:"רק בליל יום טוב ראשון",w:["כל ארבע עשרה הסעודות","רק בשבת","אף פעם"],y:"כמו מצה בליל פסח הראשון."},yi:{q:"לויט די חכמים – ווען מוז מען עסן אין סוכה?",a:"נאר די ערשטע נאכט",w:["אלע 14 סעודות","נאר שבת","קיינמאל"],y:"ווי מצה די ערשטע נאכט פסח."}}],
+"sukkah:2:7":[{l:2,en:{q:"Head and most of the body in the sukkah, table in the house – what's the halacha?",a:"Pasul, like Beis Shammai – lest he be drawn to the table",w:["Kosher, like Beis Hillel","Kosher only by day","Only for children"],y:"Bartenura: the halacha is like Beis Shammai."},he:{q:"ראשו ורובו בסוכה ושולחנו בבית – מה ההלכה?",a:"פסול, כבית שמאי – שמא יימשך אחר שולחנו",w:["כשר, כבית הלל","כשר רק ביום","רק לקטנים"],y:"ברטנורא: הלכה כבית שמאי."},yi:{q:"קאפ און רוב אין סוכה, טיש אין שטוב – וואס איז די הלכה?",a:"פסול, ווי בית שמאי – טאמער וועט ער זיך ציען צום טיש",w:["כשר, ווי בית הלל","כשר נאר ביי טאג","נאר פאר קינדער"],y:"ברטנורא: הלכה ווי בית שמאי."}}],
+"sukkah:2:8":[{l:1,en:{q:"Which child must sit in the sukkah?",a:"One who doesn't need his mother",w:["Only a bar mitzva boy","Every baby","No child at all"],y:"He doesn't keep calling “Ima” when he wakes."},he:{q:"איזה קטן חייב בסוכה?",a:"קטן שאינו צריך לאמו",w:["רק בר מצוה","כל תינוק","אף קטן"],y:"אינו קורא ״אמא״ שוב ושוב כשמתעורר."},yi:{q:"וועלכעס קינד מוז זיצן אין סוכה?",a:"א קינד וואס דארף נישט זיין מאמע",w:["נאר א בר מצוה","יעדעס באבי","קיין קינד נישט"],y:"ער שרייט נישט ״מאמע״ נאכאנאנד."}}],
+"sukkah:2:9":[{l:1,en:{q:"When may one leave the sukkah because of rain?",a:"When the rain would spoil a porridge",w:["At the first drop","Never","Only at night"],y:"Mishe'tisrach hamikpah."},he:{q:"מתי מותר לצאת מהסוכה בגלל גשם?",a:"משתסרח המקפה",w:["בטיפה הראשונה","אף פעם","רק בלילה"],y:"משתסרח המקפה."},yi:{q:"ווען מעג מען ארויסגיין פון סוכה צוליב רעגן?",a:"ווען דער רעגן וואלט קאליע געמאכט א קאשע",w:["ביים ערשטן טראפן","קיינמאל","נאר ביינאכט"],y:"משתסרח המקפה."}}]
+});
 })();
 
 </script><script>
