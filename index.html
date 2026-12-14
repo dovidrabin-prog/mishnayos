@@ -422,6 +422,37 @@ figure.dg svg{width:100%!important;max-width:100%!important;height:auto;max-heig
  .card{border:1px solid #ccc!important;border-inline-start-width:1px!important}
  .xsteps{grid-template-columns:repeat(4,minmax(0,1fr))!important;padding:4px!important}.xsteps figure.dg svg{max-height:1.4in!important}
 }
+
+/* responsive: phone + tablet */
+html,body{max-width:100%;overflow-x:hidden}
+@media (max-width:640px){
+ #langbar{gap:4px;padding:6px 4px}
+ #langbar button{padding:4px 10px;font-size:14px;border-width:1.5px}
+ #masbar{gap:4px}
+ #masbar button{font-size:12.5px;padding:3px 8px}
+ .flow>figure.dg,.dgrid figure.dg,.bmcharts figure.dg{width:100%!important}
+ .dgrid,.bmcharts{grid-template-columns:1fr!important}
+ .pair{flex-direction:column!important}.pair>.pt,.pair>.pc{width:100%!important;max-width:100%!important}
+ figure.dg{padding:6px!important;position:relative;cursor:zoom-in}
+ figure.dg svg{max-height:none!important}
+ figure.dg::after{content:"🔍";position:absolute;bottom:6px;left:8px;font-size:15px;opacity:.75;background:#fff;border-radius:50%;padding:2px 4px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+ .mtext,.mishna{font-size:19px}
+ .xgrid,.xsteps{grid-template-columns:1fr!important}
+}
+@media (min-width:641px) and (max-width:1100px){
+ figure.dg{position:relative;cursor:zoom-in}
+ figure.dg::after{content:"🔍";position:absolute;bottom:6px;left:8px;font-size:15px;opacity:.75;background:#fff;border-radius:50%;padding:2px 4px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+ #masbar button{font-size:14px}
+ .pair{gap:8px}
+}
+@media print{html,body{overflow:visible}}
+
+#zoomv{position:fixed;inset:0;z-index:200;background:rgba(20,24,35,.92);display:none;flex-direction:column}
+#zoomv.on{display:flex}
+#zoomv .zb{display:flex;justify-content:space-between;align-items:center;color:#fff;padding:10px 14px;font-weight:700;font-size:16px;gap:10px}
+#zoomv .zb button{background:#fff;color:#1d3f75;border:0;border-radius:999px;padding:6px 16px;font-weight:800;font-size:16px}
+#zoomv .zs{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;padding:10px}
+#zoomv .zs svg{background:#fff;border-radius:10px;display:block;margin:auto;max-width:none!important;max-height:none!important;height:auto}
 </style>
 </head>
 <body>
@@ -1097,7 +1128,7 @@ const NM_={Ch:["Chana","חנה","חנה"],P:["Pninah","פנינה","פנינה"]
  A:["Aharon","אהרן","אהרן"],Ru:["Rus","רות","רות"],Sh:["Shmuel","שמואל","שמואל"],Le:["Leah","לאה","לאה"],Cn:["Chanoch","חנוך","חנוך"],Ro:["Rochel","רחל","רחל"]};
 const PN_={basbat:{D:"Mi"},basben:{B:"A"},basishto:{E:"Y"},basbnah:{E:"Y",B:"A"},basbitah:{E:"Y",D:"Mi"},chamoso:{E:"Y"},emchamoso:{E:"Mi",M:"Y"},
  emchamiv:{E:"Ru",F:"Sh"},achosomeimo:{M:"Le"},achosimo:{M:"Le"},achosishto:{E:"Ru"},eshesachivmeimo:{M:"Le"},kalaso:{B:"Cn"},r_em:{M:"Le"},r_eshesaviv:{M:"Ru"},chain:{T2:"Cl"}};
-function NAMEOF(id,n){const p=(PN_[id]||{})[n[0]];if(p)return NM_[p];if(n[4]==="widow"||n[4]==="gone"&&/^bat/.test(n[1]))return NM_.Ch;if(/^tz/.test(n[4])||n[1]==="tzara")return NM_.P;return null}
+function NAMEOF(id,n){if(/^p([3-9]|1[0-6])_/.test(id))return null;const p=(PN_[id]||{})[n[0]];if(p)return NM_[p];if(n[4]==="widow"||n[4]==="gone"&&/^bat/.test(n[1]))return NM_.Ch;if(/^tz/.test(n[4])||n[1]==="tzara")return NM_.P;return null}
 window.drawDiagram=function(id,li,o){
  const d=DG[id];if(!d)return"";o=o||{};
  const BW=120,BH=48,DX=128,DY=94;let curve=false;
@@ -1154,14 +1185,14 @@ window.drawDiagram=function(id,li,o){
   let l2=lab[1]||"";
   if(alive){lab=[lab[0].replace(/\s*(ז״ל|z”l)\s*/,"").trim()];l2=""}
   if(n[4]==="erva"&&!l2)l2=LB.erva2[li];
-  if(n[4]==="widow"&&!l2){const mN=d.n.find(q=>q[4]==="met"),dn=mN?((LB[mN[1].split("+")[0]]||["","",""])[li].split("|")[0].replace(/\s*(ז״ל|z”l)\s*/,"").trim()):"";l2=dn?["= "+dn+"'s widow","= אלמנת "+dn,("= "+dn+"׳ס אלמנה").replace(/ן׳ס/,"נ׳ס")][li]:"";}
+  if(n[4]==="widow"&&!l2){const wxE=d.e.find(e=>e[1]===n[0]&&e[2].replace("!","")==="wx"),mN=(wxE&&d.n.find(q=>q[0]===wxE[0]))||d.n.find(q=>q[4]==="met"),dn=mN?((LB[mN[1].split("+")[0]]||["","",""])[li].split("|")[0].replace(/\s*(ז״ל|z”l)\s*/,"").trim()):"";l2=dn?["= "+dn+"'s widow","= אלמנת "+dn,("= "+dn+"׳ס אלמנה").replace(/ן׳ס/,"נ׳ס")][li]:"";}
   const X0=p.x-BW/2+6,X1=p.x+BW/2-6,Y0=p.y-BH/2+5,Y1=p.y+BH/2-5;
   const dx=(n[4]==="met"||n[4]==="gone")?'<path class="dx" d="M'+X0+' '+Y0+' L'+X1+' '+Y1+' M'+X1+' '+Y0+' L'+X0+' '+Y1+'"/>':'';
   nd+='<g class="nd '+n[4]+'"><rect x="'+(p.x-BW/2)+'" y="'+(p.y-BH/2)+'" width="'+BW+'" height="'+BH+'" rx="9"/>'+dx+
    '<text x="'+p.x+'" y="'+(p.y+(l2?-4:4))+'" class="t1"'+fit(lab[0],11.5)+'>'+esc(lab[0])+'</text>'+(l2?'<text x="'+p.x+'" y="'+(p.y+12)+'" class="t2"'+fit(l2,9.5)+'>'+esc(l2)+'</text>':'')+'</g>';
  });
  const HH=H+(curve?DY*0.5:0),wide=(maxx-minx)>4.2;
- return '<figure class="dg'+(wide?' wide':'')+(o.cls?' '+o.cls:'')+'">'+(o.num?'<span class="xnum">'+o.num+'</span>':'')+'<figcaption>'+esc(o.cap||d.t[li])+'</figcaption><svg viewBox="0 0 '+W+' '+H+'" style="max-width:'+Math.round(W*1.05)+'px" role="img" aria-label="'+esc(d.t[li])+'">'+ed+nd+'</svg></figure>';
+ return '<figure class="dg'+(wide?' wide':'')+(o.cls?' '+o.cls:'')+'">'+(o.num?'<span class="xnum">'+o.num+'</span>':'')+'<figcaption>'+esc(o.cap||d.t[li])+'</figcaption><svg viewBox="0 0 '+W+' '+H+'" style="max-width:'+Math.round(W*1.05)+'px;--w:'+W+'px" role="img" aria-label="'+esc(d.t[li])+'">'+ed+nd+'</svg></figure>';
 };
 // generic names and statuses for composite labels "name+status"
 Object.assign(LB,{
@@ -1494,6 +1525,143 @@ en:{t:"A ma'amar ties her to two",s:["Three brothers with three unrelated wives.
 yi:{t:"פארביטן ביי דער חופה",s:["צוויי מענער האבן מקדש געווען צוויי פרויען, און ביי דער חופה האבן זיי זיך בטעות פארביטן",{dg:"p3_10"},"חייב פאר אשת איש",{h:"און נאך:",li:["אויב זיי זענען ברידער – אשת אח","אויב זיי זענען שוועסטער – אשה אל אחותה","אויב נדה – נדה"]},"מ׳שיידט זיי אפ דריי חדשים – צו וויסן ווער איז דער טאטע","קליינע וואס קענען נישט האבן קינדער → גלייך צוריק","טעכטער פון כהנים → טארן מער נישט עסן תרומה"]},
 he:{t:"החליפו בשעת החופה",s:["שניים שקידשו שתי נשים, ובשעת כניסתן לחופה החליפו",{dg:"p3_10"},"חייבים משום אשת איש",{h:"ועוד:",li:["היו אחים – משום אשת אח","היו אחיות – משום אשה אל אחותה","היו נדות – משום נדה"]},"מפרישין אותן שלושה חדשים – שמא מעוברות","קטנות שאינן ראויות לילד → מחזירין מיד","היו כהנות → נפסלו מן התרומה"]},
 en:{t:"Swapped at the chuppah",s:["Two men made kiddushin with two women, and at the chuppah they were swapped by mistake",{dg:"p3_10"},"Liable for eishes ish",{h:"And also:",li:["If the men are brothers – a brother's wife","If the women are sisters – a woman with her sister","If niddah – niddah"]},"They are kept apart three months – to know who the father is","Too young to have children → returned right away","Kohanim's daughters → may no longer eat teruma"]}}
+]);
+
+</script><script>
+// Yevamos Perakim 4–6 – full flowcharts with family trees
+// Names: ראובן = died, שמעון = yavam, לוי/יהודה = more brothers, חנה = the widow, פנינה = tzara, יעקב = father
+Object.assign(LB,{
+n_chana:["Chana","חנה","חנה"],n_pnina:["Pninah","פנינה","פנינה"],n_baby:["the baby","הוולד","דאס קינד"],
+n_hmother:["her mother","אמה","איר מאמע"],n_hdaughter:["her daughter","בתה","איר טאכטער"],n_hsister:["her sister","אחותה","איר שוועסטער"],
+n_hisson:["his son","בנו","זיין זון"],n_hisfather:["his father","אביו","זיין טאטע"],n_hisbrother:["his brother","אחיו","זיין ברודער"],
+s4_preg:["pregnant!","מעוברת!","טראגט א קינד!"],s4_viable:["born viable ✓","בן קיימא ✓","א געזונט קינד ✓"],
+s4_chdone:["did chalitza","חלץ","האט געטון חליצה"],s4_ybdone:["did yibum","ייבם","האט מייבם געווען"],
+s4_noneed:["no yibum was needed","לא הייתה צריכה יבום","ס׳איז נישט געווען קיין יבום"],
+s4_must:["must leave + korban","יוציא + קרבן","מוז זיך שיידן + א קרבן"],
+s4_forbid:["✗ forbidden to him","✗ אסורה לו","✗ אסור פאר אים"],s4_forbidher:["✗ forbidden to her","✗ אסור לה","✗ אסור פאר איר"],
+s4_eldest:["eldest – mitzva first","הגדול – מצוה בו","דער עלטסטער – די מצוה איז אויף אים"],
+s4_next:["next in line","הבא אחריו","דער נעקסטער"],s4_chalutza:["did chalitza with Shimon","חלוצת שמעון","חליצה מיט שמעון"],
+s4_marriedL:["married Levi, then he died","נשאת ללוי, ומת","חתונה מיט לוי, ז״ל"],s4_chal:["→ chalitza, not yibum","→ חולצת ולא מתייבמת","→ חליצה, נישט יבום"],
+s4_waits:["waiting for yibum","שומרת יבם","ווארט אויף יבום"],s4_kid:["Levi made kiddushin","קידשה לוי","לוי האט מקדש געווען"],
+s4_wait:["Levi waits","לוי ימתין","לוי ווארט"],s4_ybman:["may do yibum with all","מייבם את כולן","מעג מייבם זיין אלע"],
+s4_kosher:["fit (kosher)","כשרה","כשר"],s4_pasul:["unfit (pasul)","פסולה","פסול"],s4_tochal:["chalitza → to her","חליצה → לה","חליצה → צו איר"],s4_toyb:["yibum → to her","יבום → לה","יבום → צו איר"],
+s4_wife:["wife","אשה","ווייב"],s4_brA:["brother 1","אח א׳","ברודער 1"],s4_brB:["brother 2","אח ב׳","ברודער 2"],s4_brC:["brother 3","אח ג׳","ברודער 3"],s4_brD:["brother 4","אח ד׳","ברודער 4"],
+s4_alldied:["all died","מתו","ז״ל"],s4_wifeR:["Reuven's wife","אשת ראובן","ראובנס ווייב"]
+});
+Object.assign(DG,{
+p4_1:{t:["Chalitza – and then a baby was born","חלץ – ונמצאת מעוברת","חליצה – און דערנאך א קינד"],n:[["F","n_father",1,0,"other"],["R","n_reuven+s_died",0,1,"met"],["S","n_shimon+s4_chdone",2,1,"yavam"],["W","n_chana+s4_preg",0,2.2,"widow"],["B","n_baby+s4_viable",0,3.3,"tzok"]],e:[["F","R","c"],["F","S","c"],["R","W","wx"],["S","W","wq"],["W","B","c"]]},
+p4_2:{t:["Yibum – and then a baby was born","ייבם – ונמצאת מעוברת","יבום – און דערנאך א קינד"],n:[["F","n_father",1,0,"other"],["R","n_reuven+s_died",0,1,"met"],["S","n_shimon+s4_must",2,1,"erva"],["W","n_chana+s4_noneed",0,2.2,"widow"],["B","n_baby+s4_viable",0,3.3,"tzok"]],e:[["F","R","c"],["F","S","c"],["R","W","wx"],["S","W","w!"],["W","B","c"]]},
+p4_5:{t:["The mitzva is on the eldest","מצוה בגדול","די מצוה איז אויפן עלטסטן"],n:[["F","n_father",1.5,0,"other"],["R","n_reuven+s_died",0,1,"met"],["S","n_shimon+s4_eldest",1,1,"yavam"],["L","n_levi+s4_next",2,1,"other"],["Y","n_yehuda",3,1,"other"],["W","n_chana",0,2.2,"widow"]],e:[["F","R","c"],["F","S","c"],["F","L","c"],["F","Y","c"],["R","W","wx"],["S","W","wq"]]},
+p4_7:{t:["After chalitza – who is forbidden","חלוצה – קרובותיה וקרוביו","נאך חליצה – ווער איז אסור"],n:[["HM","n_hmother+s4_forbid",0,0,"erva"],["J","n_hisfather+s4_forbidher",3,0,"erva"],["W","n_chana+s4_chalutza",0.5,1.2,"widow"],["S","n_shimon+s4_chdone",2.5,1.2,"yavam"],["HS","n_hsister+s4_forbid",-0.5,1.2,"erva"],["L","n_hisbrother+s4_forbidher",3.6,1.2,"erva"],["HD","n_hdaughter+s4_forbid",0.5,2.4,"erva"],["SS","n_hisson+s4_forbidher",2.5,2.4,"erva"]],e:[["HM","W","c"],["J","S","c"],["W","S","wq"],["W","HD","c"],["S","SS","c"]]},
+p4_8:{t:["The chalutza's sister marries the brother","החולץ ונשא אחיו את אחותה","די חלוצה׳ס שוועסטער חתונה מיטן ברודער"],n:[["F","n_father",1,0,"other"],["S","n_shimon+s4_chdone",0,1,"yavam"],["L","n_levi+s_died",2,1,"met"],["W","n_chana+s4_chalutza",0,2.2,"gone"],["H","n_hsister+s4_chal",2,2.2,"widow"]],e:[["F","S","c"],["F","L","c"],["S","W","wq"],["L","H","wx"],["W","H","c"]]},
+p4_9:{t:["Wait for the eldest brother","המתן עד שיעשה אחיך הגדול","ווארט אויפן עלטערן ברודער"],n:[["F","n_father",1.5,0,"other"],["R","n_reuven+s_died",0,1,"met"],["S","n_shimon+s4_eldest",1,1,"yavam"],["L","n_levi+s4_wait",2.3,1,"tzhalf"],["W","n_chana+s4_waits",0,2.2,"widow"],["H","n_hsister+s4_kid",2.3,2.2,"tzhalf"]],e:[["F","R","c"],["F","S","c"],["F","L","c"],["R","W","wx"],["S","W","wq"],["L","H","w"],["W","H","c"]]},
+p4_11:{t:["Four brothers, four wives","ארבעה אחין, ארבע נשים","פיר ברידער, פיר ווייבער"],n:[["F","n_father",1.5,0,"other"],["A","s4_brA+s4_eldest",0,1,"yavam"],["B","s4_brB+s4_alldied",1,1,"met"],["C","s4_brC+s4_alldied",2,1,"met"],["D","s4_brD+s4_alldied",3,1,"met"],["WB","s4_wife",1,2.2,"widow"],["WC","s4_wife",2,2.2,"widow"],["WD","s4_wife",3,2.2,"widow"]],e:[["F","A","c"],["F","B","c"],["F","C","c"],["F","D","c"],["B","WB","wx"],["C","WC","wx"],["D","WD","wx"],["A","WB","wq"],["A","WC","wq"],["A","WD","wq"]]},
+p4_11b:{t:["One fit, one unfit","אחת כשרה ואחת פסולה","איינע כשר, איינע פסול"],n:[["F","n_father",1,0,"other"],["R","n_reuven+s_died",0,1,"met"],["S","n_shimon",2,1,"yavam"],["W","n_chana+s4_kosher",-0.3,2.3,"tzyes"],["P","n_pnina+s4_pasul",1.1,2.3,"tzhalf"]],e:[["F","R","c"],["F","S","c"],["R","W","wx"],["R","P","wx"]]}
+});
+window.F=(window.F||[]).concat([
+// ---------- PEREK 4 ----------
+{c:4,m:1,
+yi:{t:"חליצה – און דערנאך א קינד",s:["ראובן איז געשטארבן, שמעון האט געטון חליצה מיט חנה",{dg:"p4_1"},"דערנאך זעט מען אז חנה טראגט א קינד",{b:["א געזונט קינד → ס׳איז נישט געווען קיין יבום, די חליצה איז נישט חל → שמעון מעג חתונה האבן מיט איר קרובים, און זי מעג חתונה האבן מיט א כהן","ס׳איז נישט קיין לעבעדיג קינד → די חליצה איז געווען → שמעון איז אסור אין איר קרובים, און זי איז פסול פאר א כהן"]}]},
+he:{t:"החולץ ונמצאת מעוברת",s:["מת ראובן, ושמעון חלץ לחנה",{dg:"p4_1"},"ונמצאת מעוברת וילדה",{b:["הוולד של קיימא → לא היה כאן יבום → מותר בקרובותיה, והיא מותרת בקרוביו, ולא פסלה מן הכהונה","אין הוולד של קיימא → אסור בקרובותיה, והיא אסורה בקרוביו, ופסלה מן הכהונה"]}]},
+en:{t:"Chalitza – then a baby",s:["Reuven died, and Shimon did chalitza with Chana",{dg:"p4_1"},"Then it turns out Chana was pregnant",{b:["The baby lives → there was no yibum at all → Shimon may marry her relatives, and she may marry a kohen","The baby doesn't live → the chalitza counted → her relatives are forbidden to him, and she can't marry a kohen"]}]}},
+{c:4,m:2,
+yi:{t:"יבום – און דערנאך א קינד",s:["ראובן איז געשטארבן, שמעון האט מייבם געווען חנה",{dg:"p4_2"},"דערנאך זעט מען אז חנה טראגט א קינד",{b:["א געזונט קינד → זי איז געווען זיין ברודערס ווייב! → ער מוז זיך שיידן, און זיי מוזן ברענגען א קרבן","נישט קיין לעבעדיג קינד → זיי מעגן בלייבן"]},"ס׳איז א ספק – אפשר א 9-מאנאטיגס פון ראובן, אפשר א 7-מאנאטיגס פון שמעון → זיי מוזן זיך שיידן, דאס קינד איז כשר, און זיי ברענגען אן אשם תלוי"]},
+he:{t:"הכונס ונמצאת מעוברת",s:["מת ראובן, ושמעון כנס את חנה",{dg:"p4_2"},"ונמצאת מעוברת וילדה",{b:["הוולד של קיימא → יוציא, וחייבין בקרבן","אין הוולד של קיימא → יקיים"]},"ספק בן תשעה לראשון, ספק בן שבעה לאחרון → יוציא, והוולד כשר, וחייבין באשם תלוי"]},
+en:{t:"Yibum – then a baby",s:["Reuven died, and Shimon did yibum with Chana",{dg:"p4_2"},"Then it turns out Chana was pregnant",{b:["The baby lives → she was his brother's wife! → he must leave her, and they bring a korban","The baby doesn't live → they may stay married"]},"Unsure – maybe a 9-month baby of Reuven, maybe a 7-month baby of Shimon → he must leave her, the child is kosher, and they bring an asham taluy"]}},
+{c:4,m:3,
+yi:{t:"די געלט פון א שומרת יבם",s:["חנה ווארט אויף יבום, און זי ירשנט געלט",{h:"בית שמאי און בית הלל זענען מודה:",li:["זי מעג עס פארקויפן אדער אוועקגעבן – ס׳בלייבט"]},"חנה איז געשטארבן – ווער באקומט איר כתובה און איר געלט?",{b:["בית שמאי: ראובנס יורשים און איר טאטנס יורשים טיילן זיך","בית הלל: יעדעס בלייבט ביי ווער ס׳האלט עס – די כתובה צו ראובנס יורשים, און איר אייגענע געלט צו איר טאטנס יורשים"]}]},
+he:{t:"שומרת יבם שנפלו לה נכסים",s:["חנה שומרת יבם, ונפלו לה נכסים",{h:"מודים בית שמאי ובית הלל:",li:["מוכרת ונותנת, וקיים"]},"מתה – מה יעשו בכתובתה ובנכסים הנכנסים ויוצאים עמה?",{b:["בית שמאי: יחלקו יורשי הבעל עם יורשי האב","בית הלל: נכסים בחזקתן – כתובה ליורשי הבעל, נכסים הנכנסים ויוצאים עמה ליורשי האב"]}]},
+en:{t:"A yevama's money",s:["Chana is waiting for yibum, and she inherits money",{h:"Beis Shammai and Beis Hillel agree:",li:["She may sell it or give it away – it stands"]},"Chana died – who gets her kesuba and her property?",{b:["Beis Shammai: Reuven's heirs and her father's heirs split it","Beis Hillel: everything stays where it is – the kesuba to Reuven's heirs, her own property to her father's heirs"]}]}},
+{c:4,m:4,
+yi:{t:"נאכן יבום – פונקט ווי א ווייב",s:["שמעון האט מייבם געווען חנה","זי איז פאר אים פונקט ווי זיין ווייב פאר אלע זאכן","אבער: איר כתובה קומט פון ראובנס געלט (דער ערשטער מאן)"]},
+he:{t:"כנסה – הרי היא כאשתו",s:["שמעון כנס את חנה","הרי היא כאשתו לכל דבר","ובלבד שתהא כתובתה על נכסי בעלה הראשון (ראובן)"]},
+en:{t:"After yibum – just like his wife",s:["Shimon did yibum with Chana","She is like his wife in every way","Except: her kesuba comes from Reuven's property (the first husband)"]}},
+{c:4,m:5,
+yi:{t:"די מצוה איז אויפן עלטסטן",s:["ראובן איז געשטארבן, ער האט איבערגעלאזט פיר ברידער",{dg:"p4_5"},"שמעון, דער עלטסטער, דארף מייבם זיין",{b:["ער וויל נישט → מ׳גייט צו אלע ברידער","קיינער וויל נישט → מ׳קומט צוריק צום עלטסטן: ״די מצוה איז אויף דיר – טו חליצה אדער יבום!״"]}]},
+he:{t:"מצוה בגדול ליבם",s:["מת ראובן, ונשארו אחיו",{dg:"p4_5"},"מצוה בגדול – שמעון",{b:["לא רצה → מהלכין על כל האחין","לא רצו → חוזרין אצל גדול: ״עליך מצוה, או חלוץ או יבם״"]}]},
+en:{t:"The mitzva is on the eldest",s:["Reuven died, leaving his brothers",{dg:"p4_5"},"Shimon, the eldest, should do yibum",{b:["He doesn't want → we go to all the brothers","None want → back to the eldest: “The mitzva is on you – chalitza or yibum!”"]}]}},
+{c:4,m:6,
+yi:{t:"מ׳טאר נישט אפלייגן",s:["שמעון וויל ווארטן אויף א ברודער וואס…",{h:"",li:["איז נאך קליין – ביז ער וועט וואקסן","איז אוועק איבערן ים – ביז ער וועט קומען","איז א חרש אדער א שוטה"]},"מ׳הערט אים נישט צו!","מ׳זאגט אים: ״די מצוה איז אויף דיר – טו חליצה אדער יבום!״"]},
+he:{t:"תלה בקטן",s:["שמעון רוצה לתלות ב…",{h:"",li:["קטן – עד שיגדיל","גדול – עד שיבא ממדינת הים","חרש או שוטה"]},"אין שומעין לו","אומרים לו: ״עליך מצוה, או חלוץ או יבם״"]},
+en:{t:"No putting it off",s:["Shimon wants to wait for a brother who…",{h:"",li:["is still a child – until he grows up","is overseas – until he comes back","is deaf-mute or not of sound mind"]},"We don't listen to him","We tell him: “The mitzva is on you – chalitza or yibum!”"]}},
+{c:4,m:7,
+yi:{t:"נאך חליצה – ירושה און קרובים",s:[{b:["חליצה → שמעון ירשנט ווי יעדער ברודער (און אויב דער טאטע יעקב לעבט – באקומט ער אלעס)","יבום → שמעון באקומט אליין ראובנס געלט"]},"רבי יהודה: אויב דער טאטע לעבט – באקומט ער אלעס סיי ווי",{dg:"p4_7"},"שמעון איז אסור אין חנהס מאמע, באבע, טאכטער, אייניקל, און איר שוועסטער (בשעת חנה לעבט)","חנה איז אסור צו שמעונס טאטע, זיידע, זון, אייניקל, ברודער, און ברודערס זון","די אנדערע ברידער מעגן חתונה האבן מיט איר קרובים"]},
+he:{t:"החולץ – נחלה וקרובות",s:[{b:["חולץ → כאחד מן האחין לנחלה (ואם יש שם אב – נכסים של אב)","כונס → זכה בנכסים של אחיו"]},"רבי יהודה: בין כך ובין כך, אם יש שם אב – נכסים של אב",{dg:"p4_7"},"אסור באמה, ובאם אמה, ובאם אביה, ובבתה, ובבת בתה, ובבת בנה, ובאחותה בזמן שהיא קיימת","והיא אסורה באביו, ובאבי אביו, ובבנו, ובבן בנו, באחיו, ובבן אחיו","והאחין מותרין"]},
+en:{t:"After chalitza – inheritance and relatives",s:[{b:["Chalitza → Shimon inherits like any brother (if father Yaakov is alive – he gets it all)","Yibum → Shimon alone gets Reuven's property"]},"Rabbi Yehuda: either way, if the father is alive – it's his",{dg:"p4_7"},"Shimon may not marry Chana's mother, grandmothers, daughter, granddaughters, or her sister (while Chana is alive)","Chana may not marry Shimon's father, grandfather, son, grandson, brother, or nephew","The other brothers may marry her relatives"]}},
+{c:4,m:8,
+yi:{t:"די חלוצה׳ס שוועסטער",s:["שמעון האט געטון חליצה מיט חנה. דערנאך האט לוי חתונה געהאט מיט חנהס שוועסטער, און לוי איז געשטארבן",{dg:"p4_8"},"זי פאלט צו שמעון – אבער זי איז די שוועסטער פון זיין חלוצה","→ חליצה, נישט יבום","אבער אויב שמעון האט געגעבן א גט פאר זיין ווייב, און לוי האט חתונה געהאט מיט איר שוועסטער → פטור אינגאנצן (אחות גרושתו)"]},
+he:{t:"החולץ ונשא אחיו את אחותה",s:["שמעון חלץ לחנה, ונשא לוי את אחותה, ומת לוי",{dg:"p4_8"},"אחות חלוצתו → חולצת ולא מתייבמת","וכן המגרש את אשתו ונשא אחיו את אחותה ומת → פטורה מן החליצה ומן היבום"]},
+en:{t:"The chalutza's sister",s:["Shimon did chalitza with Chana. Then Levi married Chana's sister, and Levi died",{dg:"p4_8"},"She falls to Shimon – but she is his chalutza's sister","→ chalitza, not yibum","But if Shimon divorced his wife, and Levi married her sister → completely exempt (his ex-wife's sister)"]}},
+{c:4,m:9,
+yi:{t:"ווארט אויפן עלטערן ברודער",s:["חנה ווארט אויף יבום, און לוי האט מקדש געווען איר שוועסטער",{dg:"p4_9"},"רבי יהודה בן בתירא: מ׳זאגט לוי – ווארט ביז שמעון, דער עלטערער, וועט עפעס טון",{b:["שמעון האט געטון חליצה אדער יבום → לוי מעג חתונה האבן מיט זיין ווייב","חנה איז געשטארבן → לוי מעג חתונה האבן מיט זיין ווייב","שמעון איז געשטארבן → לוי גיט א גט פאר זיין ווייב, און טוט חליצה מיט חנה"]}]},
+he:{t:"שומרת יבם שקידש אחיו את אחותה",s:["חנה שומרת יבם, ולוי קידש את אחותה",{dg:"p4_9"},"רבי יהודה בן בתירא: אומרים לו, המתן עד שיעשה אחיך הגדול מעשה",{b:["חלץ לה אחיו או כנסה → יכנוס את אשתו","מתה היבמה → יכנוס את אשתו","מת יבם → יוציא את אשתו בגט, ואשת אחיו בחליצה"]}]},
+en:{t:"Wait for the older brother",s:["Chana is waiting for yibum, and Levi made kiddushin with her sister",{dg:"p4_9"},"Rabbi Yehuda ben Beseira: tell Levi – wait until Shimon, the older brother, acts",{b:["Shimon did chalitza or yibum → Levi may marry his wife","Chana died → Levi may marry his wife","Shimon died → Levi divorces his wife, and does chalitza with Chana"]}]}},
+{c:4,m:10,
+yi:{t:"ווארטן דריי חדשים",s:["א יבמה טאר נישט טון חליצה אדער יבום ביז דריי חדשים נאכן מאנס פטירה","די זעלבע אלע פרויען – זיי טארן נישט חתונה האבן ביז דריי חדשים",{h:"סיי:",li:["בתולות און נישט קיין בתולות","גרושות און אלמנות","נשואות און ארוסות"]},{b:["רבי יהודה: א נשואה מעג זיך מאורס זיין, א ארוסה מעג חתונה האבן (חוץ אין יהודה)","רבי יוסי: אלע מעגן זיך מאורס זיין, חוץ אן אלמנה – צוליב איר אבילות"]}]},
+he:{t:"שלושה חדשים",s:["היבמה לא תחלוץ ולא תתייבם עד שיהיו לה שלושה חדשים","וכן כל שאר הנשים לא יתארסו ולא ינשאו עד שיהיו להן שלושה חדשים",{h:"אחד:",li:["בתולות ובעולות","גרושות ואלמנות","נשואות וארוסות"]},{b:["רבי יהודה: הנשואות יתארסו, והארוסות ינשאו – חוץ מן הארוסות שביהודה","רבי יוסי: כל הנשים יתארסו, חוץ מן האלמנה – מפני האבול"]}]},
+en:{t:"Waiting three months",s:["A yevama may not do chalitza or yibum until three months after her husband died","So too all women – they may not get engaged or married for three months",{h:"Whether:",li:["never married or married before","divorced or widowed","married or only engaged"]},{b:["Rabbi Yehuda: a married woman may get engaged; an engaged one may marry (except in Yehuda)","Rabbi Yosi: all may get engaged, except a widow – because of her mourning"]}]}},
+{c:4,m:11,
+yi:{t:"איין ברודער פאר אלע",s:["פיר ברידער מיט פיר ווייבער, און דריי זענען געשטארבן",{dg:"p4_11"},"דער עלטסטער מעג מייבם זיין אלע – ס׳איז ביי אים","איינער מיט צוויי ווייבער איז געשטארבן → יבום אדער חליצה מיט איינע פטר׳ט די אנדערע",{dg:"p4_11b"},{b:["חליצה → טוט מען מיט דער פסול׳ער","יבום → טוט מען מיט דער כשר׳ער"]}]},
+he:{t:"ארבעה אחין",s:["ארבעה אחין נשואין ארבע נשים, ומתו",{dg:"p4_11"},"אם רצה הגדול שבהם ליבם את כולן – הרשות בידו","מי שהיה נשוי לשתי נשים ומת → ביאתה או חליצתה של אחת מהן פוטרת צרתה",{dg:"p4_11b"},{b:["אם היה חולץ – חולץ לפסולה","ואם היה מייבם – מייבם לכשרה"]}]},
+en:{t:"One brother for all",s:["Four brothers with four wives, and three died",{dg:"p4_11"},"If the eldest wants to do yibum with all of them – he may","A man with two wives died → yibum or chalitza with one frees the other",{dg:"p4_11b"},{b:["Chalitza → with the unfit one","Yibum → with the fit one"]}]}},
+{c:4,m:12,
+yi:{t:"ווער איז א ממזר? (א)",s:["ווער עס האט חתונה געהאט מיט…",{h:"",li:["זיין גרושה צוריק (נאכדעם וואס זי איז געווען מיט אן אנדערן)","זיין חלוצה","זיין חלוצהס קרובה"]},"→ ער מוז זיך שיידן",{b:["רבי עקיבא: דאס קינד איז א ממזר","חכמים: דאס קינד איז נישט קיין ממזר"]},"אלע זענען מודה: זיין גרושהס קרובה → דאס קינד איז א ממזר"]},
+he:{t:"המחזיר גרושתו",s:["המחזיר גרושתו, והנושא חלוצתו, והנושא קרובת חלוצתו → יוציא",{b:["רבי עקיבא: הוולד ממזר","חכמים: אין הוולד ממזר"]},"ומודים בנושא קרובת גרושתו – שהוולד ממזר"]},
+en:{t:"Who is a mamzer? (1)",s:["A man who married…",{h:"",li:["his ex-wife again (after she married someone else)","his chalutza","a relative of his chalutza"]},"→ he must leave her",{b:["Rabbi Akiva: the child is a mamzer","Chachamim: the child is not a mamzer"]},"All agree: a relative of his ex-wife → the child is a mamzer"]}},
+{c:4,m:13,
+yi:{t:"ווער איז א ממזר? (ב)",s:[{b:["רבי עקיבא: יעדע קרובה וואס מ׳טאר נישט חתונה האבן","שמעון התימני: נאר ווען ס׳איז א כרת – און אזוי איז די הלכה","רבי יהושע: נאר ווען ס׳איז א מיתת בית דין"]},"בן עזאי האט געטראפן א בוך אין ירושלים: ״פלוני איז א ממזר פון אן אשת איש״ – ווי רבי יהושע",{h:"מ׳מעג חתונה האבן מיט זיין ווייבס שוועסטער ווען זיין ווייב…",li:["איז געשטארבן","איז געגט געווארן און געשטארבן","האט חתונה געהאט מיט אן אנדערן און איז געשטארבן","(זיין יבמה אדער חלוצה) איז געשטארבן"]}]},
+he:{t:"איזהו ממזר",s:[{b:["רבי עקיבא: כל שאר בשר שהוא בלא יבוא","שמעון התימני: כל שחייבין עליו כרת – והלכה כדבריו","רבי יהושע: כל שחייבין עליו מיתת בית דין"]},"בן עזאי: מצאתי מגלת יוחסין בירושלים – איש פלוני ממזר מאשת איש",{h:"מותר באחותה:",li:["אשתו שמתה","גירשה ומתה","נשאת לאחר ומתה","יבמתו שמתה","חלץ לה ומתה"]}]},
+en:{t:"Who is a mamzer? (2)",s:[{b:["Rabbi Akiva: any forbidden relative","Shimon HaTeimani: only where there is kares – and the halacha follows him","Rabbi Yehoshua: only where there is a beis din death penalty"]},"Ben Azai found a family scroll in Yerushalayim: “So-and-so is a mamzer from a married woman” – like Rabbi Yehoshua",{h:"He may marry his wife's sister when she:",li:["died","was divorced and died","married someone else and died","(his yevama or chalutza) died"]}]}},
+// ---------- PEREK 5 ----------
+{c:5,m:1,
+yi:{t:"נאך א מאמר, א גט, א חליצה",s:["מאמר = קידושין מיט א יבמה; גט = שיידן; בעילה = יבום; חליצה",{b:["רבן גמליאל: נאך איין גט, מאמר, בעילה אדער חליצה – העלפט נישט קיין צווייטער","חכמים: א צווייטער גט אדער מאמר טוט יא; נאך בעילה אדער חליצה – גארנישט"]}]},
+he:{t:"אין גט אחר גט",s:["מאמר, גט, בעילה, חליצה",{b:["רבן גמליאל: אין גט אחר גט, ולא מאמר אחר מאמר, ולא בעילה אחר בעילה, ולא חליצה אחר חליצה","חכמים: יש גט אחר גט, ויש מאמר אחר מאמר, אבל לא אחר בעילה ולא אחר חליצה כלום"]}]},
+en:{t:"A second get, ma'amar, chalitza",s:["Ma'amar = kiddushin to a yevama; get = divorce; be'ila = yibum; chalitza",{b:["Rabban Gamliel: after one get, ma'amar, be'ila or chalitza – a second one does nothing","Chachamim: a second get or ma'amar does work; after be'ila or chalitza – nothing does"]}]}},
+{c:5,m:2,
+yi:{t:"מאמר און נאכדעם…",s:["שמעון האט געמאכט א מאמר מיט חנה, און דערנאך:",{h:"",li:["א גט → זי דארף נאך חליצה","חליצה → זי דארף נאך א גט","יבום → אזוי איז די מצוה ✓"]}]},
+he:{t:"עשה מאמר ואחר כך",s:["שמעון עשה מאמר בחנה, ואחר כך:",{h:"",li:["נתן גט → צריכה חליצה","חלץ → צריכה גט","בעל → הרי זו כמצותה ✓"]}]},
+en:{t:"A ma'amar, and then…",s:["Shimon made a ma'amar with Chana, and then:",{h:"",li:["a get → she still needs chalitza","chalitza → she still needs a get","yibum → that's the mitzva ✓"]}]}},
+{c:5,m:3,
+yi:{t:"א גט און נאכדעם…",s:["שמעון האט געגעבן א גט פאר חנה, און דערנאך:",{h:"",li:["א מאמר → זי דארף א גט און חליצה","יבום → זי דארף א גט און חליצה","חליצה → נאך חליצה איז גארנישט"]},"חליצה ערשט, און דערנאך מאמר, גט אדער יבום → נאך חליצה איז גארנישט","די זעלבע כללים – סיי איין יבמה ביי איין יבם, סיי צוויי יבמות ביי איין יבם"]},
+he:{t:"נתן גט ואחר כך",s:["שמעון נתן גט לחנה, ואחר כך:",{h:"",li:["עשה מאמר → צריכה גט וחליצה","בעל → צריכה גט וחליצה","חלץ → אין אחר חליצה כלום"]},"חלץ ועשה מאמר, נתן גט, ובעל → אין אחר חליצה כלום","אחד יבמה אחת ליבם אחד, ואחד שתי יבמות ליבם אחד"]},
+en:{t:"A get, and then…",s:["Shimon gave Chana a get, and then:",{h:"",li:["a ma'amar → she needs a get and chalitza","yibum → she needs a get and chalitza","chalitza → after chalitza, nothing counts"]},"Chalitza first, then a ma'amar, get or yibum → after chalitza, nothing counts","Same rules – one yevama with one yavam, or two yevamos with one yavam"]}},
+{c:5,m:4,
+yi:{t:"צוויי יבמות – חנה און פנינה",s:["ראובן איז געשטארבן מיט צוויי ווייבער, חנה און פנינה. שמעון:",{h:"",li:["מאמר מיט חנה און מאמר מיט פנינה → צוויי גיטין און חליצה","מאמר מיט חנה, גט פאר פנינה → גט און חליצה","מאמר מיט חנה, יבום מיט פנינה → צוויי גיטין און חליצה","מאמר מיט חנה, חליצה מיט פנינה → חנה דארף א גט","גט פאר ביידע → חליצה","גט פאר חנה, יבום מיט פנינה → גט און חליצה","גט פאר חנה, מאמר מיט פנינה → גט און חליצה","גט פאר חנה, חליצה מיט פנינה → נאך חליצה איז גארנישט"]}]},
+he:{t:"שתי יבמות ליבם אחד",s:["מת ראובן והניח חנה ופנינה. שמעון:",{h:"",li:["מאמר בזו ומאמר בזו → שני גטין וחליצה","מאמר בזו וגט לזו → גט וחליצה","מאמר בזו ובעל את זו → שני גטין וחליצה","מאמר בזו וחלץ לזו → הראשונה צריכה גט","גט לזו וגט לזו → חליצה","גט לזו ובעל את זו → גט וחליצה","גט לזו ומאמר בזו → גט וחליצה","גט לזו וחלץ לזו → אין אחר חליצה כלום"]}]},
+en:{t:"Two yevamos – Chana and Pninah",s:["Reuven died leaving two wives, Chana and Pninah. Shimon:",{h:"",li:["ma'amar to each → two gittin and chalitza","ma'amar to Chana, get to Pninah → get and chalitza","ma'amar to Chana, yibum with Pninah → two gittin and chalitza","ma'amar to Chana, chalitza with Pninah → Chana needs a get","a get to each → chalitza","get to Chana, yibum with Pninah → get and chalitza","get to Chana, ma'amar to Pninah → get and chalitza","get to Chana, chalitza with Pninah → nothing after chalitza"]}]}},
+{c:5,m:5,
+yi:{t:"נאך חליצה – גארנישט",s:["חליצה און נאכאמאל חליצה, אדער חליצה און דערנאך מאמר, גט, אדער יבום…","יבום און נאכאמאל יבום, אדער יבום און דערנאך מאמר, גט, און חליצה…","→ נאך חליצה איז גארנישט",{h:"די זעלבע:",li:["איין יבם מיט צוויי יבמות","צוויי יבמין מיט איין יבמה"]}]},
+he:{t:"אין אחר חליצה כלום",s:["חלץ וחלץ, או חלץ ועשה מאמר, נתן גט ובעל","או בעל ובעל, או בעל ועשה מאמר, נתן גט וחלץ","→ אין אחר חליצה כלום",{h:"בין:",li:["יבם אחד לשתי יבמות","שני יבמין ליבמה אחת"]}]},
+en:{t:"Nothing after chalitza",s:["Chalitza and chalitza again, or chalitza then ma'amar, get or yibum…","Yibum and yibum again, or yibum then ma'amar, get and chalitza…","→ nothing counts after chalitza",{h:"The same for:",li:["one yavam with two yevamos","two yevamin with one yevama"]}]}},
+{c:5,m:6,
+yi:{t:"פאנאנדער, אין מיטן, צום סוף",s:["חליצה – סיי פאנאנדער, סיי אין מיטן, סיי צום סוף → נאך איר איז גארנישט",{b:["יבום פאנאנדער → נאך אים איז גארנישט","יבום אין מיטן אדער צום סוף → נאך אים איז יא עפעס"]},"רבי נחמיה: יבום איז ווי חליצה – אומעטום, נאך אים איז גארנישט"]},
+he:{t:"בין בתחילה בין באמצע בין בסוף",s:["חליצה – בין בתחילה, בין באמצע, בין בסוף → אין אחריה כלום",{b:["בעילה בתחילה → אין אחריה כלום","בעילה באמצע ובסוף → יש אחריה כלום"]},"רבי נחמיה: אחת בעילה ואחת חליצה – בין בתחילה בין באמצע בין בסוף, אין אחריה כלום"]},
+en:{t:"At the start, middle, or end",s:["Chalitza – at the start, middle or end → nothing counts after it",{b:["Yibum at the start → nothing counts after it","Yibum in the middle or end → something can count after it"]},"Rabbi Nechemia: yibum is like chalitza – anywhere, nothing counts after it"]}},
+// ---------- PEREK 6 ----------
+{c:6,m:1,
+yi:{t:"יבום – אפילו נישט מיט כוונה",s:["שמעון איז געווען מיט חנה, זיין יבמה",{h:"אפילו:",li:["בטעות אדער מיט כוונה","געצוואונגען אדער גערן","ער בטעות און זי מיט כוונה – אדער פארקערט","נאר א התחלה"]},"→ ער האט איר קונה געווען ✓"]},
+he:{t:"הבא על יבמתו",s:["שמעון בא על חנה יבמתו",{h:"בין:",li:["בשוגג בין במזיד","באונס בין ברצון","הוא שוגג והיא מזידה, או להפך","המערה והגומר"]},"→ קנה ✓, ולא חילק בין ביאה לביאה"]},
+en:{t:"Yibum – even without intent",s:["Shimon was with Chana, his yevama",{h:"Even if:",li:["by mistake or on purpose","forced or willing","he by mistake and she on purpose – or the reverse","only a beginning"]},"→ she became his wife ✓"]}},
+{c:6,m:2,
+yi:{t:"א פסול – אויך אזוי",s:["די זעלבע: ווער עס איז געווען מיט א ערוה, אדער א פסולה, ווי:",{h:"",li:["אן אלמנה מיט א כהן גדול","א גרושה אדער חלוצה מיט א כהן","א ממזרת אדער נתינה מיט א ישראל","א בת ישראל מיט א ממזר אדער נתין"]},"→ זי איז פסול געווארן (פאר כהונה)"]},
+he:{t:"הבא על אחת מכל העריות",s:["וכן הבא על אחת מכל העריות, או פסולות:",{h:"",li:["אלמנה לכהן גדול","גרושה וחלוצה לכהן הדיוט","ממזרת ונתינה לישראל","בת ישראל לממזר ולנתין"]},"→ פסל, ולא חילק בין ביאה לביאה"]},
+en:{t:"Forbidden unions – same rule",s:["The same: one who was with an ervah, or a forbidden woman, like:",{h:"",li:["a widow with a kohen gadol","a divorcee or chalutza with a kohen","a mamzeres or nesina with a Yisrael","a Yisrael girl with a mamzer or nasin"]},"→ she becomes unfit (for kehuna)"]}},
+{c:6,m:3,
+yi:{t:"תרומה ביי ארוסין",s:["אן אלמנה מיט א כהן גדול, א גרושה אדער חלוצה מיט א כהן – נאר ארוסין",{b:["תנא קמא: זי טאר נישט עסן תרומה","רבי אליעזר און רבי שמעון: זי מעג"]},"זי איז אלמנה אדער געגט געווארן:",{b:["פון נשואין → פסול","פון ארוסין → כשר"]}]},
+he:{t:"מן הארוסין לא יאכלו בתרומה",s:["אלמנה לכהן גדול, גרושה וחלוצה לכהן הדיוט – מן הארוסין",{b:["לא יאכלו בתרומה","רבי אליעזר ורבי שמעון מכשירין"]},"נתאלמנו או נתגרשו:",{b:["מן הנשואין → פסולות","מן הארוסין → כשרות"]}]},
+en:{t:"Teruma after only kiddushin",s:["A widow with a kohen gadol, a divorcee or chalutza with a kohen – only engaged",{b:["Tanna Kamma: she may not eat teruma","Rabbi Eliezer and Rabbi Shimon: she may"]},"She was widowed or divorced:",{b:["after marriage → unfit","after only engagement → fit"]}]}},
+{c:6,m:4,
+yi:{t:"דער כהן גדול",s:["א כהן גדול טאר נישט חתונה האבן מיט:",{h:"",li:["אן אלמנה (סיי פון ארוסין סיי פון נשואין)","א בוגרת (רבי אליעזר און רבי שמעון: מעג)","א מוכת עץ"]},"ער האט מאורס געווען אן אלמנה, און דערנאך איז ער געווארן כהן גדול → ער מעג חתונה האבן","א מעשה: יהושע בן גמלא האט מקדש געווען מרתא בת ביתוס, און דער קעניג האט אים געמאכט פאר א כהן גדול – און ער האט חתונה געהאט",{b:["א שומרת יבם פון א כהן, און ער איז געווארן כהן גדול → נישט, אפילו נאך א מאמר","א כהן גדול וואס זיין ברודער איז געשטארבן → חליצה, נישט יבום"]}]},
+he:{t:"כהן גדול",s:["כהן גדול לא ישא:",{h:"",li:["אלמנה – בין מן האירוסין בין מן הנשואין","בוגרת (רבי אליעזר ורבי שמעון מכשירין)","מוכת עץ"]},"אירס את האלמנה ונתמנה להיות כהן גדול → יכנוס","מעשה ביהושע בן גמלא שקידש את מרתא בת ביתוס, ומינהו המלך להיות כהן גדול, וכנסה",{b:["שומרת יבם שנפלה לכהן הדיוט ונתמנה כהן גדול → לא יכנוס, אף על פי שעשה בה מאמר","כהן גדול שמת אחיו → חולץ ולא מייבם"]}]},
+en:{t:"The kohen gadol",s:["A kohen gadol may not marry:",{h:"",li:["a widow (after engagement or marriage)","a bogeres (Rabbi Eliezer and Rabbi Shimon: allowed)","a mukas etz"]},"He got engaged to a widow, and then became kohen gadol → he may marry her","A story: Yehoshua ben Gamla got engaged to Marsa bas Baysos, the king made him kohen gadol – and he married her",{b:["A yevama waiting for a kohen who became kohen gadol → no, even after a ma'amar","A kohen gadol whose brother died → chalitza, not yibum"]}]}},
+{c:6,m:5,
+yi:{t:"אן אילונית",s:["א כהן טאר נישט חתונה האבן מיט אן אילונית (וואס קען נישט האבן קינדער) – סיידן ער האט שוין א ווייב און קינדער",{b:["רבי יהודה: אפילו ער האט – נישט, ווייל זי איז א ״זונה״","חכמים: א ״זונה״ איז נאר א גיורת, א באפרייטע שפחה, אדער איינע וואס איז געווען מיט א פסול"]}]},
+he:{t:"לא ישא אילונית",s:["כהן הדיוט לא ישא אילונית, אלא אם כן יש לו אשה ובנים",{b:["רבי יהודה: אף על פי שיש לו – לא ישא, שהיא זונה האמורה בתורה","חכמים: אין זונה אלא גיורת, ומשוחררת, ושנבעלה בעילת זנות"]}]},
+en:{t:"A woman who can't have children",s:["A kohen may not marry an aylonis (who can't have children) – unless he already has a wife and children",{b:["Rabbi Yehuda: even then – no, she is a “zona”","Chachamim: a “zona” is only a convert, a freed maidservant, or one who was with a forbidden man"]}]}},
+{c:6,m:6,
+yi:{t:"פרו ורבו",s:["מ׳טאר נישט אויפהערן מיט פרו ורבו, סיידן מ׳האט שוין קינדער",{b:["בית שמאי: צוויי זין","בית הלל: א זון און א טאכטער – ״זכר ונקבה בראם״"]},"צען יאר חתונה, און קיין קינדער → ער טאר נישט ווייטער אזוי בלייבן","זי איז געגט געווארן → זי מעג חתונה האבן מיט אן אנדערן, און ער מעג ווארטן צען יאר",{b:["דער מאן האט די מצוה פון פרו ורבו, נישט די פרוי","רבי יוחנן בן ברוקה: ביידע – ״ויאמר להם… פרו ורבו״"]}]},
+he:{t:"פריה ורביה",s:["לא יבטל אדם מפריה ורביה אלא אם כן יש לו בנים",{b:["בית שמאי: שני זכרים","בית הלל: זכר ונקבה – ״זכר ונקבה בראם״"]},"נשא אשה ושהה עמה עשר שנים ולא ילדה → אינו רשאי לבטל","גירשה → מותרת לינשא לאחר, ורשאי השני לשהות עמה עשר שנים",{b:["האיש מצווה על פריה ורביה, אבל לא האשה","רבי יוחנן בן ברוקה: על שניהם – ״ויאמר להם… פרו ורבו״"]}]},
+en:{t:"Have children",s:["A man may not stop the mitzva of having children, unless he already has children",{b:["Beis Shammai: two sons","Beis Hillel: a son and a daughter – “male and female He created them”"]},"Married ten years with no children → he may not stay that way","She is divorced → she may remarry, and the second husband may wait ten years",{b:["The man has the mitzva of having children, not the woman","Rabbi Yochanan ben Beroka: both – “and He said to them… be fruitful”"]}]}}
 ]);
 
 </script>
@@ -2949,5 +3117,16 @@ document.addEventListener("click",async e=>{
 })();
 
 </script>
-</body>
+<script>
+(function(){var z=document.createElement('div');z.id='zoomv';z.innerHTML='<div class="zb"><span class="zt"></span><button type="button">✕</button></div><div class="zs"></div>';
+document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(z)});
+function close(){z.classList.remove('on');z.querySelector('.zs').innerHTML='';document.body.style.overflow=''}
+z.addEventListener('click',function(e){if(e.target.closest('button')||e.target===z.querySelector('.zs'))close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+document.addEventListener('click',function(e){if(window.innerWidth>1100)return;var f=e.target.closest('figure.dg');if(!f||e.target.closest('a,button,input'))return;var sv=f.querySelector('svg');if(!sv)return;
+ var vb=(sv.getAttribute('viewBox')||'0 0 600 400').split(' ');var w=+vb[2];var c=sv.cloneNode(true);c.removeAttribute('style');c.style.width=Math.max(w*1.15,window.innerWidth-20)+'px';
+ var cap=f.querySelector('figcaption');z.querySelector('.zt').textContent=cap?cap.textContent:'';var zs=z.querySelector('.zs');zs.innerHTML='';zs.appendChild(c);z.classList.add('on');document.body.style.overflow='hidden';
+ requestAnimationFrame(function(){zs.scrollLeft=(zs.scrollWidth-zs.clientWidth)/2*(document.dir==='rtl'||getComputedStyle(zs).direction==='rtl'?-1:1)})});
+})();
+</script></body>
 </html>
