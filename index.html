@@ -657,6 +657,12 @@ figure.dg::after,figure.ov::after,figure.pic::after{font-size:13px!important;pad
 @media print{.rdscript{display:none!important}}
 figure.dg.cnt{width:min(780px,100%)!important;max-width:100%!important;flex:0 0 100%!important}figure.dg.cnt svg{width:100%!important;height:auto!important;max-height:none!important}
 .chgrid>figure.cnt,.bmcharts>figure.cnt{grid-column:1/-1!important;justify-self:center;margin-inline:auto!important}
+.psk{margin:10px 2px 4px;padding:8px 14px 6px;border-top:2px solid #c9b98f;background:#fbf8ef;border-radius:0 0 10px 10px}
+.pskh{font:800 14px Heebo,sans-serif;color:#7a5a1e;letter-spacing:.3px;margin-bottom:3px}
+.pskl{margin:0;padding-inline-start:26px;list-style-type:hebrew;font:500 14.5px/1.6 Heebo,sans-serif;color:#2d2a24}
+.pskl.en{list-style-type:decimal}.pskl li::marker{font-weight:800;color:#a0782a}
+.pskc{font-size:12.5px;color:#8a8170;font-weight:400}
+@media print{.psk{break-inside:avoid;background:none}}
 </style>
 <style id="coverCss">
 .cover{display:none}
@@ -4146,7 +4152,8 @@ function biurHTML(x,t){
     h+=lang==="en"?'<div class="bmrow"><div class="bmw" dir="rtl">'+wordsHTML(seg,x.c,x.m)+'</div><div class="bmx">'+esc(ex)+'</div></div>'
                   :'<span class="bmw">'+wordsHTML(seg,x.c,x.m)+'</span> <span class="bmx">'+esc(ex)+'</span> ';});
   const F0=(FMx()[x.c+"-"+x.m]||x)[lang]||{},vis=(F0.s||[]).filter(s=>s&&(s.dg||s.grid||s.pics||s.seq||s.fig));
-  return '<div class="biur'+(lang==="en"?" en":"")+'">'+h+'</div>'+(vis.length?(window.FN=0,window.FNC=[x.c,x.m],window.FNH=MK?MK.heads:[],'')+'<div class="bmcharts"><div class="bmch">✱ '+({en:"Charts",he:"תרשימים",yi:"טשארטס"})[lang]+'</div>'+flowHTML(vis).replace(/<div class="arrow"><\/div>/g,"")+'</div>':'');
+  const PK=((B&&B.psk)||{})[lang]||[];const pskH=PK.length?'<div class="psk"><div class="pskh">'+({en:"Piskei Halachos",he:"פסקי הלכות",yi:"פסקי הלכות"})[lang]+'</div><ol class="pskl'+(lang==="en"?" en":"")+'">'+PK.map(x=>'<li>'+esc(x[0])+(x[1]?' <span class="pskc">('+({en:"on",he:"על",yi:"אויף"})[lang]+' ״'+esc(x[1])+'״)</span>':'')+'</li>').join("")+'</ol></div>':"";
+  return '<div class="biur'+(lang==="en"?" en":"")+'">'+h+'</div>'+pskH+(vis.length?(window.FN=0,window.FNC=[x.c,x.m],window.FNH=MK?MK.heads:[],'')+'<div class="bmcharts"><div class="bmch">✱ '+({en:"Charts",he:"תרשימים",yi:"טשארטס"})[lang]+'</div>'+flowHTML(vis).replace(/<div class="arrow"><\/div>/g,"")+'</div>':'');
 }
 function renderDaf(t){
   const T2=TX();let h="";
@@ -5210,6 +5217,68 @@ document.addEventListener("click",async e=>{
  const d=e.target.closest("[data-recdel]");
  if(d){e.stopPropagation();const [c,m]=d.dataset.recdel.split("-").map(Number);await put(K(c,m),null);has.delete(K(c,m));window.onKidChange&&window.onKidChange()}
 },true);
+})();
+
+</script><script>
+// פסקי הלכות: move halacha rulings out of the ביאור משולב into a list at the bottom of each mishna
+(function(){
+const BM=window.BM||{},TXT=window.TXT||{};
+const STRIP=s=>s.replace(/[֑-ׇ]/g,"");
+const RUL={
+ he:/(אין הלכה|הלכה (?:אינה )?כ|וכן הלכה|להלכה|הלכה ש(?!קיבלת)|כן הלכה)/,
+ yi:/(די הלכה איז|אזוי איז די הלכה|להלכה|לויט דער הלכה)/,
+ en:/(\bhalach(?:a|ah)\b|l'halach|in practice)/i};
+const _x=0;const SKIP={he:/הלכה למשה|הלכה שקיבלת|הלכה אני/,yi:/הלכה למשה|א הלכה וואס|א הלכה\./,en:/l'?Moshe|to Moshe|from Sinai|a halach(?:a|ah) you|stating a halach|I say a halach/i};
+const NAME={he:/(?:רבי|ר׳|רבן) [א-ת׳"]+(?: (?:בן|בר) [א-ת׳]+)?|שמעון התימני|בית (?:שמאי|הלל)|חכמים|סומכוס|בן עזאי|אדמון|נחום המדי/g,
+ en:/R(?:abbi|')\s?[A-Z][a-z']+(?: (?:ben|bar) [A-Z][a-z]+)?|Rabban [A-Z][a-z]+|Beis (?:Shammai|Hillel)|the Sages|Sumchos|Ben Azzai/g};
+NAME.yi=NAME.he;
+const lastName=(L,s)=>{const m=STRIP(s).match(NAME[L]);return m?m[m.length-1]:null};
+const E=`(?=$|[\\s,.;:–)])`;
+function fixRef(L,r,nm){
+ if(L==="he"){r=r.replace(/^(?:ו?אבל|וכתב הברטנורא:|כן)\s+/,"").replace(/^ו/,"");
+  if(nm)r=r.replace(/כמותו|כמותם|כדבריו|כדבריהם/,"כ"+nm).replace(/^(אין )?הלכה כן$/,(a,b)=>(b||"")+"הלכה כ"+nm).replace(/^וכן הלכה$|^כן הלכה$/,"הלכה כ"+nm);return r}
+ if(L==="yi"){r=r.replace(/^(?:און|אבער)\s+/,"");
+  if(nm)r=r.replace(new RegExp("ווי (?:ער|אים|זיי|איהם)"+E),"ווי "+nm).replace(/^אזוי איז די הלכה$/,"די הלכה איז ווי "+nm).replace(/^.*די הלכה איז נישט אזוי$/,"די הלכה איז נישט ווי "+nm);return r}
+ r=r.replace(/^(?:and|but)\s+/i,"");if(/^(?:(?:so|this|that) is )?the halach(?:a|ah)$/i.test(r)&&nm)return "The halacha follows "+nm;
+ if(nm)r=r.replace(/(follows?|like) (?:him|them)\b/i,"$1 "+nm).replace(/^(?:so is|that is) the halach(?:a|ah)$/i,"The halacha follows "+nm).replace(/^.*not the halach(?:a|ah)$/i,"The halacha is not like "+nm);
+ return r}
+const isR=(L,p)=>RUL[L].test(STRIP(p))&&!SKIP[L].test(STRIP(p));
+function clauses(L,s,ctx,out){ // split on clause separators, protecting (...) groups
+ const ph=[];s=s.replace(/\([^()]*\)/g,m=>"\u0002"+(ph.push(m)-1)+"\u0003");
+ const segs=s.split(/(\s–\s|;\s|[.!?]["”״']?\s)/);let res="",acc="";
+ const un=x=>x.replace(/\u0002(\d+)\u0003/g,(a,i)=>ph[i]);
+ for(let i=0;i<segs.length;i+=2){const p=un(segs[i]),sep=segs[i+1]||"";
+   if(isR(L,p.replace(/\([^()]*\)/g,""))){const intro=/^\s*(?:ו?אבל |אבער |but )?(?:ל?הלכה|להלכה|halacha\b|the halach\w*\s*\(|in practice|l'halach)/i.test(STRIP(p));
+     if(intro&&!/[.;]\s$/.test(sep)&&i+2<segs.length){let q=p+sep;let j=i+2;for(;j<segs.length;j+=2){q+=un(segs[j]);const sp=segs[j+1]||"";if(/[.;!?]/.test(sp)){q+="";res+=sp.replace(/^[;.]\s*/,"");break}q+=sp}out.push([q,ctx+" "+acc]);i=j;continue}
+     if(p.trim().split(/\s+/).length<=2&&i+2<segs.length){let q=p+sep;for(let j=i+2;j<segs.length;j+=2)q+=un(segs[j])+(segs[j+1]||"");out.push([q,ctx+" "+acc]);break}out.push([p,ctx+" "+acc]);continue}
+   res+=p+sep;acc+=p+" "}
+ return res}
+function proc(L,t,ctx,out){
+ if(!t||!RUL[L].test(STRIP(t)))return t;
+ let s=t;
+ if(L==="he")s=s.replace(/,\s*(ו?אין הלכה כן)/g," – $1");
+ if(L==="yi")s=s.replace(/,\s*(אבער די הלכה איז נישט אזוי)/g," – $1");
+ if(L==="en")s=s.replace(/,\s*(not the halach)/gi," – $1");
+ s=s.replace(/\(([^()]*)\)/g,(all,inner)=>{if(!isR(L,inner))return all;
+   const k=clauses(L,inner,ctx,out).replace(/(\s–|;|,)\s*$/,"").trim();return k?"("+k+")":""});
+ let res=clauses(L,s,ctx,out);
+ res=res.replace(/\(\s*\)/g,"").replace(/\s+([.,;:)])/g,"$1").replace(/(\s–|;|,)\s*$/,"").replace(/\s{2,}/g," ").trim();
+ if(res&&!/[.:!?)״"”]$/.test(res)&&/[.:]$/.test(t.trim()))res+=".";
+ if(/^[–\s.]*$/.test(res))res="";
+ return res;}
+const TRN={"יהודה":"Yehuda","שמעון":"Shimon","מאיר":"Meir","עקיבא":"Akiva","אליעזר":"Eliezer","אלעזר":"Elazar","יוסי":"Yosi","טרפון":"Tarfon","ישמעאל":"Yishmael","יהושע":"Yehoshua","גמליאל":"Gamliel","התימני":"HaTimni","דוסא":"Dosa","נחמיה":"Nechemya","יוחנן":"Yochanan","חנינא":"Chanina"};
+const TR=h=>{if(h==="חכמים")return "the Sages";if(/^בית /.test(h))return h.replace("בית שמאי","Beis Shammai").replace("בית הלל","Beis Hillel");return h.replace(/^(?:רבי|ר׳)\s*/,"R' ").replace(/^רבן\s*/,"Rabban ").replace(/[א-ת׳]+/g,w=>TRN[w]||w)};
+const tidy=(L,r)=>{r=r.replace(/^[\s–(]+|[\s.;:–]+$/g,"").trim().replace(/^(?:ל|ו?אבל ל)הלכה\s*[–:]?\s*/,"").replace(/^(?:the )?halach(?:a|ah)\s*–\s*/i,"").replace(/^the halach(?:a|ah) (\([^)]*\):)/i,"$1").trim().replace(/^\(([^()]*)\)/,"$1").replace(/^([^()]*)\)/,"$1");if((r.match(/\(/g)||[]).length<(r.match(/\)/g)||[]).length)r=r.replace(/\)$/,"");if((r.match(/\(/g)||[]).length>(r.match(/\)/g)||[]).length)r+=")";if(L==="en")r=r.charAt(0).toUpperCase()+r.slice(1);return r};
+for(const [k,b] of Object.entries(BM)){
+ const [mas,c,m]=k.split(":");const mt=((TXT[mas]||{})[c]||[])[m-1]||"";const W=mt.split(/\s+/);
+ b.psk={he:[],yi:[],en:[]};
+ ["he","yi","en"].forEach(L=>{const arr=b[L];if(!arr)return;
+  arr.forEach((t,i)=>{const st=i?b.cut[i-1]:0,phr=W.slice(st,b.cut[i]).join(" ");const out=[];
+   const nt=proc(L,t,phr,out);
+   if(out.length){arr[i]=nt;out.forEach(([r,cx])=>{const bef=t.slice(0,Math.max(0,t.indexOf(r.slice(0,12))));const upto=W.slice(0,b.cut[i]).join(" ");let nm=lastName(L,bef)||lastName(L,cx)||(L!=="en"?(lastName(L,phr)||lastName(L,upto)):null);if(!nm&&L==="en"){const h=lastName("he",phr)||lastName("he",upto);if(h)nm=TR(STRIP(h))}let x=tidy(L,fixRef(L,tidy(L,r),nm));
+     const p6=STRIP(phr).replace(/[.:,;]/g,"").split(/\s+/).slice(0,6).join(" ");
+     if(x&&!b.psk[L].some(y=>y[0]===x))b.psk[L].push([x,p6])})}})});
+}
 })();
 
 </script>
