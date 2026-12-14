@@ -647,6 +647,11 @@ body.bigch .chgrid>figure.dg{max-width:680px!important;margin-inline:auto!import
 figure.pic figcaption{padding-inline:8px!important}
 figure.dg::after,figure.ov::after,figure.pic::after{font-size:13px!important;padding:2px 4px!important;opacity:.65!important}
 .chgrid>figure.dg figcaption{font-size:16.5px!important}
+
+.flow>figure.dg,.flow>figure.ov,.flow>.pics{align-self:center!important;margin-inline:auto!important}
+.chgrid>figure.dg:only-child,.chgrid>figure.dg:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 5px)!important}
+.bmcharts figure.dg:last-of-type:nth-of-type(odd){margin-inline:auto!important}
+@media(max-width:700px){.chgrid>figure.dg:only-child,.chgrid>figure.dg:last-child:nth-child(odd){width:100%!important}}
 </style>
 <style id="coverCss">
 .cover{display:none}
@@ -3963,7 +3968,7 @@ function doPrint(){
 /* ---- read aloud ---- */
 /* ---- read-along highlight: follows the voice on the screen ---- */
 const RD={u:[],cum:[],tot:0,ci:-1,wi:-1,tm:null,lastB:0,est:null};
-function rdClear(){if(RD.tm){clearInterval(RD.tm);RD.tm=null}document.querySelectorAll(".rd-on,.rd-w").forEach(e=>e.classList.remove("rd-on","rd-w"));RD.u=[];RD.ci=-1;RD.wi=-1;RD.est=null}
+function rdClear(){RD.anch=null;if(RD.tm){clearInterval(RD.tm);RD.tm=null}document.querySelectorAll(".rd-on,.rd-w").forEach(e=>e.classList.remove("rd-on","rd-w"));RD.u=[];RD.ci=-1;RD.wi=-1;RD.est=null}
 function rdWords(el){if(!el.querySelector(".w,.rw")){const t=el.textContent;el.innerHTML=t.split(/(\s+)/).map(p=>!p||/^\s+$/.test(p)?p:'<span class="rw">'+esc(p)+'</span>').join("")}return [...el.querySelectorAll(".w,.rw")]}
 function rdSetup(cards){rdClear();const sel=mode==="biur"?(lang==="en"?".biur .bmx":".biur .bmw,.biur .bmx"):".ctitle,.flow .box,.flow .tag,.flow figure.pic figcaption";
  cards.forEach(c=>c.querySelectorAll(sel).forEach(el=>{if(!el.textContent.trim())return;const ws=rdWords(el);const lens=ws.map(w=>w.textContent.length+1);const bw=el.classList.contains("bmw")?1.12:1;const wts=ws.map(w=>{const t=w.textContent.replace(/§[\d,]+§/g,"");return t.trim()?(0.3+0.055*t.length+(/[.,:;!?–—]$/.test(t)?0.4:0))*bw:0});RD.u.push({el,ws,lens,len:lens.reduce((a,b)=>a+b,0),wts})}));
@@ -3974,6 +3979,27 @@ function rdPos(pos){if(!RD.u.length)return;pos=Math.max(0,Math.min(RD.tot-1,pos)
  if(i!==RD.ci){if(RD.ci>=0&&RD.u[RD.ci])RD.u[RD.ci].el.classList.remove("rd-on");u.el.classList.add("rd-on");RD.ci=i;const b=u.el.getBoundingClientRect();if(b.top<80||b.bottom>innerHeight-40)u.el.scrollIntoView({block:"center",behavior:"smooth"})}
  if(i!==RD.ci||w!==RD.wi){document.querySelectorAll(".rd-w").forEach(e=>e.classList.remove("rd-w"));if(u.ws[w])u.ws[w].classList.add("rd-w");RD.wi=w}}
 function rdFrac(f){if(!RD.wl||!RD.wl.length){rdPos(f*RD.tot);return}const T=f*RD.wtot;let lo=0,hi=RD.wl.length-1;while(lo<hi){const md=(lo+hi+1)>>1;if(RD.wl[md].t<=T)lo=md;else hi=md-1}const e=RD.wl[lo];const u=RD.u[e.ui];let off=0;for(let k=0;k<e.wi;k++)off+=u.lens[k];rdPos(RD.cum[e.ui]+off)}
+// ---- align recorded audio to the text: find the pauses, pin each phrase to a pause
+async function rdAlign(src,dur){try{const RU=RD.u;if(!RU.length)return;
+  const buf=src instanceof Blob?await src.arrayBuffer():await fetch(src).then(r=>r.arrayBuffer());
+  const AC=window.AudioContext||window.webkitAudioContext;const ac=new AC();const ab=await ac.decodeAudioData(buf);try{ac.close()}catch(e){}
+  if(RD.u!==RU)return;const ch=ab.getChannelData(0),sr=ab.sampleRate,fs=Math.round(sr*0.02),n=Math.floor(ch.length/fs),rms=new Float32Array(n);
+  for(let i=0;i<n;i++){let q=0;for(let j=i*fs;j<(i+1)*fs;j+=4)q+=ch[j]*ch[j];rms[i]=Math.sqrt(q/(fs/4))}
+  const srt=[...rms].sort((a,b)=>a-b),thr=Math.max(srt[Math.floor(n*.95)]*0.1,srt[Math.floor(n*.2)]*1.6,0.004);
+  const voiced=[...rms].map(v=>v>thr);let st=voiced.indexOf(true),en=voiced.lastIndexOf(true);if(st<0)return;
+  const pauses=[];let i=st;while(i<=en){if(!voiced[i]){let j=i;while(j<=en&&!voiced[j])j++;if(j-i>=10)pauses.push({a:i*.02,b:j*.02});i=j}else i++}
+  const cv=new Float32Array(n+1);for(let k=0;k<n;k++)cv[k+1]=cv[k]+(voiced[k]&&k>=st&&k<=en?.02:0);const Vt=cv[n];
+  const inv=v=>{let lo=0,hi=n;while(lo<hi){const m=(lo+hi)>>1;if(cv[m]<v)lo=m+1;else hi=m}return lo*.02};
+  const UW=RU.map(u=>u.wts.reduce((a,b)=>a+b,0)),TW=UW.reduce((a,b)=>a+b,0);
+  const A=[st*.02];let cw=0,pi=0;for(let k=0;k<RU.length-1;k++){cw+=UW[k];let t=inv(cw/TW*Vt);
+   let best=null,bd=2.6;for(let q=pi;q<pauses.length;q++){const pm=pauses[q].b-0.05,d=Math.abs(pm-t);if(pm<A[A.length-1]+0.25)continue;if(pm>t+2.6)break;if(d<bd){bd=d;best=q}}
+   if(best!==null){t=pauses[best].b-0.05;pi=best+1}if(t<=A[A.length-1])t=A[A.length-1]+0.15;A.push(t)}
+  A.push(en*.02+0.02);RD.anch=A}catch(e){RD.anch=null}}
+function rdAt(t){const A=RD.anch;if(!A){return false}let k=0;while(k<A.length-2&&A[k+1]<=t)k++;const u=RD.u[k];if(!u)return true;
+  const f=Math.max(0,Math.min(.999,(t-A[k])/Math.max(.05,A[k+1]-A[k]))),tw=u.wts.reduce((a,b)=>a+b,0);let acc=0,w=0;for(;w<u.wts.length-1;w++){acc+=u.wts[w];if(acc/tw>f)break}
+  let off=0;for(let q=0;q<w;q++)off+=u.lens[q];rdPos(RD.cum[k]+off);return true}
+function rdPlay(a,src){RD.anch=null;rdAlign(src);rdTimer(()=>{if(!a||!a.duration)return;if(!rdAt(a.currentTime))rdFrac(a.currentTime/a.duration)})}
+window.rdPlay=rdPlay;
 function rdTimer(fn){if(RD.tm)clearInterval(RD.tm);RD.tm=setInterval(fn,120)}
 let speaking=null;
 function voiceFor(l){
@@ -4002,8 +4028,8 @@ function browserSay(texts,btn){
   const v=pickVoice(want);
   if(vs.length&&!v){noVoice(btn);return}
   btn.dataset.eng="browser";
-  const parts=[],offs=[];const full=texts.join(" ");let o=0;texts.forEach(t=>pieces(t,240).forEach(x=>{const k=full.indexOf(x,o);offs.push(k<0?o:k);o=(k<0?o:k)+x.length;parts.push(x)}));
-  const sc=RD.tot&&full.length?RD.tot/full.length:1,cps=14*VC.rate;
+  const parts=[],offs=[];const full=texts.join(" ");let o=0;texts.forEach(t=>pieces(t,130).forEach(x=>{const k=full.indexOf(x,o);offs.push(k<0?o:k);o=(k<0?o:k)+x.length;parts.push(x)}));
+  const sc=RD.tot&&full.length?RD.tot/full.length:1;let cps=(window.__cps||11)*VC.rate;
   if(RD.u.length)rdTimer(()=>{const e=RD.est;if(!e||Date.now()-RD.lastB<700)return;rdPos(sc*(e.off+Math.min(e.len,(Date.now()-e.t0)/1000*cps)))});
   let i=0;try{speechSynthesis.cancel()}catch(e){}
   const next=()=>{
@@ -4013,7 +4039,7 @@ function browserSay(texts,btn){
     u.onstart=()=>{RD.est={off:offs[pi],len:parts[pi].length,t0:Date.now()};rdPos(sc*offs[pi])};
     u.onboundary=ev=>{if(ev.name&&ev.name!=="word")return;RD.lastB=Date.now();if(RD.est)RD.est.t0=Date.now()-ev.charIndex/cps*1000;rdPos(sc*(offs[pi]+ev.charIndex))};
     u.lang=v?v.lang:(want==="he"?"he-IL":"en-US");if(v)u.voice=v;u.rate=VC.rate;u.pitch=0.9;
-    u.onend=next;u.onerror=ev=>{const er=ev&&ev.error;if(er==="not-allowed"||er==="language-unavailable"||er==="voice-unavailable"||er==="synthesis-unavailable"){noVoice(btn);return}next()};
+    u.onend=()=>{const e=RD.est;if(e&&e.len>20){const el=(Date.now()-e.t0)/1000;if(el>0.5){const m=e.len/el;cps=cps*0.4+m*0.6;window.__cps=cps/VC.rate}}next()};u.onerror=ev=>{const er=ev&&ev.error;if(er==="not-allowed"||er==="language-unavailable"||er==="voice-unavailable"||er==="synthesis-unavailable"){noVoice(btn);return}next()};
     speechSynthesis.speak(u);
   };
   next();
@@ -4069,14 +4095,14 @@ document.addEventListener("click",e=>{
   if(sp){const [c,m]=sp.dataset.k.split("-").map(Number);
     if(speaking!==sp&&mode!=="biur"&&TX()&&(window.BM||{})[mas+":"+c+":"+m]){stopSpeak();window.CHONLY=false;mode="biur";render();const cd=document.getElementById("m"+c+"-"+m);if(cd)cd.scrollIntoView({block:"start"});const nb=document.querySelector('.speak[data-k="'+c+'-'+m+'"]');if(nb&&nb!==sp)nb.click();return}
     if(speaking!==sp){const cd=sp.closest("article.card")||document.getElementById("m"+c+"-"+m);if(cd)rdSetup([cd])}
-    if(window.REC&&REC.has(c,m)){if(speaking===sp){stopSpeak();return}stopSpeak();speaking=sp;sp.classList.add("on");sp.textContent=T[lang].stop;REC.play(c,m,sp,resetBtns);rdTimer(()=>{const a=REC.cur;if(a&&a.duration)rdFrac(a.currentTime/a.duration)});return}
+    if(window.REC&&REC.has(c,m)){if(speaking===sp){stopSpeak();return}stopSpeak();speaking=sp;sp.classList.add("on");sp.textContent=T[lang].stop;REC.play(c,m,sp,resetBtns).then(()=>{const a=REC.cur;if(a)rdPlay(a,a.src)});return}
     // 2nd choice: an MP3 made with the cloned voice (audio/<masechta>/<lang>/<perek>-<mishna>.mp3)
     if(window.AUDIO_FILES&&AUDIO_FILES.has(mas+"/"+lang+"/"+c+"-"+m)){
       if(speaking===sp){stopSpeak();return}
       stopSpeak();speaking=sp;sp.classList.add("on");sp.textContent=T[lang].stop;
       const a=new Audio("audio/"+mas+"/"+lang+"/"+c+"-"+m+".mp3");let fell=false;
       const fb=()=>{if(fell||speaking!==sp)return;fell=true;resetBtns();say([mishnaSpeech(M().D.find(x=>x.c===c&&x.m===m))],sp)};
-      a.onerror=fb;a.onended=()=>{if(speaking===sp)resetBtns()};a.ontimeupdate=()=>{if(a.duration)rdFrac(a.currentTime/a.duration)};window.__aud=a;a.play().catch(fb);return}
+      a.onerror=fb;a.onended=()=>{if(speaking===sp)resetBtns()};window.__aud=a;a.play().then(()=>rdPlay(a,a.src)).catch(fb);return}
     say([mode==="biur"&&RD.u.length?rdText():mishnaSpeech(M().D.find(x=>x.c===c&&x.m===m))],sp);return}
   const spp=e.target.closest(".speakP");
   if(spp&&speaking!==spp&&mode!=="biur"&&TX()){const c0=+spp.dataset.c;stopSpeak();window.CHONLY=false;mode="biur";render();const nb=document.querySelector('.speakP[data-c="'+c0+'"]');if(nb){nb.scrollIntoView({block:"start"});if(nb!==spp)nb.click()}return}
