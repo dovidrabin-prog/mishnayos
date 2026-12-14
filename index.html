@@ -554,6 +554,25 @@ body.set-open #scrim{display:block}
 #setp .spq{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:10px;padding:8px 10px;font-size:15px}
 #setp .spbk{display:flex;flex-direction:column;gap:6px}
 #setp .spbk a{display:block;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--blue);text-decoration:none;font-weight:700;background:#fff}
+
+.seqfig{padding:10px 10px 12px!important}
+.seqfig .sqnote{font-size:13px;color:#555;text-align:center;margin:-2px 0 8px}
+.sq{display:flex;flex-direction:column;gap:7px}
+.sqr{display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:5px 6px;border-radius:10px;background:#fafbfd;border:1px solid #e6e9f0}
+.sqlab{font-size:12px;font-weight:800;color:#666;min-width:52px}
+.sqc{display:inline-flex;flex-direction:column;align-items:center;min-width:58px;padding:3px 7px;border-radius:9px;border:2px solid;line-height:1.15;background:#fff}
+.sqc .sqi{font-size:18px}.sqc b{font-size:12.5px}.sqc i{font-style:normal;font-size:11px;color:#555}
+.sq-m{border-color:#8a5cc7;color:#5b3596;background:#f5effc}.sq-g{border-color:#d9822b;color:#8f4f10;background:#fdf3e8}
+.sq-c{border-color:#1f9aa0;color:#0f6569;background:#e8f7f7}.sq-b{border-color:#2f6fd0;color:#1d4a91;background:#ebf2fd}
+.sqa{font-size:18px;color:#7a8396;font-weight:700}.sqeq{margin-inline:2px}
+.sqres{flex:1;min-width:140px;font-weight:700;font-size:13.5px;padding:6px 9px;border-radius:9px;border:2px solid}
+.k-ok{background:#e8f7ec;border-color:#3a9a55;color:#1f6b35}.k-need{background:#fff6e3;border-color:#d9a21b;color:#7a5600}.k-none{background:#f1f2f5;border-color:#9aa1ae;color:#3d4350}
+@media print{.sqr{break-inside:avoid}.seqfig{grid-column:1/-1!important}}
+.bmcharts>.seqfig,.dgrid>.seqfig,.chgrid>.seqfig{grid-column:1/-1}
+figure.seqfig::after{display:none!important}figure.seqfig{cursor:auto!important}
+@media (max-width:640px){.sqr{gap:3px;padding:4px}.sqc{min-width:48px;padding:2px 5px}.sqc .sqi{font-size:15px}.sqc b{font-size:11.5px}.sqres{min-width:100%;font-size:12.5px}.sqeq{display:none}}
+.sq-d{border-color:#6b7280;color:#374151;background:#f3f4f6}.sq-n{border-color:#c59a2a;color:#6e5410;background:#fff8e6}
+.flow>figure.seqfig,.pc>figure.seqfig{width:100%!important;max-width:100%!important;justify-self:stretch}
 </style>
 </head>
 <body>
@@ -1859,6 +1878,137 @@ window.QB=window.QB||{};Object.assign(window.QB,{
 "yevamos:7:6":[{l:2,en:{q:"Why does the grandmother complain about her grandson the Kohen Gadol?",a:"Because as long as she has offspring she can't return to eat teruma",w:["Because he doesn't visit her","Because he took her money","Because he isn't a real kohen"],y:"“And has no offspring” – a child or grandchild keeps her from returning."},he:{q:"למה הסבתא מתלוננת על נכדה הכהן הגדול?",a:"כי כל זמן שיש לה זרע אינה חוזרת לאכול בתרומה",w:["כי אינו מבקר אותה","כי לקח את כספה","כי אינו כהן באמת"],y:"״וזרע אין לה״ – כל זרע מונע ממנה לחזור."},yi:{q:"פארוואס קלאגט די באבע אויף איר אייניקל דער כהן גדול?",a:"ווייל כל זמן זי האט זרע קען זי נישט צוריקגיין עסן תרומה",w:["ווייל ער באזוכט זי נישט","ווייל ער האט גענומען איר געלט","ווייל ער איז נישט קיין אמת׳ער כהן"],y:"״וזרע אין לה״ – יעדער זרע לאזט זי נישט צוריקגיין."}}]
 });
 
+</script><script>
+// Sequence charts: each row = a case, a chain of acts (💍 מאמר, 📜 גט, 👟 חליצה, 🏠 ביאה) → result
+(function(){
+const ACT={
+ M:{i:"💍",n:["Ma'amar","מאמר","מאמר"],c:"m"},
+ G:{i:"📜",n:["Get","גט","גט"],c:"g"},
+ C:{i:"👟",n:["Chalitza","חליצה","חליצה"],c:"c"},
+ B:{i:"🏠",n:["Yibum","ביאה","ביאה"],c:"b"},
+ D:{i:"⚰️",n:["died","מת","ז״ל"],c:"d"},
+ N:{i:"👶",n:["born","נולד","געבוירן"],c:"n"},
+ V:{i:"👶",n:["a live baby","ולד של קיימא","א לעבעדיג קינד"],c:"n"},
+ P:{i:"🤰",n:["pregnant","מעוברת","טראגט"],c:"n"},
+ L:{i:"💧",n:["pregnancy ended","נחתך העובר","פארלוירן"],c:"n"},
+ T:{i:"⏳",n:["time","זמן","צייט"],c:"n"},
+ E:{i:"💍",n:["kiddushin","אירוסין","קידושין"],c:"m"},
+ K:{i:"🏠",n:["married","נישואין","חתונה"],c:"b"},
+ U:{i:"🤝",n:["together","ביאה","ביאה"],c:"b"},
+ X:{i:"👤",n:["","",""],c:"n"}};
+const WHO={"1":["Chana","חנה","חנה"],"2":["Pninah","פנינה","פנינה"]};
+const e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"})[c]);
+window.seqHTML=function(q,li){
+ const arr=li===0?"→":"←";
+ let h='<figure class="dg seqfig"><figcaption>'+e(q.t[li])+'</figcaption>';
+ if(q.note)h+='<div class="sqnote">'+e(q.note[li])+'</div>';
+ h+='<div class="sq">';
+ q.rows.forEach(r=>{
+  h+='<div class="sqr">';
+  if(r.lab)h+='<span class="sqlab">'+e(r.lab[li])+'</span>';
+  r.a.forEach((code,j)=>{const obj=typeof code==="object",A=ACT[obj?code.e:code[0]],w=obj?null:code.slice(1);
+   const nm=obj&&code.n?code.n[li]:A.n[li],sub=obj?(code.w?code.w[li]:""):(w&&WHO[w]?WHO[w][li]:"");
+   if(j)h+='<span class="sqa">'+arr+'</span>';
+   h+='<span class="sqc sq-'+A.c+'"><span class="sqi">'+(obj&&code.i?code.i:A.i)+'</span>'+(nm?'<b>'+e(nm)+'</b>':'')+(sub?'<i>'+e(sub)+'</i>':'')+'</span>';});
+  h+='<span class="sqa sqeq">=</span><span class="sqres k-'+(r.k||"need")+'">'+e(r.r[li])+'</span></div>';});
+ return h+'</div></figure>';
+};
+const R=(en,he,yi)=>[en,he,yi];
+const S={
+"5:1":{t:R("A second act after the first?","מעשה שני אחר הראשון?","א צווייטע זאך נאך דער ערשטער?"),
+ note:R("Two yevamos and one yavam (or two yavamin and one yevama – Rashi) – does a second act count?","שתי יבמות ויבם אחד (או שני יבמין ויבמה אחת – רש״י) – האם מעשה שני מועיל?","צוויי יבמות און איין יבם (אדער צוויי יבמין און איין יבמה – רש״י) – העלפט א צווייטע זאך?"),
+ rows:[
+ {a:["G1","G2"],r:R("R' Gamliel: the 2nd is nothing · Chachamim: it counts (halacha)","רבן גמליאל: אין · חכמים: יש – וכן הלכה","רבן גמליאל: גארנישט · חכמים: יא – אזוי איז די הלכה"),k:"need"},
+ {a:["M1","M2"],r:R("R' Gamliel: the 2nd is nothing · Chachamim: it counts","רבן גמליאל: אין · חכמים: יש","רבן גמליאל: גארנישט · חכמים: יא"),k:"need"},
+ {a:["B1","B2"],r:R("Nothing after yibum – all agree","אין אחר בעילה כלום – לכולי עלמא","נאך ביאה איז גארנישט – אלע זענען מודה"),k:"none"},
+ {a:["C1","C2"],r:R("Nothing after chalitza – all agree","אין אחר חליצה כלום – לכולי עלמא","נאך חליצה איז גארנישט – אלע זענען מודה"),k:"none"}]},
+"5:2":{t:R("A ma'amar – and then?","עשה מאמר – ואחר כך?","א מאמר – און דערנאך?"),
+ rows:[
+ {a:["M1","G1"],r:R("Still needs chalitza (and he may not take her)","צריכה חליצה (ולא יכנוס)","דארף נאך חליצה (און ער טאר זי נישט נעמען)"),k:"need"},
+ {a:["M1","C1"],r:R("Still needs a get – for the ma'amar","צריכה גט – בגלל המאמר","דארף נאך א גט – צוליב דעם מאמר"),k:"need"},
+ {a:["M1","B1"],r:R("✓ This is the mitzva!","✓ הרי זו כמצותה!","✓ אזוי איז די מצוה!"),k:"ok"}]},
+"5:3":{t:R("A get – and then?","נתן גט – ואחר כך?","א גט – און דערנאך?"),
+ rows:[
+ {a:["G1","M1"],r:R("Needs a get and chalitza","צריכה גט וחליצה","דארף א גט און חליצה"),k:"need"},
+ {a:["G1","B1"],r:R("Needs a get and chalitza – may not keep her","צריכה גט וחליצה – ואסור לקיימה","דארף א גט און חליצה – טאר זי נישט האלטן"),k:"need"},
+ {a:["G1","C1"],r:R("Done – nothing after chalitza","אין אחר חליצה כלום","פארטיג – נאך חליצה איז גארנישט"),k:"none"},
+ {a:["C1","M1"],r:R("Nothing after chalitza (R' Akiva) · halacha: she needs a get","אין אחר חליצה כלום (ר׳ עקיבא) · להלכה: צריכה גט","גארנישט נאך חליצה (ר׳ עקיבא) · להלכה: זי דארף א גט"),k:"none"}]},
+"5:4":{t:R("Two yevamos: Chana and Pninah","שתי יבמות: חנה ופנינה","צוויי יבמות: חנה און פנינה"),
+ rows:[
+ {a:["M1","M2"],r:R("Two gittin and chalitza","שני גיטין וחליצה","צוויי גיטין און חליצה"),k:"need"},
+ {a:["M1","G2"],r:R("A get and chalitza","גט וחליצה","א גט און חליצה"),k:"need"},
+ {a:["M1","B2"],r:R("Two gittin and chalitza","שני גיטין וחליצה","צוויי גיטין און חליצה"),k:"need"},
+ {a:["M1","C2"],r:R("Chana needs a get","הראשונה צריכה גט","חנה דארף א גט"),k:"need"},
+ {a:["G1","G2"],r:R("Chalitza – for each of them (Rashi)","חליצה – לכל אחת (רש״י)","חליצה – פאר יעדע איינע (רש״י)"),k:"need"},
+ {a:["G1","B2"],r:R("A get and chalitza","גט וחליצה","א גט און חליצה"),k:"need"},
+ {a:["G1","M2"],r:R("A get and chalitza","גט וחליצה","א גט און חליצה"),k:"need"},
+ {a:["G1","C2"],r:R("Nothing after chalitza","אין אחר חליצה כלום","נאך חליצה איז גארנישט"),k:"none"}]},
+"5:5":{t:R("Chalitza or yibum first – what comes after doesn't count","חליצה או ביאה תחילה – מה שאחריה אינו כלום","חליצה אדער ביאה ערשט – וואס דערנאך איז גארנישט"),
+ rows:[
+ {a:["C1","C2"],r:R("Nothing","אין כלום","גארנישט"),k:"none"},
+ {a:["C1","M2"],r:R("Nothing","אין כלום","גארנישט"),k:"none"},
+ {a:["C1","B2"],r:R("Nothing","אין כלום","גארנישט"),k:"none"},
+ {a:["B1","B2"],r:R("Nothing after yibum","אין אחר ביאה כלום","נאך ביאה איז גארנישט"),k:"none"},
+ {a:["B1","M2"],r:R("Nothing after yibum","אין אחר ביאה כלום","נאך ביאה איז גארנישט"),k:"none"},
+ {a:["B1","C2"],r:R("Nothing after yibum","אין אחר ביאה כלום","נאך ביאה איז גארנישט"),k:"none"}]},
+"5:6":{t:R("Where in the chain?","בתחילה, באמצע, בסוף","אין אנהייב, אין מיטן, צום סוף"),
+ rows:[
+ {lab:R("Start","בתחילה","אנהייב"),a:["C1","M2"],r:R("Nothing after it","אין אחריה כלום","גארנישט נאכדעם"),k:"none"},
+ {lab:R("Middle","באמצע","מיטן"),a:["M1","C1","G2"],r:R("Nothing after it","אין אחריה כלום","גארנישט נאכדעם"),k:"none"},
+ {lab:R("Start","בתחילה","אנהייב"),a:["B1","M2"],r:R("Nothing after it","אין אחריה כלום","גארנישט נאכדעם"),k:"none"},
+ {lab:R("Middle","באמצע","מיטן"),a:["M1","B1","G2"],r:R("Something after it counts · R' Nechemia: nothing","יש אחריה כלום · ר׳ נחמיה: אין","יא עפעס נאכדעם · ר׳ נחמיה: גארנישט"),k:"need"}]}
+};
+
+const W=(en,he,yi)=>({en,he,yi});
+const ev=(e,w,n,i)=>({e,w:w?R(...w):null,n:n?R(...n):null,i});
+const NM={reuven:["Reuven","ראובן","ראובן"],shimon:["Shimon","שמעון","שמעון"],levi:["Levi","לוי","לוי"],chana:["Chana","חנה","חנה"],rochel:["Rochel","רחל","רחל"],leah:["Leah","לאה","לאה"],dina:["Dina","דינה","דינה"]};
+const MORE={
+"2:2":{t:R("Order of events","סדר המאורעות","דער סדר פון די געשעענישן"),rows:[
+ {a:[ev("D",NM.reuven),ev("B",NM.shimon,R("yibum","ייבם","יבום")),ev("N",NM.levi),ev("D",NM.shimon)],r:R("The first leaves (brother not in his world); the second – as her tzara","הראשונה יוצאת (אשת אחיו שלא היה בעולמו), והשנייה משום צרתה","די ערשטע גייט ארויס, די צווייטע – אלס צרה"),k:"none"},
+ {a:[ev("D",NM.reuven),ev("M",NM.shimon),ev("N",NM.levi),ev("D",NM.shimon)],r:R("Only a ma'amar → the second does chalitza, not yibum","מאמר בלבד → השנייה חולצת ולא מתייבמת","נאר א מאמר → די צווייטע: חליצה, נישט יבום"),k:"need"}]},
+"3:5":{t:R("Order of events","סדר המאורעות","דער סדר פון די געשעענישן"),rows:[
+ {a:[ev("D",NM.reuven),ev("M",NM.levi,R("with Rochel","ברחל","מיט רחל")),ev("D",NM.shimon),ev("X",NM.leah,R("falls too","נופלת גם היא","פאלט אויך"))],r:R("Beis Hillel: Rochel – get and chalitza; Leah – chalitza (the halacha)","בית הלל: רחל – גט וחליצה; לאה – חליצה (וכן הלכה)","בית הלל: רחל – גט און חליצה; לאה – חליצה (אזוי איז די הלכה)"),k:"need"}]},
+"3:7":{t:R("Forbidden for a moment – forbidden forever","נאסרה שעה אחת – נאסרה עולמית","אסור פאר א רגע – אסור אויף אייביג"),rows:[
+ {a:[ev("D",NM.reuven),ev("B",NM.levi,R("with Rochel","ברחל","מיט רחל")),ev("D",NM.leah),ev("D",NM.levi)],r:R("Rochel is forbidden to Shimon forever","רחל אסורה לשמעון עולמית","רחל איז אסור פאר שמעון אויף אייביג"),k:"none"},
+ {a:[ev("G",NM.reuven,R("divorces Rochel","גירש את רחל","גט פאר רחל")),ev("D",NM.levi),ev("B",NM.reuven,R("with Dina","בדינה","מיט דינה")),ev("D",NM.reuven)],r:R("✓ Dina may do yibum with Shimon","✓ דינה מתייבמת לשמעון","✓ דינה מעג יבום מיט שמעון"),k:"ok"}]},
+"4:1":{t:R("Chalitza – then a baby","חלץ – ונמצאת מעוברת","חליצה – און דערנאך א קינד"),rows:[
+ {a:[ev("D",NM.reuven),ev("C",NM.shimon),ev("P",NM.chana),ev("V")],r:R("No yibum was needed – relatives permitted; she may marry a kohen","לא היה כאן יבום – מותר בקרובות, וכשרה לכהונה","ס׳איז נישט געווען קיין יבום – קרובות מותר, כשר פאר א כהן"),k:"ok"},
+ {a:[ev("D",NM.reuven),ev("C",NM.shimon),ev("P",NM.chana),ev("L",null,R("not viable","אינו של קיימא","נישט לעבעדיג"))],r:R("The chalitza counted – relatives forbidden; unfit for a kohen","החליצה חלה – אסור בקרובות, ופסולה לכהונה","די חליצה איז חל – קרובות אסור, פסול פאר א כהן"),k:"none"}]},
+"4:2":{t:R("Yibum – then a baby","כנס – ונמצאת מעוברת","יבום – און דערנאך א קינד"),rows:[
+ {a:[ev("D",NM.reuven),ev("B",NM.shimon),ev("P",NM.chana),ev("V")],r:R("She was his brother's wife – he must leave her + korban","אשת אחיו – יוציא וחייבין בקרבן","זיין ברודערס ווייב – ער מוז זיך שיידן + א קרבן"),k:"none"},
+ {a:[ev("D",NM.reuven),ev("B",NM.shimon),ev("P",NM.chana),ev("L",null,R("not viable","אינו של קיימא","נישט לעבעדיג"))],r:R("✓ They may stay married","✓ יקיים","✓ זיי מעגן בלייבן"),k:"ok"},
+ {a:[ev("D",NM.reuven),ev("B",NM.shimon),ev("N",null,R("9 or 7 months?","בן תשעה או בן שבעה?","9 אדער 7 חדשים?"))],r:R("Doubt – he leaves her; the child is kosher; asham taluy","ספק – יוציא, הולד כשר, ואשם תלוי","ספק – ער שיידט זיך, דאס קינד איז כשר, אשם תלוי"),k:"need"}]},
+"6:3":{t:R("Engaged or married – teruma?","אירוסין או נישואין – תרומה?","ארוסין אדער חתונה – תרומה?"),rows:[
+ {a:[ev("E",null,R("widow → Kohen Gadol","אלמנה לכהן גדול","אלמנה → כהן גדול"))],r:R("May not eat (R' Eliezer and R' Shimon allow – not the halacha)","לא תאכל (ר׳ אליעזר ור׳ שמעון מכשירין – ואין הלכה כמותם)","זי עסט נישט (ר׳ אליעזר און ר׳ שמעון מכשיר – נישט די הלכה)"),k:"none"},
+ {a:[ev("E"),ev("D",null,R("or divorced","או גירש","אדער גט"))],r:R("Widowed or divorced from engagement → still fit","מן האירוסין → כשרות","פון ארוסין → כשר"),k:"ok"},
+ {a:[ev("K"),ev("D",null,R("or divorced","או גירש","אדער גט"))],r:R("From marriage → unfit","מן הנישואין → פסולות","פון נשואין → פסול"),k:"none"}]},
+"6:6":{t:R("Ten years without children","עשר שנים ולא ילדה","צען יאר אן קינדער"),rows:[
+ {a:[ev("K"),ev("T",null,R("10 years, no children","עשר שנים בלי ילדים","10 יאר, קיין קינדער")),ev("G")],r:R("She may remarry; the second husband may wait ten years","מותרת לינשא לאחר, והשני ישהה עשר שנים","זי מעג חתונה האבן, דער צווייטער מעג ווארטן 10 יאר"),k:"need"}]},
+"7:5":{t:R("Step by step – does she eat teruma?","שלב אחר שלב – האם אוכלת בתרומה?","שריט נאך שריט – עסט זי תרומה?"),rows:[
+ {lab:R("Kohen's daughter","בת כהן","כהן׳ס טאכטער"),a:[ev("U",null,R("with a Yisrael","עם ישראל","מיט א ישראל"))],r:R("✓ still eats","✓ תאכל","✓ עסט נאך"),k:"ok"},
+ {lab:R("Kohen's daughter","בת כהן","כהן׳ס טאכטער"),a:[ev("U",null,R("with a Yisrael","עם ישראל","מיט א ישראל")),ev("P")],r:R("✗ doesn't eat","✗ לא תאכל","✗ עסט נישט"),k:"none"},
+ {lab:R("Kohen's daughter","בת כהן","כהן׳ס טאכטער"),a:[ev("U",null,R("with a Yisrael","עם ישראל","מיט א ישראל")),ev("P"),ev("L")],r:R("✓ eats again","✓ תאכל","✓ עסט ווידער"),k:"ok"},
+ {lab:R("Yisrael's daughter","בת ישראל","ישראל׳ס טאכטער"),a:[ev("U",null,R("with a kohen","עם כהן","מיט א כהן"))],r:R("✗ doesn't eat","✗ לא תאכל","✗ עסט נישט"),k:"none"},
+ {lab:R("Yisrael's daughter","בת ישראל","ישראל׳ס טאכטער"),a:[ev("U",null,R("with a kohen","עם כהן","מיט א כהן")),ev("P")],r:R("✗ not yet","✗ לא תאכל","✗ נאך נישט"),k:"none"},
+ {lab:R("Yisrael's daughter","בת ישראל","ישראל׳ס טאכטער"),a:[ev("U",null,R("with a kohen","עם כהן","מיט א כהן")),ev("P"),ev("N")],r:R("✓ eats – the son is stronger than the father!","✓ תאכל – כחו של בן גדול משל אב!","✓ עסט – דער זון איז שטארקער ווי דער טאטע!"),k:"ok"}]}
+};
+(window.F||[]).forEach(f=>{const q=MORE[f.c+":"+f.m];if(!q)return;
+ ["en","he","yi"].forEach(l=>{if(!f[l]||!f[l].s)return;if(f[l].s.some(x=>x&&x.seq===q))return;
+  const at=Math.min(f[l].s.length,(f[l].s.findIndex(x=>x&&x.dg)+1)||1);f[l].s.splice(at,0,{seq:q})})});
+
+// attach to Perek 5 flowcharts, right after the opening line
+(window.F||[]).forEach(f=>{if(f.c!==5)return;const q=S[f.c+":"+f.m];if(!q)return;
+ ["en","he","yi"].forEach(l=>{if(!f[l]||!f[l].s)return;if(f[l].s.some(x=>x&&x.seq))return;f[l].s.splice(1,0,{seq:q})})});
+// Perek 5:4 also gets a family tree of the two yevamos
+if(window.DG&&window.LB){
+ Object.assign(LB,{s5_two:["left two wives","הניח שתי נשים","האט איבערגעלאזט צוויי ווייבער"]});
+ DG.p5_4={t:["Reuven left two wives – both fall to Shimon","מת ראובן והניח שתי נשים – שתיהן לפני שמעון","ראובן האט איבערגעלאזט צוויי ווייבער – ביידע פאלן צו שמעון"],
+  n:[["F","n_father",0.5,0,"other"],["R","n_reuven+s_died",0,1,"met"],["S","n_shimon",1,1,"yavam"],["W","n_chana",-0.5,2.2,"widow"],["P","n_pnina",0.5,2.2,"widow"]],
+  e:[["F","R","c"],["F","S","c"],["R","W","wx"],["R","P","wx"],["S","W","wq"],["S","P","wq"]]};
+ (window.F||[]).forEach(f=>{if(f.c===5&&f.m===4)["en","he","yi"].forEach(l=>{if(f[l]&&f[l].s&&!f[l].s.some(x=>x&&x.dg==="p5_4"))f[l].s.splice(1,0,{dg:"p5_4"})})});
+}
+})();
+
 </script>
 <script>
 // Turns a mishna's flowchart into a spoken explanation (no symbols, colons or labels)
@@ -1882,7 +2032,7 @@ window.speechScript=function(d,lang,DG,LI){
    return clean(who)+". "+clean(m[2])};
  const out=[clean(d.t)+"."];
  d.s.forEach(st=>{
-   if(st.dg||st.ov)return;
+   if(st.dg||st.ov||st.seq)return;
    if(st.pics){const VW={k:["kosher","כשר","כשר"],p:["pasul","פסול","פסול"],ok:["allowed","מותר","מותר"],no:["not allowed","אסור","אסור"],chiyuv:["chayav","חייב","חייב"],patur:["patur","פטור","פטור"],m:["there is a machlokes","יש מחלוקת","ס׳איז א מחלוקת"],fix:["must be fixed","צריך לתקן","מען דארף פאררעכטן"],good:["it is fine","כשר","ס׳איז גוט"]};
      st.pics.forEach(p=>{const cap=Array.isArray(p[1])?p[1][LI]:p[1];if(cap)out.push(clean(cap)+(p[2]&&VW[p[2]]&&!/[–-]\s*\S+$/.test(cap)?W.so+VW[p[2]][LI]:"")+".")});return}
    if(st.grid){out.push(W.list+st.grid.map(id=>clean(DG[id].t[LI])).join(", ")+".");return}
@@ -2547,6 +2697,7 @@ function flowHTML(steps){
     if(s&&s.dg)return (window.XFT_ON&&window.expandedHTML?expandedHTML(s.dg,LI()):drawDiagram(s.dg,LI()));
     if(s&&s.pics)return picsHTML(s,LI());
     if(s&&s.ov)return window.overviewHTML?overviewHTML(LI()):"";
+    if(s&&s.seq)return window.seqHTML?seqHTML(s.seq,LI()):"";
     if(s&&s.grid)return window.XFT_ON&&window.expandedHTML?'<div class="xgrid">'+s.grid.map(id=>expandedHTML(id,LI())).join("")+'</div>':'<div class="dgrid">'+s.grid.map(id=>drawDiagram(id,LI())).join("")+'</div>';
     if(s&&s.li)return '<div class="box list"><b>'+esc(s.h)+'</b><ol>'+s.li.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol></div>';
     if(TAGRE.test(s))return '<div class="tag">'+esc(s)+'</div>';
@@ -2565,7 +2716,7 @@ function flowHTML(steps){
 }
 const TAGRE=/^(Case [A-Z]|Disagreement \d|מקרה [א-ת]׳|מחלוקת [א-ת]׳|פאל [א-ת]׳|מחלוקת \d)/;
 const LI=()=>({en:0,he:1,yi:2})[lang];
-function stepsText(steps){return steps.map(s=>s.ov?"":s.pics?s.pics.map(p=>Array.isArray(p[1])?p[1][LI()]:p[1]).join(". "):s.dg?DG[s.dg].t[LI()]:s.grid?s.grid.map(id=>DG[id].t[LI()]).join(". "):s.b?s.b.join(". "):s.li?s.h+" "+s.li.map((x,i)=>(i+1)+". "+x).join(". "):s).join(". ")}
+function stepsText(steps){return steps.map(s=>s.ov||s.seq?"":s.pics?s.pics.map(p=>Array.isArray(p[1])?p[1][LI()]:p[1]).join(". "):s.dg?DG[s.dg].t[LI()]:s.grid?s.grid.map(id=>DG[id].t[LI()]).join(". "):s.b?s.b.join(". "):s.li?s.h+" "+s.li.map((x,i)=>(i+1)+". "+x).join(". "):s).join(". ")}
 function numLabel(c,m){return lang==="en"?c+":"+m:HEB(c)+":"+HEB(m)}
 
 function parseNum(q){
@@ -2605,7 +2756,7 @@ function biurHTML(x,t){
   B.cut.forEach((end,i)=>{let seg=W.slice(st,end).join(" ");st=end;const ex=(B[lang]||B.he)[i]||"";if(R&&i>=R[0]&&i<=R[1])seg="§"+(++nn)+"§ "+seg;
     h+=lang==="en"?'<div class="bmrow"><div class="bmw" dir="rtl">'+wordsHTML(seg,x.c,x.m)+'</div><div class="bmx">'+esc(ex)+'</div></div>'
                   :'<span class="bmw">'+wordsHTML(seg,x.c,x.m)+'</span> <span class="bmx">'+esc(ex)+'</span> ';});
-  const F0=(FMx()[x.c+"-"+x.m]||x)[lang]||{},vis=(F0.s||[]).filter(s=>s&&(s.dg||s.grid||s.pics));
+  const F0=(FMx()[x.c+"-"+x.m]||x)[lang]||{},vis=(F0.s||[]).filter(s=>s&&(s.dg||s.grid||s.pics||s.seq));
   return '<div class="biur'+(lang==="en"?" en":"")+'">'+h+'</div>'+(vis.length?'<div class="bmcharts"><div class="bmch">✱ '+({en:"Charts",he:"תרשימים",yi:"טשארטס"})[lang]+'</div>'+flowHTML(vis).replace(/<div class="arrow"><\/div>/g,"")+'</div>':'');
 }
 function renderDaf(t){
@@ -3259,6 +3410,23 @@ fixD(7, 4, {
   yi: { t: "פוסלין ולא מאכילין", s: ["א עובר, א יבם, ארוסין, א חרש, און ניין יאר און איין טאג", "פסל׳ן א כהן׳ס טאכטער פון תרומה, און מאכיל׳ן נישט א ישראל׳ס טאכטער", "דאס הויז איז געפאלן אויף אים און זיין ברודערס טאכטער (זיין ווייב), מ׳ווייסט נישט ווער ערשט → איר צרה: חליצה, נישט יבום"] },
   en: { t: "They disqualify but don't feed", s: ["An unborn child, a yavam, engagement, a deaf-mute, a boy of nine years and a day", "Disqualify a kohen's daughter from teruma, but don't feed a Yisrael's daughter", "A house fell on him and his brother's daughter (his wife), unknown who died first → her tzara: chalitza, not yibum"] }
 }, "המשנה ז:ד – ״בת אחיו״ ולא סתם ״אשתו״; בת אחיו – ערוה ליבם");
+
+/* ===================== YEVAMOS PEREK 5 – Rashi on the Gemara (50a–53b) ===================== */
+fixBM("yevamos:5:1", 1, {
+  he: "– אין גט אחר גט: שתי יבמות לפני יבם אחד (או שני יבמים ליבמה אחת), נתן גט לחנה ואחר כך גט לפנינה – הגט השני אינו כלום, ומותר בקרובות פנינה; כי אם הראשון הועיל – כבר פקעה הזיקה של שתיהן, ואם לא הועיל – גם השני לא יועיל,",
+  yi: "– אין גט אחר גט: צוויי יבמות ביי איין יבם (אדער צוויי יבמין ביי איין יבמה), ער האט געגעבן א גט פאר חנה און דערנאך פאר פנינה – דער צווייטער גט איז גארנישט, און ער מעג פנינה׳ס קרובות; ווייל אויב דער ערשטער האט געהאלפן – איז שוין אוועק די זיקה פון ביידע, און אויב נישט – העלפט דער צווייטער אויך נישט,",
+  en: "No get after a get: two yevamos before one yavam (or two yavamin with one yevama), he gave Chana a get and then Pninah – the second get is nothing, and Pninah's relatives stay permitted to him; if the first worked, the bond of both is already gone, and if it didn't, the second won't either,"
+}, "רש״י יבמות נ.: ״שתי יבמות לאדם אחד מאח אחד ונתן גט לזו וגט לזו אינו אסור בקרובות שניה... וכן שני יבמין ליבמה אחת״");
+fixBM("yevamos:5:1", 6, {
+  he: (s) => s + " (כי הגט הראשון לא דחה את הזיקה לגמרי – עדיין צריכה חליצה – ולכן גם השני מועיל ואסור בקרובות השנייה – רש״י)",
+  yi: (s) => s + " (ווייל דער ערשטער גט האט נישט אינגאנצן אוועקגעשטופט די זיקה – זי דארף נאך חליצה – דעריבער העלפט אויך דער צווייטער, און ער טאר נישט די צווייטע׳ס קרובות – רש״י)",
+  en: (s) => s + " (the first get didn't remove the bond completely – she still needs chalitza – so the second works too, and the second's relatives become forbidden – Rashi)"
+}, "רש״י: ״יש גט אחר גט – דקמא לא דחה לגמרי... הלכך אהני בתרא והויא גרושתו ואסור בקרובותיה״");
+fixBM("yevamos:5:4", 5, {
+  he: "– גט לחנה וגט לפנינה – צריכות חליצה, כל אחת מהן (רש״י: אין אחת פוטרת את חברתה).",
+  yi: "– א גט פאר חנה און א גט פאר פנינה – דארפן זיי חליצה, יעדע איינע (רש״י: קיינע פּטר׳ט נישט די אנדערע).",
+  en: "A get to Chana and a get to Pninah – they need chalitza, each one of them (Rashi: neither frees the other)."
+}, "רש״י יבמות נא: ״צריכות – משמע חליצה לכל אחת, דכיון דחליצת שתיהן רעועה אין אחת מהן פוטרת חברתה״");
 
 </script><script>
 // Renames the people in Yevamos Perek 1 texts to follow the ציורים / Rashi convention:
