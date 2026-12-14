@@ -2937,6 +2937,7 @@ const _oldMinim=S.minim;S.minim=(o,li)=>{
  if(o.k==="aravah")return S.aravahx({dry:o.dry,cut:o.cut,tz:o.round,tag:o.tag},li);
  return _oldMinim(o,li);};
 
+window.PICS_S=S;window.PICS_txt=txt;
 window.drawPic=function(id,cap,v,li){const p=PIC[id];if(!p)return"";
  const body=S[p.s](p,li).replace(/font-size="(\d+(?:\.\d+)?)"/g,(m,n)=>+n<13.5?'font-size="13.5" font-weight="700"':m);
  const vb=v?`<div class="pv" style="background:${VC[v]||"#555"}">${esc(lw(v,li))}</div>`:"";
@@ -3356,6 +3357,68 @@ const G={
 const LI={en:0,he:1,yi:2};
 (window.PX.sukkah||[]).forEach(x=>{if(x.c!==3||!G[x.m])return;const[h,pics]=G[x.m];
  ["en","he","yi"].forEach(L=>{if(x[L]&&x[L].s&&!x[L].s.some(s=>s&&s.gm))x[L].s.push({gm:1,h:h[LI[L]],pics});});});
+})();
+
+</script><script>
+// Sukkah perakim 1, 2, 4 – extra pictures from the Gemara (original drawings)
+(function(){
+const R=(en,he,yi)=>[en,he,yi];const S=window.PICS_S,txt=window.PICS_txt,G=200;
+// Mikdash scenes
+S.mik=(o,li)=>{let h="";const stone="#e9dfc6",st2="#c9b98f";
+ const alt=(x,w,top)=>{let r=`<rect x="${x-w/2}" y="${top}" width="${w}" height="${G-top}" fill="${stone}" stroke="${st2}" stroke-width="2"/>`;for(let y=top+14;y<G;y+=14)r+=`<line x1="${x-w/2}" y1="${y}" x2="${x+w/2}" y2="${y}" stroke="${st2}"/>`;for(let k=0;k<2;k++)r+=`<rect x="${k?x+w/2-14:x-w/2}" y="${top-12}" width="14" height="12" fill="${stone}" stroke="${st2}"/>`;return r};
+ if(o.k==="aravos"){h+=`<rect x="0" y="0" width="280" height="${G}" fill="#eaf3fb"/>`+alt(140,120,110);
+  for(let i=0;i<9;i++){const x=86+i*13.5;h+=`<path d="M${x} ${G} Q${x+4} 70 ${140+(x-140)*0.4} ${100}" stroke="#2f7d3a" stroke-width="3" fill="none"/>`;for(let y=150;y>96;y-=14)h+=`<path d="M0 0 Q4 -6 0 -12 Q-4 -6 0 0Z" transform="translate(${x+(G-y)*0.02} ${y}) rotate(${i%2?30:-30})" fill="#5c9a4a"/>`;}
+  h+=`<path d="M70 110 Q140 40 210 110" stroke="#2f7d3a" stroke-width="2" fill="none" stroke-dasharray="4 3"/>`;
+  h+=`<line x1="250" y1="${G}" x2="250" y2="60" stroke="#2d6e39" stroke-width="2" marker-start="url(#ahg)" marker-end="url(#ahg)"/>`+txt(250,50,LBL(["11 amos","י״א אמה","11 אמות"],li),{c:"#2d6e39",fs:13});}
+ if(o.k==="gate"){h+=`<rect x="0" y="0" width="280" height="${G}" fill="#eaf3fb"/><rect x="40" y="40" width="200" height="${G-40}" fill="${stone}" stroke="${st2}" stroke-width="2"/>`;for(let y=54;y<G;y+=16)h+=`<line x1="40" y1="${y}" x2="240" y2="${y}" stroke="${st2}"/>`;
+  h+=`<path d="M110 ${G} L110 110 Q140 80 170 110 L170 ${G}Z" fill="#6b4c2a" stroke="#4a3220" stroke-width="2"/>`;
+  h+=`<path d="M60 ${G-6} Q100 ${G-20} 140 ${G-10}" stroke="#3a8ad6" stroke-width="5" fill="none"/><text x="70" y="${G-16}" font-size="22">🏺</text><text x="190" y="${G-20}" font-size="28">🎺</text>`;
+  h+=txt(140,30,LBL(["Sha'ar HaMayim – the Water Gate","שער המים","שער המים – דער וואסער־טויער"],li),{c:"#1d3e7a",fs:13});}
+ if(o.k==="bowls"){h+=`<rect x="0" y="0" width="280" height="${G}" fill="#f6f2ea"/>`+alt(140,200,120);
+  [[90,"#c0c4c8",["water","מים","וואסער"]],[190,"#c0c4c8",["wine","יין","וויין"]]].forEach(([x,c,lb],i)=>{h+=`<path d="M${x-22} 84 Q${x} 118 ${x+22} 84Z" fill="${c}" stroke="#7a7f85" stroke-width="2"/><ellipse cx="${x}" cy="84" rx="22" ry="6" fill="#dfe3e6" stroke="#7a7f85"/><rect x="${x-2}" y="108" width="4" height="${i?10:6}" fill="#7a7f85"/><path d="M${x} ${i?118:114} L${x} 140" stroke="${i?"#8a1a3a":"#3a8ad6"}" stroke-width="${i?4:2}" stroke-dasharray="3 3"/>`+txt(x,62,LBL(lb,li),{c:"#333",fs:11.5});});
+  h+=txt(140,30,LBL(["Two silver bowls on the mizbeach","שני ספלים של כסף","צוויי זילבערנע בעקנס אויפ׳ן מזבח"],li),{c:"#1d3e7a",fs:13});}
+ if(o.k==="lul"){h+=`<rect x="0" y="0" width="280" height="${G}" fill="#f6f2ea"/>`+alt(110,150,70);h+=`<rect x="196" y="120" width="60" height="${G-120}" fill="#3a2f28"/><path d="M196 120 L226 100 L256 120" fill="#5a4a3a"/>`;
+  h+=`<path d="M182 120 L196 120" stroke="#888" stroke-width="3"/>`+txt(226,92,LBL(["the shis – deep pit","השיתין","די שיתין – טיפע גרוב"],li),{c:"#333",fs:11.5})+txt(110,52,LBL(["wine & water flow down into the shis","היין והמים יורדים לשיתין","וויין און וואסער פליסן אראפ"],li),{c:"#1d3e7a",fs:12});
+  h+=`<path d="M150 90 Q190 96 196 130" stroke="#8a1a3a" stroke-width="3" fill="none" marker-end="url(#ah)"/>`;}
+ if(o.k==="hill"){h+=`<rect x="0" y="0" width="280" height="${G}" fill="#eaf3fb"/><path d="M0 ${G} Q140 60 280 ${G}Z" fill="#b9c98a"/><rect x="110" y="80" width="60" height="40" fill="${stone}" stroke="${st2}"/><text x="60" y="${G-20}" font-size="30">🌿</text><text x="210" y="${G-24}" font-size="30">🧺</text>`+txt(140,30,LBL(["Motza – they cut aravos below Yerushalayim","מוצא – מקום ערבות","מוצא – ערבות אונטער ירושלים"],li),{c:"#1d3e7a",fs:12.5});}
+ return h+(o.lbl||[]).map(l=>txt(l[0],l[1],LBL(l[2],li),{c:l[3]||"#334",fs:l[4]||12})).join("");};
+const LBL=(t,li)=>Array.isArray(t)?t[li]:t;
+Object.assign(window.PIC=window.PIC||{},{
+ g1_ruler:{s:"sk3",h:"tall",ruler:20,rulerHi:20,house:1,note:R("eye can't see the sechach","אין העין שולטת","די אויג זעט נישט")},
+ g1_bench:{s:"sk3",h:"tall",bench:110,benchH:46,house:1,note:R("itztaba lowers it","איצטבא ממעטת","איצטבא מאכט נידעריגער")},
+ g1_pit:{s:"sk3",h:"low",pit:R("dig down to complete 10","חקק להשלימה לעשרה","אויסגראבן ביז 10"),house:1},
+ g1_tefach:{s:"sk3",walls:2,tefach:R("+ a tefach","+ טפח","+ א טפח"),house:1,note:R("2 walls + a tefach","שתים ושלישית טפח","2 ווענט + א טפח")},
+ g1_tzp:{s:"sk3",walls:2,tzp:R("tzuras hapesach","צורת הפתח","צורת הפתח"),house:1},
+ g1_goat:{s:"sk3",walls:3,goat:1,house:1,note:R("animal as a wall","בהמה דופן","בהמה אלס וואנט")},
+ g1_tree:{s:"sk3",tree:1,treebg:0,house:1,note:R("under a tree","תחת האילן","אונטער א בוים")},
+ g1_upper:{s:"sk3",upper:1,y1:96,house:1,upLbl:R("upper – kosher","עליונה כשרה","אויבערשטע – כשר"),lowLbl:R("lower – pasul","תחתונה פסולה","אונטערשטע – פסול")},
+ g1_gap:{s:"sk3",gap:.22,house:1,note:R("3 tefachim gap","אויר ג׳ טפחים","3 טפחים לופט")},
+ g1_dofen:{s:"sk3",roof:.3,house:1,note:R("dofen akuma","דופן עקומה","דופן עקומה")},
+ g2_bed:{s:"sk3",bed:"tall",under:1,house:1},
+ g2_onTree:{s:"sk3",on:"tree"},
+ g2_ship:{s:"sk3",on:"ship",sea:1},
+ g2_wagon:{s:"sk3",on:"wagon"},
+ g2_camel:{s:"sk3",on:"camel",desert:1},
+ g2_table:{s:"sk3",walls:3,house:1,tbl:236,guy:200,note:R("table in the house","שולחנו בבית","טיש אין שטוב")},
+ g2_rain:{s:"emo",sk:1,rain:1,it:[["🍲",140,190,40]],lb:[[140,96,R("Rain spoils the soup → go inside","תסרח המקפה – נכנס","רעגן פארדארבט די זופ – גייט אריין")]]},
+ g2_shamai:{s:"emo",house:[60,160],it:[["🌿",140,78,40],["👶",140,178,40]],lb:[[140,30,R("Shammai opened the roof over the baby","פיחת את המעזיבה וסיכך על גבי המטה","שמאי האט אויפגעמאכט דעם דאך איבערן קינד")]]},
+ g4_aravos:{s:"mik",k:"aravos"},g4_hill:{s:"mik",k:"hill"},g4_gate:{s:"mik",k:"gate"},g4_bowls:{s:"mik",k:"bowls"},g4_lul:{s:"mik",k:"lul"}
+});
+const P="p",K="k",M="m",N="";
+const G2={1:{1:[["g1_ruler",R("Over 20 amos","למעלה מעשרים אמה","העכער פון 20 אמות"),P],["g1_bench",R("Fix: raise the floor","תקנה: איצטבא","תיקון: א הויכע פלאץ"),K],["g1_pit",R("Under 10 – dig down","פחות מעשרה – חקק","אונטער 10 – גראבט אראפ"),K],["g1_tefach",R("Third wall: one tefach","דופן שלישית טפח","3טע וואנט: א טפח"),K],["g1_tzp",R("Tzuras hapesach","צורת הפתח","צורת הפתח"),K],["g1_goat",R("Animal as a wall","בהמה דופן","בהמה אלס וואנט"),M]],
+  2:[["g1_tree",R("Under a tree","תחת האילן","אונטער א בוים"),P],["g1_upper",R("Sukkah on a sukkah","סוכה על גבי סוכה","סוכה אויף א סוכה"),M]],
+  9:[["g1_gap",R("A gap of 3 tefachim","אויר ג׳ טפחים","א לאך פון 3 טפחים"),P]],
+  10:[["g1_dofen",R("Bent wall (dofen akuma)","דופן עקומה","געבויגענע וואנט"),K]]},
+ 2:{1:[["g2_bed",R("Sleeping under a bed 10 tefachim high","הישן תחת המטה","שלאפן אונטער א בעט"),P]],
+  3:[["g2_onTree",R("Sukkah on top of a tree","סוכה בראש האילן","סוכה אויף א בוים"),M],["g2_ship",R("On a ship","בראש הספינה","אויף א שיף"),K],["g2_wagon",R("On a wagon","בראש העגלה","אויף א וואגן"),K],["g2_camel",R("On a camel","על גבי גמל","אויף א קעמל"),K]],
+  5:[["g2_shamai",R("Shammai's grandson","מעשה בשמאי הזקן","די מעשה מיט שמאי"),N]],
+  7:[["g2_table",R("Table in the house","שולחנו בתוך הבית","טיש אין שטוב"),P]],
+  9:[["g2_rain",R("When it rains","ירדו גשמים","ווען עס רעגנט"),N]]},
+ 4:{5:[["g4_hill",R("Cutting the aravos at Motza","מוצא","מוצא"),N],["g4_aravos",R("11 amos, bent over the mizbeach","זוקפין בצדי המזבח וראשיהן כפופין","11 אמות, געבויגן איבערן מזבח"),N]],
+  9:[["g4_gate",R("Through the Water Gate","שער המים","דורכ׳ן וואסער־טויער"),N],["g4_bowls",R("Two silver bowls","שני ספלים","צוויי זילבערנע בעקנס"),N],["g4_lul",R("Down into the shisin","לשיתין","אראפ אין די שיתין"),N]]}};
+const H={en:"📖 From the Gemara",he:"📖 מן הגמרא",yi:"📖 פון דער גמרא"},LI={en:0,he:1,yi:2};
+(window.PX.sukkah||[]).forEach(x=>{const g=G2[x.c]&&G2[x.c][x.m];if(!g)return;
+ ["en","he","yi"].forEach(L=>{if(x[L]&&x[L].s&&!x[L].s.some(s=>s&&s.gm))x[L].s.push({gm:1,h:H[L],pics:g});});});
 })();
 
 </script><script>
