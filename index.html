@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="משניות">
-<title>Mishnayos Yevamos – Flowcharts for Kids | משניות יבמות</title>
+<title>Mishnayos Yevamos – Flowcharts | משניות יבמות</title>
 <meta name="claude:search" content="A kid-friendly study guide to Mishnayos, starting with Masechta Yevamos: every mishna with its text and a flowchart, family-tree diagrams, and a tzuras hadaf view with Bartenura where hovering any word shows its translation. Switch between Yiddish, Hebrew and English, search, filter by difficulty, and listen to any mishna explained aloud.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Rashi+Hebrew:wght@400;700&family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;600;800&family=Noto+Serif+Hebrew:wght@400;500;700&family=David+Libre:wght@400;500;700&display=swap" rel="stylesheet">
@@ -453,6 +453,63 @@ html,body{max-width:100%;overflow-x:hidden}
 #zoomv .zb button{background:#fff;color:#1d3f75;border:0;border-radius:999px;padding:6px 16px;font-weight:800;font-size:16px}
 #zoomv .zs{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;padding:10px}
 #zoomv .zs svg{background:#fff;border-radius:10px;display:block;margin:auto;max-width:none!important;max-height:none!important;height:auto}
+
+#setBtn,#curlab{display:none}
+#setp{position:fixed;top:0;bottom:0;inset-inline-end:0;width:300px;max-width:86vw;background:#fff;z-index:45;overflow-y:auto;transform:translateX(105%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.25)}
+body.rtl #setp{transform:translateX(-105%)}
+body.set-open #setp{transform:none}
+body.set-open #scrim{display:block}
+#setp .sh{position:sticky;top:0;background:var(--blue);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font-size:17px;z-index:1}
+#setp .sh button{background:none;border:0;color:#fff;font-size:20px}
+.sp-sec{padding:10px 12px;border-bottom:1px solid var(--line)}
+.sp-h{font-weight:800;font-size:13px;color:#667;margin-bottom:6px}
+.sp-lang,.sp-mas #masbar{display:flex;flex-wrap:wrap;gap:6px}
+#setp .sp-lang button,#setp #masbar button{border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px}
+#setp .sp-lang button.on,#setp #masbar button.on{background:var(--blue);color:#fff}
+#setp #view{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+#setp #view button{width:100%;border-radius:10px!important;padding:7px 10px!important;font-size:14px!important;text-align:start;display:block;height:auto!important;min-height:0!important}
+#setp #view button br{display:none}
+#setp #view label{font-size:14px}
+#setp .sp-tools{display:flex;flex-direction:column;gap:6px}
+#setp .sp-tools .btn{width:100%;font-size:14px;padding:7px 10px}
+#setp #bookrow{justify-content:flex-start}#setp #bookrow a{font-size:13px}
+@media (max-width:640px){
+ #setBtn,#curlab{display:inline-block}
+ #langbar{flex-wrap:nowrap!important;justify-content:space-between;align-items:center;padding:6px 8px}
+ #langbar>button[data-lang]{display:none}
+ #langbar>#masbar{display:none}
+ #curlab{color:#fff;font-weight:800;font-size:15px;flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #menuBtn,#setBtn{font-size:18px!important;padding:3px 10px!important;border-radius:10px!important;background:rgba(255,255,255,.15)!important;border:1.5px solid rgba(255,255,255,.5)!important;color:#fff}
+ header h1{font-size:22px;margin:8px 0 2px}
+ header .sub{font-size:13px}
+ #kidbar button,#kidbar .btn{font-size:13px!important;padding:4px 10px!important}
+ .searchrow{gap:4px}
+ .searchrow input{font-size:15px;padding:7px 10px}
+ .btn{font-size:13px;padding:5px 10px}
+ .card .ctop .btn,.card .btn,.speak,.recbtn,.quizbtn{font-size:12.5px!important;padding:4px 9px!important}
+ .card label{font-size:12.5px}
+ .card h3,.card .ctitle{font-size:17px}
+ .perek-h{font-size:18px;padding:8px 12px}
+}
+
+/* compact view + booklet buttons (all sizes) */
+.view{flex-wrap:wrap;gap:5px;align-items:center}
+.view button{padding:5px 12px!important;font-size:14px!important;line-height:1.2;white-space:nowrap;height:auto!important;min-height:0!important;border-radius:999px!important;width:auto!important}
+.view button br{display:none}
+.view label.xft{font-size:13.5px;padding:4px 10px;white-space:nowrap;border-radius:999px}
+.bookrow a{font-size:13px;padding:3px 10px;white-space:nowrap}
+@media (max-width:640px){
+ .view{gap:4px}
+ .view button{padding:4px 8px!important;font-size:12px!important;border-width:1.5px!important}
+ .view label.xft{font-size:12px;padding:3px 8px;border-width:1.5px}
+ .bookrow{gap:4px}.bookrow a{font-size:11.5px;padding:2px 8px;border-width:1.5px}
+ .searchrow .btn{font-size:12.5px;padding:5px 8px;white-space:nowrap}
+}
+
+@media (max-width:640px){
+ .speak,.recb,.recd,.kquiz,.kchk,.src{font-size:12px!important;padding:3px 9px!important;border-width:1.5px!important}
+ .kchk input{width:14px;height:14px}
+}
 </style>
 </head>
 <body>
@@ -462,7 +519,13 @@ html,body{max-width:100%;overflow-x:hidden}
   <button data-lang="he">עברית</button>
   <button data-lang="en">English</button>
   <span id="masbar"></span>
+  <span id="curlab"></span>
+  <button id="setBtn" aria-label="Settings">⚙️</button>
 </nav>
+<aside id="setp" aria-label="Settings"><div class="sh"><b id="setTitle">⚙️</b><button id="setClose" aria-label="Close">✕</button></div>
+<div class="sp-sec"><div class="sp-h" data-l="lang"></div><div class="sp-lang"></div></div>
+<div class="sp-sec"><div class="sp-h" data-l="mas"></div><div class="sp-mas"></div></div>
+</aside>
 
 <aside id="side" aria-label="Directory"><div class="sh"><b id="sideTitle"></b><button id="sideClose" aria-label="Close">✕</button></div><div id="sidelist"></div></aside>
 <div id="scrim"></div>
@@ -2001,16 +2064,16 @@ const mk=(key,name,sef,perek,meta)=>{
 mk("shabbos",["Shabbos","שבת","שבת"],"Mishnah_Shabbat",[null,
  ["Yetzi'os HaShabbos","יציאות השבת"],["Bameh Madlikin","במה מדליקין"],["Kirah","כירה"],["Bameh Tomnin","במה טומנין"],["Bameh Beheimah","במה בהמה"],["Bameh Ishah","במה אשה"],["Klal Gadol","כלל גדול"],["HaMotzi Yayin","המוציא יין"],["Amar Rabbi Akiva","אמר רבי עקיבא"],["HaMatznia","המצניע"],["HaZorek","הזורק"],["HaBoneh","הבונה"],["HaOreg","האורג"],["Shmonah Sheratzim","שמונה שרצים"],["V'Eilu Kesharim","ואלו קשרים"],["Kol Kisvei","כל כתבי"],["Kol HaKeilim","כל הכלים"],["Mefanin","מפנין"],["Rabbi Eliezer D'Milah","רבי אליעזר דמילה"],["Tolin","תולין"],["Notel","נוטל"],["Chavis","חבית"],["Sho'el","שואל"],["Mi SheHechshich","מי שהחשיך"]],
  {en:{title:"Mishnayos Shabbos",sub:"Every mishna, for kids · 24 perakim · 139 mishnayos",itTitle:"What is Shabbos about?",intro:["Hashem rested on the seventh day","On Shabbos we don't do the 39 melachos (kinds of work)",{b:["Carrying – from one 'reshus' to another","Making and building – like cooking, writing, building"]},"This masechta teaches all the rules!"]},
-  he:{title:"משניות שבת",sub:"כל משנה, לילדים · כ״ד פרקים · קל״ט משניות",itTitle:"במה עוסקת מסכת שבת?",intro:["ה׳ שבת ביום השביעי","בשבת אין עושים ל״ט מלאכות",{b:["הוצאה – מרשות לרשות","יצירה ובנייה – כמו בישול, כתיבה, בנייה"]},"המסכת מלמדת את כל הדינים!"]},
-  yi:{title:"משניות שבת",sub:"יעדע משנה, פאר קינדער · כ״ד פרקים · קל״ט משניות",itTitle:"וועגן וואס רעדט מסכת שבת?",intro:["דער אויבערשטער האט גערוהט דעם זיבעטן טאג","שבת טוט מען נישט די ל״ט מלאכות",{b:["הוצאה – טראגן פון איין רשות צו אן אנדערע","שאפן און בויען – ווי קאכן, שרייבן, בויען"]},"די מסכתא לערנט אלע דינים!"]}});
+  he:{title:"משניות שבת",sub:"כל משנה – ברור ונוח לגדולים ולקטנים · כ״ד פרקים · קל״ט משניות",itTitle:"במה עוסקת מסכת שבת?",intro:["ה׳ שבת ביום השביעי","בשבת אין עושים ל״ט מלאכות",{b:["הוצאה – מרשות לרשות","יצירה ובנייה – כמו בישול, כתיבה, בנייה"]},"המסכת מלמדת את כל הדינים!"]},
+  yi:{title:"משניות שבת",sub:"יעדע משנה – קלאר און גרינג פאר יונג און אלט · כ״ד פרקים · קל״ט משניות",itTitle:"וועגן וואס רעדט מסכת שבת?",intro:["דער אויבערשטער האט גערוהט דעם זיבעטן טאג","שבת טוט מען נישט די ל״ט מלאכות",{b:["הוצאה – טראגן פון איין רשות צו אן אנדערע","שאפן און בויען – ווי קאכן, שרייבן, בויען"]},"די מסכתא לערנט אלע דינים!"]}});
 mk("sukkah",["Sukkah","סוכה","סוכה"],"Mishnah_Sukkah",[null,["Sukkah","סוכה"],["HaYashen Tachas HaMitah","הישן תחת המטה"],["Lulav HaGazul","לולב הגזול"],["Lulav VaAravah","לולב וערבה"],["HeChalil","החליל"]],
  {en:{title:"Mishnayos Sukkah",sub:"Every mishna, for kids · 5 perakim · 53 mishnayos",itTitle:"What is Sukkah about?",intro:["On Sukkos we live in a sukkah for 7 days","How tall? How many walls? What schach?",{b:["The sukkah – walls, schach, size","The 4 minim – lulav, esrog, hadassim, aravos"]},"And the joy of Simchas Beis HaShoeivah!"]},
-  he:{title:"משניות סוכה",sub:"כל משנה, לילדים · ה׳ פרקים · נ״ג משניות",itTitle:"במה עוסקת מסכת סוכה?",intro:["בחג הסוכות יושבים בסוכה שבעה ימים","כמה גבוהה? כמה דפנות? איזה סכך?",{b:["הסוכה – דפנות, סכך, שיעורים","ארבעת המינים – לולב, אתרוג, הדסים, ערבות"]},"ושמחת בית השואבה!"]},
-  yi:{title:"משניות סוכה",sub:"יעדע משנה, פאר קינדער · ה׳ פרקים · נ״ג משניות",itTitle:"וועגן וואס רעדט מסכת סוכה?",intro:["סוכות זיצט מען זיבן טעג אין דער סוכה","ווי הויך? וויפיל ווענט? וועלכער סכך?",{b:["די סוכה – ווענט, סכך, שיעורים","די ד׳ מינים – לולב, אתרוג, הדסים, ערבות"]},"און די שמחת בית השואבה!"]}});
+  he:{title:"משניות סוכה",sub:"כל משנה – ברור ונוח לגדולים ולקטנים · ה׳ פרקים · נ״ג משניות",itTitle:"במה עוסקת מסכת סוכה?",intro:["בחג הסוכות יושבים בסוכה שבעה ימים","כמה גבוהה? כמה דפנות? איזה סכך?",{b:["הסוכה – דפנות, סכך, שיעורים","ארבעת המינים – לולב, אתרוג, הדסים, ערבות"]},"ושמחת בית השואבה!"]},
+  yi:{title:"משניות סוכה",sub:"יעדע משנה – קלאר און גרינג פאר יונג און אלט · ה׳ פרקים · נ״ג משניות",itTitle:"וועגן וואס רעדט מסכת סוכה?",intro:["סוכות זיצט מען זיבן טעג אין דער סוכה","ווי הויך? וויפיל ווענט? וועלכער סכך?",{b:["די סוכה – ווענט, סכך, שיעורים","די ד׳ מינים – לולב, אתרוג, הדסים, ערבות"]},"און די שמחת בית השואבה!"]}});
 mk("eruvin",["Eruvin","עירובין","עירובין"],"Mishnah_Eruvin",[null,["Mavoi","מבוי"],["Osin Pasin","עושין פסין"],["BaKol Me'arvin","בכל מערבין"],["Mi SheHotzi'uhu","מי שהוציאוהו"],["Keitzad Me'abrin","כיצד מעברין"],["HaDar","הדר"],["Chalon","חלון"],["Keitzad Mishtatfin","כיצד משתתפין"],["Kol Gagos","כל גגות"],["HaMotzei Tefillin","המוצא תפילין"]],
  {en:{title:"Mishnayos Eruvin",sub:"Every mishna, for kids · 10 perakim · 96 mishnayos",itTitle:"What is Eruvin about?",intro:["On Shabbos we may not carry outside, or walk too far from the city","An eruv makes it allowed!",{b:["Eruv chatzeros / mavoi – joining houses so we can carry","Eruv techumin – walking further than 2000 amos"]},"This masechta teaches how it works!"]},
-  he:{title:"משניות עירובין",sub:"כל משנה, לילדים · י׳ פרקים · צ״ו משניות",itTitle:"במה עוסקת מסכת עירובין?",intro:["בשבת אסור לטלטל בחוץ, ואסור ללכת רחוק מהעיר","עירוב מתיר!",{b:["עירובי חצרות ומבואות – לטלטל","עירובי תחומין – ללכת יותר מאלפיים אמה"]},"המסכת מלמדת איך זה עובד!"]},
-  yi:{title:"משניות עירובין",sub:"יעדע משנה, פאר קינדער · י׳ פרקים · צ״ו משניות",itTitle:"וועגן וואס רעדט מסכת עירובין?",intro:["שבת טאר מען נישט טראגן אינדרויסן, און נישט גיין צו ווייט פון דער שטאט","אן עירוב מאכט עס מותר!",{b:["עירובי חצרות און מבואות – צו טראגן","עירובי תחומין – גיין מער ווי 2000 אמה"]},"די מסכתא לערנט ווי אזוי עס ארבעט!"]}});
+  he:{title:"משניות עירובין",sub:"כל משנה – ברור ונוח לגדולים ולקטנים · י׳ פרקים · צ״ו משניות",itTitle:"במה עוסקת מסכת עירובין?",intro:["בשבת אסור לטלטל בחוץ, ואסור ללכת רחוק מהעיר","עירוב מתיר!",{b:["עירובי חצרות ומבואות – לטלטל","עירובי תחומין – ללכת יותר מאלפיים אמה"]},"המסכת מלמדת איך זה עובד!"]},
+  yi:{title:"משניות עירובין",sub:"יעדע משנה – קלאר און גרינג פאר יונג און אלט · י׳ פרקים · צ״ו משניות",itTitle:"וועגן וואס רעדט מסכת עירובין?",intro:["שבת טאר מען נישט טראגן אינדרויסן, און נישט גיין צו ווייט פון דער שטאט","אן עירוב מאכט עס מותר!",{b:["עירובי חצרות און מבואות – צו טראגן","עירובי תחומין – גיין מער ווי 2000 אמה"]},"די מסכתא לערנט ווי אזוי עס ארבעט!"]}});
 })();
 
 </script>
@@ -2300,7 +2363,7 @@ const YPEREK=[null,
  ["Rabban Gamliel","רבן גמליאל"],["HaBa Al Yevimto","הבא על יבמתו"],["Almanah L'Kohen Gadol","אלמנה לכהן גדול"],["HeArel","הערל"],
  ["Yesh Mutaros","יש מותרות"],["HaIsha Rabbah","האשה רבה"],["Nos'in Al HaAnusa","נושאין על האנוסה"],["Mitzvas Chalitzah","מצות חליצה"],
  ["Beis Shammai","בית שמאי"],["Cheresh SheNasa","חרש שנשא"],["HaIsha Shalom","האשה שלום"],["HaIsha Basra","האשה בתרא"]];
-const YMETA={en:{kW:"married",kR:"how she is related to Shimon",kC:"parent → child",kG:"green frame = Shimon's family (Shimon, his widow, the tzara)",kD:"light ✕ = passed away · dashed = died / divorced before",viewF:"📋 Full – every case",viewS:"⚡ Short summary",bFull:"Full",bShort:"Summary",title:"Mishnayos Yevamos",sub:"Every mishna as a flowchart, for kids · 16 perakim · 123 mishnayos",itTitle:"What is Yevamos about?",intro:["A man passes away with no children","The Torah says (Devarim 25): his brother should marry the widow",{b:["YIBUM – the brother marries her","CHALITZA – a ceremony with a shoe that frees her"]},"This masechta teaches all the rules!"]},he:{kW:"נשואים",kR:"איך היא קרובה לשמעון",kC:"הורה → ילד",kG:"מסגרת ירוקה = משפחת שמעון (שמעון, אלמנתו והצרה)",kD:"✕ בהיר = נפטר · מקווקו = מת / התגרש קודם",viewF:"📋 מלא – כל המקרים",viewS:"⚡ סיכום קצר",bFull:"מלא",bShort:"סיכום",title:"משניות יבמות",sub:"כל משנה בתרשים זרימה, לילדים · ט״ז פרקים · קכ״ג משניות",itTitle:"במה עוסקת מסכת יבמות?",intro:["אדם נפטר בלי ילדים","התורה אומרת (דברים כה): אחיו ישא את האלמנה",{b:["יבום – האח נושא אותה","חליצה – טקס עם נעל שמשחרר אותה"]},"המסכת מלמדת את כל הדינים!"]},yi:{kW:"חתונה",kR:"ווי זי איז א קרובה פון שמעון",kC:"עלטערן → קינד",kG:"גרינע ראם = שמעונ׳ס משפחה (שמעון, זיין אלמנה, די צרה)",kD:"לייכטער ✕ = נפטר געווארן · געשטריכלט = געשטארבן / געגט פריער",viewF:"📋 פולשטענדיג – אלע פאלן",viewS:"⚡ קורצע סיכום",bFull:"פולשטענדיג",bShort:"סיכום",title:"משניות יבמות",sub:"יעדע משנה אלס א פלאו-טשארט, פאר קינדער · ט״ז פרקים · קכ״ג משניות",itTitle:"וועגן וואס רעדט מסכת יבמות?",intro:["א מאן ווערט נפטר אן קינדער","די תורה זאגט (דברים כה): זיין ברודער זאל חתונה האבן מיט די אלמנה",{b:["יבום – דער ברודער נעמט זי","חליצה – א צערעמאניע מיט א שוך וואס באפרייט איר"]},"די מסכתא לערנט אלע דינים!"]}};
+const YMETA={en:{kW:"married",kR:"how she is related to Shimon",kC:"parent → child",kG:"green frame = Shimon's family (Shimon, his widow, the tzara)",kD:"light ✕ = passed away · dashed = died / divorced before",viewF:"📋 Full – every case",viewS:"⚡ Short summary",bFull:"Full",bShort:"Summary",title:"Mishnayos Yevamos",sub:"Every mishna as a flowchart, for kids · 16 perakim · 123 mishnayos",itTitle:"What is Yevamos about?",intro:["A man passes away with no children","The Torah says (Devarim 25): his brother should marry the widow",{b:["YIBUM – the brother marries her","CHALITZA – a ceremony with a shoe that frees her"]},"This masechta teaches all the rules!"]},he:{kW:"נשואים",kR:"איך היא קרובה לשמעון",kC:"הורה → ילד",kG:"מסגרת ירוקה = משפחת שמעון (שמעון, אלמנתו והצרה)",kD:"✕ בהיר = נפטר · מקווקו = מת / התגרש קודם",viewF:"📋 מלא – כל המקרים",viewS:"⚡ סיכום קצר",bFull:"מלא",bShort:"סיכום",title:"משניות יבמות",sub:"כל משנה בתרשים זרימה – ברור ונוח לגדולים ולקטנים · ט״ז פרקים · קכ״ג משניות",itTitle:"במה עוסקת מסכת יבמות?",intro:["אדם נפטר בלי ילדים","התורה אומרת (דברים כה): אחיו ישא את האלמנה",{b:["יבום – האח נושא אותה","חליצה – טקס עם נעל שמשחרר אותה"]},"המסכת מלמדת את כל הדינים!"]},yi:{kW:"חתונה",kR:"ווי זי איז א קרובה פון שמעון",kC:"עלטערן → קינד",kG:"גרינע ראם = שמעונ׳ס משפחה (שמעון, זיין אלמנה, די צרה)",kD:"לייכטער ✕ = נפטר געווארן · געשטריכלט = געשטארבן / געגט פריער",viewF:"📋 פולשטענדיג – אלע פאלן",viewS:"⚡ קורצע סיכום",bFull:"פולשטענדיג",bShort:"סיכום",title:"משניות יבמות",sub:"יעדע משנה אלס א פלאו-טשארט – קלאר און גרינג פאר יונג און אלט · ט״ז פרקים · קכ״ג משניות",itTitle:"וועגן וואס רעדט מסכת יבמות?",intro:["א מאן ווערט נפטר אן קינדער","די תורה זאגט (דברים כה): זיין ברודער זאל חתונה האבן מיט די אלמנה",{b:["יבום – דער ברודער נעמט זי","חליצה – א צערעמאניע מיט א שוך וואס באפרייט איר"]},"די מסכתא לערנט אלע דינים!"]}};
 window.MAS=window.MAS||{};
 MAS.yevamos={key:"yevamos",D:window.D,F:window.F||[],PEREK:YPEREK,meta:YMETA,sef:"Mishnah_Yevamot",name:["Yevamos","יבמות","יבמות"]};
 const ORDER=["yevamos","shabbos","sukkah","eruvin"];
@@ -2316,12 +2379,12 @@ const T={
   levels:["קל","בינוני","קשה","מאתגר במיוחד"],search:"חיפוש: מילה, או מספר כמו ד:ה",print:"🖨️ הדפסה / PDF",
   all:"הכל",dir:"📖 תוכן העניינים – קפיצה לכל פרק ומשנה",perek:"פרק",mishna:"משנה",read:"🔊 הקרא",stop:"⏹ עצור",readP:"🔊 הקרא את כל הפרק",
   none:"לא נמצא – נסו מילה אחרת.",src:"המקור ↗",
-  foot:"עזר לימודי לילדים – יש ללמוד כל משנה עם מלמד או עם קהתי. מקור: ספריא."},
+  foot:"עזר לימודי לגדולים ולקטנים – יש ללמוד כל משנה עם רב, חברותא או קהתי. מקור: ספריא."},
  yi:{vBiur:"📖 ביאור משולב",bmSoon:"דער ביאור משולב פאר די משנה קומט באלד.",pendingT:"די הסבר און דער טשארט פאר די משנה קומען באלד.",vDaf:"📜 צורת הדף",mt:"די משנה",bart:"ברטנורא",toFlow:"📊 צום טשארט",close:"✕",noTr:"(איבערזעצונג באלד)",
   levels:["גרינג","מיטל","שווער","זייער שווער"],search:"זוכן: א ווארט, אדער א נומער ווי ד:ה",print:"🖨️ דרוקן / PDF",
   all:"אלע",dir:"📖 אינהאלט – שפרינג צו יעדן פרק און משנה",perek:"פרק",mishna:"משנה",read:"🔊 לייען",stop:"⏹ אפשטעלן",readP:"🔊 לייען דעם גאנצן פרק",
   none:"גארנישט געפונען – פרובירט אן אנדער ווארט.",src:"דער מקור ↗",
-  foot:"א לערן-הילף פאר קינדער – לערנט יעדע משנה מיט א מלמד אדער קהתי. מקור: ספריא."}
+  foot:"א לערן-הילף פאר יונג און אלט – לערנט יעדע משנה מיט א רבי, א חברותא אדער קהתי. מקור: ספריא."}
 };
 const EMO=["","🟢","🟡","🟠","🟣"];
 const params=new URLSearchParams(location.search);
@@ -2877,18 +2940,23 @@ const LV={
       "פולער טשארט מיט אלע פאלן. פארהער: ביז 5 שאלות, 3 תשובות – דער דין און פארוואס. בערך 9–11 יאר."]},
  hard:{n:["Hard","קשה","שווער"],q:8,opts:4,view:"full",
    d:["Full flowchart plus the mishna text. Quiz: 8 questions, 4 choices – rulings, who says what (Beis Shammai / Beis Hillel / Tannaim) and the lists. Ages 11+.",
-      "תרשים מלא וגם לשון המשנה. בוחן: 8 שאלות, 4 תשובות – דינים, מי אומר מה (ב״ש / ב״ה / תנאים) והרשימות. גיל 11 ומעלה.",
-      "פולער טשארט מיט די משנה. פארהער: 8 שאלות, 4 תשובות – דינים, ווער זאגט וואס (ב״ש / ב״ה / תנאים) און די רשימות. 11 יאר און העכער."]}
+      "תרשים מלא וגם לשון המשנה. בוחן: 8 שאלות, 4 תשובות – דינים, מי אומר מה (ב״ש / ב״ה / תנאים) והרשימות. גיל 11 ומעלה, וגם למבוגרים.",
+      "פולער טשארט מיט די משנה. פארהער: 8 שאלות, 4 תשובות – דינים, ווער זאגט וואס (ב״ש / ב״ה / תנאים) און די רשימות. 11 יאר און העכער, אויך פאר ערוואקסענע."]}
 };
 const TX={
  en:{dash:"Parents",learned:"learned",avgQ:"quiz average",tested:"quizzes",review:"to review",perekT:"Perek",recent:"Recent",noAct:"Nothing yet – start learning!",alone:"Learn alone",together:"Together",learningTog:"Learning together",pickHelp:"Tap a name to learn alone. Tick 👥 next to several names and press \"Start together\" to learn as a group.",startTog:"Start together",turn:"{N}'s turn",soonQ:"Questions for this mishna are coming soon. You can still mark it as finished.",who:"Who is learning today?",add:"➕ Add a child",name:"Name",age:"Age",level:"Level",qs:"Quiz questions",save:"Save",cancel:"Cancel",start:"Start learning",edit:"✏️",del:"Remove",guest:"Continue without a name",done:"finished",ofT:"of",understood:"Finished & understood",quiz:"🧠 Quiz",switchK:"Change",q:"Question",next:"Next ➜",finish:"Finish",right:"Right! ✓",wrong:"Not quite – the answer is:",score:"Score",again:"Try again",close:"Close",markIt:"Great job! Marked as finished ✓",ruling:"What is the ruling (the end result)?",belongs:"Which of these is part of THIS mishna?",says:"What does {X} say?",inList:"Which of these is in this mishna's list?",title:"What is this mishna about?",best:"best",saved:"Saved on this device",progress:"Progress",ageHint:"The level is picked from the age – you can change it."},
- he:{dash:"הורים",learned:"נלמדו",avgQ:"ממוצע בחנים",tested:"בחנים",review:"לחזור",perekT:"פרק",recent:"לאחרונה",noAct:"עדיין כלום – בואו נתחיל!",alone:"ללמוד לבד",together:"ביחד",learningTog:"לומדים ביחד",pickHelp:"הקישו על שם כדי ללמוד לבד. סמנו 👥 ליד כמה שמות ולחצו ״להתחיל ביחד״ כדי ללמוד בקבוצה.",startTog:"להתחיל ביחד",turn:"התור של {N}",soonQ:"שאלות למשנה זו יגיעו בקרוב. אפשר לסמן שסיימת.",who:"מי לומד היום?",add:"➕ הוסף ילד",name:"שם",age:"גיל",level:"רמה",qs:"שאלות בבוחן",save:"שמור",cancel:"ביטול",start:"להתחיל ללמוד",edit:"✏️",del:"הסר",guest:"להמשיך בלי שם",done:"סיים",ofT:"מתוך",understood:"סיימתי והבנתי",quiz:"🧠 בוחן",switchK:"החלף",q:"שאלה",next:"הבא ➜",finish:"סיום",right:"נכון! ✓",wrong:"לא בדיוק – התשובה:",score:"ציון",again:"נסה שוב",close:"סגור",markIt:"כל הכבוד! סומן כנלמד ✓",ruling:"מה הדין (התוצאה)?",belongs:"איזה מאלה שייך למשנה הזאת?",says:"מה אומר {X}?",inList:"מה מאלה נמצא ברשימה של המשנה?",title:"במה עוסקת המשנה?",best:"הכי טוב",saved:"נשמר במכשיר הזה",progress:"התקדמות",ageHint:"הרמה נבחרת לפי הגיל – אפשר לשנות."},
- yi:{dash:"עלטערן",learned:"געלערנט",avgQ:"דורכשניט פארהערן",tested:"פארהערן",review:"איבערחזרן",perekT:"פרק",recent:"לעצטנס",noAct:"נאך גארנישט – לאמיר אנהייבן!",alone:"לערנען אליין",together:"צוזאמען",learningTog:"מען לערנט צוזאמען",pickHelp:"דריקט אויף א נאמען צו לערנען אליין. צייכנט אן 👥 ביי עטליכע נעמען און דריקט ״אנהייבן צוזאמען״ צו לערנען אין א גרופע.",startTog:"אנהייבן צוזאמען",turn:"{N}׳ס ריי",soonQ:"שאלות פאר די משנה קומען באלד. מען קען שוין אנצייכענען אז מען האט געלערנט.",who:"ווער לערנט היינט?",add:"➕ צולייגן א קינד",name:"נאמען",age:"עלטער",level:"שטאפל",qs:"שאלות אין פארהער",save:"אפהיטן",cancel:"צוריק",start:"אנהייבן לערנען",edit:"✏️",del:"אראפנעמען",guest:"ווייטער אן א נאמען",done:"פארטיג",ofT:"פון",understood:"געלערנט און פארשטאנען",quiz:"🧠 פארהער",switchK:"טוישן",q:"שאלה",next:"ווייטער ➜",finish:"ענדיגן",right:"ריכטיג! ✓",wrong:"נישט גאנץ – דער תירוץ:",score:"מארק",again:"נאכאמאל",close:"צומאכן",markIt:"יישר כח! אנגעצייכנט אלס געלערנט ✓",ruling:"וואס איז דער דין (דער סוף)?",belongs:"וועלכעס פון די געהערט צו דער משנה?",says:"וואס זאגט {X}?",inList:"וועלכעס פון די איז אין דער רשימה פון דער משנה?",title:"וועגן וואס רעדט די משנה?",best:"בעסטע",saved:"אפגעהיטן אויף דעם מכשיר",progress:"פארשריט",ageHint:"דער שטאפל ווערט אויסגעקליבן לויט דעם עלטער – מען קען טוישן."}
+ he:{dash:"סקירה",learned:"נלמדו",avgQ:"ממוצע בחנים",tested:"בחנים",review:"לחזור",perekT:"פרק",recent:"לאחרונה",noAct:"עדיין כלום – בואו נתחיל!",alone:"ללמוד לבד",together:"ביחד",learningTog:"לומדים ביחד",pickHelp:"הקישו על שם כדי ללמוד לבד. סמנו 👥 ליד כמה שמות ולחצו ״להתחיל ביחד״ כדי ללמוד בקבוצה.",startTog:"להתחיל ביחד",turn:"התור של {N}",soonQ:"שאלות למשנה זו יגיעו בקרוב. אפשר לסמן שסיימת.",who:"מי לומד היום?",add:"➕ הוסף לומד",name:"שם",age:"גיל",level:"רמה",qs:"שאלות בבוחן",save:"שמור",cancel:"ביטול",start:"להתחיל ללמוד",edit:"✏️",del:"הסר",guest:"להמשיך בלי שם",done:"סיים",ofT:"מתוך",understood:"סיימתי והבנתי",quiz:"🧠 בוחן",switchK:"החלף",q:"שאלה",next:"הבא ➜",finish:"סיום",right:"נכון! ✓",wrong:"לא בדיוק – התשובה:",score:"ציון",again:"נסה שוב",close:"סגור",markIt:"כל הכבוד! סומן כנלמד ✓",ruling:"מה הדין (התוצאה)?",belongs:"איזה מאלה שייך למשנה הזאת?",says:"מה אומר {X}?",inList:"מה מאלה נמצא ברשימה של המשנה?",title:"במה עוסקת המשנה?",best:"הכי טוב",saved:"נשמר במכשיר הזה",progress:"התקדמות",ageHint:"הרמה נבחרת לפי הגיל – אפשר לשנות."},
+ yi:{dash:"איבערבליק",learned:"געלערנט",avgQ:"דורכשניט פארהערן",tested:"פארהערן",review:"איבערחזרן",perekT:"פרק",recent:"לעצטנס",noAct:"נאך גארנישט – לאמיר אנהייבן!",alone:"לערנען אליין",together:"צוזאמען",learningTog:"מען לערנט צוזאמען",pickHelp:"דריקט אויף א נאמען צו לערנען אליין. צייכנט אן 👥 ביי עטליכע נעמען און דריקט ״אנהייבן צוזאמען״ צו לערנען אין א גרופע.",startTog:"אנהייבן צוזאמען",turn:"{N}׳ס ריי",soonQ:"שאלות פאר די משנה קומען באלד. מען קען שוין אנצייכענען אז מען האט געלערנט.",who:"ווער לערנט היינט?",add:"➕ צולייגן א לערנער",name:"נאמען",age:"עלטער",level:"שטאפל",qs:"שאלות אין פארהער",save:"אפהיטן",cancel:"צוריק",start:"אנהייבן לערנען",edit:"✏️",del:"אראפנעמען",guest:"ווייטער אן א נאמען",done:"פארטיג",ofT:"פון",understood:"געלערנט און פארשטאנען",quiz:"🧠 פארהער",switchK:"טוישן",q:"שאלה",next:"ווייטער ➜",finish:"ענדיגן",right:"ריכטיג! ✓",wrong:"נישט גאנץ – די ריכטיגע תשובה:",score:"מארק",again:"נאכאמאל",close:"צומאכן",markIt:"יישר כח! אנגעצייכנט אלס געלערנט ✓",ruling:"וואס איז דער דין (דער סוף)?",belongs:"וועלכעס פון די געהערט צו דער משנה?",says:"וואס זאגט {X}?",inList:"וועלכעס פון די איז אין דער רשימה פון דער משנה?",title:"וועגן וואס רעדט די משנה?",best:"בעסטע",saved:"אפגעהיטן אויף דעם מכשיר",progress:"פארשריט",ageHint:"דער שטאפל ווערט אויסגעקליבן לויט דעם עלטער – מען קען טוישן."}
 };
 let ST={kids:[],active:null};
 try{ST=JSON.parse(localStorage.getItem(KEY))||ST}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
-const tx=()=>TX[window.lang||"yi"];
+const ADULT_TX={
+ en:{markIt:"Marked as learned ✓",noAct:"Nothing learned yet",score:"Result",again:"Try again",right:"Correct ✓",wrong:"Not quite – the correct answer:"},
+ he:{markIt:"סומן כנלמד ✓",noAct:"עדיין לא נלמד כלום",score:"תוצאה",again:"שוב",right:"נכון ✓",wrong:"לא מדויק – התשובה הנכונה:",quiz:"🧠 חזרה",tested:"חזרות",avgQ:"ממוצע חזרות"},
+ yi:{markIt:"אנגעצייכנט אלס געלערנט ✓",noAct:"נאך גארנישט געלערנט",score:"רעזולטאט",again:"נאכאמאל",right:"ריכטיג ✓",wrong:"נישט גאנץ – די ריכטיגע תשובה:",quiz:"🧠 חזרה",tested:"חזרות",avgQ:"דורכשניט חזרות"}};
+const isAdult=()=>{try{const ids=(ST.group&&ST.group.length)?ST.group:(ST.active?[ST.active]:[]);const ks=ids.map(id=>ST.kids.find(k=>k.id===id)).filter(Boolean);return ks.length>0&&ks.every(k=>+k.age>=18)}catch(e){return false}};
+const tx=()=>{const l=window.lang||"yi";return isAdult()?Object.assign({},TX[l],ADULT_TX[l]):TX[l]};
 const LIx=()=>({en:0,he:1,yi:2})[window.lang||"yi"];
 const kid=()=>ST.kids.find(k=>k.id===ST.active)||null;
 const keyOf=(c,m)=>window.mas+":"+c+":"+m;
@@ -2897,7 +2965,7 @@ const E=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'
 const group=()=>{const ids=(ST.group&&ST.group.length?ST.group:(ST.active?[ST.active]:[]));return ids.map(id=>ST.kids.find(k=>k.id===id)).filter(Boolean)};
 const doneOf=(k,c,m)=>!!(k&&k.done&&k.done[keyOf(c,m)]);
 const cntOf=(k,pre)=>k&&k.done?Object.keys(k.done).filter(x=>x.startsWith(pre)).length:0;
-window.KIDS={
+window.KIDS={isAdult:()=>isAdult(),
  kid,group,
  isDone:(c,m)=>{const g=group();return g.length>0&&g.every(k=>doneOf(k,c,m))},
  score:(c,m)=>{const k=kid();return k&&k.scores?k.scores[keyOf(c,m)]:null},
@@ -3127,6 +3195,29 @@ document.addEventListener('click',function(e){if(window.innerWidth>1100)return;v
  var vb=(sv.getAttribute('viewBox')||'0 0 600 400').split(' ');var w=+vb[2];var c=sv.cloneNode(true);c.removeAttribute('style');c.style.width=Math.max(w*1.15,window.innerWidth-20)+'px';
  var cap=f.querySelector('figcaption');z.querySelector('.zt').textContent=cap?cap.textContent:'';var zs=z.querySelector('.zs');zs.innerHTML='';zs.appendChild(c);z.classList.add('on');document.body.style.overflow='hidden';
  requestAnimationFrame(function(){zs.scrollLeft=(zs.scrollWidth-zs.clientWidth)/2*(document.dir==='rtl'||getComputedStyle(zs).direction==='rtl'?-1:1)})});
+})();
+</script><script>
+(function(){
+var L={yi:{lang:"שפראך",mas:"מסכתא",view:"ווי צו ווייזן",tools:"דרוקן / קול",set:"⚙️ איינשטעלונגען"},he:{lang:"שפה",mas:"מסכת",view:"תצוגה",tools:"הדפסה / קול",set:"⚙️ הגדרות"},en:{lang:"Language",mas:"Masechta",view:"View",tools:"Print / sound",set:"⚙️ Settings"}};
+var mq=window.matchMedia('(max-width:640px)'),moved=false,ph={};
+function cur(){var b=document.querySelector('#langbar button[data-lang].on');return b?b.dataset.lang:'yi'}
+function els(){return {mas:document.getElementById('masbar')}}
+function place(){var e=els(),sp=document.getElementById('setp');if(!sp||!e.mas)return;
+ if(mq.matches&&!moved){for(var k in e){var c=document.createComment('ph-'+k);e[k].parentNode.insertBefore(c,e[k]);ph[k]=c}
+  sp.querySelector('.sp-mas').appendChild(e.mas);moved=true}
+ else if(!mq.matches&&moved){for(var k in e){ph[k].parentNode.insertBefore(e[k],ph[k]);ph[k].remove()}moved=false;document.body.classList.remove('set-open')}
+ labels()}
+function labels(){var l=cur(),T=L[l]||L.yi,sp=document.getElementById('setp');if(!sp)return;
+ sp.querySelector('#setTitle').textContent=T.set;sp.querySelectorAll('.sp-h').forEach(function(h){h.textContent=T[h.dataset.l]});
+ var lw=sp.querySelector('.sp-lang');lw.innerHTML='';document.querySelectorAll('#langbar button[data-lang]').forEach(function(b){var x=document.createElement('button');x.type='button';x.textContent=b.textContent;x.className=b.classList.contains('on')?'on':'';x.onclick=function(){b.click();setTimeout(labels,60)};lw.appendChild(x)});
+ var m=document.querySelector('#masbar button.on');document.getElementById('curlab').textContent=m?m.textContent:'';}
+document.addEventListener('DOMContentLoaded',function(){place();mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place);
+ new MutationObserver(function(){var m=document.querySelector('#masbar button.on');var c=document.getElementById('curlab');if(c)c.textContent=m?m.textContent:''}).observe(document.getElementById('masbar'),{childList:true,subtree:true,attributes:true});});
+document.addEventListener('click',function(ev){
+ if(ev.target.closest('#setBtn')){labels();document.body.classList.add('set-open');return}
+ if(ev.target.closest('#setClose')||ev.target.closest('#scrim')){document.body.classList.remove('set-open');return}
+ if(mq.matches&&(ev.target.closest('#setp #masbar button'))){setTimeout(function(){document.body.classList.remove('set-open');labels()},80)}
+},true);
 })();
 </script></body>
 </html>
