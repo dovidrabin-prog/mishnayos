@@ -599,7 +599,7 @@ figure.seqfig::after{display:none!important}figure.seqfig{cursor:auto!important}
 .cn,.fnum{unicode-bidi:isolate;direction:rtl}body.en .cn,body.en .fnum,[lang=en] .cn{direction:ltr}
 
 /* tidy family-tree grids: equal cards, equal drawing height, centered */
-.dgrid,.bmcharts{align-items:stretch!important}
+.dgrid,.bmcharts{align-items:stretch!important}.dgrid>figure.dg{justify-content:center!important}
 .dgrid>figure.dg,.bmcharts figure.dg{flex:0 0 calc(50% - 5px)!important;max-width:calc(50% - 5px)!important;display:flex!important;flex-direction:column;justify-content:flex-start;padding:10px 10px 12px!important;border-radius:14px!important;box-shadow:0 1px 4px rgba(20,40,80,.06)}
 .dgrid>figure.dg figcaption,.bmcharts figure.dg figcaption{min-height:2.4em;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #eee6d4;padding-bottom:6px;margin-bottom:6px!important}
 .dgrid>figure.dg svg,.bmcharts figure.dg svg{flex:1 1 auto;width:100%!important;height:290px!important;max-height:none!important;margin:auto 0!important}
@@ -1427,7 +1427,7 @@ const PN_={basbat:{D:"Mi"},basben:{B:"A"},basishto:{E:"Y"},basbnah:{E:"Y",B:"A"}
 function NAMEOF(id,n){if(/^p([3-9]|1[0-6])_/.test(id))return null;const p=(PN_[id]||{})[n[0]];if(p)return NM_[p];if(n[4]==="widow"||n[4]==="gone"&&/^bat/.test(n[1]))return NM_.Ch;if(/^tz/.test(n[4])||n[1]==="tzara")return NM_.P;return null}
 window.drawDiagram=function(id,li,o){
  const d=DG[id];if(!d)return"";o=o||{};
- const BW=172,BH=74,DX=182,DY=112;let curve=false;
+ const BW=172,BH=74,DX=182,DY=96;let curve=false;
  const xs=d.n.map(n=>n[2]),ys=d.n.map(n=>n[3]);
  const minx=Math.min(...xs),miny=Math.min(...ys),maxx=Math.max(...xs),maxy=Math.max(...ys);
  const P={};d.n.forEach(n=>P[n[0]]={x:(n[2]-minx)*DX+BW/2+32,y:(n[3]-miny)*DY+BH/2+32,n});
@@ -3702,7 +3702,9 @@ function fitDg(){requestAnimationFrame(()=>{
   const full=g.clientWidth-24,col=innerWidth<700?full:(full-12)/2-22;
   const normal=ws.filter(w=>w<=med*1.35),mx=Math.max(...normal);let sc=Math.min(1.35,col/mx);
   F.forEach((f,k)=>{const sv=f.querySelector("svg"),w=ws[k],h=+sv.dataset.h,wide=false;f.classList.toggle("wide2",wide);
-   const sci=Math.min(1.6,col/w,(innerWidth<700?420:300)/h);let W=w*sci;sv.style.setProperty("width",W+"px","important");sv.style.setProperty("height",(W*h/w)+"px","important");sv.style.setProperty("max-height","none","important");sv.style.setProperty("margin","auto","important")})})})}
+   const sci=Math.min(1.6,col/w,(innerWidth<700?420:300)/h);let W=w*sci;sv.style.setProperty("width",W+"px","important");sv.style.setProperty("height",(W*h/w)+"px","important");sv.style.setProperty("max-height","none","important");sv.style.setProperty("margin","auto","important")});
+  if(innerWidth>=700){const rows={};F.forEach(f=>{const k=Math.round(f.offsetTop);(rows[k]=rows[k]||[]).push(f)});Object.values(rows).forEach(r=>{if(r.length<2)return;const hs=r.map(f=>parseFloat(f.querySelector("svg").style.height));const tH=Math.min(...hs);r.forEach((f,i)=>{if(hs[i]<=tH+1)return;const sv=f.querySelector("svg"),w=+sv.dataset.w,h=+sv.dataset.h,H=Math.max(tH,hs[i]*0.85);sv.style.setProperty("height",H+"px","important");sv.style.setProperty("width",(H*w/h)+"px","important")})})}
+ })})}
 addEventListener("resize",()=>{clearTimeout(window.__fd);window.__fd=setTimeout(fitDg,200)});
 window.fitDg=fitDg;window.FNC=[0,0];
 function NL(n,c,m){c=c||window.FNC[0];m=m||window.FNC[1];if(!c)return String(n);const H=x=>HEB(x).replace(/["'״׳]/g,"");return lang==="en"?c+"."+m+"."+n:H(c)+"."+H(m)+"."+n}
