@@ -5284,9 +5284,9 @@ for(const [k,b] of Object.entries(BM)){
 </script><script>
 // תשאל רבי משנה – chat panel (answers come from /api/ask)
 (function(){
-const T={yi:{b:"💬 פרעג רבי משנה",h:"💬 תשאל רבי משנה",ph:"למשל: וועלכע זענען די 15 עריות?",send:"שיק",hi:"שלום עליכם! איך בין רבי משנה. פרעג מיר יעדע שאלה אויף די משניות – וואס איז דער דין, וואו שטייט עס, וואס מיינט א ווארט.",wait:"…רבי משנה טראכט",err:"ס׳איז נישט געלונגען – פרובירט נאכאמאל.",off:"דאס ארבעט נאר אויפ׳ן וועבזייטל אנליין."},
- he:{b:"💬 תשאל רבי משנה",h:"💬 תשאל רבי משנה",ph:"למשל: מהן חמש עשרה העריות?",send:"שלח",hi:"שלום! אני רבי משנה. שאל אותי כל שאלה על המשניות – מה הדין, איפה זה כתוב, מה פירוש מילה.",wait:"…רבי משנה חושב",err:"משהו השתבש – נסה שוב.",off:"זה עובד רק באתר המקוון."},
- en:{b:"💬 Ask Reb Mishna",h:"💬 Ask Reb Mishna",ph:"e.g. What are the 15 arayos?",send:"Send",hi:"Shalom! I'm Reb Mishna. Ask me anything about the mishnayos – what the din is, where it says it, what a word means.",wait:"Reb Mishna is thinking…",err:"Something went wrong – please try again.",off:"This only works on the live website."}};
+const T={yi:{b:"💬 פרעג רבי משנה",h:"💬 תשאל רבי משנה",ph:"למשל: וועלכע זענען די 15 עריות?",send:"שיק",hi:"שלום עליכם! איך בין רבי משנה. פרעג מיר יעדע שאלה אויף די משניות – וואס איז דער דין, וואו שטייט עס, וואס מיינט א ווארט.",wait:"…רבי משנה טראכט",found:"דא רעדט מען דערפון (טאפט אויף א משנה צו גיין אהין):",err:"ס׳איז נישט געלונגען – פרובירט נאכאמאל.",off:"דאס ארבעט נאר אויפ׳ן וועבזייטל אנליין."},
+ he:{b:"💬 תשאל רבי משנה",h:"💬 תשאל רבי משנה",ph:"למשל: מהן חמש עשרה העריות?",send:"שלח",hi:"שלום! אני רבי משנה. שאל אותי כל שאלה על המשניות – מה הדין, איפה זה כתוב, מה פירוש מילה.",wait:"…רבי משנה חושב",found:"כאן מדובר על כך (לחצו על משנה כדי לעבור אליה):",err:"משהו השתבש – נסה שוב.",off:"זה עובד רק באתר המקוון."},
+ en:{b:"💬 Ask Reb Mishna",h:"💬 Ask Reb Mishna",ph:"e.g. What are the 15 arayos?",send:"Send",hi:"Shalom! I'm Reb Mishna. Ask me anything about the mishnayos – what the din is, where it says it, what a word means.",wait:"Reb Mishna is thinking…",found:"Here is where the mishna discusses it (tap one to go there):",err:"Something went wrong – please try again.",off:"This only works on the live website."}};
 const CUR=()=>{try{return {lang:lang,mas:mas}}catch(e){return {lang:"yi",mas:"yevamos"}}};const L=()=>T[CUR().lang]||T.yi;
 let H=[];
 const css=`#askp{position:fixed;inset:auto 16px 16px auto;width:min(420px,calc(100vw - 24px));height:min(600px,calc(100vh - 90px));background:#fffdf7;border:1px solid #d9cba8;border-radius:16px;box-shadow:0 12px 40px #0003;display:none;flex-direction:column;z-index:9998;font-family:Heebo,sans-serif}
@@ -5317,7 +5317,10 @@ async function send(){const ta=document.querySelector("#askp textarea"),q=ta.val
  if(!/^https?:/.test(location.protocol)||/claude/.test(location.host)){add("b",L().off);return}
  const w=add("b",L().wait);
  try{const r=await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q,lang:CUR().lang,mas:CUR().mas,history:H.slice(-6)})});
-  const j=await r.json();w.remove();if(!r.ok||!j.answer){add("b",L().err);return}add("b",j.answer);H.push({role:"user",content:q},{role:"assistant",content:j.answer})}
+  const j=await r.json();w.remove();
+  if(r.ok&&!j.answer&&j.matches&&j.matches.length){const NMH={yevamos:"יבמות",sukkah:"סוכה",eruvin:"עירובין",shabbos:"שבת"},HL=n=>({1:"א",2:"ב",3:"ג",4:"ד",5:"ה",6:"ו",7:"ז",8:"ח",9:"ט",10:"י",11:"יא",12:"יב",13:"יג",14:"יד",15:"טו",16:"טז"})[n]||n;
+   add("b",L().found+"\n\n"+j.matches.map(m=>{const [ms,c,n]=m.k.split(":");return "• "+NMH[ms]+" "+HL(+c)+":"+HL(+n)+" – "+(m.b||m.t).replace(/^–\s*/,"").slice(0,180)+"…"}).join("\n\n"));return}
+  if(!r.ok||!j.answer){add("b",L().err);return}add("b",j.answer);H.push({role:"user",content:q},{role:"assistant",content:j.answer})}
  catch(e){w.remove();add("b",L().err)}}
 window.openAsk=function(){ui();relabel();const p=document.getElementById("askp");p.classList.add("on");if(!p.querySelector(".bub"))add("b",L().hi);setTimeout(()=>p.querySelector("textarea").focus(),50);const s=document.getElementById("setp");if(s&&innerWidth<700)s.classList.remove("on","open")};
 function addBtn(){const sp=document.querySelector("#setp");if(!sp||document.getElementById("askBtn"))return;const sec=document.createElement("div");sec.className="sp-sec";sec.innerHTML='<button id="askBtn"></button>';sp.insertBefore(sec,sp.children[1]);document.getElementById("askBtn").onclick=window.openAsk;relabel()}
