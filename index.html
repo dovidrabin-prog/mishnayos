@@ -611,6 +611,9 @@ figure.seqfig::after{display:none!important}figure.seqfig{cursor:auto!important}
 .dgrid>figure.dg.wide2 svg,.bmcharts figure.dg.wide2 svg{height:auto!important;max-height:300px!important}
 .dgrid>figure.dg svg,.bmcharts figure.dg svg{height:250px!important}
 .dgrid>figure.dg figcaption,.bmcharts figure.dg figcaption{padding-inline:50px!important}
+
+.cn{display:inline!important;min-width:0!important;height:auto!important;padding:0!important;border-radius:0!important;background:none!important;color:#c62828!important;font:800 .62em/1 Heebo,sans-serif!important;vertical-align:super!important;margin-inline-end:2px!important;direction:ltr!important}
+.fnum{background:#fff!important;color:#c62828!important;border:2px solid #c62828;font-weight:800!important;box-shadow:none!important;line-height:20px!important}
 </style>
 <style id="coverCss">
 .cover{display:none}
@@ -3683,7 +3686,7 @@ function fitDg(){requestAnimationFrame(()=>{
 addEventListener("resize",()=>{clearTimeout(window.__fd);window.__fd=setTimeout(fitDg,200)});
 window.fitDg=fitDg;window.FNC=[0,0];
 function NL(n,c,m){c=c||window.FNC[0];m=m||window.FNC[1];if(!c)return String(n);const H=x=>HEB(x).replace(/["'״׳]/g,"");return lang==="en"?c+"."+m+"."+n:H(c)+"."+H(m)+"."+n}
-function fnB(h){if(!h)return h;const n=++window.FN,hd=(window.FNH||[])[n-1];return h.replace(/^(\s*<[^>]+>)/,'$1<span class="fnum">'+NL(n)+'</span>'+(hd?'<div class="fhd">'+esc(hd)+'</div>':''))}
+function fnB(h){if(!h)return h;const n=++window.FN,hd=(window.FNH||[])[n-1];return h.replace(/^(\s*<[^>]+>)/,'$1<span class="fnum">'+n+'</span>'+(hd?'<div class="fhd">'+esc(hd)+'</div>':''))}
 function picsN(st){return '<div class="pics">'+st.pics.map(p=>fnB(drawPic(p[0],Array.isArray(p[1])?p[1][LI()]:p[1],p[2],LI()))).join("")+'</div>'}
 // ---- match every chart to the part of the mishna it explains (for the matching numbers)
 const STOPW=new Set("של את על אם או לא הוא היא כל אין אבל גם כי זה זו מן עד אף אלא הם הן יש לו לה בו בה מה אחד שני רבי אומר אומרים".split(" "));
@@ -3752,7 +3755,7 @@ function numText(c,m,text,steps){const k=mas+":"+c+":"+m,R=(window.BMNUM||{})[k]
   if(!R||!B||!text)return text;
   const W=text.split(/\s+/),ins={};let n=0;for(let i=R[0];i<=R[1];i++){n++;ins[i===0?0:B.cut[i-1]]=n}
   return W.map((w,i)=>(ins[i]?"§"+ins[i]+"§ ":"")+w).join(" ")}
-function wordsHTML(text,c,m){return wordsHTML0(text,c,m).replace(/§([\d,]+)§/g,(_,a)=>'<span class="cn">'+a.split(",").map(n=>NL(+n,c,m)).join(" · ")+'</span>')}
+function wordsHTML(text,c,m){return wordsHTML0(text,c,m).replace(/§([\d,]+)§/g,(_,a)=>'<span class="cn">'+a.split(",").join(",")+'</span>')}
 function wordsHTML0(text,c,m){
   const parts=text.split(/(\s+)/);
   return parts.map((p,i)=>{if(!/[\u05d0-\u05ea]/.test(p))return esc(p);
