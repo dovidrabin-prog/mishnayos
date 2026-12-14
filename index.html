@@ -634,6 +634,19 @@ figure.dg::after,figure.ov::after,figure.pic::after{content:"🔍";position:abso
 @media print{figure.dg::after,figure.ov::after,figure.pic::after{display:none}.pics>figure.pic{flex:none!important}figure.pic figcaption{font-size:11px!important}.dgrid>figure.dg,.bmcharts figure.dg{max-width:100%!important}}
 figure.pic figcaption{padding-inline:30px!important}
 figure.dg::after,figure.ov::after,figure.pic::after{bottom:auto!important;top:6px!important;left:auto!important;right:8px!important}
+
+body.bigch .dgrid>figure.dg,body.bigch .bmcharts figure.dg{flex:0 0 100%!important;max-width:680px!important;margin-inline:auto!important}
+@media print{body.bigch .dgrid>figure.dg,body.bigch .bmcharts figure.dg{max-width:100%!important}body:not(.bigch) .dgrid>figure.dg,body:not(.bigch) .bmcharts figure.dg{flex:0 0 calc(50% - 6px)!important;max-width:calc(50% - 6px)!important}}
+
+body.bigch .chgrid{grid-template-columns:minmax(0,1fr)!important}
+body.bigch .chgrid>figure.dg{max-width:680px!important;margin-inline:auto!important}
+.chgrid>figure.dg{display:flex!important;flex-direction:column;justify-content:center}
+@media print{body.bigch .chgrid{grid-template-columns:minmax(0,1fr)!important}body.bigch .chgrid>figure.dg{max-width:100%!important}}
+
+.fhd{padding-inline-start:36px!important}
+figure.pic figcaption{padding-inline:8px!important}
+figure.dg::after,figure.ov::after,figure.pic::after{font-size:13px!important;padding:2px 4px!important;opacity:.65!important}
+.chgrid>figure.dg figcaption{font-size:16.5px!important}
 </style>
 <style id="coverCss">
 .cover{display:none}
@@ -653,10 +666,12 @@ figure.dg::after,figure.ov::after,figure.pic::after{bottom:auto!important;top:6p
 body.covprev .cover{display:block;position:fixed;inset:0;z-index:9999;background:#fff;overflow:auto}
 body.covprev .cover .cv-frame{height:auto;min-height:100vh}
 @media print{body.prmode .cover{display:block;height:250mm;page-break-after:always;break-after:page}}
+.chgrid>figure.dg figcaption{font-size:16.5px!important}
 </style>
 <style>@media (max-width:700px){.ovscroll{overflow:visible!important}.ov svg{min-width:0!important;width:100%!important}figure.ov{position:relative;cursor:zoom-in}figure.ov::after{content:"🔍";position:absolute;top:4px;left:8px;font-size:15px;opacity:.8;background:#fff;border-radius:50%;padding:2px 4px;box-shadow:0 1px 3px rgba(0,0,0,.2)}}@media print{figure.ov::after{display:none!important}}.rd-on{background:#e4f0ff!important;border-radius:6px;box-shadow:0 0 0 3px #e4f0ff;transition:background .2s}
 .rd-w{background:#a9d0ff!important;border-radius:4px;box-shadow:0 0 0 2px #a9d0ff}
 @media print{.rd-on,.rd-w{background:none!important;box-shadow:none!important}}
+.chgrid>figure.dg figcaption{font-size:16.5px!important}
 </style>
 <script>
 /* Cover sheet for each masechta – shown as the first printed page (and in the cover preview) */
@@ -3695,15 +3710,17 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 
 window.FN=0;
-function fitDg(){requestAnimationFrame(()=>{
+function bigOn(){if(window.PRBIG!==undefined)return window.PRBIG;let v=null;try{v=localStorage.getItem("mish-bigch")}catch(e){}return v===null?!!window.CHONLY:v==="1"}
+window.bigOn=bigOn;
+function fitDg(){document.body.classList.toggle("bigch",bigOn());requestAnimationFrame(()=>{
  document.querySelectorAll("#main figure.dg svg").forEach(sv=>{if(sv.dataset.fit)return;try{const b=sv.getBBox();if(!b.width)return;const p=10;sv.setAttribute("viewBox",(b.x-p)+" "+(b.y-p)+" "+(b.width+2*p)+" "+(b.height+2*p));sv.dataset.fit=1;sv.dataset.w=b.width+2*p;sv.dataset.h=b.height+2*p}catch(e){}});
- document.querySelectorAll("#main .dgrid,#main .bmcharts").forEach(g=>{const F=[...g.querySelectorAll("figure.dg")].filter(f=>f.querySelector("svg[data-w]"));if(!F.length)return;
+ document.querySelectorAll("#main .dgrid,#main .bmcharts,#main .chgrid").forEach(g=>{const F=[...g.querySelectorAll("figure.dg")].filter(f=>f.querySelector("svg[data-w]"));if(!F.length)return;
   const ws=F.map(f=>+f.querySelector("svg").dataset.w),srt=[...ws].sort((a,b)=>a-b),med=srt[srt.length>>1];
-  const full=g.clientWidth-24,col=innerWidth<700?full:(full-12)/2-22;
+  const big=bigOn(),full=g.clientWidth-24,col=innerWidth<700?full:big?Math.min(full,620):(full-12)/2-22;
   const normal=ws.filter(w=>w<=med*1.35),mx=Math.max(...normal);let sc=Math.min(1.35,col/mx);
   F.forEach((f,k)=>{const sv=f.querySelector("svg"),w=ws[k],h=+sv.dataset.h,wide=false;f.classList.toggle("wide2",wide);
-   const sci=Math.min(1.6,col/w,(innerWidth<700?420:300)/h);let W=w*sci;sv.style.setProperty("width",W+"px","important");sv.style.setProperty("height",(W*h/w)+"px","important");sv.style.setProperty("max-height","none","important");sv.style.setProperty("margin","auto","important")});
-  if(innerWidth>=700){const rows={};F.forEach(f=>{const k=Math.round(f.offsetTop);(rows[k]=rows[k]||[]).push(f)});Object.values(rows).forEach(r=>{if(r.length<2)return;const hs=r.map(f=>parseFloat(f.querySelector("svg").style.height));const tH=Math.min(...hs);r.forEach((f,i)=>{if(hs[i]<=tH+1)return;const sv=f.querySelector("svg"),w=+sv.dataset.w,h=+sv.dataset.h,H=Math.max(tH,hs[i]*0.85);sv.style.setProperty("height",H+"px","important");sv.style.setProperty("width",(H*w/h)+"px","important")})})}
+   const sci=Math.min(big?1.1:1.6,col/w,(innerWidth<700?420:big?400:300)/h);let W=w*sci;sv.style.setProperty("width",W+"px","important");sv.style.setProperty("height",(W*h/w)+"px","important");sv.style.setProperty("max-height","none","important");sv.style.setProperty("margin","auto","important")});
+  if(innerWidth>=700&&!big){const rows={};F.forEach(f=>{const k=Math.round(f.offsetTop);(rows[k]=rows[k]||[]).push(f)});Object.values(rows).forEach(r=>{if(r.length<2)return;const hs=r.map(f=>parseFloat(f.querySelector("svg").style.height));const tH=Math.min(...hs);r.forEach((f,i)=>{if(hs[i]<=tH+1)return;const sv=f.querySelector("svg"),w=+sv.dataset.w,h=+sv.dataset.h,H=Math.max(tH,hs[i]*0.85);sv.style.setProperty("height",H+"px","important");sv.style.setProperty("width",(H*w/h)+"px","important")})})}
  })})}
 addEventListener("resize",()=>{clearTimeout(window.__fd);window.__fd=setTimeout(fitDg,200)});
 window.fitDg=fitDg;window.FNC=[0,0];
@@ -3874,7 +3891,7 @@ function render(){
    $("#bookrow").innerHTML='<a href="'+base+'-booklet.pdf" target="_blank" rel="noopener">'+BK[0]+'</a><a href="'+base+'-FOLD-print.pdf" target="_blank" rel="noopener">'+BK[1]+'</a>';}
   $("#filters").innerHTML='<span class="chip" style="border-color:#1d4e89;color:#1d4e89" data-l="0">'+t.all+'</span>'+[1,2,3,4].map(l=>'<span class="chip l'+l+(levelOn[l]?"":" off")+'" data-l="'+l+'">'+EMO[l]+" "+t.levels[l-1]+'</span>').join("");
   window.XFT_ON=(()=>{try{return localStorage.getItem("mish-xft")==="1"}catch(e){return false}})();
-  $("#view").innerHTML=(mas==="yevamos"||mas==="sukkah"?'<label class="xft"><input type="checkbox" id="xftBox"'+(XFT_ON?' checked':'')+'> '+(mas==="sukkah"?{en:"📖 Extra pictures from the Gemara",he:"📖 תמונות נוספות מן הגמרא",yi:"📖 מער בילדער פון דער גמרא"}:{en:"🌳 Expanded family tree (step by step)",he:"🌳 עץ משפחה מורחב (שלב אחר שלב)",yi:"🌳 משפחה־בוים שריט נאך שריט"})[lang]+'</label>':'')+(hasF()?'<button data-v="1" class="'+(mode==="flow"&&full&&!window.CHONLY?"on":"")+'">'+t.viewF+'</button><button data-v="0" class="'+(mode==="flow"&&!full?"on":"")+'">'+t.viewS+'</button>':'')+(TX()?'<button data-v="biur" class="'+(mode==="biur"?"on":"")+'">'+t.vBiur+'</button><button data-v="daf" class="'+(mode==="daf"?"on":"")+'">'+t.vDaf+'</button>':'')+'<button data-v="charts" class="'+(mode==="flow"&&window.CHONLY?"on":"")+'">'+({en:"📊 Charts & pictures only",he:"📊 רק תרשימים ותמונות",yi:"📊 נאר טשארטס און בילדער"})[lang]+'</button>';
+  $("#view").innerHTML=(mas==="yevamos"||mas==="sukkah"?'<label class="xft"><input type="checkbox" id="xftBox"'+(XFT_ON?' checked':'')+'> '+(mas==="sukkah"?{en:"📖 Extra pictures from the Gemara",he:"📖 תמונות נוספות מן הגמרא",yi:"📖 מער בילדער פון דער גמרא"}:{en:"🌳 Expanded family tree (step by step)",he:"🌳 עץ משפחה מורחב (שלב אחר שלב)",yi:"🌳 משפחה־בוים שריט נאך שריט"})[lang]+'</label>':'')+(hasF()?'<button data-v="1" class="'+(mode==="flow"&&full&&!window.CHONLY?"on":"")+'">'+t.viewF+'</button><button data-v="0" class="'+(mode==="flow"&&!full?"on":"")+'">'+t.viewS+'</button>':'')+(TX()?'<button data-v="biur" class="'+(mode==="biur"?"on":"")+'">'+t.vBiur+'</button><button data-v="daf" class="'+(mode==="daf"?"on":"")+'">'+t.vDaf+'</button>':'')+'<label class="xft"><input type="checkbox" id="bigBox"'+(bigOn()?' checked':'')+'> '+({en:"🔎 Full-size charts",he:"🔎 תרשימים בגודל מלא",yi:"🔎 טשארטס אין פולער גרייס"})[lang]+'</label>'+'<button data-v="charts" class="'+(mode==="flow"&&window.CHONLY?"on":"")+'">'+({en:"📊 Charts & pictures only",he:"📊 רק תרשימים ותמונות",yi:"📊 נאר טשארטס און בילדער"})[lang]+'</button>';
 
   $("#foot").textContent=t.foot;
   renderSide();
@@ -3926,7 +3943,7 @@ function openPrint(){
 function doPrint(){
  const keep={mode,full,xft:window.XFT_ON};
  // build a print-only copy of the page
- mode=PS.bm?"biur":"flow";full=true;window.XFT_ON=!!PS.xft;render();
+ mode=PS.bm?"biur":"flow";full=true;window.XFT_ON=!!PS.xft;window.PRBIG=!!(PS.ch&&!PS.mt&&!PS.fl&&!PS.bm);render();
  const B=document.body;B.classList.add("prmode");B.classList.toggle("pr-nomt",!PS.mt);B.classList.toggle("pr-nofl",!PS.fl||PS.bm&&!PS.fl);B.classList.toggle("pr-noch",!PS.ch);B.classList.toggle("pr-bw",!!PS.bw);B.classList.toggle("pr-big",!!PS.big);
  let back=document.getElementById("prback");if(back)back.remove();
  {const oc=document.getElementById("prcover");if(oc)oc.remove();if(window.coverHTML){const d=document.createElement("div");d.id="prcover";d.innerHTML=coverHTML(mas,lang);document.getElementById("main").before(d)}}
@@ -3938,7 +3955,7 @@ function doPrint(){
   document.getElementById("main").after(back);
   document.querySelectorAll("#main .dgrid,#main .pics,#main .xgrid,#main .bmcharts").forEach(x=>{if(!x.querySelector("figure"))x.remove()});
  }
- const done=()=>{window.removeEventListener("afterprint",done);B.classList.remove("prmode","pr-nomt","pr-nofl","pr-noch","pr-bw","pr-big");const bk=document.getElementById("prback");if(bk)bk.remove();const pc=document.getElementById("prcover");if(pc)pc.remove();mode=keep.mode;full=keep.full;window.XFT_ON=keep.xft;render()};
+ const done=()=>{window.removeEventListener("afterprint",done);B.classList.remove("prmode","pr-nomt","pr-nofl","pr-noch","pr-bw","pr-big");const bk=document.getElementById("prback");if(bk)bk.remove();const pc=document.getElementById("prcover");if(pc)pc.remove();mode=keep.mode;full=keep.full;window.XFT_ON=keep.xft;delete window.PRBIG;render()};
  window.addEventListener("afterprint",done);
  setTimeout(()=>window.print(),300);
 }
@@ -4044,6 +4061,7 @@ document.addEventListener("click",e=>{
   if(mb){stopSpeak();mas=mb.dataset.mas;try{localStorage.setItem("yev-mas",mas)}catch(_){}$("#q").value="";levelOn=[0,1,1,1,1];render();window.scrollTo(0,0);return}
   const f=e.target.closest("#filters .chip");
   if(f){const l=+f.dataset.l;if(l===0)levelOn=[0,1,1,1,1];else{const only=levelOn.filter(Boolean).length===4;if(only){levelOn=[0,0,0,0,0];levelOn[l]=1}else levelOn[l]=levelOn[l]?0:1;if(!levelOn.some(Boolean))levelOn=[0,1,1,1,1]}render();return}
+  if(e.target&&e.target.id==="bigBox"){try{localStorage.setItem("mish-bigch",e.target.checked?"1":"0")}catch(_){}document.querySelectorAll("#main figure.dg svg").forEach(x=>delete x.dataset.fit);fitDg();return}
   if(e.target&&e.target.id==="xftBox"){try{localStorage.setItem("mish-xft",e.target.checked?"1":"0")}catch(_){}render();return}
   const vb=e.target.closest("#view button");
   if(vb){hideTip();window.CHONLY=vb.dataset.v==="charts";if(vb.dataset.v==="daf")mode="daf";else if(vb.dataset.v==="biur")mode="biur";else if(window.CHONLY){mode="flow";full=true}else{mode="flow";full=vb.dataset.v==="1"}try{localStorage.setItem("mish-chonly",window.CHONLY?"1":"")}catch(e){}render();return}
@@ -4862,6 +4880,7 @@ function labels(){var l=cur(),T=L[l]||L.yi,sp=document.getElementById('setp');if
  var m=document.querySelector('#masbar button.on');document.getElementById('curlab').textContent=m?m.textContent:'';
  var vw=sp.querySelector('.sp-view');vw.innerHTML='';document.querySelectorAll('#view button').forEach(function(b){var x=document.createElement('button');x.type='button';x.innerHTML=b.innerHTML;x.className=b.classList.contains('on')?'on':'';x.onclick=function(){b.click();document.body.classList.remove('set-open');setTimeout(labels,80)};vw.appendChild(x)});
  var xb=document.getElementById('xftBox');if(xb&&xb.offsetParent!==null||xb&&document.querySelector('#view label')){var lb=xb.closest('label');var x2=document.createElement('label');x2.className='spx';var cb=document.createElement('input');cb.type='checkbox';cb.checked=xb.checked;cb.onchange=function(){xb.click();setTimeout(labels,80)};x2.appendChild(cb);x2.appendChild(document.createTextNode(' '+(lb?lb.textContent.trim():'🌳')));vw.appendChild(x2)}
+ var bb=document.getElementById('bigBox');if(bb){var bl=bb.closest('label');var y2=document.createElement('label');y2.className='spx';var cb2=document.createElement('input');cb2.type='checkbox';cb2.checked=bb.checked;cb2.onchange=function(){bb.click();setTimeout(labels,80)};y2.appendChild(cb2);y2.appendChild(document.createTextNode(' '+(bl?bl.textContent.trim():'🔎')));vw.appendChild(y2)}
  var tw=sp.querySelector('.sp-tools');tw.innerHTML='';
  var q=document.getElementById('q');if(q){var si=document.createElement('input');si.type='search';si.className='spq';si.placeholder=q.placeholder;si.value=q.value;si.oninput=function(){q.value=si.value;q.dispatchEvent(new Event('input',{bubbles:true}))};si.onkeydown=function(e){if(e.key==='Enter'){document.body.classList.remove('set-open');window.scrollTo({top:(document.getElementById('main')||document.body).offsetTop-60,behavior:'smooth'})}};tw.appendChild(si)}
  var bk=document.getElementById('bookrow');if(bk){var bw=document.createElement('div');bw.className='spbk';bk.querySelectorAll('a').forEach(function(a){var c=a.cloneNode(true);bw.appendChild(c)});if(bw.children.length)tw.appendChild(bw)}['printBtn','voiceBtn'].forEach(function(id){var o=document.getElementById(id);if(!o)return;var x=document.createElement('button');x.type='button';x.className='btn';x.innerHTML=o.innerHTML;x.onclick=function(){document.body.classList.remove('set-open');o.click()};tw.appendChild(x)});
