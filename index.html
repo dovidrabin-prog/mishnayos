@@ -382,6 +382,18 @@ figure.pic figcaption{font-size:10px!important;line-height:1.25!important;margin
 .ovr{display:flex;gap:8px;align-items:center;padding:3px 0;border-bottom:1px dashed #eee;direction:rtl}.ovv{font-weight:700;color:#777;min-width:30px;font-size:13px}
 .ovp{flex:1;font:700 16px "Frank Ruhl Libre",serif}.ovns{display:flex;gap:3px}.ovns b{color:#fff;border-radius:999px;min-width:22px;text-align:center;font-size:12px;padding:1px 5px}
 @media print{.ov{break-inside:avoid}.ov svg{min-width:0}}
+
+/* uniform chart layout: always the same size, 2 per row on a big screen, 1 per row on a phone */
+.dgrid,.bmcharts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;width:100%}
+.bmcharts .bmch{grid-column:1/-1}
+.dgrid figure.dg.wide{grid-column:auto!important}
+figure.dg{width:100%!important;max-width:none!important;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start}
+figure.dg svg{width:100%!important;max-width:100%!important;height:auto;max-height:340px;margin:auto 0}
+.flow>figure.dg{width:calc(50% - 5px)!important}
+.dgrid>figure.dg:last-child:nth-child(odd),.bmcharts>figure.dg:last-child:nth-child(even){grid-column:1/-1;justify-self:center;width:calc(50% - 5px)!important}
+@media(max-width:700px){.flow>figure.dg,.dgrid>figure.dg:last-child:nth-child(odd),.bmcharts>figure.dg:last-child:nth-child(even){width:100%!important}}
+@media(max-width:700px){.dgrid,.bmcharts{grid-template-columns:minmax(0,1fr)!important}}
+.xsteps figure.dg svg{max-height:200px}
 </style>
 </head>
 <body>
