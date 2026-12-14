@@ -571,6 +571,10 @@ body.set-open #scrim{display:block}
 .bmcharts>.seqfig,.dgrid>.seqfig,.chgrid>.seqfig{grid-column:1/-1}
 figure.seqfig::after{display:none!important}figure.seqfig{cursor:auto!important}
 @media (max-width:640px){.sqr{gap:3px;padding:4px}.sqc{min-width:48px;padding:2px 5px}.sqc .sqi{font-size:15px}.sqc b{font-size:11.5px}.sqres{min-width:100%;font-size:12.5px}.sqeq{display:none}}
+.sq-tk{border-color:#a3195b;color:#7a1043;background:#fdeef5}.sq-tl{border-color:#2e8b57;color:#1d5e3a;background:#e9f7ef}.sq-ty{border-color:#2f6fd0;color:#1d4a91;background:#ebf2fd}
+.sqc{position:relative}.sqtb{position:absolute;top:-8px;inset-inline-start:-8px;width:19px;height:19px;border-radius:50%;color:#fff;font:700 12px/19px sans-serif;text-align:center;box-shadow:0 0 0 2px #fff}
+.sq-tk .sqtb{background:#a3195b}.sq-tl .sqtb{background:#2e8b57}.sq-ty .sqtb{background:#2f6fd0}
+.sqleg{display:flex;gap:14px;justify-content:center;margin:4px 0 10px}.sqleg .sqc{flex-direction:row;align-items:center;gap:5px;padding:2px 10px;font-weight:700;font-size:12.5px}.sqleg .sqtb{position:static;box-shadow:none}
 .sq-d{border-color:#6b7280;color:#374151;background:#f3f4f6}.sq-n{border-color:#c59a2a;color:#6e5410;background:#fff8e6}
 .flow>figure.seqfig,.pc>figure.seqfig{width:100%!important;max-width:100%!important;justify-self:stretch}
 </style>
@@ -2091,22 +2095,27 @@ const ACT={
  K:{i:"🏠",n:["married","נישואין","חתונה"],c:"b"},
  U:{i:"🤝",n:["together","ביאה","ביאה"],c:"b"},
  X:{i:"👤",n:["","",""],c:"n"}};
+const TB={k:["Kohen","כהן","כהן","כ"],l:["Levi","לוי","לוי","ל"],y:["Yisrael","ישראל","ישראל","י"]};
+function tribe(en){const m=/\b(kohen|levi|yisrael|mamzer|mamzeres|chalal|nasin)\b/i.exec(en||"");if(!m)return null;const w=m[1].toLowerCase();return w==="kohen"?"k":w==="levi"?"l":w==="yisrael"?"y":null}
 const WHO={"1":["Chana","חנה","חנה"],"2":["Pninah","פנינה","פנינה"]};
 const e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"})[c]);
 window.seqHTML=function(q,li){
  const arr=li===0?"→":"←";
  let h='<figure class="dg seqfig"><figcaption>'+e(q.t[li])+'</figcaption>';
  if(q.note)h+='<div class="sqnote">'+e(q.note[li])+'</div>';
- h+='<div class="sq">';
+ const used={};let b='';const h0=h;h='';
  q.rows.forEach(r=>{
   h+='<div class="sqr">';
   if(r.lab)h+='<span class="sqlab">'+e(r.lab[li])+'</span>';
   r.a.forEach((code,j)=>{const obj=typeof code==="object",A=ACT[obj?code.e:code[0]],w=obj?null:code.slice(1);
    const nm=obj&&code.n?code.n[li]:A.n[li],sub=obj?(code.w?code.w[li]:""):(w&&WHO[w]?WHO[w][li]:"");
    if(j)h+='<span class="sqa">'+(r.and?'+':arr)+'</span>';
-   h+='<span class="sqc sq-'+A.c+'"><span class="sqi">'+(obj&&code.i?code.i:A.i)+'</span>'+(nm?'<b>'+e(nm)+'</b>':'')+(sub?'<i>'+e(sub)+'</i>':'')+'</span>';});
+   const tr=obj?(code.tr||tribe((code.n?code.n[0]:"")+" "+(code.w?code.w[0]:""))):null;if(tr)used[tr]=1;
+   h+='<span class="sqc sq-'+(tr?'t'+tr:A.c)+'">'+(tr?'<span class="sqtb">'+TB[tr][3]+'</span>':'')+'<span class="sqi">'+(obj&&code.i?code.i:A.i)+'</span>'+(nm?'<b>'+e(nm)+'</b>':'')+(sub?'<i>'+e(sub)+'</i>':'')+'</span>';});
   h+='<span class="sqa sqeq">=</span><span class="sqres k-'+(r.k||"need")+'">'+e(r.r[li])+'</span></div>';});
- return h+'</div></figure>';
+ b=h;h=h0;const ks=Object.keys(used);
+ if(ks.length)h+='<div class="sqleg">'+["k","l","y"].filter(k=>used[k]).map(k=>'<span class="sqc sq-t'+k+'"><span class="sqtb">'+TB[k][3]+'</span>'+e(TB[k][li])+'</span>').join('')+'</div>';
+ return h+'<div class="sq">'+b+'</div></figure>';
 };
 const R=(en,he,yi)=>[en,he,yi];
 const S={
