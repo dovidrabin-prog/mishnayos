@@ -5298,6 +5298,8 @@ const css=`#askp{position:fixed;inset:auto 16px 16px auto;width:min(420px,calc(1
 #askp .ai button{background:#1d3e7a;color:#fff;border:0;border-radius:10px;padding:0 14px;font-weight:700;cursor:pointer}
 #askp .ref{color:#1d3e7a;text-decoration:underline;cursor:pointer}#askp mark{background:#fff1a8;padding:0 1px;border-radius:3px}
 #askBtn{display:block;width:100%;margin:6px 0;padding:10px;border-radius:12px;border:2px solid #1d3e7a;background:#eef3fc;color:#1d3e7a;font:800 15px Heebo,sans-serif;cursor:pointer}
+@media (max-width:700px){#askp{inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0!important;border:0!important}#askp .ah{border-radius:0!important;padding-top:max(10px,env(safe-area-inset-top))}#askp .ai{padding-bottom:max(10px,env(safe-area-inset-bottom))}}
+#askp{z-index:100000!important;max-height:100dvh}
 @media print{#askp,#askBtn{display:none!important}}`;
 function el(h){const d=document.createElement("div");d.innerHTML=h;return d.firstElementChild}
 function ui(){if(document.getElementById("askp"))return;const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
@@ -5362,7 +5364,7 @@ function answer(q){const {res,qt}=search(q),lg=CUR().lang,t=L();const box=docume
    (bi?'<div style="font-size:13.5px;color:#4a4436;margin-top:2px">'+mark(snip(bi.replace(/^–\s*/,""),qt,i?120:260))+'</div>':'')+'</div>'});
  d.innerHTML=h;box.appendChild(d);box.scrollTop=box.scrollHeight}
 function send(){const ta=document.querySelector("#askp textarea"),q=ta.value.trim();if(!q)return;ta.value="";add("u",q);answer(q)}
-window.openAsk=function(){ui();relabel();const p=document.getElementById("askp");p.classList.add("on");if(!p.querySelector(".bub"))add("b",L().hi);setTimeout(()=>p.querySelector("textarea").focus(),50);const s=document.getElementById("setp");if(s&&innerWidth<700)s.classList.remove("on","open")};
+window.openAsk=function(){ui();relabel();const p=document.getElementById("askp");p.classList.add("on");if(!p.querySelector(".bub"))add("b",L().hi);setTimeout(()=>p.querySelector("textarea").focus(),50);document.body.classList.remove("set-open");const sc=document.getElementById("setClose");if(sc&&document.body.classList.contains("set-open"))sc.click();};
 function addBtn(){const sp=document.querySelector("#setp");if(!sp||document.getElementById("askBtn"))return;const sec=document.createElement("div");sec.className="sp-sec";sec.innerHTML='<button id="askBtn"></button>';sp.insertBefore(sec,sp.children[1]);document.getElementById("askBtn").onclick=window.openAsk;relabel()}
 const tick=()=>{addBtn();relabel()};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",tick);else tick();
