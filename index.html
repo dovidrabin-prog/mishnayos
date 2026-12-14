@@ -372,6 +372,14 @@ figure.pic figcaption{font-size:10px!important;line-height:1.25!important;margin
  body.pr-bw *{color:#000!important;border-color:#555!important;background:#fff!important}body.pr-bw svg{filter:grayscale(1)}
  body.pr-big .mtext,body.pr-big .biur .bmw{font-size:18px!important}body.pr-big .box,body.pr-big .biur .bmx{font-size:14px!important}
 }
+.ov{margin:0;width:100%;background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px}.ov figcaption{font-weight:800;color:var(--blue);text-align:center;font-size:16px;margin-bottom:4px}
+.ovscroll{overflow-x:auto}.ov svg{width:100%;min-width:640px;height:auto;display:block}
+.ovt{font:700 12px Heebo,sans-serif;text-anchor:middle}.ovn{font:800 11px Heebo,sans-serif;fill:#fff;text-anchor:middle}.ovb{font:700 11px Heebo,sans-serif;fill:#9aa1ad}
+.ovleg{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:13px;margin:6px 0}.ovleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:4px;vertical-align:-1px}
+.ovpq{border-top:2px solid var(--line);margin-top:6px;padding-top:6px}.ovh{font-weight:800;text-align:center;margin-bottom:4px}
+.ovr{display:flex;gap:8px;align-items:center;padding:3px 0;border-bottom:1px dashed #eee;direction:rtl}.ovv{font-weight:700;color:#777;min-width:30px;font-size:13px}
+.ovp{flex:1;font:700 16px "Frank Ruhl Libre",serif}.ovns{display:flex;gap:3px}.ovns b{color:#fff;border-radius:999px;min-width:22px;text-align:center;font-size:12px;padding:1px 5px}
+@media print{.ov{break-inside:avoid}.ov svg{min-width:0}}
 </style>
 </head>
 <body>
@@ -1390,7 +1398,7 @@ window.speechScript=function(d,lang,DG,LI){
    return clean(who)+". "+clean(m[2])};
  const out=[clean(d.t)+"."];
  d.s.forEach(st=>{
-   if(st.dg)return;
+   if(st.dg||st.ov)return;
    if(st.pics){const VW={k:["kosher","כשר","כשר"],p:["pasul","פסול","פסול"],ok:["allowed","מותר","מותר"],no:["not allowed","אסור","אסור"],chiyuv:["chayav","חייב","חייב"],patur:["patur","פטור","פטור"],m:["there is a machlokes","יש מחלוקת","ס׳איז א מחלוקת"],fix:["must be fixed","צריך לתקן","מען דארף פאררעכטן"],good:["it is fine","כשר","ס׳איז גוט"]};
      st.pics.forEach(p=>{const cap=Array.isArray(p[1])?p[1][LI]:p[1];if(cap)out.push(clean(cap)+(p[2]&&VW[p[2]]&&!/[–-]\s*\S+$/.test(cap)?W.so+VW[p[2]][LI]:"")+".")});return}
    if(st.grid){out.push(W.list+st.grid.map(id=>clean(DG[id].t[LI])).join(", ")+".");return}
@@ -1943,6 +1951,7 @@ function flowHTML(steps){
     if(s&&s.b)h+='<div class="branch">'+s.b.map(x=>'<div class="box">'+esc(x)+'</div>').join("")+'</div>';
     else if(s&&s.dg)h+=(window.XFT_ON&&window.expandedHTML?expandedHTML(s.dg,LI()):drawDiagram(s.dg,LI()));
     else if(s&&s.pics)h+=picsHTML(s,LI());
+    else if(s&&s.ov)h+=window.overviewHTML?overviewHTML(LI()):"";
     else if(s&&s.grid)h+=window.XFT_ON&&window.expandedHTML?'<div class="xgrid">'+s.grid.map(id=>expandedHTML(id,LI())).join("")+'</div>':'<div class="dgrid">'+s.grid.map(id=>drawDiagram(id,LI())).join("")+'</div>';
     else if(s&&s.li)h+='<div class="box list"><b>'+esc(s.h)+'</b><ol>'+s.li.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol></div>';
     else if(TAGRE.test(s))h+='<div class="tag">'+esc(s)+'</div>';
@@ -1952,7 +1961,7 @@ function flowHTML(steps){
 }
 const TAGRE=/^(Case [A-Z]|Disagreement \d|מקרה [א-ת]׳|מחלוקת [א-ת]׳|פאל [א-ת]׳|מחלוקת \d)/;
 const LI=()=>({en:0,he:1,yi:2})[lang];
-function stepsText(steps){return steps.map(s=>s.pics?s.pics.map(p=>Array.isArray(p[1])?p[1][LI()]:p[1]).join(". "):s.dg?DG[s.dg].t[LI()]:s.grid?s.grid.map(id=>DG[id].t[LI()]).join(". "):s.b?s.b.join(". "):s.li?s.h+" "+s.li.map((x,i)=>(i+1)+". "+x).join(". "):s).join(". ")}
+function stepsText(steps){return steps.map(s=>s.ov?"":s.pics?s.pics.map(p=>Array.isArray(p[1])?p[1][LI()]:p[1]).join(". "):s.dg?DG[s.dg].t[LI()]:s.grid?s.grid.map(id=>DG[id].t[LI()]).join(". "):s.b?s.b.join(". "):s.li?s.h+" "+s.li.map((x,i)=>(i+1)+". "+x).join(". "):s).join(". ")}
 function numLabel(c,m){return lang==="en"?c+":"+m:HEB(c)+":"+HEB(m)}
 
 function parseNum(q){
@@ -2394,6 +2403,58 @@ window.QB=Object.assign(window.QB||{},{
  (window.D||[]).forEach(e=>{if(e.c===1)fix(e,...all)});
  const QB=window.QB||{};for(const k in QB)if(/^yevamos:1:/.test(k))QB[k].forEach(q=>fix(q,...all));
  const BM=window.BM||{};for(const k in BM){if(/^yevamos:1:/.test(k))fix(BM[k],...all);else if(/^yevamos:2:[12]$/.test(k))fix(BM[k],...wom)}
+})();
+
+</script><script>
+// Overview for Yevamos Perek 1: all 21 arayos on one family tree (15 of mishna 1 + 6 of mishna 3),
+// numbered as in the mishna, coloured by punishment, plus the pesukim they come from.
+(function(){
+const L=(he,en,yi)=>[en,he,yi||he];
+// [id, label, x, row, number]
+const R={g2:60,g1:190,g0:330,m1:470,m2:600};
+const N=[
+ ["pm",L("הורי אמו","his mother's parents","זיין מאמעס עלטערן"),385,"g2"],["pf",L("הורי אביו","his father's parents","זיין טאטנס עלטערן"),880,"g2"],
+ ["n8",L("אם חמותו","mother-in-law's mother"),60,"g2",8],["n9",L("אם חמיו","father-in-law's mother"),190,"g2",9],
+ ["n7",L("חמותו","mother-in-law"),60,"g1",7],["hm",L("חמיו","father-in-law"),190,"g1"],["n11",L("אחות אמו","mother's sister"),330,"g1",11],
+ ["n16",L("אמו","his mother"),440,"g1",16],["av",L("אביו","his father"),640,"g1"],["n17",L("אשת אביו","father's wife"),760,"g1",17],
+ ["n18",L("אחות אביו","father's sister"),880,"g1",18],["dd",L("אחי אביו","father's brother"),980,"g1"],["n20",L("אשת אחי אביו","uncle's wife"),1080,"g1",20],
+ ["n12",L("אחות אשתו","wife's sister"),60,"g0",12],["ish",L("אשתו","his wife"),170,"g0"],["n13",L("אשת אחיו מאמו","maternal brother's wife"),270,"g0",13],
+ ["bm",L("אחיו מאמו","brother from mother"),370,"g0"],["n10",L("אחותו מאמו","sister from mother"),465,"g0",10],["ME",L("הנידון","HIM","דער נידון"),565,"g0"],
+ ["mk",L("אח שמת קודם","brother who died first"),665,"g0"],["n14",L("אשת אחיו שלא היה בעולמו","wife of a brother not alive with him"),765,"g0",14],
+ ["n19",L("אחותו מאביו","sister from father"),865,"g0",19],["ba",L("אחיו מאביו","brother from father"),965,"g0"],["n21",L("אשת אחיו מאביו","paternal brother's wife"),1065,"g0",21],
+ ["n4",L("בת אשתו","wife's daughter"),120,"m1",4],["bn",L("בן אשתו","wife's son"),230,"m1"],["n1",L("בתו","his daughter"),520,"m1",1],
+ ["bo",L("בנו","his son"),640,"m1"],["n15",L("כלתו","daughter-in-law"),760,"m1",15],
+ ["n6",L("בת בתה","wife's daughter's daughter"),120,"m2",6],["n5",L("בת בנה","wife's son's daughter"),230,"m2",5],
+ ["n2",L("בת בתו","daughter's daughter"),520,"m2",2],["n3",L("בת בנו","son's daughter"),640,"m2",3]];
+const M=[["ME","ish"],["av","n16"],["av","n17"],["hm","n7"],["dd","n20"],["bo","n15"],["bm","n13"],["mk","n14"],["ba","n21"]];
+const C=[["pm","n16"],["pm","n11"],["pf","av"],["pf","n18"],["pf","dd"],["n8","n7"],["n9","hm"],["hm+n7","ish"],["hm+n7","n12"],["av+n16","ME"],["n16","n10"],["n16","bm"],
+ ["av","mk"],["av","ba"],["av+n17","n19"],["ME","n1"],["ME","bo"],["ish","n4"],["ish","bn"],["n1","n2"],["bo","n3"],["n4","n6"],["bn","n5"]];
+const PUN=n=>n<=9?"sr":(n>=15&&n<=17)?"sk":"kr";
+const PS={sr:["#f59e0b","#fff7e6"],sk:["#dc2626","#fde8e8"],kr:["#7c3aed","#f1eafe"]};
+window.overviewHTML=function(li){
+ const P={};N.forEach(n=>P[n[0]]={x:n[2],y:R[n[3]],n});const BW=96,BH=40,W=1140,H=650;
+ const pt=k=>{if(k.includes("+")){const [a,b]=k.split("+");return{x:(P[a].x+P[b].x)/2,y:P[a].y}}return{x:P[k].x,y:P[k].y+BH/2}};
+ let s="";
+ [["g2",["Grandparents","דור שני למעלה","צוויי דורות ארויף"]],["g1",["Parents","דור ראשון למעלה","איין דור ארויף"]],["g0",["His generation","דורו","זיין דור"]],["m1",["Children","דור ראשון למטה","איין דור אראפ"]],["m2",["Grandchildren","דור שני למטה","צוויי דורות אראפ"]]].forEach(([r,t],i)=>{
+  s+='<rect x="0" y="'+(R[r]-62)+'" width="'+W+'" height="124" fill="'+(i%2?"#f6f7f9":"#fff")+'"/><text x="'+(li?W-8:8)+'" y="'+(R[r]-46)+'" class="ovb" text-anchor="'+(li?"end":"start")+'">'+t[li]+'</text>'});
+ M.forEach(([a,b])=>{const A=P[a],B=P[b];const far=Math.abs(A.x-B.x)>130;const d=far?'M'+A.x+' '+(A.y+BH/2)+' C'+A.x+' '+(A.y+BH/2+34)+' '+B.x+' '+(B.y+BH/2+34)+' '+B.x+' '+(B.y+BH/2):'M'+A.x+' '+A.y+' H'+B.x;s+='<path d="'+d+'" class="ew" fill="none"/><path d="'+d+'" class="ew2" fill="none"/>'});
+ C.forEach(([a,b])=>{const p=pt(a),q=P[b],my=q.y-BH/2-14;s+='<path d="M'+p.x+' '+p.y+' V'+my+' H'+q.x+' V'+(q.y-BH/2)+'" class="ec"/>'});
+ N.forEach(([id,lab,x,r,num])=>{const y=R[r],me=id==="ME";const c=num?PS[PUN(num)]:null;
+  s+='<g><rect x="'+(x-BW/2)+'" y="'+(y-BH/2)+'" width="'+BW+'" height="'+BH+'" rx="8" fill="'+(me?"#1f2937":c?c[1]:"#fff")+'" stroke="'+(me?"#111":c?c[0]:"#9aa1ad")+'" stroke-width="'+(num?2.5:1.5)+'"/>'+
+   '<text x="'+x+'" y="'+(y+4)+'" class="ovt" fill="'+(me?"#fff":"#1f2433")+'" '+(lab[li].length>13?'textLength="'+(BW-10)+'" lengthAdjust="spacingAndGlyphs"':'')+'>'+lab[li]+'</text>'+
+   (num?'<circle cx="'+(x+BW/2-2)+'" cy="'+(y-BH/2)+'" r="11" fill="'+c[0]+'"/><text x="'+(x+BW/2-2)+'" y="'+(y-BH/2+4)+'" class="ovn">'+num+'</text>':'')+'</g>'});
+ const leg=[["sr",["1–9: burning (with warning) / kares (without)","1–9: בהתראה – שריפה, בלא התראה – כרת","1–9: מיט התראה – שריפה, אן התראה – כרת"]],["sk",["15–17: stoning (with warning) / kares","15–17: בהתראה – סקילה, בלא התראה – כרת","15–17: מיט התראה – סקילה, אן התראה – כרת"]],["kr",["The rest: kares","שאר עריות – בכרת","די איבעריגע – כרת"]]];
+ let lg='<div class="ovleg">'+leg.map(([k,t])=>'<span><i style="background:'+PS[k][0]+'"></i>'+t[li]+'</span>').join("")+'</div>';
+ const PQ=[["ז׳","ערות אביך וערות אמך לא תגלה",[16]],["ח׳","ערות אשת אביך לא תגלה",[17]],["ט׳","ערות אחותך בת אביך או בת אמך… לא תגלה ערותן",[10,19]],
+  ["י׳","ערות בת בנך או בת בתך לא תגלה ערותן",[1,2,3]],["י״ב","ערות אחות אביך לא תגלה",[18]],["י״ג","ערות אחות אמך לא תגלה",[11]],["י״ד","ערות אחי אביך לא תגלה",[20]],
+  ["ט״ו","ערות כלתך לא תגלה",[15]],["ט״ז","ערות אשת אחיך לא תגלה",[13,14,21]],["י״ז","ערות אשה ובתה לא תגלה, את בת בנה ואת בת בתה לא תקח",[4,5,6,7,8,9]],["י״ח","ואשה אל אחתה לא תקח לצרר",[12]]];
+ const ttl=[["All 21 arayos – 15 in mishna 1, 6 in mishna 3","כל כ״א העריות – ט״ו במשנה א׳, ו׳ במשנה ג׳","אלע 21 עריות – 15 אין משנה א׳, 6 אין משנה ג׳"],["Where each one comes from in the Torah (Vayikra 18)","מקור כל ערוה בתורה (ויקרא י״ח)","פון וואו יעדע ערוה קומט אין דער תורה (ויקרא י״ח)"]];
+ const pq='<div class="ovpq"><div class="ovh">'+ttl[1][li]+'</div>'+PQ.map(([v,t,ns])=>'<div class="ovr"><span class="ovv">'+v+'</span><span class="ovp">'+t+'</span><span class="ovns">'+ns.map(n=>'<b style="background:'+PS[PUN(n)][0]+'">'+n+'</b>').join("")+'</span></div>').join("")+'</div>';
+ return '<figure class="ov"><figcaption>'+ttl[0][li]+'</figcaption><div class="ovscroll"><svg viewBox="0 0 '+W+' '+H+'" role="img" style="direction:ltr">'+s+'</svg></div>'+lg+pq+'</figure>';
+};
+// show it as the first thing in mishna 1:1 and 1:3
+const add=(c,m)=>{const f=(window.F||[]).find(x=>x.c===c&&x.m===m);if(f)["en","he","yi"].forEach(l=>{if(f[l]&&!f[l].s.some(s=>s&&s.ov))f[l].s.splice(1,0,{ov:1})})};
+add(1,1);add(1,3);
 })();
 
 </script>
