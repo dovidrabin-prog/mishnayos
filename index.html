@@ -1417,6 +1417,85 @@ he:{t:"החכם שאסר והדיין",s:[{b:["החכם שאסר את האשה �
 yi:{t:"ווער מעג זי חתונה האבן – און ווער נישט",s:[{b:["א חכם וואס האט זי אסור געמאכט אויף איר מאן מיט א נדר → טאר נישט","א דיין ביי איר מיאון אדער חליצה → מעג – ער איז געווען איינער פון דריי"]},"אלע פון ב:ט–ב:י: אויב זייערע ווייבער זענען שפעטער געשטארבן → מעגן זיי זי חתונה האבן","אויב זי האט חתונה געהאט מיט אן אנדערן און איז געווארן אן אלמנה אדער געגט → מעגן זיי","און אלע זענען מותר צו זייערע זין אדער ברידער","רעזולטאט: דער חשד איז נאר אויף יענעם מענטש אליין"]}}
 ]);
 
+</script><script>
+// Yevamos Perek 3 – full flowcharts with family trees (names: Reuven, Shimon, Levi, Yehuda; sisters Rochel & Leah; Dina = unrelated wife)
+Object.assign(LB,{
+s_chal2:["→ chalitza, not yibum","→ חולצת ולא מתייבמת","→ חליצה, נישט יבום"],
+s_ervaL:["ervah to Levi ✗","ערוה ללוי ✗","ערוה פאר לוי ✗"],
+s_ervaY:["ervah to Yehuda ✗","ערוה ליהודה ✗","ערוה פאר יהודה ✗"],
+s_toL:["→ yibum with Levi ✓","→ מתייבמת ללוי ✓","→ יבום מיט לוי ✓"],
+s_toY:["→ yibum with Yehuda ✓","→ מתייבמת ליהודה ✓","→ יבום מיט יהודה ✓"],
+s_both:["forbidden to both sisters","אסור בשתיהן","אסור צו ביידע שוועסטער"],
+s_alive2:["alive","חי","לעבט"],
+s_woman:["a woman","אשה","א פרוי"],n_daughter:["her daughter","בתה","איר טאכטער"],
+s_maamarL:["Levi made a ma'amar","לוי עשה בה מאמר","לוי האט געמאכט א מאמר"],
+s_ymaamar:["made a ma'amar, single","עשה מאמר","האט געמאכט א מאמר"],
+s_yibumdied:["did yibum, then died z”l","ייבם, ואחר כך מת ז״ל","געטון יבום, דערנאך ז״ל"],
+s_freeWS:["✓ exempt – his wife's sister","✓ פטורה – אחות אשתו","✓ פטור – זיין ווייבס שוועסטער"],
+s_freeTz:["✓ exempt – her tzara","✓ פטורה – צרתה","✓ פטור – איר צרה"],
+s_gone:["z”l (died)","ז״ל (מתה)","ז״ל (געשטארבן)"],
+s_forever2:["✗ forbidden to Shimon forever","✗ אסורה לשמעון עולמית","✗ אסור פאר שמעון אויף אייביג"],
+s_divR:["divorced by Reuven","גרושת ראובן","געגט פון ראובן"],
+s_yibumR:["Reuven did yibum, then died","ראובן ייבם, ומת","ראובן האט מייבם געווען, ז״ל"],
+s_dinaok:["✓ yibum with Shimon","✓ מתייבמת לשמעון","✓ יבום מיט שמעון"],
+s_kid:["kiddushin","קידושין","קידושין"],
+s_mistake:["swapped by mistake!","הוחלפה בטעות!","פארביטן בטעות!"]
+});
+Object.assign(DG,{
+p3_1:{t:["Two sisters fall to the same brothers","שתי אחיות נופלות לפני האחים","צוויי שוועסטער פאלן צו די זעלבע ברידער"],n:[["F","n_father",1.5,0,"other"],["R","n_reuven+s_died",0,1,"met"],["S","n_shimon+s_died",1,1,"met"],["L","n_levi+s_alive2",2,1,"yavam"],["Y","n_yehuda+s_alive2",3,1,"yavam"],["A","n_rochel+s_chal2",0,2.2,"widow"],["B","n_leah+s_chal2",1.1,2.2,"widow"]],e:[["F","R","c"],["F","S","c"],["F","L","c"],["F","Y","c"],["R","A","wx"],["S","B","wx"]]},
+p3_2:{t:["Rochel is an ervah to Levi","רחל ערוה ללוי","רחל איז א ערוה פאר לוי"],n:[["F","n_father",1.5,0,"other"],["R","n_reuven+s_died",0,1,"met"],["S","n_shimon+s_died",1,1,"met"],["L","n_levi+s_alive2",2,1,"yavam"],["Y","n_yehuda+s_both",3,1,"yavam"],["A","n_rochel+s_ervaL",0,2.2,"erva"],["B","n_leah+s_toL",1.1,2.2,"tzyes"]],e:[["F","R","c"],["F","S","c"],["F","L","c"],["F","Y","c"],["R","A","wx"],["S","B","wx"]]},
+p3_3:{t:["Each sister is an ervah to a different brother","כל אחות ערוה לאח אחר","יעדע שוועסטער איז א ערוה פאר אן אנדער ברודער"],n:[["F","n_father",1.5,0,"other"],["R","n_reuven+s_died",0,1,"met"],["S","n_shimon+s_died",1,1,"met"],["L","n_levi+s_alive2",2,1,"yavam"],["Y","n_yehuda+s_alive2",3,1,"yavam"],["A","n_rochel+s_toY",0,2.2,"tzyes"],["B","n_leah+s_toL",1.1,2.2,"tzyes"]],e:[["F","R","c"],["F","S","c"],["F","L","c"],["F","Y","c"],["R","A","wx"],["S","B","wx"]]},
+p3_4:{t:["A woman and her daughter","אשה ובתה","א פרוי און איר טאכטער"],n:[["F","n_father",1,0,"other"],["R","n_reuven+s_died",0,1,"met"],["S","n_shimon+s_died",1,1,"met"],["L","n_levi+s_alive2",2,1,"yavam"],["A","s_woman+s_chal2",0,2.2,"widow"],["B","n_daughter+s_chal2",0.6,3.2,"widow"]],e:[["F","R","c"],["F","S","c"],["F","L","c"],["R","A","wx"],["S","B","wx"],["A","B","c"]]},
+p3_5:{t:["“Woe to him for his wife”","״אוי לו על אשתו״","״וויי איז אים פאר זיין ווייב״"],n:[["F","n_father",1,0,"other"],["R","n_reuven+s_died",0,1,"met"],["S","n_shimon+s_died2",1,1,"met"],["L","n_levi+s_ymaamar",2,1,"yavam"],["A","n_rochel+s_maamarL",0,2.2,"widow"],["B","n_leah+s_sisterB",1.1,2.2,"widow"]],e:[["F","R","c"],["F","S","c"],["F","L","c"],["R","A","wx"],["S","B","wx"],["L","A","wq"]]},
+p3_6:{t:["Levi did yibum with Rochel, then died","לוי ייבם את רחל, ומת","לוי האט מייבם געווען רחל, און איז געשטארבן"],n:[["F","n_father",1,0,"other"],["R","n_reuven+s_died",0,1,"met"],["S","n_shimon+s_alive",1,1,"yavam"],["L","n_levi+s_yibumdied",2,1,"met"],["A","n_rochel+s_freeWS",0,2.3,"widow"],["B","n_leah+s_hiswife",1.1,2.3,"path"],["D","n_dina+s_freeTz",2.4,2.3,"tzok"]],e:[["F","R","c"],["F","S","c"],["F","L","c"],["R","A","wx"],["L","A","w"],["S","B","w"],["L","D","w"]]},
+p3_7:{t:["Forbidden for one moment – forbidden forever","נאסרה שעה אחת – נאסרה עולמית","אסור פאר איין מינוט – אסור אויף אייביג"],n:[["F","n_father",1,0,"other"],["R","n_reuven+s_died",0,1,"met"],["S","n_shimon+s_alive",1,1,"yavam"],["L","n_levi+s_yibumdied",2,1,"met"],["A","n_rochel+s_forever2",0,2.3,"erva"],["B","n_leah+s_gone",1.1,2.3,"gone"],["D","n_dina",2.4,2.3,"tzara"]],e:[["F","R","c"],["F","S","c"],["F","L","c"],["R","A","wx"],["L","A","w"],["S","B","wx"],["L","D","w"]]},
+p3_7b:{t:["Rochel was divorced first – Dina is allowed","רחל נתגרשה קודם – דינה מותרת","רחל איז פריער געגט געווארן – דינה איז מותר"],n:[["F","n_father",1,0,"other"],["R","n_reuven+s_yibumR",0,1,"met"],["S","n_shimon+s_alive",1,1,"yavam"],["L","n_levi+s_died",2,1,"met"],["A","n_rochel+s_divR",0,2.3,"gone"],["B","n_leah+s_hiswife",1.1,2.3,"path"],["D","n_dina+s_dinaok",2.3,2.3,"tzyes"]],e:[["F","R","c"],["F","S","c"],["F","L","c"],["R","A","wx"],["S","B","w"],["L","D","wx"],["R","D","w"]]},
+p3_9:{t:["A ma'amar ties her to two yavamin","מאמר – זיקת שני יבמים","א מאמר – צוגעבונדן צו צוויי יבמין"],n:[["F","n_father",1,0,"other"],["R","n_reuven+s_died",0,1,"met"],["S","n_shimon+s_maamar",1,1,"met"],["L","n_levi+s_alive",2,1,"yavam"],["W","n_widow+s_chal2",0.3,2.3,"widow"],["T","n_otherwife+s_chal2",1.4,2.3,"tzhalf"]],e:[["F","R","c"],["F","S","c"],["F","L","c"],["R","W","wx"],["S","W","wq"],["S","T","w"]]},
+p3_10:{t:["Swapped at the chuppah","החליפו בשעת כניסתן לחופה","פארביטן ביי דער חופה"],n:[["R","n_reuven+s_kid",0,0,"other"],["Z","n_zevulun+s_kid",2,0,"other"],["A","n_rochel+s_mistake",0,1.4,"erva"],["B","n_leah+s_mistake",2,1.4,"erva"]],e:[["R","A","wx"],["Z","B","wx"],["R","B","w!"],["Z","A","w!"]]}
+});
+window.F=(window.F||[]).concat([
+{c:3,m:1,
+yi:{t:"פיר ברידער, צוויי שוועסטער",s:["ראובן און שמעון האבן חתונה געהאט מיט צוויי שוועסטער, רחל און לאה",{dg:"p3_1"},"ראובן און שמעון זענען געשטארבן → ביידע שוועסטער פאלן צו לוי און יהודה","יעדע שוועסטער איז די שוועסטער פון דער אנדערער יבמה (״אחות זקוקתו״)","רעזולטאט: חליצה, נישט יבום",{b:["אויב זיי האבן שוין חתונה געהאט – מוזן זיי געבן א גט","רבי אליעזר: בית שמאי – זיי מעגן בלייבן; בית הלל – א גט"]}]},
+he:{t:"ארבעה אחים ושתי אחיות",s:["ראובן ושמעון נשואים לשתי אחיות, רחל ולאה",{dg:"p3_1"},"מתו ראובן ושמעון → שתי האחיות נופלות ללוי וליהודה","כל אחת היא אחות זקוקתו","תוצאה: חולצות ולא מתייבמות",{b:["קדמו וכנסו – יוציאו","רבי אליעזר: בית שמאי – יקיימו; בית הלל – יוציאו"]}]},
+en:{t:"Four brothers, two sisters",s:["Reuven and Shimon married two sisters, Rochel and Leah",{dg:"p3_1"},"Reuven and Shimon died → both sisters fall to Levi and Yehuda","Each sister is the sister of the other yevama","Result: chalitza, not yibum",{b:["If they already married them – they must divorce","Rabbi Eliezer: Beis Shammai – they may stay; Beis Hillel – divorce"]}]}},
+{c:3,m:2,
+yi:{t:"איין שוועסטער איז א ערוה פאר איין ברודער",s:["רחל איז א ערוה פאר לוי (למשל זיין שוויגער)",{dg:"p3_2"},"לוי: רחל איז אסור – אבער ער מעג מייבם זיין לאה (רחל איז נישט צוגעבונדן צו אים)","יהודה: ביידע זענען צוגעבונדן צו אים, און זיי זענען שוועסטער → אסור צו ביידע","אבער אויב עס איז נאר אן איסור מצוה אדער איסור קדושה → חליצה, נישט יבום"]},
+he:{t:"אחת מהן ערוה לאחד",s:["רחל ערוה ללוי (כגון חמותו)",{dg:"p3_2"},"לוי: אסור ברחל ומותר באחותה לאה","יהודה: אסור בשתיהן","איסור מצוה או איסור קדושה → חולצות ולא מתייבמות"]},
+en:{t:"One sister is an ervah to one brother",s:["Rochel is an ervah to Levi (say, his mother-in-law)",{dg:"p3_2"},"Levi: forbidden to Rochel – but may do yibum with Leah","Yehuda: both are bound to him, and they're sisters → forbidden to both","If it's only an issur mitzva or issur kedusha → chalitza, not yibum"]}},
+{c:3,m:3,
+yi:{t:"יעדע שוועסטער פאר אן אנדער ברודער",s:["רחל איז א ערוה פאר לוי, און לאה איז א ערוה פאר יהודה",{dg:"p3_3"},"יהודה מעג מייבם זיין רחל, און לוי מעג מייבם זיין לאה","דאס איז ״אחותה כשהיא יבמתה״ – חליצה אדער יבום"]},
+he:{t:"האסורה לזה מותרת לזה",s:["רחל ערוה ללוי, ולאה ערוה ליהודה",{dg:"p3_3"},"רחל מותרת ליהודה, ולאה מותרת ללוי","זו היא שאמרו: אחותה כשהיא יבמתה – חולצת או מתייבמת"]},
+en:{t:"Each sister to a different brother",s:["Rochel is an ervah to Levi, and Leah is an ervah to Yehuda",{dg:"p3_3"},"Yehuda may do yibum with Rochel, and Levi with Leah","This is “her sister when she is his yevama” – chalitza or yibum"]}},
+{c:3,m:4,
+yi:{t:"א פרוי און איר טאכטער",s:["דריי ברידער: ראובן און שמעון האבן חתונה געהאט מיט צוויי שוועסטער, אדער מיט א פרוי און איר טאכטער (אדער אייניקל)",{dg:"p3_4"},"ביידע זענען געשטארבן → ביידע פאלן צו לוי","רעזולטאט: חליצה, נישט יבום",{b:["חכמים: חליצה","רבי שמעון: אינגאנצן פטור"]},"אויב איינע איז א ערוה פאר לוי → ער מעג מייבם זיין די אנדערע"]},
+he:{t:"אשה ובתה",s:["שלושה אחים: שניים נשואים לשתי אחיות, או לאשה ובתה, או לאשה ובת בתה או בת בנה",{dg:"p3_4"},"מתו → שתיהן נופלות ללוי","תוצאה: חולצות ולא מתייבמות",{b:["חכמים: חולצות","רבי שמעון: פוטר"]},"היתה אחת מהן ערוה לו → אסור בה ומותר בשנייה"]},
+en:{t:"A woman and her daughter",s:["Three brothers: two married two sisters, or a woman and her daughter (or granddaughter)",{dg:"p3_4"},"They died → both fall to Levi","Result: chalitza, not yibum",{b:["Chachamim: chalitza","Rabbi Shimon: completely exempt"]},"If one is an ervah to Levi → he may do yibum with the other"]}},
+{c:3,m:5,
+yi:{t:"״וויי איז אים פאר זיין ווייב״",s:["ראובן איז געשטארבן, און לוי האט געמאכט א מאמר מיט רחל",{dg:"p3_5"},"דערנאך איז שמעון געשטארבן → לאה (רחלס שוועסטער) פאלט אויך צו לוי",{b:["בית שמאי: רחל בלייבט מיט אים, לאה גייט אוועק","בית הלל: רחל – גט און חליצה; לאה – חליצה"]},"״אוי לו על אשתו ואוי לו על אשת אחיו!״"]},
+he:{t:"אוי לו על אשתו",s:["מת ראובן, ולוי עשה מאמר ברחל",{dg:"p3_5"},"אחר כך מת שמעון → גם לאה (אחותה) נופלת ללוי",{b:["בית שמאי: אשתו עמו, והלה תצא משום אחות אשה","בית הלל: מוציא את אשתו בגט ובחליצה, ואשת אחיו בחליצה"]},"״אוי לו על אשתו ואוי לו על אשת אחיו!״"]},
+en:{t:"“Woe to him for his wife”",s:["Reuven died, and Levi made a ma'amar with Rochel",{dg:"p3_5"},"Then Shimon died → Leah (Rochel's sister) also falls to Levi",{b:["Beis Shammai: Rochel stays with him, Leah leaves","Beis Hillel: Rochel – a get and chalitza; Leah – chalitza"]},"“Woe to him for his wife, and woe to him for his brother's wife!”"]}},
+{c:3,m:6,
+yi:{t:"די ווייבס שוועסטער און איר צרה",s:["ראובן און שמעון – מיט רחל און לאה; לוי – מיט דינה",{dg:"p3_6"},"ראובן איז געשטארבן, לוי האט מייבם געווען רחל, און לוי איז געשטארבן","רחל איז שמעונ׳ס ווייבס שוועסטער → פטור","דינה איז רחלס צרה → אויך פטור","נאר א מאמר (נישט קיין יבום) → דינה טוט חליצה, נישט יבום"]},
+he:{t:"אחות אשה וצרתה",s:["ראובן ושמעון – רחל ולאה; לוי – דינה",{dg:"p3_6"},"מת ראובן, ייבם לוי את רחל, ומת לוי","רחל: אחות אשתו של שמעון → פטורה","דינה: צרתה → פטורה","עשה רק מאמר → דינה חולצת ולא מתייבמת"]},
+en:{t:"His wife's sister and her tzara",s:["Reuven and Shimon – with Rochel and Leah; Levi – with Dina",{dg:"p3_6"},"Reuven died, Levi did yibum with Rochel, and Levi died","Rochel is Shimon's wife's sister → exempt","Dina is her tzara → also exempt","Only a ma'amar (no yibum) → Dina does chalitza, not yibum"]}},
+{c:3,m:7,
+yi:{t:"אסור פאר איין מינוט – אסור אויף אייביג",s:["ראובן איז געשטארבן, לוי האט מייבם געווען רחל, דערנאך איז לאה (שמעונ׳ס ווייב) געשטארבן, און דערנאך לוי",{dg:"p3_7"},"ווען ראובן איז געשטארבן, איז רחל געווען שמעונ׳ס ווייבס שוועסטער – אסור פאר אים","דעריבער: רחל איז אסור פאר שמעון אויף אייביג, אפילו לאה איז שוין נישטא","אבער: אויב ראובן האט פריער געגעבן רחל א גט, און דערנאך מייבם געווען דינה –",{dg:"p3_7b"},"– איז דינה נישט קיין צרה פון א ערוה → זי מעג מייבם ווערן מיט שמעון"]},
+he:{t:"הואיל ונאסרה שעה אחת",s:["מת ראובן, ייבם לוי את רחל, מתה לאה (אשת שמעון), ואחר כך מת לוי",{dg:"p3_7"},"כשמת ראובן הייתה רחל אחות אשתו של שמעון – אסורה לו","לכן: אסורה עליו עולמית, הואיל ונאסרה עליו שעה אחת","אבל: גירש ראובן את רחל, ואחר כך ייבם את דינה ומת –",{dg:"p3_7b"},"– דינה אינה צרת ערוה → מתייבמת לשמעון"]},
+en:{t:"Forbidden for a moment – forbidden forever",s:["Reuven died, Levi did yibum with Rochel, then Leah (Shimon's wife) died, then Levi died",{dg:"p3_7"},"When Reuven died, Rochel was Shimon's wife's sister – forbidden to him","So: Rochel is forbidden to Shimon forever, even though Leah is gone","But: if Reuven first divorced Rochel, then did yibum with Dina and died –",{dg:"p3_7b"},"– Dina isn't the tzara of an ervah → she may do yibum with Shimon"]}},
+{c:3,m:8,
+yi:{t:"ספק קידושין, ספק גירושין",s:["אויב די קידושין אדער דער גט פון דער ערוה זענען געווען א ספק → די צרות טוען חליצה, נישט יבום",{h:"ספק קידושין:",li:["ער האט צוגעווארפן קידושין – מ׳ווייסט נישט צי נעענטער צו אים אדער צו איר"]},{h:"ספק גירושין:",li:["א גט מיט זיין האנטשריפט, אן עדים","מיט עדים, אן א דאטום","מיט א דאטום, נאר איין עד"]}]},
+he:{t:"ספק קידושין, ספק גירושין",s:["כל שהיו בהן קידושין או גירושין בספק → הצרות חולצות ולא מתייבמות",{h:"ספק קידושין:",li:["זרק לה קידושין – ספק קרוב לו ספק קרוב לה"]},{h:"ספק גירושין:",li:["כתב בכתב ידו ואין עליו עדים","יש עליו עדים ואין בו זמן","יש בו זמן ואין בו אלא עד אחד"]}]},
+en:{t:"Doubtful kiddushin, doubtful divorce",s:["If the ervah's kiddushin or divorce was doubtful → the tzaros do chalitza, not yibum",{h:"Doubtful kiddushin:",li:["He threw the kiddushin – unclear whether it landed closer to him or to her"]},{h:"Doubtful divorce:",li:["A get in his handwriting with no witnesses","Witnesses but no date","A date but only one witness"]}]}},
+{c:3,m:9,
+yi:{t:"א מאמר – צוגעבונדן צו צוויי",s:["דריי ברידער מיט דריי פרעמדע ווייבער. ראובן איז געשטארבן, שמעון האט געמאכט א מאמר מיט זיין אלמנה, און שמעון איז געשטארבן",{dg:"p3_9"},"די אלמנה איז יעצט צוגעבונדן צו צוויי (ראובן און שמעון)","״יבמה יבא עליה״ – נאר א פרוי וואס איז צוגעבונדן צו איין יבם",{b:["חכמים: ביידע טוען חליצה, נישט יבום","רבי שמעון: לוי מעג מייבם זיין איינע און טון חליצה מיט דער אנדערער"]},"צוויי ברידער מיט צוויי שוועסטער: איינער איז געשטארבן, דערנאך די ווייב פונעם צווייטן → די אלמנה איז אים אסור אויף אייביג"]},
+he:{t:"זיקת שני יבמים",s:["שלושה אחים נשואים לשלוש נשים נכריות. מת ראובן, ושמעון עשה מאמר באלמנתו, ומת",{dg:"p3_9"},"עליה זיקת שני יבמים","״יבמה יבא עליה״ – שעליה זיקת יבם אחד",{b:["חכמים: חולצות ולא מתייבמות","רבי שמעון: מייבם לאיזו שירצה וחולץ לשנייה"]},"שני אחים נשואים לשתי אחיות: מת אחד ואחר כך מתה אשת השני → אסורה עליו עולמית"]},
+en:{t:"A ma'amar ties her to two",s:["Three brothers with three unrelated wives. Reuven died, Shimon made a ma'amar with his widow, and Shimon died",{dg:"p3_9"},"The widow is now tied to two (Reuven and Shimon)","“Her yavam shall come to her” – only a woman tied to one yavam",{b:["Chachamim: both do chalitza, not yibum","Rabbi Shimon: Levi may do yibum with one and chalitza with the other"]},"Two brothers with two sisters: one died, then the other's wife died → the widow is forbidden to him forever"]}},
+{c:3,m:10,
+yi:{t:"פארביטן ביי דער חופה",s:["צוויי מענער האבן מקדש געווען צוויי פרויען, און ביי דער חופה האבן זיי זיך בטעות פארביטן",{dg:"p3_10"},"חייב פאר אשת איש",{h:"און נאך:",li:["אויב זיי זענען ברידער – אשת אח","אויב זיי זענען שוועסטער – אשה אל אחותה","אויב נדה – נדה"]},"מ׳שיידט זיי אפ דריי חדשים – צו וויסן ווער איז דער טאטע","קליינע וואס קענען נישט האבן קינדער → גלייך צוריק","טעכטער פון כהנים → טארן מער נישט עסן תרומה"]},
+he:{t:"החליפו בשעת החופה",s:["שניים שקידשו שתי נשים, ובשעת כניסתן לחופה החליפו",{dg:"p3_10"},"חייבים משום אשת איש",{h:"ועוד:",li:["היו אחים – משום אשת אח","היו אחיות – משום אשה אל אחותה","היו נדות – משום נדה"]},"מפרישין אותן שלושה חדשים – שמא מעוברות","קטנות שאינן ראויות לילד → מחזירין מיד","היו כהנות → נפסלו מן התרומה"]},
+en:{t:"Swapped at the chuppah",s:["Two men made kiddushin with two women, and at the chuppah they were swapped by mistake",{dg:"p3_10"},"Liable for eishes ish",{h:"And also:",li:["If the men are brothers – a brother's wife","If the women are sisters – a woman with her sister","If niddah – niddah"]},"They are kept apart three months – to know who the father is","Too young to have children → returned right away","Kohanim's daughters → may no longer eat teruma"]}}
+]);
+
 </script>
 <script>
 // Turns a mishna's flowchart into a spoken explanation (no symbols, colons or labels)
