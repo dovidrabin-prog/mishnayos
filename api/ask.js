@@ -44,8 +44,6 @@ module.exports = async (req, res) => {
   const mas = String(body.mas || "yevamos");
   const hist = Array.isArray(body.history) ? body.history.slice(-6) : [];
   if (!q) { res.statusCode = 400; return res.end(JSON.stringify({ error: "empty" })); }
-  const key = process.env.AI_GATEWAY_API_KEY || req.headers["x-vercel-oidc-token"] || process.env.VERCEL_OIDC_TOKEN;
-  if (!key) { res.statusCode = 500; return res.end(JSON.stringify({ error: "not configured" })); }
   const ctx = retrieve(q + " " + hist.filter(h => h.role === "user").map(h => h.content).join(" "), mas);
   const NM = { yevamos: "יבמות", sukkah: "סוכה", eruvin: "עירובין", shabbos: "שבת" };
   const src = ctx.map(x => {
@@ -63,17 +61,22 @@ ${src || "(no matching mishnayos found)"}`;
   const messages = [{ role: "system", content: sys }];
   for (const h of hist) if ((h.role === "user" || h.role === "assistant") && typeof h.content === "string") messages.push({ role: h.role, content: h.content.slice(0, 2000) });
   messages.push({ role: "user", content: q });
-  try {
-    const r = await fetch("https://ai-gateway.vercel.sh/v1/chat/completions", {
-      method: "POST",
-      headers: { "Authorization": "Bearer " + key, "Content-Type": "application/json" },
-      body: JSON.stringify({ model: "anthropic/claude-sonnet-5.5", messages, max_tokens: 900, temperature: 0.2 })
-    });
-    const j = await r.json();
-    if (!r.ok) { res.statusCode = 502; return res.end(JSON.stringify({ error: (j.error && j.error.message) || "gateway error" })); }
-    const a = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content || "";
-    res.end(JSON.stringify({ answer: a, refs: ctx.slice(0, 5).map(x => x.k) }));
-  } catch (e) {
-    res.statusCode = 500; res.end(JSON.stringify({ error: String(e.message || e) }));
+  const matches = ctx.slice(0, 5).map(x => ({ k: x.k, t: x.t.slice(0, 160), b: (lang === "en" ? x.en : lang === "yi" ? x.yi : x.he).slice(0, 260) }));
+  const providers = [];
+  if (process.env.GEMINI_API_KEY) providers.push({ url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: process.env.GEMINI_API_KEY, model: process.env.GEMINI_MODEL || "gemini-2.5-flash" });
+  if (process.env.OPENROUTER_API_KEY) providers.push({ url: "https://openrouter.ai/api/v1/chat/completions", key: process.env.OPENROUTER_API_KEY, model: process.env.OPENROUTER_MODEL || "google/gemini-2.5-flash" });
+  const gw = process.env.AI_GATEWAY_API_KEY || req.headers["x-vercel-oidc-token"] || process.env.VERCEL_OIDC_TOKEN;
+  if (gw) providers.push({ url: "https://ai-gateway.vercel.sh/v1/chat/completions", key: gw, model: "anthropic/claude-sonnet-5.5" });
+  let lastErr = "no provider";
+  for (const p of providers) {
+    try {
+      const r = await fetch(p.url, { method: "POST", headers: { "Authorization": "Bearer " + p.key, "Content-Type": "application/json" }, body: JSON.stringify({ model: p.model, messages, max_tokens: 900, temperature: 0.2 }) });
+      const j = await r.json();
+      const a = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+      if (r.ok && a) return res.end(JSON.stringify({ answer: a, refs: ctx.slice(0, 5).map(x => x.k), via: p.model }));
+      lastErr = (j && j.error && (j.error.message || j.error)) || ("status " + r.status);
+    } catch (e) { lastErr = String(e.message || e); }
   }
+  // no AI available – still help: show the mishnayos that talk about it
+  res.end(JSON.stringify({ answer: null, matches, note: String(lastErr).slice(0, 200) }));
 };
