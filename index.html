@@ -575,6 +575,10 @@ figure.seqfig::after{display:none!important}figure.seqfig{cursor:auto!important}
 .sqc{position:relative}.sqtb{position:absolute;top:-8px;inset-inline-start:-8px;width:19px;height:19px;border-radius:50%;color:#fff;font:700 12px/19px sans-serif;text-align:center;box-shadow:0 0 0 2px #fff}
 .sq-tk .sqtb{background:#a3195b}.sq-tl .sqtb{background:#2e8b57}.sq-ty .sqtb{background:#2f6fd0}
 .sqleg{display:flex;gap:14px;justify-content:center;margin:4px 0 10px}.sqleg .sqc{flex-direction:row;align-items:center;gap:5px;padding:2px 10px;font-weight:700;font-size:12.5px}.sqleg .sqtb{position:static;box-shadow:none}
+.sqc.sqdead{background:#eceef1!important;border-color:#9ca3af!important;color:#6b7280!important;overflow:visible}
+.sqc.sqdead .sqi{filter:grayscale(1);opacity:.55}
+.sqc.sqdead::after{content:"";position:absolute;inset:3px;pointer-events:none;border-radius:7px;background:linear-gradient(to top right,transparent calc(50% - 1.2px),rgba(107,114,128,.35) calc(50% - 1.2px),rgba(107,114,128,.35) calc(50% + 1.2px),transparent calc(50% + 1.2px)),linear-gradient(to top left,transparent calc(50% - 1.2px),rgba(107,114,128,.35) calc(50% - 1.2px),rgba(107,114,128,.35) calc(50% + 1.2px),transparent calc(50% + 1.2px))}
+.sqc.sqdead .sqtb{opacity:.7}
 .sq-d{border-color:#6b7280;color:#374151;background:#f3f4f6}.sq-n{border-color:#c59a2a;color:#6e5410;background:#fff8e6}
 .flow>figure.seqfig,.pc>figure.seqfig{width:100%!important;max-width:100%!important;justify-self:stretch}
 </style>
@@ -2085,7 +2089,7 @@ const ACT={
  G:{i:"📜",n:["Get","גט","גט"],c:"g"},
  C:{i:"👟",n:["Chalitza","חליצה","חליצה"],c:"c"},
  B:{i:"🏠",n:["Yibum","ביאה","ביאה"],c:"b"},
- D:{i:"⚰️",n:["died","מת","ז״ל"],c:"d"},
+ D:{i:"👤",n:["died","מת","ז״ל"],c:"d"},
  N:{i:"👶",n:["born","נולד","געבוירן"],c:"n"},
  V:{i:"👶",n:["a live baby","ולד של קיימא","א לעבעדיג קינד"],c:"n"},
  P:{i:"🍼",n:["pregnant","מעוברת","טראגט"],c:"n"},
@@ -2111,7 +2115,8 @@ window.seqHTML=function(q,li){
    const nm=obj&&code.n?code.n[li]:A.n[li],sub=obj?(code.w?code.w[li]:""):(w&&WHO[w]?WHO[w][li]:"");
    if(j)h+='<span class="sqa">'+(r.and?'+':arr)+'</span>';
    const tr=obj?(code.tr||tribe((code.n?code.n[0]:"")+" "+(code.w?code.w[0]:""))):null;if(tr)used[tr]=1;
-   h+='<span class="sqc sq-'+(tr?'t'+tr:A.c)+'">'+(tr?'<span class="sqtb">'+TB[tr][3]+'</span>':'')+'<span class="sqi">'+(obj&&code.i?code.i:A.i)+'</span>'+(nm?'<b>'+e(nm)+'</b>':'')+(sub?'<i>'+e(sub)+'</i>':'')+'</span>';});
+   const dead=(obj?code.e:code[0])==="D";
+   h+='<span class="sqc sq-'+(tr?'t'+tr:A.c)+(dead?' sqdead':'')+'">'+(tr?'<span class="sqtb">'+TB[tr][3]+'</span>':'')+'<span class="sqi">'+(obj&&code.i?code.i:A.i)+'</span>'+(nm?'<b>'+e(nm)+'</b>':'')+(sub?'<i>'+e(sub)+'</i>':'')+'</span>';});
   h+='<span class="sqa sqeq">=</span><span class="sqres k-'+(r.k||"need")+'">'+e(r.r[li])+'</span></div>';});
  b=h;h=h0;const ks=Object.keys(used);
  if(ks.length)h+='<div class="sqleg">'+["k","l","y"].filter(k=>used[k]).map(k=>'<span class="sqc sq-t'+k+'"><span class="sqtb">'+TB[k][3]+'</span>'+e(TB[k][li])+'</span>').join('')+'</div>';
