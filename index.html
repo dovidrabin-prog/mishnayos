@@ -114,7 +114,13 @@ main{max-width:900px;margin:auto;padding:0 14px 60px}
 .view button.on{background:var(--blue);color:#fff}
 .badge{font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px;background:#eef3fb;color:var(--blue)}
 /* family trees */
- .pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px;width:100%}
+ .pics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%}.pics>figure.pic{flex:0 0 210px;max-width:calc(50% - 5px)}
+.fhd{direction:rtl;font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:15px;line-height:1.3;color:#5a3d0c;background:linear-gradient(90deg,#fbf3e0,#f3e4bf);border-inline-start:4px solid #8a5a10;border-radius:7px;padding:3px 8px;padding-inline-end:52px;margin:0 0 5px;text-align:right}
+figure.pic:has(.fhd) .pv{position:relative;top:auto;inset-inline-start:auto;display:inline-block;margin:0 0 3px}
+figure.pic .fhd{margin:-2px -2px 5px}
+.fnum{position:absolute;top:5px;inset-inline-end:5px;z-index:3;min-width:24px;height:24px;padding:0 5px;box-sizing:border-box;border-radius:12px;background:#1d3e7a;color:#fff;font:800 14px/24px Heebo,sans-serif;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+figure.dg,figure.ov,.xgrid>*{position:relative}
+.cn{display:inline-block;min-width:20px;height:20px;padding:0 4px;box-sizing:border-box;border-radius:10px;background:#1d3e7a;color:#fff!important;font:800 12px/20px Heebo,sans-serif!important;text-align:center;vertical-align:middle;margin-inline-end:4px}
 figure.pic{margin:0;background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 6px 8px;position:relative;text-align:center;break-inside:avoid}
 figure.pic svg{width:100%;height:auto;display:block}
 figure.pic figcaption{font-size:14px;font-weight:600;line-height:1.35;margin-top:4px;color:#2b3140}
@@ -354,7 +360,7 @@ figure.pic figcaption{font-size:10px!important;line-height:1.25!important;margin
 .w.kw{text-decoration:none!important;border:0!important}
 }
 .bookrow{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}.bookrow a{font-weight:700;font-size:14px;border:2px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--blue);text-decoration:none;background:#fff}
-.cn{color:#c62828;font-weight:800;font-size:.62em;margin-inline-end:2px;vertical-align:super}
+
 .bmcharts{margin-top:10px;border-top:2px solid #e7dcc2;padding-top:6px;display:grid;gap:8px}.bmch{font-weight:800;color:var(--blue)}
 .gmh{width:100%;margin:10px 0 4px;padding:6px 12px;border-right:5px solid #8a5a10;border-left:5px solid #8a5a10;background:#fbf3e0;color:#6b4410;font-weight:800;border-radius:8px;text-align:center}
 .xft{display:inline-flex;align-items:center;gap:6px;font-weight:700;border:2px solid #2e9e5b;color:#2e7d32;border-radius:999px;padding:5px 12px;background:#fff;cursor:pointer;margin:3px}.xft input{width:18px;height:18px;accent-color:#2e9e5b}
@@ -581,6 +587,16 @@ figure.seqfig::after{display:none!important}figure.seqfig{cursor:auto!important}
 .sqc.sqdead::after{content:"";position:absolute;inset:3px;pointer-events:none;border-radius:7px;background:linear-gradient(to top right,transparent calc(50% - 1.2px),rgba(107,114,128,.35) calc(50% - 1.2px),rgba(107,114,128,.35) calc(50% + 1.2px),transparent calc(50% + 1.2px)),linear-gradient(to top left,transparent calc(50% - 1.2px),rgba(107,114,128,.35) calc(50% - 1.2px),rgba(107,114,128,.35) calc(50% + 1.2px),transparent calc(50% + 1.2px))}
 .sq-d{border-color:#6b7280;color:#374151;background:#f3f4f6}.sq-n{border-color:#c59a2a;color:#6e5410;background:#fff8e6}
 .flow>figure.seqfig,.pc>figure.seqfig{width:100%!important;max-width:100%!important;justify-self:stretch}
+
+/* charts: centered, natural size, never stretched */
+.bmcharts{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:flex-start;gap:10px!important}
+.bmcharts>.bmch,.bmcharts>.gmh{flex:0 0 100%}
+.bmcharts>.pics,.bmcharts>.dgrid,.bmcharts>.xgrid{display:contents!important}
+.bmcharts figure.pic{flex:0 0 210px;max-width:calc(50% - 5px)}
+.bmcharts figure.dg,.bmcharts figure.ov{flex:0 1 460px;width:auto!important;max-width:100%;grid-column:auto!important}
+.dgrid{display:flex!important;flex-wrap:wrap;justify-content:center;gap:10px}.dgrid>figure.dg{flex:0 1 460px;width:auto!important;max-width:100%}
+@media print{.pics{display:grid!important;grid-template-columns:repeat(4,1fr)!important}.pics>figure.pic,.bmcharts figure.pic{max-width:none;flex:none}.fnum{min-width:16px;height:16px;font-size:10px;line-height:16px;top:2px}}
+.cn,.fnum{unicode-bidi:isolate;direction:rtl}body.en .cn,body.en .fnum,[lang=en] .cn{direction:ltr}
 </style>
 <style id="coverCss">
 .cover{display:none}
@@ -3641,15 +3657,36 @@ const hasF=()=>(M().F||[]).length>0;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 
+window.FN=0;window.FNC=[0,0];
+function NL(n,c,m){c=c||window.FNC[0];m=m||window.FNC[1];if(!c)return String(n);const H=x=>HEB(x).replace(/["'״׳]/g,"");return lang==="en"?c+"."+m+"."+n:H(c)+"."+H(m)+"."+n}
+function fnB(h){if(!h)return h;const n=++window.FN,hd=(window.FNH||[])[n-1];return h.replace(/^(\s*<[^>]+>)/,'$1<span class="fnum">'+NL(n)+'</span>'+(hd?'<div class="fhd">'+esc(hd)+'</div>':''))}
+function picsN(st){return '<div class="pics">'+st.pics.map(p=>fnB(drawPic(p[0],Array.isArray(p[1])?p[1][LI()]:p[1],p[2],LI()))).join("")+'</div>'}
+// ---- match every chart to the part of the mishna it explains (for the matching numbers)
+const STOPW=new Set("של את על אם או לא הוא היא כל אין אבל גם כי זה זו מן עד אף אלא הם הן יש לו לה בו בה מה אחד שני רבי אומר אומרים".split(" "));
+function toks(t){const o=new Set();String(t||"").replace(/[\u0591-\u05c7]/g,"").replace(/[^\u05d0-\u05ea\s]/g," ").split(/\s+/).forEach(w=>{if(w.length<2||STOPW.has(w))return;o.add(w);const r=w.replace(/^[והבלמשכ]{1,2}/,"");if(r.length>=3&&!STOPW.has(r))o.add(r)});return o}
+function capOf(t){return Array.isArray(t)?((t[1]||"")+" "+(t[2]||"")):(t||"")}
+function chartCaps(steps){const L=[],DGx=window.DG||{};(steps||[]).forEach(s=>{if(!s||typeof s==="string"||s.li||s.b)return;if(s.gm&&!window.XFT_ON)return;
+  if(s.dg)L.push(capOf(DGx[s.dg]&&DGx[s.dg].t));else if(s.grid)s.grid.forEach(id=>L.push(capOf(DGx[id]&&DGx[id].t)));else if(s.pics)s.pics.forEach(p=>L.push(capOf(p[1])));else if(s.seq||s.ov)L.push("")});return L}
+function chartMarks(c,m,steps){const k=mas+":"+c+":"+m,B=(window.BM||{})[k],txt=mtext(c,m);if(!B||!txt||(window.BMNUM||{})[k])return null;
+  const caps=chartCaps(steps),N=caps.length,S=B.cut.length;if(!N||!S)return null;
+  const W=txt.split(/\s+/);let st=0;const seg=B.cut.map((e,i)=>{const t=toks(W.slice(st,e).join(" ")+" "+((B.he||[])[i]||""));st=e;return t});
+  const sc=caps.map((cp,j)=>{const ct=toks(cp);return seg.map((sg,i)=>{let n=0;ct.forEach(w=>{if(sg.has(w))n++});return n-0.6*Math.abs((i+.5)/S-(j+.5)/N)})});
+  const dp=[],bk=[];for(let j=0;j<N;j++){dp.push([]);bk.push([]);let best=-1e9,bi=0;for(let i=0;i<S;i++){if(j){if(dp[j-1][i]>best){best=dp[j-1][i];bi=i}}else best=0;dp[j].push(best+sc[j][i]);bk[j].push(bi)}}
+  let i=0;for(let q=1;q<S;q++)if(dp[N-1][q]>dp[N-1][i])i=q;const at=[];for(let j=N-1;j>=0;j--){at[j]=i;i=bk[j][i]}
+  const marks=Array.from({length:S},()=>[]);at.forEach((s,j)=>marks[s].push(j+1));
+  const ph=B.cut.map((e,i)=>{const ws=W.slice(i?B.cut[i-1]:0,e).map(w=>w.replace(/[.:,;]+$/,""));return ws.length>8?ws.slice(0,7).join(" ")+" …":ws.join(" ")});
+  marks.heads=at.map(i=>ph[i]);return marks}
+function fnHeads(c,m,steps){const mk=chartMarks(c,m,steps);return mk?mk.heads:[]}
+window.chartMarks=chartMarks;
 function flowHTML(steps){
   const one=(s,i)=>{const last=i===steps.length-1;
     if(s&&s.b)return '<div class="branch">'+s.b.map(x=>'<div class="box">'+esc(x)+'</div>').join("")+'</div>';
-    if(s&&s.dg)return (window.XFT_ON&&window.expandedHTML?expandedHTML(s.dg,LI()):drawDiagram(s.dg,LI()));
-    if(s&&s.gm)return '<div class="gmh">'+esc(s.h)+'</div>'+picsHTML(s,LI());
-    if(s&&s.pics)return picsHTML(s,LI());
-    if(s&&s.ov)return window.overviewHTML?overviewHTML(LI()):"";
-    if(s&&s.seq)return window.seqHTML?seqHTML(s.seq,LI()):"";
-    if(s&&s.grid)return window.XFT_ON&&window.expandedHTML?'<div class="xgrid">'+s.grid.map(id=>expandedHTML(id,LI())).join("")+'</div>':'<div class="dgrid">'+s.grid.map(id=>drawDiagram(id,LI())).join("")+'</div>';
+    if(s&&s.dg)return fnB(window.XFT_ON&&window.expandedHTML?expandedHTML(s.dg,LI()):drawDiagram(s.dg,LI()));
+    if(s&&s.gm)return '<div class="gmh">'+esc(s.h)+'</div>'+picsN(s);
+    if(s&&s.pics)return picsN(s);
+    if(s&&s.ov)return window.overviewHTML?fnB(overviewHTML(LI())):"";
+    if(s&&s.seq)return window.seqHTML?fnB(seqHTML(s.seq,LI())):"";
+    if(s&&s.grid)return window.XFT_ON&&window.expandedHTML?'<div class="xgrid">'+s.grid.map(id=>fnB(expandedHTML(id,LI()))).join("")+'</div>':'<div class="dgrid">'+s.grid.map(id=>fnB(drawDiagram(id,LI()))).join("")+'</div>';
     if(s&&s.li)return '<div class="box list"><b>'+esc(s.h)+'</b><ol>'+s.li.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol></div>';
     if(TAGRE.test(s))return '<div class="tag">'+esc(s)+'</div>';
     return '<div class="box'+(i===0?" first":"")+(last?" result":"")+'">'+esc(s)+'</div>';};
@@ -3686,10 +3723,12 @@ const TX=()=>(window.TXT||{})[mas];
 const BX=()=>(window.BRT||{})[mas];
 const mtext=(c,m)=>{const t=TX();return t&&t[c]&&t[c][m-1]||""};
 const KW={"בתו":"bat","ובת בתו":"basbat","בת בתו":"basbat","ובת בנו":"basben","בת אשתו":"basishto","ובת בנה":"basbnah","ובת בתה":"basbitah","חמותו":"chamoso","ואם חמותו":"emchamoso","ואם חמיו":"emchamiv","אחותו מאמו":"achosomeimo","ואחות אמו":"achosimo","ואחות אשתו":"achosishto","ואשת אחיו מאמו":"eshesachivmeimo","ואשת אחיו שלא היה בעולמו":"shelohaya","וכלתו":"kalaso","צרותיהן":"tzaraok","אמו":"r_em","ואשת אביו":"r_eshesaviv","ואחות אביו":"r_achosaviv","ואחותו מאביו":"r_achosomeaviv","ואשת אחי אביו":"r_eshesachiaviv","ואשת אחיו מאביו":"r_eshesachiv"};
-function numText(c,m,text){const k=mas+":"+c+":"+m,R=(window.BMNUM||{})[k],B=(window.BM||{})[k];if(!R||!B||!text)return text;
+function numText(c,m,text,steps){const k=mas+":"+c+":"+m,R=(window.BMNUM||{})[k],B=(window.BM||{})[k];
+  if(!R&&B&&text&&steps){const mk=chartMarks(c,m,steps);if(!mk)return text;const W=text.split(/\s+/),ins={};mk.forEach((a,i)=>{if(a.length)ins[i===0?0:B.cut[i-1]]=a.join(",")});return W.map((w,i)=>(ins[i]?"§"+ins[i]+"§ ":"")+w).join(" ")}
+  if(!R||!B||!text)return text;
   const W=text.split(/\s+/),ins={};let n=0;for(let i=R[0];i<=R[1];i++){n++;ins[i===0?0:B.cut[i-1]]=n}
   return W.map((w,i)=>(ins[i]?"§"+ins[i]+"§ ":"")+w).join(" ")}
-function wordsHTML(text,c,m){return wordsHTML0(text,c,m).replace(/§(\d+)§/g,'<sup class="cn">$1</sup>')}
+function wordsHTML(text,c,m){return wordsHTML0(text,c,m).replace(/§([\d,]+)§/g,(_,a)=>'<span class="cn">'+a.split(",").map(n=>NL(+n,c,m)).join(" · ")+'</span>')}
 function wordsHTML0(text,c,m){
   const parts=text.split(/(\s+)/);
   return parts.map((p,i)=>{if(!/[\u05d0-\u05ea]/.test(p))return esc(p);
@@ -3704,12 +3743,12 @@ function biurHTML(x,t){
   const key=mas+":"+x.c+":"+x.m,B=(window.BM||{})[key],txt=mtext(x.c,x.m);
   if(!B||!txt){const Fz=(FMx()[x.c+"-"+x.m]||x)[lang]||{};return '<div class="mtext"><span class="lbl">'+t.mt+'</span>'+wordsHTML(txt,x.c,x.m)+'</div>'+((Fz.s||[]).length?'<div class="flow">'+flowHTML(Fz.s)+'</div>':'<p class="khint">'+t.bmSoon+'</p>');}
   const W=txt.split(/\s+/);let st=0,h="";
-  const R=(window.BMNUM||{})[key];let nn=0;
-  B.cut.forEach((end,i)=>{let seg=W.slice(st,end).join(" ");st=end;const ex=(B[lang]||B.he)[i]||"";if(R&&i>=R[0]&&i<=R[1])seg="§"+(++nn)+"§ "+seg;
+  const R=(window.BMNUM||{})[key];let nn=0;const F00=(FMx()[x.c+"-"+x.m]||x)[lang]||{},MK=R?null:chartMarks(x.c,x.m,(F00.s||[]).filter(s=>s&&(s.dg||s.grid||s.pics||s.seq)));
+  B.cut.forEach((end,i)=>{let seg=W.slice(st,end).join(" ");st=end;const ex=(B[lang]||B.he)[i]||"";if(R&&i>=R[0]&&i<=R[1])seg="§"+(++nn)+"§ "+seg;if(MK&&MK[i]&&MK[i].length)seg="§"+MK[i].join(",")+"§ "+seg;
     h+=lang==="en"?'<div class="bmrow"><div class="bmw" dir="rtl">'+wordsHTML(seg,x.c,x.m)+'</div><div class="bmx">'+esc(ex)+'</div></div>'
                   :'<span class="bmw">'+wordsHTML(seg,x.c,x.m)+'</span> <span class="bmx">'+esc(ex)+'</span> ';});
   const F0=(FMx()[x.c+"-"+x.m]||x)[lang]||{},vis=(F0.s||[]).filter(s=>s&&(s.dg||s.grid||s.pics||s.seq));
-  return '<div class="biur'+(lang==="en"?" en":"")+'">'+h+'</div>'+(vis.length?'<div class="bmcharts"><div class="bmch">✱ '+({en:"Charts",he:"תרשימים",yi:"טשארטס"})[lang]+'</div>'+flowHTML(vis).replace(/<div class="arrow"><\/div>/g,"")+'</div>':'');
+  return '<div class="biur'+(lang==="en"?" en":"")+'">'+h+'</div>'+(vis.length?(window.FN=0,window.FNC=[x.c,x.m],window.FNH=MK?MK.heads:[],'')+'<div class="bmcharts"><div class="bmch">✱ '+({en:"Charts",he:"תרשימים",yi:"טשארטס"})[lang]+'</div>'+flowHTML(vis).replace(/<div class="arrow"><\/div>/g,"")+'</div>':'');
 }
 function renderDaf(t){
   const T2=TX();let h="";
@@ -3808,7 +3847,7 @@ function renderMain(){
       h+='<section class="perek" id="p'+cur+'"><div class="perek-h"><div><h2>'+t.perek+" "+(lang==="en"?cur:HEB(cur))+" – "+(lang==="en"?M().PEREK[cur][0]:M().PEREK[cur][1])+'</h2>'+(lang==="en"?'<div class="pheb">'+M().PEREK[cur][1]+'</div>':'')+'</div></div>';
     }
     const d=V(x);
-    h+='<article class="card l'+x.l+(window.KIDS&&KIDS.isDone(x.c,x.m)?' isdone':'')+'" id="m'+x.c+'-'+x.m+'"><div class="ctop"><span class="num">'+numLabel(x.c,x.m)+'</span><span class="ctitle">'+esc(d.t)+'</span><span class="chip l'+x.l+'">'+EMO[x.l]+" "+t.levels[x.l-1]+'</span>'+(hasF()?'<span class="badge">'+(isFull(x)?t.bFull:t.bShort)+'</span>':'')+'<button class="speak'+(window.REC&&REC.has(x.c,x.m)?' mine':'')+'" data-k="'+x.c+'-'+x.m+'">'+t.read+'</button>'+(window.REC?REC.bar(x.c,x.m):'')+'<a class="src noprint" target="_blank" rel="noopener" href="https://www.sefaria.org/'+M().sef+'.'+x.c+'.'+x.m+'?lang=he">'+t.src+'</a></div>'+(window.KIDS?KIDS.cardBar(x.c,x.m):'')+(mode==="biur"?biurHTML(x,t):(mtext(x.c,x.m)?'<div class="mtext"><span class="lbl">'+t.mt+'</span>'+wordsHTML(numText(x.c,x.m,mtext(x.c,x.m)),x.c,x.m)+'</div>':'')+(x.pending&&!(d.s||[]).length?'<p class="khint">'+t.pendingT+'</p>':'<div class="flow">'+flowHTML(d.s)+'</div>'))+'</article>';
+    h+='<article class="card l'+x.l+(window.KIDS&&KIDS.isDone(x.c,x.m)?' isdone':'')+'" id="m'+x.c+'-'+x.m+'"><div class="ctop"><span class="num">'+numLabel(x.c,x.m)+'</span><span class="ctitle">'+esc(d.t)+'</span><span class="chip l'+x.l+'">'+EMO[x.l]+" "+t.levels[x.l-1]+'</span>'+(hasF()?'<span class="badge">'+(isFull(x)?t.bFull:t.bShort)+'</span>':'')+'<button class="speak'+(window.REC&&REC.has(x.c,x.m)?' mine':'')+'" data-k="'+x.c+'-'+x.m+'">'+t.read+'</button>'+(window.REC?REC.bar(x.c,x.m):'')+'<a class="src noprint" target="_blank" rel="noopener" href="https://www.sefaria.org/'+M().sef+'.'+x.c+'.'+x.m+'?lang=he">'+t.src+'</a></div>'+(window.KIDS?KIDS.cardBar(x.c,x.m):'')+(mode==="biur"?biurHTML(x,t):(mtext(x.c,x.m)?'<div class="mtext"><span class="lbl">'+t.mt+'</span>'+wordsHTML(numText(x.c,x.m,mtext(x.c,x.m),d.s),x.c,x.m)+'</div>':'')+(x.pending&&!(d.s||[]).length?'<p class="khint">'+t.pendingT+'</p>':'<div class="flow">'+(window.FN=0,window.FNC=[x.c,x.m],window.FNH=fnHeads(x.c,x.m,d.s),'')+flowHTML(d.s)+'</div>'))+'</article>';
   });
   h+="</section>";
   $("#main").innerHTML=h;
@@ -3861,13 +3900,14 @@ const RD={u:[],cum:[],tot:0,ci:-1,wi:-1,tm:null,lastB:0,est:null};
 function rdClear(){if(RD.tm){clearInterval(RD.tm);RD.tm=null}document.querySelectorAll(".rd-on,.rd-w").forEach(e=>e.classList.remove("rd-on","rd-w"));RD.u=[];RD.ci=-1;RD.wi=-1;RD.est=null}
 function rdWords(el){if(!el.querySelector(".w,.rw")){const t=el.textContent;el.innerHTML=t.split(/(\s+)/).map(p=>!p||/^\s+$/.test(p)?p:'<span class="rw">'+esc(p)+'</span>').join("")}return [...el.querySelectorAll(".w,.rw")]}
 function rdSetup(cards){rdClear();const sel=mode==="biur"?(lang==="en"?".biur .bmx":".biur .bmw,.biur .bmx"):".ctitle,.flow .box,.flow .tag,.flow figure.pic figcaption";
- cards.forEach(c=>c.querySelectorAll(sel).forEach(el=>{if(!el.textContent.trim())return;const ws=rdWords(el);const lens=ws.map(w=>w.textContent.length+1);RD.u.push({el,ws,lens,len:lens.reduce((a,b)=>a+b,0)})}));
+ cards.forEach(c=>c.querySelectorAll(sel).forEach(el=>{if(!el.textContent.trim())return;const ws=rdWords(el);const lens=ws.map(w=>w.textContent.length+1);const bw=el.classList.contains("bmw")?1.12:1;const wts=ws.map(w=>{const t=w.textContent.replace(/§[\d,]+§/g,"");return t.trim()?(0.3+0.055*t.length+(/[.,:;!?–—]$/.test(t)?0.4:0))*bw:0});RD.u.push({el,ws,lens,len:lens.reduce((a,b)=>a+b,0),wts})}));
+ RD.wl=[];let wt=0;RD.u.forEach((u,ui)=>{wt+=0.25;u.wts.forEach((x,wi)=>{RD.wl.push({ui,wi,t:wt});wt+=x})});RD.wtot=wt;
  RD.cum=[];let t=0;RD.u.forEach(u=>{RD.cum.push(t);t+=u.len});RD.tot=t;RD.fresh=true}
-function rdText(){return RD.u.map(u=>u.ws.map(w=>w.textContent.replace(/§\d+§/g,"")).join(" ")).join(" ")}
+function rdText(){return RD.u.map(u=>u.ws.map(w=>w.textContent.replace(/§[\d,]+§/g,"")).join(" ")).join(" ")}
 function rdPos(pos){if(!RD.u.length)return;pos=Math.max(0,Math.min(RD.tot-1,pos));let i=RD.cum.length-1;while(i>0&&RD.cum[i]>pos)i--;const u=RD.u[i];let r=pos-RD.cum[i],w=0;while(w<u.lens.length-1&&r>=u.lens[w]){r-=u.lens[w];w++}
  if(i!==RD.ci){if(RD.ci>=0&&RD.u[RD.ci])RD.u[RD.ci].el.classList.remove("rd-on");u.el.classList.add("rd-on");RD.ci=i;const b=u.el.getBoundingClientRect();if(b.top<80||b.bottom>innerHeight-40)u.el.scrollIntoView({block:"center",behavior:"smooth"})}
  if(i!==RD.ci||w!==RD.wi){document.querySelectorAll(".rd-w").forEach(e=>e.classList.remove("rd-w"));if(u.ws[w])u.ws[w].classList.add("rd-w");RD.wi=w}}
-function rdFrac(f){rdPos(f*RD.tot)}
+function rdFrac(f){if(!RD.wl||!RD.wl.length){rdPos(f*RD.tot);return}const T=f*RD.wtot;let lo=0,hi=RD.wl.length-1;while(lo<hi){const md=(lo+hi+1)>>1;if(RD.wl[md].t<=T)lo=md;else hi=md-1}const e=RD.wl[lo];const u=RD.u[e.ui];let off=0;for(let k=0;k<e.wi;k++)off+=u.lens[k];rdPos(RD.cum[e.ui]+off)}
 function rdTimer(fn){if(RD.tm)clearInterval(RD.tm);RD.tm=setInterval(fn,120)}
 let speaking=null;
 function voiceFor(l){
@@ -3960,6 +4000,7 @@ document.addEventListener("click",e=>{
   if(vb){hideTip();window.CHONLY=vb.dataset.v==="charts";if(vb.dataset.v==="daf")mode="daf";else if(vb.dataset.v==="biur")mode="biur";else if(window.CHONLY){mode="flow";full=true}else{mode="flow";full=vb.dataset.v==="1"}try{localStorage.setItem("mish-chonly",window.CHONLY?"1":"")}catch(e){}render();return}
   const sp=e.target.closest(".speak");
   if(sp){const [c,m]=sp.dataset.k.split("-").map(Number);
+    if(speaking!==sp&&mode!=="biur"&&TX()&&(window.BM||{})[mas+":"+c+":"+m]){stopSpeak();window.CHONLY=false;mode="biur";render();const cd=document.getElementById("m"+c+"-"+m);if(cd)cd.scrollIntoView({block:"start"});const nb=document.querySelector('.speak[data-k="'+c+'-'+m+'"]');if(nb&&nb!==sp)nb.click();return}
     if(speaking!==sp){const cd=sp.closest("article.card")||document.getElementById("m"+c+"-"+m);if(cd)rdSetup([cd])}
     if(window.REC&&REC.has(c,m)){if(speaking===sp){stopSpeak();return}stopSpeak();speaking=sp;sp.classList.add("on");sp.textContent=T[lang].stop;REC.play(c,m,sp,resetBtns);rdTimer(()=>{const a=REC.cur;if(a&&a.duration)rdFrac(a.currentTime/a.duration)});return}
     // 2nd choice: an MP3 made with the cloned voice (audio/<masechta>/<lang>/<perek>-<mishna>.mp3)
@@ -3971,6 +4012,7 @@ document.addEventListener("click",e=>{
       a.onerror=fb;a.onended=()=>{if(speaking===sp)resetBtns()};a.ontimeupdate=()=>{if(a.duration)rdFrac(a.currentTime/a.duration)};window.__aud=a;a.play().catch(fb);return}
     say([mode==="biur"&&RD.u.length?rdText():mishnaSpeech(M().D.find(x=>x.c===c&&x.m===m))],sp);return}
   const spp=e.target.closest(".speakP");
+  if(spp&&speaking!==spp&&mode!=="biur"&&TX()){const c0=+spp.dataset.c;stopSpeak();window.CHONLY=false;mode="biur";render();const nb=document.querySelector('.speakP[data-c="'+c0+'"]');if(nb){nb.scrollIntoView({block:"start"});if(nb!==spp)nb.click()}return}
   if(spp){const c=+spp.dataset.c;if(speaking!==spp){rdSetup([...document.querySelectorAll('#main article.card[id^="m'+c+'-"]')]);if(mode==="biur"&&RD.u.length){say([rdText()],spp);return}}say(M().D.filter(x=>x.c===c&&levelOn[x.l]).map(mishnaSpeech),spp);return}
   const a=e.target.closest(".dirp a");
   if(a){$("#q").value="";levelOn=[0,1,1,1,1];renderMain();$("#dir").open=false}
