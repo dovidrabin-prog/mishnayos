@@ -597,6 +597,20 @@ figure.seqfig::after{display:none!important}figure.seqfig{cursor:auto!important}
 .dgrid{display:flex!important;flex-wrap:wrap;justify-content:center;gap:10px}.dgrid>figure.dg{flex:0 1 460px;width:auto!important;max-width:100%}
 @media print{.pics{display:grid!important;grid-template-columns:repeat(4,1fr)!important}.pics>figure.pic,.bmcharts figure.pic{max-width:none;flex:none}.fnum{min-width:16px;height:16px;font-size:10px;line-height:16px;top:2px}}
 .cn,.fnum{unicode-bidi:isolate;direction:rtl}body.en .cn,body.en .fnum,[lang=en] .cn{direction:ltr}
+
+/* tidy family-tree grids: equal cards, equal drawing height, centered */
+.dgrid,.bmcharts{align-items:stretch!important}
+.dgrid>figure.dg,.bmcharts figure.dg{flex:0 0 calc(50% - 5px)!important;max-width:calc(50% - 5px)!important;display:flex!important;flex-direction:column;justify-content:flex-start;padding:10px 10px 12px!important;border-radius:14px!important;box-shadow:0 1px 4px rgba(20,40,80,.06)}
+.dgrid>figure.dg figcaption,.bmcharts figure.dg figcaption{min-height:2.4em;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #eee6d4;padding-bottom:6px;margin-bottom:6px!important}
+.dgrid>figure.dg svg,.bmcharts figure.dg svg{flex:1 1 auto;width:100%!important;height:290px!important;max-height:none!important;margin:auto 0!important}
+.dgrid>figure.dg:only-child,.bmcharts figure.dg:only-of-type{flex-basis:min(620px,100%)!important;max-width:min(620px,100%)!important}
+@media(max-width:700px){.dgrid>figure.dg,.bmcharts figure.dg{flex-basis:100%!important;max-width:100%!important}.dgrid>figure.dg svg,.bmcharts figure.dg svg{height:auto!important}}
+@media print{.dgrid>figure.dg svg,.bmcharts figure.dg svg{height:2.3in!important}}
+
+.dgrid>figure.dg.wide2,.bmcharts figure.dg.wide2{flex-basis:100%!important;max-width:100%!important}
+.dgrid>figure.dg.wide2 svg,.bmcharts figure.dg.wide2 svg{height:auto!important;max-height:300px!important}
+.dgrid>figure.dg svg,.bmcharts figure.dg svg{height:250px!important}
+.dgrid>figure.dg figcaption,.bmcharts figure.dg figcaption{padding-inline:50px!important}
 </style>
 <style id="coverCss">
 .cover{display:none}
@@ -3657,7 +3671,17 @@ const hasF=()=>(M().F||[]).length>0;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 
-window.FN=0;window.FNC=[0,0];
+window.FN=0;
+function fitDg(){requestAnimationFrame(()=>{
+ document.querySelectorAll("#main figure.dg svg").forEach(sv=>{if(sv.dataset.fit)return;try{const b=sv.getBBox();if(!b.width)return;const p=10;sv.setAttribute("viewBox",(b.x-p)+" "+(b.y-p)+" "+(b.width+2*p)+" "+(b.height+2*p));sv.dataset.fit=1;sv.dataset.w=b.width+2*p;sv.dataset.h=b.height+2*p}catch(e){}});
+ document.querySelectorAll("#main .dgrid,#main .bmcharts").forEach(g=>{const F=[...g.querySelectorAll("figure.dg")].filter(f=>f.querySelector("svg[data-w]"));if(!F.length)return;
+  const ws=F.map(f=>+f.querySelector("svg").dataset.w),srt=[...ws].sort((a,b)=>a-b),med=srt[srt.length>>1];
+  const full=g.clientWidth-24,col=innerWidth<700?full:(full-10)/2-24;
+  const normal=ws.filter(w=>w<=med*1.35),mx=Math.max(...normal);let sc=Math.min(1.25,col/mx);
+  F.forEach((f,k)=>{const sv=f.querySelector("svg"),w=ws[k],h=+sv.dataset.h,wide=w>med*1.35&&innerWidth>=700;f.classList.toggle("wide2",wide);
+   let W=w*sc;if(W>(wide?full:col))W=wide?full:col;sv.style.setProperty("width",W+"px","important");sv.style.setProperty("height",(W*h/w)+"px","important");sv.style.setProperty("max-height","none","important");sv.style.setProperty("margin","auto","important")})})})}
+addEventListener("resize",()=>{clearTimeout(window.__fd);window.__fd=setTimeout(fitDg,200)});
+window.fitDg=fitDg;window.FNC=[0,0];
 function NL(n,c,m){c=c||window.FNC[0];m=m||window.FNC[1];if(!c)return String(n);const H=x=>HEB(x).replace(/["'״׳]/g,"");return lang==="en"?c+"."+m+"."+n:H(c)+"."+H(m)+"."+n}
 function fnB(h){if(!h)return h;const n=++window.FN,hd=(window.FNH||[])[n-1];return h.replace(/^(\s*<[^>]+>)/,'$1<span class="fnum">'+NL(n)+'</span>'+(hd?'<div class="fhd">'+esc(hd)+'</div>':''))}
 function picsN(st){return '<div class="pics">'+st.pics.map(p=>fnB(drawPic(p[0],Array.isArray(p[1])?p[1][LI()]:p[1],p[2],LI()))).join("")+'</div>'}
@@ -3850,7 +3874,7 @@ function renderMain(){
     h+='<article class="card l'+x.l+(window.KIDS&&KIDS.isDone(x.c,x.m)?' isdone':'')+'" id="m'+x.c+'-'+x.m+'"><div class="ctop"><span class="num">'+numLabel(x.c,x.m)+'</span><span class="ctitle">'+esc(d.t)+'</span><span class="chip l'+x.l+'">'+EMO[x.l]+" "+t.levels[x.l-1]+'</span>'+(hasF()?'<span class="badge">'+(isFull(x)?t.bFull:t.bShort)+'</span>':'')+'<button class="speak'+(window.REC&&REC.has(x.c,x.m)?' mine':'')+'" data-k="'+x.c+'-'+x.m+'">'+t.read+'</button>'+(window.REC?REC.bar(x.c,x.m):'')+'<a class="src noprint" target="_blank" rel="noopener" href="https://www.sefaria.org/'+M().sef+'.'+x.c+'.'+x.m+'?lang=he">'+t.src+'</a></div>'+(window.KIDS?KIDS.cardBar(x.c,x.m):'')+(mode==="biur"?biurHTML(x,t):(mtext(x.c,x.m)?'<div class="mtext"><span class="lbl">'+t.mt+'</span>'+wordsHTML(numText(x.c,x.m,mtext(x.c,x.m),d.s),x.c,x.m)+'</div>':'')+(x.pending&&!(d.s||[]).length?'<p class="khint">'+t.pendingT+'</p>':'<div class="flow">'+(window.FN=0,window.FNC=[x.c,x.m],window.FNH=fnHeads(x.c,x.m,d.s),'')+flowHTML(d.s)+'</div>'))+'</article>';
   });
   h+="</section>";
-  $("#main").innerHTML=h;
+  $("#main").innerHTML=h;fitDg();
 }
 
 
