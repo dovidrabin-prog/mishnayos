@@ -2756,7 +2756,7 @@ const box3=(x1,x2,y1,y2,o={})=>{const cx=(x1+x2)/2,k=.66,bx1=cx-(cx-x1)*k,bx2=cx
  h+=wall(`${x1},${y1} ${bx1},${by1} ${bx1},${by2-L*.6} ${x1},${y2-L}`,"url(#woodD)");
  if(o.walls!==2)h+=wall(`${x2},${y1} ${bx2},${by1} ${bx2},${by2-L*.6} ${x2},${y2-L}`,"url(#woodD)");
  if(L)h+=[x1,x2].map(x=>`<rect x="${x-2}" y="${y2-L}" width="4" height="${L}" fill="#6b4423"/>`).join("");
- else h+=`<polygon points="${x2},${y1} ${bx2},${by1} ${bx2},${by2} ${x2},${y2}" fill="none" stroke="#c62828" stroke-dasharray="4 3" stroke-width="1.5"/>`;
+ else if(o.walls===2)h+=`<polygon points="${x2},${y1} ${bx2},${by1} ${bx2},${by2} ${x2},${y2}" fill="none" stroke="#c62828" stroke-dasharray="4 3" stroke-width="1.5"/>`;
  if(o.poles)h+=[x1,x2,bx1,bx2].map((x,i)=>`<line x1="${x}" y1="${i<2?y1-4:by1-4}" x2="${x}" y2="${i<2?y2:by2}" stroke="#444" stroke-width="3"/>`).join("");
  const st=o.sech||"palm";const T=(u,v)=>[x1+(x2-x1)*u+((bx1+(bx2-bx1)*u)-(x1+(x2-x1)*u))*v,y1+(by1-y1)*v];
  const plank=(v0,v1,c="#9b6436",u0=0,u1=1)=>{const a=T(u0,v0),b=T(u1,v0),c2=T(u1,v1),d=T(u0,v1);return `<polygon points="${a} ${b} ${c2} ${d}" fill="${c}" stroke="#5c3b1e" stroke-width=".8"/>`;};
