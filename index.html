@@ -445,7 +445,7 @@ html,body{max-width:100%;overflow-x:hidden}
  #masbar button{font-size:14px}
  .pair{gap:8px}
 }
-@media print{html,body{overflow:visible}}
+@media print{html,body{overflow:visible}figure.dg::after{display:none!important;content:none!important}figure.dg{cursor:auto}#zoomv{display:none!important}}
 
 #zoomv{position:fixed;inset:0;z-index:200;background:rgba(20,24,35,.92);display:none;flex-direction:column}
 #zoomv.on{display:flex}
@@ -2470,7 +2470,7 @@ function render(){
   $("#masbar").innerHTML=ORDER.filter(k=>MAS[k]).map(k=>'<button data-mas="'+k+'" class="'+(k===mas?"on":"")+'">'+(lang==="en"?"Mishnayos ":"משניות ")+MAS[k].name[LI()]+'</button>').join("");
   document.title=t.title;
   document.documentElement.lang=lang==="yi"?"yi":lang;
-  document.body.classList.toggle("rtl",lang!=="en");
+  document.body.classList.toggle("rtl",lang!=="en");document.documentElement.dir=lang==="en"?"ltr":"rtl";
   document.querySelectorAll("#langbar button[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
   $("#h-title").textContent=t.title;$("#h-sub").textContent=t.sub;
   $("#i-title").textContent=t.itTitle;$("#i-flow").innerHTML=flowHTML(t.intro);
