@@ -11,7 +11,7 @@
 <title>Mishnayos Yevamos – Flowcharts for Kids | משניות יבמות</title>
 <meta name="claude:search" content="A kid-friendly study guide to Mishnayos, starting with Masechta Yevamos: every mishna with its text and a flowchart, family-tree diagrams, and a tzuras hadaf view with Bartenura where hovering any word shows its translation. Switch between Yiddish, Hebrew and English, search, filter by difficulty, and listen to any mishna explained aloud.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Rashi+Hebrew:wght@400;700&family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Rashi+Hebrew:wght@400;700&family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#1f2433;--muted:#5d6475;--paper:#fbf8f1;--card:#fff;--line:#d9d3c4;
@@ -352,6 +352,26 @@ figure.pic figcaption{font-size:10px!important;line-height:1.25!important;margin
 .w.kw{text-decoration:none!important;border:0!important}
 }
 .bookrow{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}.bookrow a{font-weight:700;font-size:14px;border:2px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--blue);text-decoration:none;background:#fff}
+.cn{color:#c62828;font-weight:800;font-size:.62em;margin-inline-end:2px;vertical-align:super}
+.bmcharts{margin-top:10px;border-top:2px solid #e7dcc2;padding-top:6px;display:grid;gap:8px}.bmch{font-weight:800;color:var(--blue)}
+.xft{display:inline-flex;align-items:center;gap:6px;font-weight:700;border:2px solid #2e9e5b;color:#2e7d32;border-radius:999px;padding:5px 12px;background:#fff;cursor:pointer;margin:3px}.xft input{width:18px;height:18px;accent-color:#2e9e5b}
+.xgrid{display:grid;gap:12px;width:100%}.xsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:6px;border:2px solid var(--line);border-radius:14px;padding:8px;background:#fff;position:relative}
+.xsteps .xtt{grid-column:1/-1;font-weight:800;color:var(--blue);font-size:16px;text-align:center}
+.xsteps figure.dg{width:100%;border-width:1px;position:relative;padding-top:20px}.xsteps figure.dg figcaption{font-size:12.5px;font-weight:700;color:#333;min-height:2.6em}
+.xnum{position:absolute;top:4px;inset-inline-start:6px;background:#222;color:#fff;border-radius:999px;font-size:11px;font-weight:800;padding:1px 7px}
+@media print{.xsteps{grid-template-columns:repeat(4,1fr);break-inside:avoid}.xft{display:none!important}}
+#prmodal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:99}
+.prbox{background:#fff;border-radius:16px;padding:16px 18px;width:min(440px,94vw);max-height:90vh;overflow:auto;display:grid;gap:6px}
+.prbox h3{margin:0 0 4px}.pr{display:flex;gap:8px;align-items:center;font-size:15px}.pr input{width:18px;height:18px}
+.prrow{display:flex;gap:8px;margin-top:8px}.prbook{font-weight:700;color:var(--blue);margin-top:6px}
+.prbh{break-before:page;text-align:center}.prbt{font-weight:800;margin:8px 0 3px;color:var(--blue)}.prbw{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+@media print{#prmodal{display:none!important}
+ body.pr-nomt .mtext,body.pr-nomt .biur .bmw{display:none!important}
+ body.pr-nofl .card .box,body.pr-nofl .card .tag,body.pr-nofl .card .arrow,body.pr-nofl .card .branch{display:none!important}
+ body.pr-noch figure.dg,body.pr-noch figure.pic,body.pr-noch .xsteps,body.pr-noch .bmcharts{display:none!important}
+ body.pr-bw *{color:#000!important;border-color:#555!important;background:#fff!important}body.pr-bw svg{filter:grayscale(1)}
+ body.pr-big .mtext,body.pr-big .biur .bmw{font-size:18px!important}body.pr-big .box,body.pr-big .biur .bmx{font-size:14px!important}
+}
 </style>
 </head>
 <body>
@@ -1022,10 +1042,14 @@ r_eshesachiaviv:{t:["5. His father's brother's wife","5. אשת אחי אביו"
 r_eshesachiv:{t:["6. Wife of his brother from his father","6. אשת אחיו מאביו","6. די ווייב פון זיין ברודער פון טאטנס זייט"],n:[_Y,_S,_L,["B","brotherB",3.6,1,"other"],["A","bwife",4.7,1,"erva"]],e:[["Y","S","c!"],["Y","L","c!"],["Y","B","c!"],["B","A","w!"]]}
 };
 
-const WNAME={R:["Rochel","רחל","רחל"],L:["Leah","לאה","לאה"],Z:["Zilpa","זלפה","זלפה"]};
-function NAMEOF(id,n){if(n[4]==="widow")return WNAME.R;if(/^tz/.test(n[4]))return n[1]==="tzara2"?WNAME.Z:WNAME.L;return null}
-window.drawDiagram=function(id,li){
- const d=DG[id];if(!d)return"";
+// Names as in the ציורים למסכת יבמות / Rashi: Reuven = the yavam, Shimon = the brother who died, Chana = the ervah, Pninah = her tzara
+const NM_={Ch:["Chana","חנה","חנה"],P:["Pninah","פנינה","פנינה"],Cl:["Chala'ah","חלאה","חלאה"],Y:["Yocheved","יוכבד","יוכבד"],Mi:["Miriam","מרים","מרים"],
+ A:["Aharon","אהרן","אהרן"],Ru:["Rus","רות","רות"],Sh:["Shmuel","שמואל","שמואל"],Le:["Leah","לאה","לאה"],Cn:["Chanoch","חנוך","חנוך"],Ro:["Rochel","רחל","רחל"]};
+const PN_={basbat:{D:"Mi"},basben:{B:"A"},basishto:{E:"Y"},basbnah:{E:"Y",B:"A"},basbitah:{E:"Y",D:"Mi"},chamoso:{E:"Y"},emchamoso:{E:"Mi",M:"Y"},
+ emchamiv:{E:"Ru",F:"Sh"},achosomeimo:{M:"Le"},achosimo:{M:"Le"},achosishto:{E:"Ru"},eshesachivmeimo:{M:"Le"},kalaso:{B:"Cn"},r_em:{M:"Le"},r_eshesaviv:{M:"Ru"},chain:{T2:"Cl"}};
+function NAMEOF(id,n){const p=(PN_[id]||{})[n[0]];if(p)return NM_[p];if(n[4]==="widow"||n[4]==="gone"&&/^bat/.test(n[1]))return NM_.Ch;if(/^tz/.test(n[4])||n[1]==="tzara")return NM_.P;return null}
+window.drawDiagram=function(id,li,o){
+ const d=DG[id];if(!d)return"";o=o||{};
  const BW=120,BH=48,DX=128,DY=94;let curve=false;
  const xs=d.n.map(n=>n[2]),ys=d.n.map(n=>n[3]);
  const minx=Math.min(...xs),miny=Math.min(...ys),maxx=Math.max(...xs),maxy=Math.max(...ys);
@@ -1035,7 +1059,7 @@ window.drawDiagram=function(id,li){
  let ed="";
  // Levi's family frame: Levi + the wives still married to him (widow, tzara)
  const Ln=d.n.find(n=>n[0]==="L"&&n[4]==="met");
- if(Ln){
+ if(Ln&&!o.noFrame){
   const mem=new Set(["L"]);
   d.e.forEach(([a,b,t])=>{if(t.replace("!","")!=="w")return;if(a==="L"&&P[b])mem.add(b);if(b==="L"&&P[a])mem.add(a)});
   if(mem.size>1){
@@ -1043,12 +1067,14 @@ window.drawDiagram=function(id,li){
    const bs=[...mem].map(box);const pad=9;
    const R={x0:Math.min(...bs.map(b=>b.x0))-pad,x1:Math.max(...bs.map(b=>b.x1))+pad,y0:Math.min(...bs.map(b=>b.y0))-pad,y1:Math.max(...bs.map(b=>b.y1))+pad+12};
    const clash=d.n.some(n=>!mem.has(n[0])&&(()=>{const b=box(n[0]);return b.x1>R.x0&&b.x0<R.x1&&b.y1>R.y0&&b.y0<R.y1})());
-   const lab=["Levi's family","משפחת לוי","לוי׳ס משפחה"][li];
+   const mN=d.n.find(n=>n[4]==="met"),dn=mN?((LB[mN[1].split("+")[0]]||["","",""])[li].split("|")[0].replace(/\s*(ז״ל|z”l)\s*/,"").trim()):"";
+   const lab=dn?[dn+"'s family","משפחת "+dn,(dn+"׳ס משפחה").replace(/ן׳ס/,"נ׳ס")][li]:["The family","המשפחה","די משפחה"][li];
    if(!clash){ed+='<rect class="grp" x="'+R.x0+'" y="'+R.y0+'" width="'+(R.x1-R.x0)+'" height="'+(R.y1-R.y0)+'" rx="14"/><text class="grpt" x="'+(R.x0+10)+'" y="'+(R.y0+12)+'">'+lab+'</text>'}
    else bs.forEach(b=>{ed+='<rect class="grp" x="'+(b.x0-6)+'" y="'+(b.y0-6)+'" width="'+(BW+12)+'" height="'+(BH+12)+'" rx="13"/>'});
   }
  }
- d.e.forEach(([a,b,t])=>{
+ d.e.forEach(([a,b,t],ei)=>{
+  if(o.hideE&&o.hideE.has(ei))return;
   const red=t.endsWith("!"),ty=t.replace("!","");
   const q=P[b];
   if(ty==="c"){
@@ -1068,26 +1094,29 @@ window.drawDiagram=function(id,li){
  const fit=(t,f)=>t.length*f*0.56>BW-10?' textLength="'+(BW-10)+'" lengthAdjust="spacingAndGlyphs"':'';
  let nd="";
  d.n.forEach(n=>{
+  if(o.hide&&o.hide.has(n[0]))return;
+  const alive=o.alive&&o.alive.has(n[0]);if(alive)n=[n[0],n[1],n[2],n[3],"other"];
   const p=P[n[0]];let lab;
   if(n[1].includes("+")){const[k1,k2]=n[1].split("+");lab=[(LB[k1]||["?","?","?"])[li].split("|")[0],(LB[k2]||["?","?","?"])[li]]}
   else lab=(LB[n[1]]||["?","?","?"])[li].split("|");
   // names as Rashi uses them (Yevamos 9b): the women are Rochel, Leah (and Zilpa when a third is needed)
-  {const NM=NAMEOF(id,n);if(NM&&!/^(n_rochel|n_leah|n_dina)/.test(n[1]))lab=[NM[li]+" · "+lab[0],...lab.slice(1)];}
+  {const NM=NAMEOF(id,n);if(NM&&!/^(n_rochel|n_leah|n_dina|reuvengone)/.test(n[1]))lab=[NM[li]+" · "+lab[0],...lab.slice(1)];}
   let l2=lab[1]||"";
+  if(alive){lab=[lab[0].replace(/\s*(ז״ל|z”l)\s*/,"").trim()];l2=""}
   if(n[4]==="erva"&&!l2)l2=LB.erva2[li];
-  if(n[4]==="widow"&&!l2)l2=["= Levi's widow","= אלמנת לוי","= לוי׳ס אלמנה"][li];
+  if(n[4]==="widow"&&!l2){const mN=d.n.find(q=>q[4]==="met"),dn=mN?((LB[mN[1].split("+")[0]]||["","",""])[li].split("|")[0].replace(/\s*(ז״ל|z”l)\s*/,"").trim()):"";l2=dn?["= "+dn+"'s widow","= אלמנת "+dn,("= "+dn+"׳ס אלמנה").replace(/ן׳ס/,"נ׳ס")][li]:"";}
   const X0=p.x-BW/2+6,X1=p.x+BW/2-6,Y0=p.y-BH/2+5,Y1=p.y+BH/2-5;
   const dx=(n[4]==="met"||n[4]==="gone")?'<path class="dx" d="M'+X0+' '+Y0+' L'+X1+' '+Y1+' M'+X1+' '+Y0+' L'+X0+' '+Y1+'"/>':'';
   nd+='<g class="nd '+n[4]+'"><rect x="'+(p.x-BW/2)+'" y="'+(p.y-BH/2)+'" width="'+BW+'" height="'+BH+'" rx="9"/>'+dx+
    '<text x="'+p.x+'" y="'+(p.y+(l2?-4:4))+'" class="t1"'+fit(lab[0],11.5)+'>'+esc(lab[0])+'</text>'+(l2?'<text x="'+p.x+'" y="'+(p.y+12)+'" class="t2"'+fit(l2,9.5)+'>'+esc(l2)+'</text>':'')+'</g>';
  });
  const HH=H+(curve?DY*0.5:0),wide=(maxx-minx)>4.2;
- return '<figure class="dg'+(wide?' wide':'')+'"><figcaption>'+esc(d.t[li])+'</figcaption><svg viewBox="0 0 '+W+' '+H+'" style="max-width:'+Math.round(W*1.05)+'px" role="img" aria-label="'+esc(d.t[li])+'">'+ed+nd+'</svg></figure>';
+ return '<figure class="dg'+(wide?' wide':'')+(o.cls?' '+o.cls:'')+'">'+(o.num?'<span class="xnum">'+o.num+'</span>':'')+'<figcaption>'+esc(o.cap||d.t[li])+'</figcaption><svg viewBox="0 0 '+W+' '+H+'" style="max-width:'+Math.round(W*1.05)+'px" role="img" aria-label="'+esc(d.t[li])+'">'+ed+nd+'</svg></figure>';
 };
 // generic names and statuses for composite labels "name+status"
 Object.assign(LB,{
 n_reuven:["Reuven","ראובן","ראובן"],n_shimon:["Shimon","שמעון","שמעון"],n_levi:["Levi","לוי","לוי"],n_yehuda:["Yehuda","יהודה","יהודה"],n_zevulun:["Zevulun","זבולון","זבולון"],
-n_rochel:["Rochel","רחל","רחל"],n_leah:["Leah","לאה","לאה"],n_dina:["Dina","דינה","דינה"],n_father:["The father","האב","דער טאטע"],n_mother:["The mother","האם","די מאמע"],
+n_rochel:["Rochel","רחל","רחל"],n_leah:["Leah","לאה","לאה"],n_dina:["Dina","דינה","דינה"],n_father:["Yaakov|the father","יעקב|האב","יעקב|דער טאטע"],n_mother:["The mother","האם","די מאמע"],
 n_otherwife:["Other wife","אשה אחרת","אנדערע ווייב"],n_widow:["The widow","האלמנה","די אלמנה"],n_kohen:["Kohen","כהן","כהן"],n_wife:["His wife","אשתו","זיין ווייב"],
 s_died:["z”l died, no children","ז״ל מת בלי בנים","ז״ל געשטארבן אן קינדער"],s_died2:["z”l died later","ז״ל מת אחר כך","ז״ל שפעטער געשטארבן"],s_alive:["alive – the yavam","חי – היבם","לעבט – דער יבם"],
 s_born:["born later","נולד אחר כך","שפעטער געבוירן"],s_yibum:["did yibum, then z”l ","ייבם ואחר כך מת","געטון יבום, דערנאך ז״ל "],s_maamar:["did ma'amar only, z”l ","עשה מאמר בלבד ומת","נאר מאמר, דערנאך ז״ל "],
@@ -1098,6 +1127,56 @@ s_forever:["✗ forbidden forever","✗ אסורה לעולם","✗ אסור א�
 s_wife1:["married Reuven","נשואה לראובן","חתונה מיט ראובן"],s_wife2:["married Zevulun","נשואה לזבולון","חתונה מיט זבולון"],s_mustgo:["→ get + chalitza","→ גט וחליצה","→ גט און חליצה"],
 s_hiswife:["his wife","אשתו","זיין ווייב"],s_permitted:["✓ permitted","✓ מותרת","✓ מותר"],s_pregnant:["expecting","מעוברת","ערווארט"],s_eldest:["eldest – mitzva first","הגדול – מצוה בו","דער עלטסטער – מצוה ביי אים"]
 });
+
+// Perek 1 people renamed to follow the ציורים / Rashi convention
+Object.assign(LB,{
+shimon:["Reuven|living brother (the yavam)","ראובן|האח החי (היבם)","ראובן|דער לעבעדיגער ברודער (דער יבם)"],
+levi:["Shimon z”l |died, no children","שמעון ז״ל |מת בלי בנים","שמעון ז״ל |געשטארבן אן קינדער"],
+shimonlater:["Levi|born after Reuven died","לוי|נולד אחרי מות ראובן","לוי|געבוירן נאך ראובנ׳ס טויט"],
+reuvengone:["Reuven z”l |died before Levi was born","ראובן ז״ל |מת לפני שלוי נולד","ראובן ז״ל |געשטארבן איידער לוי איז געבוירן"],
+reuvenwife:["Reuven's widow|→ Shimon did yibum","אלמנת ראובן|→ שמעון ייבם","ראובנ׳ס אלמנה|→ שמעון האט מייבם געווען"],
+tzara:["Tzara|Shimon's other wife","צרה|אשתו השניה של שמעון","צרה|שמעונ׳ס צווייטע ווייב"],
+widow:["The widow|Shimon's wife","האלמנה|אשת שמעון","די אלמנה|שמעונ׳ס ווייב"],
+bat:["Reuven's daughter","בת ראובן","ראובנ׳ס טאכטער"],ben:["Reuven's son","בן ראובן","ראובנ׳ס זון"],
+wife:["Reuven's wife","אשת ראובן","ראובנ׳ס ווייב"],mother:["Reuven's mother","אם ראובן","ראובנ׳ס מאמע"],
+mbrother:["Mordechai|brother from mother","מרדכי|אחיו מאמו","מרדכי|ברודער פון מאמע׳ס זייט"],
+mbrotherwife:["Mordechai's wife|(he died / divorced)","אשת מרדכי|(מת / גירש)","מרדכי׳ס ווייב|(געשטארבן / געגט)"],
+batgone:["Reuven's daughter|z”l / divorced BEFORE Shimon","בת ראובן|מתה/נתגרשה לפני שמעון","ראובנ׳ס טאכטער|געשטארבן/געגט פאר שמעון"],
+batmiun:["Reuven's daughter|could do mi'un – didn't","בת ראובן|יכלה למאן – לא מיאנה","ראובנ׳ס טאכטער|האט געקענט מיאון – נישט"],
+yehuda:["Levi z”l |another brother","לוי ז״ל |אח נוסף","לוי ז״ל |נאך א ברודער"],
+tzara2:["Levi's other wife|✓ exempt too","אשתו השניה של לוי|✓ פטורה","לוי׳ס צווייטע ווייב|✓ פטור"],
+tzara1:["Tzara ✓|exempt – then married Levi","צרה ✓|פטורה – נישאה ללוי","צרה ✓|פטור – חתונה מיט לוי"],
+brotherB:["Yosef|another brother","יוסף|אח אחר","יוסף|אן אנדער ברודער"],bwife:["Yosef's wife","אשת יוסף","יוסף׳ס ווייב"],
+erva2:["forbidden to Shimon too ✗","אסורה גם לשמעון ✗","אסור אויך פאר שמעון ✗"],
+s_erva:["erva to Shimon ✗","ערוה לשמעון ✗","ערוה פאר שמעון ✗"],s_erva2:["erva to Reuven ✗","ערוה לראובן ✗","ערוה פאר ראובן ✗"]
+});
+
+// ---- expanded family tree: the same picture built up step by step (like the ציורים sefer) ----
+window.XFT_IDS=new Set(["family","bat","basbat","basben","basishto","basbnah","basbitah","chamoso","emchamoso","emchamiv","achosomeimo","achosimo","achosishto","eshesachivmeimo","shelohaya","kalaso","tzaraok"]);
+window.expandedHTML=function(id,li){
+ const d=DG[id];if(!d||!XFT_IDS.has(id))return drawDiagram(id,li);
+ const first=k=>((LB[k.split("+")[0]]||["","",""])[li].split("|")[0]).replace(/\s*(ז״ל|z”l)\s*/,"").trim();
+ const S=d.n.find(n=>n[4]==="yavam"),M=d.n.find(n=>n[4]==="met"),W=d.n.find(n=>n[4]==="widow"),T=d.n.filter(n=>/^tz/.test(n[4])||n[1]==="tzara");
+ if(!S||!M||!W)return drawDiagram(id,li);
+ const nm=n=>{const N=NAMEOF(id,n);return N?N[li]:first(n[1])};
+ const Y=first(S[1]),Mn=first(M[1]),Wn=nm(W),Tn=T.length?nm(T[0]):"";
+ const tt=d.t[li].replace(/^\d+\.\s*/,"");
+ const role=k=>(d.n.find(n=>n[0]===k)||[])[4];
+ const step1=new Set(d.n.filter(n=>!(n[4]==="other"||n[4]==="yavam"||n[4]==="met")||n[1]==="otherman").map(n=>n[0]));
+ const step2=new Set(T.map(n=>n[0]));
+ const isMarr=(a,b,t)=>/^w/.test(t.replace("!",""))&&((a===M[0]&&(b===W[0]||role(b)&&/^tz/.test(role(b))))||(b===M[0]&&(a===W[0]||role(a)&&/^tz/.test(role(a)))));
+ const eHide=(hid,marr)=>new Set(d.e.map((e,i)=>[e,i]).filter(([[a,b,t]])=>hid.has(a.split("+")[0])||hid.has(b)||(a.includes("+")&&a.split("+").some(x=>hid.has(x)))||(marr&&isMarr(a,b,t))).map(([,i])=>i));
+ const alive=new Set([M[0]]);
+ const C={en:[`Two brothers: ${Y} and ${Mn}`,`${Wn} – ${tt}`,`${Wn} married ${Mn}, who had another wife – ${Tn}`,`${Mn} died with no children → just as ${Wn} is exempt, so is ${Tn}, her tzara`],
+  he:[`שני אחים: ${Y} ו${Mn}`,`${Wn} – ${tt}`,`${Wn} נשאת ל${Mn}, ולו אשה אחרת – ${Tn}`,`מת ${Mn} בלא בנים → כשם ש${Wn} פטורה, כך ${Tn} צרתה פטורה`],
+  yi:[`צוויי ברידער: ${Y} און ${Mn}`,`${Wn} – ${tt}`,`${Wn} האט חתונה געהאט מיט ${Mn}, און ער האט נאך א ווייב – ${Tn}`,`${Mn} שטארבט אן קינדער → פונקט ווי ${Wn} איז פטור, אזוי איז ${Tn}, איר צרה, אויך פטור`]}[["en","he","yi"][li]];
+ const base=(d.t[0].match(/^(\d+)\./)||[])[1]||"";
+ const fig=(k,o)=>drawDiagram(id,li,Object.assign({cap:C[k],cls:"xs",num:(base?base+".":"")+(k+1)},o));
+ return '<div class="xsteps"><div class="xtt">'+d.t[li]+'</div>'+
+  fig(0,{hide:new Set([...step1,...step2]),hideE:eHide(new Set([...step1,...step2])),alive,noFrame:1})+
+  fig(1,{hide:step2,hideE:eHide(step2,true),alive,noFrame:1})+
+  fig(2,{alive,noFrame:1})+fig(3,{})+'</div>';
+};
 
 </script>
 <script>
@@ -1711,6 +1790,95 @@ BM["yevamos:1:4"].yi=["– בית שמאי זאגן: די צרות מעגן טו
 "– און כאטש איינע האבן געזאגט אסור און די אנדערע מותר, האבן בית שמאי חתונה געהאט מיט פרויען פון בית הלל׳ס משפחות, און בית הלל מיט פרויען פון בית שמאי׳ס.",
 "– און אויך ביי טהרה און טומאה – כאטש איינע זאגן טהור און די אנדערע טמא – האבן זיי זיך געטרויט איינער דעם אנדערן, ווייל זיי האבן זיך געזאגט דעם אמת און ליב געהאט. מ׳קען זיך קריגן אין לערנען, און בלייבן גוטע פריינד."];
 
+// which biur pieces are numbered cases (first..last piece index): shown as 1,2,3 in the mishna text
+window.BMNUM={"yevamos:1:1":[2,16],"yevamos:1:3":[2,7]};
+// ===== Yevamos Perek 2 =====
+Object.assign(window.BM,{
+"yevamos:2:1":{cut:[6,14,22,30,33,37,41],
+yi:["– ווי אזוי איז דער פאל פון ״א ברודערס ווייב וואס ער איז נישט געווען אויף דער וועלט״?","– צוויי ברידער, ראובן און שמעון. ראובן איז געשטארבן אן קינדער, און דערנאך איז געבוירן געווארן א ברודער, לוי.","– נאכדעם האט שמעון מייבם געווען ראובנ׳ס אלמנה, רחל, און שמעון – וואס האט אויך געהאט א ווייב לאה – איז געשטארבן.","– די ערשטע, רחל, איז פטור פאר לוי, ווייל זי איז די ווייב פון א ברודער וואס לוי איז נישט געווען אויף דער וועלט מיט אים.","– און די צווייטע, לאה, איז פטור ווייל זי איז איר צרה.","– אויב שמעון האט נאר געמאכט א מאמר (א קידושין פון יבום) מיט רחל, און איז געשטארבן –","– טוט לאה חליצה, אבער נישט יבום."],
+he:["– איך נראה המקרה של ״אשת אחיו שלא היה בעולמו״?","– שני אחים, ראובן ושמעון. ראובן מת בלי בנים, ואחר כך נולד להם אח – לוי.","– אחר כך שמעון ייבם את אלמנת ראובן, רחל, ושמעון – שהייתה לו גם אשה בשם לאה – מת.","– הראשונה, רחל, פטורה מלוי, כי היא אשת אחיו שלא היה בעולמו.","– והשנייה, לאה, פטורה משום שהיא צרתה.","– אם שמעון עשה רק מאמר (קידושי יבום) ברחל, ומת –","– לאה חולצת ולא מתייבמת."],
+en:["What is the case of “the wife of a brother who wasn't alive with him”?","Two brothers, Reuven and Shimon. Reuven died with no children, and then a brother, Levi, was born.","Then Shimon did yibum with Reuven's widow, Rochel – and Shimon, who also had a wife Leah, died.","The first, Rochel, is free from Levi: she is the wife of a brother who wasn't alive at the same time as Levi.","And the second, Leah, is free because she is her tzara.","If Shimon only made a ma'amar (yibum-kiddushin) with Rochel, and died –","Leah does chalitza but not yibum."]},
+"yevamos:2:2":{cut:[10,15,23,27,30,35,47],
+yi:["– צוויי ברידער, ראובן איז געשטארבן אן קינדער, און שמעון האט מייבם געווען זיין אלמנה רחל.","– און ערשט דערנאך איז לוי געבוירן געווארן, און דערנאך איז שמעון געשטארבן.","– איז רחל פטור, ווייל זי איז געווען די ווייב פון ראובן – א ברודער וואס לוי איז נישט געווען אויף דער וועלט מיט אים.","– און לאה, די צווייטע ווייב, איז פטור ווייל זי איז איר צרה.","– אויב שמעון האט נאר געמאכט א מאמר מיט רחל, און איז געשטארבן –","– טוט לאה חליצה, אבער נישט יבום.","– רבי שמעון זאגט: ווייל לוי איז געבוירן געווארן ערשט נאכ׳ן יבום, מעג ער מייבם זיין וועלכע ער וויל, אדער טון חליצה מיט וועלכע ער וויל."],
+he:["– שני אחים: ראובן מת בלי בנים, ושמעון ייבם את אלמנתו רחל.","– ורק אחר כך נולד לוי, ואחר כך מת שמעון.","– רחל פטורה, כי הייתה אשת ראובן – אח שלוי לא היה בעולמו איתו.","– ולאה, האשה השנייה, פטורה משום שהיא צרתה.","– אם שמעון עשה רק מאמר ברחל, ומת –","– לאה חולצת ולא מתייבמת.","– רבי שמעון אומר: כיון שלוי נולד אחרי היבום, מייבם את איזו שירצה, או חולץ לאיזו שירצה."],
+en:["Two brothers: Reuven died with no children, and Shimon did yibum with his widow Rochel.","Only afterwards Levi was born, and then Shimon died.","Rochel is free – she was the wife of Reuven, a brother Levi was never alive with.","And Leah, the other wife, is free as her tzara.","If Shimon only made a ma'amar with Rochel, and died –","Leah does chalitza but not yibum.","Rabbi Shimon says: since Levi was born after the yibum, he may do yibum with whichever one he wants, or chalitza with whichever one he wants."]},
+"yevamos:2:3":{cut:[3,11,19,25],
+yi:["– די חכמים האבן געזאגט א כלל ביי א יבמה:","– אויב זי איז אסור צו אים ווייל זי איז א ערוה – טוט זי נישט קיין חליצה און נישט קיין יבום.","– אויב זי איז אסור מיט אן ״איסור מצוה״ אדער אן ״איסור קדושה״ – טוט זי חליצה, אבער נישט יבום.","– און א שוועסטער פון אזא אסור׳ע פרוי, וואס איז געפאלן צו אים צו יבום – טוט חליצה אדער יבום."],
+he:["– כלל אמרו חכמים ביבמה:","– אם היא אסורה עליו איסור ערוה – לא חולצת ולא מתייבמת.","– אם היא אסורה באיסור מצוה או באיסור קדושה – חולצת ולא מתייבמת.","– ואחותה של אשה אסורה כזו, שנפלה לפניו ליבום – חולצת או מתייבמת."],
+en:["The Chachamim gave a rule about a yevama:","If she is forbidden to him as an ervah – no chalitza and no yibum.","If she is forbidden by an “issur mitzva” or an “issur kedusha” – chalitza, but not yibum.","And the sister of such a forbidden woman, who fell to him for yibum – chalitza or yibum."]},
+"yevamos:2:4":{cut:[2,5,7,10,14,17,21],
+yi:["– וואס איז אן ״איסור מצוה״?","– די ״שניות״ – קרובות וואס די חכמים האבן אסור געמאכט (למשל א באבע).","– וואס איז אן ״איסור קדושה״?","– אן אלמנה צו א כהן גדול,","– א גרושה אדער א חלוצה צו א פשוט׳ן כהן,","– א ממזרת אדער א נתינה צו א פשוט׳ן איד,","– און א בת ישראל צו א נתין אדער א ממזר."],
+he:["– מהו איסור מצוה?","– שניות מדברי סופרים – קרובות שאסרו חכמים (כמו סבתא).","– מהו איסור קדושה?","– אלמנה לכהן גדול,","– גרושה וחלוצה לכהן הדיוט,","– ממזרת ונתינה לישראל,","– ובת ישראל לנתין ולממזר."],
+en:["What is an “issur mitzva”?","The “sheniyos” – relatives forbidden by the Chachamim (like a grandmother).","What is an “issur kedusha”?","a widow to a kohen gadol,","a divorcee or chalutza to a regular kohen,","a mamzeres or nesina to a regular Yisrael,","and a Jewish girl to a nasin or a mamzer."]},
+"yevamos:2:5":{cut:[11,14,22,33,38,42,50],
+yi:["– יעדער ברודער, פון וועלכן אופן אימער (אפילו א ממזר), מאכט זיין ברודערס ווייב געבונדן צו יבום,","– און ער איז זיין ברודער אין אלע זאכן (ירושה און אזוי ווייטער),","– חוץ פון א זון פון א שפחה אדער פון א נכרית – דער ווערט נישט גערעכנט פאר א ברודער.","– יעדער זון, פון וועלכן אופן אימער, פּטר׳ט זיין טאטנס ווייב פון יבום,","– און ער איז חייב אויב ער שלאגט אדער שעלט זיין טאטן,","– און ער איז זיין זון אין אלע זאכן,","– חוץ פון א זון פון א שפחה אדער פון א נכרית."],
+he:["– מי שיש לו אח מכל מקום (אפילו ממזר) – זוקק את אשת אחיו ליבום,","– והוא אחיו לכל דבר (ירושה וכו׳),","– חוץ ממי שנולד מן השפחה או מן הנכרית – הוא אינו נחשב אח.","– מי שיש לו בן מכל מקום – פוטר את אשת אביו מן היבום,","– וחייב על הכאת אביו ועל קללתו,","– והוא בנו לכל דבר,","– חוץ ממי שנולד מן השפחה או מן הנכרית."],
+en:["Any brother at all (even a mamzer) binds his brother's widow to yibum,","and is his brother in every way (inheritance and so on),","except one born from a non-Jewish maidservant or a non-Jewish woman – he isn't counted as a brother.","Any son at all frees his father's wife from yibum,","is liable for hitting or cursing his father,","and is his son in every way,","except one born from a non-Jewish maidservant or a non-Jewish woman."]},
+"yevamos:2:6":{cut:[10,15,21,28,33],
+yi:["– ראובן האט מקדש געווען איינע פון צוויי שוועסטער, רחל אדער לאה, און ער ווייסט נישט וועלכע,","– גיט ער א גט סיי צו רחל סיי צו לאה.","– איז ער געשטארבן, און ער האט נאר איין ברודער, שמעון – טוט שמעון חליצה מיט ביידע (יבום קען ער נישט, ווייל איינע איז די שוועסטער פון זיין יבמה).","– האט ער צוויי ברידער, שמעון און לוי – טוט איינער חליצה מיט איינע, און דער אנדערער מעג מייבם זיין די אנדערע.","– האבן זיי זיך געאיילט און חתונה געהאט פאר דער חליצה – נעמט מען זיי נישט אוועק."],
+he:["– ראובן קידש אחת משתי אחיות, רחל או לאה, ואינו יודע איזו,","– נותן גט לרחל וגט ללאה.","– מת, ויש לו אח אחד, שמעון – חולץ לשתיהן (יבום אי אפשר, כי אחת מהן אחות יבמתו).","– היו לו שני אחים, שמעון ולוי – אחד חולץ לאחת, והשני מייבם את השנייה.","– קדמו ונשאו לפני החליצה – אין מוציאין אותן מידם."],
+en:["Reuven made kiddushin with one of two sisters, Rochel or Leah, and doesn't know which,","so he gives a get to each of them.","If he died with one brother, Shimon – Shimon does chalitza with both (no yibum: one of them is his yevama's sister).","If he had two brothers, Shimon and Levi – one does chalitza with one sister, and the other may do yibum with the other.","If they rushed and married them before chalitza – we don't take them away."]},
+"yevamos:2:7":{cut:[14,22,33,45,50,64,78,89,94],
+yi:["– צוויי מענער, ראובן און זבולון, האבן יעדער מקדש געווען איינע פון צוויי שוועסטער, רחל און לאה – און קיינער ווייסט נישט וועלכע ער האט מקדש געווען.","– גיט יעדער פון זיי צוויי גיטין – איינעם צו יעדער שוועסטער.","– זענען זיי געשטארבן, און יעדער האט איין ברודער – טוט יעדער ברודער חליצה מיט ביידע שוועסטער.","– האט איינער איין ברודער און דער אנדערער צוויי – טוט דער איינציגער חליצה מיט ביידע, און פון די צוויי: איינער טוט חליצה און דער אנדערער מייבם.","– האבן זיי זיך געאיילט און חתונה געהאט – נעמט מען זיי נישט אוועק.","– האט יעדער צוויי ברידער – טוט איין ברודער פון יעדער משפחה חליצה מיט איין שוועסטער (יעדער מיט אן אנדערע),","– און דער צווייטער ברודער פון יעדער משפחה מעג מייבם זיין די וואס די אנדערע משפחה האט מיט איר חליצה געטון.","– האבן ביידע ברידער פון איין משפחה זיך געאיילט און חליצה געטון – מעגן די צוויי פון דער אנדערער משפחה נישט ביידע מייבם זיין; נאר איינער טוט חליצה און איינער מייבם.","– האבן זיי זיך געאיילט און חתונה געהאט – נעמט מען זיי נישט אוועק."],
+he:["– שני אנשים, ראובן וזבולון, קידשו כל אחד אחת משתי אחיות, רחל ולאה – ואף אחד אינו יודע את מי קידש.","– כל אחד נותן שני גיטין – גט לכל אחות.","– מתו, ולכל אחד אח אחד – כל אח חולץ לשתיהן.","– לאחד אח אחד ולשני שני אחים – היחיד חולץ לשתיהן, ומן השניים: אחד חולץ ואחד מייבם.","– קדמו ונשאו – אין מוציאין מידם.","– לכל אחד שני אחים – אח אחד מכל משפחה חולץ לאחות אחת (כל אחד לאחות אחרת),","– והאח השני מכל משפחה מייבם את מי שהמשפחה השנייה חלצה לה.","– קדמו שני האחים של משפחה אחת וחלצו – לא ייבמו שני האחים האחרים, אלא אחד חולץ ואחד מייבם.","– קדמו ונשאו – אין מוציאין מידם."],
+en:["Two men, Reuven and Zevulun, each made kiddushin with one of two sisters, Rochel and Leah – and neither knows which one.","Each gives two gittin – one to each sister.","If they died and each has one brother – each brother does chalitza with both sisters.","If one has one brother and the other has two – the single brother does chalitza with both; of the two, one does chalitza and the other yibum.","If they rushed and married – we don't take them away.","If each has two brothers – one brother from each family does chalitza with one sister (each with a different one),","and the second brother of each family may do yibum with the woman the other family did chalitza with.","If both brothers of one family did chalitza first – the other two may not both do yibum; one does chalitza and one does yibum.","If they rushed and married – we don't take them away."]},
+"yevamos:2:8":{cut:[3,7,19,24,36],
+yi:["– די מצוה פון יבום איז אויפ׳ן עלטסטן ברודער.","– אבער אויב א יינגערער האט זיך פאראויסגעאיילט – האט ער זי.","– א מאן וועגן וועמען מ׳רעדט אז ער האט געהאט צו טון מיט א שפחה וואס איז נאכדעם באפרייט געווארן, אדער מיט א נכרית וואס האט זיך נאכדעם מגייר געווען – זאל ער זי נישט חתונה האבן (מ׳זאל נישט זאגן אז דער קול איז געווען אמת).","– אבער אויב ער האט שוין חתונה געהאט – נעמט מען זי נישט אוועק.","– א מאן וועגן וועמען מ׳רעדט מיט א פרוי וואס האט א מאן, און צוליב אים האט מען זי געשיידט פון איר מאן – אפילו ער האט זי חתונה געהאט, מוז ער זי געבן א גט."],
+he:["– מצוה בגדול ליבם.","– ואם קדם הקטן – זכה.","– אדם שנטען (יצא עליו קול) על שפחה שנשתחררה, או על נכרית שנתגיירה – לא יישא אותה (שלא יאמרו שהקול היה אמת).","– ואם נשא – אין מוציאין מידו.","– הנטען על אשת איש, ובגללו הוציאוה מבעלה – אף על פי שנשאה, יוציא."],
+en:["The mitzva of yibum belongs to the oldest brother.","But if a younger one did it first, she is his.","A man rumored to have been with a maidservant who was later freed, or a non-Jewish woman who later converted – shouldn't marry her (so people won't say the rumor was true).","But if he married her, we don't make them separate.","A man rumored with a married woman, who was taken away from her husband because of him – even if he married her, he must divorce her."]},
+"yevamos:2:9":{cut:[9,13,16,20,24,27,30],
+yi:["– א שליח וואס ברענגט א גט פון מדינת הים, און זאגט ״פאר מיר איז ער געשריבן און פאר מיר איז ער געחתמ׳ט געווארן״,","– מעג נישט חתונה האבן די פרוי (ער איז דער איינציגער עדות – מ׳זאל נישט חושד זיין אז ער האט געלויגנט פאר זיך).","– אזוי אויך איינער וואס זאגט עדות: ״ער איז געשטארבן״, ״איך האב אים געהרג׳עט״, אדער ״מיר האבן אים געהרג׳עט״,","– מעג נישט חתונה האבן זיין ווייב.","– רבי יהודה זאגט: אויב ער זאגט ״איך האב אים געהרג׳עט״,","– מעג די פרוי בכלל נישט חתונה האבן (ער מאכט זיך אליין פאר א רשע, און מ׳גלייבט אים נישט).","– ״מיר האבן אים געהרג׳עט״ – מעג זי חתונה האבן."],
+he:["– המביא גט ממדינת הים ואמר ״בפני נכתב ובפני נחתם״,","– לא יישא את האשה (הוא העד היחיד – שלא יחשדו שהעיד לטובתו).","– וכן המעיד ״מת״, ״הרגתיו״, או ״הרגנוהו״,","– לא יישא את אשתו.","– רבי יהודה אומר: אם אמר ״הרגתיו״,","– לא תינשא אשתו כלל (משים עצמו רשע, ואינו נאמן).","– ״הרגנוהו״ – תינשא."],
+en:["A messenger who brings a get from overseas and says “it was written and signed in front of me”","may not marry that woman himself (he is the only witness – people might suspect he did it for himself).","So too one who testifies “he died,” “I killed him,” or “we killed him”","may not marry his wife.","Rabbi Yehuda says: if he says “I killed him,”","the wife may not remarry at all (he calls himself a wicked person and isn't believed).","“We killed him” – she may remarry."]},
+"yevamos:2:10":{cut:[11,20,28,37,42],
+yi:["– א חכם וואס האט נישט מתיר געווען א נדר פון א פרוי, און צוליב דעם איז זי אסור געווארן צו איר מאן – זאל ער זי נישט חתונה האבן (מ׳זאל נישט חושד זיין).","– אבער אויב זי האט געמיאנט אדער חליצה געטון פאר אים – מעג ער זי חתונה האבן, ווייל דארט איז געווען א בית דין, נישט ער אליין.","– און די אלע (דער שליח, דער עד און דער חכם) – אויב זייערע ווייבער זענען שפעטער געשטארבן, מעגן די פרויען חתונה האבן מיט זיי.","– און אויב די פרויען האבן חתונה געהאט מיט אנדערע, און זענען געשיידט אדער אלמנות געווארן – מעגן זיי חתונה האבן מיט זיי.","– און די אלע פרויען מעגן חתונה האבן מיט זייערע זין אדער ברידער."],
+he:["– החכם שלא התיר את נדר האשה, ובגלל זה נאסרה על בעלה – לא יישאנה (שלא יחשדוהו).","– אבל אם מיאנה או חלצה בפניו – יישאנה, כי שם היה בית דין ולא הוא לבדו.","– וכולם (השליח, העד והחכם) – אם היו להם נשים ומתו, מותרות האשות האלו להינשא להם.","– ואם נישאו לאחרים ונתגרשו או נתאלמנו – מותרות להינשא להם.","– וכולן מותרות לבניהם או לאחיהם."],
+en:["A chacham who refused to annul a woman's neder, so she became forbidden to her husband – shouldn't marry her (so he won't be suspected).","But if she did mi'un or chalitza in front of him – he may marry her, because that was a beis din, not him alone.","And all of these (the messenger, the witness and the chacham) – if their own wives later died, these women may marry them.","And if the women married others and were divorced or widowed – they may marry them.","And all these women are allowed to marry their sons or brothers."]}
+});
+// ===== Yevamos Perek 3 =====
+Object.assign(window.BM,{
+"yevamos:3:1":{cut:[7,16,20,31],
+yi:["– פיר ברידער – ראובן, שמעון, לוי און יהודה. ראובן און שמעון האבן חתונה געהאט מיט צוויי שוועסטער, רחל און לאה.","– זענען ראובן און שמעון געשטארבן – טוען רחל און לאה חליצה, אבער נישט יבום (יעדע איז די שוועסטער פון דער אנדערער יבמה).","– און אויב לוי און יהודה האבן זיך געאיילט און זיי חתונה געהאט – מוזן זיי זיי געבן א גט.","– רבי אליעזר זאגט: בית שמאי זאגן – זיי מעגן בלייבן, און בית הלל זאגן – זיי מוזן זיי געבן א גט."],
+he:["– ארבעה אחים – ראובן, שמעון, לוי ויהודה. ראובן ושמעון נשואים לשתי אחיות, רחל ולאה.","– מתו ראובן ושמעון – רחל ולאה חולצות ולא מתייבמות (כל אחת היא אחות יבמתו).","– ואם לוי ויהודה קדמו ונשאו אותן – יוציאו.","– רבי אליעזר אומר: בית שמאי אומרים – יקיימו, ובית הלל אומרים – יוציאו."],
+en:["Four brothers – Reuven, Shimon, Levi and Yehuda. Reuven and Shimon were married to two sisters, Rochel and Leah.","Reuven and Shimon died – Rochel and Leah do chalitza, not yibum (each is the sister of the other yevama).","And if Levi and Yehuda rushed and married them – they must divorce them.","Rabbi Eliezer says: Beis Shammai say they may stay married; Beis Hillel say they must divorce."]},
+"yevamos:3:2":{cut:[12,15,22],
+yi:["– אויב איינע פון די שוועסטער, רחל, איז א ערוה פאר איינעם פון די ברידער, לוי (למשל זיין שוויגער) – איז ער אסור צו איר, אבער ער מעג מייבם זיין איר שוועסטער לאה.","– און דער צווייטער ברודער, יהודה, איז אסור צו ביידע (ווייל זיי זענען שוועסטער און ביידע זענען געבונדן צו אים).","– אבער אויב זי איז אסור נאר מיט אן איסור מצוה אדער איסור קדושה – טוען זיי חליצה און נישט יבום."],
+he:["– אם אחת מהאחיות, רחל, אסורה על אחד האחים, לוי, איסור ערוה (למשל חמותו) – אסור בה ומותר באחותה לאה.","– והאח השני, יהודה, אסור בשתיהן (שתיהן אחיות וזקוקות לו).","– אבל אם היא אסורה רק איסור מצוה או איסור קדושה – חולצות ולא מתייבמות."],
+en:["If one sister, Rochel, is an ervah to one brother, Levi (say, his mother-in-law) – he may not marry her, but he may do yibum with her sister Leah.","And the other brother, Yehuda, is forbidden to both (they are sisters, both bound to him).","But if she is forbidden only by an issur mitzva or issur kedusha – they do chalitza, not yibum."]},
+"yevamos:3:3":{cut:[8,14,22,28,32],
+yi:["– אויב רחל איז א ערוה פאר לוי,","– און לאה איז א ערוה פאר יהודה,","– דאן מעג יהודה מייבם זיין רחל, און לוי מעג מייבם זיין לאה.","– דאס איז וואס מ׳האט געזאגט (פרק ב): ״איר שוועסטער וואס איז זיין יבמה״ –","– טוט חליצה אדער יבום."],
+he:["– אם רחל אסורה על לוי איסור ערוה,","– ולאה אסורה על יהודה איסור ערוה,","– רחל מותרת ליהודה, ולאה מותרת ללוי.","– וזו היא שאמרו (פרק ב): ״אחותה כשהיא יבמתה״ –","– או חולצת או מתייבמת."],
+en:["If Rochel is an ervah to Levi,","and Leah is an ervah to Yehuda,","then Yehuda may do yibum with Rochel, and Levi with Leah.","This is what they meant (Perek 2): “her sister, when she is his yevama” –","does chalitza or yibum."]},
+"yevamos:3:4":{cut:[18,23,26,37,42,45],
+yi:["– דריי ברידער, צוויי פון זיי האבן חתונה געהאט מיט צוויי שוועסטער, אדער מיט א פרוי און איר טאכטער, אדער א פרוי און איר אייניקל (פון טאכטער אדער פון זון),","– און זיי זענען געשטארבן – טוען זיי חליצה און נישט יבום מיט׳ן דריטן ברודער.","– רבי שמעון זאגט: זיי זענען אינגאנצן פטור.","– אויב איינע פון זיי איז א ערוה פאר אים – איז ער אסור צו איר, און ער מעג מייבם זיין די אנדערע.","– אבער אויב זי איז נאר אסור מיט אן איסור מצוה אדער איסור קדושה –","– טוען זיי חליצה און נישט יבום."],
+he:["– שלושה אחים, שניים מהם נשואים לשתי אחיות, או לאשה ובתה, או לאשה ובת בתה, או לאשה ובת בנה,","– ומתו – חולצות ולא מתייבמות לאח השלישי.","– ורבי שמעון פוטר אותן לגמרי.","– היתה אחת מהן אסורה עליו איסור ערוה – אסור בה ומותר באחותה.","– איסור מצוה או איסור קדושה –","– חולצות ולא מתייבמות."],
+en:["Three brothers, two of them married to two sisters, or to a woman and her daughter, or a woman and her granddaughter (from a daughter or a son),","and they died – the women do chalitza with the third brother, not yibum.","Rabbi Shimon frees them completely.","If one of them is an ervah to him – he may not marry her, but may marry the other.","If it's only an issur mitzva or issur kedusha –","they do chalitza, not yibum."]},
+"yevamos:3:5":{cut:[9,17,22,32,43,55],
+yi:["– דריי ברידער: ראובן און שמעון האבן חתונה געהאט מיט צוויי שוועסטער, רחל און לאה, און לוי איז נאך נישט חתונה געהאט.","– ראובן איז געשטארבן, און לוי האט געמאכט א מאמר (קידושי יבום) מיט רחל,","– און דערנאך איז שמעון געשטארבן – און לאה פאלט אויך צו לוי.","– בית שמאי זאגן: רחל, זיין ״ווייב״ דורך׳ן מאמר, בלייבט מיט אים, און לאה גייט אוועק – ווייל זי איז זיין ווייבס שוועסטער.","– בית הלל זאגן: ער מוז רחל געבן א גט און חליצה, און לאה – חליצה.","– דאס איז וואס מ׳זאגט: ״וויי איז אים פאר זיין ווייב, און וויי איז אים פאר זיין ברודערס ווייב!״"],
+he:["– שלושה אחים: ראובן ושמעון נשואים לשתי אחיות, רחל ולאה, ולוי פנוי.","– מת ראובן, ולוי עשה מאמר ברחל,","– ואחר כך מת שמעון – ולאה נופלת גם היא ללוי.","– בית שמאי אומרים: רחל, אשתו במאמר, נשארת עמו, ולאה יוצאת משום אחות אשה.","– בית הלל אומרים: מוציא את רחל בגט ובחליצה, ואת לאה בחליצה.","– זו היא שאמרו: ״אוי לו על אשתו ואוי לו על אשת אחיו!״"],
+en:["Three brothers: Reuven and Shimon married two sisters, Rochel and Leah, and Levi was single.","Reuven died, and Levi made a ma'amar (yibum-kiddushin) with Rochel,","then Shimon died – so Leah also falls to Levi.","Beis Shammai say: Rochel, his “wife” through the ma'amar, stays with him, and Leah leaves as his wife's sister.","Beis Hillel say: he must give Rochel a get and chalitza, and Leah chalitza.","This is what they said: “Woe to him for his wife, and woe to him for his brother's wife!”"]},
+"yevamos:3:6":{cut:[10,20,28,36,46,56,64,72],
+yi:["– דריי ברידער: ראובן און שמעון האבן חתונה געהאט מיט צוויי שוועסטער, רחל און לאה, און לוי האט חתונה געהאט מיט א פרעמדע, דינה.","– ראובן איז געשטארבן, לוי האט מייבם געווען רחל, און לוי איז געשטארבן –","– גייט רחל אוועק (פאר שמעון) ווייל זי איז זיין ווייבס שוועסטער, און דינה – ווייל זי איז איר צרה.","– אויב לוי האט נאר געמאכט א מאמר מיט רחל און איז געשטארבן – טוט דינה חליצה, נישט יבום.","– נאכאמאל דריי ברידער: ראובן און שמעון מיט די שוועסטער רחל און לאה, און לוי מיט דינה.","– לוי איז געשטארבן, ראובן האט מייבם געווען דינה, און ראובן איז געשטארבן –","– גייט רחל אוועק ווייל זי איז שמעונ׳ס ווייבס שוועסטער, און דינה – ווייל זי איז איר צרה.","– אויב ראובן האט נאר געמאכט א מאמר מיט דינה און איז געשטארבן – טוט דינה חליצה, נישט יבום."],
+he:["– שלושה אחים: ראובן ושמעון נשואים לשתי אחיות, רחל ולאה, ולוי נשוי לאשה נכרית (לא קרובה), דינה.","– מת ראובן, לוי ייבם את רחל, ומת לוי –","– רחל יוצאת (משמעון) משום אחות אשה, ודינה – משום צרתה.","– אם לוי עשה רק מאמר ברחל ומת – דינה חולצת ולא מתייבמת.","– שוב שלושה אחים: ראובן ושמעון עם האחיות רחל ולאה, ולוי עם דינה.","– מת לוי, ראובן ייבם את דינה, ומת ראובן –","– רחל יוצאת משום אחות אשתו של שמעון, ודינה – משום צרתה.","– אם ראובן עשה רק מאמר בדינה ומת – דינה חולצת ולא מתייבמת."],
+en:["Three brothers: Reuven and Shimon married two sisters, Rochel and Leah, and Levi married an unrelated woman, Dina.","Reuven died, Levi did yibum with Rochel, and Levi died –","Rochel is free (from Shimon) as his wife's sister, and Dina as her tzara.","If Levi only made a ma'amar with Rochel and died – Dina does chalitza, not yibum.","Again three brothers: Reuven and Shimon with the sisters Rochel and Leah, and Levi with Dina.","Levi died, Reuven did yibum with Dina, and Reuven died –","Rochel is free as Shimon's wife's sister, and Dina as her tzara.","If Reuven only made a ma'amar with Dina and died – Dina does chalitza, not yibum."]},
+"yevamos:3:7":{cut:[10,23,28,38,48,57,60,69],
+yi:["– דריי ברידער: ראובן און שמעון מיט די שוועסטער רחל און לאה, און לוי מיט דינה.","– ראובן איז געשטארבן, לוי האט מייבם געווען רחל, און דערנאך איז שמעונ׳ס ווייב לאה געשטארבן,","– און נאכדעם איז לוי געשטארבן –","– איז רחל אסור צו שמעון אויף אייביג – ווייל זי איז אים געווען אסור פאר איין מינוט (ווען ראובן איז געשטארבן איז זי געווען זיין ווייבס שוועסטער).","– נאכאמאל דריי ברידער: ראובן און שמעון מיט רחל און לאה, און לוי מיט דינה.","– ראובן האט געגעבן רחל א גט, און לוי איז געשטארבן,","– האט ראובן מייבם געווען דינה, און ראובן איז געשטארבן –","– דאס איז וואס מ׳האט געזאגט: ״אויב זיי זענען געשטארבן אדער געגט געווארן, זענען זייערע צרות מותר״ – דינה מעג מייבם ווערן מיט שמעון."],
+he:["– שלושה אחים: ראובן ושמעון עם האחיות רחל ולאה, ולוי עם דינה.","– מת ראובן, לוי נשא את רחל ביבום, ואחר כך מתה לאה, אשת שמעון,","– ואחר כך מת לוי –","– רחל אסורה על שמעון עולמית, הואיל ונאסרה עליו שעה אחת (כשמת ראובן הייתה אחות אשתו).","– שוב שלושה אחים: ראובן ושמעון עם רחל ולאה, ולוי עם דינה.","– ראובן גירש את רחל, ומת לוי,","– וראובן ייבם את דינה, ומת –","– זו היא שאמרו: ״וכולן שמתו או נתגרשו – צרותיהן מותרות״ – דינה מתייבמת לשמעון."],
+en:["Three brothers: Reuven and Shimon with the sisters Rochel and Leah, and Levi with Dina.","Reuven died, Levi did yibum with Rochel, then Shimon's wife Leah died,","and afterwards Levi died –","Rochel is forbidden to Shimon forever, because she was forbidden to him for one moment (when Reuven died she was his wife's sister).","Again three brothers: Reuven and Shimon with Rochel and Leah, and Levi with Dina.","Reuven divorced Rochel, and Levi died,","then Reuven did yibum with Dina, and died –","This is what they said: “if they died or were divorced, their tzaros are allowed” – Dina may do yibum with Shimon."]},
+"yevamos:3:8":{cut:[13,16,28,30,50,53],
+yi:["– און אין אלע פעלער ווען די קידושין אדער דער גט פון דער ערוה איז געווען א ספק – טוען די צרות חליצה, אבער נישט יבום.","– וואס הייסט א ספק קידושין?","– ער האט צוגעווארפן קידושין צו איר, און מ׳ווייסט נישט צי עס איז געפאלן נעענטער צו אים אדער נעענטער צו איר – דאס איז א ספק קידושין.","– וואס הייסט א ספק גירושין?","– ער האט געשריבן דעם גט מיט זיין אייגענער האנט אבער אן עדים; אדער מיט עדים אבער אן א דאטום; אדער מיט א דאטום אבער נאר מיט איין עד –","– דאס איז א ספק גירושין."],
+he:["– ובכל המקרים שהיו קידושי הערוה או גירושיה בספק – הצרות חולצות ולא מתייבמות.","– כיצד ספק קידושין?","– זרק לה קידושין, ספק קרוב לו ספק קרוב לה – זהו ספק קידושין.","– ספק גירושין?","– כתב את הגט בכתב ידו ואין עליו עדים; יש עליו עדים ואין בו זמן; יש בו זמן ואין בו אלא עד אחד –","– זהו ספק גירושין."],
+en:["In all the cases where the ervah's kiddushin or divorce was doubtful – the tzaros do chalitza, not yibum.","What is a doubtful kiddushin?","He threw the kiddushin to her, and it's unclear whether it landed closer to him or to her – that's a doubtful kiddushin.","A doubtful divorce?","He wrote the get in his own handwriting but there are no witnesses; or witnesses but no date; or a date but only one witness –","that's a doubtful divorce."]},
+"yevamos:3:9":{cut:[13,18,36,44,58,68],
+yi:["– דריי ברידער, ראובן, שמעון און לוי, האבן חתונה געהאט מיט דריי פרעמדע פרויען. ראובן איז געשטארבן, שמעון האט געמאכט א מאמר מיט זיין אלמנה, און שמעון איז געשטארבן –","– טוען ביידע פרויען (פאר לוי) חליצה און נישט יבום,","– ווייל דער פסוק זאגט ״און איינער פון זיי שטארבט… איר יבם זאל קומען צו איר״ – א פרוי וואס איז געבונדן צו איין יבם, נישט צו צוויי יבמין (און דורכ׳ן מאמר איז זי א ביסל געבונדן צו שמעון אויך).","– רבי שמעון זאגט: לוי מעג מייבם זיין וועלכע ער וויל, און טון חליצה מיט דער צווייטער.","– צוויי ברידער האבן חתונה געהאט מיט צוויי שוועסטער. איינער איז געשטארבן, און דערנאך איז די ווייב פונעם צווייטן געשטארבן –","– איז די אלמנה אסור צו אים אויף אייביג – ווייל זי איז אים געווען אסור פאר איין מינוט."],
+he:["– שלושה אחים, ראובן, שמעון ולוי, נשואים לשלוש נשים נכריות. מת ראובן, ושמעון עשה מאמר באלמנתו, ומת שמעון –","– הרי שתיהן חולצות ולא מתייבמות (ללוי),","– שנאמר ״ומת אחד מהם… יבמה יבא עליה״ – שעליה זיקת יבם אחד, ולא זיקת שני יבמים (ובגלל המאמר יש בה זיקה גם לשמעון).","– רבי שמעון אומר: מייבם לאיזו שירצה, וחולץ לשנייה.","– שני אחים נשואים לשתי אחיות. מת אחד, ואחר כך מתה אשתו של השני –","– הרי היא אסורה עליו עולמית, הואיל ונאסרה עליו שעה אחת."],
+en:["Three brothers, Reuven, Shimon and Levi, married three unrelated women. Reuven died, Shimon made a ma'amar with his widow, and Shimon died –","both women do chalitza (with Levi), not yibum,","because the pasuk says “one of them dies… her yavam shall come to her” – a woman bound to one yavam, not two (through the ma'amar she is partly bound to Shimon too).","Rabbi Shimon says: Levi may do yibum with whichever he wants, and chalitza with the other.","Two brothers married two sisters. One died, and afterwards the other brother's wife died –","the widow is forbidden to him forever, because she was forbidden to him for one moment."]},
+"yevamos:3:10":{cut:[16,22,27,34,39,46,55,61],
+yi:["– צוויי מענער האבן מקדש געווען צוויי פרויען, און ביי דער חופה האבן זיי (בטעות) געביטן – יעדער האט גענומען דעם אנדערנס כלה –","– זענען זיי חייב פאר אשת איש.","– אויב די מענער זענען געווען ברידער – אויך פאר אשת אח.","– אויב די פרויען זענען געווען שוועסטער – אויך פאר ״אשה אל אחותה״.","– אויב זיי זענען געווען נדות – אויך פאר נדה.","– מ׳שיידט זיי אפ דריי חדשים – טאמער זענען זיי טראגעדיג (מ׳זאל וויסן ווער איז דער טאטע).","– אויב זיי זענען געווען צו יונג צו האבן קינדער – גיט מען זיי צוריק גלייך.","– און אויב זיי זענען געווען טעכטער פון כהנים – זענען זיי פסול געווארן פון עסן תרומה."],
+he:["– שני אנשים שקידשו שתי נשים, ובשעת כניסתן לחופה החליפו (בטעות) – כל אחד לקח את כלתו של השני –","– הרי הם חייבים משום אשת איש.","– היו אחים – גם משום אשת אח.","– היו אחיות – גם משום אשה אל אחותה.","– היו נדות – גם משום נדה.","– ומפרישין אותן שלושה חודשים – שמא מעוברות הן.","– היו קטנות שאינן ראויות לילד – מחזירין אותן מיד.","– ואם היו בנות כהנים – נפסלו מן התרומה."],
+en:["Two men made kiddushin with two women, and at the chuppah they were swapped by mistake – each took the other's kallah –","they are liable for eishes ish.","If the men were brothers – also for a brother's wife.","If the women were sisters – also for “a woman with her sister.”","If they were niddah – also for niddah.","They are kept apart three months, in case they are expecting (so we know who the father is).","If they were too young to have children – they are returned right away.","And if they were kohanim's daughters – they may no longer eat teruma."]}
+});
+
 </script>
 <script>
 // Word glossary: word → [English, Yiddish]. Prefix meanings in GLP.
@@ -1726,7 +1894,7 @@ const YPEREK=[null,
  ["Rabban Gamliel","רבן גמליאל"],["HaBa Al Yevimto","הבא על יבמתו"],["Almanah L'Kohen Gadol","אלמנה לכהן גדול"],["HeArel","הערל"],
  ["Yesh Mutaros","יש מותרות"],["HaIsha Rabbah","האשה רבה"],["Nos'in Al HaAnusa","נושאין על האנוסה"],["Mitzvas Chalitzah","מצות חליצה"],
  ["Beis Shammai","בית שמאי"],["Cheresh SheNasa","חרש שנשא"],["HaIsha Shalom","האשה שלום"],["HaIsha Basra","האשה בתרא"]];
-const YMETA={en:{kW:"married",kR:"how she is related to Shimon",kC:"parent → child",kG:"green frame = Levi's family (Levi, his widow, the tzara)",kD:"light ✕ = passed away · dashed = died / divorced before",viewF:"📋 Full – every case",viewS:"⚡ Short summary",bFull:"Full",bShort:"Summary",title:"Mishnayos Yevamos",sub:"Every mishna as a flowchart, for kids · 16 perakim · 123 mishnayos",itTitle:"What is Yevamos about?",intro:["A man passes away with no children","The Torah says (Devarim 25): his brother should marry the widow",{b:["YIBUM – the brother marries her","CHALITZA – a ceremony with a shoe that frees her"]},"This masechta teaches all the rules!"]},he:{kW:"נשואים",kR:"איך היא קרובה לשמעון",kC:"הורה → ילד",kG:"מסגרת ירוקה = משפחת לוי (לוי, אלמנתו והצרה)",kD:"✕ בהיר = נפטר · מקווקו = מת / התגרש קודם",viewF:"📋 מלא – כל המקרים",viewS:"⚡ סיכום קצר",bFull:"מלא",bShort:"סיכום",title:"משניות יבמות",sub:"כל משנה בתרשים זרימה, לילדים · ט״ז פרקים · קכ״ג משניות",itTitle:"במה עוסקת מסכת יבמות?",intro:["אדם נפטר בלי ילדים","התורה אומרת (דברים כה): אחיו ישא את האלמנה",{b:["יבום – האח נושא אותה","חליצה – טקס עם נעל שמשחרר אותה"]},"המסכת מלמדת את כל הדינים!"]},yi:{kW:"חתונה",kR:"ווי זי איז א קרובה פון שמעון",kC:"עלטערן → קינד",kG:"גרינע ראם = לוי׳ס משפחה (לוי, זיין אלמנה, די צרה)",kD:"לייכטער ✕ = נפטר געווארן · געשטריכלט = געשטארבן / געגט פריער",viewF:"📋 פולשטענדיג – אלע פאלן",viewS:"⚡ קורצע סיכום",bFull:"פולשטענדיג",bShort:"סיכום",title:"משניות יבמות",sub:"יעדע משנה אלס א פלאו-טשארט, פאר קינדער · ט״ז פרקים · קכ״ג משניות",itTitle:"וועגן וואס רעדט מסכת יבמות?",intro:["א מאן ווערט נפטר אן קינדער","די תורה זאגט (דברים כה): זיין ברודער זאל חתונה האבן מיט די אלמנה",{b:["יבום – דער ברודער נעמט זי","חליצה – א צערעמאניע מיט א שוך וואס באפרייט איר"]},"די מסכתא לערנט אלע דינים!"]}};
+const YMETA={en:{kW:"married",kR:"how she is related to Shimon",kC:"parent → child",kG:"green frame = Shimon's family (Shimon, his widow, the tzara)",kD:"light ✕ = passed away · dashed = died / divorced before",viewF:"📋 Full – every case",viewS:"⚡ Short summary",bFull:"Full",bShort:"Summary",title:"Mishnayos Yevamos",sub:"Every mishna as a flowchart, for kids · 16 perakim · 123 mishnayos",itTitle:"What is Yevamos about?",intro:["A man passes away with no children","The Torah says (Devarim 25): his brother should marry the widow",{b:["YIBUM – the brother marries her","CHALITZA – a ceremony with a shoe that frees her"]},"This masechta teaches all the rules!"]},he:{kW:"נשואים",kR:"איך היא קרובה לשמעון",kC:"הורה → ילד",kG:"מסגרת ירוקה = משפחת שמעון (שמעון, אלמנתו והצרה)",kD:"✕ בהיר = נפטר · מקווקו = מת / התגרש קודם",viewF:"📋 מלא – כל המקרים",viewS:"⚡ סיכום קצר",bFull:"מלא",bShort:"סיכום",title:"משניות יבמות",sub:"כל משנה בתרשים זרימה, לילדים · ט״ז פרקים · קכ״ג משניות",itTitle:"במה עוסקת מסכת יבמות?",intro:["אדם נפטר בלי ילדים","התורה אומרת (דברים כה): אחיו ישא את האלמנה",{b:["יבום – האח נושא אותה","חליצה – טקס עם נעל שמשחרר אותה"]},"המסכת מלמדת את כל הדינים!"]},yi:{kW:"חתונה",kR:"ווי זי איז א קרובה פון שמעון",kC:"עלטערן → קינד",kG:"גרינע ראם = שמעונ׳ס משפחה (שמעון, זיין אלמנה, די צרה)",kD:"לייכטער ✕ = נפטר געווארן · געשטריכלט = געשטארבן / געגט פריער",viewF:"📋 פולשטענדיג – אלע פאלן",viewS:"⚡ קורצע סיכום",bFull:"פולשטענדיג",bShort:"סיכום",title:"משניות יבמות",sub:"יעדע משנה אלס א פלאו-טשארט, פאר קינדער · ט״ז פרקים · קכ״ג משניות",itTitle:"וועגן וואס רעדט מסכת יבמות?",intro:["א מאן ווערט נפטר אן קינדער","די תורה זאגט (דברים כה): זיין ברודער זאל חתונה האבן מיט די אלמנה",{b:["יבום – דער ברודער נעמט זי","חליצה – א צערעמאניע מיט א שוך וואס באפרייט איר"]},"די מסכתא לערנט אלע דינים!"]}};
 window.MAS=window.MAS||{};
 MAS.yevamos={key:"yevamos",D:window.D,F:window.F||[],PEREK:YPEREK,meta:YMETA,sef:"Mishnah_Yevamot",name:["Yevamos","יבמות","יבמות"]};
 const ORDER=["yevamos","shabbos","sukkah","eruvin"];
@@ -1773,9 +1941,9 @@ function flowHTML(steps){
     if(i>0)h+='<div class="arrow"></div>';
     const last=i===steps.length-1;
     if(s&&s.b)h+='<div class="branch">'+s.b.map(x=>'<div class="box">'+esc(x)+'</div>').join("")+'</div>';
-    else if(s&&s.dg)h+=drawDiagram(s.dg,LI());
+    else if(s&&s.dg)h+=(window.XFT_ON&&window.expandedHTML?expandedHTML(s.dg,LI()):drawDiagram(s.dg,LI()));
     else if(s&&s.pics)h+=picsHTML(s,LI());
-    else if(s&&s.grid)h+='<div class="dgrid">'+s.grid.map(id=>drawDiagram(id,LI())).join("")+'</div>';
+    else if(s&&s.grid)h+=window.XFT_ON&&window.expandedHTML?'<div class="xgrid">'+s.grid.map(id=>expandedHTML(id,LI())).join("")+'</div>':'<div class="dgrid">'+s.grid.map(id=>drawDiagram(id,LI())).join("")+'</div>';
     else if(s&&s.li)h+='<div class="box list"><b>'+esc(s.h)+'</b><ol>'+s.li.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol></div>';
     else if(TAGRE.test(s))h+='<div class="tag">'+esc(s)+'</div>';
     else h+='<div class="box'+(i===0?" first":"")+(last?" result":"")+'">'+esc(s)+'</div>';
@@ -1802,7 +1970,11 @@ const TX=()=>(window.TXT||{})[mas];
 const BX=()=>(window.BRT||{})[mas];
 const mtext=(c,m)=>{const t=TX();return t&&t[c]&&t[c][m-1]||""};
 const KW={"בתו":"bat","ובת בתו":"basbat","בת בתו":"basbat","ובת בנו":"basben","בת אשתו":"basishto","ובת בנה":"basbnah","ובת בתה":"basbitah","חמותו":"chamoso","ואם חמותו":"emchamoso","ואם חמיו":"emchamiv","אחותו מאמו":"achosomeimo","ואחות אמו":"achosimo","ואחות אשתו":"achosishto","ואשת אחיו מאמו":"eshesachivmeimo","ואשת אחיו שלא היה בעולמו":"shelohaya","וכלתו":"kalaso","צרותיהן":"tzaraok","אמו":"r_em","ואשת אביו":"r_eshesaviv","ואחות אביו":"r_achosaviv","ואחותו מאביו":"r_achosomeaviv","ואשת אחי אביו":"r_eshesachiaviv","ואשת אחיו מאביו":"r_eshesachiv"};
-function wordsHTML(text,c,m){
+function numText(c,m,text){const k=mas+":"+c+":"+m,R=(window.BMNUM||{})[k],B=(window.BM||{})[k];if(!R||!B||!text)return text;
+  const W=text.split(/\s+/),ins={};let n=0;for(let i=R[0];i<=R[1];i++){n++;ins[i===0?0:B.cut[i-1]]=n}
+  return W.map((w,i)=>(ins[i]?"§"+ins[i]+"§ ":"")+w).join(" ")}
+function wordsHTML(text,c,m){return wordsHTML0(text,c,m).replace(/§(\d+)§/g,'<sup class="cn">$1</sup>')}
+function wordsHTML0(text,c,m){
   const parts=text.split(/(\s+)/);
   return parts.map((p,i)=>{if(!/[\u05d0-\u05ea]/.test(p))return esc(p);
     const w=p.replace(/[^\u05d0-\u05ea]/g,"");
@@ -1816,10 +1988,12 @@ function biurHTML(x,t){
   const key=mas+":"+x.c+":"+x.m,B=(window.BM||{})[key],txt=mtext(x.c,x.m);
   if(!B||!txt)return '<div class="mtext"><span class="lbl">'+t.mt+'</span>'+wordsHTML(txt,x.c,x.m)+'</div><p class="khint">'+t.bmSoon+'</p>';
   const W=txt.split(/\s+/);let st=0,h="";
-  B.cut.forEach((end,i)=>{const seg=W.slice(st,end).join(" ");st=end;const ex=(B[lang]||B.he)[i]||"";
+  const R=(window.BMNUM||{})[key];let nn=0;
+  B.cut.forEach((end,i)=>{let seg=W.slice(st,end).join(" ");st=end;const ex=(B[lang]||B.he)[i]||"";if(R&&i>=R[0]&&i<=R[1])seg="§"+(++nn)+"§ "+seg;
     h+=lang==="en"?'<div class="bmrow"><div class="bmw" dir="rtl">'+wordsHTML(seg,x.c,x.m)+'</div><div class="bmx">'+esc(ex)+'</div></div>'
                   :'<span class="bmw">'+wordsHTML(seg,x.c,x.m)+'</span> <span class="bmx">'+esc(ex)+'</span> ';});
-  return '<div class="biur'+(lang==="en"?" en":"")+'">'+h+'</div>';
+  const F0=(FMx()[x.c+"-"+x.m]||x)[lang]||{},vis=(F0.s||[]).filter(s=>s&&(s.dg||s.grid||s.pics));
+  return '<div class="biur'+(lang==="en"?" en":"")+'">'+h+'</div>'+(vis.length?'<div class="bmcharts"><div class="bmch">✱ '+({en:"Charts",he:"תרשימים",yi:"טשארטס"})[lang]+'</div>'+flowHTML(vis).replace(/<div class="arrow"><\/div>/g,"")+'</div>':'');
 }
 function renderDaf(t){
   const T2=TX();let h="";
@@ -1895,7 +2069,8 @@ function render(){
    const base="pdf/"+mas.charAt(0).toUpperCase()+mas.slice(1)+"-"+lang;
    $("#bookrow").innerHTML='<a href="'+base+'-booklet.pdf" target="_blank" rel="noopener">'+BK[0]+'</a><a href="'+base+'-FOLD-print.pdf" target="_blank" rel="noopener">'+BK[1]+'</a>';}
   $("#filters").innerHTML='<span class="chip" style="border-color:#1d4e89;color:#1d4e89" data-l="0">'+t.all+'</span>'+[1,2,3,4].map(l=>'<span class="chip l'+l+(levelOn[l]?"":" off")+'" data-l="'+l+'">'+EMO[l]+" "+t.levels[l-1]+'</span>').join("");
-  $("#view").innerHTML=(hasF()?'<button data-v="1" class="'+(mode==="flow"&&full?"on":"")+'">'+t.viewF+'</button><button data-v="0" class="'+(mode==="flow"&&!full?"on":"")+'">'+t.viewS+'</button>':'')+(TX()?'<button data-v="biur" class="'+(mode==="biur"?"on":"")+'">'+t.vBiur+'</button><button data-v="daf" class="'+(mode==="daf"?"on":"")+'">'+t.vDaf+'</button>':'');
+  window.XFT_ON=(()=>{try{return localStorage.getItem("mish-xft")==="1"}catch(e){return false}})();
+  $("#view").innerHTML=(mas==="yevamos"?'<label class="xft"><input type="checkbox" id="xftBox"'+(XFT_ON?' checked':'')+'> '+({en:"🌳 Expanded family tree (step by step)",he:"🌳 עץ משפחה מורחב (שלב אחר שלב)",yi:"🌳 משפחה־בוים שריט נאך שריט"})[lang]+'</label>':'')+(hasF()?'<button data-v="1" class="'+(mode==="flow"&&full?"on":"")+'">'+t.viewF+'</button><button data-v="0" class="'+(mode==="flow"&&!full?"on":"")+'">'+t.viewS+'</button>':'')+(TX()?'<button data-v="biur" class="'+(mode==="biur"?"on":"")+'">'+t.vBiur+'</button><button data-v="daf" class="'+(mode==="daf"?"on":"")+'">'+t.vDaf+'</button>':'');
 
   $("#foot").textContent=t.foot;
   renderSide();
@@ -1917,10 +2092,50 @@ function renderMain(){
       h+='<section class="perek" id="p'+cur+'"><div class="perek-h"><div><h2>'+t.perek+" "+(lang==="en"?cur:HEB(cur))+" – "+(lang==="en"?M().PEREK[cur][0]:M().PEREK[cur][1])+'</h2>'+(lang==="en"?'<div class="pheb">'+M().PEREK[cur][1]+'</div>':'')+'</div></div>';
     }
     const d=V(x);
-    h+='<article class="card l'+x.l+(window.KIDS&&KIDS.isDone(x.c,x.m)?' isdone':'')+'" id="m'+x.c+'-'+x.m+'"><div class="ctop"><span class="num">'+numLabel(x.c,x.m)+'</span><span class="ctitle">'+esc(d.t)+'</span><span class="chip l'+x.l+'">'+EMO[x.l]+" "+t.levels[x.l-1]+'</span>'+(hasF()?'<span class="badge">'+(isFull(x)?t.bFull:t.bShort)+'</span>':'')+'<button class="speak'+(window.REC&&REC.has(x.c,x.m)?' mine':'')+'" data-k="'+x.c+'-'+x.m+'">'+t.read+'</button>'+(window.REC?REC.bar(x.c,x.m):'')+'<a class="src noprint" target="_blank" rel="noopener" href="https://www.sefaria.org/'+M().sef+'.'+x.c+'.'+x.m+'?lang=he">'+t.src+'</a></div>'+(window.KIDS?KIDS.cardBar(x.c,x.m):'')+(mode==="biur"?biurHTML(x,t):(mtext(x.c,x.m)?'<div class="mtext"><span class="lbl">'+t.mt+'</span>'+wordsHTML(mtext(x.c,x.m),x.c,x.m)+'</div>':'')+(x.pending&&!(d.s||[]).length?'<p class="khint">'+t.pendingT+'</p>':'<div class="flow">'+flowHTML(d.s)+'</div>'))+'</article>';
+    h+='<article class="card l'+x.l+(window.KIDS&&KIDS.isDone(x.c,x.m)?' isdone':'')+'" id="m'+x.c+'-'+x.m+'"><div class="ctop"><span class="num">'+numLabel(x.c,x.m)+'</span><span class="ctitle">'+esc(d.t)+'</span><span class="chip l'+x.l+'">'+EMO[x.l]+" "+t.levels[x.l-1]+'</span>'+(hasF()?'<span class="badge">'+(isFull(x)?t.bFull:t.bShort)+'</span>':'')+'<button class="speak'+(window.REC&&REC.has(x.c,x.m)?' mine':'')+'" data-k="'+x.c+'-'+x.m+'">'+t.read+'</button>'+(window.REC?REC.bar(x.c,x.m):'')+'<a class="src noprint" target="_blank" rel="noopener" href="https://www.sefaria.org/'+M().sef+'.'+x.c+'.'+x.m+'?lang=he">'+t.src+'</a></div>'+(window.KIDS?KIDS.cardBar(x.c,x.m):'')+(mode==="biur"?biurHTML(x,t):(mtext(x.c,x.m)?'<div class="mtext"><span class="lbl">'+t.mt+'</span>'+wordsHTML(numText(x.c,x.m,mtext(x.c,x.m)),x.c,x.m)+'</div>':'')+(x.pending&&!(d.s||[]).length?'<p class="khint">'+t.pendingT+'</p>':'<div class="flow">'+flowHTML(d.s)+'</div>'))+'</article>';
   });
   h+="</section>";
   $("#main").innerHTML=h;
+}
+
+
+/* ---- print settings ---- */
+const PT={en:{h:"🖨️ Print settings",what:"What to print",mt:"Mishna text",bm:"Biur meshulav (mishna + explanation woven)",fl:"Explanation / flowchart",ch:"Charts & family trees",xft:"Expanded family trees (step by step)",where:"Where to put the charts",on:"On the page, next to the mishna",back:"All together at the back",col:"Color",bw:"Black & white (saves ink)",big:"Bigger letters",go:"Print / save PDF",book:"📕 Ready-made booklet to fold & staple",cancel:"Cancel",note:"Tip: in the print window choose “Save as PDF” to get a file."},
+ he:{h:"🖨️ הגדרות הדפסה",what:"מה להדפיס",mt:"לשון המשנה",bm:"ביאור משולב (משנה ופירוש יחד)",fl:"הסבר / תרשים זרימה",ch:"תרשימים ועצי משפחה",xft:"עצי משפחה מורחבים (שלב אחר שלב)",where:"היכן לשים את התרשימים",on:"בעמוד, ליד המשנה",back:"כולם יחד בסוף",col:"צבעוני",bw:"שחור־לבן (חוסך דיו)",big:"אותיות גדולות יותר",go:"הדפסה / שמירה כ־PDF",book:"📕 חוברת מוכנה לקיפול והידוק",cancel:"ביטול",note:"טיפ: בחלון ההדפסה בחרו „שמור כ־PDF” כדי לקבל קובץ."},
+ yi:{h:"🖨️ דרוק־איינשטעלונגען",what:"וואס צו דרוקן",mt:"די משנה",bm:"ביאור משולב (משנה מיט פירוש צוזאמען)",fl:"הסבר / פלאו־טשארט",ch:"טשארטס און משפחה־ביימער",xft:"משפחה־ביימער שריט נאך שריט",where:"וואו צו לייגן די טשארטס",on:"אויפ׳ן בלאט, לעבן דער משנה",back:"אלע צוזאמען הינטן",col:"קאליר",bw:"שווארץ־ווייס (שפארט טינט)",big:"גרעסערע אותיות",go:"דרוקן / סעיוון אלס PDF",book:"📕 פארטיגע בראשור צו צונויפלייגן",cancel:"צוריק",note:"טיפ: אינעם דרוק־פענסטער קלויבט „Save as PDF” צו באקומען א טעקע."}};
+let PS={mt:1,bm:0,fl:1,ch:1,xft:0,where:"on",bw:0,big:0};try{Object.assign(PS,JSON.parse(localStorage.getItem("mish-print")||"{}"))}catch(e){}
+function openPrint(){
+ const t=PT[lang],ck=(k,l)=>'<label class="pr"><input type="checkbox" data-k="'+k+'"'+(PS[k]?" checked":"")+'> '+l+'</label>',rd=(v,l)=>'<label class="pr"><input type="radio" name="pw" value="'+v+'"'+(PS.where===v?" checked":"")+'> '+l+'</label>';
+ const base="pdf/"+mas.charAt(0).toUpperCase()+mas.slice(1)+"-"+lang;
+ let m=document.getElementById("prmodal");if(!m){m=document.createElement("div");m.id="prmodal";document.body.appendChild(m)}
+ m.innerHTML='<div class="prbox"><h3>'+t.h+'</h3><b>'+t.what+'</b>'+ck("mt",t.mt)+ck("bm",t.bm)+ck("fl",t.fl)+ck("ch",t.ch)+(mas==="yevamos"?ck("xft",t.xft):"")+
+  '<b>'+t.where+'</b>'+rd("on",t.on)+rd("back",t.back)+'<b>&nbsp;</b>'+ck("bw",t.bw)+ck("big",t.big)+
+  '<div class="prrow"><button class="btn" id="prGo">'+t.go+'</button><button class="btn ghost" id="prNo">'+t.cancel+'</button></div><a class="prbook" href="'+base+'-FOLD-print.pdf" target="_blank" rel="noopener">'+t.book+'</a><p class="khint">'+t.note+'</p></div>';
+ m.style.display="flex";
+ m.querySelector("#prNo").onclick=()=>{m.style.display="none"};
+ m.querySelector("#prGo").onclick=()=>{
+  m.querySelectorAll("input[data-k]").forEach(x=>PS[x.dataset.k]=x.checked?1:0);const w=m.querySelector('input[name=pw]:checked');PS.where=w?w.value:"on";
+  try{localStorage.setItem("mish-print",JSON.stringify(PS))}catch(e){}
+  m.style.display="none";doPrint();
+ };
+}
+function doPrint(){
+ const keep={mode,full,xft:window.XFT_ON};
+ // build a print-only copy of the page
+ mode=PS.bm?"biur":"flow";full=true;window.XFT_ON=!!PS.xft;render();
+ const B=document.body;B.classList.add("prmode");B.classList.toggle("pr-nomt",!PS.mt);B.classList.toggle("pr-nofl",!PS.fl||PS.bm&&!PS.fl);B.classList.toggle("pr-noch",!PS.ch);B.classList.toggle("pr-bw",!!PS.bw);B.classList.toggle("pr-big",!!PS.big);
+ let back=document.getElementById("prback");if(back)back.remove();
+ if(PS.ch&&PS.where==="back"){
+  back=document.createElement("section");back.id="prback";back.innerHTML='<h2 class="prbh">'+({en:"Charts",he:"תרשימים",yi:"טשארטס"})[lang]+'</h2>';
+  document.querySelectorAll("#main article.card").forEach(c=>{const figs=c.querySelectorAll("figure.dg,figure.pic,.xsteps");if(!figs.length)return;
+   const h=document.createElement("div");h.className="prbt";h.textContent=c.querySelector(".num").textContent+" "+c.querySelector(".ctitle").textContent;back.appendChild(h);
+   const wrap=document.createElement("div");wrap.className="prbw";figs.forEach(f=>{if(!f.closest(".xsteps")||f.classList.contains("xsteps"))wrap.appendChild(f)});back.appendChild(wrap)});
+  document.getElementById("main").after(back);
+  document.querySelectorAll("#main .dgrid,#main .pics,#main .xgrid,#main .bmcharts").forEach(x=>{if(!x.querySelector("figure"))x.remove()});
+ }
+ const done=()=>{window.removeEventListener("afterprint",done);B.classList.remove("prmode","pr-nomt","pr-nofl","pr-noch","pr-bw","pr-big");const bk=document.getElementById("prback");if(bk)bk.remove();mode=keep.mode;full=keep.full;window.XFT_ON=keep.xft;render()};
+ window.addEventListener("afterprint",done);
+ setTimeout(()=>window.print(),300);
 }
 
 /* ---- read aloud ---- */
@@ -2005,6 +2220,7 @@ document.addEventListener("click",e=>{
   if(mb){stopSpeak();mas=mb.dataset.mas;try{localStorage.setItem("yev-mas",mas)}catch(_){}$("#q").value="";levelOn=[0,1,1,1,1];render();window.scrollTo(0,0);return}
   const f=e.target.closest("#filters .chip");
   if(f){const l=+f.dataset.l;if(l===0)levelOn=[0,1,1,1,1];else{const only=levelOn.filter(Boolean).length===4;if(only){levelOn=[0,0,0,0,0];levelOn[l]=1}else levelOn[l]=levelOn[l]?0:1;if(!levelOn.some(Boolean))levelOn=[0,1,1,1,1]}render();return}
+  if(e.target&&e.target.id==="xftBox"){try{localStorage.setItem("mish-xft",e.target.checked?"1":"0")}catch(_){}render();return}
   const vb=e.target.closest("#view button");
   if(vb){hideTip();if(vb.dataset.v==="daf")mode="daf";else if(vb.dataset.v==="biur")mode="biur";else{mode="flow";full=vb.dataset.v==="1"}render();return}
   const sp=e.target.closest(".speak");
@@ -2046,7 +2262,7 @@ function openVoice(){
   m.querySelector("#vTest").onclick=e=>{const x=M().D[0];say([mishnaSpeech(x).slice(0,220)],e.currentTarget)};
   m.querySelector("#vClose").onclick=()=>{stopSpeak();m.style.display="none"};
 }
-$("#printBtn").addEventListener("click",()=>{stopSpeak();window.print()});
+$("#printBtn").addEventListener("click",()=>{stopSpeak();openPrint()});
 try{if("speechSynthesis" in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}}catch(e){}
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude\.ai|claudeusercontent/.test(location.host))navigator.serviceWorker.register("sw.js")}catch(e){}
 window.onKidChange=()=>{const v=window.KIDS&&KIDS.viewForKid();if(v&&mode!=="daf")full=(v==="full");render()};
@@ -2155,6 +2371,30 @@ window.QB=Object.assign(window.QB||{},{
      he:{q:"דיין היה אחד משלושה בחליצה. האם מותר לו לשאתה?",a:"כן – הוא רק אחד משלושה",w:["לא, לעולם","רק אם הוא הגדול","רק אחרי מיאון"],y:"אין חשד על דיין אחד מתוך בית דין."},
      yi:{q:"א דיין איז געווען איינער פון די דריי ביי א חליצה. מעג ער זי חתונה האבן?",a:"יא – ער איז געווען נאר איינער פון דריי",w:["ניין, קיינמאל","נאר אויב ער איז דער עלטסטער","נאר נאך מיאון"],y:"מען איז נישט חושד איין דיין פון א גאנצן בית דין."}}]
 });
+
+</script><script>
+// Renames the people in Yevamos Perek 1 texts to follow the ציורים / Rashi convention:
+// Reuven = the yavam, Shimon = the brother who died, Levi = the next brother, Chana = the ervah, Pninah = the tzara, Chala'ah = the next tzara.
+(function(){
+ const HE={"שמעון":"ראובן","לוי":"שמעון","יהודה":"לוי","רחל":"חנה","לאה":"פנינה","זלפה":"חלאה"};
+ const WOMEN={"רחל":"חנה","לאה":"פנינה","זלפה":"חלאה"};
+ const fin={"ראובן":"ראובנ","שמעון":"שמעונ"};
+ const sw=(map)=>t=>String(t).replace(/(?<![א-ת])([ולבמהשד]{0,2})(שמעונס|לויס|שמעונ(?=׳)|שמעון|לוי|יהודה|רחל|לאה|זלפה)(?![א-ת])/g,(m,p,w)=>{
+   const poss=/ס$/.test(w)&&w!=="שמעון",base=w==="שמעונס"||w==="שמעונ"?"שמעון":w==="לויס"?"לוי":w;const to=map[base];if(!to)return m;
+   return p+(poss?to.replace(/ן$/,"נ")+"ס":to)}).replace(/(?<![א-ת])([א-ת]*)ן׳ס/g,"$1נ׳ס");
+ const EN={"Shimon":"Reuven","Levi":"Shimon","Yehuda":"Levi","Rochel":"Chana","Leah":"Pninah","Zilpa":"Chala'ah"};
+ const EW={"Rochel":"Chana","Leah":"Pninah","Zilpa":"Chala'ah"};
+ const swe=(map)=>t=>String(t).replace(/\b(Shimon|Levi|Yehuda|Rochel|Leah|Zilpa)\b/g,w=>map[w]||w);
+ const conv=(x,fh,fe)=>{if(typeof x==="string")return x;if(Array.isArray(x))return x.map(y=>conv(y,fh,fe));if(x&&typeof x==="object"){const o={};for(const k in x)o[k]=conv(x[k],fh,fe);return o}return x};
+ const fix=(o,fh,fe)=>{if(!o)return;for(const L of ["he","yi"])if(o[L])o[L]=deep(o[L],fh);if(o.en)o.en=deep(o.en,fe)};
+ const deep=(x,f)=>typeof x==="string"?f(x):Array.isArray(x)?x.map(y=>deep(y,f)):(x&&typeof x==="object")?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,(k==="dg"||k==="grid")?v:deep(v,f)])):x;
+ const all=[sw(HE),swe(EN)],wom=[sw(WOMEN),swe(EW)];
+ const DG=window.DG||{};for(const id in DG)if(!/^p\d/.test(id)&&DG[id].t)DG[id].t=[swe(EN)(DG[id].t[0]),sw(HE)(DG[id].t[1]),sw(HE)(DG[id].t[2])];
+ (window.F||[]).forEach(e=>{if(e.c===1)fix(e,...all)});
+ (window.D||[]).forEach(e=>{if(e.c===1)fix(e,...all)});
+ const QB=window.QB||{};for(const k in QB)if(/^yevamos:1:/.test(k))QB[k].forEach(q=>fix(q,...all));
+ const BM=window.BM||{};for(const k in BM){if(/^yevamos:1:/.test(k))fix(BM[k],...all);else if(/^yevamos:2:[12]$/.test(k))fix(BM[k],...wom)}
+})();
 
 </script>
 <script>
