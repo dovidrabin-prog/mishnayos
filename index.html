@@ -550,6 +550,10 @@ body.set-open #scrim{display:block}
 #setp .spx{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#2d6a3e;padding:4px 2px}
 #setp .sp-tools{display:flex;flex-direction:column;gap:6px}#setp .sp-tools .btn{width:100%}
 #side{z-index:46}
+
+#setp .spq{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:10px;padding:8px 10px;font-size:15px}
+#setp .spbk{display:flex;flex-direction:column;gap:6px}
+#setp .spbk a{display:block;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--blue);text-decoration:none;font-weight:700;background:#fff}
 </style>
 </head>
 <body>
@@ -3612,7 +3616,7 @@ document.addEventListener('click',function(e){if(window.innerWidth>1100)return;v
 })();
 </script><script>
 (function(){
-var L={yi:{lang:"שפראך",mas:"מסכתא",view:"ווי צו ווייזן",tools:"דרוקן / קול",set:"⚙️ איינשטעלונגען"},he:{lang:"שפה",mas:"מסכת",view:"תצוגה",tools:"הדפסה / קול",set:"⚙️ הגדרות"},en:{lang:"Language",mas:"Masechta",view:"View",tools:"Print / sound",set:"⚙️ Settings"}};
+var L={yi:{lang:"שפראך",mas:"מסכתא",view:"ווי צו ווייזן",tools:"זוכן · דרוקן · בראשורן · קול",set:"⚙️ איינשטעלונגען"},he:{lang:"שפה",mas:"מסכת",view:"תצוגה",tools:"חיפוש · הדפסה · חוברות · קול",set:"⚙️ הגדרות"},en:{lang:"Language",mas:"Masechta",view:"View",tools:"Search · print · booklets · sound",set:"⚙️ Settings"}};
 var mq=window.matchMedia('(max-width:640px)'),moved=false,ph={};
 function cur(){var b=document.querySelector('#langbar button[data-lang].on');return b?b.dataset.lang:'yi'}
 function els(){return {mas:document.getElementById('masbar')}}
@@ -3627,7 +3631,9 @@ function labels(){var l=cur(),T=L[l]||L.yi,sp=document.getElementById('setp');if
  var m=document.querySelector('#masbar button.on');document.getElementById('curlab').textContent=m?m.textContent:'';
  var vw=sp.querySelector('.sp-view');vw.innerHTML='';document.querySelectorAll('#view button').forEach(function(b){var x=document.createElement('button');x.type='button';x.innerHTML=b.innerHTML;x.className=b.classList.contains('on')?'on':'';x.onclick=function(){b.click();document.body.classList.remove('set-open');setTimeout(labels,80)};vw.appendChild(x)});
  var xb=document.getElementById('xftBox');if(xb&&xb.offsetParent!==null||xb&&document.querySelector('#view label')){var lb=xb.closest('label');var x2=document.createElement('label');x2.className='spx';var cb=document.createElement('input');cb.type='checkbox';cb.checked=xb.checked;cb.onchange=function(){xb.click();setTimeout(labels,80)};x2.appendChild(cb);x2.appendChild(document.createTextNode(' '+(lb?lb.textContent.trim():'🌳')));vw.appendChild(x2)}
- var tw=sp.querySelector('.sp-tools');tw.innerHTML='';['printBtn','voiceBtn'].forEach(function(id){var o=document.getElementById(id);if(!o)return;var x=document.createElement('button');x.type='button';x.className='btn';x.innerHTML=o.innerHTML;x.onclick=function(){document.body.classList.remove('set-open');o.click()};tw.appendChild(x)});
+ var tw=sp.querySelector('.sp-tools');tw.innerHTML='';
+ var q=document.getElementById('q');if(q){var si=document.createElement('input');si.type='search';si.className='spq';si.placeholder=q.placeholder;si.value=q.value;si.oninput=function(){q.value=si.value;q.dispatchEvent(new Event('input',{bubbles:true}))};si.onkeydown=function(e){if(e.key==='Enter'){document.body.classList.remove('set-open');window.scrollTo({top:(document.getElementById('main')||document.body).offsetTop-60,behavior:'smooth'})}};tw.appendChild(si)}
+ var bk=document.getElementById('bookrow');if(bk){var bw=document.createElement('div');bw.className='spbk';bk.querySelectorAll('a').forEach(function(a){var c=a.cloneNode(true);bw.appendChild(c)});if(bw.children.length)tw.appendChild(bw)}['printBtn','voiceBtn'].forEach(function(id){var o=document.getElementById(id);if(!o)return;var x=document.createElement('button');x.type='button';x.className='btn';x.innerHTML=o.innerHTML;x.onclick=function(){document.body.classList.remove('set-open');o.click()};tw.appendChild(x)});
 }
 document.addEventListener('DOMContentLoaded',function(){place();mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place);
  new MutationObserver(function(){var m=document.querySelector('#masbar button.on');var c=document.getElementById('curlab');if(c)c.textContent=m?m.textContent:''}).observe(document.getElementById('masbar'),{childList:true,subtree:true,attributes:true});});
