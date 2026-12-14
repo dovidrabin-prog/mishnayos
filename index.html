@@ -394,6 +394,11 @@ figure.dg svg{width:100%!important;max-width:100%!important;height:auto;max-heig
 @media(max-width:700px){.flow>figure.dg,.dgrid>figure.dg:last-child:nth-child(odd),.bmcharts>figure.dg:last-child:nth-child(even){width:100%!important}}
 @media(max-width:700px){.dgrid,.bmcharts{grid-template-columns:minmax(0,1fr)!important}}
 .xsteps figure.dg svg{max-height:200px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px;align-items:center;width:100%;background:#fff;border:1px solid #e6e1d4;border-radius:14px;padding:10px 12px;box-sizing:border-box}
+.pair .pt{display:flex;flex-direction:column;gap:6px;align-items:stretch}.pair .pt .box,.pair .pt .tag{width:100%!important;margin:0;font-size:16.5px;line-height:1.5}
+.pair .pc figure.dg{width:100%!important;border:0;padding:0;margin:0}
+@media(max-width:700px){.pair{grid-template-columns:minmax(0,1fr)}}
+@media print{.pair{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -1958,19 +1963,25 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 
 function flowHTML(steps){
-  let h="";
-  steps.forEach((s,i)=>{
-    if(i>0)h+='<div class="arrow"></div>';
-    const last=i===steps.length-1;
-    if(s&&s.b)h+='<div class="branch">'+s.b.map(x=>'<div class="box">'+esc(x)+'</div>').join("")+'</div>';
-    else if(s&&s.dg)h+=(window.XFT_ON&&window.expandedHTML?expandedHTML(s.dg,LI()):drawDiagram(s.dg,LI()));
-    else if(s&&s.pics)h+=picsHTML(s,LI());
-    else if(s&&s.ov)h+=window.overviewHTML?overviewHTML(LI()):"";
-    else if(s&&s.grid)h+=window.XFT_ON&&window.expandedHTML?'<div class="xgrid">'+s.grid.map(id=>expandedHTML(id,LI())).join("")+'</div>':'<div class="dgrid">'+s.grid.map(id=>drawDiagram(id,LI())).join("")+'</div>';
-    else if(s&&s.li)h+='<div class="box list"><b>'+esc(s.h)+'</b><ol>'+s.li.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol></div>';
-    else if(TAGRE.test(s))h+='<div class="tag">'+esc(s)+'</div>';
-    else h+='<div class="box'+(i===0?" first":"")+(last?" result":"")+'">'+esc(s)+'</div>';
-  });
+  const one=(s,i)=>{const last=i===steps.length-1;
+    if(s&&s.b)return '<div class="branch">'+s.b.map(x=>'<div class="box">'+esc(x)+'</div>').join("")+'</div>';
+    if(s&&s.dg)return (window.XFT_ON&&window.expandedHTML?expandedHTML(s.dg,LI()):drawDiagram(s.dg,LI()));
+    if(s&&s.pics)return picsHTML(s,LI());
+    if(s&&s.ov)return window.overviewHTML?overviewHTML(LI()):"";
+    if(s&&s.grid)return window.XFT_ON&&window.expandedHTML?'<div class="xgrid">'+s.grid.map(id=>expandedHTML(id,LI())).join("")+'</div>':'<div class="dgrid">'+s.grid.map(id=>drawDiagram(id,LI())).join("")+'</div>';
+    if(s&&s.li)return '<div class="box list"><b>'+esc(s.h)+'</b><ol>'+s.li.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol></div>';
+    if(TAGRE.test(s))return '<div class="tag">'+esc(s)+'</div>';
+    return '<div class="box'+(i===0?" first":"")+(last?" result":"")+'">'+esc(s)+'</div>';};
+  const isText=s=>typeof s==="string"||(s&&s.li)||(s&&s.b);
+  const isChart=s=>s&&s.dg&&!window.XFT_ON;
+  let h="",i=0,n=0;
+  while(i<steps.length){
+    if(n++)h+='<div class="arrow"></div>';
+    const s=steps[i],t=steps[i+1];
+    if(isText(s)&&isChart(t)){h+='<div class="pair"><div class="pt">'+one(s,i)+'</div><div class="pc">'+one(t,i+1)+'</div></div>';i+=2;continue}
+    if(isChart(s)&&isText(t)&&!isChart(steps[i+2])){h+='<div class="pair"><div class="pt">'+one(t,i+1)+'</div><div class="pc">'+one(s,i)+'</div></div>';i+=2;continue}
+    h+=one(s,i);i++;
+  }
   return h;
 }
 const TAGRE=/^(Case [A-Z]|Disagreement \d|מקרה [א-ת]׳|מחלוקת [א-ת]׳|פאל [א-ת]׳|מחלוקת \d)/;
