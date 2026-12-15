@@ -5824,6 +5824,22 @@ function apply(){
 apply();window.SIKUM=SK;
 })();
 
+</script><script>
+// Keep the reader's place when opening settings and changing things there (language, view, etc.)
+(function(){
+let A=null;
+function grab(){const els=[...document.querySelectorAll('#main article[id^="m"], #main .dm[id^="m"], #main section.perek')];
+ for(const e of els){const r=e.getBoundingClientRect();if(r.bottom>110){A={id:e.id,off:r.top,h:r.height,y:scrollY};return}}A={id:null,y:scrollY}}
+function restore(){if(!A)return;const e=A.id&&document.getElementById(A.id);
+ if(e){const r=e.getBoundingClientRect();const off=(A.off<0&&A.h)?Math.max(A.off*r.height/A.h,-(r.height-120)):A.off;window.scrollTo({top:scrollY+r.top-off,behavior:'instant'})}else if(A.id===null)window.scrollTo({top:A.y,behavior:'instant'})}
+function later(){restore();requestAnimationFrame(()=>{restore();setTimeout(restore,120);setTimeout(restore,400)})}
+document.addEventListener('click',e=>{if(e.target.closest('#setBtn'))grab()},true);
+document.addEventListener('click',e=>{if(e.target.closest('#setClose')||e.target.closest('#scrim'))later()},false);
+['render','renderMain'].forEach(n=>{const o=window[n];if(typeof o!=='function')return;window[n]=function(){const open=document.body.classList.contains('set-open');const r=o.apply(this,arguments);if(open&&A)later();return r}});
+// masechta switch should start at the top – forget the place then
+document.addEventListener('click',e=>{if(e.target.closest('[data-mas],[data-smas]'))A=null},true);
+})();
+
 </script>
 <script>
 (function(){var z=document.createElement('div');z.id='zoomv';z.innerHTML='<div class="zb"><span class="zt"></span><span class="zbtns"><button type="button" class="zm" data-z="-1">−</button><button type="button" class="zm" data-z="1">+</button><button type="button" class="zx">✕</button></span></div><div class="zs"></div>';
