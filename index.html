@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.111",t:"2026-12-15T14:29:31Z"}</script>
+<head><script>window.BUILD={v:"3.112",t:"2026-12-15T14:33:21Z"}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -793,6 +793,7 @@ figure.pic>svg{grid-column:1;grid-row:1/4;width:1.25in!important;height:auto!imp
 figure.pic>.fhd{grid-column:2;grid-row:1;font-size:13px!important;line-height:1.35!important;min-height:0!important;height:auto!important;padding:3px 6px!important;padding-inline-start:24px!important;margin:0!important}
 figure.pic>.pv{grid-column:2;grid-row:2;justify-self:start;position:static!important;margin:0!important;transform:none!important}
 figure.pic>figcaption{grid-column:2;grid-row:3;text-align:start!important;margin:0!important}
+.flow>figure.dg svg{max-height:2.6in!important;width:auto!important;max-width:100%!important;margin-inline:auto;display:block}
 }</style></head>
 <body>
 <nav id="langbar" aria-label="Language">
@@ -6604,6 +6605,25 @@ function draw(force){const r=document.getElementById("hearRow");if(!r)return;con
  r.innerHTML='<div class="hl">'+LBL[L]+'</div><div class="hb">'+opts.map(o=>'<button type="button" data-h="'+o[0]+'"'+(o[0]===H?' class="on"':'')+'>'+o[1]+'</button>').join("")+'</div>'}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mk);else mk();
 setInterval(mk,1200);
+})();
+
+</script><script>
+// Phones: wide SVG figures shrink their text to ~3-6px. Give them a minimum width so text stays >=9px; the figure scrolls sideways.
+(function(){
+ function fix(){ if(innerWidth>700) return;
+  document.querySelectorAll('#main article svg').forEach(s=>{
+   if(s.dataset.mf) return; const vb=s.viewBox&&s.viewBox.baseVal; if(!vb||!vb.width) return;
+   const box=s.parentElement.getBoundingClientRect().width; if(!box) return;
+   let mn=99; s.querySelectorAll('text').forEach(t=>{const f=parseFloat(getComputedStyle(t).fontSize); if(f&&f<mn) mn=f});
+   if(mn==99) return; const need=vb.width*9/mn; s.dataset.mf=1;
+   if(need>box*1.05){ s.style.minWidth=Math.min(need,box*2.6)+'px'; s.style.maxWidth='none';
+     const p=s.parentElement; p.style.overflowX='auto'; p.style.webkitOverflowScrolling='touch'; p.classList.add('mfscroll'); }
+  });}
+ let tm; const run=()=>{clearTimeout(tm);tm=setTimeout(fix,300)};
+ addEventListener('load',run); addEventListener('resize',run);
+ new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
+ const st=document.createElement('style'); st.textContent='.mfscroll{position:relative}.mfscroll::before{content:"⇆";position:sticky;inset-inline-start:4px;top:4px;float:inline-start;font-size:13px;color:#7a6a3a;opacity:.7;z-index:2}@media print{.mfscroll svg{min-width:0!important}.mfscroll::before{display:none}}';
+ document.head.appendChild(st);
 })();
 
 </script>
