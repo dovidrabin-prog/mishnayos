@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.143",t:"2026-12-15T22:32:53Z"}</script>
+<head><script>window.BUILD={v:"3.144",t:"2026-12-15T22:51:16Z"}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4492,6 +4492,7 @@ function chartMarks(c,m,steps){const k=mas+":"+c+":"+m,B=(window.BM||{})[k],txt=
   const sc=caps.map((cp,j)=>{const ct=toks(cp);return seg.map((sg,i)=>{let n=0;ct.forEach(w=>{if(sg.has(w))n++});return n-0.6*Math.abs((i+.5)/S-(j+.5)/N)})});
   const dp=[],bk=[];for(let j=0;j<N;j++){dp.push([]);bk.push([]);let best=-1e9,bi=0;for(let i=0;i<S;i++){if(j){if(dp[j-1][i]>best){best=dp[j-1][i];bi=i}}else best=0;dp[j].push(best+sc[j][i]);bk[j].push(bi)}}
   let i=0;for(let q=1;q<S;q++)if(dp[N-1][q]>dp[N-1][i])i=q;const at=[];for(let j=N-1;j>=0;j--){at[j]=i;i=bk[j][i]}
+  const OV=(window.CMARKS||{})[k];if(OV&&OV.length===N)OV.forEach((s,j)=>{if(s<S)at[j]=s});
   const marks=Array.from({length:S},()=>[]);at.forEach((s,j)=>marks[s].push(j+1));
   const ph=B.cut.map((e,i)=>{const ws=W.slice(i?B.cut[i-1]:0,e).map(w=>w.replace(/[.:,;]+$/,""));return ws.length>8?ws.slice(0,7).join(" ")+" …":ws.join(" ")});
   const KH={he:"✓ כָּךְ הִיא כְּשֵׁרָה",yi:"✓ אזוי איז עס כשר",en:"✓ This is the kosher way"}[lang];
@@ -4722,6 +4723,7 @@ function doPrint(){
 
 /* ---- read aloud ---- */
 /* ---- read-along highlight: follows the voice on the screen ---- */
+window.CMARKS=Object.assign(window.CMARKS||{},{"shabbos:1:1":[1,1,2,2,3,3,4,4],"sukkah:3:3":[2,2,0,3],"sukkah:3:6":[0,0,0,0,2,3,1]});
 const RD={u:[],cum:[],tot:0,ci:-1,wi:-1,tm:null,lastB:0,est:null};
 const BRKL={en:"🔊 Read with breaks",he:"🔊 הקרא עם הפסקות",yi:"🔊 לייען מיט הפסקות"},BRKT={en:"Pauses between each case (Case א, ב, ג…)",he:"עוצר בין מקרה למקרה (מקרה א׳, ב׳, ג׳…)",yi:"שטעלט זיך אפ צווישן יעדן פאל (פאל א׳, ב׳, ג׳…)"},BRK_MS=2200;
 function rdCaseUnits(){const out=[];if(!RD.u.length)return out;const card=RD.u[0].el.closest("article.card");if(!card)return out;card.querySelectorAll(".casemk").forEach(mk=>{const ui=RD.u.findIndex(u=>mk.compareDocumentPosition(u.el)&Node.DOCUMENT_POSITION_FOLLOWING);if(ui>0&&!out.includes(ui))out.push(ui)});return out}
