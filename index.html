@@ -4340,6 +4340,7 @@ function openPrint(){
   '<b>'+t.where+'</b>'+rd("on",t.on)+rd("back",t.back)+'<b>&nbsp;</b>'+ck("bw",t.bw)+ck("big",t.big)+
   '<div class="prrow"><button class="btn" id="prGo">'+t.go+'</button><button class="btn ghost" id="prNo">'+t.cancel+'</button></div><a class="prbook" href="'+base+'-FOLD-print.pdf" target="_blank" rel="noopener">'+t.book+'</a><p class="khint">'+t.note+'</p></div>';
  m.style.display="flex";
+ {const bk=m.querySelector(".prbook"),bm=m.querySelector('input[data-k="bm"]');const upd=()=>{if(!bk)return;const want=base+(bm&&bm.checked?"-biur":"")+"-FOLD-print.pdf";bk.href=want;if(want.includes("-biur"))fetch(want,{method:"HEAD"}).then(r=>{if(!r.ok&&bk.href.endsWith(want))bk.href=base+"-FOLD-print.pdf"}).catch(()=>{})};upd();if(bm)bm.addEventListener("change",upd)}
  m.querySelector("#prNo").onclick=()=>{m.style.display="none"};
  m.querySelector("#prGo").onclick=()=>{
   m.querySelectorAll("input[data-k]").forEach(x=>PS[x.dataset.k]=x.checked?1:0);const w=m.querySelector('input[name=pw]:checked');PS.where=w?w.value:"on";
