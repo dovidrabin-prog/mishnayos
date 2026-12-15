@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.114",t:"2026-12-15T14:38:55Z"}</script>
+<head><script>window.BUILD={v:"3.115",t:"2026-12-15T14:41:24Z"}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4641,9 +4641,7 @@ function render(){
   $("#keyrow").style.display=t.kW?"":"none";
   if(t.kW)$("#keyrow").innerHTML=[["#d6336c",t.kW],["#dc2626",t.kR],["#374151",t.kC]].map(k=>'<span><i style="border-color:'+k[0]+'"></i>'+k[1]+'</span>').join("")+'<span><i style="border-color:#2e9e5b;border-top-width:3px"></i>'+t.kG+'</span><span>'+t.kD+'</span>';
   $("#q").placeholder=t.search;$("#printBtn").textContent=t.print;
-  {const BK={en:["📕 Booklet (read on screen)","🖨️ Booklet to fold & staple"],he:["📕 חוברת (לקריאה)","🖨️ חוברת להדפסה וקיפול"],yi:["📕 בראשור (צו לייענען)","🖨️ בראשור צו דרוקן און צונויפלייגן"]}[lang];
-   const base=(/claude\.ai|claudeusercontent/.test(location.host)?"https://dovidrabin-prog.github.io/mishnayos/":"")+"pdf/"+mas.charAt(0).toUpperCase()+mas.slice(1)+"-"+lang;
-   $("#bookrow").innerHTML=[["-booklet.pdf",BK[0]],["-FOLD-print.pdf",BK[1]]].map(x=>bkParts(base,x[0]).map(p=>'<a href="'+p[0]+'" target="_blank" rel="noopener">'+x[1]+(p[1]?' · '+p[1]:'')+'</a>').join("")).join("");}
+  $("#bookrow").innerHTML="";
   $("#filters").innerHTML='<span class="chip" style="border-color:#1d4e89;color:#1d4e89" data-l="0">'+t.all+'</span>'+[1,2,3,4].map(l=>'<span class="chip l'+l+(levelOn[l]?"":" off")+'" data-l="'+l+'">'+EMO[l]+" "+t.levels[l-1]+'</span>').join("");
   window.XFT_ON=(()=>{try{return localStorage.getItem("mish-xft")==="1"}catch(e){return false}})();
   $("#view").innerHTML=(mas==="yevamos"||mas==="sukkah"?'<label class="xft"><input type="checkbox" id="xftBox"'+(XFT_ON?' checked':'')+'> '+(mas==="sukkah"?{en:"📖 Extra pictures from the Gemara",he:"📖 תמונות נוספות מן הגמרא",yi:"📖 מער בילדער פון דער גמרא"}:{en:"🌳 Expanded family tree (step by step)",he:"🌳 עץ משפחה מורחב (שלב אחר שלב)",yi:"🌳 משפחה־בוים שריט נאך שריט"})[lang]+'</label>':'')+(hasF()?'<button data-v="1" class="'+(mode==="flow"&&full&&!window.CHONLY?"on":"")+'">'+t.viewF+'</button><button data-v="0" class="'+(mode==="flow"&&!full?"on":"")+'">'+t.viewS+'</button>':'')+(TX()?'<button data-v="biur" class="'+(mode==="biur"?"on":"")+'">'+t.vBiur+'</button><button data-v="daf" class="'+(mode==="daf"?"on":"")+'">'+t.vDaf+'</button>':'')+'<label class="xft"><input type="checkbox" id="bigBox"'+(bigOn()?' checked':'')+'> '+({en:"🔎 Full-size charts",he:"🔎 תרשימים בגודל מלא",yi:"🔎 טשארטס אין פולער גרייס"})[lang]+'</label>'+'<button data-v="charts" class="'+(mode==="flow"&&window.CHONLY?"on":"")+'">'+({en:"📊 Charts & pictures only",he:"📊 רק תרשימים ותמונות",yi:"📊 נאר טשארטס און בילדער"})[lang]+'</button>';
@@ -4677,24 +4675,24 @@ function renderMain(){
 
 
 /* ---- print settings ---- */
-const PT={en:{h:"🖨️ Print settings",what:"What to print",mt:"Mishna text",bm:"Biur meshulav (mishna + explanation woven)",fl:"Explanation / flowchart",ch:"Charts & family trees",xft:"Expanded family trees (step by step)",where:"Where to put the charts",on:"On the page, next to the mishna",back:"All together at the back",col:"Color",bw:"Black & white (saves ink)",big:"Bigger letters",go:"Print / save PDF",book:"📕 Ready-made booklet to fold & staple",cancel:"Cancel",note:"Tip: in the print window choose “Save as PDF” to get a file."},
- he:{h:"🖨️ הגדרות הדפסה",what:"מה להדפיס",mt:"לשון המשנה",bm:"ביאור משולב (משנה ופירוש יחד)",fl:"הסבר / תרשים זרימה",ch:"תרשימים ועצי משפחה",xft:"עצי משפחה מורחבים (שלב אחר שלב)",where:"היכן לשים את התרשימים",on:"בעמוד, ליד המשנה",back:"כולם יחד בסוף",col:"צבעוני",bw:"שחור־לבן (חוסך דיו)",big:"אותיות גדולות יותר",go:"הדפסה / שמירה כ־PDF",book:"📕 חוברת מוכנה לקיפול והידוק",cancel:"ביטול",note:"טיפ: בחלון ההדפסה בחרו „שמור כ־PDF” כדי לקבל קובץ."},
- yi:{h:"🖨️ דרוק־איינשטעלונגען",what:"וואס צו דרוקן",mt:"די משנה",bm:"ביאור משולב (משנה מיט פירוש צוזאמען)",fl:"הסבר / פלאו־טשארט",ch:"טשארטס און משפחה־ביימער",xft:"משפחה־ביימער שריט נאך שריט",where:"וואו צו לייגן די טשארטס",on:"אויפ׳ן בלאט, לעבן דער משנה",back:"אלע צוזאמען הינטן",col:"קאליר",bw:"שווארץ־ווייס (שפארט טינט)",big:"גרעסערע אותיות",go:"דרוקן / סעיוון אלס PDF",book:"📕 פארטיגע בראשור צו צונויפלייגן",cancel:"צוריק",note:"טיפ: אינעם דרוק־פענסטער קלויבט „Save as PDF” צו באקומען א טעקע."}};
+const PT={en:{h:"🖨️ Print settings",what:"What to print",mt:"Mishna text",bm:"Biur meshulav (mishna + explanation woven)",fl:"Explanation / flowchart",ch:"Charts & family trees",xft:"Expanded family trees (step by step)",where:"Where to put the charts",on:"On the page, next to the mishna",back:"All together at the back",col:"Color",bw:"Black & white (saves ink)",big:"Bigger letters",go:"Print / save PDF",sz:"Page size",szF:"Full page",szH:"Small booklet size (half page)",szN:"To fold it into a booklet: in the print window pick “Booklet” if your printer offers it.",cancel:"Cancel",note:"Tip: in the print window choose “Save as PDF” to get a file."},
+ he:{h:"🖨️ הגדרות הדפסה",what:"מה להדפיס",mt:"לשון המשנה",bm:"ביאור משולב (משנה ופירוש יחד)",fl:"הסבר / תרשים זרימה",ch:"תרשימים ועצי משפחה",xft:"עצי משפחה מורחבים (שלב אחר שלב)",where:"היכן לשים את התרשימים",on:"בעמוד, ליד המשנה",back:"כולם יחד בסוף",col:"צבעוני",bw:"שחור־לבן (חוסך דיו)",big:"אותיות גדולות יותר",go:"הדפסה / שמירה כ־PDF",sz:"גודל דף",szF:"דף שלם",szH:"גודל חוברת קטנה (חצי דף)",szN:"לקיפול לחוברת: בחלון ההדפסה בחרו „חוברת” (Booklet) אם המדפסת מאפשרת.",cancel:"ביטול",note:"טיפ: בחלון ההדפסה בחרו „שמור כ־PDF” כדי לקבל קובץ."},
+ yi:{h:"🖨️ דרוק־איינשטעלונגען",what:"וואס צו דרוקן",mt:"די משנה",bm:"ביאור משולב (משנה מיט פירוש צוזאמען)",fl:"הסבר / פלאו־טשארט",ch:"טשארטס און משפחה־ביימער",xft:"משפחה־ביימער שריט נאך שריט",where:"וואו צו לייגן די טשארטס",on:"אויפ׳ן בלאט, לעבן דער משנה",back:"אלע צוזאמען הינטן",col:"קאליר",bw:"שווארץ־ווייס (שפארט טינט)",big:"גרעסערע אותיות",go:"דרוקן / סעיוון אלס PDF",sz:"גרייס פון בלאט",szF:"גאנצער בלאט",szH:"קליינע בראשור־גרייס (האלבער בלאט)",szN:"צו צונויפלייגן אלס בראשור: אינעם דרוק־פענסטער קלויבט „Booklet” אויב דער דרוקער האט עס.",cancel:"צוריק",note:"טיפ: אינעם דרוק־פענסטער קלויבט „Save as PDF” צו באקומען א טעקע."}};
 window.PDFPARTS={yevamos:[[1,8],[9,16]]};
 function bkParts(base,suf){const P=PDFPARTS[mas],pl={en:"Perakim ",he:"פרקים ",yi:"פרקים "}[lang];if(!P)return[[base+suf,""]];return P.map((r,i)=>{const s=suf.replace(/^(-biur)?/,"$1-p"+(i+1));return[base+s,pl+r[0]+"–"+r[1]]})}
-let PS={mt:1,bm:0,fl:1,ch:1,xft:0,where:"on",bw:0,big:0};try{Object.assign(PS,JSON.parse(localStorage.getItem("mish-print")||"{}"))}catch(e){}
+let PS={mt:1,bm:0,fl:1,ch:1,xft:0,where:"on",bw:0,big:0,sz:"F"};try{Object.assign(PS,JSON.parse(localStorage.getItem("mish-print")||"{}"))}catch(e){}
 function openPrint(){
  const t=PT[lang],ck=(k,l)=>'<label class="pr"><input type="checkbox" data-k="'+k+'"'+(PS[k]?" checked":"")+'> '+l+'</label>',rd=(v,l)=>'<label class="pr"><input type="radio" name="pw" value="'+v+'"'+(PS.where===v?" checked":"")+'> '+l+'</label>';
  const base=(/claude\.ai|claudeusercontent/.test(location.host)?"https://dovidrabin-prog.github.io/mishnayos/":"")+"pdf/"+mas.charAt(0).toUpperCase()+mas.slice(1)+"-"+lang;
  let m=document.getElementById("prmodal");if(!m){m=document.createElement("div");m.id="prmodal";document.body.appendChild(m)}
  m.innerHTML='<div class="prbox"><h3>'+t.h+'</h3><b>'+t.what+'</b>'+ck("mt",t.mt)+ck("bm",t.bm)+ck("fl",t.fl)+ck("ch",t.ch)+(mas==="yevamos"?ck("xft",t.xft):"")+
-  '<b>'+t.where+'</b>'+rd("on",t.on)+rd("back",t.back)+'<b>&nbsp;</b>'+ck("bw",t.bw)+ck("big",t.big)+
-  '<div class="prrow"><button class="btn" id="prGo">'+t.go+'</button><button class="btn ghost" id="prNo">'+t.cancel+'</button></div><div class="prbooks"></div><p class="khint">'+t.note+'</p></div>';
+  '<b>'+t.where+'</b>'+rd("on",t.on)+rd("back",t.back)+'<b>'+t.sz+'</b>'+'<label class="pr"><input type="radio" name="psz" value="F"'+(PS.sz!=="H"?" checked":"")+'> '+t.szF+'</label><label class="pr"><input type="radio" name="psz" value="H"'+(PS.sz==="H"?" checked":"")+'> '+t.szH+'</label><p class="khint" style="margin:2px 0 4px">'+t.szN+'</p>'+'<b>&nbsp;</b>'+ck("bw",t.bw)+ck("big",t.big)+
+  '<div class="prrow"><button class="btn" id="prGo">'+t.go+'</button><button class="btn ghost" id="prNo">'+t.cancel+'</button></div><p class="khint">'+t.note+'</p></div>';
  m.style.display="flex";
- {const bx=m.querySelector(".prbooks"),bm=m.querySelector('input[data-k="bm"]');const upd=()=>{if(!bx)return;const b=bm&&bm.checked;bx.innerHTML=bkParts(base,(b?"-biur":"")+"-FOLD-print.pdf").map(p=>'<a class="prbook" href="'+p[0]+'" target="_blank" rel="noopener">'+t.book+(p[1]?' · '+p[1]:'')+'</a>').join("<br>");if(b)bx.querySelectorAll("a").forEach(a=>{const w=a.getAttribute("href");fetch(w,{method:"HEAD"}).then(r=>{if(!r.ok&&a.getAttribute("href")===w)a.href=w.replace("-biur","")}).catch(()=>{})})};upd();if(bm)bm.addEventListener("change",upd)}
+
  m.querySelector("#prNo").onclick=()=>{m.style.display="none"};
  m.querySelector("#prGo").onclick=()=>{
-  m.querySelectorAll("input[data-k]").forEach(x=>PS[x.dataset.k]=x.checked?1:0);const w=m.querySelector('input[name=pw]:checked');PS.where=w?w.value:"on";
+  m.querySelectorAll("input[data-k]").forEach(x=>PS[x.dataset.k]=x.checked?1:0);const w=m.querySelector('input[name=pw]:checked');PS.where=w?w.value:"on";const z=m.querySelector('input[name=psz]:checked');PS.sz=z?z.value:"F";
   try{localStorage.setItem("mish-print",JSON.stringify(PS))}catch(e){}
   m.style.display="none";doPrint();
  };
@@ -4703,7 +4701,7 @@ function doPrint(){
  const keep={mode,full,xft:window.XFT_ON};try{document.body.classList.remove("set-open");const sp=document.getElementById("setp");if(sp)sp.classList.remove("open")}catch(e){}
  // build a print-only copy of the page
  mode=PS.bm?"biur":"flow";full=true;window.XFT_ON=!!PS.xft;window.PRBIG=!!(PS.ch&&!PS.mt&&!PS.fl&&!PS.bm);render();
- const B=document.body;B.classList.add("prmode");B.classList.toggle("pr-nomt",!PS.mt);B.classList.toggle("pr-nofl",!PS.fl||PS.bm&&!PS.fl);B.classList.toggle("pr-noch",!PS.ch);B.classList.toggle("pr-bw",!!PS.bw);B.classList.toggle("pr-big",!!PS.big);
+ const B=document.body;B.classList.add("prmode");B.classList.toggle("pr-nomt",!PS.mt);B.classList.toggle("pr-nofl",!PS.fl||PS.bm&&!PS.fl);B.classList.toggle("pr-noch",!PS.ch);B.classList.toggle("pr-bw",!!PS.bw);B.classList.toggle("pr-big",!!PS.big);{let z=document.getElementById("prsz");if(!z){z=document.createElement("style");z.id="prsz";document.head.appendChild(z)}z.textContent=PS.sz==="H"?"@page{size:5.5in 8.5in;margin:8mm 7mm}@media print{body{font-size:12px}.pics{grid-template-columns:1fr!important}}":""}
  let back=document.getElementById("prback");if(back)back.remove();
  {const oc=document.getElementById("prcover");if(oc)oc.remove();if(window.coverHTML){const d=document.createElement("div");d.id="prcover";d.innerHTML=coverHTML(mas,lang);document.getElementById("main").before(d)}}
  if(PS.ch&&PS.where==="back"){
@@ -6649,7 +6647,7 @@ document.addEventListener('click',function(e){var f=e.target.closest('figure.dg,
 })();
 </script><script>
 (function(){
-var L={yi:{lang:"שפראך",mas:"מסכתא",view:"ווי צו ווייזן",tools:"זוכן · דרוקן · בראשורן · קול",set:"⚙️ איינשטעלונגען"},he:{lang:"שפה",mas:"מסכת",view:"תצוגה",tools:"חיפוש · הדפסה · חוברות · קול",set:"⚙️ הגדרות"},en:{lang:"Language",mas:"Masechta",view:"View",tools:"Search · print · booklets · sound",set:"⚙️ Settings"}};
+var L={yi:{lang:"שפראך",mas:"מסכתא",view:"ווי צו ווייזן",tools:"זוכן · דרוקן · קול",set:"⚙️ איינשטעלונגען"},he:{lang:"שפה",mas:"מסכת",view:"תצוגה",tools:"חיפוש · הדפסה · קול",set:"⚙️ הגדרות"},en:{lang:"Language",mas:"Masechta",view:"View",tools:"Search · print · sound",set:"⚙️ Settings"}};
 var mq=window.matchMedia('(max-width:640px)'),moved=false,ph={};
 function cur(){var b=document.querySelector('#langbar button[data-lang].on');return b?b.dataset.lang:'yi'}
 function els(){return {mas:document.getElementById('masbar')}}
