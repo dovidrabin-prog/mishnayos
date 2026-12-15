@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.103",t:"2026-12-15T11:12:34Z"}</script>
+<head><script>window.BUILD={v:"3.104",t:"2026-12-15T11:21:28Z"}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -6474,35 +6474,76 @@ setInterval(()=>{mk();ver();draw()},1500);
 const LB={yi:"📖 אינהאלט – שפרינג צו א משנה",he:"📖 תוכן – מעבר למשנה",en:"📖 Contents – jump to a mishna"};
 const lg=()=>{try{return lang}catch(e){return "yi"}};
 const st=document.createElement("style");
-st.textContent="#menuBtn,#side{display:none!important}body{padding-inline-start:0!important}"+
+st.textContent="body:not(.ss-side) #menuBtn,body:not(.ss-side) #side{display:none!important}body:not(.ss-side){padding-inline-start:0!important}body.ss-side #dirsec{display:none!important}"+
 "#dirsec{border-bottom:1px solid #e5e7eb;padding:6px 10px}#dirsec>summary{cursor:pointer;font:800 16px Heebo,sans-serif;color:var(--blue,#1d3e7a);padding:8px 4px;list-style:none}#dirsec>summary::-webkit-details-marker{display:none}"+
 "#dirsec>summary:after{content:' ▾';font-size:13px}#dirsec[open]>summary:after{content:' ▴'}#dirsec #sidelist{max-height:60vh;overflow-y:auto;border:1px solid #e5e7eb;border-radius:10px;margin:2px 0 8px}"+
-"#dirsec .here{background:#fff3c4!important;outline:2px solid #f2b705;border-radius:6px}@media print{#dirsec{display:none!important}}";
+"#side .here,#dirsec .here{background:#fff3c4!important;outline:2px solid #f2b705;border-radius:6px}@media print{#dirsec{display:none!important}}";
 document.head.appendChild(st);
 function mk(){const sp=document.getElementById("setp"),sl=document.getElementById("sidelist");if(!sp||!sl)return;
+ if(document.body.classList.contains("ss-side")){const sd=document.getElementById("side");if(sd&&sl.parentElement!==sd)sd.appendChild(sl);return}
  let d=document.getElementById("dirsec");
  if(!d){d=document.createElement("details");d.id="dirsec";d.innerHTML="<summary></summary>"}
  const ms=document.getElementById("masbar"),sec=ms&&ms.closest("#setp .sp-sec");
  if(sec){if(sec.nextElementSibling!==d)sec.insertAdjacentElement("afterend",d)}else if(!d.parentElement){const sh=sp.querySelector(".sh");sh?sh.insertAdjacentElement("afterend",d):sp.insertBefore(d,sp.firstChild)}
  if(sl.parentElement!==d)d.appendChild(sl);
+
  const s=d.querySelector("summary");if(s.textContent!==LB[lg()]||!s.textContent)s.textContent=LB[lg()]||LB.yi;
 }
 function curId(){const lb=document.getElementById("langbar");const top=(lb?lb.getBoundingClientRect().bottom:0)+30;let best=null;
  document.querySelectorAll('#main article[id^="m"]').forEach(el=>{if(!/^m\d+-\d+$/.test(el.id))return;const r=el.getBoundingClientRect();if(r.height&&r.top<=top)best=el});
  if(!best)best=document.querySelector('#main article[id^="m"]');return best?best.id.slice(1):null}
-function showHere(){const d=document.getElementById("dirsec");if(!d)return;
- try{const o=localStorage.getItem("mish-dir-open");if(o!==null)d.open=o==="1"}catch(e){}
+function showHere(){const side=document.body.classList.contains("ss-side");const d=side?document.getElementById("side"):document.getElementById("dirsec");if(!d)return;
+ if(!side)try{const o=localStorage.getItem("mish-dir-open");if(o!==null)d.open=o==="1"}catch(e){}
  const id=curId();d.querySelectorAll(".here").forEach(x=>x.classList.remove("here"));if(!id)return;
  const a=d.querySelector('[data-go="'+id+'"]');if(!a)return;a.classList.add("here");
  const pd=a.closest("details:not(#dirsec)");if(pd)pd.open=true;
- if(d.open){const box=document.getElementById("sidelist");setTimeout(()=>{if(box){const r=a.getBoundingClientRect(),b=box.getBoundingClientRect();box.scrollTop+=r.top-b.top-b.height/2+r.height/2}},60)}}
-document.addEventListener("click",e=>{if(e.target.closest("#setBtn"))setTimeout(showHere,120)},true);
+ if(side||d.open){const box=document.getElementById("sidelist");setTimeout(()=>{if(box){const r=a.getBoundingClientRect(),b=box.getBoundingClientRect();box.scrollTop+=r.top-b.top-b.height/2+r.height/2}},60)}}
+document.addEventListener("click",e=>{if(e.target.closest("#setBtn,#menuBtn"))setTimeout(showHere,120)},true);
 document.addEventListener("toggle",e=>{if(e.target&&e.target.id==="dirsec"){try{localStorage.setItem("mish-dir-open",e.target.open?"1":"0")}catch(x){}if(e.target.open)setTimeout(showHere,30)}},true);
-window.__dirShowHere=showHere;
+window.__dirShowHere=showHere;window.__dirMk=()=>mk();
 // jumping from the list: close settings and go (don't restore the old place)
 document.addEventListener("click",e=>{if(e.target.closest("#dirsec [data-go]")){document.body.classList.remove("set-open")}},true);
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mk);else mk();
 setInterval(mk,1500);
+})();
+
+</script><script>
+// "Site settings" – personal on/off options, remembered on this device. Also: settings panel always opens on the left.
+(function(){
+const KEY="mish-site";
+const OPT=[
+ ["top",1,{yi:"ווייזן די דינע שורה אויבן (דאטום · פרשה · משנה)",he:"להציג את השורה הדקה למעלה (תאריך · פרשה · משנה)",en:"Show the thin top line (date · parsha · mishna)"}],
+ ["remind",1,{yi:"דערמאנען דעם טאג־טעגליכן לימוד ביים אויפמאכן",he:"תזכורת ללימוד היומי בפתיחה",en:"Remind me of the daily learning when I open"}],
+ ["side",0,{yi:"אינהאלט אלס באזונדערע זייט־פאנעל (☰)",he:"תוכן כחלונית צד נפרדת (☰)",en:"Contents as a separate side panel (☰)"}],
+ ["lvl",1,{yi:"ווייזן קאלירן און צייכנס ווי שווער",he:"להציג צבעים וסימני רמת קושי",en:"Show difficulty colors and markings"}],
+ ["big",0,{yi:"גרעסערע אותיות",he:"אותיות גדולות יותר",en:"Larger text"}],
+];
+const TITLE={yi:"🛠️ סייט איינשטעלונגען",he:"🛠️ הגדרות האתר",en:"🛠️ Site settings"};
+const lg=()=>{try{return lang}catch(e){return "yi"}};
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const on=k=>{const o=OPT.find(x=>x[0]===k);return k in S?!!S[k]:!!o[1]};
+const st=document.createElement("style");st.textContent=
+// panel + gear always on the left, in every language
+"#setp{inset-inline-end:auto!important;left:0!important;right:auto!important}body:not(.rtl) #setp{transform:translateX(-105%)}body.set-open #setp{transform:none!important}body:not(.rtl) #setBtn{order:-1}"+
+"body.ss-notop #topline{display:none!important}body.ss-notop #langbar.hastl{padding-top:8px!important}"+
+"body.ss-norem #morningDlg{display:none!important}"+
+"body.ss-nolvl .card{border-inline-start-width:1.5px!important;border-inline-start-color:var(--line)!important}body.ss-nolvl .card .chip,body.ss-nolvl #legend{display:none!important}"+
+"body.ss-big #main{zoom:1.15}"+
+"#sitesec{padding:6px 10px;border-bottom:1px solid #e5e7eb}#sitesec>summary{cursor:pointer;font:800 16px Heebo,sans-serif;color:var(--blue,#1d3e7a);padding:8px 4px;list-style:none}#sitesec>summary::-webkit-details-marker{display:none}#sitesec>summary:after{content:' ▾';font-size:13px}#sitesec[open]>summary:after{content:' ▴'}"+
+"#sitesec label{display:flex;gap:10px;align-items:flex-start;font:600 15px Heebo,sans-serif;padding:7px 4px;cursor:pointer}#sitesec input{width:20px;height:20px;flex:0 0 20px;margin-top:2px}@media print{#sitesec{display:none!important}}";
+document.head.appendChild(st);
+function apply(){const b=document.body;if(!b)return;
+ b.classList.toggle("ss-notop",!on("top"));b.classList.toggle("ss-norem",!on("remind"));b.classList.toggle("ss-side",on("side"));
+ b.classList.toggle("ss-nolvl",!on("lvl"));b.classList.toggle("ss-big",on("big"))}
+function mk(){const sp=document.getElementById("setp");if(!sp)return;let d=document.getElementById("sitesec");const L=lg();
+ if(!d){d=document.createElement("details");d.id="sitesec";sp.appendChild(d);
+  d.addEventListener("change",e=>{const k=e.target&&e.target.dataset.k;if(!k)return;S[k]=e.target.checked?1:0;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}apply();if(window.__dirMk)window.__dirMk()})}
+ const rf=document.getElementById("rfBtn"),rs=rf&&rf.closest(".sp-sec");if(rs&&d.nextElementSibling!==rs)rs.insertAdjacentElement("beforebegin",d);
+ const sig=L+JSON.stringify(S);if(d.dataset.sig===sig)return;d.dataset.sig=sig;const op=d.open;
+ d.innerHTML="<summary>"+TITLE[L]+"</summary>"+OPT.map(o=>'<label><input type="checkbox" data-k="'+o[0]+'"'+(on(o[0])?" checked":"")+"> "+(o[2][L]||o[2].en)+"</label>").join("");d.open=op}
+apply();
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>{apply();mk()});else mk();
+setInterval(()=>{apply();mk()},1500);
 })();
 
 </script>
