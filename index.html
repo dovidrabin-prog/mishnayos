@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.102",t:"2026-12-15T11:07:00Z"}</script>
+<head><script>window.BUILD={v:"3.103",t:"2026-12-15T11:12:34Z"}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -6481,7 +6481,9 @@ st.textContent="#menuBtn,#side{display:none!important}body{padding-inline-start:
 document.head.appendChild(st);
 function mk(){const sp=document.getElementById("setp"),sl=document.getElementById("sidelist");if(!sp||!sl)return;
  let d=document.getElementById("dirsec");
- if(!d){d=document.createElement("details");d.id="dirsec";d.innerHTML="<summary></summary>";const sh=sp.querySelector(".sh");sh?sh.insertAdjacentElement("afterend",d):sp.insertBefore(d,sp.firstChild)}
+ if(!d){d=document.createElement("details");d.id="dirsec";d.innerHTML="<summary></summary>"}
+ const ms=document.getElementById("masbar"),sec=ms&&ms.closest("#setp .sp-sec");
+ if(sec){if(sec.nextElementSibling!==d)sec.insertAdjacentElement("afterend",d)}else if(!d.parentElement){const sh=sp.querySelector(".sh");sh?sh.insertAdjacentElement("afterend",d):sp.insertBefore(d,sp.firstChild)}
  if(sl.parentElement!==d)d.appendChild(sl);
  const s=d.querySelector("summary");if(s.textContent!==LB[lg()]||!s.textContent)s.textContent=LB[lg()]||LB.yi;
 }
