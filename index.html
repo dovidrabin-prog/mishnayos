@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.122",t:"2026-12-15T18:53:33Z"}</script>
+<head><script>window.BUILD={v:"3.123",t:"2026-12-15T18:58:25Z"}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4720,7 +4720,7 @@ function doPrint(){
 /* ---- read aloud ---- */
 /* ---- read-along highlight: follows the voice on the screen ---- */
 const RD={u:[],cum:[],tot:0,ci:-1,wi:-1,tm:null,lastB:0,est:null};
-function rdClear(){RD.anch=null;RD.phrase=false;RD.scr=false;document.querySelectorAll('.rdscript').forEach(x=>x.remove());if(RD.tm){clearInterval(RD.tm);RD.tm=null}document.querySelectorAll(".rd-on,.rd-w").forEach(e=>e.classList.remove("rd-on","rd-w"));RD.u=[];RD.ci=-1;RD.wi=-1;RD.est=null;RD.sync=null}
+function rdClear(){RD.anch=null;RD.phrase=false;RD.scr=false;document.querySelectorAll('.rdscript').forEach(x=>x.remove());if(RD.tm){clearInterval(RD.tm);RD.tm=null}document.querySelectorAll(".rd-on,.rd-w").forEach(e=>e.classList.remove("rd-on","rd-w"));RD.u=[];RD.ci=-1;RD.wi=-1;RD.est=null;RD.sync=null;RD.bal=null}
 function rdWords(el){if(!el.querySelector(".w,.rw")){const t=el.textContent;el.innerHTML=t.split(/(\s+)/).map(p=>!p||/^\s+$/.test(p)?p:'<span class="rw">'+esc(p)+'</span>').join("")}return [...el.querySelectorAll(".w,.rw")]}
 function rdSetup(cards){rdClear();const sel=mode==="biur"?(lang==="en"?".biur .bmx":".biur .bmw,.biur .bmx"):".ctitle,.flow .box,.flow .tag,.flow figure.pic figcaption";
  cards.forEach(c=>c.querySelectorAll(sel).forEach(el=>{if(!el.textContent.trim())return;const ws=rdWords(el);const lens=ws.map(w=>w.textContent.length+1);const bw=el.classList.contains("bmw")?1.12:1;const wts=ws.map(w=>{const t=w.textContent.replace(/§[\d,]+§/g,"");return t.trim()?(0.3+0.055*t.length+(/[.,:;!?–—]$/.test(t)?0.4:0))*bw:0});RD.u.push({el,ws,lens,len:lens.reduce((a,b)=>a+b,0),wts})}));
@@ -4751,17 +4751,29 @@ function rdAt(t){const A=RD.anch;if(!A){return false}let k=0;while(k<A.length-2&
   const f=Math.max(0,Math.min(.999,(t-A[k])/Math.max(.05,A[k+1]-A[k]))),tw=u.wts.reduce((a,b)=>a+b,0);let acc=0,w=0;const WT=S.wt&&S.wt[i];if(WT&&WT.length===u.wts.length){w=0;while(w<WT.length-1&&WT[w+1]<=t)w++}else{for(;w<u.wts.length-1;w++){acc+=u.wts[w];if(acc/tw>f)break}}
   let off=0;for(let q=0;q<w;q++)off+=u.lens[q];rdPos(RD.cum[k]+off);return true}
 function rdOnlyExpl(){const keep=RD.u.filter(u=>!u.el.classList.contains("bmw"));if(keep.length&&keep.length<RD.u.length){RD.u.forEach(u=>u.el.classList.remove("rd-on"));RD.u=keep;RD.cum=[];let t=0;RD.u.forEach(u=>{RD.cum.push(t);t+=u.len});RD.tot=t;RD.wl=[];let wt=0;RD.u.forEach((u,ui)=>{wt+=0.25;u.wts.forEach((x,wi)=>{RD.wl.push({ui,wi,t:wt});wt+=x})});RD.wtot=wt;RD.ci=-1}}
-function rdScript(card,key){const sy=(window.SYNC||{})[key];const t=sy?sy.s.map(x=>x[1]).join("\u0001"):(window.SCRIPTS||{})[key];if(!t||!card)return false;rdClear();
+function rdScript(card,key){const sy=(window.SYNC||{})[key];const t=sy?sy.s.map(x=>x[1]).join("\u0001"):(window.SCRIPTS||{})[key];if(!t||!card)return false;if(sy&&mode==="biur"&&rdAlignBiur(card,sy))return true;rdClear();
   const box=document.createElement("div");box.className="rdscript";box.dir=lang==="en"?"ltr":"rtl";
   box.innerHTML='<div class="rdsh">'+({en:"🔊 What is being read",he:"🔊 מה שנקרא עכשיו",yi:"🔊 וואס מ׳ליינט יעצט"})[lang]+'</div>'+(sy?t.split("\u0001"):t.split(/(?<=[.!?:])\s+/)).map(x=>'<span class="rds" dir="auto">'+esc(x)+'</span>').join(" ");
   const top=card.querySelector(".ctop");(top&&top.nextSibling?card.insertBefore(box,top.nextSibling):card.appendChild(box));
   rdSetup0([...box.querySelectorAll(".rds")]);RD.scr=true;if(sy)RD.sync={st:sy.s.map(x=>x[0]),end:sy.end,wt:sy.s.map(x=>x[2]||null)};return true}
+function rdNrm(w){return (w||"").toLowerCase().replace(/[\u0591-\u05C7]/g,"").replace(/[^\p{L}\p{N}]/gu,"")}
+function rdAlignBiur(card,sy){
+ const sel=lang==="en"?".biur .bmx":".biur .bmw,.biur .bmx";const els=[...card.querySelectorAll(sel)].filter(e=>e.textContent.trim());if(!els.length)return false;
+ rdClear();rdSetup0(els);const B=[];RD.u.forEach((u,ui)=>{let off=RD.cum[ui];u.ws.forEach((w,wi)=>{const n=rdNrm(w.textContent);if(n)B.push({n,pos:off});off+=u.lens[wi]})});
+ const S=[];sy.s.forEach((ph,i)=>{const ws=ph[1].split(/\s+/).filter(Boolean);const st=ph[0],en=i<sy.s.length-1?sy.s[i+1][0]:sy.end;const WT=ph[2];const wt=ws.map(w=>0.3+0.055*w.length),tw=wt.reduce((a,b)=>a+b,0)||1;let acc=0;ws.forEach((w,j)=>{const t=(WT&&WT.length===ws.length)?WT[j]:st+(en-st)*0.94*acc/tw;acc+=wt[j];const n=rdNrm(w);if(n)S.push({n,t})})});
+ const n=S.length,m=B.length;if(!n||!m){rdClear();return false}
+ const D=[];for(let i=0;i<=n;i++)D.push(new Uint16Array(m+1));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)D[i][j]=S[i].n===B[j].n?D[i+1][j+1]+1:Math.max(D[i+1][j],D[i][j+1]);
+ if(D[0][0]<0.6*Math.min(n,m)){rdClear();return false}
+ const T=[],P=[];let i=0,j=0;while(i<n&&j<m){if(S[i].n===B[j].n){T.push(S[i].t);P.push(B[j].pos);i++;j++}else if(D[i+1][j]>=D[i][j+1])i++;else j++}
+ RD.bal={t:T,p:P};RD.phrase=false;return true}
+function rdBalAt(t){const A=RD.bal;if(!A||!A.t.length||t<A.t[0]-0.1)return;let lo=0,hi=A.t.length-1;while(lo<hi){const md=(lo+hi+1)>>1;if(A.t[md]<=t)lo=md;else hi=md-1}rdPos(A.p[lo])}
 function rdSetup0(els){els.forEach(el=>{const ws=rdWords(el);const lens=ws.map(w=>w.textContent.length+1);const wts=ws.map(w=>{const t=w.textContent;return 0.3+0.055*t.length+(/[.,:;!?–—]$/.test(t)?0.4:0)});RD.u.push({el,ws,lens,len:lens.reduce((a,b)=>a+b,0),wts})});
   RD.cum=[];let t=0;RD.u.forEach(u=>{RD.cum.push(t);t+=u.len});RD.tot=t;RD.wl=[];let wt=0;RD.u.forEach((u,ui)=>{wt+=0.25;u.wts.forEach((x,wi)=>{RD.wl.push({ui,wi,t:wt});wt+=x})});RD.wtot=wt;RD.fresh=true}
 function rdSyncAt(t){const S=RD.sync,st=S.st;if(t<st[0]-0.05)return;let i=0;while(i<st.length-1&&st[i+1]<=t)i++;const u=RD.u[i];if(!u)return;
   const nx=i<st.length-1?st[i+1]:S.end,span=Math.max(.3,(nx-st[i])*0.94),f=Math.max(0,Math.min(.999,(t-st[i])/span)),tw=u.wts.reduce((a,b)=>a+b,0);let acc=0,w=0;const WT=S.wt&&S.wt[i];if(WT&&WT.length===u.wts.length){w=0;while(w<WT.length-1&&WT[w+1]<=t)w++}else{for(;w<u.wts.length-1;w++){acc+=u.wts[w];if(acc/tw>f)break}}
   let off=0;for(let q=0;q<w;q++)off+=u.lens[q];rdPos(RD.cum[i]+off)}
-function rdPlay(a,src){if(RD.sync){RD.phrase=false;rdTimer(()=>{if(a)rdSyncAt(a.currentTime)});return}RD.anch=null;if(!RD.scr){RD.phrase=true}rdAlign(src);rdTimer(()=>{if(!a||!a.duration)return;if(!rdAt(a.currentTime))rdFrac(a.currentTime/a.duration)})}
+function rdPlay(a,src){if(RD.bal){RD.phrase=false;rdTimer(()=>{if(a)rdBalAt(a.currentTime)});return}if(RD.sync){RD.phrase=false;rdTimer(()=>{if(a)rdSyncAt(a.currentTime)});return}RD.anch=null;if(!RD.scr){RD.phrase=true}rdAlign(src);rdTimer(()=>{if(!a||!a.duration)return;if(!rdAt(a.currentTime))rdFrac(a.currentTime/a.duration)})}
 window.rdPlay=rdPlay;
 function rdTimer(fn){if(RD.tm)clearInterval(RD.tm);RD.tm=setInterval(fn,120)}
 let speaking=null;
