@@ -5281,6 +5281,23 @@ document.addEventListener("click",async e=>{
 })();
 
 </script><script>
+// Extra explanation added to the biur where the Gemara (as explained by Steinsaltz) makes it clearer. Written in our own words; Bartenura stays the final word.
+(function(){
+const X={
+"yevamos:13:5":[[2,{
+ en:" Why the difference? Mi'un shows the marriage never really took hold – she was a minor, married only miderabanan. A get treats the marriage as real; people seeing her go back might think a grown woman may return to her ex-husband after marrying someone else – which is forbidden.",
+ he:" ומה החילוק? המיאון מגלה שהנישואין לא חלו כלל – קטנה היתה, ונישואיה מדרבנן; אבל גט נותנים כאילו היו נישואין גמורים, ואם תחזור יאמרו שגם גדולה שנתגרשה ונישאת חוזרת לבעלה הראשון – וזה אסור.",
+ yi:" פארוואס דער חילוק? מיאון ווייזט אז די חתונה האט קיינמאל נישט געכאפט – זי איז געווען א קטנה, נאר מדרבנן; א גט גיט מען ווי עס וואלט געווען א פולע חתונה, און אז זי וועט צוריקגיין וועט מען מיינען אז א גרויסע וואס איז געגט און חתונה געהאט מעג צוריק צום ערשטן – וואס איז אסור."}]],
+"yevamos:16:7":[[0,{
+ en:" (He went there to make the year a leap year; Nechemya couldn't travel himself because of the armies on the roads.)",
+ he:" (ירד לשם לעבר השנה; ונחמיה לא יכול היה לעלות בעצמו מפני הגייסות שבדרכים.)",
+ yi:" (ער איז אהין געפארן מעבר צו זיין דאס יאר; נחמיה האט אליין נישט געקענט פארן צוליב די חיילות אויף די וועגן.)"}]],
+};
+const add=()=>Object.keys(X).forEach(k=>{const B=(window.BM||{})[k];if(!B||B.__x)return;B.__x=1;X[k].forEach(([i,t])=>["en","he","yi"].forEach(L=>{if(B[L]&&B[L][i]!=null&&t[L])B[L][i]=B[L][i]+t[L]}))});
+add();window.EXTRA=X;
+})();
+
+</script><script>
 // פסקי הלכות: move halacha rulings out of the ביאור משולב into a list at the bottom of each mishna
 (function(){
 const BM=window.BM||{},TXT=window.TXT||{};
@@ -5749,7 +5766,8 @@ const SK={
 "yevamos:13:5":[
  R("She did mi'un to one, married another who divorced her, then another – mi'un, then another – a get, then another – mi'un","מיאנה באיש ונשאת לאחר וגירשה, לאחר ומיאנה בו, לאחר וגירשה, לאחר ומיאנה בו","זי האט מיאון געטון קעגן איינעם, חתונה געהאט מיט אן אנדערן וואס האט איר געגט, דערנאך מיאון, דערנאך א גט, דערנאך מיאון"),
  R("The rule: whoever she left with a get – she may not go back to him","כל שיצאת הימנו בגט – אסורה לחזור לו","דער כלל: פון וועמען זי איז אוועק מיט א גט – טאר זי נישט צוריק צו אים"),
- R("Whoever she left with mi'un – she may go back to him (mi'un undoes the marriage from the start)","במיאון – מותרת לחזור לו (המיאון עוקר את הנישואין מעיקרן)","פון וועמען זי איז אוועק מיט מיאון – מעג זי צוריק צו אים (מיאון מאכט ווי ס׳איז קיינמאל נישט געווען)"),
+ R("Whoever she left with mi'un – she may go back to him (mi'un shows the marriage never took hold – she was a minor)","במיאון – מותרת לחזור לו (המיאון מגלה שהנישואין לא חלו – קטנה היתה)","פון וועמען זי איז אוועק מיט מיאון – מעג זי צוריק צו אים (מיאון מאכט ווי ס׳איז קיינמאל נישט געווען)"),
+ R("Why? A get treats the marriage as real – if she went back, people would think a divorcee who remarried may return","למה? גט נותנים כאילו היו נישואין גמורים – אם תחזור יאמרו שגרושה שנישאת חוזרת לראשון","פארוואס? א גט גיט מען ווי ס׳איז געווען א פולע חתונה – אויב זי גייט צוריק וועט מען מיינען אז א געגטע וואס האט חתונה געהאט מעג צוריק"),
  R("It's not who came first or last – only HOW she left each one","לא הסדר קובע – רק איך יצאה מכל אחד","ס׳ווענדט זיך נישט ווער ס׳איז געווען ערשט – נאר ווי זי איז אוועק פון יעדן")],
 "yevamos:7:5":[
  R("Rape, seduction or a shoteh – don't take away her teruma and don't feed her (no real kinyan)","אונס, מפתה ושוטה – לא פוסלים ולא מאכילים (קנינו אינו קנין)","אנס, מפתה אדער א שוטה – נעמען נישט צו איר תרומה און געבן נישט צו עסן (קיין קנין)"),
