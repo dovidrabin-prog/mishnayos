@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.119",t:"2026-12-15T17:18:28Z"}</script>
+<head><script>window.BUILD={v:"3.120",t:"2026-12-15T17:48:05Z"}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4701,7 +4701,7 @@ function doPrint(){
  const keep={mode,full,xft:window.XFT_ON};try{document.body.classList.remove("set-open");const sp=document.getElementById("setp");if(sp)sp.classList.remove("open")}catch(e){}
  // build a print-only copy of the page
  mode=PS.bm?"biur":"flow";full=true;window.XFT_ON=!!PS.xft;window.PRBIG=!!(PS.ch&&!PS.mt&&!PS.fl&&!PS.bm);render();
- const B=document.body;B.classList.add("prmode");B.classList.toggle("pr-nomt",!PS.mt);B.classList.toggle("pr-nofl",!PS.fl||PS.bm&&!PS.fl);B.classList.toggle("pr-noch",!PS.ch);B.classList.toggle("pr-bw",!!PS.bw);B.classList.toggle("pr-big",!!PS.big);{let z=document.getElementById("prsz");if(!z){z=document.createElement("style");z.id="prsz";document.head.appendChild(z)}z.textContent=PS.sz==="H"?"@page{size:5.5in 8.5in;margin:8mm 7mm}@media print{body{font-size:12px}.pics{grid-template-columns:1fr!important}}":""}
+ const B=document.body;B.classList.add("prmode");B.classList.toggle("pr-nomt",!PS.mt);B.classList.toggle("pr-nofl",!PS.fl||PS.bm&&!PS.fl);B.classList.toggle("pr-noch",!PS.ch);B.classList.toggle("pr-bw",!!PS.bw);B.classList.toggle("pr-big",!!PS.big);{let z=document.getElementById("prsz");if(!z){z=document.createElement("style");z.id="prsz";document.head.appendChild(z)}z.textContent=PS.sz==="H"?"@page{size:5.5in 8.5in;margin:8mm 7mm}@media print{body{font-size:12px}.pics{grid-template-columns:1fr!important}body.prmode .cover{height:196mm!important}.cover .cv-frame{padding:30px 24px 22px!important}.cover .cv-top{font-size:22px!important}.cover .cv-mas{font-size:44px!important}.cover .cv-heb{font-size:22px!important}.cover .cv-art{width:80%!important}.cover .cv-sub{font-size:15px!important;margin-top:14px!important}.cover .cv-for{font-size:13px!important}.cover .cv-by,.cover .cv-muga{font-size:14px!important}}":""}
  let back=document.getElementById("prback");if(back)back.remove();
  {const oc=document.getElementById("prcover");if(oc)oc.remove();if(window.coverHTML){const d=document.createElement("div");d.id="prcover";d.innerHTML=coverHTML(mas,lang);document.getElementById("main").before(d)}}
  if(PS.ch&&PS.where==="back"){
