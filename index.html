@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.104",t:"2026-12-15T11:21:28Z"}</script>
+<head><script>window.BUILD={v:"3.105",t:"2026-12-15T11:48:54Z"}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -6500,6 +6500,23 @@ function showHere(){const side=document.body.classList.contains("ss-side");const
  if(side||d.open){const box=document.getElementById("sidelist");setTimeout(()=>{if(box){const r=a.getBoundingClientRect(),b=box.getBoundingClientRect();box.scrollTop+=r.top-b.top-b.height/2+r.height/2}},60)}}
 document.addEventListener("click",e=>{if(e.target.closest("#setBtn,#menuBtn"))setTimeout(showHere,120)},true);
 document.addEventListener("toggle",e=>{if(e.target&&e.target.id==="dirsec"){try{localStorage.setItem("mish-dir-open",e.target.open?"1":"0")}catch(x){}if(e.target.open)setTimeout(showHere,30)}},true);
+
+// ---- masechta picker: folds into one line; after choosing a masechta → fold up and jump to its Contents ----
+const MCH={yi:"טוישן",he:"להחליף",en:"change"};
+function masName(){try{const m=MAS[mas];const i={en:0,he:1,yi:2}[lg()]||0;return Array.isArray(m.name)?(m.name[i]||m.name[0]):m.name}catch(e){return ""}}
+function masSec(){const h=document.querySelector("#setp .sp-mas");return h&&h.closest(".sp-sec")}
+function masHead(){const sec=masSec();if(!sec)return;const h=sec.querySelector(".sp-h");if(!h)return;
+ if(!sec.dataset.mc){sec.dataset.mc=1;sec.classList.add("mascol");h.style.cursor="pointer";h.addEventListener("click",()=>{sec.classList.toggle("mascol");masHead()})}
+ let tag=h.querySelector(".mcur");if(!tag){tag=document.createElement("span");tag.className="mcur";h.appendChild(tag)}
+ const t=sec.classList.contains("mascol")?": "+masName()+"  ▾ "+(MCH[lg()]||MCH.en):"  ▴";if(tag.textContent!==t)tag.textContent=t}
+const st2=document.createElement("style");st2.textContent="#setp .sp-sec.mascol .sp-mas{display:none!important}#setp .sp-h .mcur{font-weight:800;color:var(--blue,#1d3e7a)}";document.head.appendChild(st2);
+function afterPick(){document.body.classList.add("set-open");onlyCur();const sec=masSec();if(sec)sec.classList.add("mascol");masHead();mk();
+ const d=document.getElementById("dirsec");if(d&&!document.body.classList.contains("ss-side")){d.open=true;try{localStorage.setItem("mish-dir-open","1")}catch(e){}
+  const sp=document.getElementById("setp");setTimeout(()=>{if(sp)sp.scrollTop+=d.getBoundingClientRect().top-sp.getBoundingClientRect().top-60;showHere()},120)}}
+document.addEventListener("click",e=>{if(e.target.closest("#setp .sdr [data-go]")){[250,600].forEach(t=>setTimeout(afterPick,t))}},true);
+function onlyCur(){let m="";try{m=mas}catch(e){}document.querySelectorAll("#dirsec [data-smas]").forEach(a=>{const sh=a.dataset.smas===m;const el=a;el.style.display=sh?"":"none"})}
+setInterval(()=>{masHead();onlyCur()},1200);
+
 window.__dirShowHere=showHere;window.__dirMk=()=>mk();
 // jumping from the list: close settings and go (don't restore the old place)
 document.addEventListener("click",e=>{if(e.target.closest("#dirsec [data-go]")){document.body.classList.remove("set-open")}},true);
