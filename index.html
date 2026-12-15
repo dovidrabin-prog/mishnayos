@@ -5490,6 +5490,52 @@ function boot(){loadParsha();tick();setTimeout(morning,1500);setInterval(tick,12
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 })();
 
+</script><script>
+// ששה סדרים – bookmarks by seder; masechtos not ready yet are greyed with "coming soon"
+(function(){
+const S=[
+ {id:"zeraim",n:["Zeraim","זרעים","זרעים"],m:[["berachos","Berachos","ברכות"],["peah","Peah","פאה"],["demai","Demai","דמאי"],["kilayim","Kilayim","כלאים"],["sheviis","Sheviis","שביעית"],["terumos","Terumos","תרומות"],["maasros","Maasros","מעשרות"],["maaser-sheni","Maaser Sheni","מעשר שני"],["challah","Challah","חלה"],["orlah","Orlah","ערלה"],["bikkurim","Bikkurim","ביכורים"]]},
+ {id:"moed",n:["Moed","מועד","מועד"],m:[["shabbos","Shabbos","שבת"],["eruvin","Eruvin","עירובין"],["pesachim","Pesachim","פסחים"],["shekalim","Shekalim","שקלים"],["yoma","Yoma","יומא"],["sukkah","Sukkah","סוכה"],["beitzah","Beitzah","ביצה"],["rosh-hashanah","Rosh Hashanah","ראש השנה"],["taanis","Taanis","תענית"],["megillah","Megillah","מגילה"],["moed-katan","Moed Katan","מועד קטן"],["chagigah","Chagigah","חגיגה"]]},
+ {id:"nashim",n:["Nashim","נשים","נשים"],m:[["yevamos","Yevamos","יבמות"],["kesubos","Kesubos","כתובות"],["nedarim","Nedarim","נדרים"],["nazir","Nazir","נזיר"],["sotah","Sotah","סוטה"],["gittin","Gittin","גיטין"],["kiddushin","Kiddushin","קידושין"]]},
+ {id:"nezikin",n:["Nezikin","נזיקין","נזיקין"],m:[["bava-kamma","Bava Kamma","בבא קמא"],["bava-metzia","Bava Metzia","בבא מציעא"],["bava-basra","Bava Basra","בבא בתרא"],["sanhedrin","Sanhedrin","סנהדרין"],["makkos","Makkos","מכות"],["shevuos","Shevuos","שבועות"],["eduyos","Eduyos","עדיות"],["avodah-zarah","Avodah Zarah","עבודה זרה"],["avos","Avos","אבות"],["horayos","Horayos","הוריות"]]},
+ {id:"kodashim",n:["Kodashim","קדשים","קדשים"],m:[["zevachim","Zevachim","זבחים"],["menachos","Menachos","מנחות"],["chullin","Chullin","חולין"],["bechoros","Bechoros","בכורות"],["arachin","Arachin","ערכין"],["temurah","Temurah","תמורה"],["kereisos","Kereisos","כריתות"],["meilah","Meilah","מעילה"],["tamid","Tamid","תמיד"],["middos","Middos","מדות"],["kinnim","Kinnim","קנים"]]},
+ {id:"taharos",n:["Taharos","טהרות","טהרות"],m:[["keilim","Keilim","כלים"],["ohalos","Ohalos","אהלות"],["negaim","Negaim","נגעים"],["parah","Parah","פרה"],["taharos","Taharos","טהרות"],["mikvaos","Mikvaos","מקואות"],["niddah","Niddah","נדה"],["machshirin","Machshirin","מכשירין"],["zavim","Zavim","זבים"],["tevul-yom","Tevul Yom","טבול יום"],["yadayim","Yadayim","ידים"],["uktzin","Uktzin","עוקצין"]]}];
+const T={yi:{h:"📚 ששה סדרי משנה",soon:"קומט באלד",seder:"סדר"},he:{h:"📚 ששה סדרי משנה",soon:"בקרוב",seder:"סדר"},en:{h:"📚 The Six Orders",soon:"Coming soon",seder:"Seder"}};
+const CUR=()=>{try{return {lang:lang,mas:mas}}catch(e){return {lang:"yi",mas:"yevamos"}}};
+const LI=()=>({en:0,he:1,yi:2})[CUR().lang],L=()=>T[CUR().lang]||T.yi;
+const avail=id=>!!((window.TXT||{})[id]);
+const sederOf=m=>(S.find(s=>s.m.some(x=>x[0]===m))||S[2]).id;
+let open=null;
+const css=`.sdr{display:flex;gap:0;border:1px solid #d9cba8;border-radius:12px;overflow:hidden;background:#fffdf7;margin-top:4px}
+.sdr .tabs{display:flex;flex-direction:column;background:#efe6cf;min-width:74px}
+.sdr .tab{border:0;background:none;padding:9px 6px;font:800 13.5px Heebo,sans-serif;color:#6b5a32;cursor:pointer;text-align:center;border-inline-start:4px solid transparent;position:relative}
+.sdr .tab.on{background:#fffdf7;color:#1d3e7a;border-inline-start-color:#1d3e7a}
+.sdr .tab.off{color:#b0a68e}
+.sdr .tab .dot{display:block;font-size:10px;font-weight:600;color:#2e7d32}
+.sdr .tab.off .dot{color:#b0a68e}
+.sdr .list{flex:1;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.sdr .ms{border:2px solid #1d3e7a;background:#fff;color:#1d3e7a;border-radius:999px;padding:5px 11px;font:700 14px Heebo,sans-serif;cursor:pointer}
+.sdr .ms.cur{background:#1d3e7a;color:#fff}
+.sdr .ms.soon{border-color:#d6d0c2;color:#aaa294;background:#f4f1ea;cursor:default;position:relative}
+.sdr .ms.soon small{display:block;font-size:9.5px;font-weight:600;color:#b9ae95;line-height:1}
+.sdr .allsoon{width:100%;text-align:center;color:#a79c82;font-weight:700;font-size:13px;margin-bottom:2px}
+@media print{.sdr{display:none!important}}`;
+function addCss(){if(document.getElementById("sdrCss"))return;const s=document.createElement("style");s.id="sdrCss";s.textContent=css;document.head.appendChild(s)}
+function build(host){const li=LI(),t=L(),cur=CUR().mas;if(!open)open=sederOf(cur);
+ const sd=S.find(s=>s.id===open);const anyAv=sd.m.some(x=>avail(x[0]));
+ host.innerHTML='<div class="sdr" dir="'+(CUR().lang==="en"?"ltr":"rtl")+'"><div class="tabs">'+S.map(s=>{const n=s.m.filter(x=>avail(x[0])).length;return '<button class="tab'+(s.id===open?" on":"")+(n?"":" off")+'" data-sd="'+s.id+'">'+s.n[li]+'<span class="dot">'+(n?n+" ✓":t.soon)+'</span></button>'}).join("")+'</div><div class="list">'+
+  (anyAv?"":'<div class="allsoon">'+t.soon+'</div>')+sd.m.map(x=>{const ok=avail(x[0]);const nm=li?x[2]:x[1];return ok?'<button class="ms'+(x[0]===cur?" cur":"")+'" data-go="'+x[0]+'">'+nm+'</button>':'<span class="ms soon">'+nm+'<small>'+t.soon+'</small></span>'}).join("")+'</div></div>';
+ host.querySelectorAll("[data-sd]").forEach(b=>b.onclick=e=>{e.stopPropagation();open=b.dataset.sd;draw()});
+ host.querySelectorAll("[data-go]").forEach(b=>b.onclick=e=>{e.stopPropagation();const m=b.dataset.go;const x=document.querySelector('#masbar [data-mas="'+m+'"]')||document.querySelector('[data-mas="'+m+'"]');if(x)x.click();setTimeout(draw,200)})}
+let sig="";
+function draw(){addCss();const sp=document.querySelector("#setp .sp-mas");if(!sp)return;let h=document.getElementById("sdrHost");if(!h){h=document.createElement("div");h.id="sdrHost";sp.appendChild(h)}
+ const mb=sp.querySelector("#masbar");if(mb)mb.style.display="none";
+ const hd=sp.parentNode.querySelector(".sp-h[data-l=mas]");if(hd)hd.textContent=L().h;
+ build(h);sig=CUR().lang+"|"+CUR().mas+"|"+open}
+function tick(){const sp=document.querySelector("#setp .sp-mas");if(!sp)return;const s=CUR().lang+"|"+CUR().mas+"|"+open;if(!document.getElementById("sdrHost")||s!==sig||(sp.querySelector("#masbar")&&sp.querySelector("#masbar").style.display!=="none")){if(s.split("|")[1]!==sig.split("|")[1])open=sederOf(CUR().mas);draw()}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>{tick();setInterval(tick,800)});else{tick();setInterval(tick,800)}
+})();
+
 </script>
 <script>
 (function(){var z=document.createElement('div');z.id='zoomv';z.innerHTML='<div class="zb"><span class="zt"></span><span class="zbtns"><button type="button" class="zm" data-z="-1">−</button><button type="button" class="zm" data-z="1">+</button><button type="button" class="zx">✕</button></span></div><div class="zs"></div>';
