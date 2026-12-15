@@ -4388,8 +4388,8 @@ function browserSay(texts,btn){
     u.onboundary=ev=>{if(ev.name&&ev.name!=="word")return;RD.lastB=Date.now();if(RD.est)RD.est.t0=Date.now()-ev.charIndex/cps*1000;rdPos(sc*(offs[pi]+ev.charIndex))};
     u.lang=v?v.lang:(want==="he"?"he-IL":"en-US");if(v)u.voice=v;u.rate=VC.rate;u.pitch=0.9;
     u.onend=()=>{const e=RD.est;if(e&&e.len>20){const el=(Date.now()-e.t0)/1000;if(el>0.5){const m=e.len/el;cps=cps*0.4+m*0.6;window.__cps=cps/VC.rate}}next()};u.onerror=ev=>{const er=ev&&ev.error;if(er==="not-allowed"||er==="language-unavailable"||er==="voice-unavailable"||er==="synthesis-unavailable"){noVoice(btn);return}next()};
-    let fired=false;const nx0=next;u.onend=(f=>function(){if(fired)return;fired=true;f()})(u.onend);
-    const exp=parts[pi].length/Math.max(4,cps)*1000+6000;clearTimeout(window.__ttsWd);window.__ttsWd=setTimeout(()=>{if(!fired&&speaking===btn&&!speechSynthesis.speaking){fired=true;next()}},exp);
+    let fired=false;const g=f=>function(ev){if(fired)return;fired=true;clearTimeout(window.__ttsWd);f(ev)};u.onend=g(u.onend);u.onerror=g(u.onerror);
+    const exp=parts[pi].length/Math.max(5,cps)*1000+4000;clearTimeout(window.__ttsWd);window.__ttsWd=setTimeout(()=>{if(fired||speaking!==btn)return;fired=true;try{speechSynthesis.cancel()}catch(e){}setTimeout(next,250)},exp);
     speechSynthesis.speak(u);
   };
   next();
