@@ -5832,12 +5832,33 @@ function grab(){const els=[...document.querySelectorAll('#main article[id^="m"],
  for(const e of els){const r=e.getBoundingClientRect();if(r.bottom>110){A={id:e.id,off:r.top,h:r.height,y:scrollY};return}}A={id:null,y:scrollY}}
 function restore(){if(!A)return;const e=A.id&&document.getElementById(A.id);
  if(e){const r=e.getBoundingClientRect();const off=(A.off<0&&A.h)?Math.max(A.off*r.height/A.h,-(r.height-120)):A.off;window.scrollTo({top:scrollY+r.top-off,behavior:'instant'})}else if(A.id===null)window.scrollTo({top:A.y,behavior:'instant'})}
-function later(){restore();requestAnimationFrame(()=>{restore();setTimeout(restore,120);setTimeout(restore,400)})}
-document.addEventListener('click',e=>{if(e.target.closest('#setBtn'))grab()},true);
+let until=0,raf=0;
+function later(){until=Date.now()+1800;restore();if(raf)return;const tick=()=>{if(Date.now()>until){raf=0;return}restore();raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}
+['touchstart','wheel','keydown'].forEach(ev=>addEventListener(ev,e=>{if(!(e.target.closest&&e.target.closest('#setp')))until=0},{passive:true,capture:true}));
+document.addEventListener('click',e=>{if(e.target.closest('#setBtn')){grab();setTimeout(later,0)}},true);
 document.addEventListener('click',e=>{if(e.target.closest('#setClose')||e.target.closest('#scrim'))later()},false);
 ['render','renderMain'].forEach(n=>{const o=window[n];if(typeof o!=='function')return;window[n]=function(){const open=document.body.classList.contains('set-open');const r=o.apply(this,arguments);if(open&&A)later();return r}});
+document.addEventListener('click',e=>{if(A&&e.target.closest('#setp')&&!e.target.closest('[data-mas],[data-smas]'))setTimeout(later,0)},false);
 // masechta switch should start at the top – forget the place then
 document.addEventListener('click',e=>{if(e.target.closest('[data-mas],[data-smas]'))A=null},true);
+
+// ---- remember the place for next time (reopening the app, refresh) ----
+const KEY='mish-place';
+function curMas(){try{return window.mas||''}catch(e){return ''}}
+function save(){try{grab();if(A&&A.id)localStorage.setItem(KEY,JSON.stringify(Object.assign({mas:curMas(),t:Date.now()},A)))}catch(e){}}
+let st=0;addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(save,500)},{passive:true});
+addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+function back(){try{const P=JSON.parse(localStorage.getItem(KEY)||'null');if(!P||!P.id||P.mas!==curMas())return;if(location.hash)return;
+ const tryIt=(n)=>{if(document.getElementById(P.id)){A=P;later()}else if(n>0)setTimeout(()=>tryIt(n-1),250)};tryIt(12)}catch(e){}}
+if(document.readyState==='complete')setTimeout(back,300);else addEventListener('load',()=>setTimeout(back,300));
+// ---- refresh button in settings ----
+const RL={yi:'🔄 רעפרעש (נייע ווערסיע)',he:'🔄 רענון (גרסה חדשה)',en:'🔄 Refresh (get the newest version)'};
+function lg(){try{return window.lang||'yi'}catch(e){return 'yi'}}
+function addRefresh(){const sp=document.getElementById('setp');if(!sp)return;let b=document.getElementById('rfBtn');
+ if(!b){const sec=document.createElement('div');sec.className='sp-sec';sec.innerHTML='<button id="rfBtn" type="button" style="display:block;width:100%;margin:6px 0;padding:10px;border-radius:12px;border:2px solid #555;background:#f3f3f3;color:#333;font:800 15px Heebo,sans-serif;cursor:pointer"></button>';sp.appendChild(sec);b=document.getElementById('rfBtn');
+  b.addEventListener('click',()=>{save();try{if('caches' in window)caches.keys().then(k=>k.forEach(x=>caches.delete(x)))}catch(e){}const u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString())})}
+ if(b.textContent!==RL[lg()])b.textContent=RL[lg()]}
+addRefresh();setInterval(addRefresh,1500);
 })();
 
 </script>
