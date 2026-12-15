@@ -664,6 +664,8 @@ figure.dg.cnt{width:min(780px,100%)!important;max-width:100%!important;flex:0 0 
 .pskc{font-size:12.5px;color:#8a8170;font-weight:400}
 @media print{.psk{break-inside:avoid;background:none}}
 #setp{padding-bottom:calc(90px + env(safe-area-inset-bottom))!important;max-height:100dvh}#todayCard{max-width:min(760px,calc(100vw - 20px))!important;box-sizing:border-box}#todayCard .tc-t{word-break:break-word}
+.stz{display:inline;font:500 .86em Heebo,sans-serif;color:#5b3e00;background:#fff4d6;border-radius:6px;padding:1px 6px;margin:0 2px;line-height:1.7}
+.biur.en .stz{display:block;margin:4px 0 2px}
 </style>
 <style id="coverCss">
 .cover{display:none}
@@ -4201,14 +4203,15 @@ function wordsHTML0(text,c,m){
 function gloss(w){const G=window.GL||{};if(G[w])return G[w];
   for(const p of ["וה","וב","ול","ומ","וש","וכ","שה","שב","של","שמ","מה","לה","בה","כה","ה","ו","ב","ל","מ","ש","כ"]){if(w.startsWith(p)&&G[w.slice(p.length)]){const pre=(window.GLP||{})[p];return G[w.slice(p.length)].map((x,i)=>(pre?pre[i]+" ":"")+x)}}
   return null}
+function stzH(B,i){const S=(B&&B.stz)||[];const a=S.filter(z=>z[0]===i).map(z=>z[1][lang]||z[1].he).filter(Boolean);if(!a.length)return "";return a.map(z=>'<span class="stz">📘 '+({en:"Steinsaltz",he:"שטיינזלץ",yi:"שטיינזאלץ"})[lang]+': '+esc(z)+'</span>').join(" ")}
 function biurHTML(x,t){
   const key=mas+":"+x.c+":"+x.m,B=(window.BM||{})[key],txt=mtext(x.c,x.m);
   if(!B||!txt){const Fz=(FMx()[x.c+"-"+x.m]||x)[lang]||{};return '<div class="mtext"><span class="lbl">'+t.mt+'</span>'+wordsHTML(txt,x.c,x.m)+'</div>'+((Fz.s||[]).length?'<div class="flow">'+flowHTML(Fz.s)+'</div>':'<p class="khint">'+t.bmSoon+'</p>');}
   const W=txt.split(/\s+/);let st=0,h="";
   const R=(window.BMNUM||{})[key];let nn=0;const F00=(FMx()[x.c+"-"+x.m]||x)[lang]||{},MK=R?null:chartMarks(x.c,x.m,(F00.s||[]).filter(s=>s&&(s.dg||s.grid||s.pics||s.seq||s.fig)));
   B.cut.forEach((end,i)=>{let seg=W.slice(st,end).join(" ");st=end;const ex=(B[lang]||B.he)[i]||"";if(R&&i>=R[0]&&i<=R[1])seg="§"+(++nn)+"§ "+seg;if(MK&&MK[i]&&MK[i].length)seg="§"+MK[i].join(",")+"§ "+seg;
-    h+=lang==="en"?'<div class="bmrow"><div class="bmw" dir="rtl">'+wordsHTML(seg,x.c,x.m)+'</div><div class="bmx">'+esc(ex)+'</div></div>'
-                  :'<span class="bmw">'+wordsHTML(seg,x.c,x.m)+'</span> <span class="bmx">'+esc(ex)+'</span> ';});
+    h+=lang==="en"?'<div class="bmrow"><div class="bmw" dir="rtl">'+wordsHTML(seg,x.c,x.m)+'</div><div class="bmx">'+esc(ex)+'</div>'+stzH(B,i)+'</div>'
+                  :'<span class="bmw">'+wordsHTML(seg,x.c,x.m)+'</span> <span class="bmx">'+esc(ex)+'</span> '+stzH(B,i)+' ';});
   const F0=(FMx()[x.c+"-"+x.m]||x)[lang]||{},vis=(F0.s||[]).filter(s=>s&&(s.dg||s.grid||s.pics||s.seq||s.fig));
   const PK=((B&&B.psk)||{})[lang]||[];const pskH=PK.length?'<div class="psk"><div class="pskh">'+({en:"Piskei Halachos",he:"פסקי הלכות",yi:"פסקי הלכות"})[lang]+'</div><ol class="pskl'+(lang==="en"?" en":"")+'">'+PK.map(x=>'<li>'+esc(x[0])+(x[1]?' <span class="pskc">('+({en:"on",he:"על",yi:"אויף"})[lang]+' ״'+esc(x[1])+'״)</span>':'')+'</li>').join("")+'</ol></div>':"";
   return '<div class="biur'+(lang==="en"?" en":"")+'">'+h+'</div>'+pskH+(vis.length?(window.FN=0,window.FNC=[x.c,x.m],window.FNH=MK?MK.heads:[],'')+'<div class="bmcharts"><div class="bmch">✱ '+({en:"Charts",he:"תרשימים",yi:"טשארטס"})[lang]+'</div>'+flowHTML(vis).replace(/<div class="arrow"><\/div>/g,"")+'</div>':'');
@@ -5281,20 +5284,40 @@ document.addEventListener("click",async e=>{
 })();
 
 </script><script>
-// Extra explanation added to the biur where the Gemara (as explained by Steinsaltz) makes it clearer. Written in our own words; Bartenura stays the final word.
+// Steinsaltz additions: extra explanation from Rabbi Steinsaltz's commentary on the Gemara, written in our own words.
+// Shown as a separate marked note after the matching biur unit (not read aloud). Bartenura stays the final word.
 (function(){
 const X={
-"yevamos:13:5":[[2,{
- en:" Why the difference? Mi'un shows the marriage never really took hold – she was a minor, married only miderabanan. A get treats the marriage as real; people seeing her go back might think a grown woman may return to her ex-husband after marrying someone else – which is forbidden.",
- he:" ומה החילוק? המיאון מגלה שהנישואין לא חלו כלל – קטנה היתה, ונישואיה מדרבנן; אבל גט נותנים כאילו היו נישואין גמורים, ואם תחזור יאמרו שגם גדולה שנתגרשה ונישאת חוזרת לבעלה הראשון – וזה אסור.",
- yi:" פארוואס דער חילוק? מיאון ווייזט אז די חתונה האט קיינמאל נישט געכאפט – זי איז געווען א קטנה, נאר מדרבנן; א גט גיט מען ווי עס וואלט געווען א פולע חתונה, און אז זי וועט צוריקגיין וועט מען מיינען אז א גרויסע וואס איז געגט און חתונה געהאט מעג צוריק צום ערשטן – וואס איז אסור."}]],
-"yevamos:16:7":[[0,{
- en:" (He went there to make the year a leap year; Nechemya couldn't travel himself because of the armies on the roads.)",
- he:" (ירד לשם לעבר השנה; ונחמיה לא יכול היה לעלות בעצמו מפני הגייסות שבדרכים.)",
- yi:" (ער איז אהין געפארן מעבר צו זיין דאס יאר; נחמיה האט אליין נישט געקענט פארן צוליב די חיילות אויף די וועגן.)"}]],
+"yevamos:1:1":[[0,"Why the tzara too? Yibum is only for a widow the yavam may marry. When one wife of the house is an ervah to him, she 'falls' to him as an ervah, and her tzara goes out with her – and so on down the chain.",
+ "למה גם הצרה? ייבום רק במי שראויה לו; כשאחת מנשי האח ערוה לו – נפלה לפניו כערוה, וצרתה יוצאת עמה, וכן הלאה בשרשרת.",
+ "פארוואס אויך די צרה? יבום איז נאר ביי איינע וואס ער מעג נעמען; ווען איינע פון די ווייבער איז א ערוה פאר אים – פאלט זי ווי א ערוה, און איר צרה גייט ארויס מיט איר, אזוי ווייטער אין דער קייט."]],
+"yevamos:1:3":[[1,"Why are their tzaros allowed? These six were never the wife of a paternal brother (each is forbidden to all the brothers), so yibum never comes up with them – and without yibum there's no 'tzara of an ervah'.",
+ "למה צרותיהן מותרות? שש אלו אינן יכולות להיות אשת אח מן האב (אסורות לכל האחים), נמצא שאין בהן דין ייבום כלל – ובלי ייבום אין צרת ערוה.",
+ "פארוואס זענען זייערע צרות מותר? די זעקס קענען קיינמאל נישט זיין די ווייב פון א ברודער פון טאטנס זייט (זיי זענען אסור צו אלע ברידער), ממילא איז קיין יבום נישטא – און אן יבום איז נישטא קיין צרת ערוה."]],
+"yevamos:1:4":[[0,"Beis Shammai don't learn the pasuk Beis Hillel use to forbid the tzaros, so for them the tzara is a regular yevama.",
+ "בית שמאי אינם דורשים את הפסוק שממנו בית הלל אוסרים את הצרות, ולכן אצלם הצרה היא יבמה רגילה.",
+ "בית שמאי לערנען נישט ארויס פונעם פסוק וואס בית הלל לערנען ארויס דעם איסור פון די צרות, דערפאר איז ביי זיי די צרה א געווענליכע יבמה."]],
+"yevamos:2:1":[[6,"A ma'amar is only a rabbinic 'kiddushin' for a yevama, not a full marriage – so Pninah isn't a real tzara; mideoraisa she'd be permitted, therefore chalitza, but no yibum.",
+ "מאמר אינו אלא קידושין מדרבנן ביבמה ולא נישואין גמורים – לכן פנינה אינה צרה גמורה; מן התורה מותרת, ולכן חולצת ולא מתייבמת.",
+ "א מאמר איז נאר א קידושין מדרבנן ביי א יבמה, נישט קיין פולע חתונה – דערפאר איז פנינה נישט קיין אמת׳ע צרה; מדאורייתא וואלט זי געווען מותר, דערפאר חליצה און נישט יבום."]],
+"yevamos:2:2":[[6,"R' Shimon's reason: when Levi was born, Chana was already Shimon's wife, not Reuven's – so she isn't 'the wife of a brother who wasn't in his world'.",
+ "טעמו של רבי שמעון: כשנולד לוי כבר היתה חנה אשת שמעון ולא אשת ראובן – ואין זו אשת אחיו שלא היה בעולמו.",
+ "רבי שמעונ׳ס טעם: ווען לוי איז געבוירן געווארן איז חנה שוין געווען שמעונ׳ס ווייב, נישט ראובנ׳ס – ממילא איז זי נישט קיין אשת אחיו שלא היה בעולמו."]],
+"yevamos:2:3":[[2,"With an issur mitzva or kedusha the bond of yibum (zika) is still there – she needs chalitza to be freed – but he may not actually marry her. With a real ervah there is no bond at all.",
+ "באיסור מצוה או קדושה הזיקה קיימת – לכן צריכה חליצה כדי להיפטר – אבל אסור לו לייבם. בערוה גמורה אין זיקה כלל.",
+ "ביי אן איסור מצוה אדער קדושה איז די זיקה פון יבום דא – דערפאר דארף זי חליצה צו ווערן פטור – אבער ער טאר זי נישט נעמען. ביי א פולע ערוה איז קיין זיקה נישטא."]],
+"yevamos:2:4":[[1,"An issur mitzva is a rabbinic prohibition: the Chachamim forbade certain women who aren't real arayos (the 'sheniyos'), treating them as if forbidden.",
+ "איסור מצוה הוא איסור מדרבנן: חכמים אסרו נשים שאינן ערוה גמורה (השניות) ועשאום כאסורות.",
+ "אן איסור מצוה איז אן איסור דרבנן: די חכמים האבן אסור געמאכט פרויען וואס זענען נישט קיין פולע ערוה (די שניות)."]],
+"yevamos:13:5":[[2,"Why the difference? Mi'un shows the marriage never took hold – she was a minor, married only miderabanan. A get treats the marriage as real; people seeing her go back might think a grown woman may return to her ex-husband after marrying someone else – which is forbidden.",
+ "ומה החילוק? המיאון מגלה שהנישואין לא חלו כלל – קטנה היתה ונישואיה מדרבנן; אבל גט נותנים כאילו היו נישואין גמורים, ואם תחזור יאמרו שגם גדולה שנתגרשה ונישאת חוזרת לבעלה הראשון – וזה אסור.",
+ "פארוואס דער חילוק? מיאון ווייזט אז די חתונה האט קיינמאל נישט געכאפט – זי איז געווען א קטנה, נאר מדרבנן; א גט גיט מען ווי עס וואלט געווען א פולע חתונה, און אז זי גייט צוריק וועט מען מיינען אז א גרויסע וואס איז געגט און חתונה געהאט מעג צוריק צום ערשטן – וואס איז אסור."]],
+"yevamos:16:7":[[0,"He went there to make the year a leap year; Nechemya couldn't travel himself because of the armies on the roads.",
+ "ירד לשם לעבר השנה; ונחמיה לא יכול היה לעלות בעצמו מפני הגייסות שבדרכים.",
+ "ער איז אהין געפארן מעבר צו זיין דאס יאר; נחמיה האט אליין נישט געקענט פארן צוליב די חיילות אויף די וועגן."]],
 };
-const add=()=>Object.keys(X).forEach(k=>{const B=(window.BM||{})[k];if(!B||B.__x)return;B.__x=1;X[k].forEach(([i,t])=>["en","he","yi"].forEach(L=>{if(B[L]&&B[L][i]!=null&&t[L])B[L][i]=B[L][i]+t[L]}))});
-add();window.EXTRA=X;
+const put=()=>Object.keys(X).forEach(k=>{const B=(window.BM||{})[k];if(!B)return;B.stz=X[k].map(([i,en,he,yi])=>[i,{en,he,yi}])});
+put();window.STZ=X;
 })();
 
 </script><script>
