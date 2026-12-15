@@ -5731,6 +5731,99 @@ setInterval(tick,1500);
 new MutationObserver(()=>perekBtns()).observe(document.getElementById("main")||document.body,{childList:true});
 })();
 
+</script><script>
+// Fuller short summaries (סיכום) for mishnayos whose short version left out details. Replaces the short flow of these mishnayos.
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const B=(...a)=>({b:a});
+const SK={
+"yevamos:16:7":[
+ R("R' Akiva in Nehardea: Nechemya of Beis Dli heard that in Eretz Yisrael only R' Yehuda ben Bava allows remarriage on one witness","ר״ע בנהרדעא: נחמיה איש בית דלי שמע שבא״י רק ר׳ יהודה בן בבא משיא על פי עד אחד","ר׳ עקיבא אין נהרדעא: נחמיה איש בית דלי האט געהערט אז אין א״י איז נאר ר׳ יהודה בן בבא מתיר לויט איין עד"),
+ R("Nechemya: the land is full of troops – I have a kabbala from Rabban Gamliel HaZaken: one witness is enough","נחמיה: המדינה משובשת בגייסות – מקובלני מרבן גמליאל הזקן: משיאין על פי עד אחד","נחמיה: דאס לאנד איז פול מיט חיילות – איך האב א קבלה פון רבן גמליאל הזקן: איין עד איז גענוג"),
+ R("Rabban Gamliel was happy – a partner for R' Yehuda ben Bava – and recalled Tel Arza, where Rabban Gamliel HaZaken permitted the widows on one witness","רבן גמליאל שמח – מצאנו חבר לר׳ יהודה בן בבא – ונזכר בהרוגי תל ארזא שהשיאו נשותיהם על פי עד אחד","רבן גמליאל האט זיך געפרייט – א חבר פאר ר׳ יהודה בן בבא – און זיך דערמאנט אין תל ארזא, וואו מ׳האט מתיר געווען די אלמנות לויט איין עד"),
+ R("The accepted practice: one witness, a witness from a witness, a slave, a woman, a maidservant","הוחזקו להשיא: עד אחד, עד מפי עד, עבד, אשה, שפחה","אזוי האט מען זיך געפירט: איין עד, עד פון עד, א קנעכט, א פרוי, א דינסט"),
+ B(R("R' Eliezer & R' Yehoshua: not on one witness","ר׳ אליעזר ור׳ יהושע: לא על פי עד אחד","ר׳ אליעזר און ר׳ יהושע: נישט לויט איין עד"),
+   R("R' Akiva: not a woman, slave, maidservant or relatives","ר׳ עקיבא: לא אשה, עבד, שפחה וקרובים","ר׳ עקיבא: נישט א פרוי, קנעכט, דינסט אדער קרובים")),
+ R("They answered with the Levi'im: one died at an inn; the innkeeper said 'I buried him' – and his wife remarried","השיבו: בני לוי – אחד מת בפונדק, הפונדקית אמרה מת וקברתיו – והשיאו את אשתו","מ׳האט געענטפערט: לויים – איינער איז געשטארבן אין א קרעטשמע; די קרעטשמערקע האט געזאגט ער איז באגראבן – און מ׳האט חתונה געמאכט זיין ווייב"),
+ R("R' Akiva: when the woman is like the innkeeper – she'll be believed: she brought out his staff, bag and Sefer Torah (proof). Hadran – end of Yevamos! 🎉","ר״ע: כשתהא כפונדקית – נאמנת: היא הוציאה מקלו, תרמילו וספר תורה (ראיה). הדרן – סוף יבמות! 🎉","ר׳ עקיבא: ווען זי וועט זיין ווי די קרעטשמערקע – גלייבט מען: זי האט ארויסגעברענגט זיין שטעקן, זאק און ספר תורה (א ראיה). הדרן – סוף יבמות! 🎉")],
+"yevamos:13:5":[
+ R("She did mi'un to one, married another who divorced her, then another – mi'un, then another – a get, then another – mi'un","מיאנה באיש ונשאת לאחר וגירשה, לאחר ומיאנה בו, לאחר וגירשה, לאחר ומיאנה בו","זי האט מיאון געטון קעגן איינעם, חתונה געהאט מיט אן אנדערן וואס האט איר געגט, דערנאך מיאון, דערנאך א גט, דערנאך מיאון"),
+ R("The rule: whoever she left with a get – she may not go back to him","כל שיצאת הימנו בגט – אסורה לחזור לו","דער כלל: פון וועמען זי איז אוועק מיט א גט – טאר זי נישט צוריק צו אים"),
+ R("Whoever she left with mi'un – she may go back to him (mi'un undoes the marriage from the start)","במיאון – מותרת לחזור לו (המיאון עוקר את הנישואין מעיקרן)","פון וועמען זי איז אוועק מיט מיאון – מעג זי צוריק צו אים (מיאון מאכט ווי ס׳איז קיינמאל נישט געווען)"),
+ R("It's not who came first or last – only HOW she left each one","לא הסדר קובע – רק איך יצאה מכל אחד","ס׳ווענדט זיך נישט ווער ס׳איז געווען ערשט – נאר ווי זי איז אוועק פון יעדן")],
+"yevamos:7:5":[
+ R("Rape, seduction or a shoteh – don't take away her teruma and don't feed her (no real kinyan)","אונס, מפתה ושוטה – לא פוסלים ולא מאכילים (קנינו אינו קנין)","אנס, מפתה אדער א שוטה – נעמען נישט צו איר תרומה און געבן נישט צו עסן (קיין קנין)"),
+ R("But someone who can't marry into Klal Yisrael (Amoni, mamzer, nasin) – does take it away","אבל מי שאינו ראוי לבוא בישראל (עמוני, ממזר, נתין) – פוסל","אבער איינער וואס טאר נישט חתונה האבן אין כלל ישראל (עמוני, ממזר, נתין) – נעמט צו"),
+ B(R("Yisrael with a kohen's daughter: she eats; pregnant – stops; no baby – eats again","ישראל עם בת כהן: אוכלת; עוברה – אינה אוכלת; אין ולד – אוכלת","א ישראל מיט א כהן׳ס טאכטער: זי עסט; טראגט – נישט; קיין קינד – עסט ווידער"),
+   R("Kohen with a Yisrael's daughter: she doesn't eat even pregnant; once born – eats through her son","כהן עם בת ישראל: אינה אוכלת אף מעוברת; ילדה – אוכלת בשביל בנה","א כהן מיט א ישראל׳ס טאכטער: עסט נישט אפילו טראגנדיג; געבוירן – עסט דורכן זון")),
+ R("'The son is stronger than the father' – the father doesn't feed her, the son does","כח הבן גדול מכח האב","דער זון איז שטארקער פונעם טאטן – דער טאטע גיט נישט, דער זון יא"),
+ B(R("A slave: disqualifies by his union, not as offspring (a maidservant's child is a slave)","עבד: פוסל משום ביאה ואינו פוסל משום זרע","א קנעכט: נעמט צו דורך ביאה, אבער נישט אלס קינד (א דינסט׳ס קינד איז א קנעכט)"),
+   R("A mamzer: disqualifies and feeds – he counts as real offspring","ממזר: פוסל ומאכיל – זרע לכל דבר","א ממזר: נעמט צו און גיט – ער איז א קינד אין יעדן זין"))],
+"yevamos:10:1":[
+ R("Told 'your husband died' (one witness, beis din permitted), she remarried – then the first came back","אמרו לה מת בעליך, ניסת, ובא בעלה","מ׳האט איר געזאגט דער מאן איז געשטארבן, זי האט חתונה געהאט – און דער ערשטער איז צוריקגעקומען"),
+ R("She leaves both, and needs a get from the second too","תצא מזה ומזה, וצריכה גט מן השני","זי מוז אוועק פון ביידע, און דארף א גט אויך פונעם צווייטן"),
+ R("No kesuba, fruits, support or worn-out items from either; what she took she returns","אין לה כתובה, פירות, מזונות ובלאות – על זה ועל זה; נטלה – תחזיר","קיין כתובה, פירות, מזונות און בלאות פון קיינעם; וואס זי האט גענומען גיט זי צוריק"),
+ R("A child from either is a mamzer; neither becomes tamei for her, nor gets her findings, earnings or annuls her vows","הולד ממזר מזה ומזה; לא מיטמאין לה, ואין להם מציאתה, מעשה ידיה והפרת נדריה","א קינד פון סיי וועלכן איז א ממזר; קיינער ווערט נישט טמא פאר איר, נעמט נישט איר מציאה, מעשה ידיה, און איז נישט מפר נדרים"),
+ R("She becomes pasul: from kehuna, maaser or teruma; heirs lose the 'kesuba of sons'; the brothers do chalitza, not yibum","נפסלה מן הכהונה, מן המעשר ומן התרומה; אין יורשיהם יורשים כתובת בנין; אחיהם חולצים ולא מיבמים","זי ווערט פסול: פאר כהונה, מעשר אדער תרומה; יורשים נעמען נישט כתובת בנין; די ברידער טוען חליצה, נישט יבום"),
+ B(R("R' Yosi: her kesuba from the first's property · R' Elazar: the first gets her findings, earnings and annuls vows","ר׳ יוסי: כתובתה על נכסי בעלה הראשון · ר׳ אלעזר: הראשון זוכה במציאתה ובמעשה ידיה ומפר","ר׳ יוסי: די כתובה פונעם ערשטנס נכסים · ר׳ אלעזר: דער ערשטער נעמט מציאה, מעשה ידיה און איז מפר"),
+   R("R' Shimon: the first's brother exempts her tzara; a child from the first isn't a mamzer","ר׳ שמעון: ביאת אחיו של ראשון פוטרת צרתה, ואין הולד ממזר","ר׳ שמעון: דעם ערשטנס ברודער פטר׳ט די צרה; א קינד פונעם ערשטן איז נישט קיין ממזר")),
+ R("If she married without beis din (on two witnesses) – she may go back to the first","ניסת שלא ברשות (בשני עדים) – מותרת לחזור לו","האט זי חתונה געהאט אן בית דין (מיט צוויי עדים) – מעג זי צוריק צום ערשטן")],
+"yevamos:11:7":[
+ R("Unknown father – one a Yisrael, one a kohen: he marries only a woman fit for a kohen","אחד ישראל ואחד כהן: לא ישא אלא אשה הראויה לכהן","א ספק – איינער א ישראל, איינער א כהן: ער מעג נאר חתונה האבן ווי א כהן"),
+ R("Doesn't become tamei for the dead (no lashes if he did); doesn't eat teruma (no payment if he did)","לא יטמא למתים (ואם נטמא אינו לוקה); לא יאכל בתרומה (ואם אכל אינו משלם)","ווערט נישט טמא פאר א מת (קיין מלקות אויב יא); עסט נישט תרומה (באצאלט נישט אויב יא)"),
+ R("No share at the threshing floor; he sells his own teruma and keeps the money – the stringencies of both","אינו חולק על הגורן; מוכר תרומה והדמים שלו – חומרי שניהם","ער באקומט נישט ביי דער טענה; ער פארקויפט זיין תרומה און דאס געלט איז זיינס – די חומרות פון ביידע"),
+ R("Both kohanim: he is an onen for them and they for him, but they don't become tamei for each other","שניהם כהנים: הוא אונן עליהם והם אוננים עליו, אבל לא מיטמאין זה לזה","ביידע כהנים: ער איז אן אונן פאר זיי און זיי פאר אים, אבער מ׳ווערט נישט טמא איינער פארן אנדערן"),
+ R("He doesn't inherit them, they inherit him; exempt for striking or cursing either","אינו יורשם, אבל הם יורשים אותו; פטור על מכתו ועל קללתו","ער ירש׳ט זיי נישט, זיי ירש׳ן אים; פטור אויף שלאגן אדער שעלטן"),
+ R("Serves in either's mishmar without a share; if both in one mishmar – one share","עולה במשמר זה ובמשמר זה ואינו חולק; היו במשמר אחד – נוטל חלק אחד","דינט אין ביידנס משמר אן א חלק; ביידע אין איין משמר – איין חלק")],
+"yevamos:12:6":[
+ R("They come to beis din, and the judges give him good advice (e.g. she's young, he's old)","באים לבית דין, ונותנים לו עצה ההוגנת לו","זיי קומען צום בית דין, און מ׳גיט אים א פאסיגע עצה (למשל זי איז יונג, ער איז אלט)"),
+ R("She says: 'My yavam refuses…'; he says: 'I don't want to take her' – in Lashon HaKodesh","היא אומרת מאן יבמי…; הוא אומר לא חפצתי לקחתה – בלשון הקודש","זי זאגט: מאן יבמי…; ער זאגט: לא חפצתי לקחתה – אין לשון הקודש"),
+ R("She removes his shoe and spits before him – spit the judges can see","חולצת נעלו ורוקקת בפניו – רוק הנראה לדיינים","זי נעמט אראפ זיין שוך און שפייט פאר אים – אז די דיינים זאלן זען"),
+ R("She says 'So shall be done…' – that's where it ended; since R' Hurkanus in Kfar Eitam, they read to 'the house of the one whose shoe was removed'","ככה יעשה… – עד כאן היו מקרין; משהקרא ר׳ הורקנוס בכפר עיטם – גמרו כל הפרשה","ככה יעשה… – ביז דא; זינט ר׳ הורקנוס אין כפר עיטם – לייענט מען ביז בית חלוץ הנעל"),
+ R("Saying 'chalutz hana'al' is on the judges; R' Yehuda: everyone present, three times","מצוה בדיינים ולא בתלמידים; ר׳ יהודה: על כל העומדים שם, שלש פעמים","חלוץ הנעל זאגן די דיינים; ר׳ יהודה: אלע וואס שטייען דארט, דריי מאל")],
+"yevamos:15:7":[
+ R("'My husband died, then my father-in-law': she may remarry and collect; her mother-in-law may not","מת בעלי ואחר כך חמי – תנשא ותטול כתובתה, וחמותה אסורה","מיין מאן איז געשטארבן און דערנאך מיין שווער: זי מעג חתונה האבן און נעמט כתובה; די שוויגער נישט"),
+ B(R("A Yisrael's daughter wed to a kohen (doubt) – R' Tarfon: eats teruma","בת ישראל לכהן – ר׳ טרפון: אוכלת בתרומה","א ישראל׳ס טאכטער מיט א כהן (ספק) – ר׳ טרפון: עסט תרומה"),R("R' Akiva: not","ר׳ עקיבא: אינה אוכלת","ר׳ עקיבא: נישט")),
+ B(R("Kiddushin to one of five, unknown – R' Tarfon: a get to each, one kesuba among them","קידש אחת מחמש – ר׳ טרפון: גט לכל אחת וכתובה אחת ביניהן","קידושין צו איינע פון פינף – ר׳ טרפון: א גט צו יעדע, איין כתובה צווישן זיי"),R("R' Akiva: a get and a kesuba to each","ר׳ עקיבא: גט וכתובה לכל אחת","ר׳ עקיבא: א גט און א כתובה פאר יעדע")),
+ B(R("Robbed one of five – R' Tarfon: put down one payment and leave","גזל אחד מחמשה – ר׳ טרפון: מניח גזילה ביניהם ומסתלק","גע׳גזל׳ט איינעם פון פינף – ר׳ טרפון: לייגט אוועק איין צאל און גייט אוועק"),R("R' Akiva: no atonement until he pays each one","ר׳ עקיבא: אין לו תקנה עד שישלם לכל אחד","ר׳ עקיבא: ער איז נישט ריין ביז ער באצאלט יעדן"))],
+"yevamos:9:2":[
+ R("Permitted to the yavam, forbidden to the husband:","מותרות ליבמין ואסורות לבעלים:","מותר פארן יבם, אסור פארן מאן:"),
+ B(R("Kohen Gadol – only kiddushin to a widow; brother a regular kohen","כהן גדול שקידש אלמנה, ואחיו כהן הדיוט","א כהן גדול – נאר קידושין צו אן אלמנה; דער ברודער א כהן הדיוט"),
+   R("Kosher kohen married a chalala; brother a chalal","כהן כשר שנשא חללה, ויש לו אח חלל","א כשר׳ער כהן מיט א חללה; דער ברודער א חלל"),
+   R("Yisrael married a mamzeres; brother a mamzer · mamzer married a bas Yisrael; brother a Yisrael","ישראל שנשא ממזרת ואחיו ממזר · ממזר שנשא בת ישראל ואחיו ישראל","א ישראל מיט א ממזרת, ברודער א ממזר · א ממזר מיט א בת ישראל, ברודער א ישראל")),
+ R("Forbidden to both:","אסורות לבעלים וליבמין:","אסור סיי פארן מאן סיי פארן יבם:"),
+ B(R("Kohen Gadol married a widow; brother a Kohen Gadol or regular kohen","כהן גדול שנשא אלמנה ואחיו כהן גדול או הדיוט","א כהן גדול מיט אן אלמנה; דער ברודער א כה״ג אדער א כהן הדיוט"),
+   R("Kosher kohen with a chalala, kosher brother · Yisrael with a mamzeres, Yisrael brother · mamzer with a bas Yisrael, mamzer brother","כהן כשר וחללה ואחיו כשר · ישראל וממזרת ואחיו ישראל · ממזר ובת ישראל ואחיו ממזר","א כהן מיט א חללה, כשר׳ער ברודער · ישראל מיט א ממזרת, ברודער ישראל · ממזר מיט א בת ישראל, ברודער ממזר")),
+ R("All other women – permitted to both","ושאר כל הנשים – מותרות לבעליהן וליבמיהן","אלע אנדערע – מותר פאר ביידע")],
+"yevamos:6:6":[
+ R("One may not stop 'peru u'revu' unless he has children","לא יבטל אדם מפריה ורביה אלא אם כן יש לו בנים","מ׳טאר נישט אויפהערן מיט פרו ורבו ביז מ׳האט קינדער"),
+ B(R("Beis Shammai: two sons","בית שמאי: שני זכרים","בית שמאי: צוויי זין"),R("Beis Hillel: a son and a daughter – 'male and female He created them'","בית הלל: זכר ונקבה – זכר ונקבה בראם","בית הלל: א זון און א טאכטער – זכר ונקבה בראם")),
+ R("Ten years without children – he may not stop; time abroad, ill or in prison doesn't count","נשא ושהה עשר שנים ולא ילדה – אינו רשאי לבטל; חוץ לארץ, חולי ובית האסורים אינם עולים","צען יאר אן קינדער – טאר ער נישט אויפהערן; חוץ לארץ, קראנק אדער אין תפיסה ציילט זיך נישט"),
+ R("If divorced – she may remarry, and the second may also wait ten years; after a miscarriage they count from then","גירשה – מותרת לינשא לאחר, והשני רשאי לשהות עמה עשר שנים; הפילה – מונה משעה שהפילה","גע׳גט – מעג זי חתונה האבן, און דער צווייטער מעג אויך ווארטן צען יאר; נאך א מפלה – ציילט מען פון דאן"),
+ B(R("The man is commanded, not the woman","האיש מצווה על פריה ורביה אבל לא האשה","דער מאן איז מחויב, נישט די פרוי"),R("R' Yochanan ben Beroka: both – 'Hashem blessed them… be fruitful'","ר׳ יוחנן בן ברוקה: על שניהם הוא אומר ויברך אותם","ר׳ יוחנן בן ברוקה: ביידע – ויברך אותם… פרו ורבו"))],
+"yevamos:8:4":[
+ R("R' Yehoshua heard: one saris does chalitza, another doesn't – and couldn't explain which","ר׳ יהושע: שמעתי שהסריס חולץ… ואיני יכול לפרש","ר׳ יהושע: איך האב געהערט אז א סריס טוט חליצה, און איינער נישט – און איך קען נישט טייטשן ווער"),
+ B(R("R' Akiva: saris adam (became one) – chalitza; he once was fit","ר׳ עקיבא: סריס אדם – חולץ, שהיתה לו שעת הכושר","ר׳ עקיבא: א סריס אדם (געווארן שפעטער) – חליצה; ער איז אמאל געווען כשר"),
+   R("Saris chama (born so) – no chalitza, no yibum; never fit","סריס חמה – לא חולץ ולא מיבם; לא היתה לו שעת הכושר","א סריס חמה (אזוי געבוירן) – קיין חליצה, קיין יבום; קיינמאל נישט כשר")),
+ R("R' Eliezer: the opposite – a saris chama can be healed, a saris adam can't","ר׳ אליעזר: לא כי – סריס חמה יש לו רפואה, סריס אדם אין לו רפואה","ר׳ אליעזר: פארקערט – א סריס חמה קען ווערן אויסגעהיילט, א סריס אדם נישט"),
+ R("R' Yehoshua ben Beseira testified about Ben Megoses (a saris adam): his wife had yibum – like R' Akiva","העיד ר׳ יהושע בן בתירא על בן מגוסת – סריס אדם – ויבמו את אשתו, לקיים דברי ר״ע","ר׳ יהושע בן בתירא האט עדות געזאגט אויף בן מגוסת (א סריס אדם) – מ׳האט מייבם געווען זיין ווייב – ווי ר׳ עקיבא")],
+"yevamos:10:3":[
+ R("Told 'husband died, then son' → she remarried; then 'the reverse' (she needed yibum) → she leaves; children before and after are mamzerim","אמרו לה מת בעליך ואחר כך בנך ונישאת, ואחר כך הפוך – תצא, והולד ראשון ואחרון ממזר","געזאגט: דער מאן און דערנאך דער זון ← חתונה געהאט; דערנאך פארקערט ← זי גייט אוועק, די קינדער ממזרים"),
+ R("Told 'son died, then husband' → she did yibum; then 'the reverse' → she leaves; children are mamzerim","אמרו לה מת בנך ואחר כך בעליך ונתיבמה, ואחר כך הפוך – תצא, והולד ממזר","געזאגט: דער זון און דערנאך דער מאן ← יבום; דערנאך פארקערט ← זי גייט אוועק, די קינדער ממזרים"),
+ R("Told 'husband died' → remarried; then 'he was alive and died later' → she leaves; the first child is a mamzer, the later not","אמרו לה מת בעליך ונישאת, ואחר כך היה קיים ומת – תצא; הולד הראשון ממזר והאחרון אינו ממזר","געזאגט: דער מאן איז געשטארבן ← חתונה; דערנאך: ער האט געלעבט און איז שפעטער געשטארבן ← זי גייט; דאס ערשטע קינד א ממזר, דאס שפעטערדיגע נישט"),
+ R("Only engaged when her husband came → she may go back to him; the second's get doesn't stop a kohen marrying her ('divorced from her husband')","נתקדשה ובא בעלה – מותרת לחזור לו, ואף שנתן לה גט לא פסלה מן הכהונה","נאר פארקנסט ווען דער מאן איז געקומען ← מעג צוריק; דעם צווייטנס גט פסל׳ט נישט פאר כהונה")],
+};
+const L=["en","he","yi"];
+function toStep(s,li){if(Array.isArray(s))return s[li];if(s&&s.b)return {b:s.b.map(a=>a[li])};return s}
+function apply(){
+ const D=window.D||[];
+ Object.keys(SK).forEach(k=>{const [mas,c,m]=k.split(":");
+  const lists=[];if(mas==="yevamos")lists.push(D);if(window.MAS&&MAS[mas])lists.push(MAS[mas].D);
+  lists.forEach(arr=>{const x=(arr||[]).find(x=>x.c==+c&&x.m==+m);if(!x)return;L.forEach((Lg,li)=>{if(x[Lg]){const keep=(x[Lg].s||[]).filter(s=>s&&typeof s==="object"&&(s.pics||s.dg||s.fig||s.grid||s.seq));x[Lg].s=SK[k].map(s=>toStep(s,li)).concat(keep)}})})});
+}
+apply();window.SIKUM=SK;
+})();
+
 </script>
 <script>
 (function(){var z=document.createElement('div');z.id='zoomv';z.innerHTML='<div class="zb"><span class="zt"></span><span class="zbtns"><button type="button" class="zm" data-z="-1">−</button><button type="button" class="zm" data-z="1">+</button><button type="button" class="zx">✕</button></span></div><div class="zs"></div>';
