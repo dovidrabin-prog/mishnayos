@@ -666,7 +666,9 @@ figure.dg.cnt{width:min(780px,100%)!important;max-width:100%!important;flex:0 0 
 #setp{padding-bottom:calc(90px + env(safe-area-inset-bottom))!important;max-height:100dvh}#todayCard{max-width:min(760px,calc(100vw - 20px))!important;box-sizing:border-box}#todayCard .tc-t{word-break:break-word}
 .stz{display:inline}
 .biur.en .stz{display:block}
-.stzc{font:500 12px Heebo,sans-serif;color:#8a7a55;margin:4px 2px 0}
+.srcnote{max-width:900px;margin:18px auto 30px;padding:10px 14px;border-top:2px solid #e7dcc2;font:500 13px Heebo,sans-serif;color:#7a6a45;line-height:1.6}
+#srctip{position:absolute;z-index:99999;background:#1d3e7a;color:#fff;font:700 12px Heebo,sans-serif;padding:4px 9px;border-radius:8px;pointer-events:none;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.bmx[data-src],.stz[data-src]{cursor:help}
 </style>
 <style id="coverCss">
 .cover{display:none}
@@ -4204,18 +4206,18 @@ function wordsHTML0(text,c,m){
 function gloss(w){const G=window.GL||{};if(G[w])return G[w];
   for(const p of ["וה","וב","ול","ומ","וש","וכ","שה","שב","של","שמ","מה","לה","בה","כה","ה","ו","ב","ל","מ","ש","כ"]){if(w.startsWith(p)&&G[w.slice(p.length)]){const pre=(window.GLP||{})[p];return G[w.slice(p.length)].map((x,i)=>(pre?pre[i]+" ":"")+x)}}
   return null}
-function stzH(B,i){const S=(B&&B.stz)||[];const a=S.filter(z=>z[0]===i).map(z=>z[1][lang]||z[1].he).filter(Boolean);if(!a.length)return "";return a.map(z=>'<span class="stz">'+esc(z)+'</span>').join(" ")}
+function stzH(B,i){const S=(B&&B.stz)||[];const a=S.filter(z=>z[0]===i).map(z=>z[1][lang]||z[1].he).filter(Boolean);if(!a.length)return "";return a.map(z=>'<span class="stz" data-src="s">'+esc(z)+'</span>').join(" ")}
 function biurHTML(x,t){
   const key=mas+":"+x.c+":"+x.m,B=(window.BM||{})[key],txt=mtext(x.c,x.m);
   if(!B||!txt){const Fz=(FMx()[x.c+"-"+x.m]||x)[lang]||{};return '<div class="mtext"><span class="lbl">'+t.mt+'</span>'+wordsHTML(txt,x.c,x.m)+'</div>'+((Fz.s||[]).length?'<div class="flow">'+flowHTML(Fz.s)+'</div>':'<p class="khint">'+t.bmSoon+'</p>');}
   const W=txt.split(/\s+/);let st=0,h="";
   const R=(window.BMNUM||{})[key];let nn=0;const F00=(FMx()[x.c+"-"+x.m]||x)[lang]||{},MK=R?null:chartMarks(x.c,x.m,(F00.s||[]).filter(s=>s&&(s.dg||s.grid||s.pics||s.seq||s.fig)));
   B.cut.forEach((end,i)=>{let seg=W.slice(st,end).join(" ");st=end;const ex=(B[lang]||B.he)[i]||"";if(R&&i>=R[0]&&i<=R[1])seg="§"+(++nn)+"§ "+seg;if(MK&&MK[i]&&MK[i].length)seg="§"+MK[i].join(",")+"§ "+seg;
-    h+=lang==="en"?'<div class="bmrow"><div class="bmw" dir="rtl">'+wordsHTML(seg,x.c,x.m)+'</div><div class="bmx">'+esc(ex)+'</div>'+stzH(B,i)+'</div>'
-                  :'<span class="bmw">'+wordsHTML(seg,x.c,x.m)+'</span> <span class="bmx">'+esc(ex)+'</span> '+stzH(B,i)+' ';});
+    h+=lang==="en"?'<div class="bmrow"><div class="bmw" dir="rtl">'+wordsHTML(seg,x.c,x.m)+'</div><div class="bmx" data-src="b">'+esc(ex)+'</div>'+stzH(B,i)+'</div>'
+                  :'<span class="bmw">'+wordsHTML(seg,x.c,x.m)+'</span> <span class="bmx" data-src="b">'+esc(ex)+'</span> '+stzH(B,i)+' ';});
   const F0=(FMx()[x.c+"-"+x.m]||x)[lang]||{},vis=(F0.s||[]).filter(s=>s&&(s.dg||s.grid||s.pics||s.seq||s.fig));
   const PK=((B&&B.psk)||{})[lang]||[];const pskH=PK.length?'<div class="psk"><div class="pskh">'+({en:"Piskei Halachos",he:"פסקי הלכות",yi:"פסקי הלכות"})[lang]+'</div><ol class="pskl'+(lang==="en"?" en":"")+'">'+PK.map(x=>'<li>'+esc(x[0])+(x[1]?' <span class="pskc">('+({en:"on",he:"על",yi:"אויף"})[lang]+' ״'+esc(x[1])+'״)</span>':'')+'</li>').join("")+'</ol></div>':"";
-  return '<div class="biur'+(lang==="en"?" en":"")+'">'+h+'</div>'+((B.stz&&B.stz.length)?'<div class="stzc">'+({en:"Explanation per Bartenura, with additions from Steinsaltz",he:"הביאור ע״פ ברטנורא, עם תוספות ע״פ שטיינזלץ",yi:"דער ביאור לויט ברטנורא, מיט צוגאבן לויט שטיינזאלץ"})[lang]+'</div>':'')+pskH+(vis.length?(window.FN=0,window.FNC=[x.c,x.m],window.FNH=MK?MK.heads:[],'')+'<div class="bmcharts"><div class="bmch">✱ '+({en:"Charts",he:"תרשימים",yi:"טשארטס"})[lang]+'</div>'+flowHTML(vis).replace(/<div class="arrow"><\/div>/g,"")+'</div>':'');
+  return '<div class="biur'+(lang==="en"?" en":"")+'">'+h+'</div>'+pskH+(vis.length?(window.FN=0,window.FNC=[x.c,x.m],window.FNH=MK?MK.heads:[],'')+'<div class="bmcharts"><div class="bmch">✱ '+({en:"Charts",he:"תרשימים",yi:"טשארטס"})[lang]+'</div>'+flowHTML(vis).replace(/<div class="arrow"><\/div>/g,"")+'</div>':'');
 }
 function renderDaf(t){
   const T2=TX();let h="";
@@ -4317,6 +4319,7 @@ function renderMain(){
     h+='<article class="card l'+x.l+(window.KIDS&&KIDS.isDone(x.c,x.m)?' isdone':'')+'" id="m'+x.c+'-'+x.m+'"><div class="ctop"><span class="num">'+numLabel(x.c,x.m)+'</span><span class="ctitle">'+esc(d.t)+'</span><span class="chip l'+x.l+'">'+EMO[x.l]+" "+t.levels[x.l-1]+'</span>'+(hasF()?'<span class="badge">'+(isFull(x)?t.bFull:t.bShort)+'</span>':'')+'<button class="speak'+(window.REC&&REC.has(x.c,x.m)?' mine':'')+'" data-k="'+x.c+'-'+x.m+'">'+t.read+'</button>'+(window.REC?REC.bar(x.c,x.m):'')+'<a class="src noprint" target="_blank" rel="noopener" href="https://www.sefaria.org/'+M().sef+'.'+x.c+'.'+x.m+'?lang=he">'+t.src+'</a></div>'+(window.KIDS?KIDS.cardBar(x.c,x.m):'')+(mode==="biur"?biurHTML(x,t):(mtext(x.c,x.m)?'<div class="mtext"><span class="lbl">'+t.mt+'</span>'+wordsHTML(numText(x.c,x.m,mtext(x.c,x.m),d.s),x.c,x.m)+'</div>':'')+(x.pending&&!(d.s||[]).length?'<p class="khint">'+t.pendingT+'</p>':'<div class="flow">'+(window.FN=0,window.FNC=[x.c,x.m],window.FNH=fnHeads(x.c,x.m,d.s),'')+flowHTML(d.s)+'</div>'))+'</article>';
   });
   h+="</section>";
+  if(!q)h+='<div class="srcnote">'+({en:"Sources: the explanation follows the Bartenura; where the Bartenura doesn't explain, it is filled in from Rabbi Steinsaltz's commentary on the Gemara. Tap any explanation to see which.",he:"מקורות: הביאור על פי הברטנורא; ובמקום שהברטנורא אינו מפרש – הושלם ע״פ פירוש הרב שטיינזלץ על הגמרא. לחצו על ביאור לראות מקורו.",yi:"מקורות: דער ביאור איז לויט דער ברטנורא; וואו דער ברטנורא טייטשט נישט – איז עס צוגעלייגט לויט הרב שטיינזאלצ׳ס פירוש אויף דער גמרא. דריקט אויף א ביאור צו זען פון וואו."})[lang]+'</div>';
   $("#main").innerHTML=h;fitDg();
 }
 
@@ -5985,5 +5988,12 @@ const _r=render;
 render=function(){const out=_r.apply(this,arguments);try{apply()}catch(e){console.log(e)}return out};
 document.addEventListener("DOMContentLoaded",()=>setTimeout(()=>{if(window.CHONLY)render()},60));
 })();
-</script></body>
+</script><script>
+(function(){const T={b:{en:"Based on Bartenura",he:"ע״פ ברטנורא",yi:"לויט ברטנורא"},s:{en:"Based on Steinsaltz",he:"ע״פ שטיינזלץ",yi:"לויט שטיינזאלץ"}};let tip=null,tm=0;
+function show(el,x,y){const k=el.dataset.src;let L="yi";try{L=lang}catch(e){}if(!tip){tip=document.createElement("div");tip.id="srctip";document.body.appendChild(tip)}tip.textContent=T[k][L]||T[k].yi;tip.style.display="block";tip.style.left=Math.max(6,Math.min(x-tip.offsetWidth/2,document.documentElement.clientWidth-tip.offsetWidth-6))+"px";tip.style.top=(y+scrollY-34)+"px";clearTimeout(tm);tm=setTimeout(()=>{tip.style.display="none"},1800)}
+document.addEventListener("click",e=>{if(e.target.closest(".w"))return;const el=e.target.closest(".bmx[data-src],.stz[data-src]");if(el)show(el,e.clientX,e.clientY)});
+document.addEventListener("mouseover",e=>{if(!matchMedia("(hover:hover)").matches)return;const el=e.target.closest(".bmx[data-src],.stz[data-src]");if(el)show(el,e.clientX,e.clientY)});
+})();
+</script>
+</body>
 </html>
