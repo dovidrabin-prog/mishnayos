@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.101",t:"2026-12-15T10:56:05Z"}</script>
+<head><script>window.BUILD={v:"3.102",t:"2026-12-15T11:07:00Z"}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -6402,9 +6402,9 @@ function later(){until=Date.now()+1800;restore();if(raf)return;const tick=()=>{i
 document.addEventListener('click',e=>{if(e.target.closest('#setBtn')){grab();setTimeout(later,0)}},true);
 document.addEventListener('click',e=>{if(e.target.closest('#setClose')||e.target.closest('#scrim'))later()},false);
 ['render','renderMain'].forEach(n=>{const o=window[n];if(typeof o!=='function')return;window[n]=function(){const open=document.body.classList.contains('set-open');const r=o.apply(this,arguments);if(open&&A)later();return r}});
-document.addEventListener('click',e=>{if(A&&e.target.closest('#setp')&&!e.target.closest('[data-mas],[data-smas]'))setTimeout(later,0)},false);
+document.addEventListener('click',e=>{if(A&&e.target.closest('#setp')&&!e.target.closest('[data-mas],[data-smas],[data-go],#dirsec>summary'))setTimeout(later,0)},false);
 // masechta switch should start at the top – forget the place then
-document.addEventListener('click',e=>{if(e.target.closest('[data-mas],[data-smas]'))A=null},true);
+document.addEventListener('click',e=>{if(e.target.closest('[data-mas],[data-smas],[data-go]'))A=null},true);
 
 // ---- remember the place for next time (reopening the app, refresh) ----
 const KEY='mish-place';
@@ -6420,9 +6420,13 @@ const RL={yi:'🔄 רעפרעש (נייע ווערסיע)',he:'🔄 רענון (
 function lg(){try{return window.lang||'yi'}catch(e){return 'yi'}}
 function addRefresh(){const sp=document.getElementById('setp');if(!sp)return;let b=document.getElementById('rfBtn');
  if(!b){const sec=document.createElement('div');sec.className='sp-sec';sec.innerHTML='<button id="rfBtn" type="button" style="display:block;width:100%;margin:6px 0;padding:10px;border-radius:12px;border:2px solid #555;background:#f3f3f3;color:#333;font:800 15px Heebo,sans-serif;cursor:pointer"></button>';sp.appendChild(sec);b=document.getElementById('rfBtn');
-  b.addEventListener('click',()=>{save();try{if('caches' in window)caches.keys().then(k=>k.forEach(x=>caches.delete(x)))}catch(e){}const u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString())})}
+  b.addEventListener('click',()=>{save();try{sessionStorage.setItem('rfOpenSet','1')}catch(e){}try{if('caches' in window)caches.keys().then(k=>k.forEach(x=>caches.delete(x)))}catch(e){}const u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString())})}
  if(b.textContent!==RL[lg()])b.textContent=RL[lg()]}
 addRefresh();setInterval(addRefresh,1500);
+// after a refresh: reopen the settings panel the user was in
+function reopenSet(){try{if(sessionStorage.getItem('rfOpenSet')!=='1')return;sessionStorage.removeItem('rfOpenSet')}catch(e){return}
+ let n=0;const t=()=>{const g=document.getElementById('setBtn');if(g){g.click();setTimeout(()=>{if(!document.body.classList.contains('set-open'))document.body.classList.add('set-open');const r=document.getElementById('rfBtn');if(r&&r.scrollIntoView)r.scrollIntoView({block:'center'});if(window.__dirShowHere)window.__dirShowHere()},150)}else if(n++<20)setTimeout(t,250)};setTimeout(t,900)}
+if(document.readyState==='complete')reopenSet();else addEventListener('load',reopenSet);
 })();
 
 </script><script>
@@ -6450,8 +6454,8 @@ function draw(){const el=document.getElementById("topline");if(!el)return;const 
  let mm=findCur();if(mm)mm=" "+MASN()+" "+mm;
  el.textContent=[wd(d),PAR,hdate(d)].filter(Boolean).join(" · ")+(mm?" ·"+mm:"")}
 function mk(){const lb=document.getElementById("langbar");if(!lb||document.getElementById("topline"))return;
- const t=document.createElement("div");t.id="topline";t.dir="rtl";lb.insertBefore(t,lb.firstChild);lb.style.flexWrap="wrap";draw()}
-const st=document.createElement("style");st.textContent='#topline{flex:0 0 100%;order:-1;text-align:center;font:600 11.5px/1.25 Heebo,sans-serif;opacity:.88;margin:-5px 0 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#rfVer{text-align:center;font:600 11.5px Heebo,sans-serif;color:#777;margin:-2px 0 8px}@media print{#topline,#rfVer{display:none!important}}';
+ const t=document.createElement("div");t.id="topline";t.dir="rtl";lb.insertBefore(t,lb.firstChild);lb.classList.add("hastl");draw()}
+const st=document.createElement("style");st.textContent='#topline{position:absolute;top:2px;left:56px;right:56px;text-align:center;font:600 11.5px/14px Heebo,sans-serif;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}#langbar.hastl{padding-top:18px!important}#rfVer{text-align:center;font:600 11.5px Heebo,sans-serif;color:#777;margin:-2px 0 8px}@media print{#topline,#rfVer{display:none!important}}';
 document.head.appendChild(st);
 function ver(){const b=document.getElementById("rfBtn");if(!b||!window.BUILD)return;let v=document.getElementById("rfVer");
  if(!v){v=document.createElement("div");v.id="rfVer";b.insertAdjacentElement("afterend",v)}
@@ -6462,6 +6466,41 @@ let raf=0;addEventListener("scroll",()=>{if(raf)return;raf=requestAnimationFrame
 function boot(){mk();ver();parsha();draw()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 setInterval(()=>{mk();ver();draw()},1500);
+})();
+
+</script><script>
+// One side panel: the ☰ directory moves into the ⚙️ settings panel as a fold-out "Contents" section.
+(function(){
+const LB={yi:"📖 אינהאלט – שפרינג צו א משנה",he:"📖 תוכן – מעבר למשנה",en:"📖 Contents – jump to a mishna"};
+const lg=()=>{try{return lang}catch(e){return "yi"}};
+const st=document.createElement("style");
+st.textContent="#menuBtn,#side{display:none!important}body{padding-inline-start:0!important}"+
+"#dirsec{border-bottom:1px solid #e5e7eb;padding:6px 10px}#dirsec>summary{cursor:pointer;font:800 16px Heebo,sans-serif;color:var(--blue,#1d3e7a);padding:8px 4px;list-style:none}#dirsec>summary::-webkit-details-marker{display:none}"+
+"#dirsec>summary:after{content:' ▾';font-size:13px}#dirsec[open]>summary:after{content:' ▴'}#dirsec #sidelist{max-height:60vh;overflow-y:auto;border:1px solid #e5e7eb;border-radius:10px;margin:2px 0 8px}"+
+"#dirsec .here{background:#fff3c4!important;outline:2px solid #f2b705;border-radius:6px}@media print{#dirsec{display:none!important}}";
+document.head.appendChild(st);
+function mk(){const sp=document.getElementById("setp"),sl=document.getElementById("sidelist");if(!sp||!sl)return;
+ let d=document.getElementById("dirsec");
+ if(!d){d=document.createElement("details");d.id="dirsec";d.innerHTML="<summary></summary>";const sh=sp.querySelector(".sh");sh?sh.insertAdjacentElement("afterend",d):sp.insertBefore(d,sp.firstChild)}
+ if(sl.parentElement!==d)d.appendChild(sl);
+ const s=d.querySelector("summary");if(s.textContent!==LB[lg()]||!s.textContent)s.textContent=LB[lg()]||LB.yi;
+}
+function curId(){const lb=document.getElementById("langbar");const top=(lb?lb.getBoundingClientRect().bottom:0)+30;let best=null;
+ document.querySelectorAll('#main article[id^="m"]').forEach(el=>{if(!/^m\d+-\d+$/.test(el.id))return;const r=el.getBoundingClientRect();if(r.height&&r.top<=top)best=el});
+ if(!best)best=document.querySelector('#main article[id^="m"]');return best?best.id.slice(1):null}
+function showHere(){const d=document.getElementById("dirsec");if(!d)return;
+ try{const o=localStorage.getItem("mish-dir-open");if(o!==null)d.open=o==="1"}catch(e){}
+ const id=curId();d.querySelectorAll(".here").forEach(x=>x.classList.remove("here"));if(!id)return;
+ const a=d.querySelector('[data-go="'+id+'"]');if(!a)return;a.classList.add("here");
+ const pd=a.closest("details:not(#dirsec)");if(pd)pd.open=true;
+ if(d.open){const box=document.getElementById("sidelist");setTimeout(()=>{if(box){const r=a.getBoundingClientRect(),b=box.getBoundingClientRect();box.scrollTop+=r.top-b.top-b.height/2+r.height/2}},60)}}
+document.addEventListener("click",e=>{if(e.target.closest("#setBtn"))setTimeout(showHere,120)},true);
+document.addEventListener("toggle",e=>{if(e.target&&e.target.id==="dirsec"){try{localStorage.setItem("mish-dir-open",e.target.open?"1":"0")}catch(x){}if(e.target.open)setTimeout(showHere,30)}},true);
+window.__dirShowHere=showHere;
+// jumping from the list: close settings and go (don't restore the old place)
+document.addEventListener("click",e=>{if(e.target.closest("#dirsec [data-go]")){document.body.classList.remove("set-open")}},true);
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mk);else mk();
+setInterval(mk,1500);
 })();
 
 </script>
