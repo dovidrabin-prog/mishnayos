@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.167",t:"2026-12-16T11:41:24Z"}</script>
+<head><script>window.BUILD={v:"3.168",t:"2026-12-16T11:49:05Z"}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -99,15 +99,15 @@ main{max-width:900px;margin:auto;padding:0 14px 60px}
 .box.result{background:var(--resb);border-color:var(--res);color:var(--res);font-weight:800}
 .arrow{width:2px;height:22px;background:var(--ink);position:relative;margin:2px 0 6px}
 .arrow:after{content:"";position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top:9px solid var(--ink);border-bottom:0}
-#view .vpre{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}
-#view .vpre button{border:2px solid #1d3e7a;border-radius:12px;padding:7px 4px;font-weight:800;color:#1d3e7a;background:#fff;line-height:1.2}
+#view .vpre{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}#view .vpre.n4{grid-template-columns:repeat(4,1fr)}
+#view .vpre button{border:2px solid #1d3e7a;border-radius:12px;padding:9px 2px;font-size:.95em;white-space:nowrap;font-weight:800;color:#1d3e7a;background:#fff;line-height:1.2}
 #view .vpre button.on{background:#1d3e7a;color:#fff}#view .vpre small{display:block;font-weight:500;font-size:.72em;opacity:.85}
 #view .vchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;width:100%}
 #view .vchips button{border-radius:20px;padding:4px 11px;font-size:.85em;border:1.5px solid #b8a77a;background:#fffaf0;color:#333;font-weight:500}
 #view .vchips button.on{background:#e8f5e9;border-color:#2e7d32;color:#1b5e20;font-weight:700}#view .vchips button.on:before{content:"✓ "}
 #view .vrow{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;margin-top:8px;width:100%}
 #view .vdaf{border:1.5px dashed #8d6e63;border-radius:10px;background:#fff;color:#5d4037}#view .vdaf.on{background:#5d4037;color:#fff}
-#view .vgear{flex:1;min-width:160px}#view .vgear summary{cursor:pointer;font-size:.9em;color:#444;padding:5px 2px}#view .vgear .xft{display:flex;margin:4px 0}
+#view .vgear{width:100%;margin-top:6px}#view .vgear .vchips{margin:4px 0 6px}#view .vgear summary{cursor:pointer;font-size:.9em;color:#444;padding:5px 2px}#view .vgear .xft{display:flex;margin:4px 0}
 .lyh{margin:14px auto 6px;width:min(640px,100%);font-weight:800;color:#1d3e7a;font-size:.95em;border-bottom:2px solid #e0d6bf;padding-bottom:3px}
 .notes{width:min(640px,100%);margin:0 auto}.notes ol{list-style:none;padding:0;margin:0}.notes li{display:flex;gap:9px;padding:9px 2px;border-bottom:1px solid #eee5d0;line-height:1.5;font-size:1.02em}
 .notes li>div{flex:1}.nc{flex:none;width:25px;height:25px;border-radius:50%;border:2px solid #c62828;color:#c62828;font-weight:800;font-size:.85em;display:flex;align-items:center;justify-content:center;background:#fff}
@@ -4570,28 +4570,29 @@ function mkHTML(ps){const tp=ps.map(p=>p.topic).find(t=>t)||"";const H={en:"Mach
 function tbHTML(t){return '<div class="mtbw"><table class="mtb">'+(t.t?'<caption>'+esc(t.t)+'</caption>':'')+'<tr>'+t.h.map(x=>'<th>'+esc(x)+'</th>').join("")+'</tr>'+t.r.map(r=>'<tr>'+r.map((x,k)=>k?'<td class="'+(/✓/.test(x)?"ok":/✗/.test(x)?"no":"")+'">'+esc(x)+'</td>':'<th>'+esc(x)+'</th>').join("")+'</tr>').join("")+'</table></div>'}
 
 
-const LAYK=["mt","bm","fl","pic","sum","psk"];
-const LAYALL={mt:1,bm:1,fl:1,pic:1,sum:1,psk:1},LAYSUM={mt:1,bm:0,fl:0,pic:0,sum:1,psk:0};
-let LAY=(()=>{try{const v=JSON.parse(localStorage.getItem("mish-lay")||"null");if(v)return v}catch(e){}return Object.assign({},LAYALL)})();
-function saveLay(){try{localStorage.setItem("mish-lay",JSON.stringify(LAY))}catch(e){}}
+const LAYK=["bm","fl","pic","sum"];
+const LAYALL={bm:1,fl:1,pic:1,sum:1},LAYSUM={bm:0,fl:0,pic:0,sum:1};
+let LAY=(()=>{try{const v=JSON.parse(localStorage.getItem("mish-lay2")||"null");if(v)return v}catch(e){}return Object.assign({},LAYALL)})();
+function saveLay(){try{localStorage.setItem("mish-lay2",JSON.stringify(LAY))}catch(e){}}
 function saveView(v){try{localStorage.setItem("mish-view",v)}catch(e){}}
 function goBiur(){if(mode==="lay"){LAY.bm=1;saveLay()}else mode="biur"}
 const layEq=(a,b)=>LAYK.every(k=>!!a[k]===!!b[k]);
 function viewBarHTML(t,gear){
   const L3=o=>o[lang];const cur=mode==="daf"?"daf":(mode==="flow"&&window.CHONLY)?"pics":mode==="lay"?(layEq(LAY,LAYALL)?"all":layEq(LAY,LAYSUM)?"sum":"own"):"old";
-  const P=[["all",{en:"📖 Everything",he:"📖 הכל",yi:"📖 אלעס"},{en:"learn it all",he:"ללמוד הכל",yi:"לערנען גאנץ"}],["sum",{en:"⚡ Review",he:"⚡ חזרה",yi:"⚡ חזרה"},{en:"summary only",he:"רק סיכום",yi:"נאר סיכום"}],["pics",{en:"🖼️ Pictures",he:"🖼️ תמונות",yi:"🖼️ בילדער"},{en:"charts + pictures",he:"תרשימים ותמונות",yi:"טשארטס + בילדער"}]];
-  const CH={mt:{en:"Mishna",he:"משנה",yi:"משנה"},bm:{en:"Biur meshulav",he:"ביאור משולב",yi:"ביאור משולב"},fl:{en:"Flow",he:"זרימה",yi:"פלאו"},pic:{en:"Pictures / family tree",he:"תמונות / עץ משפחה",yi:"בילדער / משפחה-בוים"},sum:{en:"Summary",he:"סיכום",yi:"סיכום"},psk:{en:"Psak",he:"פסק",yi:"פסק"}};
-  const keys=LAYK.filter(k=>(k!=="bm"&&k!=="psk"||TX())&&(k!=="sum"||hasF()));
-  return '<div class="vpre">'+P.map(p=>'<button data-pre="'+p[0]+'" class="'+(cur===p[0]?"on":"")+'">'+L3(p[1])+'<small>'+L3(p[2])+'</small></button>').join("")+'</div>'+
-   '<div class="vchips">'+keys.map(k=>'<button data-lay="'+k+'" class="'+(mode==="lay"&&LAY[k]?"on":"")+'">'+L3(CH[k])+'</button>').join("")+'</div>'+
-   '<div class="vrow">'+(TX()?'<button data-v="daf" class="vdaf'+(mode==="daf"?" on":"")+'">'+t.vDaf+'</button>':'')+'<details class="vgear"><summary>⚙️ '+({en:"Settings",he:"הגדרות",yi:"איינשטעלונגען"})[lang]+'</summary>'+gear+'</details></div>'}
+  const P=[["all",{en:"📖 Everything",he:"📖 הכל",yi:"📖 אלעס"}],["sum",{en:"⚡ Review",he:"⚡ חזרה",yi:"⚡ חזרה"}],["pics",{en:"🖼️ Pictures",he:"🖼️ תמונות",yi:"🖼️ בילדער"}]];
+  if(TX())P.push(["daf",{en:"📜 Daf",he:"📜 צורת הדף",yi:"📜 צורת הדף"}]);
+  const CH={bm:{en:"Biur meshulav",he:"ביאור משולב",yi:"ביאור משולב"},fl:{en:"Flow",he:"זרימה",yi:"פלאו"},pic:{en:"Pictures",he:"תמונות",yi:"בילדער"},sum:{en:"Summary",he:"סיכום",yi:"סיכום"}};
+  const keys=LAYK.filter(k=>(k!=="bm"||TX())&&(k!=="sum"||hasF()));
+  return '<div class="vpre n'+P.length+'">'+P.map(p=>'<button data-pre="'+p[0]+'" class="'+(cur===p[0]?"on":"")+'">'+L3(p[1])+'</button>').join("")+'</div>'+
+   '<details class="vgear"><summary>⚙️ '+({en:"Choose what to show · settings",he:"בחר מה להציג · הגדרות",yi:"קלייב וואס צו ווייזן · איינשטעלונגען"})[lang]+(cur==="own"?' <b>('+({en:"custom",he:"מותאם",yi:"אייגענע"})[lang]+')</b>':'')+'</summary>'+
+   '<div class="vchips">'+keys.map(k=>'<button data-lay="'+k+'" class="'+(mode==="lay"&&LAY[k]?"on":"")+'">'+L3(CH[k])+'</button>').join("")+'</div>'+gear+'</details>'}
 function layHTML(x,t,d){
   const key=mas+":"+x.c+":"+x.m,B=(window.BM||{})[key],txt=mtext(x.c,x.m),Fz=((FMx()[x.c+"-"+x.m]||x)[lang]||{}),fs=Fz.s||[];
   const isVis=s=>s&&(s.dg||s.grid||s.pics||s.seq||s.fig||s.gm||s.ov);
   const H=(k,o)=>'<div class="lyh">'+o[lang]+'</div>';let h="";
   if(LAY.bm&&B&&txt){const bh=biurHTML(x,t,{bare:1});h+=bh}
-  else if(LAY.mt&&txt)h+='<div class="mtext"><span class="lbl">'+t.mt+'</span>'+wordsHTML(numText(x.c,x.m,txt,d.s),x.c,x.m)+'</div>';
-  if(LAY.psk&&B){const PK=(B.psk||{})[lang]||[];if(PK.length)h+='<div class="psk"><div class="pskh">'+({en:"Piskei Halachos",he:"פסקי הלכות",yi:"פסקי הלכות"})[lang]+'</div><ol class="pskl'+(lang==="en"?" en":"")+'">'+PK.map(y=>'<li>'+esc(y[0])+(y[1]?' <span class="pskc">('+({en:"on",he:"על",yi:"אויף"})[lang]+' ״'+esc(y[1])+'״)</span>':'')+'</li>').join("")+'</ol></div>'}
+  else if(txt)h+='<div class="mtext"><span class="lbl">'+t.mt+'</span>'+wordsHTML(numText(x.c,x.m,txt,d.s),x.c,x.m)+'</div>';
+  if(B){const PK=(B.psk||{})[lang]||[];if(PK.length)h+='<div class="psk"><div class="pskh">'+({en:"Piskei Halachos",he:"פסקי הלכות",yi:"פסקי הלכות"})[lang]+'</div><ol class="pskl'+(lang==="en"?" en":"")+'">'+PK.map(y=>'<li>'+esc(y[0])+(y[1]?' <span class="pskc">('+({en:"on",he:"על",yi:"אויף"})[lang]+' ״'+esc(y[1])+'״)</span>':'')+'</li>').join("")+'</ol></div>'}
   let st=null;if(LAY.fl)st=LAY.pic?fs:fs.filter(s=>!isVis(s));else if(LAY.pic)st=fs.filter(isVis);
   if(st&&st.length)h+=(LAY.fl?H("fl",{en:"📋 Full flow",he:"📋 זרימה מלאה",yi:"📋 פולער פלאו"}):H("pic",{en:"🖼️ Pictures",he:"🖼️ תמונות",yi:"🖼️ בילדער"}))+'<div class="flow">'+(window.FN=0,window.FNC=[x.c,x.m],window.FNH=fnHeads(x.c,x.m,st),'')+flowHTML(st)+'</div>';
   if(LAY.sum&&hasF()){const sm=(x[lang]||{}).s||[];const isShort=x._short||(FMx()[x.c+"-"+x.m]&&FMx()[x.c+"-"+x.m]!==x);
@@ -5000,8 +5001,8 @@ document.addEventListener("click",e=>{
   if(e.target&&e.target.id==="notesBox"){try{localStorage.setItem("mish-notes",e.target.checked?"1":"0")}catch(_){}render();return}
   if(e.target&&e.target.id==="bigBox"){try{localStorage.setItem("mish-bigch",e.target.checked?"1":"0")}catch(_){}document.querySelectorAll("#main figure.dg svg").forEach(x=>delete x.dataset.fit);fitDg();return}
   if(e.target&&e.target.id==="xftBox"){try{localStorage.setItem("mish-xft",e.target.checked?"1":"0")}catch(_){}render();return}
-  const pb=e.target.closest("#view [data-pre]");if(pb){hideTip();const v=pb.dataset.pre;if(v==="pics"){window.CHONLY=true;mode="flow";full=true}else{window.CHONLY=false;mode="lay";full=true;LAY=Object.assign({},v==="all"?LAYALL:LAYSUM);saveLay()}try{localStorage.setItem("mish-chonly",window.CHONLY?"1":"")}catch(_){}saveView(v);render();return}
-  const lyb=e.target.closest("#view [data-lay]");if(lyb){hideTip();if(mode!=="lay"){window.CHONLY=false;mode="lay";full=true;LAY={}}const k=lyb.dataset.lay;LAY[k]=LAY[k]?0:1;if(!LAYK.some(q=>LAY[q]))LAY.mt=1;saveLay();saveView("lay");try{localStorage.setItem("mish-chonly","")}catch(_){}render();return}
+  const pb=e.target.closest("#view [data-pre]");if(pb){hideTip();const v=pb.dataset.pre;if(v==="daf"){window.CHONLY=false;mode="daf";saveView("daf");render();return}if(v==="pics"){window.CHONLY=true;mode="flow";full=true}else{window.CHONLY=false;mode="lay";full=true;LAY=Object.assign({},v==="all"?LAYALL:LAYSUM);saveLay()}try{localStorage.setItem("mish-chonly",window.CHONLY?"1":"")}catch(_){}saveView(v);render();return}
+  const lyb=e.target.closest("#view [data-lay]");if(lyb){hideTip();if(mode!=="lay"){window.CHONLY=false;mode="lay";full=true;LAY={}}const k=lyb.dataset.lay;LAY[k]=LAY[k]?0:1;saveLay();saveView("lay");try{localStorage.setItem("mish-chonly","")}catch(_){}render();return}
   const vb=e.target.closest("#view button");
   if(vb){hideTip();window.CHONLY=vb.dataset.v==="charts";if(vb.dataset.v==="daf"){mode="daf";saveView("daf")}else if(vb.dataset.v==="biur")mode="biur";else if(window.CHONLY){mode="flow";full=true}else{mode="flow";full=vb.dataset.v==="1"}try{localStorage.setItem("mish-chonly",window.CHONLY?"1":"")}catch(e){}render();return}
   const sp=e.target.closest(".speak");
