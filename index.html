@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.170",t:"2026-12-16T11:52:46Z"}</script>
+<head><script>window.BUILD={v:"3.171",t:"2026-12-16T11:58:10Z"}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -29,6 +29,10 @@ button{font:inherit;cursor:pointer}
 /* ---- top language bar ---- */
 #langbar{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff;display:flex;justify-content:center;gap:6px;padding:8px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 #langbar button{background:transparent;border:2px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:6px 16px;font-weight:700;font-size:16px}
+#vbtn{background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.55);border-radius:10px;padding:3px 9px;font-weight:700;font-size:15px}
+#vpop{position:fixed;top:56px;inset-inline-end:8px;z-index:50;background:#fff;border:1.5px solid #1d3e7a;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.2);padding:10px 12px;min-width:200px}
+#vpop .vph{font-weight:800;color:#1d3e7a;margin-bottom:4px}#vpop .vpi{display:flex;gap:8px;align-items:center;padding:6px 2px;font-size:16px}#vpop .vpi input{width:20px;height:20px}
+#vpop .vpb{display:flex;gap:6px;margin-top:8px}#vpop .vpb button{flex:1;border:1.5px solid #1d3e7a;border-radius:9px;background:#fff;color:#1d3e7a;font-weight:700;padding:6px}#vpop .vpb button.on{background:#1d3e7a;color:#fff}
 #vsel{background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.55);border-radius:10px;padding:4px 6px;font-weight:700;font-size:14px;max-width:118px}#vsel option{color:#222;background:#fff}
 #langbar{flex-wrap:wrap}
 #masbar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:100%}
@@ -842,9 +846,10 @@ html:root body:not(#zz) .ov svg{width:100%!important;height:auto!important;max-h
   <button data-lang="en">English</button>
   <span id="masbar"></span>
   <span id="curlab"></span>
-  <select id="vsel" aria-label="View"></select>
+  <button id="vbtn" aria-label="View">👁 ▾</button>
   <button id="setBtn" aria-label="Settings">⚙️</button>
 </nav>
+<div id="vpop" hidden></div>
 <aside id="setp" aria-label="Settings"><div class="sh"><b id="setTitle">⚙️</b><button id="setClose" aria-label="Close">✕</button></div>
 <div class="sp-sec"><div class="sp-h" data-l="lang"></div><div class="sp-lang"></div></div>
 <div class="sp-sec"><div class="sp-h" data-l="mas"></div><div class="sp-mas"></div></div>
@@ -4584,11 +4589,20 @@ function topCardId(){const hb=document.getElementById("langbar"),y=((hb&&hb.offs
 function applyPreset(v){const id=topCardId();if(v==="daf"){window.CHONLY=false;mode="daf"}else if(v==="pics"){window.CHONLY=true;mode="flow";full=true}else{window.CHONLY=false;mode="lay";full=true;LAY=Object.assign({},v==="all"?LAYALL:LAYSUM);saveLay()}
   try{localStorage.setItem("mish-chonly",window.CHONLY?"1":"")}catch(_){}saveView(v);render();
   if(id){const go=()=>{const el=document.getElementById(id);if(el){const hb=document.getElementById("langbar");window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-((hb&&hb.offsetHeight)||50)-8)}};setTimeout(go,30);setTimeout(go,350)}}
-function fillVsel(){const sel=document.getElementById("vsel");if(!sel)return;const cur=mode==="daf"?"daf":(mode==="flow"&&window.CHONLY)?"pics":mode==="lay"?(layEq(LAY,LAYALL)?"all":layEq(LAY,LAYSUM)?"sum":"own"):"own";
-  const O=[["all",{en:"📖 Everything",he:"📖 הכל",yi:"📖 אלעס"}],["sum",{en:"⚡ Review",he:"⚡ חזרה",yi:"⚡ חזרה"}],["pics",{en:"🖼️ Pictures",he:"🖼️ תמונות",yi:"🖼️ בילדער"}]];if(TX())O.push(["daf",{en:"📜 Daf",he:"📜 צורת הדף",yi:"📜 צורת הדף"}]);
-  if(cur==="own")O.push(["own",{en:"✏️ Custom",he:"✏️ מותאם",yi:"✏️ אייגענע"}]);
-  sel.innerHTML=O.map(o=>'<option value="'+o[0]+'"'+(o[0]===cur?" selected":"")+'>'+o[1][lang]+'</option>').join("")}
-document.addEventListener("change",e=>{if(e.target&&e.target.id==="vsel"){const v=e.target.value;if(v!=="own")applyPreset(v)}});
+function keepPlace(fn){const id=topCardId();fn();render();if(id){const go=()=>{const el=document.getElementById(id);if(el){const hb=document.getElementById("langbar");window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-((hb&&hb.offsetHeight)||50)-8)}};setTimeout(go,30);setTimeout(go,350)}}
+function fillVsel(){const pop=document.getElementById("vpop"),btn=document.getElementById("vbtn");if(!pop)return;
+  const CH={bm:{en:"Biur meshulav",he:"ביאור משולב",yi:"ביאור משולב"},fl:{en:"Flow",he:"זרימה",yi:"פלאו"},pic:{en:"Pictures / family tree",he:"תמונות / עץ משפחה",yi:"בילדער / משפחה-בוים"},sum:{en:"Summary",he:"סיכום",yi:"סיכום"}};
+  const keys=LAYK.filter(k=>(k!=="bm"||TX())&&(k!=="sum"||hasF()));const on=k=>mode==="lay"&&LAY[k];
+  if(btn)btn.textContent=(mode==="daf"?"📜":"👁")+" ▾";
+  pop.innerHTML='<div class="vph">'+({en:"Show:",he:"להציג:",yi:"ווייזן:"})[lang]+'</div>'+keys.map(k=>'<label class="vpi"><input type="checkbox" data-vk="'+k+'"'+(on(k)?" checked":"")+'> '+CH[k][lang]+'</label>').join("")+
+   '<div class="vpb"><button data-vall="1">📖 '+({en:"All",he:"הכל",yi:"אלעס"})[lang]+'</button>'+(TX()?'<button data-vdaf="1"'+(mode==="daf"?' class="on"':'')+'>📜 '+({en:"Daf",he:"צורת הדף",yi:"צורת הדף"})[lang]+'</button>':'')+'</div>'}
+document.addEventListener("click",e=>{const pop=document.getElementById("vpop");if(!pop)return;
+  if(e.target.closest("#vbtn")){fillVsel();pop.hidden=!pop.hidden;return}
+  if(e.target.closest("#vpop [data-vall]")){keepPlace(()=>{window.CHONLY=false;mode="lay";full=true;LAY=Object.assign({},LAYALL);saveLay();saveView("all")});fillVsel();return}
+  if(e.target.closest("#vpop [data-vdaf]")){keepPlace(()=>{window.CHONLY=false;mode="daf";saveView("daf")});pop.hidden=true;return}
+  if(!e.target.closest("#vpop"))pop.hidden=true});
+document.addEventListener("change",e=>{const k=e.target&&e.target.dataset&&e.target.dataset.vk;if(!k)return;
+  keepPlace(()=>{if(mode!=="lay"){window.CHONLY=false;mode="lay";full=true;LAY={bm:0,fl:0,pic:0,sum:0}}LAY[k]=e.target.checked?1:0;saveLay();saveView("lay");try{localStorage.setItem("mish-chonly","")}catch(_){}});fillVsel()});
 function viewBarHTML(t,gear){
   const L3=o=>o[lang];const cur=mode==="daf"?"daf":(mode==="flow"&&window.CHONLY)?"pics":mode==="lay"?(layEq(LAY,LAYALL)?"all":layEq(LAY,LAYSUM)?"sum":"own"):"old";
   const P=[["all",{en:"📖 Everything",he:"📖 הכל",yi:"📖 אלעס"}],["sum",{en:"⚡ Review",he:"⚡ חזרה",yi:"⚡ חזרה"}],["pics",{en:"🖼️ Pictures",he:"🖼️ תמונות",yi:"🖼️ בילדער"}]];
