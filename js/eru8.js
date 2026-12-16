@@ -12,13 +12,13 @@ const DEF=`<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWid
 const ADDFIG=(map,mas="eruvin")=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig))x[Lg].s.push({fig:{t:a[0],svg:a[1]}});});});
 
 function pitSVG(li){const W=760;let h="";
- h+=T(W/2,24,L(R("A pit under the wall between two courtyards","בור תחת הכותל שבין שתי חצרות","א גרוב אונטער דער וואנט צווישן צוויי הויפן"),li),{fs:15,c:"#1d3e7a",fw:800});
+ h+=T(W/2,20,L(R("A pit under the wall between two courtyards","בור תחת הכותל שבין שתי חצרות","א גרוב אונטער דער וואנט צווישן צוויי הויפן"),li),{fs:15,c:"#1d3e7a",fw:800});
  h+=`<rect x="40" y="70" width="320" height="60" fill="#43a047" fill-opacity=".12"/><rect x="400" y="70" width="320" height="60" fill="#1e88e5" fill-opacity=".12"/>`;
  h+=T(200,105,L(R("courtyard A","חצר א","הויף א"),li),{fs:14})+T(560,105,L(R("courtyard B","חצר ב","הויף ב"),li),{fs:14});
- h+=`<rect x="360" y="40" width="40" height="90" fill="#8d6e63"/>`+T(380,36,L(R("wall","כותל","וואנט"),li),{fs:12,c:"#5d4037"});
+ h+=`<rect x="360" y="56" width="40" height="74" fill="#8d6e63"/>`+T(380,50,L(R("wall","כותל","וואנט"),li),{fs:12,c:"#5d4037"});
  h+=`<path d="M260 130 L260 270 L500 270 L500 130" fill="#bbdefb" stroke="#5d4037" stroke-width="3"/><rect x="262" y="200" width="236" height="68" fill="#64b5f6"/>`;
- h+=`<line x1="380" y1="130" x2="380" y2="198" stroke="#e65100" stroke-width="4" stroke-dasharray="6 4"/>`+T(470,168,L(R("Beis Hillel: above","ב״ה: למעלה","ב״ה: אויבן"),li),{fs:12,c:"#e65100"});
- h+=`<line x1="380" y1="202" x2="380" y2="268" stroke="#6a1b9a" stroke-width="4"/>`+T(290,250,L(R("Beis Shammai: below","ב״ש: למטה","ב״ש: אונטן"),li),{fs:12,c:"#6a1b9a"});
+ h+=`<line x1="380" y1="130" x2="380" y2="198" stroke="#e65100" stroke-width="4" stroke-dasharray="6 4"/>`+`<line x1="386" y1="165" x2="515" y2="165" stroke="#e65100" stroke-width="1.5"/>`+T(600,170,L(R("Beis Hillel: above","ב״ה: למעלה","ב״ה: אויבן"),li),{fs:12,c:"#e65100"});
+ h+=`<line x1="380" y1="202" x2="380" y2="268" stroke="#6a1b9a" stroke-width="4"/>`+`<line x1="374" y1="236" x2="245" y2="236" stroke="#6a1b9a" stroke-width="1.5"/>`+T(160,241,L(R("Beis Shammai: below","ב״ש: למטה","ב״ש: אונטן"),li),{fs:12,c:"#6a1b9a"});
  h+=T(W/2,298,L(R("R' Yehuda: the wall itself already divides the pit","רבי יהודה: הכותל עצמו מחלק","רבי יהודה: די וואנט אליין טיילט שוין"),li),{fs:13,c:"#2e7d32"});
  return `<svg viewBox="0 0 ${W} 310" xmlns="http://www.w3.org/2000/svg" style="direction:ltr">${h}</svg>`}
 ADDFIG({"8-6":[R("Dividing the pit","מחיצה לבור","א מחיצה אין דער גרוב"),pitSVG]});

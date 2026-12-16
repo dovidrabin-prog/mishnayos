@@ -14,11 +14,11 @@ const ADDFIG=(map,mas="eruvin")=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.
 // 5:1 – squaring the city
 function squareSVG(li){const W=760;let h="";
  h+=T(W/2,24,L(R("A crooked city is drawn as a square","עיר עקומה נעשית כטבלה מרובעת","א קרומע שטאט ווערט א פירעקיג"),li),{fs:16,c:"#1d3e7a",fw:800});
- h+=`<rect x="200" y="50" width="360" height="230" fill="#43a047" fill-opacity=".10" stroke="#43a047" stroke-width="2.5" stroke-dasharray="8 6"/>`;
+ h+=`<rect x="200" y="50" width="400" height="230" fill="#43a047" fill-opacity=".10" stroke="#43a047" stroke-width="2.5" stroke-dasharray="8 6"/>`;
  h+=`<path d="M260 110 L330 80 L470 95 L500 160 L470 240 L330 250 L250 200 Z" fill="#ffb74d" fill-opacity=".55" stroke="#e65100" stroke-width="2"/>`;
- h+=`<rect x="510" y="150" width="40" height="34" fill="#e65100"/>`+T(530,205,L(R("house juts out","בית יוצא","הויז שטארצט ארויס"),li),{fs:12,c:"#e65100"});
- h+=T(380,175,L(R("the city","העיר","די שטאט"),li),{fs:15});
- [[200,50],[560,50],[200,280],[560,280]].forEach(([x,y])=>{h+=`<circle cx="${x}" cy="${y}" r="7" fill="#fbc02d"/>`});
+ h+=`<rect x="500" y="140" width="56" height="40" fill="#e65100"/>`+T(528,202,L(R("house juts out","בית יוצא","הויז שטארצט ארויס"),li),{fs:12,c:"#e65100"});
+ h+=T(375,175,L(R("the city","העיר","די שטאט"),li),{fs:15});
+ [[200,50],[600,50],[200,280],[600,280]].forEach(([x,y])=>{h+=`<circle cx="${x}" cy="${y}" r="7" fill="#fbc02d"/>`});
  h+=T(W/2,310,L(R("Gained corners (yellow) – then 2,000 amos are measured from the square","נשכר את הזוויות (צהוב) – ומשם מודדים אלפיים","געווינט די עקן (געל) – און פון דארט מעסט מען 2,000"),li),{fs:14,c:"#2e7d32"});
  return `<svg viewBox="0 0 ${W} 325" xmlns="http://www.w3.org/2000/svg" style="direction:ltr">${h}</svg>`}
 // 5:3 – three villages
