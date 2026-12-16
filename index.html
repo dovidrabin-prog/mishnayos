@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.171",t:"2026-12-16T11:58:10Z"}</script>
+<head><script>window.BUILD={v:"3.172",t:"2026-12-16T12:07:12Z"}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -29,6 +29,13 @@ button{font:inherit;cursor:pointer}
 /* ---- top language bar ---- */
 #langbar{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff;display:flex;justify-content:center;gap:6px;padding:8px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 #langbar button{background:transparent;border:2px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:6px 16px;font-weight:700;font-size:16px}
+#vbtn{font-size:20px!important;padding:6px 16px!important;border-radius:12px!important}
+@media (max-width:640px){#menuBtn,#setBtn{font-size:21px!important;padding:6px 14px!important}}
+.searchrow #q{display:none!important}
+#view .vpre button{font-size:1.08em!important;padding:12px 2px!important}
+#view .vchips{justify-content:center}#view .vchips button{font-size:.95em;padding:6px 14px;border:2px solid #1d3e7a;background:#fff;color:#1d3e7a;font-weight:700}
+#view .vchips button.on{background:#2e7d32;border-color:#2e7d32;color:#fff}#view .vchips button.on:before{content:"✓ "}
+#vpop .vnav{display:flex;flex-direction:column;gap:6px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #ddd}#vpop .vnav select{font-size:16px;padding:6px;border:1.5px solid #1d3e7a;border-radius:9px;background:#fff;max-width:250px}
 #vbtn{background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.55);border-radius:10px;padding:3px 9px;font-weight:700;font-size:15px}
 #vpop{position:fixed;top:56px;inset-inline-end:8px;z-index:50;background:#fff;border:1.5px solid #1d3e7a;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.2);padding:10px 12px;min-width:200px}
 #vpop .vph{font-weight:800;color:#1d3e7a;margin-bottom:4px}#vpop .vpi{display:flex;gap:8px;align-items:center;padding:6px 2px;font-size:16px}#vpop .vpi input{width:20px;height:20px}
@@ -4588,21 +4595,31 @@ const layEq=(a,b)=>LAYK.every(k=>!!a[k]===!!b[k]);
 function topCardId(){const hb=document.getElementById("langbar"),y=((hb&&hb.offsetHeight)||50)+30;const cs=document.querySelectorAll("#main article.card");for(const c of cs){if(c.getBoundingClientRect().bottom>y)return c.id}return null}
 function applyPreset(v){const id=topCardId();if(v==="daf"){window.CHONLY=false;mode="daf"}else if(v==="pics"){window.CHONLY=true;mode="flow";full=true}else{window.CHONLY=false;mode="lay";full=true;LAY=Object.assign({},v==="all"?LAYALL:LAYSUM);saveLay()}
   try{localStorage.setItem("mish-chonly",window.CHONLY?"1":"")}catch(_){}saveView(v);render();
-  if(id){const go=()=>{const el=document.getElementById(id);if(el){const hb=document.getElementById("langbar");window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-((hb&&hb.offsetHeight)||50)-8)}};setTimeout(go,30);setTimeout(go,350)}}
-function keepPlace(fn){const id=topCardId();fn();render();if(id){const go=()=>{const el=document.getElementById(id);if(el){const hb=document.getElementById("langbar");window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-((hb&&hb.offsetHeight)||50)-8)}};setTimeout(go,30);setTimeout(go,350)}}
+  if(id){const go=()=>{const el=document.getElementById(id);if(el){const hb=document.getElementById("langbar");window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-((hb&&hb.offsetHeight)||50)-8,behavior:'instant'})}};setTimeout(go,30);setTimeout(go,350)}}
+function keepPlace(fn){const id=topCardId();fn();render();if(id){const go=()=>{const el=document.getElementById(id);if(el){const hb=document.getElementById("langbar");window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-((hb&&hb.offsetHeight)||50)-8,behavior:'instant'})}};setTimeout(go,30);setTimeout(go,350)}}
+
+function navSelHTML(){const NM={pesachim:["Pesachim","פסחים","פסחים"],yevamos:["Yevamos","יבמות","יבמות"],shabbos:["Shabbos","שבת","שבת"],sukkah:["Sukkah","סוכה","סוכה"],eruvin:["Eruvin","עירובין","עירובין"]};
+  const ms=ORDER.filter(k=>NM[k]&&MAS[k]);const MM=M();let og="";
+  for(let c=1;c<MM.PEREK.length;c++){const xs=MM.D.filter(x=>x.c===c);if(!xs.length)continue;og+='<optgroup label="'+(lang==="en"?"Perek "+c:"פרק "+HEB(c))+'">'+xs.map(x=>'<option value="'+c+'-'+x.m+'">'+numLabel(c,x.m)+' '+esc(((x[lang]||{}).t)||"")+'</option>').join("")+'</optgroup>'}
+  const cid=(topCardId()||"").replace(/^m/,"");if(cid)og=og.replace('value="'+cid+'"','value="'+cid+'" selected');
+  return '<div class="vnav"><select id="vmas">'+ms.map(k=>'<option value="'+k+'"'+(k===mas?" selected":"")+'>'+(lang==="en"?"":"משניות ")+NM[k][LI()]+'</option>').join("")+'</select><select id="vmish">'+og+'</select></div>'}
+document.addEventListener("change",e=>{const t=e.target;if(!t)return;
+  if(t.id==="vmas"&&t.value!==mas){stopSpeak();mas=t.value;$("#q").value="";levelOn=[0,1,1,1,1];render();window.scrollTo(0,0);fillVsel();return}
+  if(t.id==="vmish"){const [c,m]=t.value.split("-");curPerek=+c;const go=()=>{const el=document.getElementById("m"+c+"-"+m);if(el){const hb=document.getElementById("langbar");window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-((hb&&hb.offsetHeight)||50)-8,behavior:'instant'})}};go();setTimeout(go,250);setTimeout(go,700);document.getElementById("vpop").hidden=true}});
 function fillVsel(){const pop=document.getElementById("vpop"),btn=document.getElementById("vbtn");if(!pop)return;
   const CH={bm:{en:"Biur meshulav",he:"ביאור משולב",yi:"ביאור משולב"},fl:{en:"Flow",he:"זרימה",yi:"פלאו"},pic:{en:"Pictures / family tree",he:"תמונות / עץ משפחה",yi:"בילדער / משפחה-בוים"},sum:{en:"Summary",he:"סיכום",yi:"סיכום"}};
   const keys=LAYK.filter(k=>(k!=="bm"||TX())&&(k!=="sum"||hasF()));const on=k=>mode==="lay"&&LAY[k];
   if(btn)btn.textContent=(mode==="daf"?"📜":"👁")+" ▾";
   pop.innerHTML='<div class="vph">'+({en:"Show:",he:"להציג:",yi:"ווייזן:"})[lang]+'</div>'+keys.map(k=>'<label class="vpi"><input type="checkbox" data-vk="'+k+'"'+(on(k)?" checked":"")+'> '+CH[k][lang]+'</label>').join("")+
+   navSelHTML()+
    '<div class="vpb"><button data-vall="1">📖 '+({en:"All",he:"הכל",yi:"אלעס"})[lang]+'</button>'+(TX()?'<button data-vdaf="1"'+(mode==="daf"?' class="on"':'')+'>📜 '+({en:"Daf",he:"צורת הדף",yi:"צורת הדף"})[lang]+'</button>':'')+'</div>'}
 document.addEventListener("click",e=>{const pop=document.getElementById("vpop");if(!pop)return;
   if(e.target.closest("#vbtn")){fillVsel();pop.hidden=!pop.hidden;return}
-  if(e.target.closest("#vpop [data-vall]")){keepPlace(()=>{window.CHONLY=false;mode="lay";full=true;LAY=Object.assign({},LAYALL);saveLay();saveView("all")});fillVsel();return}
+  if(e.target.closest("#vpop [data-vall]")){keepPlace(()=>{window.CHONLY=false;mode="lay";full=true;LAY=Object.assign({},LAYALL);saveLay();saveView("all")});setTimeout(fillVsel,450);return}
   if(e.target.closest("#vpop [data-vdaf]")){keepPlace(()=>{window.CHONLY=false;mode="daf";saveView("daf")});pop.hidden=true;return}
   if(!e.target.closest("#vpop"))pop.hidden=true});
 document.addEventListener("change",e=>{const k=e.target&&e.target.dataset&&e.target.dataset.vk;if(!k)return;
-  keepPlace(()=>{if(mode!=="lay"){window.CHONLY=false;mode="lay";full=true;LAY={bm:0,fl:0,pic:0,sum:0}}LAY[k]=e.target.checked?1:0;saveLay();saveView("lay");try{localStorage.setItem("mish-chonly","")}catch(_){}});fillVsel()});
+  keepPlace(()=>{if(mode!=="lay"){window.CHONLY=false;mode="lay";full=true;LAY={bm:0,fl:0,pic:0,sum:0}}LAY[k]=e.target.checked?1:0;saveLay();saveView("lay");try{localStorage.setItem("mish-chonly","")}catch(_){}});setTimeout(fillVsel,450)});
 function viewBarHTML(t,gear){
   const L3=o=>o[lang];const cur=mode==="daf"?"daf":(mode==="flow"&&window.CHONLY)?"pics":mode==="lay"?(layEq(LAY,LAYALL)?"all":layEq(LAY,LAYSUM)?"sum":"own"):"old";
   const P=[["all",{en:"📖 Everything",he:"📖 הכל",yi:"📖 אלעס"}],["sum",{en:"⚡ Review",he:"⚡ חזרה",yi:"⚡ חזרה"}],["pics",{en:"🖼️ Pictures",he:"🖼️ תמונות",yi:"🖼️ בילדער"}]];
@@ -4610,8 +4627,8 @@ function viewBarHTML(t,gear){
   const CH={bm:{en:"Biur meshulav",he:"ביאור משולב",yi:"ביאור משולב"},fl:{en:"Flow",he:"זרימה",yi:"פלאו"},pic:{en:"Pictures",he:"תמונות",yi:"בילדער"},sum:{en:"Summary",he:"סיכום",yi:"סיכום"}};
   const keys=LAYK.filter(k=>(k!=="bm"||TX())&&(k!=="sum"||hasF()));
   return '<div class="vpre n'+P.length+'">'+P.map(p=>'<button data-pre="'+p[0]+'" class="'+(cur===p[0]?"on":"")+'">'+L3(p[1])+'</button>').join("")+'</div>'+
-   '<details class="vgear"><summary>⚙️ '+({en:"Choose what to show · settings",he:"בחר מה להציג · הגדרות",yi:"קלייב וואס צו ווייזן · איינשטעלונגען"})[lang]+(cur==="own"?' <b>('+({en:"custom",he:"מותאם",yi:"אייגענע"})[lang]+')</b>':'')+'</summary>'+
-   '<div class="vchips">'+keys.map(k=>'<button data-lay="'+k+'" class="'+(mode==="lay"&&LAY[k]?"on":"")+'">'+L3(CH[k])+'</button>').join("")+'</div>'+gear+'</details>'}
+   (mode==="lay"?'<div class="vchips">'+keys.map(k=>'<button data-lay="'+k+'" class="'+(LAY[k]?"on":"")+'">'+L3(CH[k])+'</button>').join("")+'</div>':'')+
+   '<details class="vgear"><summary>⚙️ '+({en:"Settings",he:"הגדרות",yi:"איינשטעלונגען"})[lang]+'</summary>'+gear+'</details>'}
 function layHTML(x,t,d){
   const key=mas+":"+x.c+":"+x.m,B=(window.BM||{})[key],txt=mtext(x.c,x.m),Fz=((FMx()[x.c+"-"+x.m]||x)[lang]||{}),fs=Fz.s||[];
   const isVis=s=>s&&(s.dg||s.grid||s.pics||s.seq||s.fig||s.gm||s.ov);
@@ -5015,7 +5032,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("#menuBtn")){document.body.classList.add("side-open");return}
   if(e.target.closest("#sideClose")||e.target.closest("#scrim")){document.body.classList.remove("side-open");return}
   const sm=e.target.closest("[data-smas]");if(sm){if(sm.dataset.smas!==mas){stopSpeak();mas=sm.dataset.smas;$("#q").value="";levelOn=[0,1,1,1,1];render();window.scrollTo(0,0)}return}
-  const go=e.target.closest("[data-go]");if(go){e.preventDefault();document.body.classList.remove("side-open");curPerek=+go.dataset.go.split("-")[0];const [c,m]=go.dataset.go.split("-");hideTip();mode="flow";$("#q").value="";render();setTimeout(()=>{const el=document.getElementById("m"+c+"-"+m);if(el)el.scrollIntoView()},30);return}
+  const go=e.target.closest("[data-go]");if(go){e.preventDefault();document.body.classList.remove("side-open");curPerek=+go.dataset.go.split("-")[0];const [c,m]=go.dataset.go.split("-");hideTip();if(mode==="biur")mode="lay";$("#q").value="";render();setTimeout(()=>{const el=document.getElementById("m"+c+"-"+m);if(el)el.scrollIntoView()},30);return}
   if(e.target.closest("#kmodal")||e.target.closest("[data-quiz]")||e.target.closest("[data-done]")||e.target.closest("[data-kid-open]"))return;
   if(e.target.closest("[data-x]")||!e.target.closest("#tip"))hideTip();
   const lb=e.target.closest("#langbar button[data-lang]");
