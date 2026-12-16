@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.264",t:"2026-12-16T23:10:43Z"}</script>
+<head><script>window.BUILD={v:"3.265",t:"2026-12-16T23:22:13Z"}</script>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -236,6 +236,18 @@ figure.dg svg{width:100%;height:auto;display:block;margin:auto}
 .dm .bt b{font-weight:700}
 .dm .go{font:700 13px Heebo,sans-serif;background:#eef3fb;border:2px solid var(--blue);color:var(--blue);border-radius:999px;padding:3px 10px;margin-inline-start:6px}
 @media(max-width:600px){.dm .bt{column-count:1}.dm .mt{font-size:20px}}
+.dopt{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:10px 0 2px;direction:rtl;font:700 15px "Frank Ruhl Libre",serif}
+.dopt label{display:flex;align-items:center;gap:6px;background:#fff8e6;border:1px solid #d9cba5;border-radius:16px;padding:5px 12px;cursor:pointer;color:#5b4718}
+.dopt input{width:17px;height:17px;accent-color:#8a6d1f}
+.dmg{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px}
+.dmg .dbm{border-right:1px solid #e7dcc2;padding-right:14px}
+.dbm{font:400 14.5px/1.7 "Noto Rashi Hebrew","Frank Ruhl Libre",serif;color:#2f2a20;text-align:justify}
+.dbm .dbt{display:block;font:800 13px Heebo,sans-serif;color:#5b4718;margin-bottom:3px}
+.dbm p{margin:0 0 4px}
+.dpsk{margin-top:8px;background:#fff6d8;border:1px solid #e0c46a;border-radius:6px;padding:6px 10px;font:500 15px/1.6 "Frank Ruhl Libre",serif}
+.dpsk b{color:#6b4e00}.dpsk div:before{content:"✓ ";color:#2e7d32;font-weight:900}
+@media(max-width:700px){.dmg{display:block}.dmg .dbm{border-right:0;padding-right:0;border-top:1px dashed #d9cba5;margin-top:8px;padding-top:6px}}
+@media print{.dopt{display:none}}
 .ed{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
 /* side directory */
 #menuBtn{position:absolute;inset-inline-start:10px;top:8px;border:2px solid rgba(255,255,255,.6)!important;padding:4px 12px!important;font-size:18px!important}
@@ -4718,9 +4730,17 @@ function biurHTML(x,t,o){o=o||{};
   const PK=((B&&B.psk)||{})[lang]||[];const pskH=PK.length?'<div class="psk"><div class="pskh">'+({en:"Piskei Halachos",he:"פסקי הלכות",yi:"פסקי הלכות"})[lang]+'</div><ol class="pskl'+(lang==="en"?" en":"")+'">'+PK.map(x=>'<li>'+esc(x[0])+(x[1]?' <span class="pskc">('+({en:"on",he:"על",yi:"אויף"})[lang]+' ״'+esc(x[1])+'״)</span>':'')+'</li>').join("")+'</ol></div>':"";
   if(o.bare)return '<div class="biur'+(lang==="en"?" en":"")+'">'+h+'</div>';return '<div class="biur'+(lang==="en"?" en":"")+'">'+h+'</div>'+pskH+(vis.length?(window.FN=0,window.FNC=[x.c,x.m],window.FNH=MK?MK.heads:[],'')+'<div class="bmcharts"><div class="bmch">✱ '+({en:"Charts",he:"תרשימים",yi:"טשארטס"})[lang]+'</div>'+flowHTML(vis).replace(/<div class="arrow"><\/div>/g,"")+'</div>':'');
 }
+document.addEventListener("change",e=>{const k=e.target&&e.target.dataset&&e.target.dataset.dopt;if(!k)return;let D={};try{D=JSON.parse(localStorage.getItem("dafopt")||"{}")||{}}catch(x){}D[k]=e.target.checked?1:0;try{localStorage.setItem("dafopt",JSON.stringify(D))}catch(x){}const y=window.scrollY;render();window.scrollTo(0,y)});
 function renderDaf(t){
   if(window.lazyLoad&&!window.__brtReq){window.__brtReq=1;lazyLoad("brt").then(()=>{if(mode==="daf")render()})}
   const T2=TX();let h="";
+  const LG=lang==="en"?null:lang;let DO={};try{DO=JSON.parse(localStorage.getItem("dafopt")||"{}")||{}}catch(e){}
+  const L2=({he:{bm:"ביאור משולב",ps:"פסקי הלכות"},yi:{bm:"ביאור משולב",ps:"פסקי הלכות"}})[LG]||{};
+  if(LG)h+='<div class="dopt"><label><input type="checkbox" data-dopt="bm"'+(DO.bm?" checked":"")+'> 📖 '+L2.bm+'</label><label><input type="checkbox" data-dopt="psk"'+(DO.psk?" checked":"")+'> ✓ '+L2.ps+'</label></div>';
+  const dAdd=(c,m)=>{if(!LG)return["",""];const b=(window.BM||{})[mas+":"+c+":"+m];if(!b)return["",""];
+    const bm=DO.bm&&b[LG]&&b[LG].length?'<div class="dbm"><span class="dbt">📖 '+L2.bm+'</span>'+b[LG].filter(x=>x&&x.trim()).map(x=>'<p>'+esc(x)+'</p>').join("")+'</div>':"";
+    const ps=DO.psk&&b.psk&&b.psk[LG]&&b.psk[LG].length?'<div class="dpsk"><b>'+L2.ps+':</b>'+b.psk[LG].map(x=>'<div>'+esc(x[0])+'</div>').join("")+'</div>':"";
+    return[bm,ps]};
   const q=$("#q").value.trim(),num=q?parseNum(q):null;
   for(let c=1;c<M().PEREK.length;c++){
     if(num&&num.c!==c)continue;
@@ -4728,8 +4748,9 @@ function renderDaf(t){
     h+='<section class="perek" id="p'+c+'"><div class="daf"><div class="dhead">'+"מסכת "+M().name[1]+" · פרק "+HEB(c)+" · "+M().PEREK[c][1]+'</div>';
     arr.forEach((txt,k)=>{const m=k+1;if(num&&num.m&&num.m!==m)return;
       const b=(BX()&&BX()[c]&&BX()[c][k])||[];
-      h+='<div class="dm" id="m'+c+'-'+m+'"><span class="mn">משנה '+HEB(m)+'</span><button class="go" data-go="'+c+'-'+m+'">'+t.toFlow+'</button><div class="mt">'+wordsHTML(txt,c,m)+'</div>'+
-        (b.filter(x=>[].concat(x).join("").trim()).length?'<div class="bt"><b>'+t.bart+':</b> '+b.map(x=>Array.isArray(x)&&x.length===2?'<b class="dh">'+esc(x[0])+'</b> '+esc(x[1]):esc([].concat(x).join(" "))).join(" ")+'</div>':'')+'</div>';
+      const [dbm,dps]=dAdd(c,m);
+      h+='<div class="dm" id="m'+c+'-'+m+'">'+(dbm?'<div class="dmg"><div>':'')+'<span class="mn">משנה '+HEB(m)+'</span><button class="go" data-go="'+c+'-'+m+'">'+t.toFlow+'</button><div class="mt">'+wordsHTML(txt,c,m)+'</div>'+
+        (b.filter(x=>[].concat(x).join("").trim()).length?'<div class="bt"><b>'+t.bart+':</b> '+b.map(x=>Array.isArray(x)&&x.length===2?'<b class="dh">'+esc(x[0])+'</b> '+esc(x[1]):esc([].concat(x).join(" "))).join(" ")+'</div>':'')+(dbm?'</div>'+dbm+'</div>':'')+dps+'</div>';
     });
     h+='</div></section>';
   }
