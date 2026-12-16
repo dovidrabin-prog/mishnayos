@@ -25,7 +25,7 @@ function priceSVG(li){const W=520;let h="";
  rows.forEach((r,i)=>{const y=70+i*150;
   h+=`<rect x="20" y="${y}" width="${W-40}" height="128" rx="16" fill="#eef4ff" stroke="#1d3e7a" stroke-width="2"/>`;
   h+=T(W/2,y+38,L(r[0],li),{fs:20,c:"#14213a",fw:800})+T(W/2,y+68,L(r[1],li),{fs:17,c:"#555"});
-  h+=T(W/2,y+106,L(R("→ delivers 4 se'ah per sela ✓","→ מספק ארבע סאין בסלע ✓","→ ליפערט 4 סאה פאר א סלע ✓"),li),{fs:19,c:"#2e7d32",fw:800});});
+  h+=T(W/2,y+106,L(R("→ delivers 4 se'ah per sela ✓","מספק ארבע סאין בסלע ✓","ליפערט 4 סאה פאר א סלע ✓"),li),{fs:19,c:"#2e7d32",fw:800});});
  return `<svg viewBox="0 0 ${W} 380" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`}
 ADDFIG({"4-1":[R("What the terumah buys","מה קונים בתרומה","וואס מ׳קויפט"),terSVG],"4-9":[R("Hekdesh has the upper hand","יד הקדש על העליונה","הקדש האט די אויבערהאנט"),priceSVG]},"shekalim");
 
