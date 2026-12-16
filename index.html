@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.181",t:"2026-12-16T13:18:37Z"}</script>
+<head><script>window.BUILD={v:"3.182",t:"2026-12-16T13:50:11Z"}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -50,6 +50,9 @@ button{font:inherit;cursor:pointer}
 #vbtn{background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.55);border-radius:10px;padding:3px 9px;font-weight:700;font-size:15px}
 #vpop{position:fixed;top:56px;inset-inline-end:8px;z-index:50;background:#fff;border:1.5px solid #1d3e7a;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.2);padding:10px 12px;min-width:200px}
 #vpop .vph{font-weight:800;color:#1d3e7a;margin-bottom:4px}#vpop .vpi{display:flex;gap:8px;align-items:center;padding:6px 2px;font-size:16px}#vpop .vpi input{width:20px;height:20px}
+#vpop .vpl{width:100%;border:0;background:#2e7d32!important;font-size:15px;cursor:pointer}
+#vpop .vrem{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:14px;font-weight:700;color:#1d3e7a}#vpop .vrem input{font-size:16px;padding:3px;border:1.5px solid #1d3e7a;border-radius:8px}#vpop .vrem button{border:1.5px solid #1d3e7a;border-radius:8px;background:#fff;color:#1d3e7a;font-weight:700;padding:5px 8px}
+.dbh{background:#b8860b!important;color:#fff!important;cursor:default}
 #vpop .vdy{display:block;text-align:center;margin:8px 0 0;padding:8px;border-radius:9px;background:#b8860b;color:#fff;font-weight:800;text-decoration:none}
 #vpop .vpb{display:flex;gap:6px;margin-top:8px}#vpop .vpb button{flex:1;border:1.5px solid #1d3e7a;border-radius:9px;background:#fff;color:#1d3e7a;font-weight:700;padding:6px}#vpop .vpb button.on{background:#1d3e7a;color:#fff}
 #vsel{background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.55);border-radius:10px;padding:4px 6px;font-weight:700;font-size:14px;max-width:118px}#vsel option{color:#222;background:#fff}
@@ -4648,12 +4651,21 @@ document.addEventListener("change",e=>{const t=e.target;if(!t)return;
   if(t.id==="tmas"&&t.value!==mas){stopSpeak();mas=t.value;$("#q").value="";levelOn=[0,1,1,1,1];render();window.scrollTo(0,0);NAVK="";setTimeout(()=>{fillTitle();updNav()},100);t.blur();return}
   if(t.id==="tper"){const tm=document.getElementById("tmish");const xs=M().D.filter(x=>x.c===+t.value);tm.dataset.c=t.value;tm.innerHTML=xs.map(x=>'<option value="'+x.m+'">'+(lang==="en"?x.m:HEB(x.m))+'</option>').join("");t.blur();if(xs.length)goMish(t.value,xs[0].m);return}
   if(t.id==="tmish"){t.blur();goMish(document.getElementById("tper").value,t.value);return}});
+
+document.addEventListener("click",e=>{
+  if(e.target.closest("#vpop [data-vplan]")){document.getElementById("vpop").hidden=true;const c=document.getElementById("todayCard");if(c){const hb=document.getElementById("langbar");window.scrollTo({top:c.getBoundingClientRect().top+scrollY-((hb&&hb.offsetHeight)||50)-8,behavior:"instant"})}else{const b=document.getElementById("planBtn");if(b)b.click()}return}
+  if(e.target.closest("#vpop [data-vrem]")){const t=(document.getElementById("remT").value||"07:30").split(":");const d=new Date(),p=n=>String(n).padStart(2,"0");
+    const ds=d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"T"+p(+t[0])+p(+t[1])+"00";const T0={en:"Daily learning – Mishnayos",he:"לימוד יומי – משניות",yi:"טעגליכער לימוד – משניות"}[lang];
+    const url=location.href.split("#")[0];
+    const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//mishnayos//EN","BEGIN:VEVENT","UID:mish-daily-"+Date.now()+"@mishnayos","DTSTAMP:"+ds,"DTSTART:"+ds,"DURATION:PT15M","RRULE:FREQ=DAILY","SUMMARY:"+T0,"DESCRIPTION:"+url,"URL:"+url,"BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:"+T0,"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="daily-learning.ics";document.body.appendChild(a);a.click();a.remove();return}
+});
 function fillVsel(){const pop=document.getElementById("vpop"),btn=document.getElementById("vbtn");if(!pop)return;
   const CH={bm:{en:"Biur meshulav",he:"ביאור משולב",yi:"ביאור משולב"},fl:{en:"Flow",he:"זרימה",yi:"פלאו"},pic:{en:"Pictures / family tree",he:"תמונות / עץ משפחה",yi:"בילדער / משפחה-בוים"},sum:{en:"Summary",he:"סיכום",yi:"סיכום"}};
   const keys=LAYK.filter(k=>(k!=="bm"||TX())&&(k!=="sum"||hasF()));const on=k=>mode==="lay"&&LAY[k];
   if(btn)btn.textContent=(mode==="daf"?"📜":"👁")+" ▾";
   pop.innerHTML='<div class="vph">'+({en:"Show:",he:"להציג:",yi:"ווייזן:"})[lang]+'</div>'+keys.map(k=>'<label class="vpi"><input type="checkbox" data-vk="'+k+'"'+(on(k)?" checked":"")+'> '+CH[k][lang]+'</label>').join("")+
-   '<a class="vdy" href="daf/">📅 '+({en:"Daf Bites",he:"Daf Bites · דף היומי",yi:"Daf Bites · דף היומי"})[lang]+'</a>'+'<div class="vpb"><button data-vall="1">📖 '+({en:"All",he:"הכל",yi:"אלעס"})[lang]+'</button>'+(TX()?'<button data-vdaf="1"'+(mode==="daf"?' class="on"':'')+'>📜 '+({en:"Daf",he:"צורת הדף",yi:"צורת הדף"})[lang]+'</button>':'')+'</div>'}
+   '<button class="vdy vpl" type="button" data-vplan="1">✅ '+({en:"My daily learning",he:"הלימוד היומי שלי",yi:"מיין טעגליכער לימוד"})[lang]+'</button><div class="vrem"><span>🔔 '+({en:"Daily reminder at",he:"תזכורת יומית ב",yi:"דערמאנונג יעדן טאג"})[lang]+'</span><input type="time" id="remT" value="07:30"><button type="button" data-vrem="1">'+({en:"Add to my calendar",he:"הוסף ליומן",yi:"צולייגן צום קאלענדאר"})[lang]+'</button></div>'+'<a class="vdy" href="daf/">📅 '+({en:"Daf Bites",he:"Daf Bites · דף היומי",yi:"Daf Bites · דף היומי"})[lang]+'</a>'+'<div class="vpb"><button data-vall="1">📖 '+({en:"All",he:"הכל",yi:"אלעס"})[lang]+'</button>'+(TX()?'<button data-vdaf="1"'+(mode==="daf"?' class="on"':'')+'>📜 '+({en:"Daf",he:"צורת הדף",yi:"צורת הדף"})[lang]+'</button>':'')+'</div>'}
 document.addEventListener("click",e=>{const pop=document.getElementById("vpop");if(!pop)return;
   if(e.target.closest("#vbtn")){fillVsel();pop.hidden=!pop.hidden;return}
   if(e.target.closest("#vpop [data-vall]")){keepPlace(()=>{window.CHONLY=false;mode="lay";full=true;LAY=Object.assign({},LAYALL);saveLay();saveView("all")});setTimeout(fillVsel,450);return}
@@ -4828,6 +4840,8 @@ function renderSide(){
     }
     h+='</div>';
   });
+  const DB=[2,3,4,5,6,29,30,31,32,33,34];
+  h+='<div class="sm"><div class="mh dbh">📅 Daf Bites · '+({en:"Bavli",he:"בבלי",yi:"בבלי"})[lang]+'</div><details class="sp"><summary>'+({en:"Arachin",he:"מסכת ערכין",yi:"מסכת ערכין"})[lang]+'</summary>'+DB.map(n=>'<a href="daf/arachin-'+n+'.html"><span class="dn">'+(lang==="en"?n:HEB(n))+'</span><span>'+({en:"Daf ",he:"דף ",yi:"דף "})[lang]+(lang==="en"?n:HEB(n))+'</span></a>').join("")+'</details></div>';
   $("#sidelist").innerHTML=h;
 }
 let curPerek=1;
