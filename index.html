@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.172",t:"2026-12-16T12:07:12Z"}</script>
+<head><script>window.BUILD={v:"3.173",t:"2026-12-16T12:10:52Z"}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -29,6 +29,10 @@ button{font:inherit;cursor:pointer}
 /* ---- top language bar ---- */
 #langbar{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff;display:flex;justify-content:center;gap:6px;padding:8px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 #langbar button{background:transparent;border:2px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:6px 16px;font-weight:700;font-size:16px}
+#mpick{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:51;background:#fff;border:1.5px solid #1d3e7a;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.22);padding:10px 12px;width:min(360px,94vw)}
+#mpick .mph{font-weight:800;color:#1d3e7a;margin:4px 2px}#mpick .mpg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:6px}
+#mpick .mpg button{border:1.5px solid #1d3e7a;border-radius:10px;background:#fff;color:#1d3e7a;font-weight:800;font-size:17px;padding:8px 0}
+#mpick .mpg button.on{background:#1d3e7a;color:#fff}#mpick .mpg button.cur{background:#2e7d32;border-color:#2e7d32;color:#fff}
 #vbtn{font-size:20px!important;padding:6px 16px!important;border-radius:12px!important}
 @media (max-width:640px){#menuBtn,#setBtn{font-size:21px!important;padding:6px 14px!important}}
 .searchrow #q{display:none!important}
@@ -856,7 +860,7 @@ html:root body:not(#zz) .ov svg{width:100%!important;height:auto!important;max-h
   <button id="vbtn" aria-label="View">👁 ▾</button>
   <button id="setBtn" aria-label="Settings">⚙️</button>
 </nav>
-<div id="vpop" hidden></div>
+<div id="vpop" hidden></div><div id="mpick" hidden></div>
 <aside id="setp" aria-label="Settings"><div class="sh"><b id="setTitle">⚙️</b><button id="setClose" aria-label="Close">✕</button></div>
 <div class="sp-sec"><div class="sp-h" data-l="lang"></div><div class="sp-lang"></div></div>
 <div class="sp-sec"><div class="sp-h" data-l="mas"></div><div class="sp-mas"></div></div>
@@ -4602,10 +4606,23 @@ function navSelHTML(){const NM={pesachim:["Pesachim","פסחים","פסחים"],
   const ms=ORDER.filter(k=>NM[k]&&MAS[k]);const MM=M();let og="";
   for(let c=1;c<MM.PEREK.length;c++){const xs=MM.D.filter(x=>x.c===c);if(!xs.length)continue;og+='<optgroup label="'+(lang==="en"?"Perek "+c:"פרק "+HEB(c))+'">'+xs.map(x=>'<option value="'+c+'-'+x.m+'">'+numLabel(c,x.m)+' '+esc(((x[lang]||{}).t)||"")+'</option>').join("")+'</optgroup>'}
   const cid=(topCardId()||"").replace(/^m/,"");if(cid)og=og.replace('value="'+cid+'"','value="'+cid+'" selected');
-  return '<div class="vnav"><select id="vmas">'+ms.map(k=>'<option value="'+k+'"'+(k===mas?" selected":"")+'>'+(lang==="en"?"":"משניות ")+NM[k][LI()]+'</option>').join("")+'</select><select id="vmish">'+og+'</select></div>'}
+  return '<div class="vnav"><select id="vmas">'+ms.map(k=>'<option value="'+k+'"'+(k===mas?" selected":"")+'>'+(lang==="en"?"":"משניות ")+NM[k][LI()]+'</option>').join("")+'</select></div>'}
 document.addEventListener("change",e=>{const t=e.target;if(!t)return;
   if(t.id==="vmas"&&t.value!==mas){stopSpeak();mas=t.value;$("#q").value="";levelOn=[0,1,1,1,1];render();window.scrollTo(0,0);fillVsel();return}
   if(t.id==="vmish"){const [c,m]=t.value.split("-");curPerek=+c;const go=()=>{const el=document.getElementById("m"+c+"-"+m);if(el){const hb=document.getElementById("langbar");window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-((hb&&hb.offsetHeight)||50)-8,behavior:'instant'})}};go();setTimeout(go,250);setTimeout(go,700);document.getElementById("vpop").hidden=true}});
+
+let MPK=0;
+function fillMpick(c){const box=document.getElementById("mpick");if(!box)return;const MM=M();const id=(topCardId()||"m1-1").replace(/^m/,"");const [cc,cm]=id.split("-").map(Number);c=c||MPK||cc;MPK=c;
+  let h='<div class="mph">'+({en:"Perek",he:"פרק",yi:"פרק"})[lang]+'</div><div class="mpg">';
+  for(let p=1;p<MM.PEREK.length;p++){if(!MM.D.some(x=>x.c===p))continue;h+='<button data-mpp="'+p+'" class="'+(p===c?"on":"")+'">'+(lang==="en"?p:HEB(p))+'</button>'}
+  h+='</div><div class="mph">'+({en:"Mishna",he:"משנה",yi:"משנה"})[lang]+'</div><div class="mpg">';
+  MM.D.filter(x=>x.c===c).forEach(x=>{h+='<button data-mpm="'+c+'-'+x.m+'" class="'+(c===cc&&x.m===cm?"cur":"")+'">'+(lang==="en"?x.m:HEB(x.m))+'</button>'});
+  box.innerHTML=h+'</div>'}
+document.addEventListener("click",e=>{const box=document.getElementById("mpick");if(!box)return;
+  if(e.target.closest("#topline .tlm")){MPK=0;fillMpick();box.hidden=!box.hidden;const vp=document.getElementById("vpop");if(vp)vp.hidden=true;return}
+  const pp=e.target.closest("#mpick [data-mpp]");if(pp){fillMpick(+pp.dataset.mpp);return}
+  const pm=e.target.closest("#mpick [data-mpm]");if(pm){const [c,m]=pm.dataset.mpm.split("-");curPerek=+c;box.hidden=true;const go=()=>{const el=document.getElementById("m"+c+"-"+m);if(el){const hb=document.getElementById("langbar");window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-((hb&&hb.offsetHeight)||50)-8,behavior:"instant"})}};go();setTimeout(go,250);setTimeout(go,700);return}
+  if(!e.target.closest("#mpick"))box.hidden=true});
 function fillVsel(){const pop=document.getElementById("vpop"),btn=document.getElementById("vbtn");if(!pop)return;
   const CH={bm:{en:"Biur meshulav",he:"ביאור משולב",yi:"ביאור משולב"},fl:{en:"Flow",he:"זרימה",yi:"פלאו"},pic:{en:"Pictures / family tree",he:"תמונות / עץ משפחה",yi:"בילדער / משפחה-בוים"},sum:{en:"Summary",he:"סיכום",yi:"סיכום"}};
   const keys=LAYK.filter(k=>(k!=="bm"||TX())&&(k!=="sum"||hasF()));const on=k=>mode==="lay"&&LAY[k];
@@ -6722,10 +6739,10 @@ function findCur(){const lb=document.getElementById("langbar");const top=(lb?lb.
  if(!best)return "";const [c,m]=best.id.slice(1).split("-").map(Number);return G(c)+":"+G(m)}
 function draw(){const el=document.getElementById("topline");if(!el)return;const d=new Date();
  let mm=findCur();if(mm)mm=" "+MASN()+" "+mm;
- el.textContent=[wd(d),PAR,hdate(d)].filter(Boolean).join(" · ")+(mm?" ·"+mm:"")}
+ const base=[wd(d),PAR,hdate(d)].filter(Boolean).join(" · ");const E=x=>String(x).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]);el.innerHTML=E(base)+(mm?' <button class="tlm" type="button">'+E(mm.trim())+' ▾</button>':"")}
 function mk(){const lb=document.getElementById("langbar");if(!lb||document.getElementById("topline"))return;
  const t=document.createElement("div");t.id="topline";t.dir="rtl";lb.insertBefore(t,lb.firstChild);lb.classList.add("hastl");draw()}
-const st=document.createElement("style");st.textContent='#topline{position:absolute;top:2px;left:56px;right:56px;text-align:center;font:600 11.5px/14px Heebo,sans-serif;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}#langbar.hastl{padding-top:18px!important}#rfVer{text-align:center;font:600 11.5px Heebo,sans-serif;color:#777;margin:-2px 0 8px}@media print{#topline,#rfVer{display:none!important}}';
+const st=document.createElement("style");st.textContent='#topline{position:absolute;top:2px;left:56px;right:56px;text-align:center;font:600 11.5px/14px Heebo,sans-serif;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}#topline .tlm{pointer-events:auto;background:#fff;color:#1d3e7a;border:0;border-radius:12px;padding:2px 10px;font:800 13.5px/18px Heebo,sans-serif;margin-inline-start:4px;cursor:pointer}#langbar.hastl{padding-top:26px!important}#topline{top:3px!important;line-height:20px!important}#rfVer{text-align:center;font:600 11.5px Heebo,sans-serif;color:#777;margin:-2px 0 8px}@media print{#topline,#rfVer{display:none!important}}';
 document.head.appendChild(st);
 function ver(){const b=document.getElementById("rfBtn");if(!b||!window.BUILD)return;let v=document.getElementById("rfVer");
  if(!v){v=document.createElement("div");v.id="rfVer";b.insertAdjacentElement("afterend",v)}
