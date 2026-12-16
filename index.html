@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.179",t:"2026-12-16T13:15:56Z"}</script>
+<head><script>window.BUILD={v:"3.180",t:"2026-12-16T13:16:28Z"}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4649,7 +4649,7 @@ function fillVsel(){const pop=document.getElementById("vpop"),btn=document.getEl
   const keys=LAYK.filter(k=>(k!=="bm"||TX())&&(k!=="sum"||hasF()));const on=k=>mode==="lay"&&LAY[k];
   if(btn)btn.textContent=(mode==="daf"?"📜":"👁")+" ▾";
   pop.innerHTML='<div class="vph">'+({en:"Show:",he:"להציג:",yi:"ווייזן:"})[lang]+'</div>'+keys.map(k=>'<label class="vpi"><input type="checkbox" data-vk="'+k+'"'+(on(k)?" checked":"")+'> '+CH[k][lang]+'</label>').join("")+
-   '<a class="vdy" href="daf/">📅 '+({en:"Daf Yomi",he:"דף היומי",yi:"דף היומי"})[lang]+'</a>'+'<div class="vpb"><button data-vall="1">📖 '+({en:"All",he:"הכל",yi:"אלעס"})[lang]+'</button>'+(TX()?'<button data-vdaf="1"'+(mode==="daf"?' class="on"':'')+'>📜 '+({en:"Daf",he:"צורת הדף",yi:"צורת הדף"})[lang]+'</button>':'')+'</div>'}
+   '<a class="vdy" href="daf/">📅 '+({en:"Daf Bites",he:"Daf Bites · דף היומי",yi:"Daf Bites · דף היומי"})[lang]+'</a>'+'<div class="vpb"><button data-vall="1">📖 '+({en:"All",he:"הכל",yi:"אלעס"})[lang]+'</button>'+(TX()?'<button data-vdaf="1"'+(mode==="daf"?' class="on"':'')+'>📜 '+({en:"Daf",he:"צורת הדף",yi:"צורת הדף"})[lang]+'</button>':'')+'</div>'}
 document.addEventListener("click",e=>{const pop=document.getElementById("vpop");if(!pop)return;
   if(e.target.closest("#vbtn")){fillVsel();pop.hidden=!pop.hidden;return}
   if(e.target.closest("#vpop [data-vall]")){keepPlace(()=>{window.CHONLY=false;mode="lay";full=true;LAY=Object.assign({},LAYALL);saveLay();saveView("all")});setTimeout(fillVsel,450);return}
