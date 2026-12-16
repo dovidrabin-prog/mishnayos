@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.147",t:"2026-12-16T00:30:27Z"}</script>
+<head><script>window.BUILD={v:"3.148",t:"2026-12-16T00:52:38Z"}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4901,14 +4901,15 @@ document.addEventListener("click",e=>{
     if(hl!==lang&&window.AUDIO_FILES&&AUDIO_FILES.has(mas+"/"+hl+"/"+c+"-"+m)){
       if(speaking===sp){stopSpeak();return}
       stopSpeak();speaking=sp;sp.classList.add("on");sp.textContent=T[lang].stop;
-      const a=new Audio("audio/"+mas+"/"+hl+"/"+c+"-"+m+".mp3");a.onended=()=>{if(speaking===sp)resetBtns()};a.onerror=()=>{if(speaking===sp)resetBtns()};window.__aud=a;a.play().catch(()=>{if(speaking===sp)resetBtns()});return}
+      {const sv=mode;if(mode==="biur")mode="_x";try{rdScript(sp.closest("article.card"),mas+"/"+hl+"/"+c+"-"+m)}catch(e){}mode=sv;}
+      const a=new Audio("audio/"+mas+"/"+hl+"/"+c+"-"+m+".mp3?v="+((window.BUILD||{}).v||""));a.onended=()=>{if(speaking===sp)resetBtns()};a.onerror=()=>{if(speaking===sp)resetBtns()};window.__aud=a;a.play().then(()=>{if(RD.sync)rdPlay(a,a.src)}).catch(()=>{if(speaking===sp)resetBtns()});return}
     if(window.REC&&REC.has(c,m)){if(speaking===sp){stopSpeak();return}stopSpeak();speaking=sp;sp.classList.add("on");sp.textContent=T[lang].stop;REC.play(c,m,sp,resetBtns).then(()=>{const a=REC.cur;if(a)rdPlay(a,a.src)});return}
     // 2nd choice: an MP3 made with the cloned voice (audio/<masechta>/<lang>/<perek>-<mishna>.mp3)
     if(window.AUDIO_FILES&&AUDIO_FILES.has(mas+"/"+lang+"/"+c+"-"+m)){
       if(speaking===sp){stopSpeak();return}
       stopSpeak();speaking=sp;sp.classList.add("on");sp.textContent=T[lang].stop;
       rdScript(sp.closest("article.card"),mas+"/"+lang+"/"+c+"-"+m);
-      const a=new Audio("audio/"+mas+"/"+lang+"/"+c+"-"+m+".mp3");let fell=false;
+      const a=new Audio("audio/"+mas+"/"+lang+"/"+c+"-"+m+".mp3?v="+((window.BUILD||{}).v||""));let fell=false;
       const fb=()=>{if(fell||speaking!==sp)return;fell=true;resetBtns();say([mishnaSpeech(M().D.find(x=>x.c===c&&x.m===m))],sp)};
       a.onerror=fb;a.onended=()=>{if(speaking===sp)resetBtns()};window.__aud=a;a.play().then(()=>rdPlay(a,a.src)).catch(fb);return}
     say(mode==="biur"&&RD.u.length?(window.SBRK?rdCaseTexts():[rdText()]):[mishnaSpeech(M().D.find(x=>x.c===c&&x.m===m))],sp);return}
