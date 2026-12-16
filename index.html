@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.173",t:"2026-12-16T12:10:52Z"}</script>
+<head><script>window.BUILD={v:"3.174",t:"2026-12-16T12:14:06Z"}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -29,6 +29,9 @@ button{font:inherit;cursor:pointer}
 /* ---- top language bar ---- */
 #langbar{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff;display:flex;justify-content:center;gap:6px;padding:8px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 #langbar button{background:transparent;border:2px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:6px 16px;font-weight:700;font-size:16px}
+#tmas{background:transparent;color:#fff;border:0;font-weight:800;font-size:16px;max-width:100%;text-align:center;-webkit-appearance:none;appearance:none;padding:2px 4px}#tmas option{color:#222}
+#curlab:after{content:" ▾";font-size:12px}
+#tlnav{pointer-events:auto;font-weight:700}#tlnav select{background:#fff;color:#1d3e7a;border:0;border-radius:8px;font:800 13px Heebo,sans-serif;padding:0 4px;margin:0 2px;height:19px}
 #mpick{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:51;background:#fff;border:1.5px solid #1d3e7a;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.22);padding:10px 12px;width:min(360px,94vw)}
 #mpick .mph{font-weight:800;color:#1d3e7a;margin:4px 2px}#mpick .mpg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:6px}
 #mpick .mpg button{border:1.5px solid #1d3e7a;border-radius:10px;background:#fff;color:#1d3e7a;font-weight:800;font-size:17px;padding:8px 0}
@@ -4623,12 +4626,28 @@ document.addEventListener("click",e=>{const box=document.getElementById("mpick")
   const pp=e.target.closest("#mpick [data-mpp]");if(pp){fillMpick(+pp.dataset.mpp);return}
   const pm=e.target.closest("#mpick [data-mpm]");if(pm){const [c,m]=pm.dataset.mpm.split("-");curPerek=+c;box.hidden=true;const go=()=>{const el=document.getElementById("m"+c+"-"+m);if(el){const hb=document.getElementById("langbar");window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-((hb&&hb.offsetHeight)||50)-8,behavior:"instant"})}};go();setTimeout(go,250);setTimeout(go,700);return}
   if(!e.target.closest("#mpick"))box.hidden=true});
+
+const MNM={pesachim:["Pesachim","פסחים","פסחים"],yevamos:["Yevamos","יבמות","יבמות"],shabbos:["Shabbos","שבת","שבת"],sukkah:["Sukkah","סוכה","סוכה"],eruvin:["Eruvin","עירובין","עירובין"]};
+window.fillTitle=function(){const c=document.getElementById("curlab");if(!c)return;const ms=ORDER.filter(k=>MNM[k]&&MAS[k]);
+  c.innerHTML='<select id="tmas" aria-label="Masechta">'+ms.map(k=>'<option value="'+k+'"'+(k===mas?" selected":"")+'>'+(lang==="en"?"Mishnayos ":"משניות ")+MNM[k][LI()]+'</option>').join("")+'</select>'};
+let NAVK="";
+window.updNav=function(){const n=document.getElementById("tlnav");if(!n)return;const MM=M();const k=mas+lang+MM.D.length;
+  if(NAVK!==k||!n.querySelector("select")){NAVK=k;let po="";for(let p=1;p<MM.PEREK.length;p++)if(MM.D.some(x=>x.c===p))po+='<option value="'+p+'">'+(lang==="en"?p:HEB(p))+'</option>';
+    n.innerHTML=({en:"Perek",he:"פרק",yi:"פרק"})[lang]+' <select id="tper">'+po+'</select> '+({en:"Mishna",he:"משנה",yi:"משנה"})[lang]+' <select id="tmish"></select>'}
+  const id=(topCardId()||"m1-1").replace(/^m/,"");const [c,m]=id.split("-");const tp=document.getElementById("tper"),tm=document.getElementById("tmish");
+  if(document.activeElement===tp||document.activeElement===tm)return;
+  if(tp.value!==c||!tm.options.length||tm.dataset.c!==c){tp.value=c;tm.dataset.c=c;tm.innerHTML=MM.D.filter(x=>x.c===+c).map(x=>'<option value="'+x.m+'">'+(lang==="en"?x.m:HEB(x.m))+'</option>').join("")}
+  tm.value=m};
+function goMish(c,m){curPerek=+c;const go=()=>{const el=document.getElementById("m"+c+"-"+m);if(el){const hb=document.getElementById("langbar");window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-((hb&&hb.offsetHeight)||50)-8,behavior:"instant"})}};go();setTimeout(go,250);setTimeout(go,700)}
+document.addEventListener("change",e=>{const t=e.target;if(!t)return;
+  if(t.id==="tmas"&&t.value!==mas){stopSpeak();mas=t.value;$("#q").value="";levelOn=[0,1,1,1,1];render();window.scrollTo(0,0);NAVK="";setTimeout(()=>{fillTitle();updNav()},100);t.blur();return}
+  if(t.id==="tper"){const tm=document.getElementById("tmish");const xs=M().D.filter(x=>x.c===+t.value);tm.dataset.c=t.value;tm.innerHTML=xs.map(x=>'<option value="'+x.m+'">'+(lang==="en"?x.m:HEB(x.m))+'</option>').join("");t.blur();if(xs.length)goMish(t.value,xs[0].m);return}
+  if(t.id==="tmish"){t.blur();goMish(document.getElementById("tper").value,t.value);return}});
 function fillVsel(){const pop=document.getElementById("vpop"),btn=document.getElementById("vbtn");if(!pop)return;
   const CH={bm:{en:"Biur meshulav",he:"ביאור משולב",yi:"ביאור משולב"},fl:{en:"Flow",he:"זרימה",yi:"פלאו"},pic:{en:"Pictures / family tree",he:"תמונות / עץ משפחה",yi:"בילדער / משפחה-בוים"},sum:{en:"Summary",he:"סיכום",yi:"סיכום"}};
   const keys=LAYK.filter(k=>(k!=="bm"||TX())&&(k!=="sum"||hasF()));const on=k=>mode==="lay"&&LAY[k];
   if(btn)btn.textContent=(mode==="daf"?"📜":"👁")+" ▾";
   pop.innerHTML='<div class="vph">'+({en:"Show:",he:"להציג:",yi:"ווייזן:"})[lang]+'</div>'+keys.map(k=>'<label class="vpi"><input type="checkbox" data-vk="'+k+'"'+(on(k)?" checked":"")+'> '+CH[k][lang]+'</label>').join("")+
-   navSelHTML()+
    '<div class="vpb"><button data-vall="1">📖 '+({en:"All",he:"הכל",yi:"אלעס"})[lang]+'</button>'+(TX()?'<button data-vdaf="1"'+(mode==="daf"?' class="on"':'')+'>📜 '+({en:"Daf",he:"צורת הדף",yi:"צורת הדף"})[lang]+'</button>':'')+'</div>'}
 document.addEventListener("click",e=>{const pop=document.getElementById("vpop");if(!pop)return;
   if(e.target.closest("#vbtn")){fillVsel();pop.hidden=!pop.hidden;return}
@@ -4824,7 +4843,7 @@ function render(){
   $("#bookrow").innerHTML="";
   $("#filters").innerHTML='<span class="chip" style="border-color:#1d4e89;color:#1d4e89" data-l="0">'+t.all+'</span>'+[1,2,3,4].map(l=>'<span class="chip l'+l+(levelOn[l]?"":" off")+'" data-l="'+l+'">'+EMO[l]+" "+t.levels[l-1]+'</span>').join("");
   window.XFT_ON=(()=>{try{return localStorage.getItem("mish-xft")==="1"}catch(e){return false}})();
-  setTimeout(fillVsel,0);$("#view").innerHTML=viewBarHTML(t,(mas==="yevamos"||mas==="sukkah"?'<label class="xft"><input type="checkbox" id="xftBox"'+(XFT_ON?' checked':'')+'> '+(mas==="sukkah"?{en:"📖 Extra pictures from the Gemara",he:"📖 תמונות נוספות מן הגמרא",yi:"📖 מער בילדער פון דער גמרא"}:{en:"🌳 Expanded family tree (step by step)",he:"🌳 עץ משפחה מורחב (שלב אחר שלב)",yi:"🌳 משפחה־בוים שריט נאך שריט"})[lang]+'</label>':'')+(hasF()?'<label class="xft"><input type="checkbox" id="notesBox"'+(notesOn()?' checked':'')+'> '+({en:"📝 Summary as a numbered list instead of flow",he:"📝 סיכום כרשימה ממוספרת במקום זרימה",yi:"📝 סיכום ווי א ליסטע (1, 2, 3) אנשטאט פלאו"})[lang]+'</label>':'')+'<label class="xft"><input type="checkbox" id="bigBox"'+(bigOn()?' checked':'')+'> '+({en:"🔎 Full-size charts",he:"🔎 תרשימים בגודל מלא",yi:"🔎 טשארטס אין פולער גרייס"})[lang]+'</label>');
+  setTimeout(()=>{fillVsel();fillTitle();NAVK="";updNav()},0);$("#view").innerHTML=viewBarHTML(t,(mas==="yevamos"||mas==="sukkah"?'<label class="xft"><input type="checkbox" id="xftBox"'+(XFT_ON?' checked':'')+'> '+(mas==="sukkah"?{en:"📖 Extra pictures from the Gemara",he:"📖 תמונות נוספות מן הגמרא",yi:"📖 מער בילדער פון דער גמרא"}:{en:"🌳 Expanded family tree (step by step)",he:"🌳 עץ משפחה מורחב (שלב אחר שלב)",yi:"🌳 משפחה־בוים שריט נאך שריט"})[lang]+'</label>':'')+(hasF()?'<label class="xft"><input type="checkbox" id="notesBox"'+(notesOn()?' checked':'')+'> '+({en:"📝 Summary as a numbered list instead of flow",he:"📝 סיכום כרשימה ממוספרת במקום זרימה",yi:"📝 סיכום ווי א ליסטע (1, 2, 3) אנשטאט פלאו"})[lang]+'</label>':'')+'<label class="xft"><input type="checkbox" id="bigBox"'+(bigOn()?' checked':'')+'> '+({en:"🔎 Full-size charts",he:"🔎 תרשימים בגודל מלא",yi:"🔎 טשארטס אין פולער גרייס"})[lang]+'</label>');
 
   $("#foot").textContent=t.foot;
   renderSide();
@@ -6739,7 +6758,7 @@ function findCur(){const lb=document.getElementById("langbar");const top=(lb?lb.
  if(!best)return "";const [c,m]=best.id.slice(1).split("-").map(Number);return G(c)+":"+G(m)}
 function draw(){const el=document.getElementById("topline");if(!el)return;const d=new Date();
  let mm=findCur();if(mm)mm=" "+MASN()+" "+mm;
- const base=[wd(d),PAR,hdate(d)].filter(Boolean).join(" · ");const E=x=>String(x).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]);el.innerHTML=E(base)+(mm?' <button class="tlm" type="button">'+E(mm.trim())+' ▾</button>':"")}
+ const base=[wd(d),PAR,hdate(d)].filter(Boolean).join(" · ");let tx=el.querySelector("#tltxt");if(!tx){el.innerHTML='<span id="tltxt"></span> <span id="tlnav"></span>';tx=el.querySelector("#tltxt")}tx.textContent=base;if(window.updNav)updNav()}
 function mk(){const lb=document.getElementById("langbar");if(!lb||document.getElementById("topline"))return;
  const t=document.createElement("div");t.id="topline";t.dir="rtl";lb.insertBefore(t,lb.firstChild);lb.classList.add("hastl");draw()}
 const st=document.createElement("style");st.textContent='#topline{position:absolute;top:2px;left:56px;right:56px;text-align:center;font:600 11.5px/14px Heebo,sans-serif;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}#topline .tlm{pointer-events:auto;background:#fff;color:#1d3e7a;border:0;border-radius:12px;padding:2px 10px;font:800 13.5px/18px Heebo,sans-serif;margin-inline-start:4px;cursor:pointer}#langbar.hastl{padding-top:26px!important}#topline{top:3px!important;line-height:20px!important}#rfVer{text-align:center;font:600 11.5px Heebo,sans-serif;color:#777;margin:-2px 0 8px}@media print{#topline,#rfVer{display:none!important}}';
@@ -6913,7 +6932,7 @@ function place(){var e=els(),sp=document.getElementById('setp');if(!sp||!e.mas)r
 function labels(){var l=cur(),T=L[l]||L.yi,sp=document.getElementById('setp');if(!sp)return;
  sp.querySelector('#setTitle').textContent=T.set;sp.querySelectorAll('.sp-h').forEach(function(h){h.textContent=T[h.dataset.l]});
  var lw=sp.querySelector('.sp-lang');lw.innerHTML='';document.querySelectorAll('#langbar button[data-lang]').forEach(function(b){var x=document.createElement('button');x.type='button';x.textContent=b.textContent;x.className=b.classList.contains('on')?'on':'';x.onclick=function(){b.click();setTimeout(labels,60)};lw.appendChild(x)});
- var m=document.querySelector('#masbar button.on');document.getElementById('curlab').textContent=m?m.textContent:'';
+ var m=document.querySelector('#masbar button.on');if(window.fillTitle)fillTitle();
  var vw=sp.querySelector('.sp-view');vw.innerHTML='';document.querySelectorAll('#view button').forEach(function(b){var x=document.createElement('button');x.type='button';x.innerHTML=b.innerHTML;x.className=b.classList.contains('on')?'on':'';x.onclick=function(){b.click();document.body.classList.remove('set-open');setTimeout(labels,80)};vw.appendChild(x)});
  var xb=document.getElementById('xftBox');if(xb&&xb.offsetParent!==null||xb&&document.querySelector('#view label')){var lb=xb.closest('label');var x2=document.createElement('label');x2.className='spx';var cb=document.createElement('input');cb.type='checkbox';cb.checked=xb.checked;cb.onchange=function(){xb.click();setTimeout(labels,80)};x2.appendChild(cb);x2.appendChild(document.createTextNode(' '+(lb?lb.textContent.trim():'🌳')));vw.appendChild(x2)}
  var bb=document.getElementById('bigBox');if(bb){var bl=bb.closest('label');var y2=document.createElement('label');y2.className='spx';var cb2=document.createElement('input');cb2.type='checkbox';cb2.checked=bb.checked;cb2.onchange=function(){bb.click();setTimeout(labels,80)};y2.appendChild(cb2);y2.appendChild(document.createTextNode(' '+(bl?bl.textContent.trim():'🔎')));vw.appendChild(y2)}
@@ -6922,7 +6941,7 @@ function labels(){var l=cur(),T=L[l]||L.yi,sp=document.getElementById('setp');if
  var bk=document.getElementById('bookrow');if(bk){var bw=document.createElement('div');bw.className='spbk';bk.querySelectorAll('a').forEach(function(a){var c=a.cloneNode(true);bw.appendChild(c)});if(bw.children.length)tw.appendChild(bw)}['printBtn','voiceBtn'].forEach(function(id){var o=document.getElementById(id);if(!o)return;var x=document.createElement('button');x.type='button';x.className='btn';x.innerHTML=o.innerHTML;x.onclick=function(){document.body.classList.remove('set-open');o.click()};tw.appendChild(x)});
 }
 document.addEventListener('DOMContentLoaded',function(){place();mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place);
- new MutationObserver(function(){var m=document.querySelector('#masbar button.on');var c=document.getElementById('curlab');if(c)c.textContent=m?m.textContent:''}).observe(document.getElementById('masbar'),{childList:true,subtree:true,attributes:true});});
+ new MutationObserver(function(){var m=document.querySelector('#masbar button.on');if(window.fillTitle)fillTitle()}).observe(document.getElementById('masbar'),{childList:true,subtree:true,attributes:true});});
 document.addEventListener('click',function(ev){
  if(ev.target.closest('#setBtn')){labels();document.body.classList.add('set-open');return}
  if(ev.target.closest('#setClose')||ev.target.closest('#scrim')){document.body.classList.remove('set-open');return}
