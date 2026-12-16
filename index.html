@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.182",t:"2026-12-16T13:50:11Z"}</script>
+<head><script>window.BUILD={v:"3.183",t:"2026-12-16T13:55:47Z"}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4840,7 +4840,7 @@ function renderSide(){
     }
     h+='</div>';
   });
-  const DB=[2,3,4,5,6,29,30,31,32,33,34];
+  const DB=Array.from({length:33},(_,i)=>i+2);
   h+='<div class="sm"><div class="mh dbh">📅 Daf Bites · '+({en:"Bavli",he:"בבלי",yi:"בבלי"})[lang]+'</div><details class="sp"><summary>'+({en:"Arachin",he:"מסכת ערכין",yi:"מסכת ערכין"})[lang]+'</summary>'+DB.map(n=>'<a href="daf/arachin-'+n+'.html"><span class="dn">'+(lang==="en"?n:HEB(n))+'</span><span>'+({en:"Daf ",he:"דף ",yi:"דף "})[lang]+(lang==="en"?n:HEB(n))+'</span></a>').join("")+'</details></div>';
   $("#sidelist").innerHTML=h;
 }
