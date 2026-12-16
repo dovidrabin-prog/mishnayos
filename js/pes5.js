@@ -26,7 +26,7 @@ function rowsSVG(li){const W=760;let h="";
  h+=T(W/2,26,L(R("Kohanim in rows – silver and gold bowls","כהנים בשורות – בזיכי כסף וזהב","כהנים אין רייען – זילבער און גאלד"),li),{fs:16,c:"#1d3e7a",fw:800});
  h+=`<rect x="70" y="60" width="620" height="200" rx="12" fill="#f5f0e6" stroke="#bcaaa4"/>`;
  [[100,"#b0bec5"],[150,"#ffca28"],[200,"#b0bec5"]].forEach(([y,c])=>{for(let i=0;i<8;i++){const x=130+i*62;h+=man(x,y+10,"#5d4037")+`<ellipse cx="${x+12}" cy="${y-2}" rx="10" ry="5" fill="${c}" stroke="#8d6e63"/>`}});
- h+=`<rect x="640" y="215" width="40" height="40" fill="#8d6e63"/>`+T(660,250,L(R("mizbe'ach","מזבח","מזבח"),li),{fs:12,c:"#fff"});
+ h+=`<rect x="625" y="215" width="70" height="40" fill="#8d6e63"/>`+T(660,240,L(R("mizbe'ach","מזבח","מזבח"),li),{fs:12,c:"#fff"});
  h+=T(W/2,285,L(R("A row all silver, a row all gold – never mixed","שורה כולה כסף, שורה כולה זהב – לא מעורבין","א ריי זילבער, א ריי גאלד – נישט געמישט"),li),{fs:14,c:"#2e7d32"});
  return `<svg viewBox="0 0 ${W} 300" xmlns="http://www.w3.org/2000/svg" style="direction:ltr">${h}</svg>`}
 function groupsSVG(li){const W=760;let h="";
