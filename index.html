@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.168",t:"2026-12-16T11:49:05Z"}</script>
+<head><script>window.BUILD={v:"3.169",t:"2026-12-16T11:50:58Z"}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -29,6 +29,7 @@ button{font:inherit;cursor:pointer}
 /* ---- top language bar ---- */
 #langbar{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff;display:flex;justify-content:center;gap:6px;padding:8px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 #langbar button{background:transparent;border:2px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:6px 16px;font-weight:700;font-size:16px}
+#vsel{background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.55);border-radius:10px;padding:4px 6px;font-weight:700;font-size:14px;max-width:118px}#vsel option{color:#222;background:#fff}
 #langbar{flex-wrap:wrap}
 #masbar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:100%}
 #masbar button{border-color:rgba(255,255,255,.35);font-size:15px;padding:4px 14px}
@@ -841,6 +842,7 @@ html:root body:not(#zz) .ov svg{width:100%!important;height:auto!important;max-h
   <button data-lang="en">English</button>
   <span id="masbar"></span>
   <span id="curlab"></span>
+  <select id="vsel" aria-label="View"></select>
   <button id="setBtn" aria-label="Settings">⚙️</button>
 </nav>
 <aside id="setp" aria-label="Settings"><div class="sh"><b id="setTitle">⚙️</b><button id="setClose" aria-label="Close">✕</button></div>
@@ -4577,6 +4579,16 @@ function saveLay(){try{localStorage.setItem("mish-lay2",JSON.stringify(LAY))}cat
 function saveView(v){try{localStorage.setItem("mish-view",v)}catch(e){}}
 function goBiur(){if(mode==="lay"){LAY.bm=1;saveLay()}else mode="biur"}
 const layEq=(a,b)=>LAYK.every(k=>!!a[k]===!!b[k]);
+
+function topCardId(){const hb=document.getElementById("langbar"),y=((hb&&hb.offsetHeight)||50)+30;const cs=document.querySelectorAll("#main article.card");for(const c of cs){if(c.getBoundingClientRect().bottom>y)return c.id}return null}
+function applyPreset(v){const id=topCardId();if(v==="daf"){window.CHONLY=false;mode="daf"}else if(v==="pics"){window.CHONLY=true;mode="flow";full=true}else{window.CHONLY=false;mode="lay";full=true;LAY=Object.assign({},v==="all"?LAYALL:LAYSUM);saveLay()}
+  try{localStorage.setItem("mish-chonly",window.CHONLY?"1":"")}catch(_){}saveView(v);render();
+  if(id){const go=()=>{const el=document.getElementById(id);if(el){const hb=document.getElementById("langbar");window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-((hb&&hb.offsetHeight)||50)-8)}};setTimeout(go,30);setTimeout(go,350)}}
+function fillVsel(){const sel=document.getElementById("vsel");if(!sel)return;const cur=mode==="daf"?"daf":(mode==="flow"&&window.CHONLY)?"pics":mode==="lay"?(layEq(LAY,LAYALL)?"all":layEq(LAY,LAYSUM)?"sum":"own"):"own";
+  const O=[["all",{en:"📖 Everything",he:"📖 הכל",yi:"📖 אלעס"}],["sum",{en:"⚡ Review",he:"⚡ חזרה",yi:"⚡ חזרה"}],["pics",{en:"🖼️ Pictures",he:"🖼️ תמונות",yi:"🖼️ בילדער"}]];if(TX())O.push(["daf",{en:"📜 Daf",he:"📜 צורת הדף",yi:"📜 צורת הדף"}]);
+  if(cur==="own")O.push(["own",{en:"✏️ Custom",he:"✏️ מותאם",yi:"✏️ אייגענע"}]);
+  sel.innerHTML=O.map(o=>'<option value="'+o[0]+'"'+(o[0]===cur?" selected":"")+'>'+o[1][lang]+'</option>').join("")}
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="vsel"){const v=e.target.value;if(v!=="own")applyPreset(v)}});
 function viewBarHTML(t,gear){
   const L3=o=>o[lang];const cur=mode==="daf"?"daf":(mode==="flow"&&window.CHONLY)?"pics":mode==="lay"?(layEq(LAY,LAYALL)?"all":layEq(LAY,LAYSUM)?"sum":"own"):"old";
   const P=[["all",{en:"📖 Everything",he:"📖 הכל",yi:"📖 אלעס"}],["sum",{en:"⚡ Review",he:"⚡ חזרה",yi:"⚡ חזרה"}],["pics",{en:"🖼️ Pictures",he:"🖼️ תמונות",yi:"🖼️ בילדער"}]];
@@ -4764,7 +4776,7 @@ function render(){
   $("#bookrow").innerHTML="";
   $("#filters").innerHTML='<span class="chip" style="border-color:#1d4e89;color:#1d4e89" data-l="0">'+t.all+'</span>'+[1,2,3,4].map(l=>'<span class="chip l'+l+(levelOn[l]?"":" off")+'" data-l="'+l+'">'+EMO[l]+" "+t.levels[l-1]+'</span>').join("");
   window.XFT_ON=(()=>{try{return localStorage.getItem("mish-xft")==="1"}catch(e){return false}})();
-  $("#view").innerHTML=viewBarHTML(t,(mas==="yevamos"||mas==="sukkah"?'<label class="xft"><input type="checkbox" id="xftBox"'+(XFT_ON?' checked':'')+'> '+(mas==="sukkah"?{en:"📖 Extra pictures from the Gemara",he:"📖 תמונות נוספות מן הגמרא",yi:"📖 מער בילדער פון דער גמרא"}:{en:"🌳 Expanded family tree (step by step)",he:"🌳 עץ משפחה מורחב (שלב אחר שלב)",yi:"🌳 משפחה־בוים שריט נאך שריט"})[lang]+'</label>':'')+(hasF()?'<label class="xft"><input type="checkbox" id="notesBox"'+(notesOn()?' checked':'')+'> '+({en:"📝 Summary as numbered notes",he:"📝 סיכום כרשימה ממוספרת",yi:"📝 סיכום ווי נאטיצן מיט נומערן"})[lang]+'</label>':'')+'<label class="xft"><input type="checkbox" id="bigBox"'+(bigOn()?' checked':'')+'> '+({en:"🔎 Full-size charts",he:"🔎 תרשימים בגודל מלא",yi:"🔎 טשארטס אין פולער גרייס"})[lang]+'</label>');
+  setTimeout(fillVsel,0);$("#view").innerHTML=viewBarHTML(t,(mas==="yevamos"||mas==="sukkah"?'<label class="xft"><input type="checkbox" id="xftBox"'+(XFT_ON?' checked':'')+'> '+(mas==="sukkah"?{en:"📖 Extra pictures from the Gemara",he:"📖 תמונות נוספות מן הגמרא",yi:"📖 מער בילדער פון דער גמרא"}:{en:"🌳 Expanded family tree (step by step)",he:"🌳 עץ משפחה מורחב (שלב אחר שלב)",yi:"🌳 משפחה־בוים שריט נאך שריט"})[lang]+'</label>':'')+(hasF()?'<label class="xft"><input type="checkbox" id="notesBox"'+(notesOn()?' checked':'')+'> '+({en:"📝 Summary as a numbered list instead of flow",he:"📝 סיכום כרשימה ממוספרת במקום זרימה",yi:"📝 סיכום ווי א ליסטע (1, 2, 3) אנשטאט פלאו"})[lang]+'</label>':'')+'<label class="xft"><input type="checkbox" id="bigBox"'+(bigOn()?' checked':'')+'> '+({en:"🔎 Full-size charts",he:"🔎 תרשימים בגודל מלא",yi:"🔎 טשארטס אין פולער גרייס"})[lang]+'</label>');
 
   $("#foot").textContent=t.foot;
   renderSide();
@@ -5001,7 +5013,7 @@ document.addEventListener("click",e=>{
   if(e.target&&e.target.id==="notesBox"){try{localStorage.setItem("mish-notes",e.target.checked?"1":"0")}catch(_){}render();return}
   if(e.target&&e.target.id==="bigBox"){try{localStorage.setItem("mish-bigch",e.target.checked?"1":"0")}catch(_){}document.querySelectorAll("#main figure.dg svg").forEach(x=>delete x.dataset.fit);fitDg();return}
   if(e.target&&e.target.id==="xftBox"){try{localStorage.setItem("mish-xft",e.target.checked?"1":"0")}catch(_){}render();return}
-  const pb=e.target.closest("#view [data-pre]");if(pb){hideTip();const v=pb.dataset.pre;if(v==="daf"){window.CHONLY=false;mode="daf";saveView("daf");render();return}if(v==="pics"){window.CHONLY=true;mode="flow";full=true}else{window.CHONLY=false;mode="lay";full=true;LAY=Object.assign({},v==="all"?LAYALL:LAYSUM);saveLay()}try{localStorage.setItem("mish-chonly",window.CHONLY?"1":"")}catch(_){}saveView(v);render();return}
+  const pb=e.target.closest("#view [data-pre]");if(pb){hideTip();applyPreset(pb.dataset.pre);return}
   const lyb=e.target.closest("#view [data-lay]");if(lyb){hideTip();if(mode!=="lay"){window.CHONLY=false;mode="lay";full=true;LAY={}}const k=lyb.dataset.lay;LAY[k]=LAY[k]?0:1;saveLay();saveView("lay");try{localStorage.setItem("mish-chonly","")}catch(_){}render();return}
   const vb=e.target.closest("#view button");
   if(vb){hideTip();window.CHONLY=vb.dataset.v==="charts";if(vb.dataset.v==="daf"){mode="daf";saveView("daf")}else if(vb.dataset.v==="biur")mode="biur";else if(window.CHONLY){mode="flow";full=true}else{mode="flow";full=vb.dataset.v==="1"}try{localStorage.setItem("mish-chonly",window.CHONLY?"1":"")}catch(e){}render();return}
