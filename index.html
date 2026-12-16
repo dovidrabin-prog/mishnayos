@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.185",t:"2026-12-16T14:42:04Z"}</script>
+<head><script>window.BUILD={v:"3.186",t:"2026-12-16T15:43:04Z"}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -6829,7 +6829,7 @@ function css(){if(document.getElementById("tourCss"))return;const c=document.cre
 '#tHole{position:fixed;z-index:9000;border-radius:12px;box-shadow:0 0 0 9999px rgba(10,20,40,.62);border:3px solid #ffd54f;pointer-events:none;transition:all .2s}'+
 '#tHole.none{width:0;height:0;left:50%;top:40%;border:0}'+
 '#tBox{position:fixed;z-index:9001;width:min(340px,calc(100vw - 24px));background:#fff;border-radius:16px;padding:16px 16px 12px;box-shadow:0 10px 40px rgba(0,0,0,.35);font-size:16px;line-height:1.5;color:#14213a}'+
-'#tBox h3{margin:0 0 6px;font-size:19px;color:#1d3e7a}#tBox p{margin:0 0 12px}'+
+'#tBox .tx{position:absolute;top:8px;inset-inline-end:8px;width:34px;height:34px;padding:0!important;border-radius:50%!important;background:#eef2f8!important;color:#1d3e7a!important;font-size:17px!important;font-weight:800;line-height:34px}#tBox h3{margin:0 0 6px;font-size:19px;color:#1d3e7a}#tBox p{margin:0 0 12px}'+
 '#tBox .tr{display:flex;gap:8px;align-items:center}#tBox .tr .sp{flex:1}'+
 '#tBox button{font:inherit;border-radius:10px;padding:9px 14px;border:0;cursor:pointer}'+
 '#tBox .tn{background:#1d3e7a;color:#fff;font-weight:800}#tBox .tp{background:#eef2f8;color:#1d3e7a}#tBox .ts{background:none;color:#777;text-decoration:underline;padding:9px 4px}'+
@@ -6850,7 +6850,7 @@ function show(){css();const st=S[i];let el=st.s?document.querySelector(st.s):nul
  if(!box){box=document.createElement("div");box.id="tBox";document.body.appendChild(box)}
  box.dir=LG()==="en"?"ltr":"rtl";
  const last=i===S.length-1;
- box.innerHTML='<div class="dots">'+(i+1)+' / '+S.length+'</div><h3>'+tx(st.t)+'</h3><p>'+tx(st.d)+'</p>'+(st.share?shareBtns():'')+
+ box.innerHTML='<button class="tx" data-t="x" aria-label="Close">✕</button><div class="dots">'+(i+1)+' / '+S.length+'</div><h3>'+tx(st.t)+'</h3><p>'+tx(st.d)+'</p>'+(st.share?shareBtns():'')+
   '<div class="tr">'+(i>0?'<button class="tp" data-t="p">'+tx(B.prev)+'</button>':'')+'<span class="sp"></span>'+(last?'':'<button class="ts" data-t="x">'+tx(B.skip)+'</button>')+'<button class="tn" data-t="n">'+tx(last?B.done:B.next)+'</button></div>';
  place(el)}
 function place(el){const W=innerWidth,H=innerHeight,bw=box.offsetWidth,bh=box.offsetHeight;
