@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.145",t:"2026-12-15T23:37:13Z"}</script>
+<head><script>window.BUILD={v:"3.146",t:"2026-12-16T00:20:02Z"}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4478,7 +4478,8 @@ function fitDg(){document.body.classList.toggle("bigch",bigOn());requestAnimatio
 addEventListener("resize",()=>{clearTimeout(window.__fd);window.__fd=setTimeout(fitDg,200)});
 window.fitDg=fitDg;window.FNC=[0,0];
 function NL(n,c,m){c=c||window.FNC[0];m=m||window.FNC[1];if(!c)return String(n);const H=x=>HEB(x).replace(/["'״׳]/g,"");return lang==="en"?c+"."+m+"."+n:H(c)+"."+H(m)+"."+n}
-function fnB(h){if(!h)return h;const n=++window.FN,hd=(window.FNH||[])[n-1];return h.replace(/^(\s*<[^>]+>)/,'$1<span class="fnum">'+n+'</span>'+(hd?'<div class="fhd">'+esc(hd)+'</div>':''))}
+function hebL(n){n=+n;if(!(n>0))return n;if(n===15)return "טו";if(n===16)return "טז";return ["","י","כ","ל","מ","נ","ס","ע","פ","צ"][Math.floor(n/10)%10]+["","א","ב","ג","ד","ה","ו","ז","ח","ט"][n%10]}
+function fnB(h){if(!h)return h;const n=++window.FN,hd=(window.FNH||[])[n-1];return h.replace(/^(\s*<[^>]+>)/,'$1<span class="fnum">'+hebL(n)+'</span>'+(hd?'<div class="fhd">'+esc(hd)+'</div>':''))}
 function picsN(st){return '<div class="pics">'+st.pics.map(p=>fnB(drawPic(p[0],Array.isArray(p[1])?p[1][LI()]:p[1],p[2],LI()))).join("")+'</div>'}
 // ---- match every chart to the part of the mishna it explains (for the matching numbers)
 const STOPW=new Set("של את על אם או לא הוא היא כל אין אבל גם כי זה זו מן עד אף אלא הם הן יש לו לה בו בה מה אחד שני רבי אומר אומרים".split(" "));
@@ -4550,7 +4551,7 @@ function numText(c,m,text,steps){const k=mas+":"+c+":"+m,R=(window.BMNUM||{})[k]
   if(!R||!B||!text)return text;
   const W=text.split(/\s+/),ins={};let n=0;for(let i=R[0];i<=R[1];i++){n++;ins[i===0?0:B.cut[i-1]]=n}
   return W.map((w,i)=>(ins[i]?"§"+ins[i]+"§ ":"")+w).join(" ")}
-function wordsHTML(text,c,m){return wordsHTML0(text,c,m).replace(/§([\d,]+)§/g,(_,a)=>'<span class="cn">'+a.split(",").join(",")+'</span>')}
+function wordsHTML(text,c,m){return wordsHTML0(text,c,m).replace(/§([\d,]+)§/g,(_,a)=>'<span class="cn">'+a.split(",").map(hebL).join(",")+'</span>')}
 function wordsHTML0(text,c,m){
   const parts=text.split(/(\s+)/);
   return parts.map((p,i)=>{if(!/[\u05d0-\u05ea]/.test(p))return esc(p);
