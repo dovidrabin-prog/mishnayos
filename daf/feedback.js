@@ -17,6 +17,9 @@ const T={
  err:{yi:"⚠️ עס איז נישט געגאנגען. פרובירט נאכאמאל.",he:"⚠️ השליחה נכשלה. נסו שוב.",en:"⚠️ Could not send. Please try again."},
  empty:{yi:"ביטע שרייבט א הערה",he:"נא לכתוב הערה",en:"Please write a message"},
  about:{yi:"וועגן",he:"לגבי",en:"About"},
+ mic:{yi:"🎤 רעדן אנשטאט שרייבן",he:"🎤 הקלדה בקול",en:"🎤 Speak instead of typing"},micOn:{yi:"⏹️ שטעלן – איך הער…",he:"⏹️ עצור – מקשיב…",en:"⏹️ Stop – listening…"},
+ rec:{yi:"🎙️ רעקארדירן א קורצע מעסעדזש",he:"🎙️ הקלטת הודעה קצרה",en:"🎙️ Record a short message"},recOn:{yi:"⏹️ ענדיגן",he:"⏹️ סיום",en:"⏹️ Stop"},recDel:{yi:"🗑️ אויסמעקן",he:"🗑️ מחיקה",en:"🗑️ Delete"},
+ orrec:{yi:"(אדער רעקארדירט א מעסעדזש)",he:"(או הקליטו הודעה)",en:"(or record a message)"},
  pick:{yi:"🖼️ אויסקלייבן א בילד",he:"🖼️ בחירת תמונה",en:"🖼️ Choose a picture"},
  gen:{yi:"— אלגעמיין —",he:"— כללי —",en:"— General —"},wp:{yi:"כל הפרק",he:"כל הפרק",en:"All"},pk:{yi:"פרק",he:"פרק",en:"Perek"},mi:{yi:"משנה",he:"משנה",en:"Mishna"}
 };
@@ -25,17 +28,33 @@ const st=document.createElement("style");st.textContent=
 "#fbDlg{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:12px}#fbDlg.on{display:flex}"+
 "#fbBox{background:#fffaf0;border:2px solid #d9c9a0;border-radius:16px;max-width:460px;width:100%;max-height:92vh;overflow:auto;padding:16px;font:600 15px Heebo,sans-serif;color:#222;box-shadow:0 10px 40px rgba(0,0,0,.3)}"+
 "#fbBox h3{margin:0 0 10px;font:800 19px Heebo,sans-serif;color:#1d3e7a}#fbBox label{display:block;margin:10px 0 4px}#fbBox select,#fbBox input[type=text],#fbBox textarea{width:100%;box-sizing:border-box;font:500 15px Heebo,sans-serif;padding:8px;border:1.5px solid #cbb98d;border-radius:10px;background:#fff}"+
-"#fbBox .req{color:#d32f2f;font-weight:900;margin-inline-start:3px}#fbDir{display:flex;gap:6px;flex-wrap:wrap}#fbDir select{flex:1;min-width:28%;font-size:14px!important;padding:7px 4px!important}#fbFile{display:none}#fbPick{display:inline-block;padding:8px 14px;border:1.5px solid #cbb98d;border-radius:10px;background:#fff;cursor:pointer;font:700 15px Heebo,sans-serif;margin:0}#fbBox textarea{min-height:110px;resize:vertical}#fbBox .fbAb{font-size:13px;color:#666;margin-bottom:4px}#fbBox .fbRow{display:flex;gap:8px;margin-top:14px}#fbBox .fbRow button{flex:1;padding:10px;border-radius:10px;border:0;font:800 15px Heebo,sans-serif;cursor:pointer}"+
+"#fbBox .fbV{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}#fbBox .fbV button{padding:8px 12px;border-radius:10px;border:1.5px solid #cbb98d;background:#fff;font:700 14px Heebo,sans-serif;cursor:pointer}#fbBox .fbV button.on{background:#c62828;color:#fff;border-color:#c62828}#fbAud{width:100%;margin-top:8px;display:none}#fbBox .req{color:#d32f2f;font-weight:900;margin-inline-start:3px}#fbDir{display:flex;gap:6px;flex-wrap:wrap}#fbDir select{flex:1;min-width:28%;font-size:14px!important;padding:7px 4px!important}#fbFile{display:none}#fbPick{display:inline-block;padding:8px 14px;border:1.5px solid #cbb98d;border-radius:10px;background:#fff;cursor:pointer;font:700 15px Heebo,sans-serif;margin:0}#fbBox textarea{min-height:110px;resize:vertical}#fbBox .fbAb{font-size:13px;color:#666;margin-bottom:4px}#fbBox .fbRow{display:flex;gap:8px;margin-top:14px}#fbBox .fbRow button{flex:1;padding:10px;border-radius:10px;border:0;font:800 15px Heebo,sans-serif;cursor:pointer}"+
 "#fbSend{background:#1d3e7a;color:#fff}#fbCan{background:#e8e1cf;color:#333}#fbMsg{margin-top:10px;font-weight:700}#fbPrev{max-width:100%;max-height:160px;margin-top:6px;border-radius:8px;display:none}"+
 "#fbOpen{display:block;width:100%;margin:8px 0;padding:10px;border-radius:12px;border:2px solid #d9c9a0;background:#fff;font:800 15px Heebo,sans-serif;color:#1d3e7a;cursor:pointer}"+
 ".fbk{border:0;background:none;cursor:pointer;font-size:16px;padding:0 4px;opacity:.65;margin-inline-start:auto}.fbk:hover{opacity:1}@media print{.fbk,#fbOpen,#fbDlg{display:none!important}}";
 document.head.appendChild(st);
-let shot=null,about="";
+let shot=null,about="",aud=null,mr=null,srI=null,tmr=0;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function stopAll(){try{srI&&srI.stop()}catch(e){}try{mr&&mr.state!=="inactive"&&mr.stop()}catch(e){}}
+function voice(b){aud=null;const mic=b.querySelector("#fbMic"),rec=b.querySelector("#fbRec"),del=b.querySelector("#fbRecDel"),pl=b.querySelector("#fbAud"),ta=b.querySelector("#fbText");
+ if(mic)mic.onclick=()=>{if(srI){srI.stop();return}const r=new SR();const L=lg();r.lang=L==="en"?"en-US":"he-IL";r.continuous=true;r.interimResults=false;const base=ta.value;let got="";
+  r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)got+=(got?" ":"")+e.results[i][0].transcript;ta.value=(base?base+" ":"")+got};
+  r.onend=()=>{srI=null;mic.classList.remove("on");mic.textContent=t("mic")};r.onerror=r.onend;srI=r;mic.classList.add("on");mic.textContent=t("micOn");try{r.start()}catch(e){r.onend()}};
+ if(rec)rec.onclick=async()=>{if(mr&&mr.state==="recording"){mr.stop();return}
+  let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return}
+  const ty=["audio/webm;codecs=opus","audio/mp4","audio/ogg;codecs=opus"].find(x=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(x))||"";
+  const ch=[];mr=new MediaRecorder(st,ty?{mimeType:ty,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000});
+  mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
+  mr.onstop=()=>{clearInterval(tmr);st.getTracks().forEach(x=>x.stop());rec.classList.remove("on");rec.textContent=t("rec");
+   const bl=new Blob(ch,{type:mr.mimeType||ty||"audio/webm"});const fr=new FileReader();fr.onload=()=>{if(fr.result.length<=1400000){aud=fr.result;pl.src=aud;pl.style.display="block";del.style.display=""}};fr.readAsDataURL(bl)};
+  mr.start();rec.classList.add("on");let sec=0;rec.textContent=t("recOn")+" 0:00";
+  tmr=setInterval(()=>{sec++;rec.textContent=t("recOn")+" "+Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");if(sec>=120)mr.stop()},1000)};
+ if(del)del.onclick=()=>{aud=null;pl.removeAttribute("src");pl.style.display="none";del.style.display="none"};}
 function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{let w=im.width,h=im.height,m=1280;if(w>m||h>m){const s=m/Math.max(w,h);w=Math.round(w*s);h=Math.round(h*s)}
  const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);let q=.75,d=c.toDataURL("image/jpeg",q);while(d.length>650000&&q>.3){q-=.15;d=c.toDataURL("image/jpeg",q)}res(d)};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
 function dlg(){let d=document.getElementById("fbDlg");if(d)return d;d=document.createElement("div");d.id="fbDlg";d.innerHTML='<div id="fbBox" role="dialog" aria-modal="true"></div>';document.body.appendChild(d);
  d.addEventListener("click",e=>{if(e.target===d)close()});return d}
-function close(){const d=document.getElementById("fbDlg");if(d)d.classList.remove("on")}
+function close(){stopAll();const d=document.getElementById("fbDlg");if(d)d.classList.remove("on")}
 function curCard(){const cs=document.querySelectorAll("#main article.card");for(const a of cs){const r=a.getBoundingClientRect();if(r.bottom>90&&r.top<innerHeight)return a}return null}
 function hasDir(){try{return typeof MNM!=="undefined"&&window.PX&&typeof mas!=="undefined"}catch(e){return false}}
 let D=null;
@@ -52,20 +71,21 @@ function open(ab,card){about=typeof ab==="string"?ab:"";shot=null;const d=dlg(),
  const req='<span class="req">*</span>';
  b.innerHTML='<h3>'+t("title")+'</h3>'+(dir?'<label>'+t("about")+'</label>'+dirHTML():(about?'<div class="fbAb">'+t("about")+': '+about.replace(/</g,"&lt;")+'</div>':''))+
  '<label>'+t("kind")+req+'</label><select id="fbKind">'+["bug","content","idea","question","other"].map(k=>'<option value="'+k+'">'+(T.kinds[k][L]||T.kinds[k].en)+'</option>').join("")+'</select>'+
- '<label>'+t("msg")+req+'</label><textarea id="fbText" maxlength="4000"></textarea>'+
+ '<label>'+t("msg")+req+' <small style="font-weight:500;color:#777">'+t("orrec")+'</small></label><textarea id="fbText" maxlength="4000"></textarea>'+
+ '<div class="fbV">'+(SR?'<button type="button" id="fbMic">'+t("mic")+'</button>':'')+(window.MediaRecorder?'<button type="button" id="fbRec">'+t("rec")+'</button><button type="button" id="fbRecDel" style="display:none">'+t("recDel")+'</button>':'')+'</div><audio id="fbAud" controls></audio>'+
  '<label>'+t("shot")+'</label><label id="fbPick" for="fbFile">'+t("pick")+'</label><input type="file" id="fbFile" accept="image/*"><img id="fbPrev" alt="">'+
  '<label>'+t("name")+'</label><input type="text" id="fbName" maxlength="100">'+
  '<label>'+t("contact")+'</label><input type="text" id="fbCon" maxlength="150">'+
  '<div class="fbRow"><button id="fbSend">'+t("send")+'</button><button id="fbCan">'+t("cancel")+'</button></div><div id="fbMsg"></div>';
  if(dir){fillDir(b);b.querySelector("#fbMas").onchange=e=>{D.mas=e.target.value;D.c=0;D.m=0;fillDir(b)};b.querySelector("#fbPk").onchange=e=>{D.c=+e.target.value;D.m=0;fillDir(b)}}
  try{const p=JSON.parse(localStorage.getItem("mish-fb")||"{}");b.querySelector("#fbName").value=p.n||"";b.querySelector("#fbCon").value=p.c||""}catch(e){}
- b.querySelector("#fbCan").onclick=close;
+ b.querySelector("#fbCan").onclick=close;voice(b);
  b.querySelector("#fbFile").onchange=async e=>{const f=e.target.files[0];const pv=b.querySelector("#fbPrev");if(!f){shot=null;pv.style.display="none";return}try{shot=await shrink(f);pv.src=shot;pv.style.display="block"}catch(x){shot=null}};
  b.querySelector("#fbSend").onclick=send;d.classList.add("on");setTimeout(()=>b.querySelector("#fbText").focus(),50)}
 async function send(){const b=document.getElementById("fbBox"),m=b.querySelector("#fbMsg"),btn=b.querySelector("#fbSend");const msg=b.querySelector("#fbText").value.trim();
- if(!msg){m.textContent=t("empty");return}
+ if(!msg&&!aud){m.textContent=t("empty");return}stopAll();
  const n=b.querySelector("#fbName").value.trim(),c=b.querySelector("#fbCon").value.trim();try{localStorage.setItem("mish-fb",JSON.stringify({n,c}))}catch(e){}
- const body={kind:b.querySelector("#fbKind").value,message:msg,name:n||null,contact:c||null,page:(location.pathname+location.search+" | "+aboutText(b)).slice(0,300),lang:lg().slice(0,5),ua:navigator.userAgent.slice(0,300),shot:shot};
+ const body={kind:b.querySelector("#fbKind").value,message:msg,name:n||null,contact:c||null,page:(location.pathname+location.search+" | "+aboutText(b)).slice(0,300),lang:lg().slice(0,5),ua:navigator.userAgent.slice(0,300),shot:shot,audio:aud};
  btn.disabled=true;m.textContent=t("sending");
  try{const r=await fetch(URL,{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(body)});
   if(!r.ok)throw new Error(r.status);m.textContent=t("ok");setTimeout(close,1800)}catch(e){m.textContent=t("err");btn.disabled=false}}
