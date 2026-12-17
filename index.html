@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.361",t:"2026-12-17T22:27:56Z"}</script>
+<head><script>window.BUILD={v:"3.363",t:"2026-12-17T22:29:47Z"}</script>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3909,7 +3909,9 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 const st=document.createElement("style");st.textContent=
 "@media screen{#main figure.dg.cnt{width:min(440px,100%)!important;max-width:100%!important;margin-inline:auto!important;justify-self:center!important;box-sizing:border-box}"+
 "#main figure.dg.cnt.cw{width:min(640px,100%)!important}"+
-"#main figure.dg.cnt svg{width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;max-height:none!important}}";
+"#main .pics{flex-wrap:wrap!important;justify-content:center!important;gap:8px!important}#main .pics>figure.pic{flex:0 0 calc(25% - 8px)!important;width:calc(25% - 8px)!important;min-width:0!important;max-width:220px!important;box-sizing:border-box;margin:0!important}"+
+"#main .chgrid:has(>figure.pic){grid-template-columns:repeat(4,minmax(0,1fr))!important}#main .chgrid:has(>figure.pic)>figure.pic{width:auto!important;max-width:240px!important;justify-self:center!important;grid-column:auto!important}#main .chgrid:has(>figure.pic)>*:not(figure.pic){grid-column:span 2!important}"+
+"#main figure.dg.cnt svg{width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;max-height:none!important}}@media screen and (max-width:700px){#main .chgrid:has(>figure.pic){grid-template-columns:repeat(2,minmax(0,1fr))!important}#main .pics>figure.pic{flex:0 0 calc(50% - 6px)!important;width:calc(50% - 6px)!important;max-width:none!important}}";
 document.head.appendChild(st);
 function mark(){document.querySelectorAll("#main figure.dg.cnt:not([data-cw])").forEach(f=>{const s=f.querySelector("svg");if(!s)return;const vb=s.viewBox&&s.viewBox.baseVal;let r=0;if(vb&&vb.width&&vb.height)r=vb.width/vb.height;else{const b=s.getBoundingClientRect();if(b.height)r=b.width/b.height}f.dataset.cw=r>1.7?"1":"0";if(r>1.7)f.classList.add("cw")})}
 let t=0;const run=()=>{clearTimeout(t);t=setTimeout(mark,80)};
