@@ -127,6 +127,67 @@ function bdsSVG(li){let h=TTL(R("Beis din sold her field – mistake of a sixth"
  bx.forEach((b,i)=>{const x=X(20+i*250,li,230);h+=BOX(x,280,230,96,b[2])+T(x+115,314,L(b[0],li),{fs:L(b[0],li).length>14?15:19,c:b[2],fw:800})+T(x+115,352,L(b[1],li),{fs:15,c:"#14213a",fw:800})});
  h+=BOX(20,392,480,60,GD,.08)+T(260,428,L(R("Announced first (igeres bikores) – always stands","עשו אגרת בקורת – תמיד קיים","האבן מכריז געווען (אגרת בקורת) – שטענדיג גילטיג"),li),{fs:16,c:"#14213a",fw:800});
  return SV(h,468)}
+// 3:7 – how each payment is measured
+function measSVG(li){let h=TTL(R("How each payment is measured","איך משערים כל תשלום","ווי אזוי מ׳רעכנט יעדן צאלונג"),li);
+ const a=[["😳",R("Boshes (shame)","בושת","בושת"),R("by who shamed","לפי המבייש","לויט ווער ס׳האט פארשעמט"),R("and who was shamed","והמתבייש","און ווער ס׳איז פארשעמט"),BL],["📉",R("Pegam (loss in value)","פגם","פגם"),R("like a maidservant sold:","כאילו שפחה נמכרת:","ווי א דינסט וואס מ׳פארקויפט:"),R("value before vs. after","כמה היתה יפה וכמה היא יפה","וויפל זי איז געווען ווערט, און יעצט"),GD],["⚖️",R("Kenas (fine)","קנס","קנס"),R("the same for everyone","שוה בכל אדם","גלייך פאר יעדן"),R("50 sela'im – set by the Torah","50 סלעים – קצבה מן התורה","50 סלעים – פון דער תורה"),G]];
+ a.forEach((b,i)=>{const y=58+i*106;h+=BOX(20,y,480,92,b[4],.08)+T(X(56,li),y+58,b[0],{fs:34})+T(X(290,li),y+30,L(b[1],li),{fs:20,c:b[4],fw:800})+T(X(290,li),y+58,L(b[2],li),{fs:16,c:"#14213a"})+T(X(290,li),y+80,L(b[3],li),{fs:16,c:"#14213a"})});
+ return SV(h,384)}
+// 4:4 – father vs. husband
+function fhSVG(li){let h=TTL(R("Her father – and then her husband","האב – ואחר כך הבעל","דער טאטע – און דערנאך דער מאן"),li);
+ const rows=[["💍",R("kiddushin money","קידושיה","קידושין געלט"),1,0],["💎",R("what she finds","מציאתה","וואס זי געפינט"),1,1],["🧶",R("her earnings","מעשה ידיה","איר פארדינסט"),1,1],["🗣️",R("annul her vows","הפרת נדריה","מפר זיין נדרים"),1,1],["📜",R("receives her get","מקבל את גטה","נעמט אן איר גט"),1,0],["🌳",R("produce of her property","פירות נכסיה","פירות פון אירע נכסים"),0,1],["🍞",R("must feed, ransom, bury her","חייב במזונות, פרקון, קבורה","מוז שפייזן, אויסלייזן, באגראבן"),0,1]];
+ const cF=X(330,li),cH=X(440,li),cT=X(170,li);
+ h+=T(cF,74,L(R("Father","אב","טאטע"),li),{fs:19,c:BL,fw:800})+T(cH,74,L(R("Husband","בעל","מאן"),li),{fs:19,c:G,fw:800});
+ rows.forEach((r,i)=>{const y=88+i*46;h+=`<rect x="20" y="${y}" width="480" height="40" rx="8" fill="${i%2?"#f6f3ea":"#fff"}"/>`+T(X(40,li),y+28,r[0],{fs:20})+T(cT,y+27,L(r[1],li),{fs:15,c:"#14213a",fw:700})+T(cF,y+28,r[2]?"✓":"—",{fs:20,c:r[2]?BL:"#aaa",fw:900})+T(cH,y+28,r[3]?"✓":"—",{fs:20,c:r[3]?G:"#aaa",fw:900})});
+ return SV(h,424)}
+// 6:1 – whose is it
+function whoseSVG(li){let h=TTL(R("What she gets – whose is it?","מה שבא לה – של מי?","וואס זי באקומט – וועמענס איז עס?"),li);
+ const a=[["💎🧶",R("What she finds · her earnings","מציאתה ומעשה ידיה","וואס זי געפינט · איר פארדינסט"),R("the husband's","לבעלה","דעם מאנ׳ס"),BL],["🏡",R("What she inherits","ירושתה","וואס זי ירשנט"),R("hers – he eats the produce","שלה – הוא אוכל פירות","אירס – ער עסט די פירות"),GD],["🩹",R("Payment for shame or harm","בושתה ופגמה","באצאלט פאר בושת און פגם"),R("hers","שלה","אירס"),G]];
+ a.forEach((b,i)=>{const y=58+i*94;h+=BOX(20,y,480,80,b[3],.08)+T(X(66,li),y+50,b[0],{fs:28})+T(X(300,li),y+34,L(b[1],li),{fs:18,c:"#14213a",fw:800})+T(X(300,li),y+62,L(b[2],li),{fs:18,c:b[3],fw:800})});
+ return SV(h,350)}
+// 7:1 – a vow that she may not benefit from him
+function vowSVG(li){let h=TTL(R("He vowed she may not benefit from him","המדיר את אשתו מליהנות לו","ער האט א נדר געטון אז זי זאל נישט הנאה האבן פון אים"),li).replace('font-size="22"','font-size="17"');
+ h+=`<line x1="40" y1="110" x2="480" y2="110" stroke="#999" stroke-width="5"/>`;
+ const xm=X(250,li);h+=`<line x1="${xm}" y1="92" x2="${xm}" y2="128" stroke="${RD}" stroke-width="4"/>`+T(xm,82,L(R("30 days","30 יום","30 טעג"),li),{fs:18,c:RD,fw:800});
+ const a=X(140,li),b=X(370,li);
+ h+=BOX(a-105,140,210,110,G,.1)+T(a,176,L(R("Up to 30 days","עד 30 יום","ביז 30 טעג"),li),{fs:18,c:G,fw:800})+T(a,210,L(R("a provider feeds her","יעמיד פרנס","א פרנס שפייזט זי"),li),{fs:16,c:"#14213a"})+T(a,236,"🧺",{fs:22});
+ h+=BOX(b-105,140,210,110,RD,.1)+T(b,176,L(R("Longer","יותר מכן","לענגער"),li),{fs:18,c:RD,fw:800})+T(b,210,L(R("divorce + kesubah","יוציא ויתן כתובה","גט + כתובה"),li),{fs:16,c:"#14213a"})+T(b,236,"📜",{fs:22});
+ h+=BOX(20,270,480,90,GD,.08)+T(260,300,L(R("R' Yehuda:","ר׳ יהודה:","ר׳ יהודה:"),li),{fs:17,c:GD,fw:800})+T(260,326,L(R("Yisraelis – 1 month keeps · 2 months divorces","בישראל – חודש יקיים, שנים יוציא","ישראלית – 1 חודש בלייבט · 2 – גט"),li),{fs:15,c:"#14213a",fw:700})+T(260,350,L(R("Kohenes – 2 months keeps · 3 months divorces","בכהנת – שנים יקיים, שלשה יוציא","כהנת – 2 חדשים בלייבט · 3 – גט"),li),{fs:15,c:"#14213a",fw:700});
+ return SV(h,378)}
+// 10:1 – two wives, who is paid first
+function twoSVG(li){let h=TTL(R("Two wives – who is paid first?","שתי נשים – מי קודמת?","צוויי ווייבער – ווער באקומט ערשט?"),li);
+ const c=[[R("Both alive when he dies","שתיהן חיות כשמת","ביידע לעבן ווען ער שטארבט"),R("1st wife first, then 2nd","הראשונה קודמת לשניה","די ערשטע פאר די צווייטע"),R("1st wife's heirs before 2nd's","יורשי הראשונה קודמים","די ערשטנ׳ס יורשים קודם"),G],[R("1st died, then he married a 2nd","מתה הראשונה, נשא שניה ומת","די ערשטע איז געשטארבן, ער האט חתונה געהאט נאכאמאל"),R("2nd wife first","השניה קודמת","די צווייטע קודם"),R("and her heirs before the 1st's heirs","ויורשיה קודמים ליורשי הראשונה","און אירע יורשים פאר די ערשטנ׳ס"),BL]];
+ c.forEach((b,i)=>{const y=58+i*140;h+=BOX(20,y,480,124,b[3],.08)+T(260,y+32,L(b[0],li),{fs:L(b[0],li).length>34?15:17,c:b[3],fw:800})+T(260,y+70,"1️⃣ "+L(b[1],li),{fs:17,c:"#14213a",fw:800})+T(260,y+104,"2️⃣ "+L(b[2],li),{fs:16,c:"#14213a"})});
+ h+=T(260,358,L(R("A debt that came first is paid first","החוב הקודם נפרע ראשון","דער חוב וואס איז געווען ערשט – ווערט ערשט באצאלט"),li),{fs:15,c:GR});
+ return SV(h,376)}
+// 12:1 – feeding her daughter 5 years (family tree)
+function dtrSVG(li){let h=TTL(R("He agreed to feed her daughter 5 years","פסקה עמו שיזון את בתה ה׳ שנים","ער האט מסכים געווען צו שפייזן איר טאכטער 5 יאר"),li).replace('font-size="22"','font-size="17"');
+ const node=(x,y,w,t,c,fs=17)=>BOX(x-w/2,y-22,w,44,c,.14)+T(x,y+6,t,{fs,c:"#14213a",fw:800});
+ const ln=(x1,y1,x2,y2,c="#888")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="3"/>`;
+ const M=260,H1=X(100,li),H2=X(420,li);
+ h+=node(M,96,150,L(R("The mother","האם","די מאמע"),li),"#888")+node(M,236,150,L(R("Her daughter","הבת","איר טאכטער"),li),GD);
+ h+=node(H1,96,150,L(R("Husband 1","בעל א׳","מאן 1"),li),BL)+node(H2,96,150,L(R("Husband 2","בעל ב׳","מאן 2"),li),G);
+ h+=ln(M,118,M,214,GD)+ln(H1,118,M+(H1<M?-40:40),214,BL)+ln(H2,118,M+(H2<M?-40:40),214,G);
+ h+=T(H1,166,L(R("5 years 🍞","5 שנים 🍞","5 יאר 🍞"),li),{fs:16,c:BL,fw:800})+T(H2,166,L(R("5 years 🍞","5 שנים 🍞","5 יאר 🍞"),li),{fs:16,c:G,fw:800});
+ h+=BOX(20,280,480,100,"#888",.06)+T(260,310,L(R("Both must keep their promise","שניהם חייבים","ביידע מוזן האלטן זייער ווארט"),li),{fs:17,c:"#14213a",fw:800})+T(260,338,L(R("He brings the food to where her mother lives","מוליך מזונותיה למקום אמה","ער ברענגט דאס עסן וואו די מאמע וואוינט"),li),{fs:15,c:"#14213a"})+T(260,364,L(R("One feeds her · the other pays its value","אחד זנה ואחד נותן דמי מזונות","איינער שפייזט · דער אנדערער גיט געלט"),li),{fs:15,c:G,fw:800});
+ return SV(h,396)}
+// 13:11 – going up to Eretz Yisrael
+function upSVG(li){let h=TTL(R("Going up – yes; leaving – no","הכל מעלין – ואין הכל מוציאין","ארויפגיין – יא; ארויסגיין – ניין"),li);
+ const st=[[R("Chutz laAretz","חוץ לארץ","חוץ לארץ"),"#999"],[R("Eretz Yisrael","ארץ ישראל","ארץ ישראל"),G],[R("Yerushalayim","ירושלים","ירושלים"),GD]];
+ st.forEach((s,i)=>{const x=X(20+i*170,li,140),y=230-i*70;h+=BOX(x,y,140,296-y,s[1],.15)+T(x+70,y+32,L(s[0],li),{fs:17,c:s[1]==="#999"?"#555":s[1],fw:800})});
+ h+=T(260,330,L(R("⬆️ Either one can make the other go up ✓","⬆️ כל אחד יכול לכוף לעלות ✓","⬆️ יעדער קען צווינגען ארויפצוגיין ✓"),li),{fs:17,c:G,fw:800})+T(260,362,L(R("⬇️ No one can force the other to leave ✗","⬇️ אין כופין לצאת ✗","⬇️ מ׳קען נישט צווינגען ארויסצוגיין ✗"),li),{fs:17,c:RD,fw:800})+T(260,394,L(R("Men and women alike","אחד האנשים ואחד הנשים","סיי מענער סיי פרויען"),li),{fs:15,c:GR});
+ return SV(h,410)}
+// 5:8 – what he must give her each week
+function foodSVG(li){let h=TTL(R("Food through a trustee – each week","המשרה את אשתו – לשבוע","שפייזן דורך א שליש – יעדע וואך"),li);
+ const a=[["🌾",R("Wheat – 2 kav","חיטים – 2 קבין","ווייץ – 2 קב"),R("or barley – 4 kav","או שעורים – 4 קבין","אדער גערשטן – 4 קב")],["🫘",R("Legumes – ½ kav","קטנית – חצי קב","קטניות – ½ קב"),""],["🫒",R("Oil – ½ log","שמן – חצי לוג","אויל – ½ לוג"),""],["🍇",R("Dried figs – 1 kav","גרוגרות – קב","טרוקענע פייגן – 1 קב"),R("or a maneh of fig cake","או מנה דבילה","אדער א מנה דבילה")]];
+ a.forEach((b,i)=>{const col=i%2,row=Math.floor(i/2),x=X(20+col*250,li,230),y=58+row*118;h+=BOX(x,y,230,104,G,.07)+T(x+115,y+40,b[0],{fs:32})+T(x+115,y+72,L(b[1],li),{fs:17,c:"#14213a",fw:800})+(b[2]?T(x+115,y+94,L(b[2],li),{fs:14,c:GR}):"")});
+ h+=BOX(20,302,480,94,BL,.06)+T(260,330,L(R("Also: a bed, mattress and mat 🛏️","ונותן לה מטה, מפץ ומחצלת 🛏️","אויך: א בעט, מאטראץ און מאטע 🛏️"),li),{fs:16,c:"#14213a",fw:700})+T(260,356,L(R("Head covering, belt, shoes every Yom Tov","כפה, חגור, מנעלים ממועד למועד","א קאפ־טוך, גארטל, שיך יעדן יום טוב"),li),{fs:16,c:"#14213a",fw:700})+T(260,382,L(R("Clothes worth 50 zuz each year","כלים של 50 זוז משנה לשנה","קליידער פון 50 זוז יעדעס יאר"),li),{fs:16,c:"#14213a",fw:700});
+ return SV(h,412)}
+// 11:1 – a widow fed from the orphans
+function widSVG(li){let h=TTL(R("A widow fed from the orphans' estate","אלמנה ניזונת מנכסי יתומים","אן אלמנה וואס עסט פון די יתומים"),li).replace('font-size="22"','font-size="19"');
+ const a=[["🍞",R("She is fed from the estate","ניזונת מנכסי יתומים","זי ווערט געשפייזט פון דער ירושה"),G],["🧶",R("Her earnings – belong to the orphans","מעשה ידיה – שלהן","איר פארדינסט – געהערט די יתומים"),BL],["⚱️",R("Her burial – by her heirs, not the orphans","קבורתה – על יורשי כתובתה","איר קבורה – אירע יורשים, נישט די יתומים"),GD]];
+ a.forEach((b,i)=>{const y=58+i*84;h+=BOX(20,y,480,72,b[2],.08)+T(X(56,li),y+46,b[0],{fs:28})+T(X(290,li),y+44,L(b[1],li),{fs:L(b[1],li).length>36?15:17,c:"#14213a",fw:800})});
+ h+=T(260,330,L(R("(her heirs get her kesubah – so they bury her)","(יורשיה יורשים את הכתובה – לכן קוברים אותה)","(אירע יורשים באקומען די כתובה – דעריבער באגראבן זיי זי)"),li),{fs:14,c:GR});
+ return SV(h,346)}
 
 const map={"1-1":[R("Wedding days","ימי הנישואין","די חתונה טעג"),weekSVG],"1-2":[R("The kesubah amounts","סכום הכתובה","די כתובה סכום"),amtSVG],
  "2-2":[R("The mouth that forbade","הפה שאסר","דאס מויל וואס האט פארבאטן"),pehSVG],"3-8":[R("Sale or kenas","מכר או קנס","מכר אדער קנס"),ageSVG],
@@ -134,7 +195,7 @@ const map={"1-1":[R("Wedding days","ימי הנישואין","די חתונה ט
  "6-5":[R("The least dowry","נדוניא מינימלית","די קלענסטע נדוניא"),dowSVG],"7-10":[R("Forced to divorce","כופין להוציא","מ׳צווינגט צו געבן א גט"),forceSVG],
  "8-1":[R("When may she sell?","מתי יכולה למכור?","ווען מעג זי פארקויפן?"),sellSVG],"9-7":[R("Only with an oath","רק בשבועה","נאר מיט א שבועה"),oathSVG],
  "10-4":[R("Dividing between three wives","חלוקה בין שלש נשים","טיילן צווישן דריי ווייבער"),threeSVG],"11-5":[R("A mistake in beis din's price","טעות בשום הדיינין","א טעות אינעם בית דין׳ס פרייז"),bdsSVG],"12-4":[R("Father's house or husband's house","בית אביה או בית בעלה","טאטנ׳ס הויז אדער מאנ׳ס הויז"),houseSVG],
- "13-3":[R("Large or small estate","נכסים מרובים או מועטים","גרויסע אדער קליינע ירושה"),estSVG],"13-10":[R("Three lands","שלש ארצות","דריי לענדער"),mapSVG]};
+ "13-3":[R("Large or small estate","נכסים מרובים או מועטים","גרויסע אדער קליינע ירושה"),estSVG],"3-7":[R("How each payment is measured","איך משערים","ווי אזוי מ׳רעכנט"),measSVG],"4-4":[R("Father and husband","האב והבעל","דער טאטע און דער מאן"),fhSVG],"5-8":[R("What he gives her","מה נותן לה","וואס ער גיט איר"),foodSVG],"6-1":[R("Whose is it?","של מי?","וועמענס?"),whoseSVG],"7-1":[R("A vow against benefit","המדיר את אשתו","א נדר אויף הנאה"),vowSVG],"10-1":[R("Two wives – who first?","שתי נשים – מי קודמת","צוויי ווייבער – ווער ערשט"),twoSVG],"11-1":[R("A widow and the orphans","אלמנה ויתומים","אן אלמנה און די יתומים"),widSVG],"12-1":[R("Feeding her daughter – family tree","מזונות הבת – אילן","שפייזן די טאכטער – משפחה בוים"),dtrSVG],"13-11":[R("Going up to Eretz Yisrael","עלייה לארץ ישראל","ארויפגיין קיין ארץ ישראל"),upSVG],"13-10":[R("Three lands","שלש ארצות","דריי לענדער"),mapSVG]};
 (window.PX.kesubos||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig))x[Lg].s.push({fig:{t:a[0],svg:a[1]}})})});
 window.KESPIC=map;
 })();
