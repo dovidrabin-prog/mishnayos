@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.304",t:"2026-12-17T09:13:24Z"}</script>
+<head><script>window.BUILD={v:"3.305",t:"2026-12-17T09:44:34Z"}</script>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1712,7 +1712,7 @@ function renderSide(){
     }
     h+='</div>';
   });
-  const DB=Array.from({length:33},(_,i)=>i+2),BECH_LAST=32;
+  const DB=Array.from({length:33},(_,i)=>i+2),BECH_LAST=33;
   h+='<div class="sm"><div class="mh dbh">📅 Daf Bites · '+({en:"Bavli",he:"בבלי",yi:"בבלי"})[lang]+'</div><details class="sp"><summary>'+({en:"Arachin",he:"מסכת ערכין",yi:"מסכת ערכין"})[lang]+'</summary>'+DB.map(n=>'<a href="daf/arachin-'+n+'.html"><span class="dn">'+(lang==="en"?n:HEB(n))+'</span><span>'+({en:"Daf ",he:"דף ",yi:"דף "})[lang]+(lang==="en"?n:HEB(n))+'</span></a>').join("")+'</details><details class="sp"><summary>'+({en:"Bechoros",he:"מסכת בכורות",yi:"מסכת בכורות"})[lang]+'</summary>'+Array.from({length:BECH_LAST-1},(_,i)=>i+2).map(n=>'<a href="daf/bechoros-'+n+'.html"><span class="dn">'+(lang==="en"?n:HEB(n))+'</span><span>'+({en:"Daf ",he:"דף ",yi:"דף "})[lang]+(lang==="en"?n:HEB(n))+'</span></a>').join("")+'</details></div>';
   $("#sidelist").innerHTML=h;
 }
