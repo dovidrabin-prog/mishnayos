@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.360",t:"2026-12-17T22:18:31Z"}</script>
+<head><script>window.BUILD={v:"3.361",t:"2026-12-17T22:27:56Z"}</script>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3898,6 +3898,21 @@ function fix(root){let L="yi";try{L=lang}catch(e){}if(L==="en"||!root)return;
  for(const n of ns){const v=n.nodeValue.replace(RE,"$1←");if(v!==n.nodeValue)n.nodeValue=v}}
 window.__rtlArrow=fix;
 let t=0;const run=()=>{clearTimeout(t);t=setTimeout(()=>{fix(document.getElementById("main"));fix(document.getElementById("tip"))},60)};
+const go=()=>{run();new MutationObserver(run).observe(document.body,{childList:true,subtree:true})};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
+})();
+
+</script><script>
+// Screen size for the big full-width charts (figure.cnt): show them at a normal reading size like the other charts.
+// Printing is not affected (print keeps its own layout). Wide charts (timelines, wide tables) get a little more room.
+(function(){
+const st=document.createElement("style");st.textContent=
+"@media screen{#main figure.dg.cnt{width:min(440px,100%)!important;max-width:100%!important;margin-inline:auto!important;justify-self:center!important;box-sizing:border-box}"+
+"#main figure.dg.cnt.cw{width:min(640px,100%)!important}"+
+"#main figure.dg.cnt svg{width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;max-height:none!important}}";
+document.head.appendChild(st);
+function mark(){document.querySelectorAll("#main figure.dg.cnt:not([data-cw])").forEach(f=>{const s=f.querySelector("svg");if(!s)return;const vb=s.viewBox&&s.viewBox.baseVal;let r=0;if(vb&&vb.width&&vb.height)r=vb.width/vb.height;else{const b=s.getBoundingClientRect();if(b.height)r=b.width/b.height}f.dataset.cw=r>1.7?"1":"0";if(r>1.7)f.classList.add("cw")})}
+let t=0;const run=()=>{clearTimeout(t);t=setTimeout(mark,80)};
 const go=()=>{run();new MutationObserver(run).observe(document.body,{childList:true,subtree:true})};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
 })();
