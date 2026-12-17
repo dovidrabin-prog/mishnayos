@@ -40,7 +40,7 @@ btn.onclick=function(){b.classList.contains('split')?off():on()};
 if(/[?&]split=1/.test(location.search)||ls('gsplit')==='1')on();else lab();
 function go(id){var e=document.getElementById(id);if(!e)return;document.querySelectorAll('.sg.hl').forEach(function(x){x.classList.remove('hl')});e.classList.add('hl');e.scrollIntoView({block:'center',behavior:'smooth'});history.replaceState(null,'','#'+id)}
 fr.addEventListener('load',function(){var d;try{d=fr.contentDocument;var p=fr.contentWindow.location.pathname}catch(e){return}
- var k=(p.match(/arachin-(\d+)\.html/)||[])[1];if(k&&k!==n){location.href='gemara-'+k+'.html?split=1';return}
+ var k=(p.match(/arachin-(\d+)(?:\.\w+)?\.html/)||[])[1];if(k&&k!==n){location.href='gemara-'+k+'.html?split=1';return}
  if(!d)return;d.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';var mm=h.match(/gemara-(\d+)\.html(#.*)?$/);if(!mm)return;ev.preventDefault();if(mm[1]===n){if(mm[2])go(mm[2].slice(1))}else location.href='gemara-'+mm[1]+'.html?split=1'+(mm[2]||'')},true)});
 var drag=false;bar.addEventListener('pointerdown',function(e){drag=true;bar.setPointerCapture(e.pointerId);fr.style.pointerEvents='none'});
 bar.addEventListener('pointermove',function(e){if(!drag)return;var H=window.innerHeight,h=Math.max(15,Math.min(85,(H-e.clientY)/H*100));b.style.setProperty('--bh',h+'%')});
