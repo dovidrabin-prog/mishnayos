@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.279",t:"2026-12-17T01:12:48Z"}</script>
+<head><script>window.BUILD={v:"3.283",t:"2026-12-17T03:08:20Z"}</script>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1400,10 +1400,12 @@ window.FN=0;
 function bigOn(){if(window.PRBIG!==undefined)return window.PRBIG;let v=null;try{v=localStorage.getItem("mish-bigch")}catch(e){}return v===null?!!window.CHONLY:v==="1"}
 window.bigOn=bigOn;
 function fitDg(){document.body.classList.toggle("bigch",bigOn());requestAnimationFrame(()=>{
- document.querySelectorAll("#main figure.dg svg").forEach(sv=>{if(sv.dataset.fit)return;try{const b=sv.getBBox();if(!b.width)return;const p=10;sv.setAttribute("viewBox",(b.x-p)+" "+(b.y-p)+" "+(b.width+2*p)+" "+(b.height+2*p));sv.dataset.fit=1;sv.dataset.w=b.width+2*p;sv.dataset.h=b.height+2*p}catch(e){}});
+ {const SV=[...document.querySelectorAll("#main figure.dg svg")].filter(sv=>!sv.dataset.fit),BX=SV.map(sv=>{try{return sv.getBBox()}catch(e){return null}});
+ SV.forEach((sv,i)=>{const b=BX[i];if(!b||!b.width)return;const p=10;sv.setAttribute("viewBox",(b.x-p)+" "+(b.y-p)+" "+(b.width+2*p)+" "+(b.height+2*p));sv.dataset.fit=1;sv.dataset.w=b.width+2*p;sv.dataset.h=b.height+2*p})}
  document.querySelectorAll("#main figure.pic svg").forEach(sv=>{if(sv.dataset.tfit)return;const vb=sv.viewBox&&sv.viewBox.baseVal;if(!vb||!vb.width)return;sv.dataset.tfit=1;const X0=vb.x,W=vb.width,T=[...sv.querySelectorAll("text")];
   T.forEach(t=>{try{let b=t.getBBox();if(!b.width)return;if(b.width>W-8){const fs=parseFloat(getComputedStyle(t).fontSize)||12;t.style.fontSize=(fs*(W-8)/b.width).toFixed(2)+"px";b=t.getBBox()}let d=0;if(b.x<X0+3)d=X0+3-b.x;else if(b.x+b.width>X0+W-3)d=X0+W-3-(b.x+b.width);if(d){const x=parseFloat(t.getAttribute("x")||0);t.setAttribute("x",x+d)}}catch(e){}});
-  for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++){try{const a=T[i].getBBox(),c=T[j].getBBox();if(!a.width||!c.width)continue;const ix=Math.min(a.x+a.width,c.x+c.width)-Math.max(a.x,c.x),iy=Math.min(a.y+a.height,c.y+c.height)-Math.max(a.y,c.y);if(ix>1&&iy>a.height*0.4&&a.height>6&&c.height>6&&/[A-Za-z\u05d0-\u05ea]/.test(T[i].textContent+T[j].textContent)){const f=Math.max(0.55,1-2*(ix+6)/(a.width+c.width));[T[i],T[j]].forEach(t=>{const fs=parseFloat(getComputedStyle(t).fontSize)||12;t.style.fontSize=(fs*f).toFixed(2)+"px"})}}catch(e){}}
+  const BB=T.map(t=>{try{const b=t.getBBox();return {x:b.x,y:b.y,width:b.width,height:b.height}}catch(e){return {width:0}}});
+  for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++){try{const a=BB[i],c=BB[j];if(!a.width||!c.width)continue;const ix=Math.min(a.x+a.width,c.x+c.width)-Math.max(a.x,c.x),iy=Math.min(a.y+a.height,c.y+c.height)-Math.max(a.y,c.y);if(ix>1&&iy>a.height*0.4&&a.height>6&&c.height>6&&/[A-Za-z\u05d0-\u05ea]/.test(T[i].textContent+T[j].textContent)){const f=Math.max(0.55,1-2*(ix+6)/(a.width+c.width));[T[i],T[j]].forEach(t=>{const fs=parseFloat(getComputedStyle(t).fontSize)||12;t.style.fontSize=(fs*f).toFixed(2)+"px"});[i,j].forEach(k=>{try{const b=T[k].getBBox();BB[k]={x:b.x,y:b.y,width:b.width,height:b.height}}catch(e){}})}}catch(e){}}
  });
  if(document.body.classList.contains("prmode")){document.querySelectorAll("#main figure.dg svg").forEach(sv=>["width","height","max-height","margin"].forEach(k=>sv.style.removeProperty(k)));return}
  document.querySelectorAll("#main .dgrid,#main .bmcharts,#main .chgrid").forEach(g=>{const F=[...g.querySelectorAll("figure.dg")].filter(f=>f.querySelector("svg[data-w]"));if(!F.length)return;
@@ -1415,6 +1417,9 @@ function fitDg(){document.body.classList.toggle("bigch",bigOn());requestAnimatio
   if(innerWidth>=700&&!big){const rows={};F.forEach(f=>{const k=Math.round(f.offsetTop);(rows[k]=rows[k]||[]).push(f)});Object.values(rows).forEach(r=>{if(r.length<2)return;const hs=r.map(f=>parseFloat(f.querySelector("svg").style.height));const tH=Math.min(...hs);r.forEach((f,i)=>{if(hs[i]<=tH+1)return;const sv=f.querySelector("svg"),w=+sv.dataset.w,h=+sv.dataset.h,H=Math.max(tH,hs[i]*0.85);sv.style.setProperty("height",H+"px","important");sv.style.setProperty("width",(H*w/h)+"px","important")})})}
  })})}
 addEventListener("resize",()=>{clearTimeout(window.__fd);window.__fd=setTimeout(fitDg,200)});
+/* speed: skip layout/paint of cards that are off screen (Chrome/Android/Edge; ignored elsewhere). Charts inside are fitted when the card comes into view. */
+(function(){const st=document.createElement("style");st.textContent="body:not(.prmode) #main article.card{content-visibility:auto;contain-intrinsic-size:auto 2500px}@media print{#main article.card{content-visibility:visible}}";document.head.appendChild(st);
+ let t=0;document.addEventListener("contentvisibilityautostatechange",e=>{if(e.skipped)return;cancelAnimationFrame(t);t=requestAnimationFrame(()=>{if(document.querySelector("#main figure.dg svg:not([data-fit]),#main figure.pic svg:not([data-tfit])"))fitDg()})},true)})();
 window.fitDg=fitDg;window.FNC=[0,0];
 function NL(n,c,m){c=c||window.FNC[0];m=m||window.FNC[1];if(!c)return String(n);const H=x=>HEB(x).replace(/["'״׳]/g,"");return lang==="en"?c+"."+m+"."+n:H(c)+"."+H(m)+"."+n}
 function hebL(n){n=+n;if(!(n>0))return n;if(n===15)return "טו";if(n===16)return "טז";return ["","י","כ","ל","מ","נ","ס","ע","פ","צ"][Math.floor(n/10)%10]+["","א","ב","ג","ד","ה","ו","ז","ח","ט"][n%10]}
