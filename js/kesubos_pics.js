@@ -118,13 +118,22 @@ function mapSVG(li){let h=TTL(R("Three lands for marriage","שלש ארצות ל
  h+=`<path d="M195 180 L195 218" stroke="${RD}" stroke-width="4" marker-end="url(#xk)"/><defs><marker id="xk" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${RD}"/></marker></defs>`+T(225,206,"✗",{fs:24,c:RD,fw:900});
  h+=BOX(20,416,480,70,"#888",.06)+T(260,444,L(R("He can't make her move from one land to another","אין מוציאין מארץ לארץ","מ׳קען זי נישט צווינגען צו אריבערציען פון לאנד צו לאנד"),li),{fs:li?17:16,c:RD,fw:800})+T(260,474,L(R("Within one land – town to town, city to city","באותה ארץ – מעיר לעיר ומכרך לכרך","אין זעלבן לאנד – פון שטעטל צו שטעטל, שטאט צו שטאט"),li),{fs:15,c:G,fw:800});
  return SV(h,500)}
+// 11:5 – beis din sold for too little / too much
+function bdsSVG(li){let h=TTL(R("Beis din sold her field – mistake of a sixth","שום הדיינין – טעו בשתות","בית דין האט פארקויפט – א טעות פון א זעקסטל"),li).replace('font-size="22"','font-size="18"');
+ h+=T(260,80,L(R("Worth 600 zuz","שוה 600 זוז","ווערט 600 זוז"),li),{fs:20,c:"#14213a",fw:800});
+ const bars=[[500,R("sold for 500","נמכר ב־500","פארקויפט פאר 500"),RD],[600,R("worth 600","שוה 600","ווערט 600"),G],[700,R("sold for 700","נמכר ב־700","פארקויפט פאר 700"),RD]];
+ bars.forEach((b,i)=>{const w=b[0]*.68,y=100+i*56,x=X(20,li,w);h+=`<rect x="${x}" y="${y}" width="${w}" height="40" rx="8" fill="${b[2]}" fill-opacity=".8"/>`+T(x+w/2,y+27,L(b[1],li),{fs:18,c:"#fff",fw:800})});
+ const bx=[[R("Tanna Kamma","תנא קמא","תנא קמא"),R("sale is void ✗","מכרן בטל ✗","דער פארקויף איז בטל ✗"),RD],[R("Rabban Shimon ben Gamliel","רשב״ג","רשב״ג"),R("stands – power of beis din ✓","קיים – כח בית דין ✓","גילטיג – כח פון בית דין ✓"),G]];
+ bx.forEach((b,i)=>{const x=X(20+i*250,li,230);h+=BOX(x,280,230,96,b[2])+T(x+115,314,L(b[0],li),{fs:L(b[0],li).length>14?15:19,c:b[2],fw:800})+T(x+115,352,L(b[1],li),{fs:15,c:"#14213a",fw:800})});
+ h+=BOX(20,392,480,60,GD,.08)+T(260,428,L(R("Announced first (igeres bikores) – always stands","עשו אגרת בקורת – תמיד קיים","האבן מכריז געווען (אגרת בקורת) – שטענדיג גילטיג"),li),{fs:16,c:"#14213a",fw:800});
+ return SV(h,468)}
 
 const map={"1-1":[R("Wedding days","ימי הנישואין","די חתונה טעג"),weekSVG],"1-2":[R("The kesubah amounts","סכום הכתובה","די כתובה סכום"),amtSVG],
  "2-2":[R("The mouth that forbade","הפה שאסר","דאס מויל וואס האט פארבאטן"),pehSVG],"3-8":[R("Sale or kenas","מכר או קנס","מכר אדער קנס"),ageSVG],
  "4-10":[R("Kesubas benin dichrin – family tree","כתובת בנין דכרין – אילן","כתובת בנין דכרין – משפחה בוים"),bdSVG],"5-5":[R("Maidservants and her tasks","השפחות והמלאכות","די דינסטן און די ארבעט"),maidSVG],
  "6-5":[R("The least dowry","נדוניא מינימלית","די קלענסטע נדוניא"),dowSVG],"7-10":[R("Forced to divorce","כופין להוציא","מ׳צווינגט צו געבן א גט"),forceSVG],
  "8-1":[R("When may she sell?","מתי יכולה למכור?","ווען מעג זי פארקויפן?"),sellSVG],"9-7":[R("Only with an oath","רק בשבועה","נאר מיט א שבועה"),oathSVG],
- "10-4":[R("Dividing between three wives","חלוקה בין שלש נשים","טיילן צווישן דריי ווייבער"),threeSVG],"12-4":[R("Father's house or husband's house","בית אביה או בית בעלה","טאטנ׳ס הויז אדער מאנ׳ס הויז"),houseSVG],
+ "10-4":[R("Dividing between three wives","חלוקה בין שלש נשים","טיילן צווישן דריי ווייבער"),threeSVG],"11-5":[R("A mistake in beis din's price","טעות בשום הדיינין","א טעות אינעם בית דין׳ס פרייז"),bdsSVG],"12-4":[R("Father's house or husband's house","בית אביה או בית בעלה","טאטנ׳ס הויז אדער מאנ׳ס הויז"),houseSVG],
  "13-3":[R("Large or small estate","נכסים מרובים או מועטים","גרויסע אדער קליינע ירושה"),estSVG],"13-10":[R("Three lands","שלש ארצות","דריי לענדער"),mapSVG]};
 (window.PX.kesubos||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig))x[Lg].s.push({fig:{t:a[0],svg:a[1]}})})});
 window.KESPIC=map;
