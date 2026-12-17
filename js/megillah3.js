@@ -39,12 +39,12 @@ function mgWeek(li){const W=480,H=360;let h="";
  rows.forEach((r,j)=>{const y=42+j*44;
   h+=BOX(X(0)+2,y,cw-4,38,"#eef2fa",NAVY,7)+T(X(0)+cw/2,y+25,DN[r[0]][li],{fs:13.5,c:NAVY,fw:800});
   [r[1],r[2],r[3]].forEach((c,i)=>{const e=c[2];h+=BOX(X(i+1)+2,y,cw-4,38,e?"#fff7e0":"#fff",C[i],7)+T(X(i+1)+cw/2,y+25,DN[c[0]][li]+" "+DT[c[1]][li],{fs:12.5,c:C[i],fw:800});});});
- h+=T(W/2,H-6,L(R("yellow = read earlier (day of gathering / Shabbos)","צהוב = מקדימין","געל = פריער געלייענט"),li),{fs:12,c:"#8a6d00",fw:800});
- return MW(W,H+4,h,480)}
+ h+=T(W/2,H+10,L(R("yellow = read earlier (day of gathering / Shabbos)","צהוב = מקדימין","געל = פריער געלייענט"),li),{fs:12,c:"#8a6d00",fw:800});
+  return MW(W,H+20,h,480)}
 /* 1:3 – earlier / later */
 function mgEarly(li){const W=460,H=200;let h="";
- h+=BOX(10,10,215,180,"#e8f5e9","#2e7d32",12)+BOX(235,10,215,180,"#fdecea","#c62828",12);
- const a=[[117,R("Megillah","מגילה","מגילה"),R("earlier – not later","מקדימין ולא מאחרין","פריער – נישט שפעטער"),"#2e7d32","◀ ◀"],[342,R("Wood offering · Tisha B'Av · Chagigah · Hakhel","עצי כהנים · ט׳ באב · חגיגה · הקהל","האלץ · ט׳ באב · חגיגה · הקהל"),R("later – not earlier","מאחרין ולא מקדימין","שפעטער – נישט פריער"),"#c62828","▶ ▶"]];
+ const gx=li?235:10,rx=li?10:235;h+=BOX(gx,10,215,180,"#e8f5e9","#2e7d32",12)+BOX(rx,10,215,180,"#fdecea","#c62828",12);
+ const a=[[gx+107,R("Megillah","מגילה","מגילה"),R("earlier – not later","מקדימין ולא מאחרין","פריער – נישט שפעטער"),"#2e7d32",li?"▶ ▶":"◀ ◀"],[rx+107,R("Wood offering · Tisha B'Av · Chagigah · Hakhel","עצי כהנים · ט׳ באב · חגיגה · הקהל","האלץ · ט׳ באב · חגיגה · הקהל"),R("later – not earlier","מאחרין ולא מקדימין","שפעטער – נישט פריער"),"#c62828",li?"◀ ◀":"▶ ▶"]];
  a.forEach(x=>{const t=L(x[1],li);const parts=t.split(" · ");parts.forEach((p,k)=>h+=T(x[0],40+k*22,p,{fs:14.5,c:INK,fw:800}));h+=T(x[0],140,x[4],{fs:22,c:x[3]});h+=T(x[0],172,L(x[2],li),{fs:14,c:x[3],fw:800});});
  return MW(W,H,h)}
 /* ein bein pairs: rows=[[A,B,only],...] */
@@ -63,15 +63,14 @@ function mgLadder(li){const W=440,H=330;let h="";
  h+=`<line x1="${ax}" y1="${H-20}" x2="${ax}" y2="40" stroke="#2e7d32" stroke-width="4" marker-end="url(#ar)"/>`;
  h+=`<line x1="${ax2}" y1="40" x2="${ax2}" y2="${H-20}" stroke="#c62828" stroke-width="4" stroke-dasharray="6 5"/>`;
  h+=T(ax,24,"✓",{fs:18,c:"#2e7d32",fw:800})+T(ax2,H-4,"✗",{fs:18,c:"#c62828",fw:800});
- h+=T(W/2,18,L(R("Sell lower → buy higher ✓   ·   sell higher → buy lower ✗","מוכרין נמוך – לוקחין גבוה ✓ · לא להיפך ✗","פארקויפט נידעריג → קויפט העכער ✓ · נישט פארקערט ✗"),li),{fs:12.5,c:INK,fw:800});
+ h+=T(W/2,18,L(R("Sell lower → buy higher ✓   ·   sell higher → buy lower ✗","מוכרין נמוך – לוקחין גבוה ✓ · לא להיפך ✗","פארקויפט נידעריג ← קויפט העכער ✓ · נישט פארקערט ✗"),li),{fs:12.5,c:INK,fw:800});
  return MW(W,H,h)}
 /* 3:4 four parshiyos */
 function mgParshiyos(li){const W=480,H=200;let h="";
  const p=[[R("Shekalim","שקלים","שקלים"),R("Shabbos of / before Rosh Chodesh Adar","שבת ר״ח אדר או שלפניו","שבת ר״ח אדר אדער פריער"),"#1d4e89"],[R("Zachor","זכור","זכור"),R("before Purim","לפני פורים","פאר פורים"),"#c62828"],[R("Parah","פרה","פרה"),R("purity before Pesach","טהרה לפני פסח","טהרה פאר פסח"),"#2e7d32"],[R("HaChodesh","החודש","החודש"),R("Shabbos of / before Rosh Chodesh Nissan","שבת ר״ח ניסן או שלפניו","שבת ר״ח ניסן אדער פריער"),"#6a1b9a"]];
  h+=`<line x1="20" y1="70" x2="460" y2="70" stroke="#c9ced8" stroke-width="4"/>`;
- p.forEach((x,i)=>{const cx=li?W-70-i*113:70+i*113;h+=`<circle cx="${cx}" cy="70" r="30" fill="${x[2]}"/>`+T(cx,66,String(i+1),{fs:13,c:"#fff",fw:800})+T(cx,84,L(x[0],li),{fs:12,c:"#fff",fw:800});
+ p.forEach((x,i)=>{const cx=li?W-70-i*113:70+i*113;h+=`<circle cx="${cx}" cy="70" r="38" fill="${x[2]}"/>`+T(cx,64,String(i+1),{fs:13,c:"#fff",fw:800})+T(cx,84,L(x[0],li),{fs:11.5,c:"#fff",fw:800});
   const parts=L(x[1],li).split(" ");const mid=Math.ceil(parts.length/2);h+=T(cx,124,parts.slice(0,mid).join(" "),{fs:12,c:INK,fw:700})+T(cx,142,parts.slice(mid).join(" "),{fs:12,c:INK,fw:700});});
- h+=T(W/2,24,L(R("The four special parshiyos – in order","ארבע פרשיות – לפי הסדר","די פיר פרשיות – לויט דער סדר"),li),{fs:15,c:NAVY,fw:800});
  h+=T(W/2,186,L(R("5th Shabbos – back to the regular order","בחמישית – חוזרין לכסדרן","פינפטע שבת – צוריק צום סדר"),li),{fs:12.5,c:"#555",fw:800});
  return MW(W,H,h,480)}
 /* 4:1-2 number of olim */
@@ -80,12 +79,11 @@ function mgOlim(li){const W=480,H=270;let h="";
  s.forEach((x,i)=>{const bw=84,x0=li?W-10-(i+1)*bw-i*6:10+i*(bw+6),hh=40+x[0]*22,y=220-hh;
   h+=BOX(x0,y,bw,hh,i===4?"#6a1b9a":NAVY,i===4?"#6a1b9a":NAVY,8)+T(x0+bw/2,y+34,String(x[0]),{fs:26,c:GOLD,fw:800});
   const parts=L(x[1],li).split(" · ");parts.forEach((p,k)=>h+=T(x0+bw/2,236+k*16,p,{fs:11.5,c:INK,fw:800}));});
- h+=T(W/2,20,L(R("How many are called to the Torah","כמה קורין בתורה","וויפיל עולים"),li),{fs:15,c:NAVY,fw:800});
  return MW(W,H,h,480)}
 /* 2:4 dawn */
 function mgDawn(li){const W=460,H=170;let h="";
- h+=`<rect x="10" y="40" width="440" height="70" rx="12" fill="url(#sky)"/>`;
- h=`<defs><linearGradient id="sky" x1="0" x2="1"><stop offset="0" stop-color="#1d2a4a"/><stop offset="0.45" stop-color="#7a6fa8"/><stop offset="1" stop-color="#ffd27a"/></linearGradient></defs>`+h;
+ h+=`<rect x="10" y="40" width="440" height="70" rx="12" fill="url(#sky${li?'R':'L'})"/>`;
+ h=`<defs><linearGradient id="sky${li?'R':'L'}" x1="${li?1:0}" x2="${li?0:1}"><stop offset="0" stop-color="#1d2a4a"/><stop offset="0.45" stop-color="#7a6fa8"/><stop offset="1" stop-color="#ffd27a"/></linearGradient></defs>`+h;
  const a=li?[[340,R("Dawn","עלות השחר","עלות השחר"),"#fff"],[110,R("Sunrise","הנץ החמה","זון-אויפגאנג"),INK]]:[[120,R("Dawn","עלות השחר","עלות השחר"),"#fff"],[350,R("Sunrise","הנץ החמה","זון-אויפגאנג"),INK]];
  a.forEach(x=>{h+=`<line x1="${x[0]}" y1="40" x2="${x[0]}" y2="110" stroke="${GOLD}" stroke-width="3"/>`+T(x[0],80,L(x[1],li),{fs:14,c:x[2],fw:800});});
  h+=T(W/2,24,L(R("Megillah · milah · tevilah · haza'ah","מגילה · מילה · טבילה · הזאה","מגילה · מילה · טבילה · הזאה"),li),{fs:14.5,c:NAVY,fw:800});

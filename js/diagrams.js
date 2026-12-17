@@ -91,7 +91,7 @@ const PN_={basbat:{D:"Mi"},basben:{B:"A"},basishto:{E:"Y"},basbnah:{E:"Y",B:"A"}
 function NAMEOF(id,n){if(/^p([3-9]|1[0-6])_/.test(id))return null;const p=(PN_[id]||{})[n[0]];if(p)return NM_[p];if(n[4]==="widow"||n[4]==="gone"&&/^bat/.test(n[1]))return NM_.Ch;if(/^tz/.test(n[4])||n[1]==="tzara")return NM_.P;return null}
 window.drawDiagram=function(id,li,o){
  const d=DG[id];if(!d)return"";o=o||{};
- const BW=172,BH=74,DX=182,DY=96;let curve=false;
+ const DGC=!!window.__DGC;const BW=DGC?150:172,BH=DGC?86:74,DX=DGC?156:182,DY=DGC?104:96;let curve=false;
  const xs=d.n.map(n=>n[2]),ys=d.n.map(n=>n[3]);
  const minx=Math.min(...xs),miny=Math.min(...ys),maxx=Math.max(...xs),maxy=Math.max(...ys);
  const P={};d.n.forEach(n=>P[n[0]]={x:(n[2]-minx)*DX+BW/2+32,y:(n[3]-miny)*DY+BH/2+32,n});
@@ -132,7 +132,7 @@ window.drawDiagram=function(id,li,o){
    else ed+='<path d="'+path+'" class="ew'+(ty==="wx"?" dash":"")+'"/><path d="'+path+'" class="ew2'+(ty==="wx"?" dash":"")+'"/>';
   }
  });
- const fit=(t,f)=>t.length*f*0.56>BW-10?' textLength="'+(BW-10)+'" lengthAdjust="spacingAndGlyphs"':'';
+ const fit=(t,f)=>(f=DGC?f*1.33:f,t.length*f*0.56>BW-10)?' textLength="'+(BW-10)+'" lengthAdjust="spacingAndGlyphs"':'';
  let nd="";
  d.n.forEach(n=>{
   if(o.hide&&o.hide.has(n[0]))return;
@@ -149,7 +149,7 @@ window.drawDiagram=function(id,li,o){
   const X0=p.x-BW/2+6,X1=p.x+BW/2-6,Y0=p.y-BH/2+5,Y1=p.y+BH/2-5;
   const dx=(n[4]==="met"||n[4]==="gone")?'<path class="dx" d="M'+X0+' '+Y0+' L'+X1+' '+Y1+' M'+X1+' '+Y0+' L'+X0+' '+Y1+'"/>':'';
   nd+='<g class="nd '+n[4]+'"><rect x="'+(p.x-BW/2)+'" y="'+(p.y-BH/2)+'" width="'+BW+'" height="'+BH+'" rx="9"/>'+dx+
-   '<text x="'+p.x+'" y="'+(p.y+(l2?-6:8))+'" class="t1"'+fit(lab[0],21)+'>'+esc(lab[0])+'</text>'+(l2?'<text x="'+p.x+'" y="'+(p.y+21)+'" class="t2"'+fit(l2,15.5)+'>'+esc(l2)+'</text>':'')+'</g>';
+   '<text x="'+p.x+'" y="'+(p.y+(l2?(DGC?-8:-6):(DGC?10:8)))+'" class="t1"'+fit(lab[0],21)+'>'+esc(lab[0])+'</text>'+(l2?'<text x="'+p.x+'" y="'+(p.y+(DGC?27:21))+'" class="t2"'+fit(l2,15.5)+'>'+esc(l2)+'</text>':'')+'</g>';
  });
  const HH=H+(curve?DY*0.5:0),wide=(maxx-minx)>4.2;
  return '<figure class="dg'+(wide?' wide':'')+(o.cls?' '+o.cls:'')+'">'+(o.num?'<span class="xnum">'+o.num+'</span>':'')+'<figcaption>'+esc(o.cap||d.t[li])+'</figcaption><svg viewBox="0 0 '+W+' '+H+'" style="max-width:'+Math.round(W*1.05)+'px;--w:'+W+'px" role="img" aria-label="'+esc(d.t[li])+'">'+ed+nd+'</svg></figure>';
