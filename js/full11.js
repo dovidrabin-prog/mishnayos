@@ -1,0 +1,56 @@
+// Yevamos Perek 11 – step charts (Bartenura-based)
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const X=(i,n,w)=>({e:"X",i,n,w});
+const K=(en,he,yi)=>({e:"K",w:R(en,he,yi)});
+const D=(en,he,yi)=>({e:"D",w:R(en,he,yi)});
+const C=(en,he,yi)=>({e:"C",w:R(en,he,yi)});
+const B=(en,he,yi)=>({e:"B",w:R(en,he,yi)});
+const SQ={
+"11:1":{t:R("Only marriage makes a woman's relatives forbidden","נושאין על האנוסה ועל המפותה","נאר חתונה מאכט אסור די קרובים"),rows:[
+ {a:[X("⚠️",R("forced / seduced","אנס או פיתה","געצוואונגען / איבערגערעדט"),R("a woman","אשה","א פרוי")),K("her mother / daughter / sister","אמה, בתה, אחותה","איר מאמע / טאכטער / שוועסטער")],r:R("✓ Permitted – only “taking” (marriage) forbids relatives","✓ מותר – אין איסור קורבה אלא בנישואין (״תקח״)","✓ מותר – נאר חתונה (״תקח״) מאכט אסור די קרובים"),k:"ok"},
+ {a:[K("his wife","אשתו","זיין ווייב"),X("⚠️",R("with her relative","בקרובת אשתו","מיט איר קרובה"))],r:R("✗ Liable – she is his wife's relative","✗ חייב – קרובת אשתו היא","✗ חייב – זי איז זיין ווייבס קרובה"),k:"none"},
+ {a:[X("👨",R("his father / son","אביו או בנו","זיין טאטע / זון"),R("forced / seduced her","אנס או פיתה","האט זי געצוואונגען")),K("he marries her","נושאה","ער נעמט זי")],r:R("✓ Permitted (she was never their wife) · R' Yehuda: his father's – forbidden","✓ מותר (לא היתה אשתם) · ר׳ יהודה: באנוסת אביו – אסור","✓ מותר (זי איז קיינמאל נישט געווען זייער ווייב) · ר׳ יהודה: פון טאטן – אסור"),k:"ok"}]},
+"11:2":{t:R("A convert – a new person: no father, no yibum","הגיורת שנתגיירו בניה עמה","א גיורת – א נייער מענטש: קיין טאטע, קיין יבום"),rows:[
+ {a:[X("✡️",R("mother converts","הגיורת נתגיירה","די מאמע ווערט א גר"),R("with her sons","ובניה עמה","מיט אירע זין")),D("one son","אחד הבנים","איין זון")],r:R("✗ No chalitza and no yibum – converts have no legal father, and yibum goes by the father","✗ לא חולצין ולא מייבמין – אין אב לגר, ויבום תלוי באב","✗ קיין חליצה און קיין יבום – א גר האט נישט קיין טאטע, און יבום גייט נאכן טאטן"),k:"none"},
+ {a:[X("🍼",R("1st: conceived before, born after","הראשון: הורתו שלא בקדושה ולידתו בקדושה","דער ערשטער: טראגן פאר׳ן גייר, געבוירן נאכדעם")),X("👶",R("2nd: fully after","השני: הורתו ולידתו בקדושה","דער צווייטער: אינגאנצן נאכדעם")),D("one of them","אחד מהם","איינער פון זיי")],r:R("✗ Still no yibum – not brothers from a father","✗ גם כן לא חולצין ולא מייבמין","✗ אויך קיין יבום – נישט קיין ברידער פונעם טאטן"),k:"none"},
+ {a:[X("🔓",R("a maidservant freed","שפחה שנשתחררה","א שפחה באפרייט"),R("with her sons","ובניה עמה","מיט אירע זין")),D("one son","אחד הבנים","איין זון")],r:R("✗ The same – no chalitza, no yibum","✗ וכן בשפחה – לא חולצין ולא מייבמין","✗ דאס זעלבע – קיין חליצה, קיין יבום"),k:"none"}]},
+"11:3":{t:R("Five women's babies got mixed up","חמש נשים שנתערבו ולדותיהן","פינף פרויען׳ס קינדער האבן זיך פארמישט"),note:R("Each woman also has one certain son. The mixed-up ones married and died childless – whose brother is whose?","לכל אחת גם בן ודאי. המעורבים נשאו נשים ומתו בלא בנים – מי אחיו של מי?","יעדע האט אויך איין זיכערן זון. די פארמישטע האבן חתונה געהאט און זענען געשטארבן אן קינדער – וועמענס ברודער איז ווער?"),rows:[
+ {lab:R("1","1","1"),a:[C("4 certain sons","ארבעה מהוודאים","4 זיכערע זין"),B("then the 5th","ואחד מייבם","דערנאך דער 5טער")],r:R("✓ Either way it works: if she's his brother's wife – yibum; if not – her real yavam already did chalitza","✓ ממה נפשך: אם אשת אחיו – יבום; ואם לאו – כבר חלץ לה יבמה","✓ סיי ווי: אויב זיין ברודערס ווייב – יבום; אויב נישט – איר אמת׳ער יבם האט שוין חולץ געווען"),k:"ok"},
+ {lab:R("2","2","2"),a:[C("he + 3 others","הוא ושלשה","ער + 3 אנדערע"),B("another","ואחד מייבם","אן אנדערער")],r:R("And so for each widow: four chalitzos, then one yibum","וכן לכל אחת: ארבע חליצות ויבום אחד","אזוי פאר יעדע אלמנה: פיר חליצות, דערנאך איין יבום"),k:"ok"}]},
+"11:4":{t:R("Her son got mixed up with her grandson","נתערב בנה בבן כלתה","איר זון האט זיך פארמישט מיט איר אייניקל"),rows:[
+ {lab:R("1","1","1"),a:[D("the mixed-up one","המעורב","דער פארמישטער"),C("the daughter-in-law's certain sons","בני הכלה","די שנור׳ס זיכערע זין")],r:R("Chalitza – not yibum (she may be their uncle's wife)","חולצין ולא מייבמין (שמא אשת אחי אביהן)","חליצה – נישט יבום (אפשר איז זי זייער פעטערס ווייב)"),k:"need"},
+ {lab:R("1","1","1"),a:[D("the mixed-up one","המעורב","דער פארמישטער"),B("the older woman's sons","בני הזקנה","די עלטערע׳ס זין")],r:R("✓ Chalitza or yibum – brother's wife or nephew's wife: either is permitted to them","✓ או חולצין או מייבמין – אשת אחיו או אשת בן אחיו","✓ חליצה אדער יבום – ברודערס ווייב אדער פלימעניקס ווייב: ביידע מותר"),k:"ok"},
+ {lab:R("2","2","2"),a:[D("the certain sons","נפסלו הודאים","די זיכערע זענען אוועק"),X("👥",R("the mixed-up ones","המעורבין","די פארמישטע"),R("for the older woman's sons' wives","לנשי בני הזקנה","פאר די עלטערע׳ס זינס ווייבער"))],r:R("Chalitza – not yibum","חולצין ולא מייבמין","חליצה – נישט יבום"),k:"need"},
+ {lab:R("2","2","2"),a:[X("👥",R("the mixed-up ones","המעורבין","די פארמישטע"),R("for the daughter-in-law's sons' wives","לנשי בני הכלה","פאר די שנור׳ס זינס ווייבער")),C("one","אחד חולץ","איינער"),B("the other","ואחד מייבם","דער אנדערער")],r:R("✓ One does chalitza, then the other yibum","✓ אחד חולץ ואחד מייבם","✓ איינער חליצה, דערנאך דער אנדערער יבום"),k:"ok"}]},
+"11:5":{t:R("A kohenes's son mixed with her maidservant's son","כהנת שנתערב ולדה בולד שפחתה","א כהנת׳ס זון פארמישט מיט איר שפחה׳ס זון"),rows:[
+ {a:[X("👶",R("two boys – kohen or slave?","כהן או עבד?","כהן אדער עבד?"))],r:R("✓ Both eat teruma (a kohen and a kohen's slave both may)","✓ הרי אלו אוכלין בתרומה","✓ ביידע עסן תרומה (א כהן און א כהנ׳ס עבד)"),k:"ok"},
+ {a:[X("🌾",R("at the threshing floor","בבית הגרנות","ביים דרעשן"))],r:R("A share only when both come together","חולקין חלק אחד – כשבאים שניהם יחד","א חלק נאר ווען ביידע קומען צוזאמען"),k:"need"},
+ {a:[X("⚰️",R("tumas mes","טומאת מת","טומאת מת"))],r:R("✗ May not become tamei – either may be a kohen","✗ אין מיטמאין למתים","✗ טארן זיך נישט מטמא זיין"),k:"none"},
+ {a:[X("💍",R("marriage","נשואין","חתונה"))],r:R("✗ May marry no one (a kosher woman can't marry a slave; a pasul one can't marry a kohen)","✗ אין נושאין נשים – לא כשרות ולא פסולות","✗ טארן קיינעם נישט חתונה האבן"),k:"none"},
+ {a:[X("🧑",R("grew up","הגדילו","געוואקסן")),X("🔓",R("freed each other","שחררו זה את זה","באפרייט איינער דעם אנדערן"))],r:R("May marry a woman fit for a kohen · still no tumas mes · no lashes if they did (each says “I'm not the kohen”)","נושאין נשים הראויות לכהונה · לא מיטמאין, ואם נטמאו – אין סופגין ארבעים","מעגן חתונה האבן מיט א פרוי וואס פאסט פאר א כהן · נאך אלץ נישט מטמא · קיין מלקות"),k:"need"},
+ {a:[X("🌾",R("teruma after they're free","תרומה אחרי השחרור","תרומה נאכן באפרייען"))],r:R("✗ Don't eat it – but if they ate, they don't pay (each says “I'm the kohen”)","✗ אינן אוכלין, ואם אכלו – אינן משלמין","✗ עסן נישט – אבער אויב יא, באצאלן זיי נישט"),k:"none"},
+ {a:[X("🐄",R("korbanos, gifts, bechor","קדשים, מתנות, בכור","קרבנות, מתנות, בכור"))],r:R("No share in kodashim · exempt from foreleg, cheeks and stomach · their bechor grazes till blemished","אין חולקין בקדשים · פטורין מן הזרוע והלחיים והקבה · בכורם ירעה עד שיסתאב","קיין חלק אין קדשים · פטור פון זרוע, לחיים און קבה · זייער בכור פאשעט ביז א מום"),k:"need"}],note:R("They have the stringencies of both kohanim and Yisraelim","נותנין עליו חומרי כהנים וחומרי ישראלים","מ׳גיט אויף זיי די חומרות פון כהנים און פון ישראלים")},
+"11:6":{t:R("Whose son is he – the 1st husband's or the 2nd's?","בן תשעה לראשון או בן שבעה לאחרון?","וועמענס זון – פונעם ערשטן אדער צווייטן?"),note:R("She didn't wait three months, remarried and gave birth – a doubt who is the father","שלא שהתה אחר בעלה שלשה חדשים ונישאת וילדה – ספק","זי האט נישט געווארט דריי חדשים, חתונה געהאט און געבוירן – א ספק ווער איז דער טאטע"),rows:[
+ {lab:R("1","1","1"),a:[D("the doubtful son","הספק","דער ספק־זון"),X("👨‍👦",R("sons of the 1st and of the 2nd (same mother)","בני ראשון ובני שני","זין פונעם ערשטן און צווייטן"))],r:R("Chalitza – not yibum (he may be only a maternal brother – his wife is under kares)","חולצין ולא מייבמין (שמא אחיהם מן האם – אשת אחיו מאמו בכרת)","חליצה – נישט יבום (אפשר נאר א ברודער פון דער מאמע – כרת)"),k:"need"},
+ {lab:R("1","1","1"),a:[D("one of them","אחד מהם","איינער פון זיי"),X("❓",R("the doubtful son","הספק","דער ספק־זון"))],r:R("Chalitza – not yibum","חולץ ולא מייבם","חליצה – נישט יבום"),k:"need"},
+ {lab:R("2","2","2"),a:[D("the doubtful son","הספק","דער ספק־זון"),X("👨‍👦",R("brothers from a different mother","אחים שלא מן האם","ברידער פון אן אנדער מאמע"))],r:R("✓ One does chalitza, then one yibum","✓ אחד חולץ ואחד מייבם","✓ איינער חליצה, דערנאך איינער יבום"),k:"ok"},
+ {lab:R("2","2","2"),a:[D("one of them","אחד מהם","איינער פון זיי"),X("❓",R("the doubtful son","הספק","דער ספק־זון"))],r:R("✓ Chalitza or yibum – his brother's wife, or a stranger","✓ חולץ או מייבם – אשת אחיו או נכרית","✓ חליצה אדער יבום – ברודערס ווייב, אדער א פרעמדע"),k:"ok"}]},
+"11:7":{t:R("One husband a Yisrael, one a kohen","היה אחד ישראל ואחד כהן","איינער א ישראל, איינער א כהן"),rows:[
+ {a:[X("❓",R("son of a kohen or a Yisrael?","ספק כהן ספק ישראל","א כהן אדער א ישראל?"))],r:R("Marries only a woman fit for a kohen · no tumas mes (no lashes) · no teruma (no payment) · sells his own teruma","נושא אשה הראויה לכהונה · לא מיטמא (ואינו סופג) · לא אוכל בתרומה (ואינו משלם) · מוכר תרומתו","נעמט נאר א פרוי פאר א כהן · נישט מטמא (קיין מלקות) · קיין תרומה (באצאלט נישט) · פארקויפט זיין תרומה"),k:"need"},
+ {a:[X("❓",R("both husbands kohanim","שניהם כהנים","ביידע כהנים"))],r:R("He is an onen for both, and they for him · but no tumas mes for each other","הוא אונן עליהם והם אוננים עליו · הוא אינו מיטמא להם והם אינם מיטמאין לו","ער איז אן אונן אויף ביידע, און זיי אויף אים · אבער נישט מטמא"),k:"need"},
+ {a:[X("📜",R("inheritance","ירושה","ירושה"))],r:R("He doesn't inherit them – but they inherit him (splitting it)","הוא אינו יורש אותם – אבל הם יורשים אותו","ער ירש׳נט זיי נישט – אבער זיי ירש׳נען אים (טיילן)"),k:"need"},
+ {a:[X("✋",R("strikes or curses either","מכה ומקלל","שלאגט אדער שילט"))],r:R("Exempt – each may not be his father","פטור על מכתו ועל קללתו","פטור – יעדער איז אפשר נישט זיין טאטע"),k:"none"},
+ {a:[X("🏛️",R("mishmar","משמר","משמר"))],r:R("Serves in either's mishmar, no share · if both in one mishmar – one share","עולה למשמר זה ולמשמר זה ואינו חולק · היו שניהם במשמר אחד – נוטל חלק אחד","דינט אין ביידע משמרות אן א חלק · ביידע אין איין משמר – איין חלק"),k:"need"}]}
+};
+const tt={
+"11:1":R("Forced or seduced – may he marry her relatives?","נושאין על האנוסה ועל המפותה","מעג ער חתונה האבן מיט אירע קרובים?"),
+"11:2":R("A convert and her sons","הגיורת שנתגיירו בניה עמה","א גיורת מיט אירע זין"),
+"11:3":R("Five babies mixed up","חמש נשים שנתערבו ולדותיהן","פינף קינדער פארמישט"),
+"11:4":R("Son and grandson mixed up","נתערב בנה בבן כלתה","זון און אייניקל פארמישט"),
+"11:5":R("A kohen mixed with a slave","כהנת שנתערב ולדה בולד שפחתה","א כהן פארמישט מיט אן עבד"),
+"11:6":R("A doubtful father","ספק בן תשעה לראשון ספק בן שבעה לאחרון","א ספק ווער איז דער טאטע"),
+"11:7":R("Half kohen, half Yisrael","ספק כהן ספק ישראל","האלב כהן, האלב ישראל")};
+const L=["en","he","yi"];
+window.F=(window.F||[]).concat(Object.keys(SQ).map(k=>{const [c,m]=k.split(":").map(Number),o={c,m};L.forEach((l,i)=>{o[l]={t:tt[k][i],s:[{seq:SQ[k]}]}});return o}));
+})();
