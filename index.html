@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.310",t:"2026-12-17T10:49:42Z"}</script>
+<head><script>window.BUILD={v:"3.311",t:"2026-12-17T11:03:29Z"}</script>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3937,12 +3937,12 @@ function dlg(){let d=document.getElementById("fbDlg");if(d)return d;d=document.c
  d.addEventListener("click",e=>{if(e.target===d)close()});return d}
 function close(){stopAll();const d=document.getElementById("fbDlg");if(d)d.classList.remove("on")}
 function curCard(){const cs=document.querySelectorAll("#main article.card");for(const a of cs){const r=a.getBoundingClientRect();if(r.bottom>90&&r.top<innerHeight)return a}return null}
-function hasDir(){try{return typeof MNM!=="undefined"&&window.PX&&typeof mas!=="undefined"}catch(e){return false}}
+function hasDir(){try{return typeof MNM!=="undefined"&&window.TXT&&typeof mas!=="undefined"}catch(e){return false}}
 let D=null;
-function dirHTML(){const L=lg(),li=L==="en"?0:L==="he"?1:2;const ks=Object.keys(window.PX).filter(k=>(window.PX[k]||[]).length);
+function dirHTML(){const L=lg(),li=L==="en"?0:L==="he"?1:2;const T0=window.TXT||{},O=(typeof ORDER!=="undefined"?ORDER:[]).filter(k=>T0[k]),ks=O.concat(Object.keys(T0).filter(k=>!O.includes(k)));
  const nm=k=>{try{return (MNM[k]&&MNM[k][li])||k}catch(e){return k}};
  return '<div id="fbDir"><select id="fbMas"><option value="">'+t("gen")+'</option>'+ks.map(k=>'<option value="'+k+'"'+(k===D.mas?" selected":"")+'>'+nm(k)+'</option>').join("")+'</select><select id="fbPk"></select><select id="fbMi"></select></div>'}
-function fillDir(b){const ms=b.querySelector("#fbMas"),pk=b.querySelector("#fbPk"),mi=b.querySelector("#fbMi");const k=ms.value,a=(window.PX[k]||[]);
+function fillDir(b){const ms=b.querySelector("#fbMas"),pk=b.querySelector("#fbPk"),mi=b.querySelector("#fbMi");const k=ms.value,TK=(window.TXT||{})[k]||{},a=[];Object.keys(TK).forEach(c=>(TK[c]||[]).forEach((x,i)=>a.push({c:+c,m:i+1})));
  const ps=[...new Set(a.map(x=>x.c))].sort((x,y)=>x-y);pk.style.display=mi.style.display=k?"":"none";
  if(!ps.includes(+D.c))D.c=ps[0]||1;pk.innerHTML=ps.map(c=>'<option value="'+c+'"'+(c==D.c?" selected":"")+'>'+t("pk")+' '+c+'</option>').join("");
  const mm=a.filter(x=>x.c==D.c).map(x=>x.m).sort((x,y)=>x-y);mi.innerHTML='<option value="0">'+t("wp")+'</option>'+mm.map(m=>'<option value="'+m+'"'+(m==D.m?" selected":"")+'>'+t("mi")+' '+m+'</option>').join("")}
