@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.273",t:"2026-12-17T00:09:43Z"}</script>
+<head><script>window.BUILD={v:"3.274",t:"2026-12-17T00:14:43Z"}</script>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -6756,27 +6756,29 @@ const tx=o=>o[LG()]||o.en;
 const APPURL=location.origin+location.pathname.replace(/[^/]*$/,"");
 const S=[
  {t:{en:"👋 Welcome!",he:"👋 ברוכים הבאים!",yi:"👋 ברוך הבא!"},
-  d:{en:"A quick tour – 30 seconds – so you know what everything is.",he:"סיור קצר – חצי דקה – כדי שתדעו מה כל דבר.",yi:"א קורצע רונדע – א האלבע מינוט – כדי איר זאלט וויסן וואס יעדע זאך איז."}},
- {s:"#tmas",top:1,t:{en:"Choose a masechta",he:"בחירת מסכת",yi:"קלייבט א מסכתא"},
-  d:{en:"Tap the name on top to switch to another masechta.",he:"לחצו על השם למעלה כדי לעבור למסכת אחרת.",yi:"דריקט אויפ׳ן נאמען אויבן צו גיין צו אן אנדער מסכתא."}},
- {s:"#tlnav",t:{en:"Jump to a perek / mishna",he:"קפיצה לפרק / משנה",yi:"שפרינגט צו א פרק / משנה"},
-  d:{en:"Pick a perek and a mishna – you jump right there. No need to scroll.",he:"בחרו פרק ומשנה – ותגיעו ישר לשם, בלי לגלול.",yi:"קלייבט א פרק און א משנה – און איר שפרינגט גלייך אהין, אן סקראלן."}},
+  d:{en:"A quick tour – one minute – so you know where everything is.",he:"סיור קצר – דקה אחת – כדי שתדעו איפה כל דבר.",yi:"א קורצע רונדע – איין מינוט – כדי איר זאלט וויסן וואו יעדע זאך איז."}},
+ {s:"[data-lang]",t:{en:"🌐 Language",he:"🌐 שפה",yi:"🌐 שפראך"},
+  d:{en:"Choose אידיש, עברית or English. Everything switches – the explanation, flowcharts and quizzes. (On a phone: under ⚙️.)",he:"בחרו אידיש, עברית או English. הכול מתחלף – ההסבר, התרשימים והבחנים. (בטלפון: תחת ⚙️.)",yi:"קלייבט אידיש, עברית אדער English. אלעס טוישט זיך – דער הסבר, די טשארטס און די פארהערן. (אויפ׳ן טעלעפאן: אונטער ⚙️.)"}},
+ {s:"#tmas",top:1,t:{en:"📚 Choose a masechta",he:"📚 בחירת מסכת",yi:"📚 קלייבט א מסכתא"},
+  d:{en:"Tap the masechta name on top to switch. The full list of all masechtos is also under ⚙️.",he:"לחצו על שם המסכת למעלה כדי להחליף. רשימת כל המסכתות נמצאת גם תחת ⚙️.",yi:"דריקט אויפ׳ן נאמען פון דער מסכתא אויבן צו טוישן. די ליסטע פון אלע מסכתות איז אויך אונטער ⚙️."}},
+ {s:"#tlnav",t:{en:"🔢 Go to a perek / mishna",he:"🔢 מעבר לפרק / משנה",yi:"🔢 גייט צו א פרק / משנה"},
+  d:{en:"Pick a perek, then a mishna – you jump right there. The ‹ › arrows go to the next or previous mishna.",he:"בחרו פרק ואחר כך משנה – ותגיעו ישר לשם. החצים ‹ › עוברים למשנה הבאה או הקודמת.",yi:"קלייבט א פרק און דערנאך א משנה – און איר שפרינגט גלייך אהין. די פיילן ‹ › גייען צו דער קומענדיגער אדער פריערדיגער משנה."}},
  {s:"#vbtn",t:{en:"👁 What to show",he:"👁 מה להציג",yi:"👁 וואס צו ווייזן"},
-  d:{en:"Tick what you want to see: biur, flow, pictures, summary. Also here: my daily learning, a daily reminder, Daf Bites, and sharing the app.",he:"סמנו מה לראות: ביאור, זרימה, תמונות, סיכום. כאן גם: הלימוד היומי, תזכורת יומית, Daf Bites ושיתוף האפליקציה.",yi:"צייכנט אן וואס איר ווילט זען: ביאור, פלאו, בילדער, סיכום. אויך דא: מיין טעגליכער לימוד, א דערמאנונג יעדן טאג, Daf Bites, און שיקן די אפּ."}},
- {s:"#setBtn",t:{en:"⚙️ Settings & list",he:"⚙️ הגדרות ורשימה",yi:"⚙️ איינשטעלונגען און ליסטע"},
-  d:{en:"Language, the list of all masechtos, Daf Bites and more.",he:"שפה, רשימת כל המסכתות, Daf Bites ועוד.",yi:"שפראך, די ליסטע פון אלע מסכתות, Daf Bites און נאך."}},
- {s:".vpre",t:{en:"Quick views",he:"תצוגות מהירות",yi:"שנעלע אויסוואלן"},
-  d:{en:"📖 Everything · ⚡ Review (short summary) · 🖼️ Pictures only · 📜 the daf layout.",he:"📖 הכל · ⚡ חזרה (סיכום קצר) · 🖼️ רק תמונות · 📜 צורת הדף.",yi:"📖 אלעס · ⚡ חזרה (א קורצער סיכום) · 🖼️ נאר בילדער · 📜 צורת הדף."}},
- {s:".card .ctitle",t:{en:"Each mishna",he:"כל משנה",yi:"יעדע משנה"},
-  d:{en:"The mishna words in bold, and the explanation right after. Tap a picture to make it bigger.",he:"מילות המשנה בהדגשה, וההסבר מיד אחריהן. לחצו על תמונה כדי להגדיל.",yi:"די ווערטער פון דער משנה דיק, און דער הסבר גלייך דערנאך. דריקט אויף א בילד עס צו פארגרעסערן."}},
+  d:{en:"Tick what you want: the mishna, Biur Meshulav, flowchart, pictures, summary. Here too: my daily learning, a daily reminder, Daf Bites, and this tour.",he:"סמנו מה תרצו: המשנה, ביאור משולב, תרשים זרימה, תמונות, סיכום. כאן גם: הלימוד היומי, תזכורת יומית, Daf Bites והסיור הזה.",yi:"צייכנט אן וואס איר ווילט: די משנה, ביאור משולב, טשארט, בילדער, סיכום. דא אויך: מיין טעגליכער לימוד, א דערמאנונג, Daf Bites, און די רונדע."}},
+ {s:".vpre",t:{en:"⚡ Quick views",he:"⚡ תצוגות מהירות",yi:"⚡ שנעלע אויסוואלן"},
+  d:{en:"📖 Everything · ⚡ Review (short summary) · 🖼️ Pictures only · 📜 Tzuras HaDaf – the mishna with Bartenura, like a real page. In Hebrew and Yiddish you can add the Biur Meshulav and Piskei Halachos there with a tick.",he:"📖 הכול · ⚡ חזרה (סיכום קצר) · 🖼️ רק תמונות · 📜 צורת הדף – המשנה עם ברטנורא, כמו דף אמיתי. שם אפשר להוסיף בסימון ✓ את הביאור המשולב ופסקי ההלכות.",yi:"📖 אלעס · ⚡ חזרה (קורצער סיכום) · 🖼️ נאר בילדער · 📜 צורת הדף – די משנה מיט ברטנורא, ווי א ריכטיגער בלאט. דארט קען מען צולייגן מיט א ✓ דעם ביאור משולב און פסקי הלכות."}},
+ {s:".card .ctitle",t:{en:"📖 Each mishna",he:"📖 כל משנה",yi:"📖 יעדע משנה"},
+  d:{en:"The mishna words in bold with the explanation right after. At the bottom, a gold ✓ box shows the halacha. Tap a picture to enlarge it.",he:"מילות המשנה בהדגשה וההסבר מיד אחריהן. למטה, בתיבה זהובה ✓ – ההלכה. לחצו על תמונה כדי להגדיל.",yi:"די ווערטער פון דער משנה דיק, און דער הסבר גלייך דערנאך. אונטן, אין א גאלדענער ✓ קעסטל – די הלכה. דריקט אויף א בילד צו פארגרעסערן."}},
  {s:".card .speak",t:{en:"🔊 Listen",he:"🔊 האזנה",yi:"🔊 הערן"},
   d:{en:"Hear the mishna read aloud. A bar opens below: pause, skip 10 seconds, speed.",he:"שמעו את המשנה בקול. נפתח סרגל למטה: עצירה, דילוג 10 שניות, מהירות.",yi:"הערט די משנה פארלייענט. אונטן עפנט זיך א באר: אפשטעלן, שפרינגען 10 סעקונדעס, גיכקייט."}},
  {s:".card .kbar",t:{en:"✓ Done & 🧠 quiz",he:"✓ סיימתי ו🧠 בוחן",yi:"✓ געלערנט און 🧠 פארהער"},
-  d:{en:"Check it off when you learned it, and test yourself with a short quiz.",he:"סמנו כשלמדתם, ובחנו את עצמכם בבוחן קצר.",yi:"צייכנט אן ווען איר האט געלערנט, און פרובירט זיך מיט א קורצן פארהער."}},
+  d:{en:"Check it off when you learned it, and test yourself with a short quiz. Your progress shows in the list.",he:"סמנו כשלמדתם, ובחנו את עצמכם בבוחן קצר. ההתקדמות מופיעה ברשימה.",yi:"צייכנט אן ווען איר האט געלערנט, און פרובירט זיך מיט א קורצן פארהער. דער פראגרעס ווייזט זיך אין דער ליסטע."}},
  {s:"#printBtn",top:1,t:{en:"🖨️ Print / PDF",he:"🖨️ הדפסה / PDF",yi:"🖨️ דרוקן / PDF"},
-  d:{en:"Print the masechta or save it as a PDF.",he:"הדפיסו את המסכת או שמרו כ-PDF.",yi:"דרוקט די מסכתא אדער היט עס אפ ווי א PDF."}},
+  d:{en:"Choose the whole masechta or some perakim, with or without pictures, big letters, a cover. Or take a ready booklet: 📕 folded booklet or 📄 page by page.",he:"בחרו את כל המסכת או חלק מהפרקים, עם תמונות או בלי, אותיות גדולות, שער. או קחו חוברת מוכנה: 📕 חוברת לקיפול או 📄 דף אחרי דף.",yi:"קלייבט די גאנצע מסכתא אדער געוויסע פרקים, מיט אדער אן בילדער, גרויסע אותיות, א שער. אדער נעמט א גרייטע ביכל: 📕 צום אייננבייגן אדער 📄 בלאט נאך בלאט."}},
+ {t:{en:"📅 Daf Bites",he:"📅 Daf Bites",yi:"📅 Daf Bites"},
+  d:{en:"Under 👁: today's daf in pictures and charts. Each 📖 button opens the exact place in the Gemara with Rashi, right inside the app.",he:"תחת 👁: הדף היומי בתמונות ובתרשימים. כל כפתור 📖 פותח את המקום המדויק בגמרא עם רש״י, בתוך האפליקציה.",yi:"אונטער 👁: דער דף היומי אין בילדער און טשארטס. יעדער 📖 קנעפל עפנט דעם פונקטליכן ארט אין דער גמרא מיט רש״י, גלייך אין דער אפּ."}},
  {share:1,t:{en:"📲 Keep it as an app",he:"📲 שמרו כאפליקציה",yi:"📲 האלט עס ווי אן אפּ"},
-  d:{en:"Put it on your home screen like an app, or send it to a friend. You can always find this tour and this again under 👁.",he:"שימו על מסך הבית כמו אפליקציה, או שלחו לחבר. את הסיור הזה תמיד אפשר למצוא שוב תחת 👁.",yi:"לייגט עס אויפ׳ן היים-עקראן ווי אן אפּ, אדער שיקט עס פאר א חבר. די רונדע געפינט איר אלעמאל ווידער אונטער 👁."}}
+  d:{en:"Put it on your home screen like an app, or send it to a friend. You can always find this tour again under 👁.",he:"שימו על מסך הבית כמו אפליקציה, או שלחו לחבר. את הסיור הזה תמיד אפשר למצוא שוב תחת 👁.",yi:"לייגט עס אויפ׳ן היים-עקראן ווי אן אפּ, אדער שיקט עס פאר א חבר. די רונדע געפינט איר אלעמאל ווידער אונטער 👁."}}
 ];
 const B={next:{en:"Next ›",he:"הבא ›",yi:"ווייטער ›"},prev:{en:"‹ Back",he:"‹ חזרה",yi:"‹ צוריק"},skip:{en:"Skip",he:"דלג",yi:"איבערשפרינגען"},done:{en:"Done ✓",he:"סיום ✓",yi:"פארטיק ✓"}};
 let i=0,box,hole;
