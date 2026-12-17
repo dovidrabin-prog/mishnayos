@@ -39,8 +39,8 @@ function mgWeek(li){const W=480,H=360;let h="";
  rows.forEach((r,j)=>{const y=42+j*44;
   h+=BOX(X(0)+2,y,cw-4,38,"#eef2fa",NAVY,7)+T(X(0)+cw/2,y+25,DN[r[0]][li],{fs:13.5,c:NAVY,fw:800});
   [r[1],r[2],r[3]].forEach((c,i)=>{const e=c[2];h+=BOX(X(i+1)+2,y,cw-4,38,e?"#fff7e0":"#fff",C[i],7)+T(X(i+1)+cw/2,y+25,DN[c[0]][li]+" "+DT[c[1]][li],{fs:12.5,c:C[i],fw:800});});});
- h+=T(W/2,H-6,L(R("yellow = read earlier (day of gathering / Shabbos)","צהוב = מקדימין","געל = פריער געלייענט"),li),{fs:12,c:"#8a6d00",fw:800});
- return MW(W,H+4,h,480)}
+ h+=T(W/2,H+10,L(R("yellow = read earlier (day of gathering / Shabbos)","צהוב = מקדימין","געל = פריער געלייענט"),li),{fs:12,c:"#8a6d00",fw:800});
+  return MW(W,H+20,h,480)}
 /* 1:3 – earlier / later */
 function mgEarly(li){const W=460,H=200;let h="";
  h+=BOX(10,10,215,180,"#e8f5e9","#2e7d32",12)+BOX(235,10,215,180,"#fdecea","#c62828",12);
