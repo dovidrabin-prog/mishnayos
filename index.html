@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.315",t:"2026-12-17T11:32:24Z"}</script>
+<head><script>window.BUILD={v:"3.316",t:"2026-12-17T11:38:00Z"}</script>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1712,7 +1712,7 @@ function renderSide(){
     }
     h+='</div>';
   });
-  const DB=Array.from({length:33},(_,i)=>i+2),BECH_LAST=37,TEM_LAST=2;
+  const DB=Array.from({length:33},(_,i)=>i+2),BECH_LAST=37,TEM_LAST=3;
   h+='<div class="sm"><div class="mh dbh">📅 Daf Bites · '+({en:"Bavli",he:"בבלי",yi:"בבלי"})[lang]+'</div><details class="sp"><summary>'+({en:"Arachin",he:"מסכת ערכין",yi:"מסכת ערכין"})[lang]+'</summary>'+DB.map(n=>'<a href="daf/arachin-'+n+'.html"><span class="dn">'+(lang==="en"?n:HEB(n))+'</span><span>'+({en:"Daf ",he:"דף ",yi:"דף "})[lang]+(lang==="en"?n:HEB(n))+'</span></a>').join("")+'</details>'+(TEM_LAST>=2?'<details class="sp"><summary>'+({en:"Temurah",he:"מסכת תמורה",yi:"מסכת תמורה"})[lang]+'</summary>'+Array.from({length:TEM_LAST-1},(_,i)=>i+2).map(n=>'<a href="daf/temurah-'+n+'.html"><span class="dn">'+(lang==="en"?n:HEB(n))+'</span><span>'+({en:"Daf ",he:"דף ",yi:"דף "})[lang]+(lang==="en"?n:HEB(n))+'</span></a>').join("")+'</details>':'')+'<details class="sp"><summary>'+({en:"Bechoros",he:"מסכת בכורות",yi:"מסכת בכורות"})[lang]+'</summary>'+Array.from({length:BECH_LAST-1},(_,i)=>i+2).map(n=>'<a href="daf/bechoros-'+n+'.html"><span class="dn">'+(lang==="en"?n:HEB(n))+'</span><span>'+({en:"Daf ",he:"דף ",yi:"דף "})[lang]+(lang==="en"?n:HEB(n))+'</span></a>').join("")+'</details></div>';
   $("#sidelist").innerHTML=h;
 }
