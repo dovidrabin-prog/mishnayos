@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.285",t:"2026-12-17T03:35:39Z"}</script>
+<head><script>window.BUILD={v:"3.287",t:"2026-12-17T03:45:22Z"}</script>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3889,22 +3889,24 @@ const T={
  kind:{yi:"וואס פאר א זאך?",he:"מה סוג הפנייה?",en:"What kind?"},
  kinds:{bug:{yi:"🐞 עפעס ארבעט נישט",he:"🐞 משהו לא עובד",en:"🐞 Something is broken"},content:{yi:"📖 א טעות אין תוכן",he:"📖 טעות בתוכן",en:"📖 Mistake in the content"},idea:{yi:"💡 א פארשלאג",he:"💡 הצעה",en:"💡 Idea / suggestion"},question:{yi:"❓ א שאלה",he:"❓ שאלה",en:"❓ Question"},other:{yi:"✉️ אנדערע",he:"✉️ אחר",en:"✉️ Other"}},
  msg:{yi:"שרייבט אייער הערה",he:"כתבו את ההערה",en:"Your message"},
- shot:{yi:"📷 צולייגן א בילד (סקרינשאט) – נישט נויטיג",he:"📷 לצרף תמונה (צילום מסך) – לא חובה",en:"📷 Attach a screenshot – optional"},
- name:{yi:"נאמען – נישט נויטיג",he:"שם – לא חובה",en:"Name – optional"},
- contact:{yi:"אימעיל אדער טעלעפאן – נישט נויטיג",he:"אימייל או טלפון – לא חובה",en:"Email or phone – optional"},
+ shot:{yi:"📷 צולייגן א בילד (סקרינשאט)",he:"📷 לצרף תמונה (צילום מסך)",en:"📷 Attach a screenshot"},
+ name:{yi:"נאמען",he:"שם",en:"Name"},
+ contact:{yi:"אימעיל אדער טעלעפאן",he:"אימייל או טלפון",en:"Email or phone"},
  send:{yi:"שיקן",he:"שליחה",en:"Send"},cancel:{yi:"צומאכן",he:"סגירה",en:"Close"},
  sending:{yi:"שיקט…",he:"שולח…",en:"Sending…"},
  ok:{yi:"✅ א דאנק! מיר האבן באקומען אייער הערה.",he:"✅ תודה! ההערה התקבלה.",en:"✅ Thank you! We got your message."},
  err:{yi:"⚠️ עס איז נישט געגאנגען. פרובירט נאכאמאל.",he:"⚠️ השליחה נכשלה. נסו שוב.",en:"⚠️ Could not send. Please try again."},
  empty:{yi:"ביטע שרייבט א הערה",he:"נא לכתוב הערה",en:"Please write a message"},
- about:{yi:"וועגן",he:"לגבי",en:"About"}
+ about:{yi:"וועגן",he:"לגבי",en:"About"},
+ pick:{yi:"🖼️ אויסקלייבן א בילד",he:"🖼️ בחירת תמונה",en:"🖼️ Choose a picture"},
+ gen:{yi:"— אלגעמיין —",he:"— כללי —",en:"— General —"},wp:{yi:"כל הפרק",he:"כל הפרק",en:"All"},pk:{yi:"פרק",he:"פרק",en:"Perek"},mi:{yi:"משנה",he:"משנה",en:"Mishna"}
 };
 const t=k=>{const L=lg();return T[k][L]||T[k].en};
 const st=document.createElement("style");st.textContent=
 "#fbDlg{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:12px}#fbDlg.on{display:flex}"+
 "#fbBox{background:#fffaf0;border:2px solid #d9c9a0;border-radius:16px;max-width:460px;width:100%;max-height:92vh;overflow:auto;padding:16px;font:600 15px Heebo,sans-serif;color:#222;box-shadow:0 10px 40px rgba(0,0,0,.3)}"+
 "#fbBox h3{margin:0 0 10px;font:800 19px Heebo,sans-serif;color:#1d3e7a}#fbBox label{display:block;margin:10px 0 4px}#fbBox select,#fbBox input[type=text],#fbBox textarea{width:100%;box-sizing:border-box;font:500 15px Heebo,sans-serif;padding:8px;border:1.5px solid #cbb98d;border-radius:10px;background:#fff}"+
-"#fbBox textarea{min-height:110px;resize:vertical}#fbBox .fbAb{font-size:13px;color:#666;margin-bottom:4px}#fbBox .fbRow{display:flex;gap:8px;margin-top:14px}#fbBox .fbRow button{flex:1;padding:10px;border-radius:10px;border:0;font:800 15px Heebo,sans-serif;cursor:pointer}"+
+"#fbBox .req{color:#d32f2f;font-weight:900;margin-inline-start:3px}#fbDir{display:flex;gap:6px;flex-wrap:wrap}#fbDir select{flex:1;min-width:28%;font-size:14px!important;padding:7px 4px!important}#fbFile{display:none}#fbPick{display:inline-block;padding:8px 14px;border:1.5px solid #cbb98d;border-radius:10px;background:#fff;cursor:pointer;font:700 15px Heebo,sans-serif;margin:0}#fbBox textarea{min-height:110px;resize:vertical}#fbBox .fbAb{font-size:13px;color:#666;margin-bottom:4px}#fbBox .fbRow{display:flex;gap:8px;margin-top:14px}#fbBox .fbRow button{flex:1;padding:10px;border-radius:10px;border:0;font:800 15px Heebo,sans-serif;cursor:pointer}"+
 "#fbSend{background:#1d3e7a;color:#fff}#fbCan{background:#e8e1cf;color:#333}#fbMsg{margin-top:10px;font-weight:700}#fbPrev{max-width:100%;max-height:160px;margin-top:6px;border-radius:8px;display:none}"+
 "#fbOpen{display:block;width:100%;margin:8px 0;padding:10px;border-radius:12px;border:2px solid #d9c9a0;background:#fff;font:800 15px Heebo,sans-serif;color:#1d3e7a;cursor:pointer}"+
 ".fbk{border:0;background:none;cursor:pointer;font-size:16px;padding:0 4px;opacity:.65;margin-inline-start:auto}.fbk:hover{opacity:1}@media print{.fbk,#fbOpen,#fbDlg{display:none!important}}";
@@ -3915,14 +3917,28 @@ function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.
 function dlg(){let d=document.getElementById("fbDlg");if(d)return d;d=document.createElement("div");d.id="fbDlg";d.innerHTML='<div id="fbBox" role="dialog" aria-modal="true"></div>';document.body.appendChild(d);
  d.addEventListener("click",e=>{if(e.target===d)close()});return d}
 function close(){const d=document.getElementById("fbDlg");if(d)d.classList.remove("on")}
-function open(ab){about=ab||"";shot=null;const d=dlg(),L=lg(),b=d.firstChild;b.dir=L==="en"?"ltr":"rtl";
- b.innerHTML='<h3>'+t("title")+'</h3>'+(about?'<div class="fbAb">'+t("about")+': '+about.replace(/</g,"&lt;")+'</div>':'')+
- '<label>'+t("kind")+'</label><select id="fbKind">'+["bug","content","idea","question","other"].map(k=>'<option value="'+k+'">'+(T.kinds[k][L]||T.kinds[k].en)+'</option>').join("")+'</select>'+
- '<label>'+t("msg")+'</label><textarea id="fbText" maxlength="4000"></textarea>'+
- '<label>'+t("shot")+'</label><input type="file" id="fbFile" accept="image/*"><img id="fbPrev" alt="">'+
+function curCard(){const cs=document.querySelectorAll("#main article.card");for(const a of cs){const r=a.getBoundingClientRect();if(r.bottom>90&&r.top<innerHeight)return a}return null}
+function hasDir(){try{return typeof MNM!=="undefined"&&window.PX&&typeof mas!=="undefined"}catch(e){return false}}
+let D=null;
+function dirHTML(){const L=lg(),li=L==="en"?0:L==="he"?1:2;const ks=Object.keys(window.PX).filter(k=>(window.PX[k]||[]).length);
+ const nm=k=>{try{return (MNM[k]&&MNM[k][li])||k}catch(e){return k}};
+ return '<div id="fbDir"><select id="fbMas"><option value="">'+t("gen")+'</option>'+ks.map(k=>'<option value="'+k+'"'+(k===D.mas?" selected":"")+'>'+nm(k)+'</option>').join("")+'</select><select id="fbPk"></select><select id="fbMi"></select></div>'}
+function fillDir(b){const ms=b.querySelector("#fbMas"),pk=b.querySelector("#fbPk"),mi=b.querySelector("#fbMi");const k=ms.value,a=(window.PX[k]||[]);
+ const ps=[...new Set(a.map(x=>x.c))].sort((x,y)=>x-y);pk.style.display=mi.style.display=k?"":"none";
+ if(!ps.includes(+D.c))D.c=ps[0]||1;pk.innerHTML=ps.map(c=>'<option value="'+c+'"'+(c==D.c?" selected":"")+'>'+t("pk")+' '+c+'</option>').join("");
+ const mm=a.filter(x=>x.c==D.c).map(x=>x.m).sort((x,y)=>x-y);mi.innerHTML='<option value="0">'+t("wp")+'</option>'+mm.map(m=>'<option value="'+m+'"'+(m==D.m?" selected":"")+'>'+t("mi")+' '+m+'</option>').join("")}
+function aboutText(b){if(!b.querySelector("#fbMas"))return about;const k=b.querySelector("#fbMas").value;if(!k)return "general";const c=b.querySelector("#fbPk").value,m=b.querySelector("#fbMi").value;return k+" "+c+(m!=="0"?":"+m:"")}
+function open(ab,card){about=typeof ab==="string"?ab:"";shot=null;const d=dlg(),L=lg(),b=d.firstChild;b.dir=L==="en"?"ltr":"rtl";const dir=hasDir();
+ if(dir){const a=card||curCard(),id=a&&a.id.match(/^m(\d+)-(\d+)$/);D={mas:mas,c:id?+id[1]:1,m:id?+id[2]:0}}
+ const req='<span class="req">*</span>';
+ b.innerHTML='<h3>'+t("title")+'</h3>'+(dir?'<label>'+t("about")+'</label>'+dirHTML():(about?'<div class="fbAb">'+t("about")+': '+about.replace(/</g,"&lt;")+'</div>':''))+
+ '<label>'+t("kind")+req+'</label><select id="fbKind">'+["bug","content","idea","question","other"].map(k=>'<option value="'+k+'">'+(T.kinds[k][L]||T.kinds[k].en)+'</option>').join("")+'</select>'+
+ '<label>'+t("msg")+req+'</label><textarea id="fbText" maxlength="4000"></textarea>'+
+ '<label>'+t("shot")+'</label><label id="fbPick" for="fbFile">'+t("pick")+'</label><input type="file" id="fbFile" accept="image/*"><img id="fbPrev" alt="">'+
  '<label>'+t("name")+'</label><input type="text" id="fbName" maxlength="100">'+
  '<label>'+t("contact")+'</label><input type="text" id="fbCon" maxlength="150">'+
  '<div class="fbRow"><button id="fbSend">'+t("send")+'</button><button id="fbCan">'+t("cancel")+'</button></div><div id="fbMsg"></div>';
+ if(dir){fillDir(b);b.querySelector("#fbMas").onchange=e=>{D.mas=e.target.value;D.c=0;D.m=0;fillDir(b)};b.querySelector("#fbPk").onchange=e=>{D.c=+e.target.value;D.m=0;fillDir(b)}}
  try{const p=JSON.parse(localStorage.getItem("mish-fb")||"{}");b.querySelector("#fbName").value=p.n||"";b.querySelector("#fbCon").value=p.c||""}catch(e){}
  b.querySelector("#fbCan").onclick=close;
  b.querySelector("#fbFile").onchange=async e=>{const f=e.target.files[0];const pv=b.querySelector("#fbPrev");if(!f){shot=null;pv.style.display="none";return}try{shot=await shrink(f);pv.src=shot;pv.style.display="block"}catch(x){shot=null}};
@@ -3930,17 +3946,17 @@ function open(ab){about=ab||"";shot=null;const d=dlg(),L=lg(),b=d.firstChild;b.d
 async function send(){const b=document.getElementById("fbBox"),m=b.querySelector("#fbMsg"),btn=b.querySelector("#fbSend");const msg=b.querySelector("#fbText").value.trim();
  if(!msg){m.textContent=t("empty");return}
  const n=b.querySelector("#fbName").value.trim(),c=b.querySelector("#fbCon").value.trim();try{localStorage.setItem("mish-fb",JSON.stringify({n,c}))}catch(e){}
- const body={kind:b.querySelector("#fbKind").value,message:msg,name:n||null,contact:c||null,page:(location.pathname+location.search+location.hash+(about?" | "+about:"")).slice(0,300),lang:lg().slice(0,5),ua:navigator.userAgent.slice(0,300),shot:shot};
+ const body={kind:b.querySelector("#fbKind").value,message:msg,name:n||null,contact:c||null,page:(location.pathname+location.search+" | "+aboutText(b)).slice(0,300),lang:lg().slice(0,5),ua:navigator.userAgent.slice(0,300),shot:shot};
  btn.disabled=true;m.textContent=t("sending");
  try{const r=await fetch(URL,{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(body)});
   if(!r.ok)throw new Error(r.status);m.textContent=t("ok");setTimeout(close,1800)}catch(e){m.textContent=t("err");btn.disabled=false}}
 window.openFeedback=open;
 // ⚙️ panel button
-function panel(){const sp=document.getElementById("setp")||document.getElementById("dsetp");if(!sp)return;let o=document.getElementById("fbOpen");if(!o){o=document.createElement("button");o.id="fbOpen";o.onclick=()=>{document.body.classList.remove("set-open","dset-open");open(document.title)};sp.appendChild(o)}
+function panel(){const sp=document.getElementById("setp")||document.getElementById("dsetp");if(!sp)return;let o=document.getElementById("fbOpen");if(!o){o=document.createElement("button");o.id="fbOpen";o.onclick=()=>{document.body.classList.remove("set-open","dset-open");open(hasDir()?"":document.title)};sp.appendChild(o)}
  if(o.textContent!==t("btn"))o.textContent=t("btn")}
 // 💬 on every mishna card / daf page
 function cards(){document.querySelectorAll("article.card .ctop:not([data-fb])").forEach(h=>{h.dataset.fb=1;const bt=document.createElement("button");bt.className="fbk";bt.type="button";bt.title=t("title");bt.textContent="💬";
- bt.onclick=e=>{e.stopPropagation();const a=h.closest("article");const nm=(h.querySelector(".num")||{}).textContent||"",ti=(h.querySelector(".ctitle")||{}).textContent||"";open(((a&&a.id)||"")+" "+nm+" "+ti)};h.appendChild(bt)})}
+ bt.onclick=e=>{e.stopPropagation();const a=h.closest("article");const nm=(h.querySelector(".num")||{}).textContent||"",ti=(h.querySelector(".ctitle")||{}).textContent||"";open("",a)};h.appendChild(bt)})}
 function run(){panel();cards()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})}).observe(document.documentElement,{childList:true,subtree:true});
