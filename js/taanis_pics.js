@@ -297,7 +297,35 @@ function tMiSheana(li){const W=460,H=330;let h="";const X=x=>li?W-x:x;
   h+=T(X(130),y+20,(i+1)+". "+L(r[0],li),{fs:10.5,c:NAVY,fw:800})+T(X(350),y+20,L(r[1],li),{fs:10.5,c:"#8a6d00",fw:800})+T(X(242),y+20,li?"←":"→",{fs:13,c:"#777",fw:800});});
  return SV(W,H,h)}
 
-ADDMORE({"2-4":[R("He Who answered","מי שענה","דער וואס האט נענה געווען"),tMiSheana,"tn24"],"2-2":[R("24 brachos","עשרים וארבע ברכות","24 ברכות"),tTwentyFour,"tn22"],"2-3":[R("The six brachos","שש הברכות","די זעקס ברכות"),tSix,"tn23"],"3-2":[R("Rain, but not for all","גשמים שלא לכל","רעגן, נישט פאר אלעס"),tWhichRain,"tn32"],"2-6":[R("Kohanim on duty","אנשי משמר","די כהנים אויף דינסט"),tMishmar,"tn26"],"2-10":[R("No community fast","אין גוזרין תענית","קיין תענית פאר׳ן ציבור"),tNoFast,"tn210"],"3-1":[R("Cry out at once","מתריעין מיד","גלייך שרייען"),tChanged,"tn31"],"1-2":[R("When rain is mentioned","הזכרת גשמים","ווען מ׳דערמאנט רעגן"),tRainSeason,"tn12"],"1-6":[R("Steps 3 and 4","שלב ג׳ וד׳","דריטער און פערטער טריט"),tLadder([2,3]),"tn16"]},"taanis");
+// 3:3 – one town without rain
+function tOneTown(li){const W=460,H=280;let h="",g="";const X=x=>li?W-x:x;
+ h+=T(W/2,20,L(R("Rain fell everywhere – except one town","עיר שלא ירדו עליה גשמים","אומעטום האט גערעגנט – אחוץ איין שטאט"),li),{fs:12,c:NAVY,fw:800});
+ const town=(x,y,dry)=>{let s=`<circle cx="${x}" cy="${y}" r="34" fill="${dry?"#efe3c8":"#e3f2fd"}" stroke="${dry?"#a1887f":"#64b5f6"}" stroke-width="2"/>`;
+  s+=`<rect x="${x-16}" y="${y-2}" width="12" height="12" fill="#fff3e0" stroke="#8d6e63"/><path d="M${x-18} ${y-2} l8 -8 l8 8z" fill="#a1887f"/><rect x="${x+4}" y="${y}" width="12" height="10" fill="#fff3e0" stroke="#8d6e63"/><path d="M${x+2} ${y} l8 -7 l8 7z" fill="#a1887f"/>`;
+  if(!dry)for(let q=0;q<4;q++)s+=`<line x1="${x-15+q*10}" y1="${y-26}" x2="${x-18+q*10}" y2="${y-16}" stroke="#1e88e5" stroke-width="2" stroke-linecap="round"/>`;
+  else s+=`<circle cx="${x+18}" cy="${y-18}" r="7" fill="#ffb300"/>`;return s};
+ g+=town(230,105,1);[[110,70],[350,70],[110,150],[350,150]].forEach(([x,y])=>g+=town(x,y,0));
+ h+=MIR(li,W,g);
+ h+=T(X(230),156,L(R("no rain","לא ירדו גשמים","קיין רעגן"),li),{fs:10,c:"#8d6e63",fw:800});
+ h+=`<rect x="20" y="196" width="420" height="76" rx="12" fill="#f4f8fc" stroke="${NAVY}" stroke-width="1.4"/>`;
+ h+=T(W/2,216,L(R("That town: fasts ✓ and sounds the alarm ✓","אותה העיר: מתענה ✓ ומתרעת ✓","יענע שטאט: פאסט ✓ און שרייט ✓"),li),{fs:10.5,c:INK,fw:800});
+ h+=T(W/2,238,L(R("The towns around: fast ✓ but no alarm ✗","סביבותיה: מתענות ✓ ולא מתריעות ✗","די שטעט ארום: פאסטן ✓ אבער נישט שרייען ✗"),li),{fs:10.5,c:INK,fw:800});
+ h+=T(W/2,260,L(R("R' Akiva: they sound the alarm but don't fast","רבי עקיבא: מתריעות ולא מתענות","רבי עקיבא: שרייען אבער נישט פאסטן"),li),{fs:9.5,c:"#555",fw:700});
+ return SV(W,H,h)}
+
+// 4:3 – the men of the maamad: which days they fasted
+function tWeek(li){const W=460,H=250;let h="";const X=x=>li?W-x:x;
+ h+=T(W/2,20,L(R("The men of the maamad – which days did they fast?","אנשי מעמד – באיזה ימים מתענים?","די אנשי מעמד – וועלכע טעג האבן זיי געפאסט?"),li),{fs:11.5,c:NAVY,fw:800});
+ const D=[R("Sun","א׳","זונטיק"),R("Mon","ב׳","מאנטיק"),R("Tue","ג׳","דינסטיק"),R("Wed","ד׳","מיטוואך"),R("Thu","ה׳","דאנערשטיק"),R("Fri","ו׳","פרייטיק"),R("Shabbos","שבת","שבת")];
+ const F=[0,1,1,1,1,0,0];
+ D.forEach((d,i)=>{const x=X(42+i*62);h+=`<rect x="${x-28}" y="40" width="56" height="86" rx="9" fill="${F[i]?"#e8f5e9":"#fdecea"}" stroke="${F[i]?GRN:RED}" stroke-width="1.6"/>`+T(x,62,L(d,li),{fs:9.5,c:NAVY,fw:800})+T(x,100,F[i]?"✓":"✗",{fs:22,c:F[i]?GRN:RED,fw:900});});
+ h+=T(W/2,152,L(R("Fasted Monday to Thursday","מתענין שני עד חמישי","געפאסט מאנטיק ביז דאנערשטיק"),li),{fs:11,c:GRN,fw:800});
+ h+=T(W/2,178,L(R("Not Friday – in honor of Shabbos","לא בערב שבת – מפני כבוד השבת","נישט פרייטיק – צוליב כבוד שבת"),li),{fs:10,c:INK,fw:700});
+ h+=T(W/2,200,L(R("Not Sunday – not to go straight from rest and delight to fasting","לא באחד בשבת – שלא יצאו ממנוחה ועונג לתענית","נישט זונטיק – נישט גלייך פון רו און עונג צו פאסטן"),li),{fs:9.5,c:INK,fw:700});
+ h+=T(W/2,226,L(R("Each day they read from the story of Creation","בכל יום קורין במעשה בראשית","יעדן טאג לייענט מען פון מעשה בראשית"),li),{fs:9.5,c:"#555",fw:700});
+ return SV(W,H,h)}
+
+ADDMORE({"4-3":[R("The maamad's week","אנשי מעמד","די וואך פון מעמד"),tWeek,"tn43"],"3-3":[R("One town without rain","עיר אחת","איין שטאט אן רעגן"),tOneTown,"tn33"],"2-4":[R("He Who answered","מי שענה","דער וואס האט נענה געווען"),tMiSheana,"tn24"],"2-2":[R("24 brachos","עשרים וארבע ברכות","24 ברכות"),tTwentyFour,"tn22"],"2-3":[R("The six brachos","שש הברכות","די זעקס ברכות"),tSix,"tn23"],"3-2":[R("Rain, but not for all","גשמים שלא לכל","רעגן, נישט פאר אלעס"),tWhichRain,"tn32"],"2-6":[R("Kohanim on duty","אנשי משמר","די כהנים אויף דינסט"),tMishmar,"tn26"],"2-10":[R("No community fast","אין גוזרין תענית","קיין תענית פאר׳ן ציבור"),tNoFast,"tn210"],"3-1":[R("Cry out at once","מתריעין מיד","גלייך שרייען"),tChanged,"tn31"],"1-2":[R("When rain is mentioned","הזכרת גשמים","ווען מ׳דערמאנט רעגן"),tRainSeason,"tn12"],"1-6":[R("Steps 3 and 4","שלב ג׳ וד׳","דריטער און פערטער טריט"),tLadder([2,3]),"tn16"]},"taanis");
 
 
 })();
