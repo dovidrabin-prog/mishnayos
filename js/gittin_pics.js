@@ -147,9 +147,39 @@ function joinSVG(li){let h=TTL(R("Witnesses between two gittin","העדים בא
  h+=T(260,358,L(R("▲▼ = the end of each get's text","▲▼ = סוף כתב הגט","▲▼ = דער סוף פונעם גט׳ס טעקסט"),li),{fs:13,c:GR});
  return SV(h,372)}
 
+
+// 1:1 – a get from overseas: the shliach says "written and signed before me"
+function overseasSVG(li){let h=TTL(R("A get brought from overseas","המביא גט ממדינת הים","א גט פון איבערן ים"),li);
+ const xa=X(30,li,150),xb=X(340,li,150);
+ h+=BOX(xa,62,150,120,GR,.05)+T(xa+75,90,L(R("Overseas","מדינת הים","איבערן ים"),li),{fs:17,c:GR});
+ h+=DOC(xa+75,135,1.4)+T(xa+75,172,L(R("get written","נכתב הגט","דער גט געשריבן"),li),{fs:14,c:GD});
+ h+=BOX(xb,62,150,120,G,.07)+T(xb+75,90,L(R("Eretz Yisroel","ארץ ישראל","ארץ ישראל"),li),{fs:17,c:G});
+ h+=T(xb+75,145,"🏠",{fs:34})+T(xb+75,174,L(R("to the wife","לאשה","צו דער ווייב"),li),{fs:14,c:G});
+ h+=`<path d="M190 205 Q 260 175 330 205" fill="none" stroke="${SEA}" stroke-width="3" stroke-dasharray="6 5"/>`+(li?AR(200,203,186,210,SEA):AR(320,203,334,210,SEA))+T(260,150,"🚢",{fs:30});
+ h+=T(260,232,L(R("the shliach brings it","השליח מביאו","דער שליח ברענגט אים"),li),{fs:15,c:SEA});
+ h+=BOX(40,252,440,70,BL,.07)+T(260,282,L(R("He must say:","צריך שיאמר:","ער מוז זאגן:"),li),{fs:16,c:BL});
+ h+=T(260,308,L(R("“It was written before me and signed before me”","״בפני נכתב ובפני נחתם״","״פאר מיר איז געשריבן און פאר מיר איז געחתמ׳ט״"),li),{fs:fs(L(R("“It was written before me and signed before me”","״בפני נכתב ובפני נחתם״","״פאר מיר איז געשריבן און פאר מיר איז געחתמ׳ט״"),li),16,46),c:BL,fw:800});
+ h+=T(260,352,L(R("Within Eretz Yisroel – he need not say it","בארץ ישראל – אינו צריך לומר","אין ארץ ישראל – דארף ער נישט זאגן"),li),{fs:15,c:GR});
+ return SV(h,372)}
+
+// 2:3 – what to write with, and on what
+function writeSVG(li){let h=TTL(R("With what, and on what?","במה כותבין ועל מה","מיט וואס, און אויף וואס?"),li);
+ const xa=X(20,li,235),xb=X(265,li,235);
+ h+=BOX(xa,58,235,120,G,.07)+OK(xa+30,88)+T(xa+125,88,L(R("Lasts – kosher","מתקיים – כשר","בלייבט – כשר"),li),{fs:16,c:G});
+ h+=T(xa+118,140,"🖋️",{fs:34})+T(xa+118,168,L(R("ink, paint, dye…","דיו, סם, סקרא…","טינט, פארב…"),li),{fs:14,c:G});
+ h+=BOX(xb,58,235,120,RD,.06)+NO(xb+30,88)+T(xb+125,88,L(R("Doesn't last – no","אינו מתקיים – לא","בלייבט נישט – ניין"),li),{fs:16,c:RD});
+ h+=T(xb+118,140,"🧃",{fs:34})+T(xb+118,168,L(R("drinks, fruit juice","משקים, מי פירות","געטראנקען, פרוכט-זאפט"),li),{fs:14,c:RD});
+ h+=BOX(20,192,480,104,BL,.05)+T(260,218,L(R("On anything – even a cow's horn","על הכל – אפילו על קרן של פרה","אויף אלעס – אפילו אויף א קו׳ס הארן"),li),{fs:16,c:BL});
+ const xc=X(110,li,0);h+=T(xc,268,"🐄",{fs:38});h+=AR(li?xc-35:xc+35,262,li?xc-95:xc+95,262,BL);
+ h+=T(X(345,li,0),270,L(R("he gives her the whole cow","נותן לה את הפרה","ער גיט איר די גאנצע קו"),li),{fs:15,c:BL,a:"middle"});
+ h+=BOX(20,308,480,58,GR,.05)+T(260,333,L(R("Rabbi Yosi HaGlili: not on something alive, nor on food","רבי יוסי הגלילי: לא על בעל חי ולא על האוכלין","רבי יוסי הגלילי: נישט אויף א לעבעדיגס, נישט אויף עסן"),li),{fs:14,c:GR});
+ h+=T(260,355,L(R("Chachamim: on anything ✓","חכמים: על הכל ✓","חכמים: אויף אלעס ✓"),li),{fs:14,c:G});
+ return SV(h,380)}
 const map={
  "1-2":[R("Border towns","עיירות הספר","גרענעץ-שטעט"),borderSVG],
  "2-2":[R("A date begins at night","תאריך מתחיל בלילה","א דאטום הייבט זיך אן ביי נאכט"),dateSVG],
+ "1-1":[R("From overseas","ממדינת הים","פון איבערן ים"),overseasSVG],
+ "2-3":[R("Ink and a cow's horn","דיו וקרן של פרה","טינט און א קו׳ס הארן"),writeSVG],
  "4-1":[R("Until it reaches her hand","עד שיגיע לידה","ביז עס קומט אן אין איר האנט"),cancelSVG],
  "5-1":[R("Best, middle, poorest","עידית, בינונית, זיבורית","בעסטע, מיטלמעסיג, ערגסטע"),landSVG],
  "6-1":[R("Whose shliach","שליח של מי","וועמענ׳ס שליח"),shliachSVG],

@@ -119,10 +119,31 @@ function firstSVG(li){let h=TTL(R("The father and his shliach – who was first?
  h+=T(260,282,L(R("The same when a woman and her shliach both made kiddushin","וכן באשה ושלוחה","דאס זעלבע ביי א פרוי און איר שליח"),li),{fs:15,c:GR});
  return SV(h,300)}
 
+
+// 2:1 – kiddushin with dates: when is there a peruta?
+function datesSVG(li){let h=TTL(R("Kiddushin with dates","התקדשי לי בתמרה זו","קידושין מיט טייטלען"),li);
+ const P=L(R("peruta","פרוטה","פרוטה"),li);
+ const date=(x,y,o)=>`<ellipse cx="${x}" cy="${y}" rx="14" ry="17" fill="${BR}" fill-opacity="${o}"/>`;
+ const ring=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="19" ry="23" fill="none" stroke="${GD}" stroke-width="3"/>`;
+ const row=(y,label,ok,sub,kind)=>{let s=BOX(20,y,480,94,ok?G:RD,.06);
+  s+=T(X(40,li,0),y+28,L(label,li),{fs:15,c:BL,a:li?"end":"start"});
+  const xs=[0,1,2].map(i=>X(70+i*55,li,0)),cy=y+54;
+  xs.forEach((x,i)=>{const eaten=kind==3&&i<2;s+=date(x,cy,eaten?.25:.85);if(eaten)s+=LN(x-12,cy-12,x+12,cy+12,RD,2.5)+LN(x-12,cy+12,x+12,cy-12,RD,2.5)});
+  if(kind==1){s+=ring(xs[0],cy)+T(xs[0],cy+36,P,{fs:12,c:GD})}
+  if(kind==2){const a=Math.min(...xs)-18,b=Math.max(...xs)+18;s+=`<path d="M${a} ${cy+22} L${a} ${cy+28} L${b} ${cy+28} L${b} ${cy+22}" fill="none" stroke="${GD}" stroke-width="3"/>`+T((a+b)/2,cy+38,P,{fs:12,c:GD})}
+  if(kind==3){s+=ring(xs[2],cy)+T(xs[2],cy+36,P+"?",{fs:12,c:GD})}
+  s+=T(X(370,li,0),y+66,L(sub,li),{fs:14,c:ok?G:RD});return s};
+ h+=row(58,R("“with this”, “with this” – each one alone","״בזו״, ״בזו״ – כל אחת לבד","״מיט דעם״, ״מיט דעם״ – יעדע באזונדער"),1,R("one is worth a peruta ✓","אחת שווה פרוטה ✓","איינע איז ווערט א פרוטה ✓"),1);
+ h+=row(162,R("“with this, this and this” – together","״בזו ובזו ובזו״ – ביחד","״מיט דעם, דעם און דעם״ – צוזאמען"),1,R("all together a peruta ✓","כולן יחד פרוטה ✓","אלע צוזאמען א פרוטה ✓"),2);
+ h+=row(266,R("she ate them one by one","היתה אוכלת ראשונה ראשונה","זי האט זיי געגעסן איינס נאכן אנדערן"),0,R("only if the last is a peruta","רק אם האחרונה שווה פרוטה","נאר אויב די לעצטע איז א פרוטה"),3);
+ h+=T(260,392,L(R("Kiddushin needs something worth at least a peruta","קידושין צריך שווה פרוטה","קידושין דארף זיין ווערט כאטש א פרוטה"),li),{fs:15,c:BL,fw:800});
+ return SV(h,408)}
+
 const map={
  "1-1":[R("A dinar or a peruta","דינר או פרוטה","א דינר אדער א פרוטה"),coinSVG],
  "1-2":[R("When he goes free","מתי יוצא","ווען ער גייט ארויס"),evedSVG],
  "1-5":[R("Land and movables","קרקע ומטלטלין","קרקע און באוועגלעכע זאכן"),landSVG],
+ "2-1":[R("Dates – a peruta","תמרים – שווה פרוטה","טייטלען – א פרוטה"),datesSVG],
  "3-1":[R("After thirty days","לאחר שלשים יום","נאך דרייסיג טעג"),thirtySVG],
  "4-1":[R("Three groups","שלש קבוצות","דריי גרופעס"),yuchsinSVG],
  "4-4":[R("Four mothers – eight","ארבע אמהות – שמונה","פיר מאמעס – אכט"),mothersSVG],
