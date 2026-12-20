@@ -63,7 +63,7 @@ add("sukkah",1,4,2,["What can be used for sechach?","במה מסככין?","מי
  {pics:[["sk_vine",["A vine still growing, with sechach on top","גפן מחוברת וסכך על גבה","א וואקסנדיגער ווינשטאק מיט סכך אויף אים"],"p"],
         ["sk_leaves",["More sechach than vine – or the vine was cut","הסכך מרובה מהגפן – או שקצצה","מער סכך ווי ווינשטאק – אדער מ׳האט אים אפגעשניטן"],"k"]]},
  {h:["The rule – good sechach must be:","הכלל – סכך כשר צריך להיות:","דער כלל – כשר'ער סכך דארף זיין:"],li:[["🌱 grown from the ground","🌱 גידולו מן הארץ","🌱 געוואקסן פון דער ערד"],["✂️ no longer attached","✂️ תלוש","✂️ שוין אפגעריסן"],["🚫 not able to become tamei (not a keili or food)","🚫 אינו מקבל טומאה (לא כלי ולא אוכל)","🚫 נישט מקבל טומאה (נישט קיין כלי און נישט קיין עסן)"]]},
- ["Result: branches, reeds and leaves are kosher sechach","תוצאה: ענפים, קנים ועלים – סכך כשר","רעזולטאט: צווייגן, ראָר און בלעטער זענען כשר׳ער סכך"]]);
+ ["Result: branches, reeds and leaves are kosher sechach","תוצאה: ענפים, קנים ועלים – סכך כשר","רעזולטאט: צווייגן, קנים און בלעטער זענען כשר׳ער סכך"]]);
 
 add("sukkah",1,5,1,["Bundles of straw or wood","חבילות של קש ועצים","בינטלעך שטרוי אדער האלץ"],[
  {pics:[["sk_bundle",["Sechach of tied bundles","סיכך בחבילות קשורות","סכך פון געבונדענע בינטלעך"],"p"],
@@ -109,8 +109,8 @@ add("sukkah",1,11,2,["A pointed sukkah, and a reed mat","סוכה כמין צר�
         ["sk_lean",["Sechach leaning against a wall","סמכה לכותל","סכך אנגעלענט אויף א וואנט"],"m"]]},
  ["A sukkah shaped like a tent, or leaning on a wall – kosher?","סוכה כמין צריף או שסמכה לכותל – כשרה?","א סוכה ווי א געצעלט – כשר?"],
  {b:[["Rabbi Eliezer: pasul – it has no roof ✓","רבי אליעזר: פסולה – אין לה גג ✓","רבי אליעזר: פסול – ס׳האט נישט קיין דאך ✓"],["Chachamim: kosher","חכמים: כשרה","חכמים: כשר"]]},
- {pics:[["sk_mat",["A big reed mat – depends what it was made for","מחצלת קנים גדולה – תלוי לשם מה נעשתה","א גרויסע מאטע פון ראָר – ס׳ווענדט זיך פאר וואס מ׳האט זי געמאכט"],""]]},
- ["A reed mat – when may it be used as sechach?","מחצלת קנים – מתי מסככין בה?","א מאטע פון ראָר – ווען מעג מען סככ׳ן דערמיט?"],
+ {pics:[["sk_mat",["A big reed mat – depends what it was made for","מחצלת קנים גדולה – תלוי לשם מה נעשתה","א גרויסע מאטע פון קנים – ס׳ווענדט זיך פאר וואס מ׳האט זי געמאכט"],""]]},
+ ["A reed mat – when may it be used as sechach?","מחצלת קנים – מתי מסככין בה?","א מאטע פון קנים – ווען מעג מען סככ׳ן דערמיט?"],
  {b:[["Tanna Kamma: a big mat – depends what it was made for (for lying → tamei, not sechach; for sechach → kosher); a small one is for lying ✓","תנא קמא: גדולה – תלוי לשם מה עשאה (לשכיבה – מקבלת טומאה ואין מסככין; לסכוך – מסככין) ✓","תנא קמא: א גרויסע – ווענדט זיך פאר וואס מ׳האט זי געמאכט ✓"],["Rabbi Eliezer: small or big – the same (plain mats are for lying)","רבי אליעזר: אחת קטנה ואחת גדולה","רבי אליעזר: סיי קליין סיי גרויס – די זעלבע"]]}]);
 
 /* ============ SHABBOS 1:1 ============ */
