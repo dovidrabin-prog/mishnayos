@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.588",t:"2026-12-20T18:36:00Z"}</script><meta name="rating" content="general"><meta name="description" content="MyMishna – Torah learning for children and families: Mishnayos and Daf Yomi explained in Yiddish, Hebrew and English.">
+<head><script>window.BUILD={v:"3.589",t:"2026-12-20T18:42:12Z"}</script><meta name="rating" content="general"><meta name="description" content="MyMishna – Torah learning for children and families: Mishnayos and Daf Yomi explained in Yiddish, Hebrew and English.">
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1568,7 +1568,7 @@ function parseNum(q){
 const TX=()=>(window.TXT||{})[mas];
 const BX=()=>(window.BRT||{})[mas];
 const mtext=(c,m)=>{const t=TX();return t&&t[c]&&t[c][m-1]||""};
-const KW={"בתו":"bat","ובת בתו":"basbat","בת בתו":"basbat","ובת בנו":"basben","בת אשתו":"basishto","ובת בנה":"basbnah","ובת בתה":"basbitah","חמותו":"chamoso","ואם חמותו":"emchamoso","ואם חמיו":"emchamiv","אחותו מאמו":"achosomeimo","ואחות אמו":"achosimo","ואחות אשתו":"achosishto","ואשת אחיו מאמו":"eshesachivmeimo","ואשת אחיו שלא היה בעולמו":"shelohaya","וכלתו":"kalaso","צרותיהן":"tzaraok","אמו":"r_em","ואשת אביו":"r_eshesaviv","ואחות אביו":"r_achosaviv","ואחותו מאביו":"r_achosomeaviv","ואשת אחי אביו":"r_eshesachiaviv","ואשת אחיו מאביו":"r_eshesachiv"};
+const KW={"בתו":"bat","ובת בתו":"basbat","בת בתו":"basbat","ובת בנו":"basben","בת אשתו":"basishto","ובת בנה":"basbnah","ובת בתה":"basbitah","חמותו":"chamoso","ואם חמותו":"emchamoso","ואם חמיו":"emchamiv","בחמותו":"chamoso","ובאם חמותו":"emchamoso","ובאם חמיו":"emchamiv","אחותו מאמו":"achosomeimo","ואחות אמו":"achosimo","ואחות אשתו":"achosishto","ואשת אחיו מאמו":"eshesachivmeimo","ואשת אחיו שלא היה בעולמו":"shelohaya","וכלתו":"kalaso","צרותיהן":"tzaraok","אמו":"r_em","ואשת אביו":"r_eshesaviv","ואחות אביו":"r_achosaviv","ואחותו מאביו":"r_achosomeaviv","ואשת אחי אביו":"r_eshesachiaviv","ואשת אחיו מאביו":"r_eshesachiv"};
 function numText(c,m,text,steps){steps=vsort(c,m,steps);const k=mas+":"+c+":"+m,R=(window.BMNUM||{})[k],B=(window.BM||{})[k];
   if(!R&&B&&text&&steps){const mk=chartMarks(c,m,steps);if(!mk)return text;const W=text.split(/\s+/),ins={};mk.forEach((a,i)=>{if(a.length)ins[i===0?0:B.cut[i-1]]=a.join(",")});return W.map((w,i)=>(ins[i]?"§"+ins[i]+"§ ":"")+w).join(" ")}
   if(!R||!B||!text)return text;
@@ -1579,8 +1579,8 @@ function wordsHTML0(text,c,m){
   const parts=text.split(/(\s+)/);
   return parts.map((p,i)=>{if(!/[\u05d0-\u05ea]/.test(p))return esc(p);
     const w=p.replace(/[^\u05d0-\u05ea]/g,"");
-    let kw="";if(mas==="yevamos"&&c<=1){for(const k in KW){const ks=k.split(" ");if(ks.length===1&&ks[0]===w)kw=KW[k];else if(ks.length>1&&ks[ks.length-1]===w){const prev=parts.slice(Math.max(0,i-2*(ks.length-1)),i).join("").replace(/[^\u05d0-\u05ea ]/g,"").trim().split(/\s+/).slice(-(ks.length-1));if(prev.join(" ")===ks.slice(0,-1).join(" "))kw=KW[k]}}}
-    return '<span class="w'+(kw?" kw":"")+'" data-w="'+esc(w)+'" data-c="'+c+'" data-m="'+m+'"'+(kw?' data-k="'+kw+'"':'')+'>'+esc(p)+'</span>'}).join("");
+    let kw="",kl=0;if(mas==="yevamos"&&c<=1){for(const k in KW){const ks=k.split(" ");if(ks.length<kl)continue;if(ks.length===1&&ks[0]===w){if(!kl){kw=KW[k];kl=1}}else if(ks.length>1&&ks[ks.length-1]===w){const prev=parts.slice(Math.max(0,i-2*(ks.length-1)),i).join("").replace(/[^\u05d0-\u05ea ]/g,"").trim().split(/\s+/).slice(-(ks.length-1));if(prev.join(" ")===ks.slice(0,-1).join(" ")){kw=KW[k];kl=ks.length}}}}/* longest phrase wins: ״ואחות אמו״ is not ״אמו״ */
+    return '<span class="w'+(kw?" kw":"")+'" data-w="'+esc(w)+'" data-c="'+c+'" data-m="'+m+'"'+(kw?' data-k="'+kw+'"'+(kl>1?' data-ph="1"':''):'')+'>'+esc(p)+'</span>'}).join("");
 }
 function gloss(w){const G=window.GL||{};if(G[w])return G[w];
   for(const p of ["וה","וב","ול","ומ","וש","וכ","שה","שב","של","שמ","מה","לה","בה","כה","ה","ו","ב","ל","מ","ש","כ"]){if(w.startsWith(p)&&G[w.slice(p.length)]){const pre=(window.GLP||{})[p];return G[w.slice(p.length)].map((x,i)=>(pre?pre[i]+" ":"")+x)}}
@@ -1631,7 +1631,7 @@ function hideTip(){tip().style.display="none";document.querySelectorAll(".w.on")
 function showTip(el){
   const t=Object.assign({},T[lang],M().meta[lang]);
   document.querySelectorAll(".w.on").forEach(x=>x.classList.remove("on"));el.classList.add("on");
-  const w=el.dataset.w,g=gloss(w);
+  const w=el.dataset.w,dk=el.dataset.ph&&el.dataset.k&&(window.DG||{})[el.dataset.k],g=dk&&dk.t?dk.t.map(x=>x.replace(/^\d+\.\s*/,"")).filter((x,i)=>i!==1).concat([]):gloss(w);
   let h='<div class="tw">'+esc(el.textContent.trim())+'</div>';
   if(g)h+='<div class="tr"><b>EN</b> '+esc(g[0])+'</div><div class="tr" dir="rtl"><b>יי</b> '+esc(g[1])+'</div>'+(g[2]?'<div class="tr" dir="rtl"><b>עב</b> '+esc(g[2])+'</div>':'');
   else h+='<div class="tr">'+t.noTr+'</div>';
