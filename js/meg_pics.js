@@ -182,6 +182,30 @@ function gStand(li){const W=460,H=280;let h="",g="";const X=x=>li?W-x:x;
  h+=T(W/2,250,L(R("and no haftarah","ואין מפטירין בנביא","און קיין הפטרה"),li),{fs:10,c:"#555",fw:700});
  return SV(W,H,h)}
 
-ADDMORE({"4-1":[R("Standing or sitting","עומד ויושב","שטייענדיג אדער זיצנדיג"),gStand,"mg41"],"4-8":[R("Tefillin","תפילין","תפילין"),gTefillin,"mg48"],"3-6":[R("Special readings","מה קורין","וואס לייענט מען"),gReadings,"mg36"],"3-2":[R("Selling a shul","מוכרין בית הכנסת","פארקויפן א שול"),gSell,"mg32"],"2-3":[R("A traveler on Purim","בן עיר שהלך לכרך","א גאסט אום פורים"),gTravel,"mg23"],"1-1":[R("Walled city, town or village","כרך, עיר או כפר","כרך, שטאט אדער דארף"),gCities,"mg11"],"2-1":[R("Reading the Megillah","קריאת המגילה","לייענען די מגילה"),gRead,"mg21"],"4-3":[R("Ten are needed","צריך עשרה","מ׳דארף צען"),gTen,"mg43"],"3-3":[R("A destroyed shul","בית הכנסת שחרב","א חרוב׳ע שול"),gRuin,"mg33"],"4-4":[R("Torah reading and translator","קריאה ותרגום","לייענען און מתרגם זיין"),gTurgum,"mg44"]},"megillah");
+// 3:5 – the Torah reading of each Yom Tov (as in the mishna)
+function gYTRead(li){const W=460,H=280;let h="",g="";const X=x=>li?W-x:x;
+ h+=T(W/2,20,L(R("What is read on each Yom Tov (in the mishna's time)","מה קורין ביום טוב","וואס לייענט מען יעדן יום טוב (אין דער משנה)"),li),{fs:11,c:NAVY,fw:800});
+ const rows=[[R("Pesach","בפסח","פסח"),"פרשת מועדות (שור או כשב)"],[R("Shavuos","בעצרת","שבועות"),"שבעה שבועות"],[R("Rosh Hashanah","בראש השנה","ראש השנה"),"בחודש השביעי באחד לחודש"],[R("Yom Kippur","ביום הכפורים","יום כיפור"),"אחרי מות"],[R("Sukkos – 1st day","יום טוב הראשון של חג","סוכות – ערשטער טאג"),"פרשת מועדות"],[R("Sukkos – other days","ובשאר כל ימות החג","סוכות – די אנדערע טעג"),"קרבנות החג"]];
+ rows.forEach((r,i)=>{const y=34+i*36;g+=`<rect x="20" y="${y}" width="420" height="32" rx="6" fill="${i%2?"#f4f8fc":"#fff"}" stroke="#cfd8dc"/><rect x="20" y="${y}" width="150" height="32" rx="6" fill="${NAVY}"/>`;});
+ h+=MIR(li,W,g);
+ rows.forEach((r,i)=>{const y=34+i*36+21;h+=T(X(95),y,L(r[0],li),{fs:10,c:"#fff",fw:800});h+=T(X(305),y,r[1],{fs:11,c:INK,fw:800});});
+ h+=T(W/2,262,L(R("Today, with two days of Yom Tov, the minhag adds other readings","והאידנא דאיכא תרי יומי – מנהג","היינט, מיט צוויי טעג יום טוב, לייענט מען לויט׳ן מנהג"),li),{fs:9,c:"#555",fw:700});
+ return SV(W,H,h)}
+
+// 2:5 – the whole day is valid
+function gAllDay(li){const W=460,H=290;let h="",g="";const X=x=>li?W-x:x;
+ h+=T(W/2,20,L(R("The whole day – from sunrise to sunset – is valid","כל היום כשר","דער גאנצער טאג – פון הנץ ביז שקיעה – איז כשר"),li),{fs:11,c:NAVY,fw:800});
+ g+=`<rect x="20" y="32" width="420" height="96" rx="12" fill="#e3f2fd" stroke="#90caf9"/><path d="M40 112 Q230 4 420 112" fill="none" stroke="#f9a825" stroke-width="2.5" stroke-dasharray="6 5"/><line x1="30" y1="112" x2="430" y2="112" stroke="#8d6e63" stroke-width="3"/>`;
+ g+=`<circle cx="52" cy="104" r="10" fill="#ffb300"/><circle cx="230" cy="48" r="14" fill="#fdd835"/><circle cx="408" cy="104" r="10" fill="#fb8c00"/>`;
+ h+=MIR(li,W,g);
+ h+=T(X(52),124,L(R("sunrise","הנץ","הנץ"),li),{fs:9,c:INK,fw:800})+T(X(408),124,L(R("sunset","שקיעה","שקיעה"),li),{fs:9,c:INK,fw:800})+T(W/2,100,L(R("✓ any time in between","✓ כל היום","✓ סיי ווען אינדערצווישן"),li),{fs:11,c:GRN,fw:900});
+ const items=[R("Megillah","מקרא מגילה","מגילה"),R("Hallel","הלל","הלל"),R("Shofar","תקיעת שופר","שופר"),R("Lulav","נטילת לולב","לולב"),R("Mussaf","תפלת המוספין","מוסף"),R("Vidui","וידוי","וידוי"),R("Shechitah","שחיטה","שחיטה"),R("Semichah","סמיכה","סמיכה")];
+ items.forEach((it,i)=>{const c=i%4,r=Math.floor(i/4),x=20+c*106,y=140+r*44;h+=`<rect x="${x}" y="${y}" width="98" height="36" rx="8" fill="#e8f5e9" stroke="${GRN}" stroke-width="1.4"/>`;});
+ items.forEach((it,i)=>{const c=i%4,r=Math.floor(i/4),x=20+c*106,y=140+r*44;h+=T(li?W-(x+49):x+49,y+23,L(it,li),{fs:10,c:INK,fw:800});});
+ h+=T(W/2,240,L(R("…and many more korban avodos","…ושאר עבודות הקרבנות","…און נאך עבודות פון קרבנות"),li),{fs:9.5,c:"#555",fw:700});
+ h+=T(W/2,266,L(R("A mitzvah of the night (reaping the omer, burning the fats) – the whole night","דבר שמצותו בלילה – כשר כל הלילה","א מצוה פון ביינאכט (קצירת העומר) – די גאנצע נאכט"),li),{fs:9,c:"#555",fw:700});
+ return SV(W,H,h)}
+
+ADDMORE({"2-5":[R("The whole day","כל היום כשר","דער גאנצער טאג"),gAllDay,"mg25"],"3-5":[R("Yom Tov readings","קריאת המועדים","קריאה פון יום טוב"),gYTRead,"mg35"],"4-1":[R("Standing or sitting","עומד ויושב","שטייענדיג אדער זיצנדיג"),gStand,"mg41"],"4-8":[R("Tefillin","תפילין","תפילין"),gTefillin,"mg48"],"3-6":[R("Special readings","מה קורין","וואס לייענט מען"),gReadings,"mg36"],"3-2":[R("Selling a shul","מוכרין בית הכנסת","פארקויפן א שול"),gSell,"mg32"],"2-3":[R("A traveler on Purim","בן עיר שהלך לכרך","א גאסט אום פורים"),gTravel,"mg23"],"1-1":[R("Walled city, town or village","כרך, עיר או כפר","כרך, שטאט אדער דארף"),gCities,"mg11"],"2-1":[R("Reading the Megillah","קריאת המגילה","לייענען די מגילה"),gRead,"mg21"],"4-3":[R("Ten are needed","צריך עשרה","מ׳דארף צען"),gTen,"mg43"],"3-3":[R("A destroyed shul","בית הכנסת שחרב","א חרוב׳ע שול"),gRuin,"mg33"],"4-4":[R("Torah reading and translator","קריאה ותרגום","לייענען און מתרגם זיין"),gTurgum,"mg44"]},"megillah");
 
 })();
