@@ -46,7 +46,7 @@ const G={
   ["gh_shote",R("Hadas shoteh – 2 opposite, the 3rd above","הדס שוטה – תרי וחד","הדס שוטה – 2 קעגנאיבער, דער 3טער העכער"),P],
   ["gh_dry",R("Dry – leaves white, crumbling","יבש – שלבינו פניו","טרוקן – ווייסע בלעטער"),P],
   ["gh_cut",R("Top cut off","נקטם ראשו","די שפיץ אפגעשניטן"),P],
-  ["gh_tmara",R("Cut, but a new bud grew – kosher","נקטם ועלתה בו תמרה – כשר","אפגעשניטן, נאר א נייער קנאספ – כשר"),K],
+  ["gh_tmara",R("Cut, but a new bud grew – kosher","נקטם ועלתה בו תמרה – כשר","אפגעשניטן, נאר ס׳וואקסט ארויס א ניי צווייגעלע – כשר"),K],
   ["gh_bare",R("Most leaves fell off","נשרו רוב עליו","רוב בלעטער אראפגעפאלן"),P],
   ["gh_bk",R("More black berries than leaves","ענביו מרובין מעליו – שחורות","מער שווארצע טרויבן ווי בלעטער"),P],
   ["gh_br",R("Red berries – like black","אדומות כשחורות דמיין","רויטע טרויבן – ווי שווארצע"),P],
