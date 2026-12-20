@@ -61,7 +61,7 @@ function maidSVG(li){let h=TTL(R("Her tasks – and the maidservants she brought
  const st=[[R("1 maid","שפחה 1","1 דינסט"),R("no grinding, baking, laundry","לא טוחנת, אופה, מכבסת","נישט מאלן, באקן, וואשן")],[R("2 maids","2 שפחות","2 דינסטן"),R("also no cooking, nursing","גם לא מבשלת ומניקה","אויך נישט קאכן, זייגן")],[R("3 maids","3 שפחות","3 דינסטן"),R("also no bed, wool","גם לא מצעת המטה ועושה בצמר","אויך נישט בעט, וואל")],[R("4 maids","4 שפחות","4 דינסטן"),R("sits in an armchair 🪑","יושבת בקתדרא 🪑","זיצט אויף א שטול 🪑")]];
  st.forEach((s,i)=>{const w=120,x=X(10+i*127,li,w),y=250-i*48;h+=BOX(x,y,w,330-y,i==3?G:BL,.08+i*.05)+T(x+w/2,y+28,L(s[0],li),{fs:18,c:"#14213a",fw:800})});
  st.forEach((s,i)=>h+=T(260,368+i*30,(i+1)+" – "+L(s[1],li),{fs:16,c:i==3?G:"#14213a",fw:700}));
- h+=T(260,500,L(R("R' Eliezer: even 100 maids – she works wool","ר׳ אליעזר: אפילו מאה שפחות – עושה בצמר","ר׳ אליעזר: אפילו 100 דינסטן – זי ארבעט מיט וואל"),li),{fs:17,c:RD,fw:800});
+ h+=T(260,500,L(R("Rabbi Eliezer: even 100 maids – she works wool","רבי אליעזר: אפילו מאה שפחות – עושה בצמר","רבי אליעזר: אפילו 100 דינסטן – זי ארבעט מיט וואל"),li),{fs:17,c:RD,fw:800});
  return SV(h,520)}
 // 6:5 – minimum dowry
 function dowSVG(li){let h=TTL(R("The least dowry – 50 zuz","נדוניא – לא פחות מחמשים זוז","נדוניא – נישט ווייניגער פון 50 זוז"),li);
@@ -71,20 +71,20 @@ function dowSVG(li){let h=TTL(R("The least dowry – 50 zuz","נדוניא – �
  return SV(h,360)}
 // 7:10 – forced to divorce
 function forceSVG(li){let h=TTL(R("When beis din forces him to divorce","אלו שכופין אותו להוציא","ווען בית דין צווינגט אים צו געבן א גט"),li);
- const a=[["🩹",R("boils","מוכה שחין","מוכה שחין")],["👃",R("a bad nose sickness","בעל פוליפוס","בעל פוליפוס")],["🪣",R("dung gatherer","המקמץ","המקמץ (זאמלט מיסט)")],["🔥",R("copper smelter","המצרף נחשת","המצרף נחשת")],["🏺",R("tanner","הבורסי","דער גארבער (בורסי)")]];
+ const a=[["🩹",R("boils","מוכה שחין","מוכה שחין")],["👃",R("a bad nose sickness","בעל פוליפוס","בעל פוליפוס")],["🪣",R("dung gatherer","המקמץ","המקמץ (זאמלט מיסט)")],["⛏️",R("copper miner","המצרף נחשת","המצרף נחשת")],["🏺",R("tanner","הבורסי","דער גארבער (בורסי)")]];
  a.forEach((b,i)=>{const col=i%2,row=Math.floor(i/2),x=X(20+col*250,li,230),y=58+row*84;h+=BOX(x,y,230,70,RD,.07)+T(li?x+196:x+34,y+46,b[0],{fs:30})+T(li?x+90:x+140,y+43,L(b[1],li),{fs:li?17:16,c:"#14213a",fw:800})});
  h+=BOX(20,320,480,96,GD,.08)+T(260,352,L(R("Chachamim: if he made a condition – she must accept,","חכמים: אם התנה – מקבלת על כרחה,","חכמים: האט ער געמאכט א תנאי – מוז זי מקבל זיין,"),li),{fs:16,c:"#14213a",fw:700})+T(260,384,L(R("except boils ✗","חוץ ממוכה שחין ✗","אחוץ א מוכה שחין ✗"),li),{fs:18,c:RD,fw:800});
  return SV(h,432)}
 // 8:1 – selling property she inherited
 function sellSVG(li){let h=TTL(R("She inherited a field – may she sell it?","נפלו לה נכסים – יכולה למכור?","זי האט גע׳ירשנט א פעלד – מעג זי פארקויפן?"),li);
- const a=[[R("Before erusin","קודם שנתארסה","פאר די אירוסין"),R("sells ✓","מוכרת ✓","פארקויפט ✓"),G],[R("After erusin","משנתארסה","נאך די אירוסין"),R("Beis Shammai: sells · Beis Hillel: not at first|if she did sell – it stands","ב״ש: מוכרת · ב״ה: לא תמכור|ואם מכרה – קיים","ב״ש: פארקויפט · ב״ה: נישט לכתחילה|האט זי פארקויפט – איז עס גילטיג"),GD],[R("After nisuin","משנשאת","נאך די נישואין"),R("the husband takes it back from the buyer","הבעל מוציא מיד הלקוחות","דער מאן נעמט עס צוריק פונעם קונה"),RD]];
+ const a=[[R("Before erusin","קודם שנתארסה","פאר די אירוסין"),R("sells ✓","מוכרת ✓","פארקויפט ✓"),G],[R("After erusin","משנתארסה","נאך די אירוסין"),R("Beis Shammai: sells · Beis Hillel: not at first|if she did sell – it stands","בית שמאי: מוכרת · בית הלל: לא תמכור|ואם מכרה – קיים","בית שמאי: פארקויפט · בית הלל: נישט לכתחילה|האט זי פארקויפט – איז עס גילטיג"),GD],[R("After nisuin","משנשאת","נאך די נישואין"),R("the husband takes it back from the buyer","הבעל מוציא מיד הלקוחות","דער מאן נעמט עס צוריק פונעם קונה"),RD]];
  h+=`<line x1="40" y1="96" x2="480" y2="96" stroke="#999" stroke-width="4"/>`;
  a.forEach((b,i)=>{const cx=X(90+i*170,li);h+=`<circle cx="${cx}" cy="96" r="12" fill="${b[2]}"/>`+T(cx,74,L(b[0],li),{fs:17,c:b[2],fw:800})});
  a.forEach((b,i)=>{const y=126+i*80,t=L(b[1],li).split("|");h+=BOX(20,y,480,68,b[2],.08)+(t.length>1?T(260,y+29,t[0],{fs:17,c:"#14213a",fw:800})+T(260,y+55,t[1],{fs:17,c:b[2],fw:800}):T(260,y+41,t[0],{fs:18,c:"#14213a",fw:800}))});
  return SV(h,374)}
 // 9:7 – collects only with an oath
 function oathSVG(li){let h=TTL(R("She collects only with an oath ✋","לא תפרע אלא בשבועה ✋","זי מאנט נאר מיט א שבועה ✋"),li);
- const a=[R("She admits part was paid","פוגמת כתובתה","זי זאגט אז א טייל איז שוין באצאלט"),R("One witness says it was paid","עד אחד מעיד שהיא פרועה","איין עד זאגט אז עס איז באצאלט"),R("From the orphans' property","מנכסי יתומים","פון די יתומים׳ס נכסים"),R("From property he sold","מנכסים משועבדים","פון נכסים וואס ער האט פארקויפט"),R("Not in his presence","שלא בפניו","נישט אין זיין אנוועזנהייט")];
+ const a=[R("She admits part was paid","פוגמת כתובתה","זי זאגט אז א טייל איז שוין באצאלט"),R("One witness says it was paid","עד אחד מעיד שהיא פרועה","איין עד זאגט אז עס איז באצאלט"),R("From the orphans' property","מנכסי יתומים","פון די יתומים׳ס נכסים"),R("From property he sold","מנכסים משועבדים","פון נכסים וואס ער האט פארקויפט"),R("Not in his presence","שלא בפניו","ווען ער איז נישט דא")];
  a.forEach((b,i)=>{const y=58+i*62;h+=BOX(20,y,480,52,BL,.07)+T(X(52,li),y+35,"✋",{fs:24})+T(X(285,li),y+34,L(b,li),{fs:18,c:"#14213a",fw:800})});
  return SV(h,382)}
 // 10:4 – three wives, not enough money
@@ -95,11 +95,12 @@ function threeSVG(li){let h=TTL(R("Three wives – how they divide","שלש נש
  rows.forEach((r,i)=>{const y=96+i*104;h+=T(X(20,li),y+4,L(R("Estate: ","בעזבון: ","אין ירושה: "),li)+r[0],{fs:17,fw:800,a:li?"end":"start",c:"#14213a"});
   let x0=20;r[1].forEach((v,j)=>{const w=v*sc,x=X(x0,li,w);h+=`<rect x="${x}" y="${y+14}" width="${w}" height="46" rx="6" fill="${cs[j]}" fill-opacity=".85"/>`+T(x+w/2,y+44,v===33.3?"33⅓":String(v),{fs:18,c:"#fff",fw:900});x0+=w+4})});
  h+=T(260,420,L(R("Same for three partners in a fund","וכן שלשה שהטילו לכיס","אזוי אויך דריי שותפים אין א קאסע"),li),{fs:16,c:GR});
- return SV(h,438)}
+ h+=T(260,450,L(R("In halacha (like Rebbi) – they divide equally","להלכה (כרבי) – חולקות בשווה","להלכה (ווי רבי) – טיילן זיי גלייך"),li),{fs:17,c:GD,fw:800});
+ return SV(h,468)}
 // 12:4 – how long to claim the kesubah
 function houseSVG(li){let h=TTL(R("A widow – how long can she claim?","אלמנה – עד מתי גובה כתובתה?","אן אלמנה – ביז ווען קען זי מאנען?"),li);
  const a=[["🏠",R("Father's house","בית אביה","איר טאטנ׳ס הויז"),R("forever","לעולם","אויף שטענדיג"),R("25 years","25 שנה","25 יאר")],["🏡",R("Husband's house","בית בעלה","איר מאנ׳ס הויז"),R("25 years","25 שנה","25 יאר"),R("forever","לעולם","אויף שטענדיג")]];
- h+=T(X(300,li),82,L(R("R' Meir","ר׳ מאיר","ר׳ מאיר"),li),{fs:18,c:BL,fw:800})+T(X(430,li),82,L(R("Chachamim","חכמים","חכמים"),li),{fs:18,c:G,fw:800});
+ h+=T(X(300,li),82,L(R("Rabbi Meir","רבי מאיר","רבי מאיר"),li),{fs:18,c:BL,fw:800})+T(X(430,li),82,L(R("Chachamim","חכמים","חכמים"),li),{fs:18,c:G,fw:800});
  a.forEach((b,i)=>{const y=100+i*100;h+=BOX(20,y,480,86,"#888",.06)+T(X(60,li),y+56,b[0],{fs:38})+T(X(160,li),y+52,L(b[1],li),{fs:18,c:"#14213a",fw:800})+T(X(300,li),y+52,L(b[2],li),{fs:18,c:BL,fw:800})+T(X(430,li),y+52,L(b[3],li),{fs:18,c:G,fw:800})});
  h+=T(260,330,L(R("25 years without claiming = she gave it up","25 שנה בלי לתבוע = מחלה","25 יאר נישט געמאנט = זי האט מוחל געווען"),li),{fs:16,c:GR});
  return SV(h,348)}
@@ -123,7 +124,7 @@ function bdsSVG(li){let h=TTL(R("Beis din sold her field – mistake of a sixth"
  h+=T(260,80,L(R("Worth 600 zuz","שוה 600 זוז","ווערט 600 זוז"),li),{fs:20,c:"#14213a",fw:800});
  const bars=[[500,R("sold for 500","נמכר ב־500","פארקויפט פאר 500"),RD],[600,R("worth 600","שוה 600","ווערט 600"),G],[700,R("sold for 700","נמכר ב־700","פארקויפט פאר 700"),RD]];
  bars.forEach((b,i)=>{const w=b[0]*.68,y=100+i*56,x=X(20,li,w);h+=`<rect x="${x}" y="${y}" width="${w}" height="40" rx="8" fill="${b[2]}" fill-opacity=".8"/>`+T(x+w/2,y+27,L(b[1],li),{fs:18,c:"#fff",fw:800})});
- const bx=[[R("Tanna Kamma","תנא קמא","תנא קמא"),R("sale is void ✗","מכרן בטל ✗","דער פארקויף איז בטל ✗"),RD],[R("Rabban Shimon ben Gamliel","רשב״ג","רשב״ג"),R("stands – power of beis din ✓","קיים – כח בית דין ✓","גילטיג – כח פון בית דין ✓"),G]];
+ const bx=[[R("Tanna Kamma","תנא קמא","תנא קמא"),R("void – and so is the halacha","מכרן בטל – וכן הלכה","בטל – אזוי איז די הלכה"),RD],[R("Rabban Shimon ben Gamliel","רבן שמעון בן גמליאל","רבן שמעון בן גמליאל"),R("stands – power of beis din","מכרן קיים – כח בית דין","גילטיג – דער כח פון בית דין"),G]];
  bx.forEach((b,i)=>{const x=X(20+i*250,li,230);h+=BOX(x,280,230,96,b[2])+T(x+115,314,L(b[0],li),{fs:L(b[0],li).length>14?15:19,c:b[2],fw:800})+T(x+115,352,L(b[1],li),{fs:15,c:"#14213a",fw:800})});
  h+=BOX(20,392,480,60,GD,.08)+T(260,428,L(R("Announced first (igeres bikores) – always stands","עשו אגרת בקורת – תמיד קיים","האבן מכריז געווען (אגרת בקורת) – שטענדיג גילטיג"),li),{fs:16,c:"#14213a",fw:800});
  return SV(h,468)}
@@ -151,14 +152,14 @@ function vowSVG(li){let h=TTL(R("He vowed she may not benefit from him","המד�
  const a=X(140,li),b=X(370,li);
  h+=BOX(a-105,140,210,110,G,.1)+T(a,176,L(R("Up to 30 days","עד 30 יום","ביז 30 טעג"),li),{fs:18,c:G,fw:800})+T(a,210,L(R("a provider feeds her","יעמיד פרנס","א פרנס שפייזט זי"),li),{fs:16,c:"#14213a"})+T(a,236,"🧺",{fs:22});
  h+=BOX(b-105,140,210,110,RD,.1)+T(b,176,L(R("Longer","יותר מכן","לענגער"),li),{fs:18,c:RD,fw:800})+T(b,210,L(R("divorce + kesubah","יוציא ויתן כתובה","גט + כתובה"),li),{fs:16,c:"#14213a"})+T(b,236,"📜",{fs:22});
- h+=BOX(20,270,480,90,GD,.08)+T(260,300,L(R("R' Yehuda:","ר׳ יהודה:","ר׳ יהודה:"),li),{fs:17,c:GD,fw:800})+T(260,326,L(R("Yisraelis – 1 month keeps · 2 months divorces","בישראל – חודש יקיים, שנים יוציא","ישראלית – 1 חודש בלייבט · 2 – גט"),li),{fs:15,c:"#14213a",fw:700})+T(260,350,L(R("Kohenes – 2 months keeps · 3 months divorces","בכהנת – שנים יקיים, שלשה יוציא","כהנת – 2 חדשים בלייבט · 3 – גט"),li),{fs:15,c:"#14213a",fw:700});
+ h+=BOX(20,270,480,90,GD,.08)+T(260,300,L(R("Rabbi Yehuda:","רבי יהודה:","רבי יהודה:"),li),{fs:17,c:GD,fw:800})+T(260,326,L(R("Yisraelis – 1 month keeps · 2 months divorces","בישראל – חודש יקיים, שנים יוציא","ישראלית – 1 חודש בלייבט · 2 – גט"),li),{fs:15,c:"#14213a",fw:700})+T(260,350,L(R("Kohenes – 2 months keeps · 3 months divorces","בכהנת – שנים יקיים, שלשה יוציא","כהנת – 2 חדשים בלייבט · 3 – גט"),li),{fs:15,c:"#14213a",fw:700});
  return SV(h,378)}
 // 10:1 – two wives, who is paid first
 function twoSVG(li){let h=TTL(R("Two wives – who is paid first?","שתי נשים – מי קודמת?","צוויי ווייבער – ווער באקומט ערשט?"),li);
  const c=[[R("Both alive when he dies","שתיהן חיות כשמת","ביידע לעבן ווען ער שטארבט"),R("1st wife first, then 2nd","הראשונה קודמת לשניה","די ערשטע פאר די צווייטע"),R("1st wife's heirs before 2nd's","יורשי הראשונה קודמים","די ערשטנ׳ס יורשים קודם"),G],[R("1st died, then he married a 2nd","מתה הראשונה, נשא שניה ומת","די ערשטע איז געשטארבן, ער האט חתונה געהאט נאכאמאל"),R("2nd wife first","השניה קודמת","די צווייטע קודם"),R("and her heirs before the 1st's heirs","ויורשיה קודמים ליורשי הראשונה","און אירע יורשים פאר די ערשטנ׳ס"),BL]];
  c.forEach((b,i)=>{const y=58+i*140;h+=BOX(20,y,480,124,b[3],.08)+T(260,y+32,L(b[0],li),{fs:L(b[0],li).length>34?15:17,c:b[3],fw:800})+T(260,y+70,"1️⃣ "+L(b[1],li),{fs:17,c:"#14213a",fw:800})+T(260,y+104,"2️⃣ "+L(b[2],li),{fs:16,c:"#14213a"})});
- h+=T(260,358,L(R("A debt that came first is paid first","החוב הקודם נפרע ראשון","דער חוב וואס איז געווען ערשט – ווערט ערשט באצאלט"),li),{fs:15,c:GR});
- return SV(h,376)}
+ h+=T(260,356,L(R("Two debts – the earlier is paid first;","שני חובות – הקודם נפרע ראשון;","צוויי חובות – דער פריערדיגער ווערט ערשט באצאלט;"),li),{fs:15,c:GR})+T(260,378,L(R("a debt and an inheritance – the debt comes first","חוב וירושה – החוב קודם","א חוב און א ירושה – דער חוב גייט פאר"),li),{fs:15,c:GR});
+ return SV(h,394)}
 // 12:1 – feeding her daughter 5 years (family tree)
 function dtrSVG(li){let h=TTL(R("He agreed to feed her daughter 5 years","פסקה עמו שיזון את בתה ה׳ שנים","ער האט מסכים געווען צו שפייזן איר טאכטער 5 יאר"),li).replace('font-size="22"','font-size="17"');
  const node=(x,y,w,t,c,fs=17)=>BOX(x-w/2,y-22,w,44,c,.14)+T(x,y+6,t,{fs,c:"#14213a",fw:800});
