@@ -127,7 +127,7 @@ function gSell(li){const W=460,H=290;let h="",g="";const X=x=>li?W-x:x;
  B.forEach((b,i)=>{const y=40+i*34;h+=`<rect x="${X(310)-130}" y="${y}" width="260" height="28" rx="7" fill="${b[2]?"#e8f5e9":"#f4f8fc"}" stroke="${b[2]?GRN:"#90a4ae"}" stroke-width="1.3"/>`+T(X(310),y+19,L(b[0],li)+": "+L(b[1],li),{fs:9.5,c:INK,fw:800});});
  h+=`<rect x="20" y="150" width="420" height="128" rx="12" fill="#fdecea" stroke="${RED}" stroke-width="1.6"/>`;
  h+=T(W/2,172,L(R("But not to be used as:","חוץ מארבעה דברים:","אבער נישט פאר:"),li),{fs:11,c:RED,fw:800});
- const F=[R("a bathhouse","מרחץ","א באד"),R("a tannery","בורסקי","א גארבעריי"),R("an immersion place","טבילה","א טבילה־ארט"),R("a beis hamayim","בית המים","א בית המים")];
+ const F=[R("a bathhouse","מרחץ","א באד"),R("a tannery","בורסקי","א פאבריק (בורסקי)"),R("an immersion place","טבילה","א טבילה־ארט"),R("a beis hamayim","בית המים","א בית המים")];
  F.forEach((f,i)=>{const x=X(75+i*103);h+=`<rect x="${x-46}" y="186" width="92" height="56" rx="9" fill="#fff" stroke="${RED}" stroke-width="1.2"/>`+T(x,208,"✗",{fs:18,c:RED,fw:900})+T(x,232,L(f,li),{fs:9.5,c:INK,fw:800});});
  h+=T(W/2,266,L(R("(a shul's holiness – not for disgraceful uses)","(משום כבוד – שלא ישתמשו בו לדבר בזיון)","(צוליב כבוד – נישט פאר א מיאוסע זאך)"),li),{fs:9,c:"#555",fw:700});
  return SV(W,H,h)}
@@ -206,6 +206,22 @@ function gAllDay(li){const W=460,H=290;let h="",g="";const X=x=>li?W-x:x;
  h+=T(W/2,266,L(R("A mitzvah of the night (reaping the omer, burning the fats) – the whole night","דבר שמצותו בלילה – כשר כל הלילה","א מצוה פון ביינאכט (קצירת העומר) – די גאנצע נאכט"),li),{fs:9,c:"#555",fw:700});
  return SV(W,H,h)}
 
-ADDMORE({"2-5":[R("The whole day","כל היום כשר","דער גאנצער טאג"),gAllDay,"mg25"],"3-5":[R("Yom Tov readings","קריאת המועדים","קריאה פון יום טוב"),gYTRead,"mg35"],"4-1":[R("Standing or sitting","עומד ויושב","שטייענדיג אדער זיצנדיג"),gStand,"mg41"],"4-8":[R("Tefillin","תפילין","תפילין"),gTefillin,"mg48"],"3-6":[R("Special readings","מה קורין","וואס לייענט מען"),gReadings,"mg36"],"3-2":[R("Selling a shul","מוכרין בית הכנסת","פארקויפן א שול"),gSell,"mg32"],"2-3":[R("A traveler on Purim","בן עיר שהלך לכרך","א גאסט אום פורים"),gTravel,"mg23"],"1-1":[R("Walled city, town or village","כרך, עיר או כפר","כרך, שטאט אדער דארף"),gCities,"mg11"],"2-1":[R("Reading the Megillah","קריאת המגילה","לייענען די מגילה"),gRead,"mg21"],"4-3":[R("Ten are needed","צריך עשרה","מ׳דארף צען"),gTen,"mg43"],"3-3":[R("A destroyed shul","בית הכנסת שחרב","א חרוב׳ע שול"),gRuin,"mg33"],"4-4":[R("Torah reading and translator","קריאה ותרגום","לייענען און מתרגם זיין"),gTurgum,"mg44"]},"megillah");
+// 4:6 – a minor, a pochei'ach, a blind man: what may each do?
+function gWho(li){const W=460,H=280;let h="",g="";const X=x=>li?W-x:x;
+ h+=T(W/2,20,L(R("Who may do what in shul?","קטן, פוחח וסומא","ווער מעג וואס טון אין שול?"),li),{fs:12,c:NAVY,fw:800});
+ const cols=[R("Reads Torah","קורא בתורה","לייענט אין תורה"),R("Translates","מתרגם","מתרגם"),R("Poreis al Shema","פורס על שמע","פורס על שמע"),R("Leads davening","עובר לפני התיבה","עובר לפני התיבה"),R("Birkas Kohanim","נושא כפיו","נשיאת כפים")];
+ const rows=[[R("A minor","קטן","א קטן"),[1,1,0,0,0]],[R("Pochei'ach","פוחח","א פוחח"),[0,1,1,0,0]],[R("Blind","סומא","א בלינדער"),[2,1,1,2,2]]];
+ const cx=k=>150+k*62;
+ g+=`<rect x="20" y="34" width="420" height="42" rx="6" fill="${NAVY}"/>`;
+ rows.forEach((r,i)=>g+=`<rect x="20" y="${80+i*40}" width="420" height="36" rx="6" fill="${i%2?"#f4f8fc":"#fff"}" stroke="#cfd8dc"/>`);
+ h+=MIR(li,W,g);
+ cols.forEach((c,k)=>h+=T(X(cx(k)),60,L(c,li),{fs:8,c:"#fff",fw:800}));
+ rows.forEach((r,i)=>{const y=80+i*40+23;h+=T(X(70),y,L(r[0],li),{fs:r[0][0].length>12?8:10,c:NAVY,fw:800});r[1].forEach((v,k)=>h+=T(X(cx(k)),y,v==1?"✓":v==0?"✗":"—",{fs:15,c:v==1?GRN:v==0?RED:"#999",fw:900}))});
+ h+=`<rect x="20" y="206" width="420" height="64" rx="12" fill="#fff8e1" stroke="${GOLD}" stroke-width="1.4"/>`;
+ h+=T(W/2,228,L(R("R' Yehuda: one who never saw light may not say poreis al Shema","רבי יהודה: כל שלא ראה מאורות מימיו – אינו פורס על שמע","רבי יהודה: ווער ס׳האט קיינמאל נישט געזען ליכט – איז נישט פורס על שמע"),li),{fs:9,c:INK,fw:800});
+ h+=T(W/2,252,L(R("The halacha is not like R' Yehuda","אין הלכה כרבי יהודה","די הלכה איז נישט ווי רבי יהודה"),li),{fs:9.5,c:GRN,fw:800});
+ return SV(W,H,h)}
+
+ADDMORE({"4-6":[R("Minor, pochei'ach, blind","קטן פוחח וסומא","קטן, פוחח, בלינדער"),gWho,"mg46"],"2-5":[R("The whole day","כל היום כשר","דער גאנצער טאג"),gAllDay,"mg25"],"3-5":[R("Yom Tov readings","קריאת המועדים","קריאה פון יום טוב"),gYTRead,"mg35"],"4-1":[R("Standing or sitting","עומד ויושב","שטייענדיג אדער זיצנדיג"),gStand,"mg41"],"4-8":[R("Tefillin","תפילין","תפילין"),gTefillin,"mg48"],"3-6":[R("Special readings","מה קורין","וואס לייענט מען"),gReadings,"mg36"],"3-2":[R("Selling a shul","מוכרין בית הכנסת","פארקויפן א שול"),gSell,"mg32"],"2-3":[R("A traveler on Purim","בן עיר שהלך לכרך","א גאסט אום פורים"),gTravel,"mg23"],"1-1":[R("Walled city, town or village","כרך, עיר או כפר","כרך, שטאט אדער דארף"),gCities,"mg11"],"2-1":[R("Reading the Megillah","קריאת המגילה","לייענען די מגילה"),gRead,"mg21"],"4-3":[R("Ten are needed","צריך עשרה","מ׳דארף צען"),gTen,"mg43"],"3-3":[R("A destroyed shul","בית הכנסת שחרב","א חרוב׳ע שול"),gRuin,"mg33"],"4-4":[R("Torah reading and translator","קריאה ותרגום","לייענען און מתרגם זיין"),gTurgum,"mg44"]},"megillah");
 
 })();

@@ -155,7 +155,7 @@ function cZugos(li){const W=460,H=300;let h="";const X=x=>li?W-x:x;
   [R("Yehoshua ben Perachyah","יהושע בן פרחיה","יהושע בן פרחיה"),0,R("Nitai HaArbeli","ניתאי הארבלי","ניתאי הארבלי"),1],
   [R("Yehudah ben Tabai","יהודה בן טבאי","יהודה בן טבאי"),0,R("Shimon ben Shetach","שמעון בן שטח","שמעון בן שטח"),1],
   [R("Shemayah","שמעיה","שמעיה"),1,R("Avtalyon","אבטליון","אבטליון"),0],
-  [R("Hillel ✓","הלל ✓","הלל ✓"),1,R("Shammai","שמאי","שמאי"),0]];
+  [R("Hillel","הלל","הלל"),1,R("Shammai","שמאי","שמאי"),0]];
  const lean=R("lean","סומך","סמיכה"),no=R("not","לא","נישט");
  Z.forEach((z,i)=>{const y=56+i*44;[[z[0],z[1],130],[z[2],z[3],330]].forEach(([nm,s,x])=>{
    h+=`<rect x="${X(x)-92}" y="${y}" width="184" height="36" rx="8" fill="${s?"#e8f5e9":"#fdecea"}" stroke="${s?GRN:RED}" stroke-width="1.6"/>`;
@@ -293,6 +293,24 @@ function cShavuos(li){const W=460,H=290;let h="",g="";const X=x=>li?W-x:x;
  h+=T(W/2,268,L(R("so no one thinks Shavuos is always on Sunday, like the Tzedukim","שלא לקיים דברי האומרים עצרת אחר השבת","מ׳זאל נישט מיינען ווי די צדוקים אז שבועות איז שטענדיג זונטאג"),li),{fs:9,c:"#555",fw:700});
  return SV(W,H,h)}
 
-ADDMORE({"2-4":[R("Shavuos and Shabbos","יום טבוח","שבועות און שבת"),cShavuos,"cg24"],"1-4":[R("Simchah – with what","במה יוצאין ידי שמחה","מיט וואס שמחה"),cSimcha,"cg14"],"2-3":[R("On Yom Tov itself","מביאין ביום טוב","אום יום טוב אליין"),cYomTov,"cg23"],"3-6":[R("All are chaverim","כל ישראל חברים","אלע זענען חברים"),cChaverim,"cg36"],"3-7":[R("After the regel","עבר הרגל","נאכ׳ן רגל"),cAfter,"cg37"],"3-1":[R("Terumah vs kodesh","חומר בקודש","תרומה און קודש"),cTK31,"cg31"],"3-2":[R("More for kodesh","עוד חומר בקודש","נאך ביי קודש"),cTK32,"cg32"],"3-3":[R("Terumah vs kodesh","חומר בקודש","תרומה און קודש"),cTK33,"cg33"],"2-6":[R("Immersed for which level?","הטובל לחולין…","פאר וועלכער מדרגה געטובלט?"),cTevila,"cg26"],"1-8":[R("Mountains on a hair","הררים התלויין בשערה","בערג אויף א האר"),cHair,"cg18"],"2-2":[R("The five pairs","הזוגות","די פינף זוגות"),cZugos,"cg22"],"2-7":[R("Levels of taharah","מעלות בטהרה","מדרגות פון טהרה"),cLevels,"cg27"],"1-6":[R("Making up the chagigah","תשלומין","משלים זיין די חגיגה"),cMakeup,"cg16"],"2-5":[R("Washing and dipping the hands","נטילה וטבילת ידיים","הענט וואשן און טובל זיין"),cHands,"cg25"],"1-2":[R("Re'iyah and chagigah","ראייה וחגיגה","ראיה און חגיגה"),cMaah,"cg12"],"2-1":[R("How many may learn","כמה לומדים","וויפל מעגן לערנען"),cTeach,"cg21"],"1-1":[R("Which child?","איזהו קטן","וועלכעס קינד?"),cChild,"cg11"],"1-5":[R("Shelamim or olos?","שלמים או עולות","שלמים אדער עולות?"),cEaters,"cg15"],"3-8":[R("The vessels of the Mikdash","כלי המקדש","די כלים פונעם מקדש"),cVessels,"cg38"]},"chagigah");
+// 1:3 – which korbanos on Yom Tov, which on Chol Hamoed, and from what money
+function cWhen(li){const W=460,H=300;let h="",g="";const X=x=>li?W-x:x;
+ h+=T(W/2,20,L(R("When, and from what money?","נדרים ונדבות במועד","ווען, און פון וועלכע געלט?"),li),{fs:12,c:NAVY,fw:800});
+ const cols=[R("Yom Tov","ביום טוב","יום טוב"),R("Chol Hamoed","בחול המועד","חול המועד"),R("Money","מאיזה כסף","פון וועלכע געלט")];
+ const rows=[[R("Olos of vows and gifts","נדרים ונדבות","עולות פון נדרים און נדבות"),"✗","✓",R("—","—","—")],[R("Olas re'iyah","עולת ראייה","עולת ראייה"),"✓","✓",R("only chulin","רק מן החולין","נאר חולין")],[R("Shalmei simchah","שלמי שמחה","שלמי שמחה"),"✓","✓",R("even ma'aser","אף ממעשר","אפילו מעשר")]];
+ const cx=[220,300,385];
+ g+=`<rect x="20" y="34" width="420" height="30" rx="6" fill="${NAVY}"/>`;
+ rows.forEach((r,i)=>g+=`<rect x="20" y="${68+i*40}" width="420" height="36" rx="6" fill="${i%2?"#f4f8fc":"#fff"}" stroke="#cfd8dc"/>`);
+ h+=MIR(li,W,g);
+ cols.forEach((c,k)=>h+=T(X(cx[k]),54,L(c,li),{fs:9.5,c:"#fff",fw:800}));
+ rows.forEach((r,i)=>{const y=68+i*40+23;h+=T(X(95),y,L(r[0],li),{fs:9,c:NAVY,fw:800});[r[1],r[2]].forEach((v,k)=>h+=T(X(cx[k]),y,v,{fs:15,c:v=="✓"?GRN:RED,fw:900}));h+=T(X(cx[2]),y,L(r[3],li),{fs:9,c:INK,fw:800})});
+ h+=`<rect x="20" y="194" width="420" height="96" rx="12" fill="#fff8e1" stroke="${GOLD}" stroke-width="1.4"/>`;
+ h+=T(W/2,214,L(R("The chagigah of the first day of Pesach – from what money?","חגיגת יום טוב הראשון של פסח","די חגיגה פון ערשטן טאג פסח – פון וועלכע געלט?"),li),{fs:9.5,c:NAVY,fw:800});
+ h+=T(W/2,238,L(R("Beis Shammai: only from chulin","בית שמאי: מן החולין","בית שמאי: נאר פון חולין"),li),{fs:9.5,c:INK,fw:800});
+ h+=T(W/2,260,L(R("✓ Beis Hillel: also from ma'aser","✓ בית הלל: מן המעשר","✓ בית הלל: אויך פון מעשר"),li),{fs:9.5,c:GRN,fw:800});
+ h+=T(W/2,280,L(R("(one animal from chulin, the rest may be from ma'aser money)","(בטופל – הראשונה מן החולין)","(איין בהמה פון חולין, די איבעריגע מעג זיין פון מעשר)"),li),{fs:8.5,c:"#555",fw:700});
+ return SV(W,H,h)}
+
+ADDMORE({"1-3":[R("Korbanos on the Moed","עולות ושלמים במועד","קרבנות אין מועד"),cWhen,"cg13"],"2-4":[R("Shavuos and Shabbos","יום טבוח","שבועות און שבת"),cShavuos,"cg24"],"1-4":[R("Simchah – with what","במה יוצאין ידי שמחה","מיט וואס שמחה"),cSimcha,"cg14"],"2-3":[R("On Yom Tov itself","מביאין ביום טוב","אום יום טוב אליין"),cYomTov,"cg23"],"3-6":[R("All are chaverim","כל ישראל חברים","אלע זענען חברים"),cChaverim,"cg36"],"3-7":[R("After the regel","עבר הרגל","נאכ׳ן רגל"),cAfter,"cg37"],"3-1":[R("Terumah vs kodesh","חומר בקודש","תרומה און קודש"),cTK31,"cg31"],"3-2":[R("More for kodesh","עוד חומר בקודש","נאך ביי קודש"),cTK32,"cg32"],"3-3":[R("Terumah vs kodesh","חומר בקודש","תרומה און קודש"),cTK33,"cg33"],"2-6":[R("Immersed for which level?","הטובל לחולין…","פאר וועלכער מדרגה געטובלט?"),cTevila,"cg26"],"1-8":[R("Mountains on a hair","הררים התלויין בשערה","בערג אויף א האר"),cHair,"cg18"],"2-2":[R("The five pairs","הזוגות","די פינף זוגות"),cZugos,"cg22"],"2-7":[R("Levels of taharah","מעלות בטהרה","מדרגות פון טהרה"),cLevels,"cg27"],"1-6":[R("Making up the chagigah","תשלומין","משלים זיין די חגיגה"),cMakeup,"cg16"],"2-5":[R("Washing and dipping the hands","נטילה וטבילת ידיים","הענט וואשן און טובל זיין"),cHands,"cg25"],"1-2":[R("Re'iyah and chagigah","ראייה וחגיגה","ראיה און חגיגה"),cMaah,"cg12"],"2-1":[R("How many may learn","כמה לומדים","וויפל מעגן לערנען"),cTeach,"cg21"],"1-1":[R("Which child?","איזהו קטן","וועלכעס קינד?"),cChild,"cg11"],"1-5":[R("Shelamim or olos?","שלמים או עולות","שלמים אדער עולות?"),cEaters,"cg15"],"3-8":[R("The vessels of the Mikdash","כלי המקדש","די כלים פונעם מקדש"),cVessels,"cg38"]},"chagigah");
 
 })();
