@@ -100,7 +100,7 @@ function mgDayNight(li){const W=460,H=230;let h="";
  const dx=dX+107,nx=nX+107;
  h+=T(dx,44,"☀ "+L(R("All day","כל היום","גאנצן טאג"),li),{fs:16,c:"#8a6d00",fw:800});
  d.forEach((x,i)=>h+=T(dx,76+i*24,L(x,li),{fs:14,c:INK,fw:700}));
- h+=T(nx,44,"☾ "+L(R("All night","כל הלילה","גאנצע נאכט"),li),{fs:16,c:"#ffd27a",fw:800});
+ h+=T(nx,44,"🌙 "+L(R("All night","כל הלילה","גאנצע נאכט"),li),{fs:16,c:"#ffd27a",fw:800});
  n.forEach((x,i)=>h+=T(nx,86+i*30,L(x,li),{fs:14,c:"#fff",fw:700}));
  return MW(W,H,h)}
 function mgScroll(li){const W=460,H=170;let h="";

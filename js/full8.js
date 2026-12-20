@@ -26,7 +26,7 @@ const SQ={
  {a:[X("🌵",R("aylonis","אילונית","אילונית")),{e:"U"}],r:R("Disqualified – she is still his brother's wife","פסלוה – עומדת באיסור אשת אח","פסול – זי איז נאך א ברודערס ווייב"),k:"none"}]},
 "8:6":{t:R("A kohen like this – does his wife eat teruma?","כהן כזה – האם מאכיל את אשתו?","אזא כהן – עסט זיין ווייב תרומה?"),rows:[
  {a:[X("☀️",R("saris chama","סריס חמה","סריס חמה"))],r:R("✓ feeds her","✓ מאכילה","✓ ער מאכיל׳ט"),k:"ok"},
- {a:[X("⚧",R("androginos","אנדרוגינוס","אנדרוגינוס"))],r:R("R' Yosi & R' Shimon: feeds · R' Yosi retracted: a category of its own – doesn't feed","ר׳ יוסי ור׳ שמעון: מאכיל · ר׳ יוסי חזר בו: בריה בפני עצמה – אינו מאכיל","ר׳ יוסי און ר׳ שמעון: יא · ר׳ יוסי האט זיך צוריקגעצויגן: א באזונדערע בריאה – נישט"),k:"need"},
+ {a:[X("👤",R("androginos","אנדרוגינוס","אנדרוגינוס"))],r:R("R' Yosi & R' Shimon: feeds · R' Yosi retracted: a category of its own – doesn't feed","ר׳ יוסי ור׳ שמעון: מאכיל · ר׳ יוסי חזר בו: בריה בפני עצמה – אינו מאכיל","ר׳ יוסי און ר׳ שמעון: יא · ר׳ יוסי האט זיך צוריקגעצויגן: א באזונדערע בריאה – נישט"),k:"need"},
  {a:[X("❓",R("tumtum found male","טומטום שנקרע ונמצא זכר","טומטום – געפונען א זכר"))],r:R("R' Yehuda: no chalitza (like a saris) – not the halacha","ר׳ יהודה: לא יחלוץ (כסריס) – ואין הלכה כמותו","ר׳ יהודה: קיין חליצה (ווי א סריס) – נישט די הלכה"),k:"need"}]}
 };
 window.F=(window.F||[]).concat([

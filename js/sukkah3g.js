@@ -29,7 +29,7 @@ const G={
   ["gl_cutmid",R("Middle leaf (tiyomes) cut","נקטם העלה האמצעי","דער מיטלסטער בלאט אפגעשניטן"),P],
   ["gl_splitd",R("Tiyomes split down to the spine","נחלקה התיומת עד השדרה","די תיומת צעשפאלטן ביז דער שדרה"),P],
   ["gl_split",R("Tiyomes split a little – many say kosher; best to avoid","נחלקה מעט – רבים מכשירים, ומהדרין נזהרים","א ביסל צעשפאלטן – כשר, מהדרין נעמען נישט"),M],
-  ["gl_spread",R("Nifretzu – spread like a broom","נפרצו עליו – כמו מכבדת","נפרצו – צעשפרייט ווי א בעזעם"),P],
+  ["gl_spread",R("Nifretzu – spread like a broom","נפרצו עליו – כמו מכבדת","נפרצו – אויסגעשפרייט ווי א בעזעם"),P],
   ["gl_sep",R("Nifredu – apart on top, attached below","נפרדו – למטה מחוברין, למעלה נפרדין","נפרדו – אויבן צעשיידט, אונטן צוזאמען"),K],
   ["gl_fwd",R("Bent forward (front side)","עקום לפניו","געבויגן פאראויס"),P],
   ["gl_back",R("Bent backward – that's how it grows","עקום לאחריו – כך בריתו","געבויגן צוריק – אזוי וואקסט ער"),K],
