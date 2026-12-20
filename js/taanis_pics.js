@@ -326,7 +326,35 @@ function tWeek(li){const W=460,H=250;let h="";const X=x=>li?W-x:x;
  h+=T(W/2,226,L(R("Each day they read from the story of Creation","בכל יום קורין במעשה בראשית","יעדן טאג לייענט מען פון מעשה בראשית"),li),{fs:9.5,c:"#555",fw:700});
  return SV(W,H,h)}
 
-ADDMORE({"4-3":[R("The maamad's week","אנשי מעמד","די וואך פון מעמד"),tWeek,"tn43"],"3-3":[R("One town without rain","עיר אחת","איין שטאט אן רעגן"),tOneTown,"tn33"],"2-4":[R("He Who answered","מי שענה","דער וואס האט נענה געווען"),tMiSheana,"tn24"],"2-2":[R("24 brachos","עשרים וארבע ברכות","24 ברכות"),tTwentyFour,"tn22"],"2-3":[R("The six brachos","שש הברכות","די זעקס ברכות"),tSix,"tn23"],"3-2":[R("Rain, but not for all","גשמים שלא לכל","רעגן, נישט פאר אלעס"),tWhichRain,"tn32"],"2-6":[R("Kohanim on duty","אנשי משמר","די כהנים אויף דינסט"),tMishmar,"tn26"],"2-10":[R("No community fast","אין גוזרין תענית","קיין תענית פאר׳ן ציבור"),tNoFast,"tn210"],"3-1":[R("Cry out at once","מתריעין מיד","גלייך שרייען"),tChanged,"tn31"],"1-2":[R("When rain is mentioned","הזכרת גשמים","ווען מ׳דערמאנט רעגן"),tRainSeason,"tn12"],"1-6":[R("Steps 3 and 4","שלב ג׳ וד׳","דריטער און פערטער שטאפל"),tLadder([2,3]),"tn16"]},"taanis");
+// 4:5 – the nine days of the wood offering
+function tWood(li){const W=460,H=330;let h="",g="";const X=x=>li?W-x:x;
+ h+=T(W/2,20,L(R("Nine days a family brought wood for the Mizbe'ach","זמן עצי כהנים והעם – תשעה","ניין טעג האט א משפחה געברענגט האלץ פאר׳ן מזבח"),li),{fs:11.5,c:NAVY,fw:800});
+ const rows=[["1 Nissan","א׳ ניסן","א׳ ניסן","Arach ben Yehudah","ארח בן יהודה"],["20 Tammuz","כ׳ תמוז","כ׳ תמוז","David ben Yehudah","דוד בן יהודה"],["5 Av","ה׳ אב","ה׳ אב","Par'osh ben Yehudah","פרעוש בן יהודה"],["7 Av","ז׳ אב","ז׳ אב","Yonadav ben Rechav","יונדב בן רכב"],["10 Av","י׳ אב","י׳ אב","Sena'ah ben Binyamin","סנאה בן בנימין"],["15 Av","ט״ו אב","ט״ו אב","Zatu ben Yehudah + kohanim, levi'im…","זתוא בן יהודה + כהנים, לוים…"],["20 Av","כ׳ אב","כ׳ אב","Pachas Mo'av ben Yehudah","פחת מואב בן יהודה"],["20 Elul","כ׳ אלול","כ׳ אלול","Adin ben Yehudah","עדין בן יהודה"],["1 Teves","א׳ טבת","א׳ טבת","Par'osh – a second time","פרעוש – פעם שניה"]];
+ rows.forEach((r,i)=>{const y=34+i*28;g+=`<rect x="20" y="${y}" width="420" height="24" rx="6" fill="${i==8?"#fff8e1":(i%2?"#f4f8fc":"#ffffff")}" stroke="${i==8?GOLD:"#cfd8dc"}" stroke-width="1.2"/><rect x="20" y="${y}" width="86" height="24" rx="6" fill="${NAVY}"/>`;});
+ h+=MIR(li,W,g);
+ rows.forEach((r,i)=>{const y=34+i*28;h+=T(X(63),y+16,L(R(r[0],r[1],r[2]),li),{fs:10,c:"#fff",fw:800});h+=T(X(270),y+16,L(R(r[3],r[4],r[4]),li),{fs:10,c:INK,fw:800});});
+ h+=T(W/2,302,L(R("1 Teves: Chanukah + Rosh Chodesh + wood – no maamad at all","א׳ טבת: הלל, מוסף וקרבן עצים – לא היה בו מעמד","א׳ טבת: חנוכה, ראש חודש און האלץ – קיין מעמד בכלל"),li),{fs:9.5,c:RED,fw:800});
+ h+=T(W/2,320,L(R("Each family made its day a Yom Tov","וכל משפחה עשתה יומה יום טוב","יעדע משפחה האט געמאכט איר טאג א יום טוב"),li),{fs:9,c:"#555",fw:700});
+ return SV(W,H,h)}
+
+// 4:4 – which maamad is skipped on a busy day
+function tMaamad(li){const W=460,H=270;let h="",g="";const X=x=>li?W-x:x;
+ h+=T(W/2,20,L(R("A busy day in the Mikdash – the maamad's reading is skipped","אין בו מעמד","א טאג מיט מער עבודה – דער מעמד לייענט נישט"),li),{fs:11,c:NAVY,fw:800});
+ g+=`<rect x="20" y="34" width="420" height="26" rx="6" fill="${NAVY}"/>`;
+ for(let i=0;i<3;i++)g+=`<rect x="20" y="${64+i*44}" width="420" height="40" rx="6" fill="${i%2?"#f4f8fc":"#fff"}" stroke="#cfd8dc"/>`;
+ h+=MIR(li,W,g);
+ const cx=[90,240,370];
+ h+=T(X(cx[0]),52,L(R("The day has…","יום ש…","דער טאג האט…"),li),{fs:10,c:"#fff",fw:800})+T(X(cx[1]),52,L(R("R' Akiva (first)","רבי עקיבא","רבי עקיבא (פריער)"),li),{fs:10,c:"#fff",fw:800})+T(X(cx[2]),52,L(R("Ben Azzai","בן עזאי","בן עזאי"),li),{fs:10,c:"#fff",fw:800});
+ const rows=[[R("Hallel (Chanukah)","הלל","הלל (חנוכה)"),R("no Shacharis","אין בשחרית","נישט שחרית"),R("no Shacharis","אין בשחרית","נישט שחרית")],
+  [R("Mussaf (Rosh Chodesh)","קרבן מוסף","מוסף (ראש חודש)"),R("not even Ne'ilah","אף לא בנעילה","אפילו נישט נעילה"),R("no Minchah","אין במנחה","נישט מנחה")],
+  [R("Wood offering","קרבן עצים","האלץ-קרבן"),R("no Minchah","אין במנחה","נישט מנחה"),R("not even Ne'ilah","אף לא בנעילה","אפילו נישט נעילה")]];
+ rows.forEach((r,i)=>{const y=64+i*44+25;r.forEach((c,k)=>h+=T(X(cx[k]),y,L(c,li),{fs:10,c:k?INK:NAVY,fw:800}))});
+ h+=`<rect x="20" y="202" width="420" height="58" rx="12" fill="#fff8e1" stroke="${GOLD}" stroke-width="1.4"/>`;
+ h+=T(W/2,224,L(R("R' Akiva went back and taught like Ben Azzai","חזר רבי עקיבא להיות שונה כבן עזאי","רבי עקיבא האט זיך צוריקגעצויגן און געלערנט ווי בן עזאי"),li),{fs:10,c:INK,fw:800});
+ h+=T(W/2,246,L(R("The wood offering is from the Sofrim – it needed extra strength","קרבן עצים מדברי סופרים – צריך חיזוק","דער האלץ-קרבן איז מדברי סופרים – ער האט געדארפט א חיזוק"),li),{fs:9,c:"#555",fw:700});
+ return SV(W,H,h)}
+
+ADDMORE({"4-4":[R("Skipping the maamad","אין בו מעמד","דער מעמד לייענט נישט"),tMaamad,"tn44"],"4-5":[R("The wood offering","זמן עצי כהנים","דער האלץ-קרבן"),tWood,"tn45"],"4-3":[R("The maamad's week","אנשי מעמד","די וואך פון מעמד"),tWeek,"tn43"],"3-3":[R("One town without rain","עיר אחת","איין שטאט אן רעגן"),tOneTown,"tn33"],"2-4":[R("He Who answered","מי שענה","דער וואס האט נענה געווען"),tMiSheana,"tn24"],"2-2":[R("24 brachos","עשרים וארבע ברכות","24 ברכות"),tTwentyFour,"tn22"],"2-3":[R("The six brachos","שש הברכות","די זעקס ברכות"),tSix,"tn23"],"3-2":[R("Rain, but not for all","גשמים שלא לכל","רעגן, נישט פאר אלעס"),tWhichRain,"tn32"],"2-6":[R("Kohanim on duty","אנשי משמר","די כהנים אויף דינסט"),tMishmar,"tn26"],"2-10":[R("No community fast","אין גוזרין תענית","קיין תענית פאר׳ן ציבור"),tNoFast,"tn210"],"3-1":[R("Cry out at once","מתריעין מיד","גלייך שרייען"),tChanged,"tn31"],"1-2":[R("When rain is mentioned","הזכרת גשמים","ווען מ׳דערמאנט רעגן"),tRainSeason,"tn12"],"1-6":[R("Steps 3 and 4","שלב ג׳ וד׳","דריטער און פערטער שטאפל"),tLadder([2,3]),"tn16"]},"taanis");
 
 
 })();

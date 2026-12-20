@@ -163,6 +163,25 @@ function gTefillin(li){const W=460,H=280;let h="",g="";const X=x=>li?W-x:x;
  Rw.forEach((r,i)=>{const y=180+i*32;const ok=r[1]=="✓";h+=`<rect x="20" y="${y}" width="420" height="26" rx="7" fill="${ok?"#e8f5e9":"#fdecea"}" stroke="${ok?GRN:RED}" stroke-width="1.2"/>`+T(X(215),y+18,L(r[0],li),{fs:9.3,c:INK,fw:800})+T(X(424),y+19,r[1],{fs:14,c:ok?GRN:RED,fw:900});});
  return SV(W,H,h)}
 
-ADDMORE({"4-8":[R("Tefillin","תפילין","תפילין"),gTefillin,"mg48"],"3-6":[R("Special readings","מה קורין","וואס לייענט מען"),gReadings,"mg36"],"3-2":[R("Selling a shul","מוכרין בית הכנסת","פארקויפן א שול"),gSell,"mg32"],"2-3":[R("A traveler on Purim","בן עיר שהלך לכרך","א גאסט אום פורים"),gTravel,"mg23"],"1-1":[R("Walled city, town or village","כרך, עיר או כפר","כרך, שטאט אדער דארף"),gCities,"mg11"],"2-1":[R("Reading the Megillah","קריאת המגילה","לייענען די מגילה"),gRead,"mg21"],"4-3":[R("Ten are needed","צריך עשרה","מ׳דארף צען"),gTen,"mg43"],"3-3":[R("A destroyed shul","בית הכנסת שחרב","א חרוב׳ע שול"),gRuin,"mg33"],"4-4":[R("Torah reading and translator","קריאה ותרגום","לייענען און מתרגם זיין"),gTurgum,"mg44"]},"megillah");
+// 4:1 – reading the Megillah standing or sitting; three olim on weekdays
+function gStand(li){const W=460,H=280;let h="",g="";const X=x=>li?W-x:x;
+ h+=T(W/2,20,L(R("Reading the Megillah – any way is good","הקורא את המגילה – עומד ויושב","לייענען די מגילה – סיי ווי ס׳איז גוט"),li),{fs:12,c:NAVY,fw:800});
+ g+=`<rect x="12" y="32" width="140" height="130" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2"/><rect x="160" y="32" width="140" height="130" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2"/><rect x="308" y="32" width="140" height="130" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2"/>`;
+ const scroll=(x,y)=>`<rect x="${x-14}" y="${y}" width="28" height="20" fill="#fff8e1" stroke="#a1887f"/><rect x="${x-18}" y="${y-2}" width="5" height="24" rx="2" fill="#8d6e63"/><rect x="${x+13}" y="${y-2}" width="5" height="24" rx="2" fill="#8d6e63"/>`;
+ const man=(x,y,sit)=>`<circle cx="${x}" cy="${y}" r="10" fill="#37474f"/><rect x="${x-13}" y="${y-14}" width="26" height="6" rx="2" fill="#212121"/><rect x="${x-12}" y="${y+11}" width="24" height="${sit?26:40}" rx="6" fill="#263238"/>`+(sit?`<rect x="${x-22}" y="${y+4}" width="6" height="66" fill="#8d6e63"/><rect x="${x-22}" y="${y+36}" width="46" height="6" fill="#8d6e63"/><rect x="${x-20}" y="${y+42}" width="5" height="28" fill="#8d6e63"/><rect x="${x+18}" y="${y+42}" width="5" height="28" fill="#8d6e63"/><rect x="${x-8}" y="${y+30}" width="36" height="8" rx="3" fill="#263238"/><rect x="${x+22}" y="${y+30}" width="8" height="38" rx="3" fill="#263238"/>`:`<rect x="${x-10}" y="${y+51}" width="8" height="18" fill="#263238"/><rect x="${x+2}" y="${y+51}" width="8" height="18" fill="#263238"/>`);
+ g+=man(82,62,0)+scroll(82,92);
+ g+=man(222,62,1)+scroll(244,92);
+ g+=man(358,62,0)+man(398,62,0)+scroll(378,92);
+ h+=MIR(li,W,g);
+ h+=T(X(82),152,L(R("✓ standing","✓ עומד","✓ שטייענדיג"),li),{fs:10.5,c:GRN,fw:800});
+ h+=T(X(230),152,L(R("✓ sitting","✓ יושב","✓ זיצנדיג"),li),{fs:10.5,c:GRN,fw:800});
+ h+=T(X(378),152,L(R("✓ even two together","✓ קראה אחד, קראוה שנים","✓ אפילו צוויי צוזאמען"),li),{fs:10,c:GRN,fw:800});
+ h+=`<rect x="20" y="174" width="420" height="94" rx="12" fill="#fff8e1" stroke="${GOLD}" stroke-width="1.4"/>`;
+ h+=T(W/2,196,L(R("Torah reading – Monday, Thursday and Shabbos Minchah","בשני ובחמישי ובשבת במנחה","קריאת התורה – מאנטאג, דאנערשטאג און שבת מנחה"),li),{fs:10,c:NAVY,fw:800});
+ h+=T(W/2,222,L(R("3 olim – no fewer and no more","קורין שלשה – אין פוחתין ואין מוסיפין","3 עולים – נישט ווייניגער און נישט מער"),li),{fs:12,c:INK,fw:900});
+ h+=T(W/2,250,L(R("and no haftarah","ואין מפטירין בנביא","און קיין הפטרה"),li),{fs:10,c:"#555",fw:700});
+ return SV(W,H,h)}
+
+ADDMORE({"4-1":[R("Standing or sitting","עומד ויושב","שטייענדיג אדער זיצנדיג"),gStand,"mg41"],"4-8":[R("Tefillin","תפילין","תפילין"),gTefillin,"mg48"],"3-6":[R("Special readings","מה קורין","וואס לייענט מען"),gReadings,"mg36"],"3-2":[R("Selling a shul","מוכרין בית הכנסת","פארקויפן א שול"),gSell,"mg32"],"2-3":[R("A traveler on Purim","בן עיר שהלך לכרך","א גאסט אום פורים"),gTravel,"mg23"],"1-1":[R("Walled city, town or village","כרך, עיר או כפר","כרך, שטאט אדער דארף"),gCities,"mg11"],"2-1":[R("Reading the Megillah","קריאת המגילה","לייענען די מגילה"),gRead,"mg21"],"4-3":[R("Ten are needed","צריך עשרה","מ׳דארף צען"),gTen,"mg43"],"3-3":[R("A destroyed shul","בית הכנסת שחרב","א חרוב׳ע שול"),gRuin,"mg33"],"4-4":[R("Torah reading and translator","קריאה ותרגום","לייענען און מתרגם זיין"),gTurgum,"mg44"]},"megillah");
 
 })();
