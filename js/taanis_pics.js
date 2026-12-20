@@ -257,7 +257,47 @@ function tWhichRain(li){const W=460,H=262;let h="";const X=x=>li?W-x:x;
  h+=T(W/2,244,"✓ "+L(R("In all three cases – cry out right away","בכל השלשה – מתריעין מיד","אין אלע דריי פאלן – שרייט מען גלייך"),li),{fs:11,c:GRN,fw:800});
  return SV(W,H,h)}
 
-ADDMORE({"3-2":[R("Rain, but not for all","גשמים שלא לכל","רעגן, נישט פאר אלעס"),tWhichRain,"tn32"],"2-6":[R("Kohanim on duty","אנשי משמר","די כהנים אויף דינסט"),tMishmar,"tn26"],"2-10":[R("No community fast","אין גוזרין תענית","קיין תענית פאר׳ן ציבור"),tNoFast,"tn210"],"3-1":[R("Cry out at once","מתריעין מיד","גלייך שרייען"),tChanged,"tn31"],"1-2":[R("When rain is mentioned","הזכרת גשמים","ווען מ׳דערמאנט רעגן"),tRainSeason,"tn12"],"1-6":[R("Steps 3 and 4","שלב ג׳ וד׳","דריטער און פערטער טריט"),tLadder([2,3]),"tn16"]},"taanis");
+// 2:2 – the shliach tzibbur on a fast day: 18 + 6 = 24 brachos
+function tTwentyFour(li){const W=460,H=270;let h="";const X=x=>li?W-x:x;
+ h+=T(W/2,20,L(R("On the public fast: the chazzan says 24 brachos","עשרים וארבע ברכות","דער שליח ציבור זאגט 24 ברכות"),li),{fs:12,c:NAVY,fw:800});
+ for(let i=0;i<24;i++){const ex=i>=7&&i<13;const c=i%12,r=(i/12|0);const x=X(40+c*34),y=46+r*40;
+  h+=`<rect x="${x-14}" y="${y}" width="28" height="30" rx="5" fill="${ex?"#fff3c4":"#eef2fa"}" stroke="${ex?GOLD:NAVY}" stroke-width="1.6"/>`+T(x,y+20,String(i+1),{fs:10,c:ex?"#8a6d00":NAVY,fw:800});}
+ h+=T(X(130),150,L(R("18 every day","שמונה עשרה","די 18 פון יעדן טאג"),li),{fs:11,c:NAVY,fw:800})+T(X(330),150,L(R("+ 6 added (after Go'el Yisroel)","+ שש (אחרי גואל ישראל)","+ 6 צוגעלייגט (נאך גואל ישראל)"),li),{fs:11,c:"#8a6d00",fw:800});
+ h+=`<rect x="20" y="168" width="420" height="90" rx="12" fill="#f4f8fc" stroke="${NAVY}" stroke-width="1.4"/>`;
+ h+=T(W/2,190,L(R("Who goes before the aron?","מי יורד לפני התיבה?","ווער גייט פאר׳ן עמוד?"),li),{fs:11,c:NAVY,fw:800});
+ h+=T(W/2,212,L(R("an elder who knows the davening","זקן ורגיל","אן עלטערער וואס קען דאס דאווענען"),li),{fs:10.5,c:INK,fw:700});
+ h+=T(W/2,232,L(R("with children and an empty house (nothing to feed them)","ויש לו בנים וביתו ריקם","מיט קינדער און א ליידיגע שטוב"),li),{fs:10.5,c:INK,fw:700});
+ h+=T(W/2,250,L(R("– so his heart is whole in prayer","– כדי שיהא לבו שלם בתפילה","– זיין הארץ זאל זיין גאנץ אין דאווענען"),li),{fs:10,c:"#555",fw:700});
+ return SV(W,H,h)}
+// 2:3 – the six added brachos
+function tSix(li){const W=460,H=280;let h="";const X=x=>li?W-x:x;
+ h+=T(W/2,20,L(R("The six added brachos","ואלו הן – שש הברכות","די זעקס צוגעלייגטע ברכות"),li),{fs:12.5,c:NAVY,fw:800});
+ const S=[R("Zichronos","זכרונות","זכרונות"),R("Shofaros","שופרות","שופרות"),R("El Hashem batzarasa li","אל ה׳ בצרתה לי","אל ה׳ בצרתה לי"),R("Esa einai el heharim","אשא עיני אל ההרים","אשא עיני אל ההרים"),R("Mima'amakim","ממעמקים","ממעמקים"),R("Tefillah le'ani","תפלה לעני","תפלה לעני")];
+ S.forEach((s,i)=>{const c=i%2,r=(i/2|0);const x=X(c?340:120),y=38+r*44;
+  h+=`<rect x="${x-100}" y="${y}" width="200" height="36" rx="9" fill="#eef2fa" stroke="${NAVY}" stroke-width="1.5"/>`+T(x,y+23,(i+1)+". "+L(s,li),{fs:11,c:NAVY,fw:800});});
+ h+=`<rect x="20" y="176" width="420" height="92" rx="12" fill="#fff8e1" stroke="${GOLD}" stroke-width="1.6"/>`;
+ h+=T(W/2,198,L(R("R' Yehuda: not Zichronos and Shofaros – instead:","רבי יהודה: לא זכרונות ושופרות, אלא:","רבי יהודה: נישט זכרונות און שופרות, נאר:"),li),{fs:10.5,c:"#8a6d00",fw:800});
+ h+=T(W/2,222,L(R("Ra'av ki yihyeh · Dever ki yihyeh","רעב כי יהיה · דבר כי יהיה","רעב כי יהיה · דבר כי יהיה"),li),{fs:10.5,c:INK,fw:700});
+ h+=T(W/2,244,L(R("Asher hayah dvar Hashem el Yirmiyahu (the droughts)","אשר היה דבר ה׳ אל ירמיהו על דברי הבצרות","אשר היה דבר ה׳ אל ירמיהו (וועגן די טריקעניש)"),li),{fs:10,c:INK,fw:700});
+ return SV(W,H,h)}
+
+// 2:4 – "Mi she'ana" for each bracha
+function tMiSheana(li){const W=460,H=330;let h="";const X=x=>li?W-x:x;
+ h+=T(W/2,20,L(R("\"He Who answered…\" – one for each bracha","מי שענה – לכל ברכה","״מי שענה…״ – ביי יעדער ברכה"),li),{fs:12,c:NAVY,fw:800});
+ const Rw=[[R("Avraham – Har HaMoriah","אברהם – בהר המוריה","אברהם – הר המוריה"),R("Go'el Yisroel","גואל ישראל","גואל ישראל")],
+  [R("our fathers – Yam Suf","אבותינו – על ים סוף","אונזערע אבות – ים סוף"),R("Zocher hanishkachos","זוכר הנשכחות","זוכר הנשכחות")],
+  [R("Yehoshua – Gilgal","יהושע – בגלגל","יהושע – גלגל"),R("Shomea teruah","שומע תרועה","שומע תרועה")],
+  [R("Shmuel – Mitzpah","שמואל – במצפה","שמואל – מצפה"),R("Shomea tze'akah","שומע צעקה","שומע צעקה")],
+  [R("Eliyahu – Har HaCarmel","אליהו – בהר הכרמל","אליהו – הר הכרמל"),R("Shomea tefillah","שומע תפלה","שומע תפלה")],
+  [R("Yonah – inside the fish","יונה – ממעי הדגה","יונה – אין פיש׳ס בויך"),R("Ha'oneh b'es tzarah","העונה בעת צרה","העונה בעת צרה")],
+  [R("David and Shlomo – Yerushalayim","דוד ושלמה – בירושלים","דוד און שלמה – ירושלים"),R("Hamerachem al ha'aretz","המרחם על הארץ","המרחם על הארץ")]];
+ h+=T(X(130),46,L(R("He Who answered…","מי שענה את…","דער וואס האט נענה געווען…"),li),{fs:10,c:"#555",fw:800})+T(X(350),46,L(R("Baruch Atah Hashem…","ברוך אתה ה׳…","ברוך אתה ה׳…"),li),{fs:10,c:"#555",fw:800});
+ Rw.forEach((r,i)=>{const y=54+i*38;
+  h+=`<rect x="${X(130)-112}" y="${y}" width="224" height="30" rx="8" fill="#eef2fa" stroke="${NAVY}" stroke-width="1.4"/><rect x="${X(350)-92}" y="${y}" width="184" height="30" rx="8" fill="#fff8e1" stroke="${GOLD}" stroke-width="1.4"/>`;
+  h+=T(X(130),y+20,(i+1)+". "+L(r[0],li),{fs:10.5,c:NAVY,fw:800})+T(X(350),y+20,L(r[1],li),{fs:10.5,c:"#8a6d00",fw:800})+T(X(242),y+20,li?"←":"→",{fs:13,c:"#777",fw:800});});
+ return SV(W,H,h)}
+
+ADDMORE({"2-4":[R("He Who answered","מי שענה","דער וואס האט נענה געווען"),tMiSheana,"tn24"],"2-2":[R("24 brachos","עשרים וארבע ברכות","24 ברכות"),tTwentyFour,"tn22"],"2-3":[R("The six brachos","שש הברכות","די זעקס ברכות"),tSix,"tn23"],"3-2":[R("Rain, but not for all","גשמים שלא לכל","רעגן, נישט פאר אלעס"),tWhichRain,"tn32"],"2-6":[R("Kohanim on duty","אנשי משמר","די כהנים אויף דינסט"),tMishmar,"tn26"],"2-10":[R("No community fast","אין גוזרין תענית","קיין תענית פאר׳ן ציבור"),tNoFast,"tn210"],"3-1":[R("Cry out at once","מתריעין מיד","גלייך שרייען"),tChanged,"tn31"],"1-2":[R("When rain is mentioned","הזכרת גשמים","ווען מ׳דערמאנט רעגן"),tRainSeason,"tn12"],"1-6":[R("Steps 3 and 4","שלב ג׳ וד׳","דריטער און פערטער טריט"),tLadder([2,3]),"tn16"]},"taanis");
 
 
 })();

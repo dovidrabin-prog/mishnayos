@@ -141,7 +141,60 @@ function kMole(li){const W=460,H=270;let h="",g="";const X=x=>li?W-x:x;
  h+=T(X(343),206,L(R("✓ only not the usual way","✓ שלא כדרכו","✓ נאר נישט ווי געווענליך"),li),{fs:10.5,c:"#8a6d00",fw:800})+T(X(343),222,L(R("(stick in a rod and wiggle it)","(נועץ שפוד ומקשקש)","(אריינשטעקן א שטעקן און שאקלען)"),li),{fs:9.5,c:"#555",fw:700});
  h+=T(W/2,254,L(R("Tanna Kamma: in both – only not the usual way","תנא קמא: בשתיהן – שלא כדרכו","תנא קמא: ביי ביידע – נאר נישט ווי געווענליך"),li),{fs:10,c:"#555",fw:700});
  return SV(W,H,h)}
+
+// 1:3 – watering tree to tree on Chol Hamoed
+function kTrees(li){const W=460,H=270;let h="",g="";const X=x=>li?W-x:x;
+ h+=T(W/2,20,L(R("Watering trees on Chol Hamoed (R' Eliezer ben Yaakov)","מן האילן לאילן (רבי אליעזר בן יעקב)","וואסער פון בוים צו בוים (רבי אליעזר בן יעקב)"),li),{fs:12,c:NAVY,fw:800});
+ g+=`<rect x="12" y="34" width="250" height="150" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2.2"/><rect x="274" y="34" width="174" height="150" rx="12" fill="#fdecea" stroke="${RED}" stroke-width="2.2"/>`;
+ g+=`<rect x="22" y="140" width="230" height="14" fill="#a1887f"/>`;
+ [60,200].forEach(x=>g+=`<rect x="${x-5}" y="96" width="10" height="46" fill="#6d4c41"/><circle cx="${x}" cy="84" r="24" fill="#66bb6a"/><ellipse cx="${x}" cy="146" rx="22" ry="5" fill="#4fc3f7"/>`);
+ g+=`<path d="M84 147 L172 147" fill="none" stroke="#1e88e5" stroke-width="3" marker-end="url(#kt)"/><defs><marker id="kt" markerWidth="5" markerHeight="5" refX="6" refY="4" orient="auto" viewBox="0 0 8 8"><path d="M0 0 L8 4 L0 8z" fill="#1e88e5"/></marker></defs>`;
+  g+=`<rect x="284" y="120" width="154" height="34" fill="#4fc3f7" opacity=".85"/><rect x="284" y="150" width="154" height="6" fill="#a1887f"/>`;
+ for(let q=0;q<5;q++)g+=`<line x1="${300+q*30}" y1="120" x2="${300+q*30}" y2="98" stroke="#2e7d32" stroke-width="2.5"/>`;
+ h+=MIR(li,W,g);
+ h+=T(X(137),172,L(R("✓ lead the water from tree to tree","✓ מושכין מן האילן לאילן","✓ פירן דאס וואסער פון בוים צו בוים"),li),{fs:11,c:GRN,fw:800});
+ h+=T(X(361),76,"✗",{fs:26,c:RED,fw:900})+T(X(361),172,L(R("✗ not the whole field","✗ לא ישקה כל השדה","✗ נישט דעם גאנצן פעלד"),li),{fs:11,c:RED,fw:800});
+ h+=T(W/2,208,L(R("Seeds not watered before the Moed – don't start now","זרעים שלא שתו לפני המועד – לא ישקם","זאמען וואס מ׳האט נישט געגאסן פאר׳ן מועד – נישט אנהייבן יעצט"),li),{fs:10.5,c:INK,fw:800});
+ h+=T(W/2,232,L(R("Chachamim permit both","וחכמים מתירין בזה ובזה","די חכמים זענען מתיר ביידע"),li),{fs:10,c:"#555",fw:700});
+ h+=T(W/2,254,L(R("✓ Halacha like R' Eliezer ben Yaakov","✓ הלכה כרבי אליעזר בן יעקב","✓ די הלכה איז ווי רבי אליעזר בן יעקב"),li),{fs:10.5,c:GRN,fw:800});
+ return SV(W,H,h)}
+
+// 2:4 – moving things on Chol Hamoed
+function kMove(li){const W=460,H=270;let h="",g="";const X=x=>li?W-x:x;
+ h+=T(W/2,20,L(R("Moving things on Chol Hamoed","מפנין מבית לבית?","אריבערטראגן זאכן חול המועד"),li),{fs:12.5,c:NAVY,fw:800});
+ const house=(x,y,c)=>`<rect x="${x}" y="${y}" width="56" height="44" fill="${c}" stroke="#5d4037" stroke-width="1.6"/><path d="M${x-6} ${y} L${x+28} ${y-26} L${x+62} ${y}Z" fill="#a1887f" stroke="#5d4037" stroke-width="1.6"/><rect x="${x+21}" y="${y+18}" width="14" height="26" fill="#6d4c41"/>`;
+ const box=(x,y)=>`<rect x="${x}" y="${y}" width="22" height="16" fill="#d7ccc8" stroke="#6d4c41" stroke-width="1.4"/><line x1="${x}" y1="${y+6}" x2="${x+22}" y2="${y+6}" stroke="#6d4c41"/>`;
+ const arr=(x1,x2,y,c)=>`<path d="M${x1} ${y} L${x2} ${y}" stroke="${c}" stroke-width="3"/><path d="M${x2} ${y-6} L${x2+9} ${y} L${x2} ${y+6}Z" fill="${c}"/>`;
+ g+=`<rect x="12" y="34" width="210" height="150" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2.2"/><rect x="238" y="34" width="210" height="150" rx="12" fill="#fdecea" stroke="${RED}" stroke-width="2.2"/>`;
+ g+=`<rect x="22" y="70" width="190" height="88" rx="6" fill="none" stroke="#8d6e63" stroke-width="2" stroke-dasharray="6 4"/>`;
+ g+=house(34,104,"#fff3e0")+house(146,104,"#fff3e0")+box(103,128)+arr(96,128,124,GRN);
+ g+=house(252,104,"#fff3e0")+house(380,104,"#fff3e0")+box(330,128)+arr(314,362,124,RED);
+ g+=`<path d="M338 84 l18 18 M356 84 l-18 18" stroke="${RED}" stroke-width="4" stroke-linecap="round"/>`;
+ h+=MIR(li,W,g);
+ h+=T(X(117),62,L(R("same courtyard","באותה חצר","אין דעם זעלבן הויף"),li),{fs:10,c:"#5d4037",fw:800});
+ h+=T(X(117),176,L(R("✓ within his courtyard","✓ בתוך חצירו","✓ אין זיין הויף"),li),{fs:11,c:GRN,fw:800});
+ h+=T(X(343),176,L(R("✗ to another house","✗ מבית לבית","✗ צו אן אנדער הויז"),li),{fs:11,c:RED,fw:800});
+ h+=T(W/2,208,L(R("Buying a house, a slave or an animal – only for the Moed's needs","אין לוקחין בתים, עבדים ובהמה – אלא לצורך המועד","קויפן א הויז, א קנעכט אדער א בהמה – נאר פאר׳ן מועד"),li),{fs:10.5,c:INK,fw:800});
+ h+=T(W/2,232,L(R("or if the seller has nothing to eat","או לצורך המוכר שאין לו מה יאכל","אדער ווען דער פארקויפער האט נישט וואס צו עסן"),li),{fs:10,c:"#555",fw:700});
+ return SV(W,H,h)}
+
+// 3:3 – documents one may write on Chol Hamoed
+function kDocs(li){const W=460,H=290;let h="";const X=x=>li?W-x:x;
+ h+=T(W/2,20,L(R("Writing on Chol Hamoed – only where there could be a loss","כותבין במועד – רק כשיש הפסד","שרייבן חול המועד – נאר ווען ס׳קען זיין א היזק"),li),{fs:11.5,c:NAVY,fw:800});
+ const doc=(x,y)=>`<rect x="${x-15}" y="${y}" width="30" height="38" rx="3" fill="#fff8e1" stroke="#8d6e63" stroke-width="1.6"/>`+[8,15,22,29].map(d=>`<line x1="${x-9}" y1="${y+d}" x2="${x+9}" y2="${y+d}" stroke="#a1887f" stroke-width="1.6"/>`).join("");
+ const D=[[R("kiddushin","קידושין","קידושין"),R("lest another marry her","שמא יקדמנו אחר","א צווייטער זאל נישט פארכאפן")],
+  [R("get","גט","א גט"),R("he is leaving – no aguna","יוצא בשיירא – שלא תתעגן","ער פארט אוועק – נישט קיין עגונה")],
+  [R("receipt","שובר","קבלה"),R("so the lender is paid","שלא יפסיד המלוה","דער מלוה זאל באקומען")],
+  [R("gift","מתנה","מתנה"),R("lest the giver regret","שמא יחזור בו","ער זאל נישט חרטה האבן")],
+  [R("prozbul","פרוזבול","פרוזבול"),R("Shemitah won't cancel","שלא תשמט שביעית","שמיטה זאל נישט מבטל זיין")],
+  [R("chosen judges","שטרי בירורין","בירורין (דיינים)"),R("so no side backs out","שלא יחזרו בהן","קיינער זאל זיך נישט צוריקציען")]];
+ D.forEach((d,i)=>{const c=i%3,r=(i/3|0);const x=X(80+c*150),y=40+r*96;
+  h+=`<rect x="${x-68}" y="${y}" width="136" height="88" rx="10" fill="#e8f5e9" stroke="${GRN}" stroke-width="1.6"/>`+doc(x,y+6);
+  h+=T(x,y+62,"✓ "+L(d[0],li),{fs:11,c:GRN,fw:800})+T(x,y+79,L(d[1],li),{fs:8.8,c:"#555",fw:700});});
+ h+=T(W/2,252,L(R("and also: disiki, appraisal and support documents, chalitzah, mi'un, beis din's rulings","וכן: דייתיקי, אגרות שום ומזון, חליצה ומיאון, גזרות בית דין","און אויך: דייתיקי, שטרות פון שאצונג און שפייז, חליצה, מיאון, פסקים פון בית דין"),li),{fs:9.5,c:INK,fw:700});
+ h+=T(W/2,276,L(R("Other writing on Chol Hamoed – no","שאר כתיבה במועד – אסור","אנדערע שרייבן חול המועד – נישט"),li),{fs:10,c:RED,fw:800});
+ return SV(W,H,h)}
 const ADDMORE=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig&&s.fig.k===a[2]))x[Lg].s.push({fig:{t:a[0],svg:a[1],k:a[2]}})})});
-ADDMORE({"1-1":[R("Watering a field","השקאת בית השלחין","באוואסערן א פעלד"),kWater,"mk11"],"3-5":[R("Yom Tov and mourning","רגל ואבילות","יום טוב און אבילות"),kMourn,"mk35"],"3-1":[R("Who may cut hair","מי מגלח במועד","ווער טאר זיך שערן"),kHair,"mk31"],"1-2":[R("Public needs","צרכי רבים","צרכי רבים"),kPublic,"mk12"],"2-1":[R("Olives in the press","זיתים בבית הבד","איילבירטן אין דער פרעס"),kOlive,"mk21"],"1-4":[R("Trapping mice","צידת עכברים","כאפן מייז"),kMole,"mk14"]},"moedkatan");
+ADDMORE({"1-1":[R("Watering a field","השקאת בית השלחין","באוואסערן א פעלד"),kWater,"mk11"],"3-5":[R("Yom Tov and mourning","רגל ואבילות","יום טוב און אבילות"),kMourn,"mk35"],"3-1":[R("Who may cut hair","מי מגלח במועד","ווער טאר זיך שערן"),kHair,"mk31"],"1-2":[R("Public needs","צרכי רבים","צרכי רבים"),kPublic,"mk12"],"2-1":[R("Olives in the press","זיתים בבית הבד","איילבירטן אין דער פרעס"),kOlive,"mk21"],"3-3":[R("What may be written","ואלו כותבין במועד","וואס מ׳מעג שרייבן"),kDocs,"mk33"],"2-4":[R("Moving and buying","מפנין ולוקחין","אריבערטראגן און קויפן"),kMove,"mk24"],"1-3":[R("Tree to tree","מן האילן לאילן","פון בוים צו בוים"),kTrees,"mk13"],"1-4":[R("Trapping mice","צידת עכברים","כאפן מייז"),kMole,"mk14"]},"moedkatan");
 
 })();
