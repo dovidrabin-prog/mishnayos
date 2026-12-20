@@ -11,7 +11,7 @@ const SQ={
  {a:[X("🕊️",R("peace at home, peace in the world","שלום ביניהם ושלום בעולם","שלום אין שטוב, שלום אין דער וועלט")),SAY("“my husband died”","״מת בעלי״","״מיין מאן איז געשטארבן״")],r:R("✓ Believed – she may remarry (or do yibum); she checks carefully first","✓ נאמנת – תינשא, תתייבם; דייקא ומינסבא","✓ נאמן – מעג חתונה האבן (אדער יבום)"),k:"ok"},
  {a:[X("⚔️",R("war in the world","מלחמה בעולם","מלחמה אין דער וועלט")),SAY("“my husband died”","״מת בעלי״","״מיין מאן איז געשטארבן״")],r:R("✗ Not believed – she may assume he died","✗ אינה נאמנת – אומרת בדדמי","✗ נישט נאמן – זי רעכנט נאר"),k:"none"},
  {a:[X("😠",R("quarrel between them","קטטה ביניהם","קריג צווישן זיי")),SAY("“my husband died”","״מת בעלי״","״מיין מאן איז געשטארבן״")],r:R("✗ Not believed – she may lie to ruin him","✗ אינה נאמנת – משקרת לקלקלו","✗ נישט נאמן – זי קען זאגן ליגנט"),k:"none"},
- {a:[X("😢",R("weeping, torn clothes","בוכה ובגדיה קרועים","וויינענדיג, צעריסענע בגדים"))],r:R("R' Yehuda: believed only like this · Sages: either way she remarries","ר׳ יהודה: רק כך נאמנת · חכמים: אחת זו ואחת זו תינשא","ר׳ יהודה: נאר אזוי · חכמים: סיי ווי"),k:"need"}]},
+ {a:[X("😢",R("weeping, torn clothes","בוכה ובגדיה קרועים","וויינענדיג, צעריסענע בגדים"))],r:R("Rabbi Yehuda: believed only like this · Sages: either way she remarries","רבי יהודה: רק כך נאמנת · חכמים: אחת זו ואחת זו תינשא","רבי יהודה: נאר אזוי · חכמים: סיי ווי"),k:"need"}]},
 "15:2":{t:R("Only from the harvest? – Beis Shammai vs. Beis Hillel","לא שמענו אלא בבאה מן הקציר","נאר פון שניט? – בית שמאי און בית הלל"),rows:[
  {a:[X("🌾",R("from the wheat harvest, same country","מן הקציר ובאותה מדינה","פון שניט, די זעלבע מדינה"))],r:R("Beis Hillel: only as in the actual case (a snake bit him)","בית הלל: לא שמענו אלא כמעשה שהיה","בית הלל: נאר ווי דער מעשה"),k:"need"},
  {a:[X("🫒",R("olives / grapes / another country","זיתים, בציר, ממדינה למדינה","איילבירטן / ווייַנטרויבן / אן אנדער מדינה"))],r:R("✓ Beis Shammai: believed – “harvest” was just what happened · Beis Hillel came round","✓ בית שמאי: נאמנת – דברו בהוה · וחזרו בית הלל","✓ בית שמאי: נאמן · בית הלל האבן זיך מודה געווען"),k:"ok"}]},
@@ -26,15 +26,15 @@ const SQ={
 "15:5":{t:R("Two co-wives disagree","אחת אומרת מת ואחת אומרת לא מת","צוויי צרות זענען נישט מסכים"),rows:[
  {a:[SAY("“he died”","״מת״","״געשטארבן״")],r:R("✓ She remarries and collects","✓ תינשא ותטול כתובתה","✓ חתונה, באקומט כתובה"),k:"ok"},
  {a:[SAY("“he didn't die”","״לא מת״","״נישט געשטארבן״")],r:R("✗ She doesn't (her own word)","✗ לא תינשא ולא תטול","✗ נישט (איר אייגענער ווארט)"),k:"none"},
- {a:[SAY("“he died”","״מת״","״געשטארבן״"),SAY("“he was killed”","״נהרג״","״דערהרגעט״")],r:R("R' Meir: they contradict – neither remarries · R' Yehuda, R' Shimon: both agree he's not alive – both may","ר׳ מאיר: מכחישות – לא ינשאו · ר׳ יהודה ור׳ שמעון: מודות שאינו קיים – ינשאו","ר׳ מאיר: ניין · ר׳ יהודה, ר׳ שמעון: יא"),k:"need"},
+ {a:[SAY("“he died”","״מת״","״געשטארבן״"),SAY("“he was killed”","״נהרג״","״דערהרגעט״")],r:R("Rabbi Meir: they contradict – neither remarries · Rabbi Yehuda, Rabbi Shimon: both agree he's not alive – both may","רבי מאיר: מכחישות – לא ינשאו · רבי יהודה ורבי שמעון: מודות שאינו קיים – ינשאו","רבי מאיר: ניין · רבי יהודה, רבי שמעון: יא"),k:"need"},
  {a:[W1("“he died”","״מת״","״געשטארבן״"),W1("“he didn't”","״לא מת״","״נישט״")],r:R("✗ She may not remarry – they cancel out","✗ לא תינשא – תרי ותרי","✗ נישט – זיי מעקן זיך אפ"),k:"none"}]},
 "15:6":{t:R("Believed about herself – not about her co-wife","ותטול כתובתה – וצרתה אסורה","נאמן אויף זיך – נישט אויף איר צרה"),rows:[
  {a:[SAY("“my husband died”","״מת בעלי״","״מיין מאן איז געשטארבן״")],r:R("✓ She remarries and collects – ✗ her co-wife may not","✓ תינשא ותטול – ✗ וצרתה אסורה","✓ זי – יא · ✗ איר צרה – ניין"),k:"need"},
- {a:[X("👤",R("a Yisrael's daughter married to a kohen","בת ישראל לכהן","א ישראל׳ס טאכטער ביי א כהן"))],r:R("R' Tarfon: eats teruma · R' Akiva: forbidden both to remarry and to eat teruma","ר׳ טרפון: תאכל בתרומה · ר׳ עקיבא: אסורה לינשא ואסורה בתרומה","ר׳ טרפון: עסט תרומה · ר׳ עקיבא: ביידע אסור"),k:"need"}]},
+ {a:[X("👤",R("a Yisrael's daughter married to a kohen","בת ישראל לכהן","א ישראל׳ס טאכטער ביי א כהן"))],r:R("Rabbi Tarfon: eats teruma · Rabbi Akiva: forbidden both to remarry and to eat teruma","רבי טרפון: תאכל בתרומה · רבי עקיבא: אסורה לינשא ואסורה בתרומה","רבי טרפון: עסט תרומה · רבי עקיבא: ביידע אסור"),k:"need"}]},
 "15:7":{t:R("Doubts: whom did he betroth, whom did he rob?","קידש אחת מחמש נשים","ספקות: וועמען פארקנסט, פון וועמען גערויבט?"),rows:[
  {a:[SAY("“husband, then father-in-law died”","״מת בעלי ואחר כך חמי״","״דער מאן, דערנאך דער שווער״")],r:R("✓ She remarries and collects – ✗ her mother-in-law may not","✓ תינשא ותטול – ✗ וחמותה אסורה","✓ זי – יא · ✗ שוויגער – ניין"),k:"need"},
- {a:[X("💍",R("betrothed one of five","קידש אחת מחמש","פארקנסט איינע פון פינף"),R("doesn't know which","ואינו יודע איזו","ווייסט נישט וועלכע"))],r:R("R' Tarfon: a get to each, one kesuba left among them · R' Akiva: a get and a kesuba to each","ר׳ טרפון: גט לכל אחת ומניח כתובה ביניהן · ר׳ עקיבא: גט וכתובה לכל אחת","ר׳ טרפון: א גט יעדער, איין כתובה צווישן זיי · ר׳ עקיבא: גט און כתובה יעדער"),k:"need"},
- {a:[X("🪙",R("robbed one of five","גזל אחד מחמשה","גערויבט פון איינעם פון פינף"),R("doesn't know whom","ואינו יודע מאיזה","ווייסט נישט פון וועמען"))],r:R("R' Tarfon: leaves the amount among them · R' Akiva: pays each one in full","ר׳ טרפון: מניח גזילה ביניהם · ר׳ עקיבא: משלם לכל אחד ואחד","ר׳ טרפון: לייגט אוועק צווישן זיי · ר׳ עקיבא: באצאלט יעדן"),k:"need"}]},
+ {a:[X("💍",R("betrothed one of five","קידש אחת מחמש","פארקנסט איינע פון פינף"),R("doesn't know which","ואינו יודע איזו","ווייסט נישט וועלכע"))],r:R("Rabbi Tarfon: a get to each, one kesuba left among them · Rabbi Akiva: a get and a kesuba to each","רבי טרפון: גט לכל אחת ומניח כתובה ביניהן · רבי עקיבא: גט וכתובה לכל אחת","רבי טרפון: א גט יעדער, איין כתובה צווישן זיי · רבי עקיבא: גט און כתובה יעדער"),k:"need"},
+ {a:[X("🪙",R("robbed one of five","גזל אחד מחמשה","גערויבט פון איינעם פון פינף"),R("doesn't know whom","ואינו יודע מאיזה","ווייסט נישט פון וועמען"))],r:R("Rabbi Tarfon: leaves the amount among them · Rabbi Akiva: pays each one in full","רבי טרפון: מניח גזילה ביניהם · רבי עקיבא: משלם לכל אחד ואחד","רבי טרפון: לייגט אוועק צווישן זיי · רבי עקיבא: באצאלט יעדן"),k:"need"}]},
 "15:8":{t:R("Husband and son went with her abroad","הלכה היא ובעלה ובנה","זי, איר מאן און זון זענען אוועק"),rows:[
  {a:[SAY("“husband, then son died”","״מת בעלי ואחר כך בני״","״דער מאן, דערנאך דער זון״")],r:R("✓ Believed – exempt from yibum (she had a son when he died)","✓ נאמנת – פטורה מיבום","✓ נאמן – פטור פון יבום"),k:"ok"},
  {a:[SAY("“son, then husband died”","״מת בני ואחר כך בעלי״","״דער זון, דערנאך דער מאן״")],r:R("Not believed – but taken into account: chalitza, not yibum","אינה נאמנת, וחוששין לדבריה – חולצת ולא מתייבמת","נישט נאמן, אבער מ׳רעכנט: חליצה, נישט יבום"),k:"need"}]},
@@ -54,7 +54,7 @@ const tt={
 "15:4":R("Who may testify?","הכל נאמנים להעידה","ווער מעג עדות זאגן?"),
 "15:5":R("Two co-wives disagree","שתי צרות","צוויי צרות"),
 "15:6":R("Not about her co-wife","וצרתה אסורה","נישט אויף איר צרה"),
-"15:7":R("Doubts of R' Tarfon and R' Akiva","ר׳ טרפון ור׳ עקיבא","ר׳ טרפון און ר׳ עקיבא"),
+"15:7":R("Doubts of Rabbi Tarfon and Rabbi Akiva","רבי טרפון ורבי עקיבא","רבי טרפון און רבי עקיבא"),
 "15:8":R("Husband and son abroad","בעלה ובנה","מאן און זון"),
 "15:9":R("A son born abroad","ניתן לי בן","א זון געבוירן"),
 "15:10":R("A yavam born abroad","ניתן לי יבם","א יבם געבוירן")};
