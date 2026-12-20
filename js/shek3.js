@@ -21,7 +21,7 @@ function baskSVG(li){const W=520;let h="";const a=li?"end":"start";
  return `<svg viewBox="0 0 ${W} 440" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`}
 function wearSVG(li){const W=520;let h="";
  h+=T(W/2,34,L(R("The one who takes may not wear:","התורם אינו נכנס ב…","דער תורם טאר נישט טראגן:"),li),{fs:22,c:"#1d3e7a",fw:800});
- const it=[["👘",R("hemmed garment","פרגוד חפות","בגד מיט א קאנט")],["👞",R("shoes","מנעל","שיך")],["🩴",R("sandals","סנדל","סאנדאלן")],["📦",R("tefillin","תפילין","תפילין")],["🧿",R("amulet","קמיע","קמיע")]];
+ const it=[["👕",R("hemmed garment","פרגוד חפות","בגד מיט א קאנט")],["👞",R("shoes","מנעל","שיך")],["🩴",R("sandals","סנדל","סאנדאלן")],["📜",R("tefillin","תפילין","תפילין")],["📜",R("amulet","קמיע","קמיע")]];
  it.forEach((q,i)=>{const col=i%3,row=Math.floor(i/3);const k=li?2-col:col;const cx=(row?173:90)+k*170-(row?0:0);const x=row?(li?[345,175][col]:[175,345][col]):90+k*170;const y=110+row*130;
   h+=`<circle cx="${x}" cy="${y}" r="44" fill="#ffebee" stroke="#c62828" stroke-width="3"/>`+T(x,y+13,q[0],{fs:38})+`<line x1="${x-32}" y1="${y-32}" x2="${x+32}" y2="${y+32}" stroke="#c62828" stroke-width="4"/>`;
   h+=T(x,y+74,L(q[1],li),{fs:18,c:"#14213a",fw:800});});

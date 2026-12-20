@@ -36,8 +36,10 @@ add("sukkah",1,1,1,["How a sukkah must look","איך צריכה להיראות �
         ["sk_2w",["Only 2 walls","רק שתי דפנות","נאר צוויי ווענט"],"p"],
         ["sk_sun",["More sun than shade","חמתה מרובה מצלתה","מער זון ווי שאטן"],"p"],
         ["sk_good",["10 tefachim to 20 amos, 3 walls, more shade","בין 10 טפחים ל־20 אמה, 3 דפנות, צל מרובה","פון 10 טפחים ביז 20 אמות, 3 ווענט, מער שאטן"],"k"]]},
+ ["Is a sukkah taller than 20 amos kosher?","סוכה גבוהה למעלה מעשרים אמה – כשרה?","א סוכה העכער פון 20 אמות – כשר?"],
+ {b:[["Tanna Kamma: pasul ✓","תנא קמא: פסולה ✓","תנא קמא: פסול ✓"],["Rabbi Yehuda: kosher","רבי יהודה: מכשיר","רבי יהודה: כשר"]]},
  ["What about an old sukkah – built more than 30 days before Sukkos?","ומה עם סוכה ישנה – שנבנתה יותר מ־30 יום לפני החג?","און וואס איז מיט אן אלטע סוכה – געבויט מער ווי 30 טעג פאר סוכות?"],
- {b:[["Beis Shammai: pasul","בית שמאי: פסולה","בית שמאי: פסול"],["Beis Hillel: kosher","בית הלל: כשרה","בית הלל: כשר"]]},
+ {b:[["Beis Shammai: pasul","בית שמאי: פסולה","בית שמאי: פסול"],["Beis Hillel: kosher ✓","בית הלל: כשרה ✓","בית הלל: כשר ✓"]]},
  {pics:[["sk_old",["Built 30+ days before, not for Sukkos","נבנתה 30 יום לפני, לא לשם החג","געבויט 30 טעג פריער, נישט פאר סוכות"],"m"],
         ["sk_chag",["Built for Sukkos – even at the start of the year","נבנתה לשם החג – אפילו מתחילת השנה","געבויט פאר סוכות – אפילו פון אנהייב יאר"],"k"]]},
  ["Result: a sukkah made for the chag is always kosher","תוצאה: סוכה שנעשתה לשם החג – תמיד כשרה","רעזולטאט: א סוכה וואס מ׳האט געמאכט פאר יום טוב איז אלעמאל כשר"]]);
@@ -46,7 +48,8 @@ add("sukkah",1,2,1,["Under a tree, and a sukkah on a sukkah","תחת האילן,
  ["The sechach must be the only thing above you","הסכך צריך להיות הדבר היחיד מעליך","דער סכך דארף זיין דאס איינציגע איבער דיר"],
  {pics:[["sk_tree",["Sukkah under a tree – like sitting inside a house","סוכה תחת האילן – כאילו עשאה בתוך הבית","סוכה אונטער א בוים – ווי אין שטוב"],"p"],
         ["sk_upper",["Sukkah on top of a sukkah: the top one is kosher, the bottom one is pasul","סוכה על גבי סוכה: העליונה כשרה, התחתונה פסולה","א סוכה אויף א סוכה: די אויבערשטע כשר, די אונטערשטע פסול"],"m"]]},
- ["Rabbi Yehuda: if nobody can live in the top one, the bottom one is kosher","רבי יהודה: אם אין דיורין בעליונה – התחתונה כשרה","רבי יהודה: אויב מ׳קען נישט וואוינען אין די אויבערשטע – איז די אונטערשטע כשר"]]);
+ ["If nobody can live in the top sukkah – is the bottom one kosher?","אם אין דיורין בעליונה – התחתונה כשרה?","אויב מ׳קען נישט וואוינען אין דער אויבערשטער – איז די אונטערשטע כשר?"],
+ {b:[["Tanna Kamma: the bottom one is pasul ✓","תנא קמא: התחתונה פסולה ✓","תנא קמא: די אונטערשטע פסול ✓"],["Rabbi Yehuda: then the bottom one is kosher","רבי יהודה: אם אין דיורין בעליונה – התחתונה כשרה","רבי יהודה: דאן איז די אונטערשטע כשר"]]}]);
 
 add("sukkah",1,3,1,["A sheet over or under the sechach","סדין מעל או מתחת לסכך","א לייַלעך איבער אדער אונטער'ן סכך"],[
  ["A sheet is not sechach – it blocks the real sechach","סדין אינו סכך – הוא מפריע לסכך האמיתי","א לייַלעך איז נישט קיין סכך – עס שטערט דעם אמת׳ן סכך"],
@@ -68,7 +71,8 @@ add("sukkah",1,5,1,["Bundles of straw or wood","חבילות של קש ועצי�
  ["For walls – even tied bundles are fine","לדפנות – גם חבילות כשרות","פאר ווענט – אפילו בינטלעך זענען גוט"]]);
 
 add("sukkah",1,6,2,["Boards for sechach","סיכוך בנסרים","ברעטער פאר סכך"],[
- {b:[["Rabbi Yehuda: you may use boards","רבי יהודה: מסככין בנסרים","רבי יהודה: מ׳מעג סככ׳ן מיט ברעטער"],["Rabbi Meir: no boards","רבי מאיר: אוסר","רבי מאיר: אסור"]]},
+ ["May one make sechach with boards?","האם מסככין בנסרים?","מעג מען סככ׳ן מיט ברעטער?"],
+ {b:[["Rabbi Yehuda: you may use boards ✓","רבי יהודה: מסככין בנסרים ✓","רבי יהודה: מ׳מעג סככ׳ן מיט ברעטער ✓"],["Rabbi Meir: no boards","רבי מאיר: אוסר","רבי מאיר: אסור"]]},
  {pics:[["sk_boards",["Sechach of thin boards","סכך של נסרים","סכך פון ברעטער"],"m"],
         ["sk_oneboard",["One board 4 tefachim wide – kosher, but don't sleep under it","נסר רחב 4 טפחים – כשרה, ובלבד שלא יישן תחתיו","איין ברעט 4 טפחים ברייט – כשר, נאר מ׳זאל נישט שלאפן דערונטער"],"k"]]}]);
 
@@ -77,7 +81,8 @@ add("sukkah",1,7,3,["A ceiling of boards with no plaster","תקרה שאין ע�
  {pics:[["sk_ceiling",["Closed ceiling of boards","תקרה סגורה של נסרים","א פארמאכטע סטעליע פון ברעטער"],"p"],
         ["sk_loosened",["Loosen them (shake them loose)","מפקפק – מזיז אותם","מפקפק – אויפלאזן זיי"],"m"],
         ["sk_removed",["Take out every other board","נוטל אחת מבינתיים","ארויסנעמען יעדן צווייטן ברעט"],"m"]]},
- {b:[["Rabbi Yehuda says Beis Shammai: loosen AND remove; Beis Hillel: loosen OR remove","רבי יהודה אומר: בית שמאי – מפקפק ונוטל; בית הלל – מפקפק או נוטל","רבי יהודה זאגט: בית שמאי – אויפלאזן און ארויסנעמען; בית הלל – אויפלאזן אדער ארויסנעמען"],["Rabbi Meir: only removing helps, not loosening","רבי מאיר: נוטל אחת מבינתיים ואינו מפקפק","רבי מאיר: נאר ארויסנעמען, נישט אויפלאזן"]]}]);
+ ["How is such a ceiling fixed?","כיצד מתקנים תקרה כזו?","ווי פאררעכט מען אזא סטעליע?"],
+ {b:[["Rabbi Yehuda says Beis Shammai: loosen AND remove; Beis Hillel: loosen OR remove ✓","רבי יהודה אומר: בית שמאי – מפקפק ונוטל; בית הלל – מפקפק או נוטל ✓","רבי יהודה זאגט: בית שמאי – אויפלאזן און ארויסנעמען; בית הלל – אויפלאזן אדער ארויסנעמען ✓"],["Rabbi Meir: only removing helps, not loosening","רבי מאיר: נוטל אחת מבינתיים ואינו מפקפק","רבי מאיר: נאר ארויסנעמען, נישט אויפלאזן"]]}]);
 
 add("sukkah",1,8,2,["Metal spits, bed boards, and a haystack","שפודים, ארוכות המטה, וגדיש","שפּיזן, בעט־ברעטער, און א הויפן היי"],[
  {pics:[["sk_spits",["Spits or bed boards with as much space as there are sticks","שפודין עם רווח כמותן","שפּיזן מיט אזוי פיל ליידיג ווי די שפּיזן"],"k"],
@@ -90,7 +95,8 @@ add("sukkah",1,9,2,["Hanging walls and a gap in the sechach","דפנות תלו�
         ["sk_good",["Wall built up from the ground 10 tefachim – kosher","דופן מלמטה למעלה – 10 טפחים – כשרה","א וואנט פון אונטן ארויף 10 טפחים – כשר"],"k"],
         ["sk_gaptop",["Sechach 3 tefachim away from the wall","הרחיק את הסכך 3 טפחים מן הדופן","דער סכך איז 3 טפחים אוועק פון וואנט"],"p"]]},
  ["Why 3? Less than 3 tefachim counts as closed (lavud)","למה 3? פחות מ־3 טפחים – כסתום (לבוד)","פארוואס 3? ווייניגער ווי 3 טפחים ווערט גערעכנט פארמאכט (לבוד)"],
- ["Rabbi Yosi: a hanging wall is kosher if it is 10 tefachim tall","רבי יוסי: גם מלמעלה למטה – אם יש בה 10 טפחים","רבי יוסי: א הענגענדע וואנט איז כשר אויב זי איז 10 טפחים הויך"]]);
+ ["A wall hanging from above that stops 3 tefachim over the ground – kosher?","דופן המשולשלת מלמעלה למטה – כשרה?","א וואנט וואס הענגט אראפ – כשר?"],
+ {b:[["Tanna Kamma: pasul ✓","תנא קמא: פסולה ✓","תנא קמא: פסול ✓"],["Rabbi Yosi: kosher if it is 10 tefachim tall – like a wall built from below","רבי יוסי: כשם שמלמטה למעלה עשרה – כך מלמעלה למטה עשרה","רבי יוסי: כשר אויב זי איז 10 טפחים הויך"]]}]);
 
 add("sukkah",1,10,3,["A house with a hole in the roof","בית שנפחת","א הויז מיט א לאך אין דאך"],[
  ["You put sechach in the hole. The roof between the wall and the sechach is like a 'bent wall' (dofen akumah)","שמים סכך בחור. התקרה שבין הכותל לסכך היא כדופן עקומה","מ׳לייגט סכך אין לאך. דער דאך צווישן וואנט און סכך איז ווי א געבויגענע וואנט (דופן עקומה)"],
@@ -101,10 +107,11 @@ add("sukkah",1,10,3,["A house with a hole in the roof","בית שנפחת","א �
 add("sukkah",1,11,2,["A pointed sukkah, and a reed mat","סוכה כמין צריף, ומחצלת","א שפּיציגע סוכה, און א מאטע"],[
  {pics:[["sk_cone",["Shaped like a tent (no flat roof)","כמין צריף – בלי גג","ווי א געצעלט – אן א דאך"],"m"],
         ["sk_lean",["Sechach leaning against a wall","סמכה לכותל","סכך אנגעלענט אויף א וואנט"],"m"]]},
- {b:[["Rabbi Eliezer: pasul – it has no roof","רבי אליעזר: פסולה – אין לה גג","רבי אליעזר: פסול – ס׳האט נישט קיין דאך"],["Chachamim: kosher","חכמים: כשרה","חכמים: כשר"]]},
+ ["A sukkah shaped like a tent, or leaning on a wall – kosher?","סוכה כמין צריף או שסמכה לכותל – כשרה?","א סוכה ווי א געצעלט – כשר?"],
+ {b:[["Rabbi Eliezer: pasul – it has no roof ✓","רבי אליעזר: פסולה – אין לה גג ✓","רבי אליעזר: פסול – ס׳האט נישט קיין דאך ✓"],["Chachamim: kosher","חכמים: כשרה","חכמים: כשר"]]},
  {pics:[["sk_mat",["A big reed mat – depends what it was made for","מחצלת קנים גדולה – תלוי לשם מה נעשתה","א גרויסע מאטע פון ראָר – ס׳ווענדט זיך פאר וואס מ׳האט זי געמאכט"],""]]},
- {b:[["Made for lying on → can become tamei → not sechach","עשאה לשכיבה → מקבלת טומאה → אין מסככין בה","געמאכט צו ליגן → מקבל טומאה → נישט קיין סכך"],["Made for sechach → kosher sechach","עשאה לסכוך → מסככין בה","געמאכט פאר סכך → כשר׳ער סכך"]]},
- ["Rabbi Eliezer: same for a small or big mat","רבי אליעזר: אחת קטנה ואחת גדולה","רבי אליעזר: סיי א קליינע סיי א גרויסע"]]);
+ ["A reed mat – when may it be used as sechach?","מחצלת קנים – מתי מסככין בה?","א מאטע פון ראָר – ווען מעג מען סככ׳ן דערמיט?"],
+ {b:[["Tanna Kamma: a big mat – depends what it was made for (for lying → tamei, not sechach; for sechach → kosher); a small one is for lying ✓","תנא קמא: גדולה – תלוי לשם מה עשאה (לשכיבה – מקבלת טומאה ואין מסככין; לסכוך – מסככין) ✓","תנא קמא: א גרויסע – ווענדט זיך פאר וואס מ׳האט זי געמאכט ✓"],["Rabbi Eliezer: small or big – the same (plain mats are for lying)","רבי אליעזר: אחת קטנה ואחת גדולה","רבי אליעזר: סיי קליין סיי גרויס – די זעלבע"]]}]);
 
 /* ============ SHABBOS 1:1 ============ */
 add("shabbos",1,1,3,["Passing things in and out on Shabbos","יציאות השבת – הוצאה מרשות לרשות","טראגן אריין און ארויס שבת"],[

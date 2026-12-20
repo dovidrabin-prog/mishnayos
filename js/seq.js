@@ -1,9 +1,9 @@
-// Sequence charts: each row = a case, a chain of acts (💍 מאמר, 📜 גט, 👟 חליצה, 🏠 ביאה) → result
+// Sequence charts: each row = a case, a chain of acts (💍 מאמר, 📜 גט, 🩴 חליצה, 🏠 ביאה) → result
 (function(){
 const ACT={
  M:{i:"💍",n:["Ma'amar","מאמר","מאמר"],c:"m"},
  G:{i:"📜",n:["Get","גט","גט"],c:"g"},
- C:{i:"👟",n:["Chalitza","חליצה","חליצה"],c:"c"},
+ C:{i:"🩴",n:["Chalitza","חליצה","חליצה"],c:"c"},
  B:{i:"🏠",n:["Yibum","ביאה","ביאה"],c:"b"},
  D:{i:"👤",n:["died","מת","ז״ל"],c:"d"},
  N:{i:"👶",n:["born","נולד","געבוירן"],c:"n"},

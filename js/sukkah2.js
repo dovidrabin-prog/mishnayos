@@ -13,7 +13,7 @@ Object.assign(window.PIC=window.PIC||{},{
  s2_treewalls:{s:"emo",it:[["🌳",62,196,92],["🌳",218,196,92],["🧒",140,196,40]],lb:[[140,92,R("trees = walls","האילנות דפנות","ביימער = ווענט"),"#2d6e39"]]},
  s2_shaliach:{s:"emo",it:[["🚶",110,180,70],["📜",175,160,40]],lb:[[140,40,R("on a mitzva mission","שליח מצוה","אויף א מצוה שליחות")]]},
  s2_sick:{s:"emo",it:[["🤒",110,170,64],["🧑‍⚕️",190,175,54]],lb:[[140,40,R("sick – and his helper","חולה ומשמשו","קראנק – און זיין העלפער")]]},
- s2_snack:{s:"emo",house:[30,110],it:[["🍎",85,170,36],["🥤",120,172,30]],lb:[[200,60,R("a snack outside","אכילת עראי בחוץ","א שנעלע עסן אינדרויסן")]]},
+ s2_snack:{s:"emo",house:[30,110],it:[["🍎",85,170,36],["🥛",120,172,30]],lb:[[200,60,R("a snack outside","אכילת עראי בחוץ","א שנעלע עסן אינדרויסן")]]},
  s2_meal:{s:"emo",house:[30,110],it:[["🍲",85,172,36],["🍞",125,172,30]],lb:[[200,60,R("a real meal outside","סעודה קבועה בחוץ","א ריכטיגע סעודה אינדרויסן")]]},
  s2_lessegg:{s:"emo",it:[["🥚",100,150,50],["🍞",175,150,30],["🧻",140,196,26]],lb:[[140,40,R("less than an egg – with a napkin","פחות מכביצה – במפה","ווייניגער ווי אן איי – מיט א טישטוך")]]},
  s2_first:{s:"emo",sk:1,it:[["🌙",235,40,30],["🍞",135,190,34]],lb:[[135,112,R("first night","ליל יום טוב ראשון","דער ערשטער נאכט"),"#5b3596"]]},
@@ -31,13 +31,15 @@ const add=(c,m,l,t,s)=>{(PX.sukkah=PX.sukkah||[]).push({c,m,l,en:{t:t[0],s:conv(
 add(2,1,1,R("Sleeping under the bed","הישן תחת המטה","שלאפן אונטער דער בעט"),[
  R("The main mitzva of sukkah: eating, drinking and sleeping there","עיקר מצות סוכה: אכילה, שתיה ושינה","די עיקר מצוה פון סוכה: עסן, טרינקען און שלאפן"),
  {pics:[["s2_underbed",R("Sleeping under a bed 10 tefachim high – a 'tent' blocks the sechach","ישן תחת מטה גבוהה עשרה – אוהל מפסיק","שלאפט אונטער א בעט 10 טפחים – אן אוהל שטערט"),"p"]]},
- {b:[R("R' Yehuda: we used to – a temporary tent doesn't cancel the sukkah","ר׳ יהודה: נהגנו כך – אוהל עראי לא מבטל","ר׳ יהודה: מיר האבן אזוי געטון – אן אוהל עראי שטערט נישט"),R("Halacha: not like R' Yehuda","הלכה: לא כר׳ יהודה","הלכה: נישט ווי ר׳ יהודה")]},
+ R("Sleeping under a bed in the sukkah – is he yotzei?","הישן תחת המטה בסוכה – יצא?","שלאפן אונטער א בעט אין סוכה – יוצא?"),
+ {b:[R("Tanna Kamma: not yotzei – the bed is a tent in between ✓","תנא קמא: לא יצא ידי חובתו ✓","תנא קמא: נישט יוצא ✓"),R("R' Yehuda: we used to – a temporary tent doesn't cancel the sukkah","ר׳ יהודה: נהגנו כך – אוהל עראי לא מבטל","ר׳ יהודה: מיר האבן אזוי געטון – אן אוהל עראי שטערט נישט")]},
  R("Tavi, Rabban Gamliel's slave, slept under the bed – since slaves are exempt from sukkah. From a casual remark we learned the halacha!","טבי עבד רבן גמליאל ישן תחת המטה – כי עבדים פטורים. ומשיחת חולין למדנו הלכה!","טבי, רבן גמליאל׳ס קנעכט, האט געשלאפן אונטער דער בעט – ווייל קנעכט זענען פטור. פון א פשוט׳ן שמועס האבן מיר געלערנט א הלכה!")]);
 add(2,2,1,R("Bed legs, messy and thick sechach","כרעי המטה, מדובללת ומעובה","בעט פיס, צעמישטער און געדיכטער סכך"),[
  {pics:[["s2_bedlegs",R("Sukkah resting on bed legs","הסומך סוכתו בכרעי המטה","א סוכה געשטיצט אויף בעט פיס"),"k"],
   ["s2_dublel",R("Messy sechach (sticks up and down) – view it as if flat: more shade = kosher","מדובללת – רואים כאילו שוכבים בשווה","צעמישט – מ׳קוקט ווי עס וואלט געלעגן גלייך"),"k"],
   ["s2_thick",R("Thick like a house – no stars seen","מעובה כמין בית – אין הכוכבים נראים","געדיכט ווי א הויז – מ׳זעט נישט די שטערן"),"k"]]},
- {b:[R("R' Yehuda: if it can't stand by itself – pasul (a sukkah must be permanent)","ר׳ יהודה: אם אינה עומדת בפני עצמה – פסולה","ר׳ יהודה: אויב זי שטייט נישט אליין – פסול"),R("Halacha: kosher","הלכה: כשרה","הלכה: כשר")]}]);
+ R("A sukkah resting on bed legs – kosher?","הסומך סוכתו בכרעי המטה – כשרה?","א סוכה געשטיצט אויף בעט פיס – כשר?"),
+ {b:[R("Tanna Kamma: kosher ✓","תנא קמא: כשרה ✓","תנא קמא: כשר ✓"),R("R' Yehuda: if it can't stand by itself – pasul (a sukkah must be permanent)","ר׳ יהודה: אם אינה עומדת בפני עצמה – פסולה","ר׳ יהודה: אויב זי שטייט נישט אליין – פסול")]}]);
 add(2,3,1,R("On a wagon, ship, tree or camel","בראש העגלה, הספינה, האילן והגמל","אויף א וואגן, שיף, בוים אדער קעמל"),[
  R("Kosher – if it can stand a normal land wind","כשרה – אם עומדת ברוח מצויה של יבשה","כשר – אויב זי האלט אויס א געווענליכן ווינט"),
  {pics:[["s2_wagon",R("Wagon – kosher, may go up on Yom Tov","עגלה – כשרה ועולין ביום טוב","וואגן – כשר, מ׳מעג ארויף יום טוב"),"k"],
@@ -57,13 +59,16 @@ add(2,5,1,R("The stories of the great Rabbis","מעשה ברבותינו","די 
  R("Not required – they were stringent. Being careful even with a snack is praiseworthy","לא מן הדין – החמירו על עצמם. המחמיר אפילו באכילת עראי – משובח","נישט געמוזט – זיי האבן זיך מחמיר געווען. ווער ס׳איז מחמיר אפילו ביי א שנעלע עסן – איז געלויבט"),
  {pics:[["s2_lessegg",R("R' Tzadok – less than an egg's worth: no washing and no bracha after","רבי צדוק – פחות מכביצה: בלי נטילה ובלי ברכה אחרונה","רבי צדוק – ווייניגער ווי אן איי: אן נטילה און אן ברכה אחרונה"),"ok"]]}]);
 add(2,6,1,R("How many meals in the sukkah?","כמה סעודות בסוכה?","וויפיל סעודות אין סוכה?"),[
- {b:[R("R' Eliezer: 14 meals – one every day and every night","ר׳ אליעזר: ארבע עשרה סעודות – אחת ביום ואחת בלילה","ר׳ אליעזר: 14 סעודות – איינס יעדן טאג און יעדע נאכט"),R("Chachamim: no fixed number – except the first night","חכמים: אין לדבר קצבה – חוץ מליל יום טוב ראשון","חכמים: קיין באשטימטע צאל – חוץ די ערשטע נאכט")]},
+ R("How many meals must one eat in the sukkah?","כמה סעודות חייב לאכול בסוכה?","וויפיל סעודות מוז מען עסן אין סוכה?"),
+ {b:[R("R' Eliezer: 14 meals – one every day and every night","ר׳ אליעזר: ארבע עשרה סעודות – אחת ביום ואחת בלילה","ר׳ אליעזר: 14 סעודות – איינס יעדן טאג און יעדע נאכט"),R("Chachamim: no fixed number – except the first night ✓","חכמים: אין לדבר קצבה – חוץ מליל יום טוב ראשון ✓","חכמים: קיין באשטימטע צאל – חוץ די ערשטע נאכט ✓")]},
  {pics:[["s2_first",R("First night – a must! (like matzah on Pesach: “the fifteenth”)","ליל ראשון – חובה! (כמו מצה בפסח: ״חמשה עשר״)","די ערשטע נאכט – א חיוב! (ווי מצה פסח: ״חמשה עשר״)"),"k"]]},
- {b:[R("R' Eliezer: missed the first night? make it up on the last night","ר׳ אליעזר: לא אכל בליל ראשון – ישלים בליל יום טוב האחרון","ר׳ אליעזר: נישט געגעסן די ערשטע נאכט – זאל ער נאכמאכן די לעצטע נאכט"),R("Chachamim: it can't be made up – “a crooked thing can't be straightened”","חכמים: אין לדבר תשלומין – ״מעוות לא יוכל לתקון״","חכמים: מ׳קען עס נישט נאכמאכן – ״מעוות לא יוכל לתקון״")]},
+ R("He did not eat on the first night – can he make it up?","לא אכל בליל ראשון – יש לו תשלומין?","נישט געגעסן די ערשטע נאכט – קען ער עס נאכמאכן?"),
+ {b:[R("R' Eliezer: missed the first night? make it up on the last night","ר׳ אליעזר: לא אכל בליל ראשון – ישלים בליל יום טוב האחרון","ר׳ אליעזר: נישט געגעסן די ערשטע נאכט – זאל ער נאכמאכן די לעצטע נאכט"),R("Chachamim: it can't be made up – “a crooked thing can't be straightened” ✓","חכמים: אין לדבר תשלומין – ״מעוות לא יוכל לתקון״ ✓","חכמים: מ׳קען עס נישט נאכמאכן – ״מעוות לא יוכל לתקון״ ✓")]},
  R("Halacha: not like R' Eliezer in either","הלכה: לא כר׳ אליעזר בשתיהן","הלכה: נישט ווי ר׳ אליעזר אין ביידע")]);
 add(2,7,1,R("Head in the sukkah, table in the house","ראשו ורובו בסוכה, ושולחנו בבית","קאפ אין סוכה, טיש אין שטוב"),[
  {pics:[["s2_table",R("Head and most of him in the sukkah – table in the house","ראשו ורובו בסוכה – ושולחנו בתוך הבית","קאפ און רוב אין סוכה – דער טיש אין שטוב"),"p"]]},
- {b:[R("Beis Shammai: pasul","בית שמאי: פוסלין","בית שמאי: פסול"),R("Beis Hillel: kosher","בית הלל: מכשירין","בית הלל: כשר")]},
+ R("Head and most of him in the sukkah, table in the house – kosher?","ראשו ורובו בסוכה ושולחנו בתוך הבית – כשר?","קאפ און רוב אין סוכה, טיש אין שטוב – כשר?"),
+ {b:[R("Beis Shammai: pasul ✓","בית שמאי: פוסלין ✓","בית שמאי: פסול ✓"),R("Beis Hillel: kosher","בית הלל: מכשירין","בית הלל: כשר")]},
  R("Beis Hillel: the elders visited R' Yochanan ben HaChoroni, who sat like that, and said nothing! Beis Shammai: they did say – “you never kept the mitzva of sukkah!”","בית הלל: הזקנים ביקרו את ר׳ יוחנן בן החורני שישב כך, ולא אמרו דבר! בית שמאי: אדרבה – אמרו לו: ״לא קיימת מצות סוכה מימיך!״","בית הלל: די זקנים האבן באזוכט ר׳ יוחנן בן החורני וואס איז אזוי געזעסן, און גארנישט געזאגט! בית שמאי: פארקערט – זיי האבן געזאגט: ״דו האסט קיינמאל נישט מקיים געווען די מצוה!״"),
  R("Halacha: like Beis Shammai – lest he be drawn after his table","הלכה כבית שמאי – גזירה שמא ימשך אחר שולחנו","הלכה ווי בית שמאי – טאמער וועט ער זיך ציען צום טיש")]);
 add(2,8,1,R("Who must sit in the sukkah?","מי חייב בסוכה?","ווער מוז זיצן אין סוכה?"),[

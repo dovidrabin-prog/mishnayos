@@ -11,13 +11,6 @@ const man=(x,y,c)=>`<circle cx="${x}" cy="${y-16}" r="7" fill="${c}"/><rect x="$
 const DEF=`<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e65100"/></marker></defs>`;
 const ADDFIG=(map,mas="eruvin")=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig))x[Lg].s.push({fig:{t:a[0],svg:a[1]}});});});
 
-function tmnSVG(li){const W=760;let h="";
- h+=T(W/2,24,L(R("Wrapping a pot before Shabbos","טמינה מערב שבת","איינוויקלען א טאפ פאר שבת"),li),{fs:16,c:"#1d3e7a",fw:800});
- const pot=(x,fill,lab,ok)=>`<rect x="${x-150}" y="120" width="300" height="130" rx="18" fill="${fill}" stroke="#7a6a3a" stroke-width="2"/><path d="M${x-55} 175 h110 v45 a20 20 0 0 1 -20 20 h-70 a20 20 0 0 1 -20 -20z" fill="#616161"/><rect x="${x-62}" y="166" width="124" height="12" rx="4" fill="#424242"/>`+(ok?"":`<path d="M${x-40} 160 q8 -18 0 -36 M${x} 160 q8 -18 0 -36 M${x+40} 160 q8 -18 0 -36" stroke="#e65100" stroke-width="4" fill="none"/>`)+T(x,280,lab,{fs:14,c:ok?"#2e7d32":"#c62828"});
- h+=pot(190,"#d7ccc8",L(R("salt / sand / manure – adds heat ✗","מלח / חול / זבל – מוסיף הבל ✗","זאלץ / זאמד / מיסט – לייגט צו היץ ✗"),li),0);
- h+=pot(570,"#fff8e1",L(R("clothes / feathers / sawdust – keeps heat ✓","כסות / כנפי יונה / נסורת – משמר ✓","קליידער / פעדערן / שפענער – האלט ✓"),li),1);
- return `<svg viewBox="0 0 ${W} 300" xmlns="http://www.w3.org/2000/svg" style="direction:ltr">${h}</svg>`}
-ADDFIG({"4-1":[R("Adds heat or keeps heat?","מוסיף הבל או משמר?","לייגט צו אדער האלט?"),tmnSVG]},"shabbos");
 
 const MW=(W,H,h,mw)=>`<svg class="mg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;width:100%;max-width:${mw||440}px;height:auto;display:block;margin:0 auto">${DEF}${h}</svg>`;
 const BOX=(x,y,w,h,f,s,r)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r==null?10:r}" fill="${f}" stroke="${s||f}" stroke-width="2"/>`;
@@ -100,14 +93,38 @@ function mgDawn(li){const W=460,H=170;let h="";
  h+=T(W/2,162,L(R("Night before dawn – not valid","קודם עלות השחר – פסול","פאר עלות השחר – פסול"),li),{fs:12,c:"#c62828",fw:800});
  return MW(W,H,h)}
 
-function sh4Wrap(li){const W=460,H=200;let h="";
- h+=T(W/2,22,L(R("Keeps heat ✓ · adds heat ✗","מעמיד הבל ✓ · מוסיף הבל ✗","האלט היץ ✓ · גיט צו היץ ✗"),li),{fs:15,c:NAVY,fw:800});
- const pot=(cx,col,bad)=>`<rect x="${cx-90}" y="60" width="180" height="100" rx="16" fill="${col}"/><rect x="${cx-35}" y="84" width="70" height="56" rx="8" fill="#607d8b"/><rect x="${cx-42}" y="80" width="84" height="8" rx="3" fill="#455a64"/>`+(bad?`<path d="M${cx-60} 150 q8 -18 0 -30 M${cx+60} 150 q8 -18 0 -30" stroke="#ff7043" stroke-width="3" fill="none"/>`:"");
- const a=li?345:115,b=li?115:345;
- h+=pot(a,"#d7ccc8",0)+T(a,182,"✓ "+L(R("clothes, feathers, sawdust","בגדים, נוצות, נסורת","קליידער, פעדערן, זעגעכץ"),li),{fs:12,c:"#2e7d32",fw:800});
- h+=pot(b,"#6d4c41",1)+T(b,182,"✗ "+L(R("olive residue, manure, salt, lime, sand","גפת, זבל, מלח, סיד, חול","גפת, מיסט, זאלץ, קאלך, זאמד"),li),{fs:11.5,c:"#c62828",fw:800});
+function sh4Wrap(li){const W=460,H=300;let h="",g="";const X=x=>li?W-x:x;
+ h+=T(W/2,20,L(R("Erev Shabbos: wrapping a hot pot to keep it warm","ערב שבת: טומנין קדרה חמה","ערב שבת: איינהילן א הייסן טאפ"),li),{fs:14,c:NAVY,fw:800});
+ h+=T(W/2,38,L(R("only in something that keeps the heat – not something that adds heat","רק בדבר שאינו מוסיף הבל","נאר אין עפעס וואס האלט די היץ – נישט וואס גיט צו היץ"),li),{fs:11,c:"#555",fw:700});
+ const pot=(x,y)=>`<path d="M${x-26} ${y-30} h52 l-5 34 h-42z" fill="#455a64" stroke="#263238" stroke-width="2"/><rect x="${x-30}" y="${y-36}" width="60" height="8" rx="4" fill="#37474f"/><circle cx="${x}" cy="${y-40}" r="4" fill="#37474f"/>`;
+ const bx=(c,f,s)=>`<rect x="${c-70}" y="48" width="140" height="244" rx="12" fill="${f}" stroke="${s}" stroke-width="2.5"/>`;
+ g+=bx(80,"#fdecea","#c62828")+bx(230,"#fff8e1",GOLD)+bx(380,"#e8f5e9","#2e7d32");
+ // 1: buried in a heap of sand/manure – heat waves
+ g+=`<path d="M22 172 Q80 92 138 172 Z" fill="#b89b6a" stroke="#7a5f3a" stroke-width="2"/>`+pot(80,150)+`<path d="M60 172 Q80 120 100 172" fill="#b89b6a"/>`;
+ g+=`<path d="M46 98 q-6 -8 0 -16 q6 -8 0 -16 M80 92 q-6 -8 0 -16 q6 -8 0 -16 M114 98 q-6 -8 0 -16 q6 -8 0 -16" stroke="#e64a19" stroke-width="2.5" fill="none"/>`;
+ // 2: in straw – dry ok, wet no
+ g+=`<path d="M172 172 Q230 100 288 172 Z" fill="#e6c27a" stroke="#b8902f" stroke-width="2"/>`+pot(230,150)+`<path d="M208 172 Q230 128 252 172" fill="#e6c27a"/>`;
+ for(let q=0;q<8;q++)g+=`<line x1="${180+q*13}" y1="${166-(q%3)*10}" x2="${190+q*13}" y2="${156-(q%3)*10}" stroke="#a07a2a" stroke-width="2"/>`;
+ g+=`<path d="M258 92 q-5 9 0 13 q5 -4 0 -13z M272 100 q-5 9 0 13 q5 -4 0 -13z" fill="#42a5f5"/>`;
+ // 3: wrapped in a cloth/blanket
+ g+=`<path d="M336 172 Q330 112 380 104 Q430 112 424 172 Z" fill="#7e57c2" stroke="#4527a0" stroke-width="2"/><path d="M350 120 q30 -14 60 0 M344 140 q36 -14 72 0 M340 158 q40 -12 80 0" stroke="#b39ddb" stroke-width="2" fill="none"/><circle cx="380" cy="102" r="5" fill="#37474f"/>`;
+ h+=li?`<g transform="translate(${W},0) scale(-1,1)">${g}</g>`:g;
+ const lab=(x,ls,c)=>ls.map((s,q)=>T(X(x),198+q*19,L(s,li),{fs:11,c:q==ls.length-1?c:INK,fw:800})).join("");
+ h+=lab(80,[R("olive residue, manure,","גפת, זבל,","גפת, מיסט,"),R("salt, lime, sand","מלח, סיד, חול","זאלץ, קאלך, זאמד"),R("adds heat","מוסיף הבל","גיט צו היץ"),R("✗ wet or dry","✗ לחים או יבשים","✗ נאס אדער טרוקן")],"#c62828");
+ h+=lab(230,[R("straw, grape skins,","תבן, זגים,","שטרוי, שאלעכץ פון"),R("rags, grass","מוכין, עשבים","ווינטרויבן, שמאטעס, גראז"),R("dry ✓","יבשים ✓","טרוקן ✓"),R("wet ✗","לחים ✗","נאס ✗")],"#c62828");
+ h+=lab(380,[R("clothes, produce,","כסות, פירות,","קליידער, פירות,"),R("dove feathers, sawdust","כנפי יונה, נסורת","טויבן-פעדערן, זעגעכץ"),R("keeps the heat","משמר את החום","האלט די היץ"),R("✓ allowed","✓ מותר","✓ מותר")],"#2e7d32");
  return MW(W,H,h)}
 ADDFIG({"4-1":[R("Wrapping a hot pot","הטמנה","איינהילן א טאפ"),sh4Wrap]},"shabbos");
+if(!window.ADDFIGM){window.ADDFIGM=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const arr=map[x.c+"-"+x.m];if(!arr)return;["en","he","yi"].forEach(Lg=>{if(!x[Lg]||!x[Lg].s)return;arr.forEach(a=>{if(!x[Lg].s.some(s=>s&&s.fig&&s.fig.k===a[2]))x[Lg].s.push({fig:{t:a[0],svg:a[1],k:a[2]}})})})});}
+if(!window.shPanels){window.shPanels=function(li,title,items,cols){cols=cols||Math.min(items.length,4);const W=460,cw=W/cols,rows=Math.ceil(items.length/cols),ch=140,H=40+rows*ch+6;let h=T(W/2,24,L(title,li),{fs:14.5,c:NAVY,fw:800});
+ items.forEach((it,i)=>{const r=Math.floor(i/cols),c=i%cols,cx=li?W-cw/2-c*cw:cw/2+c*cw,y=38+r*ch;const v=it[2];const fill=v==="ok"?"#e8f5e9":v==="no"?"#fdecea":"#fff8e1",st=v==="ok"?"#2e7d32":v==="no"?"#c62828":GOLD;
+  h+=BOX(cx-cw/2+5,y,cw-10,ch-8,fill,st,12)+(String(it[0]).indexOf("📯")>=0?`<g transform="translate(${cx-34},${y+12}) scale(1.3)"><path d="M2 42 Q3 13 28 7 Q47 3 57 17 L46 29 Q40 17 29 20 Q13 26 11 43 Z" fill="#ecd9b0" stroke="#8d6e63" stroke-width="2"/><path d="M14 33 Q18 22 28 19 M20 37 Q22 27 31 24" stroke="#c9a66b" stroke-width="1.5" fill="none"/><ellipse cx="51.5" cy="23" rx="4.5" ry="7.5" transform="rotate(-40 51.5 23)" fill="#6d4c41"/><circle cx="6" cy="41" r="2.6" fill="#b58b50"/></g>`:T(cx,y+52,it[0],{fs:cols>3?30:36}));
+  const lab=L(it[1],li);const mx=cols>3?14:18;const lines=[];let cur="";for(const w of lab.split(" ")){if((cur+" "+w).trim().length<=mx)cur=(cur+" "+w).trim();else{lines.push(cur);cur=w}}if(cur)lines.push(cur);lines.forEach((ln,j)=>{h+=T(cx,y+80+j*14-(lines.length-1)*5,ln,{fs:11.5,c:INK,fw:800})});
+  if(v)h+=T(cx,y+ch-16,v==="ok"?"✓":"✗",{fs:15,c:st,fw:800});});
+ return MW(W,H,h)}}
+ADDFIGM({
+"4-2":[[R("Taking out the wrapped pot","נטילת הקדרה","ארויסנעמען דעם טאפ"),li=>shPanels(li,R("Wrapping and covering","הטמנה וכיסוי","איינהילן און צודעקן"),[["🐑",R("hides – may move","שלחין – מטלטלין","הויטן – מ׳מעג רירן"),"ok"],["🧶",R("shorn wool – muktzeh","גיזי צמר – מוקצה","געשוירענע וואל – מוקצה"),"no"],["🫕",R("lift the lid, the wool falls","נוטל הכיסוי והן נופלות","הייבן דעם דעקל, די וואל פאלט"),"ok"],["🛏️",R("cold water under a pillow","קיתון תחת הכר","קאלט וואסער אונטער א קישן"),"ok"]]),"x42"]],
+},"shabbos");
 
 try{const MM=window.MAS&&MAS.shabbos;if(MM)(window.PX.shabbos||[]).forEach(e=>{const i=MM.D.findIndex(x=>x.c===e.c&&x.m===e.m);if(i>=0&&MM.D[i]!==e)MM.D[i]=e});}catch(e){}
 })();
