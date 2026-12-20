@@ -163,10 +163,10 @@ s_died:["z”l died, no children","ז״ל מת בלי בנים","ז״ל געשט
 s_born:["born later","נולד אחר כך","שפעטער געבוירן"],s_yibum:["did yibum, then z”l ","ייבם ואחר כך מת","געטון יבום, דערנאך ז״ל "],s_maamar:["did ma'amar only, z”l ","עשה מאמר בלבד ומת","נאר מאמר, דערנאך ז״ל "],
 s_exempt:["✓ exempt","✓ פטורה","✓ פטור"],s_chalitza:["→ chalitza only","→ חליצה בלבד","→ נאר חליצה"],s_either:["→ yibum or chalitza","→ יבום או חליצה","→ יבום אדער חליצה"],
 s_sister:["sister","אחות","שוועסטער"],s_sisterA:["sister of Leah","אחות לאה","לאה׳ס שוועסטער"],s_sisterB:["sister of Rochel","אחות רחל","רחלס שוועסטער"],
-s_erva:["erva to Levi ✗","ערוה ללוי ✗","ערוה פאר לוי ✗"],s_erva2:["erva to Shimon ✗","ערוה לשמעון ✗","ערוה פאר שמעון ✗"],s_single:["not married","לא נשוי","נישט חתונה"],s_unrel:["unrelated wife","אשה נכריה","נישט-קרובה ווייב"],
+s_erva:["erva to Levi ✗","ערוה ללוי ✗","ערוה פאר לוי ✗"],s_erva2:["erva to Shimon ✗","ערוה לשמעון ✗","ערוה פאר שמעון ✗"],s_single:["not married","לא נשוי","נישט חתונה"],s_unrel:["unrelated wife","אשה נכריה","א פרעמדע ווייב"],
 s_forever:["✗ forbidden forever","✗ אסורה לעולם","✗ אסור אויף אייביג"],s_divorced:["divorced","גרושה","געגט"],s_kiddushin:["did kiddushin – which one?","קידש – אחת מהן?","מקדש געווען – וועלכע?"],
 s_wife1:["married Reuven","נשואה לראובן","חתונה מיט ראובן"],s_wife2:["married Zevulun","נשואה לזבולון","חתונה מיט זבולון"],s_mustgo:["→ get + chalitza","→ גט וחליצה","→ גט און חליצה"],
-s_hiswife:["his wife","אשתו","זיין ווייב"],s_permitted:["✓ permitted","✓ מותרת","✓ מותר"],s_pregnant:["expecting","מעוברת","ערווארט"],s_eldest:["eldest – mitzva first","הגדול – מצוה בו","דער עלטסטער – מצוה ביי אים"]
+s_hiswife:["his wife","אשתו","זיין ווייב"],s_permitted:["✓ permitted","✓ מותרת","✓ מותר"],s_pregnant:["expecting","מעוברת","טראגט"],s_eldest:["eldest – mitzva first","הגדול – מצוה בו","דער עלטסטער – מצוה ביי אים"]
 });
 
 // Perek 1 people renamed to follow the ציורים / Rashi convention
@@ -182,7 +182,7 @@ bat:["Reuven's daughter","בת ראובן","ראובנ׳ס טאכטער"],ben:["
 wife:["Reuven's wife","אשת ראובן","ראובנ׳ס ווייב"],mother:["Reuven's mother","אם ראובן","ראובנ׳ס מאמע"],
 mbrother:["Mordechai|brother from mother","מרדכי|אחיו מאמו","מרדכי|ברודער פון מאמע׳ס זייט"],
 mbrotherwife:["Mordechai's wife|(he died / divorced)","אשת מרדכי|(מת / גירש)","מרדכי׳ס ווייב|(געשטארבן / געגט)"],
-batgone:["Reuven's daughter|z”l / divorced BEFORE Shimon","בת ראובן|מתה/נתגרשה לפני שמעון","ראובנ׳ס טאכטער|געשטארבן/געגט פאר שמעון"],
+batgone:["Reuven's daughter|died / divorced BEFORE Shimon","בת ראובן|מתה/נתגרשה לפני שמעון","ראובנ׳ס טאכטער|געשטארבן/געגט פאר שמעון"],
 batmiun:["Reuven's daughter|could do mi'un – didn't","בת ראובן|יכלה למאן – לא מיאנה","ראובנ׳ס טאכטער|האט געקענט מיאון – נישט"],
 yehuda:["Levi z”l |another brother","לוי ז״ל |אח נוסף","לוי ז״ל |נאך א ברודער"],
 tzara2:["Levi's other wife|✓ exempt too","אשתו השניה של לוי|✓ פטורה","לוי׳ס צווייטע ווייב|✓ פטור"],

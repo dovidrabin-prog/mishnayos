@@ -43,8 +43,8 @@ const S={
 "5:1":{t:R("A second act after the first?","מעשה שני אחר הראשון?","א צווייטע זאך נאך דער ערשטער?"),
  note:R("Two yevamos and one yavam (or two yavamin and one yevama – Rashi) – does a second act count?","שתי יבמות ויבם אחד (או שני יבמין ויבמה אחת – רש״י) – האם מעשה שני מועיל?","צוויי יבמות און איין יבם (אדער צוויי יבמין און איין יבמה – רש״י) – העלפט א צווייטע זאך?"),
  rows:[
- {a:["G1","G2"],r:R("R' Gamliel: the 2nd is nothing · Chachamim: it counts (halacha)","רבן גמליאל: אין · חכמים: יש – וכן הלכה","רבן גמליאל: גארנישט · חכמים: יא – אזוי איז די הלכה"),k:"need"},
- {a:["M1","M2"],r:R("R' Gamliel: the 2nd is nothing · Chachamim: it counts","רבן גמליאל: אין · חכמים: יש","רבן גמליאל: גארנישט · חכמים: יא"),k:"need"},
+ {a:["G1","G2"],r:R("Rabban Gamliel: the 2nd is nothing · Chachamim: it counts (halacha)","רבן גמליאל: אין · חכמים: יש – וכן הלכה","רבן גמליאל: גארנישט · חכמים: יא – אזוי איז די הלכה"),k:"need"},
+ {a:["M1","M2"],r:R("Rabban Gamliel: the 2nd is nothing · Chachamim: it counts","רבן גמליאל: אין · חכמים: יש","רבן גמליאל: גארנישט · חכמים: יא"),k:"need"},
  {a:["B1","B2"],r:R("Nothing after yibum – all agree","אין אחר בעילה כלום – לכולי עלמא","נאך ביאה איז גארנישט – אלע זענען מודה"),k:"none"},
  {a:["C1","C2"],r:R("Nothing after chalitza – all agree","אין אחר חליצה כלום – לכולי עלמא","נאך חליצה איז גארנישט – אלע זענען מודה"),k:"none"}]},
 "5:2":{t:R("A ma'amar – and then?","עשה מאמר – ואחר כך?","א מאמר – און דערנאך?"),
