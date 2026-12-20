@@ -51,13 +51,13 @@ add("sukkah",1,2,1,["Under a tree, and a sukkah on a sukkah","תחת האילן,
  ["If nobody can live in the top sukkah – is the bottom one kosher?","אם אין דיורין בעליונה – התחתונה כשרה?","אויב מ׳קען נישט וואוינען אין דער אויבערשטער – איז די אונטערשטע כשר?"],
  {b:[["Tanna Kamma: the bottom one is pasul ✓","תנא קמא: התחתונה פסולה ✓","תנא קמא: די אונטערשטע פסול ✓"],["Rabbi Yehuda: then the bottom one is kosher","רבי יהודה: אם אין דיורין בעליונה – התחתונה כשרה","רבי יהודה: דאן איז די אונטערשטע כשר"]]}]);
 
-add("sukkah",1,3,1,["A sheet over or under the sechach","סדין מעל או מתחת לסכך","א לייַלעך איבער אדער אונטער'ן סכך"],[
- ["A sheet is not sechach – it blocks the real sechach","סדין אינו סכך – הוא מפריע לסכך האמיתי","א לייַלעך איז נישט קיין סכך – עס שטערט דעם אמת׳ן סכך"],
- {pics:[["sk_sheet_over",["Sheet on top because of the sun","סדין מעליה מפני החמה","א לייַלעך אויבן צוליב דער זון"],"p"],
-        ["sk_sheet_under",["Sheet underneath so leaves won't fall","סדין תחתיה מפני הנשר","א לייַלעך אונטן אז די בלעטער זאלן נישט פאלן"],"p"],
+add("sukkah",1,3,1,["A sheet over or under the sechach","סדין מעל או מתחת לסכך","א ליילעך איבער אדער אונטער'ן סכך"],[
+ ["A sheet is not sechach – it blocks the real sechach","סדין אינו סכך – הוא מפריע לסכך האמיתי","א ליילעך איז נישט קיין סכך – עס שטערט דעם אמת׳ן סכך"],
+ {pics:[["sk_sheet_over",["Sheet on top because of the sun","סדין מעליה מפני החמה","א ליילעך אויבן צוליב דער זון"],"p"],
+        ["sk_sheet_under",["Sheet underneath so leaves won't fall","סדין תחתיה מפני הנשר","א ליילעך אונטן אז די בלעטער זאלן נישט פאלן"],"p"],
         ["sk_bed_flat",["Sheet on a bed frame with a flat roof (kinof)","על גבי הקינוף – גג שטוח","אויף א בעט־ראם מיט א גלייכן דאך (קינוף)"],"p"],
-        ["sk_bed_slope",["Sheet sloping down from bed poles (niklitin)","על גבי נקליטי המטה – משופע","א שיפּועדיגע לייַלעך אויף די בעט־שטאנגען (נקליטין)"],"k"]]},
- ["A sloping sheet has no roof, so it's not a 'tent' inside the sukkah","סדין משופע אין לו גג – ולכן אינו אוהל בתוך הסוכה","א שיפּועדיגע לייַלעך האט נישט קיין דאך – דעריבער איז עס נישט קיין אוהל"]]);
+        ["sk_bed_slope",["Sheet sloping down from bed poles (niklitin)","על גבי נקליטי המטה – משופע","א שיפּועדיגע ליילעך אויף די בעט־שטאנגען (נקליטין)"],"k"]]},
+ ["A sloping sheet has no roof, so it's not a 'tent' inside the sukkah","סדין משופע אין לו גג – ולכן אינו אוהל בתוך הסוכה","א שיפּועדיגע ליילעך האט נישט קיין דאך – דעריבער איז עס נישט קיין אוהל"]]);
 
 add("sukkah",1,4,2,["What can be used for sechach?","במה מסככין?","מיט וואס מעג מען סככ'ן?"],[
  {pics:[["sk_vine",["A vine still growing, with sechach on top","גפן מחוברת וסכך על גבה","א וואקסנדיגער ווינשטאק מיט סכך אויף אים"],"p"],

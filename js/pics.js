@@ -13,7 +13,7 @@ const LW={
  korah:["beam (korah)","קורה","קורה"],lechi:["side post (lechi)","לחי","לחי"],mavoi:["alley (mavoi)","מבוי","מבוי"],
  house:["house","בית","הויז"],chatzer:["courtyard","חצר","חצר"],street:["street","רשות הרבים","גאס"],
  days30:["made 30+ days before","נעשתה 30 יום לפני החג","געמאכט 30 טעג פאר'ן יום טוב"],forChag:["made for the chag","נעשתה לשם החג","געמאכט לשם יום טוב"],
- tree:["tree","אילן","בוים"],sheet:["sheet","סדין","לייַלעך"],vine:["vine","גפן","ווינשטאק"],
+ tree:["tree","אילן","בוים"],sheet:["sheet","סדין","ליילעך"],vine:["vine","גפן","ווינשטאק"],
  bundle:["tied bundles","חבילות קשורות","געבונדענע בינטלעך"],loose:["untied","מותרות","אויפגעבונדן"],
  board4:["board 4 tefachim wide","נסר רחב 4 טפחים","ברעט 4 טפחים ברייט"],board:["thin boards","נסרים דקים","דינע ברעטער"],
  empty:["empty space","אויר","ליידיגער פלאץ"],equal:["space = sticks","הפרוץ כעומד","אזוי פיל ליידיג ווי פול"],
