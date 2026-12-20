@@ -1,0 +1,164 @@
+// Gittin – pictures (Bartenura-based, our own drawings and wording). One picture per mishna slot, added as the last flow step.
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+
+// 1:2 – where the border is (a map; north up, sea on the west – not mirrored)
+function borderSVG(li){let h=TTL(R("Border towns – inside or outside?","עיירות הספר – בפנים או בחוץ?","גרענעץ-שטעט – אינעווייניג אדער אינדרויסן?"),li);
+ h+=`<rect x="20" y="60" width="70" height="250" rx="10" fill="${SEA}" fill-opacity=".14" stroke="${SEA}" stroke-width="2"/>`+T(55,190,L(R("Sea","ים","ים"),li),{fs:16,c:SEA});
+ h+=`<path d="M120 72 L330 66 L400 120 L410 260 L300 300 L140 300 L112 200 Z" fill="${G}" fill-opacity=".10" stroke="${G}" stroke-width="2.5"/>`;
+ h+=T(255,185,L(R("Eretz Yisroel","ארץ ישראל","ארץ ישראל"),li),{fs:19,c:G,fw:800});
+ const pts=[[150,78,R("Akko","עכו","עכו"),R("north","צפון","צפון")],[138,290,R("Ashkelon","אשקלון","אשקלון"),R("south","דרום","דרום")],[402,236,R("Rekem","רקם","רקם"),R("east","מזרח","מזרח")]];
+ pts.forEach(p=>{h+=`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#fff" stroke="${RD}" stroke-width="3"/>`;
+  const tx=p[0]>300?p[0]+16:p[0]+18,an=p[0]>300?"start":"start";h+=T(tx>460?458:tx,p[1]+6,L(p[2],li),{fs:16,c:RD,a:"start"})});
+ h+=T(460,96,"N ↑",{fs:15,c:GR});
+ h+=BOX(20,326,480,92,GR,.05);
+ h+=T(260,356,L(R("Rabbi Yehuda: the red towns count as outside","רבי יהודה: הערים האדומות – כחוץ לארץ","רבי יהודה: די רויטע שטעט – ווי חוץ לארץ"),li),{fs:16,c:BL});
+ h+=T(260,392,L(R("Rabbi Meir: Akko – like Eretz Yisroel, for gittin","רבי מאיר: עכו – כארץ ישראל לגיטין","רבי מאיר: עכו – ווי ארץ ישראל, פאר גיטין"),li),{fs:16,c:BL});
+ return SV(h,432)}
+
+// 2:2 – a date begins at night
+function dateSVG(li){let h=TTL(R("A date begins at night","הלילה הולך אחר היום שאחריו","א דאטום הייבט זיך אן ביי נאכט"),li);
+ const cells=[[R("night","לילה","נאכט"),"#37474f",.85],[R("day","יום","טאג"),GD,.25],[R("night","לילה","נאכט"),"#37474f",.85],[R("day","יום","טאג"),GD,.25]];
+ cells.forEach((c,i)=>{const x=X(30+i*115,li,110);h+=`<rect x="${x}" y="70" width="110" height="56" rx="8" fill="${c[1]}" fill-opacity="${c[2]}" stroke="${c[1]}" stroke-width="2"/>`+T(x+55,105,(i%2?"☀ ":"☾ ")+L(c[0],li),{fs:17,c:i%2?"#5d4300":"#fff"})});
+ [[0,R("1st of the month","א׳ בחודש","ערשטער אין חודש")],[2,R("2nd of the month","ב׳ בחודש","צווייטער אין חודש")]].forEach(([i,t])=>{const x=X(30+i*115,li,225);
+  h+=`<path d="M${x+4} 138 L${x+4} 148 L${x+221} 148 L${x+221} 138" fill="none" stroke="${BL}" stroke-width="2.5"/>`+T(x+112,172,L(t,li),{fs:16,c:BL})});
+ const cx=i=>X(30+i*115,li,110)+55;
+ h+=`<path d="M${cx(0)} 196 Q ${(cx(0)+cx(1))/2} 176 ${cx(1)} 196" fill="none" stroke="${G}" stroke-width="3"/>`+OK((cx(0)+cx(1))/2,214);
+ h+=`<path d="M${cx(1)} 196 Q ${(cx(1)+cx(2))/2} 176 ${cx(2)} 196" fill="none" stroke="${RD}" stroke-width="3"/>`+NO((cx(1)+cx(2))/2,214);
+ h+=BOX(30,232,460,44,G,.07,10)+T(260,260,L(R("✓ Written ☾ at night, signed ☀ the next day – one date – kosher","✓ נכתב ☾ בלילה ונחתם ☀ ביום – יום אחד – כשר","✓ געשריבן ☾ ביי נאכט, געחתמ׳ט ☀ דעם טאג – איין דאטום – כשר"),li),{fs:fs(L(R("✓ Written ☾ at night, signed ☀ the next day – one date – kosher","✓ נכתב ☾ בלילה ונחתם ☀ ביום – יום אחד – כשר","✓ געשריבן ☾ ביי נאכט, געחתמ׳ט ☀ דעם טאג – איין דאטום – כשר"),li),15,60),c:G});
+ h+=BOX(30,286,460,44,RD,.07,10)+T(260,314,L(R("✗ Written ☀ by day, signed ☾ that night – date too early – invalid","✗ נכתב ☀ ביום ונחתם ☾ בלילה – מוקדם – פסול","✗ געשריבן ☀ ביי טאג, געחתמ׳ט ☾ די נאכט – צו פרי – פסול"),li),{fs:fs(L(R("✗ Written ☀ by day, signed ☾ that night – date too early – invalid","✗ נכתב ☀ ביום ונחתם ☾ בלילה – מוקדם – פסול","✗ געשריבן ☀ ביי טאג, געחתמ׳ט ☾ די נאכט – צו פרי – פסול"),li),15,60),c:RD});
+ return SV(h,344)}
+
+// 4:1 – until it reaches her hand
+function cancelSVG(li){let h=TTL(R("Until when can he cancel?","עד מתי יכול לבטל?","ביז ווען קען ער בטל מאכן?"),li);
+ const st=[[R("Husband","הבעל","דער מאן"),BL],[R("Shliach on the way","השליח בדרך","דער שליח אויפ׳ן וועג"),GD],[R("In her hand","בידה","אין איר האנט"),G]];
+ st.forEach((s,i)=>{const x=X(16+i*170,li,150);h+=BOX(x,64,150,86,s[1],.12)+T(x+75,100,L(s[0],li),{fs:fs(L(s[0],li),17,15),c:s[1],fw:800})+(i?DOC(x+75,128,.8):"");
+  if(i<2){const a=li?x-4:x+154,b=li?x-16:x+166;h+=AR(a,107,b,107)}});
+ const a=X(16,li,320);h+=`<rect x="${a}" y="170" width="320" height="64" rx="12" fill="${G}" fill-opacity=".08" stroke="${G}" stroke-width="2" stroke-dasharray="6 4"/>`;
+ h+=T(a+160,198,L(R("'The get is cancelled' – it is cancelled","״הגט בטל״ – בטל","״דער גט איז בטל״ – בטל"),li),{fs:15,c:G})+T(a+160,222,L(R("(to the shliach or to her)","(לשליח או לה)","(צום שליח אדער צו איר)"),li),{fs:14,c:GR});
+ const b=X(356,li,150);h+=`<rect x="${b}" y="170" width="150" height="64" rx="12" fill="${RD}" fill-opacity=".08" stroke="${RD}" stroke-width="2" stroke-dasharray="6 4"/>`;
+ h+=T(b+75,198,L(R("too late","מאוחר מדי","צו שפעט"),li),{fs:16,c:RD,fw:800})+T(b+75,222,L(R("she is divorced","מגורשת","זי איז געגט"),li),{fs:14,c:RD});
+ return SV(h,252)}
+
+// 5:1 – three kinds of land
+function landSVG(li){let h=TTL(R("Which field pays?","מאיזו שדה גובים?","פון וועלכן פעלד צאלט מען?"),li);
+ const f=[[R("Best","עידית","בעסטע"),9,R("damages","ניזקין","שאדנס"),G],[R("Middle","בינונית","מיטלמעסיג"),5,R("a creditor","בעל חוב","א בעל חוב"),GD],[R("Poorest","זיבורית","ערגסטע"),2,R("a kesubah","כתובת אשה","א כתובה"),BR]];
+ f.forEach((s,i)=>{const x=X(18+i*166,li,152);h+=BOX(x,62,152,150,s[3],.10)+T(x+76,92,L(s[0],li),{fs:19,c:s[3],fw:800});
+  for(let k=0;k<s[1];k++){const cx=x+22+(k%5)*27,cy=130+Math.floor(k/5)*34;h+=`<path d="M${cx} ${cy+14} L${cx} ${cy-2} M${cx} ${cy+4} Q${cx-9} ${cy-2} ${cx-10} ${cy-10} M${cx} ${cy+4} Q${cx+9} ${cy-2} ${cx+10} ${cy-10}" stroke="${G}" stroke-width="2.4" fill="none"/>`}
+  h+=AR(x+76,218,x+76,246,s[3])+BOX(x,250,152,52,s[3],.06)+T(x+76,283,L(s[2],li),{fs:17,c:s[3]})});
+ h+=T(260,330,L(R("A creditor: middle – so people keep lending","בעל חוב בבינונית – שלא תנעול דלת","א בעל חוב: מיטלמעסיג – כדי מ׳זאל ווייטער לייען"),li),{fs:14,c:GR});
+ return SV(h,346)}
+
+// 6:1 – whose shliach
+function shliachSVG(li){let h=TTL(R("Whose shliach is he?","שליח של מי?","וועמענ׳ס שליח איז ער?"),li);
+ const row=(y,a,b,c,col,note,ok)=>{const xa=X(16,li,120),xb=X(200,li,120),xc=X(384,li,120);
+  h+=BOX(xa,y,120,58,BL,.10)+T(xa+60,y+35,L(a,li),{fs:16,c:BL});
+  h+=BOX(xb,y,120,58,col,.14)+T(xb+60,y+35,L(b,li),{fs:fs(L(b,li),15,14),c:col,fw:800});
+  h+=BOX(xc,y,120,58,G,.10)+T(xc+60,y+35,L(c,li),{fs:16,c:G});
+  h+=AR(li?xa-4:xa+124,y+29,li?xb+128:xb-6,y+29)+AR(li?xb-4:xb+124,y+29,li?xc+128:xc-6,y+29);
+  h+=T(260,y+86,L(note,li),{fs:15,c:ok?G:RD})};
+ row(62,R("Husband","הבעל","דער מאן"),R("his shliach","שלוחו","זיין שליח"),R("Wife","האשה","די פרוי"),GD,R("until it reaches her – he can take it back","עד שיגיע לידה – יכול לחזור","ביז עס קומט אן צו איר – קען ער צוריקנעמען"),0);
+ row(180,R("Husband","הבעל","דער מאן"),R("her shliach","שלוחה","איר שליח"),R("Wife","האשה","די פרוי"),G,R("once her shliach receives it – she is divorced","כשקיבל שלוחה – מגורשת","ווען איר שליח נעמט אן – איז זי געגט"),1);
+ return SV(h,296)}
+
+// 7:7 – going and coming back (a map – not mirrored)
+function tripSVG(li){let h=TTL(R("'If I do not come back in 30 days'","״אם לא באתי עד ל׳ יום״","״אויב איך קום נישט צוריק אין 30 טעג״"),li);
+ h+=`<rect x="20" y="58" width="60" height="292" rx="10" fill="${SEA}" fill-opacity=".14" stroke="${SEA}" stroke-width="2"/>`+T(50,210,L(R("Sea","ים","ים"),li),{fs:15,c:SEA});
+ h+=BOX(110,62,300,110,G,.10)+T(260,92,L(R("Galil","גליל","גליל"),li),{fs:19,c:G,fw:800});
+ h+=BOX(110,240,300,110,GD,.10)+T(260,338,L(R("Yehuda","יהודה","יהודה"),li),{fs:19,c:GD,fw:800});
+ h+=`<circle cx="230" cy="240" r="8" fill="#fff" stroke="${RD}" stroke-width="3"/>`+T(244,234,L(R("Antipatris","אנטיפטרס","אנטיפטרס"),li),{fs:15,c:RD,a:"start"});
+ h+=`<circle cx="320" cy="172" r="8" fill="#fff" stroke="${RD}" stroke-width="3"/>`+T(334,192,L(R("Kfar Osnai","כפר עותנאי","כפר עותנאי"),li),{fs:15,c:RD,a:"start"});
+ h+=`<circle cx="118" cy="110" r="8" fill="#fff" stroke="${RD}" stroke-width="3"/>`+T(132,128,L(R("Akko","עכו","עכו"),li),{fs:15,c:RD,a:"start"});
+ h+=`<path d="M200 312 L200 252" stroke="${BL}" stroke-width="3" fill="none"/>`+AR(200,262,200,250,BL)+`<path d="M212 250 L212 312" stroke="${BL}" stroke-width="3" stroke-dasharray="5 4" fill="none"/>`+AR(212,300,212,314,BL);
+ h+=BOX(20,370,480,70,RD,.06)+T(260,398,L(R("Reached the edge and came back before 30 days –","הגיע לקצה הגבול וחזר בתוך ל׳ יום –","אנגעקומען צום ראנד און צוריק פאר 30 טעג –"),li),{fs:15,c:RD})+T(260,424,L(R("the condition is cancelled","בטל תנאו","דער תנאי איז בטל"),li),{fs:16,c:RD,fw:800});
+ return SV(h,452)}
+
+// 8:1 – where the get landed
+function throwSVG(li){let h=TTL(R("He threw the get – where did it land?","זרק את הגט – היכן נפל?","ער האט געווארפן דעם גט – וואו איז עס געפאלן?"),li);
+ const hs=[[R("her house","ביתה","איר הויז"),G,1,R("divorced","מגורשת","געגט"),0],[R("his house","ביתו","זיין הויז"),BL,0,R("not divorced","אינה מגורשת","נישט געגט"),0],[R("his house – her basket","ביתו – לתוך קלתה","זיין הויז – איר קערבל"),BL,1,R("divorced","מגורשת","געגט"),1]];
+ hs.forEach((s,i)=>{const x=X(18+i*166,li,152);
+  h+=`<path d="M${x+10} 130 L${x+76} 72 L${x+142} 130 Z" fill="${s[1]}" fill-opacity=".14" stroke="${s[1]}" stroke-width="2.5"/>`+BOX(x+14,130,124,96,s[1],.08,6);
+  h+=T(x+76,252,L(s[0],li),{fs:fs(L(s[0],li),16,13),c:s[1],fw:800});
+  if(s[4])h+=`<path d="M${x+52} 196 L${x+100} 196 L${x+94} 222 L${x+58} 222 Z" fill="${GD}" fill-opacity=".25" stroke="${GD}" stroke-width="2"/>`+DOC(x+76,184,.7);
+  else h+=DOC(x+76,190,.8);
+  h+=(s[2]?OK(x+76,288):NO(x+76,288))+T(x+76,314,L(s[3],li),{fs:15,c:s[2]?G:RD})});
+ return SV(h,332)}
+
+// 8:2 – thrown in the public area
+function nearSVG(li){let h=TTL(R("Thrown in a public place","זרקו ברשות הרבים","געווארפן אין רשות הרבים"),li);
+ const xw=X(40,li,80),xh=X(400,li,80);
+ h+=BOX(xw,70,80,60,G,.14)+T(xw+40,106,L(R("Wife","האשה","די פרוי"),li),{fs:16,c:G,fw:800});
+ h+=BOX(xh,70,80,60,BL,.14)+T(xh+40,106,L(R("Husband","הבעל","דער מאן"),li),{fs:16,c:BL,fw:800});
+ h+=LN(130,100,390,100,"#bbb",2,"4 4");
+ const spots=[[X(150,li,0)+(li?-0:0),R("close to her","קרוב לה","נאענט צו איר"),R("divorced","מגורשת","געגט"),G],[260,R("half and half","מחצה על מחצה","האלב אויף האלב"),R("a doubt","ספק","א ספק"),GD],[X(370,li,0),R("close to him","קרוב לו","נאענט צו אים"),R("not divorced","אינה מגורשת","נישט געגט"),RD]];
+ spots.forEach(s=>{h+=DOC(s[0],160,.8,s[3])+T(s[0],206,L(s[1],li),{fs:fs(L(s[1],li),15,12),c:s[3],fw:800})+T(s[0],230,L(s[2],li),{fs:15,c:s[3]})});
+ h+=T(260,268,L(R("'Close' = who can guard it","״קרוב״ = מי יכול לשמרו","״נאענט״ = ווער קען עס היטן"),li),{fs:15,c:GR});
+ return SV(h,286)}
+
+// 8:3 – the roof
+function roofSVG(li){let h=TTL(R("Thrown up to the roof, or down from it","זריקה לגג או מן הגג","ארויף צום דאך, אדער אראפ פון דאך"),li);
+ const pan=(x0,up)=>{h+=`<rect x="${x0+40}" y="130" width="150" height="170" fill="${BR}" fill-opacity=".10" stroke="${BR}" stroke-width="2.5"/>`+LN(x0+30,130,x0+200,130,BR,4);
+  h+=`<rect x="${x0+40}" y="104" width="150" height="26" fill="${G}" fill-opacity=".12" stroke="${G}" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+  if(up){h+=T(x0+115,96,L(R("Wife – on the roof","האשה – על הגג","די פרוי – אויפ׳ן דאך"),li),{fs:15,c:G,fw:800})+AR(x0+18,300,x0+96,124,BL)+T(x0+22,296,L(R("Husband","הבעל","דער מאן"),li),{fs:13,c:BL,a:"start"})+DOC(x0+108,118,.55)+T(x0+115,324,L(R("reached the roof's air – divorced","הגיע לאויר הגג – מגורשת","אנגעקומען אין דאך׳ס לופט – געגט"),li),{fs:fs(L(R("reached the roof's air – divorced","הגיע לאויר הגג – מגורשת","אנגעקומען אין דאך׳ס לופט – געגט"),li),14,24),c:G})}
+  else{h+=T(x0+115,96,L(R("Husband – on the roof","הבעל – על הגג","דער מאן – אויפ׳ן דאך"),li),{fs:15,c:BL,fw:800})+AR(x0+150,122,x0+218,240,BL)+DOC(x0+212,232,.55)+T(x0+206,270,L(R("Wife","האשה","די פרוי"),li),{fs:14,c:G,fw:800})+T(x0+115,324,L(R("left the roof – divorced (even if burned)","יצא מן הגג – מגורשת (אף נשרף)","ארויס פון דאך – געגט (אפילו פארברענט)"),li),{fs:fs(L(R("left the roof – divorced (even if burned)","יצא מן הגג – מגורשת (אף נשרף)","ארויס פון דאך – געגט (אפילו פארברענט)"),li),14,24),c:G})}};
+ pan(X(10,li,250),1);pan(X(270,li,250),0);
+ h+=T(260,352,L(R("Dashed strip: within 3 tefachim of the roof – like the roof itself","פס מקווקו: פחות מג׳ טפחים – כלבוד","געשטריכלטער פאס: אונטער 3 טפחים – ווי דער דאך אליין"),li),{fs:13,c:GR});
+ return SV(h,366)}
+
+// 9:6 – two gittin side by side; Hebrew right→left, Greek left→right (physical layout – not mirrored)
+function sideSVG(li){let h=TTL(R("Two gittin side by side","שני גיטין זה בצד זה","צוויי גיטין נעבן אנאנדער"),li);
+ h+=BOX(270,58,220,120,GD,.08,6)+T(380,96,L(R("Get A (right)","גט א׳ (ימין)","גט א׳ (רעכטס)"),li),{fs:16,c:GD,fw:800})+DOC(380,140,.9);
+ h+=BOX(30,58,220,120,GD,.08,6)+T(140,96,L(R("Get B (left)","גט ב׳ (שמאל)","גט ב׳ (לינקס)"),li),{fs:16,c:GD,fw:800})+DOC(140,140,.9);
+ const line=(y,heb,c)=>{h+=LN(40,y,480,y,c,2,"3 3");
+  const a=heb?[380,140]:[140,380];
+  h+=T(a[0],y-6,L(R("name","שם העד","נאמען"),li),{fs:14,c})+T(a[1],y-6,L(R("son of …","בן פלוני","בן פלוני"),li),{fs:14,c});
+  h+=AR(heb?470:50,y+10,heb?420:100,y+10,c)};
+ line(208,1,BL);line(250,1,BL);line(292,0,RD);line(334,0,RD);
+ h+=BOX(30,354,460,78,G,.06);
+ h+=T(260,382,L(R("Blue = Hebrew (right→left): names under Get A","כחול = עברית (מימין): השמות תחת גט א׳","בלוי = לשון הקודש (פון רעכטס): נעמען אונטער גט א׳"),li),{fs:fs(L(R("Blue = Hebrew (right→left): names under Get A","כחול = עברית (מימין): השמות תחת גט א׳","בלוי = לשון הקודש (פון רעכטס): נעמען אונטער גט א׳"),li),14,44),c:BL});
+ h+=T(260,412,L(R("The first witnesses decide: here Get A is kosher","הראשונים קובעים: כאן גט א׳ כשר","די ערשטע עדים באשטימען: דא איז גט א׳ כשר"),li),{fs:15,c:G,fw:800});
+ return SV(h,446)}
+
+// 9:7 – two gittin with witnesses between them
+function joinSVG(li){let h=TTL(R("Witnesses between two gittin","העדים באמצע","די עדים צווישן צוויי גיטין"),li);
+ const P=[[R("top to top","ראש לראש","אנהייב צו אנהייב"),[0,0],R("both invalid","שניהם פסולין","ביידע פסול"),RD],[R("end to end","סוף לסוף","סוף צו סוף"),[1,1],R("the one read with them","את שנקרין עמו","דער וואס מ׳ליינט מיט זיי"),G],[R("top to end","ראש לסוף","אנהייב צו סוף"),[0,1],R("the one ending at them","את שנקרין בסופו","דער וואס ענדיגט זיך ביי זיי"),G]];
+ P.forEach((p,i)=>{const x=X(18+i*166,li,152);h+=BOX(x,56,152,250,p[3],.05);
+  h+=T(x+76,82,L(p[0],li),{fs:16,c:p[3],fw:800});
+  const doc=(y,endAtW)=>{h+=`<rect x="${x+26}" y="${y}" width="100" height="70" rx="4" fill="#fffbe9" stroke="${GD}" stroke-width="2"/>`;
+   for(let k=0;k<4;k++)h+=LN(x+36,y+14+k*13,x+116,y+14+k*13,GD,1.5);
+  };
+  doc(96,p[1][0]);doc(210,!p[1][1]);
+  h+=`<rect x="${x+30}" y="172" width="92" height="32" rx="6" fill="${BL}" fill-opacity=".12" stroke="${BL}" stroke-width="1.5"/>`+T(x+76,194,L(R("witnesses","עדים","עדים"),li),{fs:14,c:BL});
+  h+=T(x+132,p[1][0]?162:108,p[1][0]?"▼":"▲",{fs:12,c:GR})+T(x+132,p[1][1]?226:276,p[1][1]?"▲":"▼",{fs:12,c:GR});
+  h+=T(x+76,330,L(p[2],li),{fs:fs(L(p[2],li),14,18),c:p[3],fw:800})});
+ h+=T(260,358,L(R("▲▼ = the end of each get's text","▲▼ = סוף כתב הגט","▲▼ = דער סוף פונעם גט׳ס טעקסט"),li),{fs:13,c:GR});
+ return SV(h,372)}
+
+const map={
+ "1-2":[R("Border towns","עיירות הספר","גרענעץ-שטעט"),borderSVG],
+ "2-2":[R("A date begins at night","תאריך מתחיל בלילה","א דאטום הייבט זיך אן ביי נאכט"),dateSVG],
+ "4-1":[R("Until it reaches her hand","עד שיגיע לידה","ביז עס קומט אן אין איר האנט"),cancelSVG],
+ "5-1":[R("Best, middle, poorest","עידית, בינונית, זיבורית","בעסטע, מיטלמעסיג, ערגסטע"),landSVG],
+ "6-1":[R("Whose shliach","שליח של מי","וועמענ׳ס שליח"),shliachSVG],
+ "7-7":[R("Came back early","חזר בתוך הזמן","צוריקגעקומען פריער"),tripSVG],
+ "8-1":[R("Where the get landed","היכן נפל הגט","וואו דער גט איז געפאלן"),throwSVG],
+ "8-2":[R("Close to her, close to him","קרוב לה, קרוב לו","נאענט צו איר, נאענט צו אים"),nearSVG],
+ "8-3":[R("The roof","הגג","דער דאך"),roofSVG],
+ "9-6":[R("Hebrew and Greek signatures","חתימה עברית ויוונית","עבריי׳שע און יווני׳שע חתימות"),sideSVG],
+ "9-7":[R("Witnesses in the middle","העדים באמצע","די עדים אין מיטן"),joinSVG]};
+(window.PX.gittin||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach((Lg,li)=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig))x[Lg].s.push({fig:{t:a[0],svg:a[1]}})})});
+window.GITPIC=map;
+})();
