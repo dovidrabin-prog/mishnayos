@@ -115,3 +115,6 @@ ADDFIGM({
 
 try{const MM=window.MAS&&MAS.shabbos;if(MM)(window.PX.shabbos||[]).forEach(e=>{const i=MM.D.findIndex(x=>x.c===e.c&&x.m===e.m);if(i>=0&&MM.D[i]!==e)MM.D[i]=e});}catch(e){}
 })();
+
+// picture order follows the mishna (move "Walking or dragging" after the other picture)
+;(window.PX.shabbos||[]).forEach(x=>{if(x.c===18&&x.m===2)["en","he","yi"].forEach(L=>{const s=x[L]&&x[L].s;if(!s)return;const F=s.map((t,i)=>t&&t.fig?i:-1).filter(i=>i>=0);if(F.length===2&&s[F[0]].fig.t&&s[F[0]].fig.t[0]==='Walking or dragging'){const a=s[F[0]];s[F[0]]=s[F[1]];s[F[1]]=a}})});

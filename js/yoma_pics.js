@@ -155,3 +155,6 @@ ADDFIGM({"1-2":[[R("Practicing the avodah","מתרגל בעבודה","זיך צ�
 "8-8":[[R("What atones?","מה מכפר","וואס איז מכפר?"),li=>shPanels(li,R("With teshuvah","עם תשובה","מיט תשובה"),[["🐑",R("chatas and asham","חטאת ואשם ודאי","חטאת און אשם"),null],["⏳",R("Yom Kippur – with teshuvah","יום הכפורים – עם התשובה","יו״כ – מיט תשובה"),"ok"],["💭",R("teshuvah – light sins","תשובה – עבירות קלות","תשובה – לייכטע עבירות"),"ok"]],3),"pp8_8_0"]],
 "8-9":[[R("Teshuvah and Yom Kippur","תשובה ויום הכפורים","תשובה און יו״כ"),li=>shPanels(li,R("Hashem is the mikveh of Yisroel","מקוה ישראל ה׳","השם איז דער מקוה"),[["🚫",R("“I will sin and repent” – not given the chance","אחטא ואשוב – אין מספיקין","״איך וועל זינדיגן און תשובה טון״ – נישט"),"no"],["🤝",R("between friends – first make peace","בין אדם לחבירו – עד שירצה","צווישן מענטשן – ערשט איבערבעטן"),"ok"],["💧",R("“Fortunate are you, Yisroel”","אשריכם ישראל","״אשריכם ישראל״"),"ok"]],3),"pp8_9_0"]]},"yoma");
 })();
+
+// picture order follows the mishna (move "The path to the Aron" after the other picture)
+;(window.PX.yoma||[]).forEach(x=>{if(x.c===5&&x.m===1)["en","he","yi"].forEach(L=>{const s=x[L]&&x[L].s;if(!s)return;const F=s.map((t,i)=>t&&t.fig?i:-1).filter(i=>i>=0);if(F.length===2&&s[F[0]].fig.t&&s[F[0]].fig.t[0]==='The path to the Aron'){const a=s[F[0]];s[F[0]]=s[F[1]];s[F[1]]=a}})});
