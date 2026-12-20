@@ -131,7 +131,7 @@ function cMakeup(li){const W=460,H=230;let h="",g="";const X=x=>li?W-x:x;
  h+=T(X(377),102,L(R("Sh. Atzeres","שמ״ע","שמ״ע"),li),{fs:8.5,c:GRN,fw:800});
  h+=T(X(210),150,L(R("✓ any day of Sukkos, even Shemini Atzeres","✓ כל ימי החג, אפילו ביום טוב האחרון","✓ אלע טעג סוכות, אפילו שמיני עצרת"),li),{fs:10.5,c:GRN,fw:800});
  h+=T(X(425),130,L(R("after","אחרי","נאכדעם"),li),{fs:10,c:RED,fw:800});
- h+=T(W/2,184,L(R("Yom Tov is over and he didn't bring it – no make-up","עבר הרגל ולא חג – אינו חייב באחריותו","יום טוב איז אריבער און ער האט נישט געברענגט – מ׳קען נישט נאכמאכן"),li),{fs:10.5,c:RED,fw:800});
+ h+=T(W/2,184,L(R("Yom Tov is over and he didn't bring it – no make-up","עבר הרגל ולא חג – אינו חייב באחריותו","יום טוב איז אריבער און ער האט נישט געברענגט – מ׳קען נישט משלים זיין"),li),{fs:10.5,c:RED,fw:800});
  h+=T(W/2,210,L(R("“What is crooked cannot be made straight”","״מעוות לא יוכל לתקון״","״מעוות לא יוכל לתקון״"),li),{fs:11,c:"#555",fw:700});
  return SV(W,H,h)}
 
@@ -164,6 +164,6 @@ function cZugos(li){const W=460,H=300;let h="";const X=x=>li?W-x:x;
  h+=T(W/2,290,L(R("Hillel and Menachem did not argue; Menachem left and Shammai came","הלל ומנחם לא נחלקו; יצא מנחם, נכנס שמאי","הלל און מנחם האבן זיך נישט געקריגט; מנחם איז ארויס, שמאי איז געקומען"),li),{fs:9.5,c:"#555",fw:700});
  return SV(W,H,h)}
 
-ADDMORE({"2-2":[R("The five pairs","הזוגות","די פינף זוגות"),cZugos,"cg22"],"2-7":[R("Levels of taharah","מעלות בטהרה","מדרגות פון טהרה"),cLevels,"cg27"],"1-6":[R("Making up the chagigah","תשלומין","נאכמאכן די חגיגה"),cMakeup,"cg16"],"2-5":[R("Washing and dipping the hands","נטילה וטבילת ידיים","הענט וואשן און טובל זיין"),cHands,"cg25"],"1-2":[R("Re'iyah and chagigah","ראייה וחגיגה","ראיה און חגיגה"),cMaah,"cg12"],"2-1":[R("How many may learn","כמה לומדים","וויפל מעגן לערנען"),cTeach,"cg21"],"1-1":[R("Which child?","איזהו קטן","וועלכעס קינד?"),cChild,"cg11"],"1-5":[R("Shelamim or olos?","שלמים או עולות","שלמים אדער עולות?"),cEaters,"cg15"],"3-8":[R("The vessels of the Mikdash","כלי המקדש","די כלים פונעם מקדש"),cVessels,"cg38"]},"chagigah");
+ADDMORE({"2-2":[R("The five pairs","הזוגות","די פינף זוגות"),cZugos,"cg22"],"2-7":[R("Levels of taharah","מעלות בטהרה","מדרגות פון טהרה"),cLevels,"cg27"],"1-6":[R("Making up the chagigah","תשלומין","תשלומין פון דער חגיגה"),cMakeup,"cg16"],"2-5":[R("Washing and dipping the hands","נטילה וטבילת ידיים","הענט וואשן און טובל זיין"),cHands,"cg25"],"1-2":[R("Re'iyah and chagigah","ראייה וחגיגה","ראיה און חגיגה"),cMaah,"cg12"],"2-1":[R("How many may learn","כמה לומדים","וויפל מעגן לערנען"),cTeach,"cg21"],"1-1":[R("Which child?","איזהו קטן","וועלכעס קינד?"),cChild,"cg11"],"1-5":[R("Shelamim or olos?","שלמים או עולות","שלמים אדער עולות?"),cEaters,"cg15"],"3-8":[R("The vessels of the Mikdash","כלי המקדש","די כלים פונעם מקדש"),cVessels,"cg38"]},"chagigah");
 
 })();

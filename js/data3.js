@@ -142,7 +142,7 @@ yi:{t:"איר צרה און תרומה",s:["זי זאגט אז איר מאן ד�
 {c:15,m:7,l:2,
 en:{t:"Stole from one of five people",s:["A man stole from one of five people – he doesn't know whom",{b:["R' Tarfon: give the money and let them work it out","R' Akiva: he must pay ALL five!"]},"Teshuva means fixing it completely"]},
 he:{t:"גזל אחד מחמשה",s:["גזל אחד מחמשה ואינו יודע מי",{b:["ר׳ טרפון: יניח ביניהם ויסתלק","ר׳ עקיבא: ישלם לכל אחד ואחד!"]},"תשובה שלמה"]},
-yi:{t:"געגנבעט פון איינעם פון פינף",s:["א מאן האט גע׳גזל׳ט פון איינעם פון פינף – ער ווייסט נישט פון וועמען",{b:["ר׳ טרפון: לייגן דאס געלט צווישן זיי","ר׳ עקיבא: באצאלן פאר אלע פינף!"]},"תשובה מיינט פארריכטן אינגאנצן"]}},
+yi:{t:"גע׳גנב׳ט פון איינעם פון פינף",s:["א מאן האט גע׳גזל׳ט פון איינעם פון פינף – ער ווייסט נישט פון וועמען",{b:["ר׳ טרפון: לייגן דאס געלט צווישן זיי","ר׳ עקיבא: באצאלן פאר אלע פינף!"]},"תשובה מיינט פארריכטן אינגאנצן"]}},
 {c:15,m:8,l:3,
 en:{t:"Husband first, or son first?",s:["She went overseas with her husband and son",{b:["'Husband died, then son' → believed, no yibum","'Son died, then husband' → not believed, needs chalitza"]},"We don't trust what helps her too much"]},
 he:{t:"מת בעלי ואחר כך בני",s:["הלכה היא ובעלה ובנה למדינת הים",{b:["״מת בעלי ואחר כך בני״ → נאמנת","״מת בני ואחר כך בעלי״ → אינה נאמנת וחולצת"]}]},

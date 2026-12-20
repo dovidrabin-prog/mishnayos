@@ -97,7 +97,7 @@ function sh15Knot(li){const W=460,H=185;let h="";
  const a=li?345:115,b=li?115:345;
  h+=BOX(a-100,38,200,132,"#fdecea","#c62828",12)+BOX(b-100,38,200,132,"#e8f5e9","#2e7d32",12);
  h+=`<path d="M${a-60} 90 C${a-20} 60 ${a+20} 120 ${a+60} 90 M${a-60} 90 C${a-20} 120 ${a+20} 60 ${a+60} 90" stroke="#6d4c41" stroke-width="7" fill="none"/><circle cx="${a}" cy="90" r="11" fill="#5d4037"/>`+T(a,135,L(R("permanent, skilled knot","קשר של קיימא","א שטענדיגער קנופ"),li),{fs:12.5,c:NAVY,fw:800})+T(a,157,L(R("✗ chayav","✗ חייב","✗ חייב"),li),{fs:12.5,c:"#c62828",fw:800});
- h+=`<path d="M${b-60} 95 h40 M${b+20} 95 h40" stroke="#8d6e63" stroke-width="6"/><path d="M${b-20} 95 q20 -32 40 0 q-20 32 -40 0" stroke="#8d6e63" stroke-width="5" fill="none"/>`+T(b,135,L(R("a bow, untied daily","עניבה – מתירים בכל יום","א שלייף, אויפגעבינדן יעדן טאג"),li),{fs:12.5,c:NAVY,fw:800})+T(b,157,L(R("✓ permitted","✓ מותר","✓ מותר"),li),{fs:12.5,c:"#2e7d32",fw:800});
+ h+=`<path d="M${b-60} 95 h40 M${b+20} 95 h40" stroke="#8d6e63" stroke-width="6"/><path d="M${b-20} 95 q20 -32 40 0 q-20 32 -40 0" stroke="#8d6e63" stroke-width="5" fill="none"/>`+T(b,135,L(R("a bow, untied daily","עניבה – מתירים בכל יום","א שלייף, אויפגעבונדן יעדן טאג"),li),{fs:12.5,c:NAVY,fw:800})+T(b,157,L(R("✓ permitted","✓ מותר","✓ מותר"),li),{fs:12.5,c:"#2e7d32",fw:800});
  return MW(W,H,h)}
 ADDFIG({"15-1":[R("Permanent or temporary knot","קשר של קיימא או לא","שטענדיגער אדער צייטווייליגער קנופ"),sh15Knot]},"shabbos");
 if(!window.ADDFIGM){window.ADDFIGM=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const arr=map[x.c+"-"+x.m];if(!arr)return;["en","he","yi"].forEach(Lg=>{if(!x[Lg]||!x[Lg].s)return;arr.forEach(a=>{if(!x[Lg].s.some(s=>s&&s.fig&&s.fig.k===a[2]))x[Lg].s.push({fig:{t:a[0],svg:a[1],k:a[2]}})})})});}
