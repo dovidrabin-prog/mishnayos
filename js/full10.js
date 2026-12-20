@@ -2,14 +2,14 @@
 (function(){
 const R=(en,he,yi)=>[en,he,yi];
 const X=(i,n,w)=>({e:"X",i,n,w});
-const SAY=(en,he,yi)=>X("📢",R("they said","אמרו","מ׳האט געזאגט"),R(en,he,yi));
+const SAY=(en,he,yi)=>X("🗣️",R("they said","אמרו","מ׳האט געזאגט"),R(en,he,yi));
 const MAR=(en,he,yi)=>({e:"K",w:R(en,he,yi)});
 const SQ={
 "10:1":{t:R("“Your husband died” – she remarried – and he came back","״מת בעלך״ – נישאת – ובא בעלה","״דיין מאן איז געשטארבן״ – חתונה געהאט – און ער איז געקומען"),rows:[
  {a:[MAR("1st husband","בעל ראשון","ערשטער מאן"),X("🌊",R("went abroad","הלך למדינת הים","אוועק איבערן ים")),SAY("your husband died","מת בעלך","דיין מאן איז געשטארבן"),MAR("2nd husband","בעל שני","צווייטער מאן"),X("🚶",R("1st comes back","בא הראשון","דער ערשטער קומט"))],r:R("She leaves both – and needs a get from each","תצא מזה ומזה – וצריכה גט משניהם","זי גייט אוועק פון ביידע – און דארף א גט פון יעדן"),k:"none"}]},
 "10:1b":{t:R("What she loses – from both of them","מה הפסידה – משניהם","וואס זי פארלירט – פון ביידע"),rows:[
  {and:1,a:[X("📃",R("kesuba","כתובה","כתובה")),X("🌾",R("fruits","פירות","פירות")),X("🍞",R("support","מזונות","מזונות")),X("🧺",R("lost worn items","בלאות שאבדו","פארלוירענע בלאות"))],r:R("✗ none from either (worn items still existing – she keeps)","✗ אין לה לא מזה ולא מזה (בלאות הקיימים – לא הפסידה)","✗ גארנישט פון קיינעם (בלאות וואס זענען דא – בלייבן אירע)"),k:"none"},
- {and:1,a:[X("💰",R("what she took","מה שנטלה","וואס זי האט גענומען"))],r:R("She returns it","תחזיר","זי גיט צוריק"),k:"none"},
+ {and:1,a:[X("🪙",R("what she took","מה שנטלה","וואס זי האט גענומען"))],r:R("She returns it","תחזיר","זי גיט צוריק"),k:"none"},
  {and:1,a:[{e:"N",w:R("a child","ולד","א קינד")}],r:R("Mamzer – from the 2nd fully; from the 1st (after) rabbinically","ממזר – מהשני ממזר גמור; מהראשון (אחר כך) מדבריהם","ממזר – פונעם צווייטן אינגאנצן; פונעם ערשטן (נאכדעם) מדרבנן"),k:"none"},
  {and:1,a:[X("🔍",R("her findings","מציאתה","וואס זי געפינט")),X("🧵",R("her earnings","מעשה ידיה","איר פארדינסט")),X("🗣️",R("her vows","נדריה","אירע נדרים"))],r:R("Neither husband gets them / annuls them","לא זה ולא זה זכאי / מפר","קיינער פון זיי באקומט / מפר׳ט נישט"),k:"none"},
  {a:[X("👤",R("a Yisrael's daughter","בת ישראל","א ישראל׳ס טאכטער"))],r:R("Can no longer marry a kohen","נפסלה מן הכהונה","טאר מער נישט חתונה האבן מיט א כהן"),k:"none"},

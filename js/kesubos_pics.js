@@ -47,9 +47,9 @@ function bdSVG(li){let h=TTL(R("Kesubas benin dichrin","כתובת בנין דכ
  const node=(x,y,w,t,c,fs=18)=>BOX(x-w/2,y-22,w,44,c,.14)+T(x,y+7,t,{fs,c:"#14213a",fw:800});
  const ln=(x1,y1,x2,y2,c="#888")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="3"/>`;
  const A=X(130,li),B=X(390,li);
- h+=node(260,80,170,L(R("Father ✝","האב ✝","דער טאטע ✝"),li),"#666");
+ h+=node(260,80,170,L(R("Father (passed away)","האב (נפטר)","דער טאטע (נפטר)"),li),"#666");
  h+=ln(260,102,A,142)+ln(260,102,B,142);
- h+=node(A,164,200,L(R("1st wife ✝ · 1000","אשה א׳ ✝ · 1000","ערשטע ווייב ✝ · 1000"),li),G,17)+node(B,164,200,L(R("2nd wife ✝ · 100","אשה ב׳ ✝ · 100","צווייטע ווייב ✝ · 100"),li),BL,17);
+ h+=node(A,164,200,L(R("1st wife (passed away) · 1000","אשה א׳ (נפטרה) · 1000","ערשטע ווייב (נפטר) · 1000"),li),G,17)+node(B,164,200,L(R("2nd wife (passed away) · 100","אשה ב׳ (נפטרה) · 100","צווייטע ווייב (נפטר) · 100"),li),BL,17);
  h+=ln(A,186,A,226,G)+ln(B,186,B,226,BL);
  h+=node(A,248,200,L(R("her sons","בניה","אירע זין"),li),G)+node(B,248,200,L(R("her sons","בניה","אירע זין"),li),BL);
  h+=T(A,302,L(R("take 1000 first","נוטלים 1000 תחילה","נעמען ערשט 1000"),li),{fs:18,c:G,fw:800})+T(B,302,L(R("take 100 first","נוטלים 100 תחילה","נעמען ערשט 100"),li),{fs:18,c:BL,fw:800});
@@ -71,7 +71,7 @@ function dowSVG(li){let h=TTL(R("The least dowry – 50 zuz","נדוניא – �
  return SV(h,360)}
 // 7:10 – forced to divorce
 function forceSVG(li){let h=TTL(R("When beis din forces him to divorce","אלו שכופין אותו להוציא","ווען בית דין צווינגט אים צו געבן א גט"),li);
- const a=[["🩹",R("boils","מוכה שחין","מוכה שחין")],["👃",R("a bad nose sickness","בעל פוליפוס","בעל פוליפוס")],["🪣",R("dung gatherer","המקמץ","המקמץ (זאמלט מיסט)")],["🔥",R("copper smelter","המצרף נחשת","המצרף נחשת")],["🧴",R("tanner","הבורסי","דער גארבער (בורסי)")]];
+ const a=[["🩹",R("boils","מוכה שחין","מוכה שחין")],["👃",R("a bad nose sickness","בעל פוליפוס","בעל פוליפוס")],["🪣",R("dung gatherer","המקמץ","המקמץ (זאמלט מיסט)")],["🔥",R("copper smelter","המצרף נחשת","המצרף נחשת")],["🏺",R("tanner","הבורסי","דער גארבער (בורסי)")]];
  a.forEach((b,i)=>{const col=i%2,row=Math.floor(i/2),x=X(20+col*250,li,230),y=58+row*84;h+=BOX(x,y,230,70,RD,.07)+T(li?x+196:x+34,y+46,b[0],{fs:30})+T(li?x+90:x+140,y+43,L(b[1],li),{fs:li?17:16,c:"#14213a",fw:800})});
  h+=BOX(20,320,480,96,GD,.08)+T(260,352,L(R("Chachamim: if he made a condition – she must accept,","חכמים: אם התנה – מקבלת על כרחה,","חכמים: האט ער געמאכט א תנאי – מוז זי מקבל זיין,"),li),{fs:16,c:"#14213a",fw:700})+T(260,384,L(R("except boils ✗","חוץ ממוכה שחין ✗","אחוץ א מוכה שחין ✗"),li),{fs:18,c:RD,fw:800});
  return SV(h,432)}
@@ -105,7 +105,7 @@ function houseSVG(li){let h=TTL(R("A widow – how long can she claim?","אלמ�
  return SV(h,348)}
 // 13:3 – large and small estate
 function estSVG(li){let h=TTL(R("Sons and daughters – big or small estate","בנים ובנות – נכסים מרובים או מועטים","זין און טעכטער – א גרויסע אדער קליינע ירושה"),li).replace('font-size="22"','font-size="18"');
- const a=[[R("Large estate 💰💰💰","נכסים מרובים 💰💰💰","א גרויסע ירושה 💰💰💰"),R("sons inherit","הבנים יורשים","די זין ירשנען"),R("daughters are fed","הבנות ניזונות","די טעכטער ווערן געשפייזט"),G],[R("Small estate 💰","נכסים מועטים 💰","א קליינע ירושה 💰"),R("daughters are fed","הבנות ניזונות","די טעכטער ווערן געשפייזט"),R("sons go begging","הבנים ישאלו על הפתחים","די זין גייען בעטלען"),RD]];
+ const a=[[R("Large estate 🪙🪙🪙","נכסים מרובים 🪙🪙🪙","א גרויסע ירושה 🪙🪙🪙"),R("sons inherit","הבנים יורשים","די זין ירשנען"),R("daughters are fed","הבנות ניזונות","די טעכטער ווערן געשפייזט"),G],[R("Small estate 🪙","נכסים מועטים 🪙","א קליינע ירושה 🪙"),R("daughters are fed","הבנות ניזונות","די טעכטער ווערן געשפייזט"),R("sons go begging","הבנים ישאלו על הפתחים","די זין גייען בעטלען"),RD]];
  a.forEach((b,i)=>{const x=X(20+i*250,li,230);h+=BOX(x,60,230,190,b[3])+T(x+115,96,L(b[0],li),{fs:18,c:b[3],fw:800})+T(x+115,150,L(b[1],li),{fs:18,c:"#14213a"})+T(x+115,200,L(b[2],li),{fs:18,c:"#14213a"})});
  h+=T(260,290,L(R("Admon: “Because I am a male, I lose?!”","אדמון: ״בשביל שאני זכר הפסדתי?!״","אדמון: ״ווייל איך בין א זכר, פארליר איך?!״"),li),{fs:17,c:BL,fw:800});
  return SV(h,310)}
@@ -184,7 +184,7 @@ function foodSVG(li){let h=TTL(R("Food through a trustee – each week","המש�
  return SV(h,412)}
 // 11:1 – a widow fed from the orphans
 function widSVG(li){let h=TTL(R("A widow fed from the orphans' estate","אלמנה ניזונת מנכסי יתומים","אן אלמנה וואס עסט פון די יתומים"),li).replace('font-size="22"','font-size="19"');
- const a=[["🍞",R("She is fed from the estate","ניזונת מנכסי יתומים","זי ווערט געשפייזט פון דער ירושה"),G],["🧶",R("Her earnings – belong to the orphans","מעשה ידיה – שלהן","איר פארדינסט – געהערט די יתומים"),BL],["⚱️",R("Her burial – by her heirs, not the orphans","קבורתה – על יורשי כתובתה","איר קבורה – אירע יורשים, נישט די יתומים"),GD]];
+ const a=[["🍞",R("She is fed from the estate","ניזונת מנכסי יתומים","זי ווערט געשפייזט פון דער ירושה"),G],["🧶",R("Her earnings – belong to the orphans","מעשה ידיה – שלהן","איר פארדינסט – געהערט די יתומים"),BL],["⚰️",R("Her burial – by her heirs, not the orphans","קבורתה – על יורשי כתובתה","איר קבורה – אירע יורשים, נישט די יתומים"),GD]];
  a.forEach((b,i)=>{const y=58+i*84;h+=BOX(20,y,480,72,b[2],.08)+T(X(56,li),y+46,b[0],{fs:28})+T(X(290,li),y+44,L(b[1],li),{fs:L(b[1],li).length>36?15:17,c:"#14213a",fw:800})});
  h+=T(260,330,L(R("(her heirs get her kesubah – so they bury her)","(יורשיה יורשים את הכתובה – לכן קוברים אותה)","(אירע יורשים באקומען די כתובה – דעריבער באגראבן זיי זי)"),li),{fs:14,c:GR});
  return SV(h,346)}

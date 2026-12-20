@@ -1,10 +1,10 @@
 /* Cover sheet for each masechta – shown as the first printed page (and in the cover preview) */
 (function(){
 const URL="mishnayos-tawny.vercel.app";
-const NAME={pesachim:"פסחים",shekalim:"שקלים",yoma:"יומא",beitzah:"ביצה",roshhashana:"ראש השנה",taanis:"תענית",megillah:"מגילה",moedkatan:"מועד קטן",chagigah:"חגיגה",kesubos:"כתובות",nedarim:"נדרים",yevamos:"יבמות",shabbos:"שבת",sukkah:"סוכה",eruvin:"עירובין"};
-const ENAME={pesachim:"Pesachim",shekalim:"Shekalim",yoma:"Yoma",beitzah:"Beitzah",roshhashana:"Rosh Hashana",taanis:"Taanis",megillah:"Megillah",moedkatan:"Moed Katan",chagigah:"Chagigah",kesubos:"Kesubos",nedarim:"Nedarim",yevamos:"Yevamos",shabbos:"Shabbos",sukkah:"Sukkah",eruvin:"Eruvin"};
-const SEDER={pesachim:"סדר מועד",shekalim:"סדר מועד",yoma:"סדר מועד",beitzah:"סדר מועד",roshhashana:"סדר מועד",taanis:"סדר מועד",megillah:"סדר מועד",moedkatan:"סדר מועד",chagigah:"סדר מועד",kesubos:"סדר נשים",nedarim:"סדר נשים",yevamos:"סדר נשים",shabbos:"סדר מועד",sukkah:"סדר מועד",eruvin:"סדר מועד"};
-const ESEDER={pesachim:"Seder Moed",shekalim:"Seder Moed",yoma:"Seder Moed",beitzah:"Seder Moed",roshhashana:"Seder Moed",taanis:"Seder Moed",megillah:"Seder Moed",moedkatan:"Seder Moed",chagigah:"Seder Moed",kesubos:"Seder Nashim",nedarim:"Seder Nashim",yevamos:"Seder Nashim",shabbos:"Seder Moed",sukkah:"Seder Moed",eruvin:"Seder Moed"};
+const NAME={berachos:"ברכות",pesachim:"פסחים",shekalim:"שקלים",yoma:"יומא",beitzah:"ביצה",roshhashana:"ראש השנה",taanis:"תענית",megillah:"מגילה",moedkatan:"מועד קטן",chagigah:"חגיגה",kesubos:"כתובות",nedarim:"נדרים",yevamos:"יבמות",shabbos:"שבת",sukkah:"סוכה",eruvin:"עירובין"};
+const ENAME={berachos:"Berachos",pesachim:"Pesachim",shekalim:"Shekalim",yoma:"Yoma",beitzah:"Beitzah",roshhashana:"Rosh Hashana",taanis:"Taanis",megillah:"Megillah",moedkatan:"Moed Katan",chagigah:"Chagigah",kesubos:"Kesubos",nedarim:"Nedarim",yevamos:"Yevamos",shabbos:"Shabbos",sukkah:"Sukkah",eruvin:"Eruvin"};
+const SEDER={berachos:"סדר זרעים",pesachim:"סדר מועד",shekalim:"סדר מועד",yoma:"סדר מועד",beitzah:"סדר מועד",roshhashana:"סדר מועד",taanis:"סדר מועד",megillah:"סדר מועד",moedkatan:"סדר מועד",chagigah:"סדר מועד",kesubos:"סדר נשים",nedarim:"סדר נשים",yevamos:"סדר נשים",shabbos:"סדר מועד",sukkah:"סדר מועד",eruvin:"סדר מועד"};
+const ESEDER={berachos:"Seder Zeraim",pesachim:"Seder Moed",shekalim:"Seder Moed",yoma:"Seder Moed",beitzah:"Seder Moed",roshhashana:"Seder Moed",taanis:"Seder Moed",megillah:"Seder Moed",moedkatan:"Seder Moed",chagigah:"Seder Moed",kesubos:"Seder Nashim",nedarim:"Seder Nashim",yevamos:"Seder Nashim",shabbos:"Seder Moed",sukkah:"Seder Moed",eruvin:"Seder Moed"};
 const SUB={
  he:"עם ביאור משולב · תרשימים · ציורים · שאלות לחזרה",
  yi:"מיט ביאור משולב · טשארטס · בילדער · שאלות צו חזר׳ן",
