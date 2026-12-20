@@ -175,6 +175,18 @@ function writeSVG(li){let h=TTL(R("With what, and on what?","במה כותבין
  h+=BOX(20,308,480,58,GR,.05)+T(260,333,L(R("Rabbi Yosi HaGlili: not on something alive, nor on food","רבי יוסי הגלילי: לא על בעל חי ולא על האוכלין","רבי יוסי הגלילי: נישט אויף א לעבעדיגס, נישט אויף עסן"),li),{fs:14,c:GR});
  h+=T(260,355,L(R("Chachamim: on anything ✓","חכמים: על הכל ✓","חכמים: אויף אלעס ✓"),li),{fs:14,c:G});
  return SV(h,380)}
+
+// 7:5 – "on condition that you give me…"
+function condSVG(li){let h=TTL(R("“On condition that you give me…”","״על מנת שתתני לי…״","״אויף א תנאי אז דו גיבסט מיר…״"),li);
+ const row=(y,ic,lab,res,c)=>{let s=BOX(20,y,480,72,c,.06);const xi=X(56,li,0);s+=T(xi,y+48,ic,{fs:30});
+  s+=T(X(100,li,0),y+30,L(lab,li),{fs:15,c:BL,a:li?"end":"start"});s+=T(X(100,li,0),y+56,L(res,li),{fs:14,c:c,a:li?"end":"start"});return s};
+ h+=row(56,"🪙",R("“…200 zuz”","״…מאתים זוז״","״…צווייהונדערט זוז״"),R("She is divorced now – and must pay","מגורשת מיד – ותיתן","זי איז גלייך געגט – און מוז באצאלן"),G);
+ h+=row(138,"⏳",R("“…within 30 days”","״…מכאן ועד שלשים יום״","״…ביז דרייסיג טעג״"),R("Paid in time – divorced; if not – not","נתנה בתוך הזמן – מגורשת; ואם לאו – לא","באצאלט אין צייט – געגט; אויב נישט – נישט"),BL);
+ h+=row(220,"🧥",R("“…my cloak” – and the cloak got lost","״…איצטליתי״ – ואבדה","״…מיין מאנטל״ – און ער איז פארלוירן"),R("Is she divorced if she pays its value?","האם מגורשת בנותנת דמיה?","איז זי געגט ווען זי באצאלט דעם ווערט?"),GD);
+ h+=BOX(20,302,480,62,GR,.05);
+ h+=T(260,327,L(R("Tanna Kamma: he meant that very cloak – no get ✓","תנא קמא: דווקא איצטלית זו – אינו גט ✓","תנא קמא: ער האט געמיינט דעם מאנטל – נישט קיין גט ✓"),li),{fs:14,c:G});
+ h+=T(260,352,L(R("Rabban Shimon ben Gamliel: she gives its value","רבן שמעון בן גמליאל: תתן לו את דמיה","רבן שמעון בן גמליאל: זי גיט דעם ווערט"),li),{fs:14,c:GR});
+ return SV(h,378)}
 const map={
  "1-2":[R("Border towns","עיירות הספר","גרענעץ-שטעט"),borderSVG],
  "2-2":[R("A date begins at night","תאריך מתחיל בלילה","א דאטום הייבט זיך אן ביי נאכט"),dateSVG],
@@ -184,6 +196,7 @@ const map={
  "5-1":[R("Best, middle, poorest","עידית, בינונית, זיבורית","בעסטע, מיטלמעסיג, ערגסטע"),landSVG],
  "6-1":[R("Whose shliach","שליח של מי","וועמענ׳ס שליח"),shliachSVG],
  "7-7":[R("Came back early","חזר בתוך הזמן","צוריקגעקומען פריער"),tripSVG],
+ "7-5":[R("The cloak","האיצטלית","דער מאנטל"),condSVG],
  "8-1":[R("Where the get landed","היכן נפל הגט","וואו דער גט איז געפאלן"),throwSVG],
  "8-2":[R("Close to her, close to him","קרוב לה, קרוב לו","נאענט צו איר, נאענט צו אים"),nearSVG],
  "8-3":[R("The roof","הגג","דער דאך"),roofSVG],

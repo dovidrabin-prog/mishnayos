@@ -139,9 +139,25 @@ function datesSVG(li){let h=TTL(R("Kiddushin with dates","התקדשי לי בת
  h+=T(260,392,L(R("Kiddushin needs something worth at least a peruta","קידושין צריך שווה פרוטה","קידושין דארף זיין ווערט כאטש א פרוטה"),li),{fs:15,c:BL,fw:800});
  return SV(h,408)}
 
+
+// 1:3 – how a Canaanite slave goes free: money or a document – by himself or through others
+function freeSVG(li){let h=TTL(R("How does the slave go free?","עבד כנעני – במה קונה את עצמו","ווי ווערט דער קנעכט באפרייט?"),li);
+ const c1=X(170,li,150),c2=X(340,li,150),r1=110,r2=200;
+ h+=BOX(c1,56,150,36,BL,.08)+T(c1+75,80,L(R("Rabbi Meir","רבי מאיר","רבי מאיר"),li),{fs:15,c:BL});
+ h+=BOX(c2,56,150,36,G,.1)+T(c2+75,80,L(R("Chachamim ✓","חכמים ✓","חכמים ✓"),li),{fs:15,c:G});
+ const xl=X(20,li,140);
+ h+=T(xl+50,r1+44,"🪙",{fs:30})+T(xl+105,r1+44,L(R("money","כסף","געלט"),li),{fs:15});
+ h+=DOC(xl+50,r2+38,1.2)+T(xl+105,r2+44,L(R("document","שטר","שטר"),li),{fs:15});
+ const cell=(x,y,t,c,sub)=>BOX(x,y,150,74,c,.05)+T(x+75,y+(sub?36:44),L(t,li),{fs:14,c:c})+(sub?T(x+75,y+58,L(sub,li),{fs:12,c:c,fw:600}):"");
+ const OTH=R("through others","על ידי אחרים","דורך אנדערע"),SELF=R("by himself","על ידי עצמו","אליין");
+ h+=cell(c1,r1,OTH,BL)+cell(c2,r1,SELF,G,R("(others' money)","(כסף משל אחרים)","(פרעמד געלט)"));
+ h+=cell(c1,r2,SELF,BL)+cell(c2,r2,OTH,G);
+ h+=T(260,312,L(R("A slave owns nothing – so the money must be given to him by others","מה שקנה עבד קנה רבו – לכך צריך שיהא הכסף משל אחרים","א קנעכט פארמאגט גארנישט – דערפאר מוז דאס געלט זיין פון אנדערע"),li),{fs:13,c:GR});
+ return SV(h,330)}
 const map={
  "1-1":[R("A dinar or a peruta","דינר או פרוטה","א דינר אדער א פרוטה"),coinSVG],
  "1-2":[R("When he goes free","מתי יוצא","ווען ער גייט ארויס"),evedSVG],
+ "1-3":[R("Money or a document","כסף או שטר","געלט אדער א שטר"),freeSVG],
  "1-5":[R("Land and movables","קרקע ומטלטלין","קרקע און באוועגלעכע זאכן"),landSVG],
  "2-1":[R("Dates – a peruta","תמרים – שווה פרוטה","טייטלען – א פרוטה"),datesSVG],
  "3-1":[R("After thirty days","לאחר שלשים יום","נאך דרייסיג טעג"),thirtySVG],
