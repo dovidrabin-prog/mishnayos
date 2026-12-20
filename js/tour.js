@@ -84,7 +84,7 @@ const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==
 const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 function howTo(){
  if(standalone())return tx({en:"✓ You already have it as an app.",he:"✓ זה כבר מותקן אצלכם כאפליקציה.",yi:"✓ איר האט עס שוין ווי אן אפּ."});
- if(isIOS)return tx({en:"On iPhone/iPad (in Safari): tap the Share button ⬆️ at the bottom, then “Add to Home Screen”.",he:"באייפון/אייפד (בספארי): לחצו על כפתור השיתוף ⬆️ למטה, ואז ״הוסף למסך הבית״.",yi:"אויף אן אייפאון/אייפעד (אין Safari): דריקט דעם שער־קנעפל ⬆️ אונטן, און דערנאך ״Add to Home Screen״."});
+ if(isIOS)return tx({en:"On iPhone/iPad (in Safari): tap the Share button ⬆️ at the bottom, then “Add to Home Screen”.",he:"באייפון/אייפד (בספארי): לחצו על כפתור השיתוף ⬆️ למטה, ואז ״הוסף למסך הבית״.",yi:"אויף אן אייפאון/אייפעד (אין Safari): דריקט דעם טיילן־קנעפל ⬆️ אונטן, און דערנאך ״Add to Home Screen״."});
  return tx({en:"On Android / computer (Chrome): open the menu ⋮ at the top, then “Install app” or “Add to Home screen”.",he:"באנדרואיד / מחשב (כרום): פתחו את התפריט ⋮ למעלה, ואז ״התקן אפליקציה״ או ״הוסף למסך הבית״.",yi:"אויף אן אנדרויד / קאמפיוטער (Chrome): עפנט דעם מעניו ⋮ אויבן, און דערנאך ״Install app״ אדער ״Add to Home screen״."})}
 function openShare(extra){css();let m=document.getElementById("shM");if(m)m.remove();m=document.createElement("div");m.id="shM";
  m.innerHTML='<div class="in" dir="'+(LG()==="en"?"ltr":"rtl")+'"><h3>📲 '+tx({en:"Share / install as an app",he:"שיתוף / התקנה כאפליקציה",yi:"שיקן / אינסטאלירן ווי אן אפּ"})+'</h3>'+(extra?'<p>'+extra+'</p>':'')+

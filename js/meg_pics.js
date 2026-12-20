@@ -68,6 +68,36 @@ function gTen(li){const W=460,H=310;let h="",g="";const X=x=>li?W-x:x;
  h+=T(W/2,300,L(R("“I shall be sanctified among Bnei Yisroel” – holiness needs ten","״ונקדשתי בתוך בני ישראל״ – אין דבר שבקדושה פחות מעשרה","״ונקדשתי בתוך בני ישראל״ – א דבר שבקדושה דארף צען"),li),{fs:10,c:"#555",fw:700});
  return SV(W,H,h)}
 
-ADDMORE({"1-1":[R("Walled city, town or village","כרך, עיר או כפר","שטאט, גרויסע שטאט אדער דארף"),gCities,"mg11"],"2-1":[R("Reading the Megillah","קריאת המגילה","לייענען די מגילה"),gRead,"mg21"],"4-3":[R("Ten are needed","צריך עשרה","מ׳דארף צען"),gTen,"mg43"]},"megillah");
+function gRuin(li){const W=460,H=290;let h="",g="";const X=x=>li?W-x:x;
+ h+=T(W/2,20,L(R("A shul that was destroyed – it is still holy","בית הכנסת בחורבנו – קדושתו עליו","א חרוב׳ע שול – זי איז נאך אלץ הייליג"),li),{fs:12.5,c:NAVY,fw:800});
+ // ruined shul in the middle
+ g+=`<path d="M150 150 V92 l20 -10 l6 12 l14 -6 V150z" fill="#d7ccc8" stroke="#8d6e63" stroke-width="2"/><path d="M270 150 V100 l-14 -6 l-8 10 l-18 -4 V150z" fill="#d7ccc8" stroke="#8d6e63" stroke-width="2"/>`;
+ g+=`<rect x="190" y="112" width="40" height="38" fill="#bcaaa4" stroke="#8d6e63"/><path d="M190 112 q20 -22 40 0" fill="none" stroke="#8d6e63" stroke-width="2"/>`;
+ for(let q=0;q<5;q++)g+=`<rect x="${140+q*30}" y="${150+(q%2)*4}" width="18" height="10" rx="2" fill="#a1887f"/>`;
+ // grass growing - leave it
+ for(let q=0;q<7;q++)g+=`<path d="M${196+q*5} 150 q-2 -10 ${q%2?3:-3} -16" stroke="#7cb342" stroke-width="2" fill="none"/>`;
+ g=`<g transform="translate(230,96) scale(1.25) translate(-210,-122)">${g}</g>`;
+ h+=MIR(li,W,g);
+ h+=T(W/2,176,L(R("✓ grass that grew there – leave it, so people feel the loss","✓ עלו בו עשבים – לא יתלוש, מפני עגמת נפש","✓ גראז וואס איז געוואקסן – מ׳רייסט נישט אויס, מ׳זאל פילן דעם צער"),li),{fs:10.5,c:GRN,fw:800});
+ const no=[R("no private eulogies","אין מספידין בתוכו","קיין הספדים"),R("no twisting ropes","אין מפשילין בתוכו חבלים","נישט דרייען שטריק"),R("no spreading nets","אין פורשין בתוכו מצודות","נישט אויסשפרייטן נעצן"),R("no drying fruit on the roof","אין שוטחין על גגו פירות","נישט טרוקענען פרוכט אויפ׳ן דאך"),R("no shortcut through it","אין עושין אותו קפנדריא","נישט דורכגיין ווי א קורצער וועג")];
+ no.forEach((a,i)=>{const c=i%2,r=Math.floor(i/2),x=(i==4)?230:(c?345:115),y=206+r*28;h+=`<rect x="${X(x)-108}" y="${y-15}" width="216" height="24" rx="7" fill="#fdecea" stroke="${RED}" stroke-width="1.4"/>`+T(X(x),y+2,"✗ "+L(a,li),{fs:10,c:RED,fw:700})});
+ h+=T(W/2,286,L(R("“I will make your Mikdashos desolate” – still holy when desolate","״והשמותי את מקדשיכם״ – קדושתן אף כשהן שוממין","״והשמותי את מקדשיכם״ – הייליג אפילו ווען חרוב"),li),{fs:9.5,c:"#555",fw:700});
+ return SV(W,H,h)}
+
+function gTurgum(li){const W=460,H=260;let h="",g="";const X=x=>li?W-x:x;
+ h+=T(W/2,20,L(R("Reading with a translator (meturgeman)","הקורא בתורה והמתרגם","לייענען מיט א מתורגמן"),li),{fs:12.5,c:NAVY,fw:800});
+ g+=`<rect x="12" y="34" width="210" height="150" rx="12" fill="#eef2fa" stroke="${NAVY}" stroke-width="2.2"/><rect x="238" y="34" width="210" height="150" rx="12" fill="#fff8e1" stroke="${GOLD}" stroke-width="2.2"/>`;
+ const scroll=(x,y,col,n)=>{let s=`<rect x="${x}" y="${y}" width="70" height="54" fill="#fff8e1" stroke="#8d6e63"/><rect x="${x-8}" y="${y-6}" width="8" height="66" rx="4" fill="${col}"/><rect x="${x+70}" y="${y-6}" width="8" height="66" rx="4" fill="${col}"/>`;for(let q=0;q<5;q++)s+=`<line x1="${x+6}" y1="${y+8+q*9}" x2="${x+64}" y2="${y+8+q*9}" stroke="${q<n?"#c62828":"#bdbdbd"}" stroke-width="${q<n?2.5:1.5}"/>`;return s};
+ const man=(x,y)=>`<circle cx="${x}" cy="${y}" r="9" fill="#f1c9a5"/><rect x="${x-10}" y="${y+10}" width="20" height="32" rx="6" fill="#263238"/>`;
+ g+=scroll(36,64,"#5d4037",1)+man(150,74)+`<path d="M118 96 h18" stroke="#555" stroke-width="2.5" marker-end="url(#tg)"/><defs><marker id="tg" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#555"/></marker></defs>`+man(190,74);
+ g+=scroll(262,64,"#8d6e63",3)+man(376,74)+`<path d="M344 96 h18" stroke="#555" stroke-width="2.5" marker-end="url(#tg)"/>`+man(416,74);
+ h+=MIR(li,W,g);
+ h+=T(X(117),150,L(R("Torah: 1 pasuk at a time","בתורה: פסוק אחד","תורה: איין פסוק אויפאמאל"),li),{fs:11,c:NAVY,fw:800})+T(X(117),168,L(R("so the translator won't err","שלא יטעה המתרגם","דער מתורגמן זאל זיך נישט טועה זיין"),li),{fs:9,c:"#555",fw:700});
+ h+=T(X(343),150,L(R("Navi: up to 3 pesukim","בנביא: שלשה","נביא: ביז דריי פסוקים"),li),{fs:11,c:"#8a6d00",fw:800})+T(X(343),168,L(R("(halacha isn't learned from it)","(אין הלכה נלמדת ממנו)","(מ׳לערנט נישט פון דארט הלכות)"),li),{fs:9,c:"#555",fw:700});
+ h+=T(W/2,212,L(R("Each one called up reads at least 3 pesukim","הקורא בתורה – לא יפחות משלשה פסוקים","יעדער וואס ווערט אויפגערופן לייענט מינדסטנס 3 פסוקים"),li),{fs:10.5,c:INK,fw:800});
+ h+=T(W/2,236,L(R("One may skip in Navi, but not in the Torah","מדלגין בנביא ואין מדלגין בתורה","אין נביא מעג מען איבערשפרינגען, אין דער תורה נישט"),li),{fs:10,c:"#555",fw:700});
+ return SV(W,H,h)}
+
+ADDMORE({"1-1":[R("Walled city, town or village","כרך, עיר או כפר","שטאט, גרויסע שטאט אדער דארף"),gCities,"mg11"],"2-1":[R("Reading the Megillah","קריאת המגילה","לייענען די מגילה"),gRead,"mg21"],"4-3":[R("Ten are needed","צריך עשרה","מ׳דארף צען"),gTen,"mg43"],"3-3":[R("A destroyed shul","בית הכנסת שחרב","א חרוב׳ע שול"),gRuin,"mg33"],"4-4":[R("Torah reading and translator","קריאה ותרגום","לייענען און מתרגם זיין"),gTurgum,"mg44"]},"megillah");
 
 })();

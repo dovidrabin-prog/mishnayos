@@ -107,7 +107,7 @@ yi:{t:"דער מאן איז צוריקגעקומען!",s:["מען האט געז�
 {c:10,m:2,l:3,
 en:{t:"With the court's permission",s:["Did the court say she may remarry?",{b:["Yes → no korban chatas","No (on her own) → she brings a chatas"]},"Either way she must leave both"]},
 he:{t:"נישאת על פי בית דין",s:["האם בית דין התיר?",{b:["על פי בית דין → פטורה מקרבן","שלא ברשות → חייבת חטאת"]},"בכל אופן יוצאת מזה ומזה"]},
-yi:{t:"מיט׳ן רשות פון בית דין",s:["האט בית דין ערלויבט?",{b:["יא → פטור פון א קרבן","ניין → זי ברענגט א חטאת"]},"סיי ווי, זי מוז זיך צעשיידן פון ביידע"]}},
+yi:{t:"מיט׳ן רשות פון בית דין",s:["האט בית דין דערלויבט?",{b:["יא → פטור פון א קרבן","ניין → זי ברענגט א חטאת"]},"סיי ווי, זי מוז זיך צעשיידן פון ביידע"]}},
 {c:10,m:3,l:3,
 en:{t:"Who died first – the husband or the son?",s:["They said: the son died, then the husband → she did yibum","Later they found out the order was the opposite","Now everything flips","The yibum or new marriage may not be valid"]},
 he:{t:"מת בעלה ואחר כך בנה",s:["אמרו: מת הבן ואחר כך הבעל → נתייבמה","אחר כך נודע שהיה להיפך","הכל מתהפך","היבום או הנישואין אינם כשרים"]},

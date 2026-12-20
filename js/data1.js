@@ -102,7 +102,7 @@ yi:{t:"די פארביטענע כלות",s:["צוויי חתונות צוזאמ�
 {c:4,m:1,l:3,
 en:{t:"Chalitza – and then a baby is born",s:["A widow did chalitza, then found out she was expecting",{b:["Baby lives → the chalitza wasn't needed","Baby doesn't survive → the chalitza counted"]},"If not needed – she may even marry a Kohen"]},
 he:{t:"החולץ ליבמתו ונמצאת מעוברת",s:["יבמה חלצה ואחר כך נמצאה מעוברת",{b:["הולד קיים → החליצה לא היתה צריכה","הולד לא קיים → החליצה חלה"]},"אם לא היתה צריכה – כשרה אפילו לכהונה"]},
-yi:{t:"חליצה – און דערנאך ווערט געבוירן א קינד",s:["א יבמה האט געטון חליצה און דערנאך האט זיך ארויסגעשטעלט אז זי ערווארט",{b:["דאס קינד לעבט → די חליצה איז נישט נויטיג געווען","דאס קינד לעבט נישט → די חליצה האט געגאלטן"]},"אויב נישט נויטיג – מעג זי אפילו חתונה האבן מיט א כהן"]}},
+yi:{t:"חליצה – און דערנאך ווערט געבוירן א קינד",s:["א יבמה האט געטון חליצה און דערנאך האט זיך ארויסגעשטעלט אז זי איז מעוברת",{b:["דאס קינד לעבט → די חליצה איז נישט נויטיג געווען","דאס קינד לעבט נישט → די חליצה האט געגאלטן"]},"אויב נישט נויטיג – מעג זי אפילו חתונה האבן מיט א כהן"]}},
 {c:4,m:2,l:3,
 en:{t:"Yibum – and then a baby is born",s:["The brother did yibum, then a baby is born",{b:["Baby lives → it wasn't allowed; they must separate + bring a korban","Baby doesn't survive → the marriage stays"]},"If unsure whose baby – separate, the child is kosher"]},
 he:{t:"כנס ונמצאת מעוברת",s:["האח ייבם ואחר כך נולד ולד",{b:["הולד קיים → יוציא ויביאו חטאת","הולד לא קיים → יקיים"]},"ספק של מי – יוציא, והולד כשר"]},

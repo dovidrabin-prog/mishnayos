@@ -147,6 +147,23 @@ function cLevels(li){const W=460,H=300;let h="";const X=x=>li?W-x:x;
  h+=T(W/2,292,L(R("The clothes of each level are treated as tamei for the level above it","בגדי כל מדרגה – מדרס למדרגה שמעליה","די קליידער פון יעדע מדרגה זענען טמא פאר דער העכערער מדרגה"),li),{fs:10,c:"#555",fw:700});
  return SV(W,H,h)}
 
-ADDMORE({"2-7":[R("Levels of taharah","מעלות בטהרה","מדרגות פון טהרה"),cLevels,"cg27"],"1-6":[R("Making up the chagigah","תשלומין","נאכמאכן די חגיגה"),cMakeup,"cg16"],"2-5":[R("Washing and dipping the hands","נטילה וטבילת ידיים","הענט וואשן און טובל זיין"),cHands,"cg25"],"1-2":[R("Re'iyah and chagigah","ראייה וחגיגה","ראיה און חגיגה"),cMaah,"cg12"],"2-1":[R("How many may learn","כמה לומדים","וויפל מעגן לערנען"),cTeach,"cg21"],"1-1":[R("Which child?","איזהו קטן","וועלכעס קינד?"),cChild,"cg11"],"1-5":[R("Shelamim or olos?","שלמים או עולות","שלמים אדער עולות?"),cEaters,"cg15"],"3-8":[R("The vessels of the Mikdash","כלי המקדש","די כלים פונעם מקדש"),cVessels,"cg38"]},"chagigah");
+// 2:2 – the five pairs (zugos) and semichah on Yom Tov
+function cZugos(li){const W=460,H=300;let h="";const X=x=>li?W-x:x;
+ h+=T(W/2,20,L(R("Semichah on Yom Tov – five generations of pairs","הזוגות – לסמוך או שלא לסמוך ביום טוב","סמיכה אום יום טוב – פינף דורות פון זוגות"),li),{fs:12,c:NAVY,fw:800});
+ h+=T(X(130),46,L(R("Nasi","נשיא","נשיא"),li),{fs:11,c:"#555",fw:800})+T(X(330),46,L(R("Av Beis Din","אב בית דין","אב בית דין"),li),{fs:11,c:"#555",fw:800});
+ const Z=[[R("Yosi ben Yoezer","יוסי בן יועזר","יוסי בן יועזר"),0,R("Yosi ben Yochanan","יוסי בן יוחנן","יוסי בן יוחנן"),1],
+  [R("Yehoshua ben Perachyah","יהושע בן פרחיה","יהושע בן פרחיה"),0,R("Nitai HaArbeli","ניתאי הארבלי","ניתאי הארבלי"),1],
+  [R("Yehudah ben Tabai","יהודה בן טבאי","יהודה בן טבאי"),0,R("Shimon ben Shetach","שמעון בן שטח","שמעון בן שטח"),1],
+  [R("Shemayah","שמעיה","שמעיה"),1,R("Avtalyon","אבטליון","אבטליון"),0],
+  [R("Hillel ✓","הלל ✓","הלל ✓"),1,R("Shammai","שמאי","שמאי"),0]];
+ const lean=R("lean","סומך","סמיכה"),no=R("not","לא","נישט");
+ Z.forEach((z,i)=>{const y=56+i*44;[[z[0],z[1],130],[z[2],z[3],330]].forEach(([nm,s,x])=>{
+   h+=`<rect x="${X(x)-92}" y="${y}" width="184" height="36" rx="8" fill="${s?"#e8f5e9":"#fdecea"}" stroke="${s?GRN:RED}" stroke-width="1.6"/>`;
+   h+=T(X(x),y+16,L(nm,li),{fs:10.5,c:NAVY,fw:800})+T(X(x),y+30,(s?"✓ ":"✗ ")+L(s?lean:no,li),{fs:9.5,c:s?GRN:RED,fw:800});});
+   h+=T(W/2,y+22,String(i+1),{fs:11,c:"#999",fw:800});});
+ h+=T(W/2,290,L(R("Hillel and Menachem did not argue; Menachem left and Shammai came","הלל ומנחם לא נחלקו; יצא מנחם, נכנס שמאי","הלל און מנחם האבן זיך נישט געקריגט; מנחם איז ארויס, שמאי איז געקומען"),li),{fs:9.5,c:"#555",fw:700});
+ return SV(W,H,h)}
+
+ADDMORE({"2-2":[R("The five pairs","הזוגות","די פינף זוגות"),cZugos,"cg22"],"2-7":[R("Levels of taharah","מעלות בטהרה","מדרגות פון טהרה"),cLevels,"cg27"],"1-6":[R("Making up the chagigah","תשלומין","נאכמאכן די חגיגה"),cMakeup,"cg16"],"2-5":[R("Washing and dipping the hands","נטילה וטבילת ידיים","הענט וואשן און טובל זיין"),cHands,"cg25"],"1-2":[R("Re'iyah and chagigah","ראייה וחגיגה","ראיה און חגיגה"),cMaah,"cg12"],"2-1":[R("How many may learn","כמה לומדים","וויפל מעגן לערנען"),cTeach,"cg21"],"1-1":[R("Which child?","איזהו קטן","וועלכעס קינד?"),cChild,"cg11"],"1-5":[R("Shelamim or olos?","שלמים או עולות","שלמים אדער עולות?"),cEaters,"cg15"],"3-8":[R("The vessels of the Mikdash","כלי המקדש","די כלים פונעם מקדש"),cVessels,"cg38"]},"chagigah");
 
 })();

@@ -121,7 +121,27 @@ function kOlive(li){const W=460,H=280;let h="",g="";const X=x=>li?W-x:x;
  h+=T(W/2,232,L(R("…and leaves the rest until after the Moed – so the olives don't spoil","ומניח לאחר המועד – שלא יפסדו הזיתים","…און לאזט דאס איבריגע ביז נאכ׳ן מועד – זיי זאלן נישט פארדארבן ווערן"),li),{fs:10.5,c:"#555",fw:700});
  h+=T(W/2,256,L(R("✓ R' Yose (halacha): he presses it all and seals the barrels as usual","✓ רבי יוסי (הלכה): זף וגומר וגף כדרכו","✓ ר׳ יוסי (הלכה): ער מעג אויספרעסן אלעס און פארמאכן די פעסער ווי געווענליך"),li),{fs:10,c:"#555",fw:700});
  return SV(W,H,h)}
+
+// 1:4 – trapping moles and mice on Chol Hamoed
+function kMole(li){const W=460,H=270;let h="",g="";const X=x=>li?W-x:x;
+ h+=T(W/2,20,L(R("Trapping moles and mice that ruin a field (Chol Hamoed)","צדין את האישות ואת העכברים","כאפן מייז וואס צעשטערן א פעלד (חול המועד)"),li),{fs:12,c:NAVY,fw:800});
+ g+=`<rect x="12" y="34" width="210" height="150" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2.2"/><rect x="238" y="34" width="210" height="150" rx="12" fill="#fff8e1" stroke="${GOLD}" stroke-width="2.2"/>`;
+ // orchard
+ g+=`<rect x="22" y="128" width="190" height="18" fill="#a1887f"/>`;
+ [60,118,176].forEach(x=>g+=`<rect x="${x-4}" y="92" width="8" height="38" fill="#6d4c41"/><circle cx="${x}" cy="80" r="20" fill="#66bb6a"/>`);
+ // grain field
+ g+=`<rect x="248" y="128" width="190" height="18" fill="#a1887f"/>`;
+ for(let q=0;q<9;q++){const x=260+q*21;g+=`<line x1="${x}" y1="128" x2="${x}" y2="90" stroke="#c0a000" stroke-width="2"/><ellipse cx="${x}" cy="86" rx="3" ry="7" fill="#f9a825"/>`}
+ // mouse + hole in each
+ const mouse=(x,y)=>`<g transform="translate(${x},${y}) scale(1.7) translate(${-x},${-y})"><ellipse cx="${x}" cy="${y}" rx="11" ry="7" fill="#9e9e9e"/><circle cx="${x+10}" cy="${y-4}" r="4" fill="#9e9e9e"/><circle cx="${x+12}" cy="${y-5}" r="1.2" fill="#000"/><path d="M${x-11} ${y} q-10 2 -14 -4" stroke="#9e9e9e" stroke-width="2" fill="none"/></g>`;
+ g+=`<ellipse cx="90" cy="148" rx="12" ry="5" fill="#3e2723"/>`+mouse(124,120)+`<ellipse cx="316" cy="148" rx="12" ry="5" fill="#3e2723"/>`+mouse(350,120);
+ h+=MIR(li,W,g);
+ h+=T(X(117),170,L(R("tree field","שדה האילן","א בוים-פעלד"),li),{fs:11,c:NAVY,fw:800})+T(X(343),170,L(R("grain field","שדה הלבן","א תבואה-פעלד"),li),{fs:11,c:"#8a6d00",fw:800});
+ h+=T(X(117),206,L(R("✓ Chachamim: the usual way","✓ חכמים: כדרכו","✓ חכמים: ווי געווענליך"),li),{fs:10.5,c:GRN,fw:800})+T(X(117),222,L(R("(the loss is bigger)","(הפסד מרובה)","(דער שאדן איז גרעסער)"),li),{fs:9.5,c:"#555",fw:700});
+ h+=T(X(343),206,L(R("✓ only not the usual way","✓ שלא כדרכו","✓ נאר נישט ווי געווענליך"),li),{fs:10.5,c:"#8a6d00",fw:800})+T(X(343),222,L(R("(stick in a rod and wiggle it)","(נועץ שפוד ומקשקש)","(אריינשטעקן א שטעקן און שאקלען)"),li),{fs:9.5,c:"#555",fw:700});
+ h+=T(W/2,254,L(R("Tanna Kamma: in both – only not the usual way","תנא קמא: בשתיהן – שלא כדרכו","תנא קמא: ביי ביידע – נאר נישט ווי געווענליך"),li),{fs:10,c:"#555",fw:700});
+ return SV(W,H,h)}
 const ADDMORE=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig&&s.fig.k===a[2]))x[Lg].s.push({fig:{t:a[0],svg:a[1],k:a[2]}})})});
-ADDMORE({"1-1":[R("Watering a field","השקאת בית השלחין","באוואסערן א פעלד"),kWater,"mk11"],"3-5":[R("Yom Tov and mourning","רגל ואבילות","יום טוב און אבילות"),kMourn,"mk35"],"3-1":[R("Who may cut hair","מי מגלח במועד","ווער טאר זיך שערן"),kHair,"mk31"],"1-2":[R("Public needs","צרכי רבים","צרכי רבים"),kPublic,"mk12"],"2-1":[R("Olives in the press","זיתים בבית הבד","איילבירטן אין דער פרעס"),kOlive,"mk21"]},"moedkatan");
+ADDMORE({"1-1":[R("Watering a field","השקאת בית השלחין","באוואסערן א פעלד"),kWater,"mk11"],"3-5":[R("Yom Tov and mourning","רגל ואבילות","יום טוב און אבילות"),kMourn,"mk35"],"3-1":[R("Who may cut hair","מי מגלח במועד","ווער טאר זיך שערן"),kHair,"mk31"],"1-2":[R("Public needs","צרכי רבים","צרכי רבים"),kPublic,"mk12"],"2-1":[R("Olives in the press","זיתים בבית הבד","איילבירטן אין דער פרעס"),kOlive,"mk21"],"1-4":[R("Trapping mice","צידת עכברים","כאפן מייז"),kMole,"mk14"]},"moedkatan");
 
 })();
