@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.589",t:"2026-12-20T18:42:12Z"}</script><meta name="rating" content="general"><meta name="description" content="MyMishna – Torah learning for children and families: Mishnayos and Daf Yomi explained in Yiddish, Hebrew and English.">
+<head><script>window.BUILD={v:"3.590",t:"2026-12-20T18:53:12Z"}</script><meta name="rating" content="general"><meta name="description" content="MyMishna – Torah learning for children and families: Mishnayos and Daf Yomi explained in Yiddish, Hebrew and English.">
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1568,7 +1568,7 @@ function parseNum(q){
 const TX=()=>(window.TXT||{})[mas];
 const BX=()=>(window.BRT||{})[mas];
 const mtext=(c,m)=>{const t=TX();return t&&t[c]&&t[c][m-1]||""};
-const KW={"בתו":"bat","ובת בתו":"basbat","בת בתו":"basbat","ובת בנו":"basben","בת אשתו":"basishto","ובת בנה":"basbnah","ובת בתה":"basbitah","חמותו":"chamoso","ואם חמותו":"emchamoso","ואם חמיו":"emchamiv","בחמותו":"chamoso","ובאם חמותו":"emchamoso","ובאם חמיו":"emchamiv","אחותו מאמו":"achosomeimo","ואחות אמו":"achosimo","ואחות אשתו":"achosishto","ואשת אחיו מאמו":"eshesachivmeimo","ואשת אחיו שלא היה בעולמו":"shelohaya","וכלתו":"kalaso","צרותיהן":"tzaraok","אמו":"r_em","ואשת אביו":"r_eshesaviv","ואחות אביו":"r_achosaviv","ואחותו מאביו":"r_achosomeaviv","ואשת אחי אביו":"r_eshesachiaviv","ואשת אחיו מאביו":"r_eshesachiv"};
+const KW={"בתו":"bat","ובת בתו":"basbat","בת בתו":"basbat","ובת בנו":"basben","בת אשתו":"basishto","ובת בנה":"basbnah","ובת בתה":"basbitah","חמותו":"chamoso","ואם חמותו":"emchamoso","ואם חמיו":"emchamiv","בחמותו":"chamoso","ובאם חמותו":"emchamoso","ובאם חמיו":"emchamiv","אחותו מאמו":"achosomeimo","ואחות אמו":"achosimo","ואחות אשתו":"achosishto","ואשת אחיו מאמו":"eshesachivmeimo","ואשת אחיו שלא היה בעולמו":"shelohaya","וכלתו":"kalaso","צרותיהן":"tzaraok","אמו":"r_em","ואשת אביו":"r_eshesaviv","ואחות אביו":"r_achosaviv","ואחותו מאביו":"r_achosomeaviv","אחותו מאביו":"r_achosomeaviv","ואשת אחי אביו":"r_eshesachiaviv","ואשת אחיו מאביו":"r_eshesachiv"};
 function numText(c,m,text,steps){steps=vsort(c,m,steps);const k=mas+":"+c+":"+m,R=(window.BMNUM||{})[k],B=(window.BM||{})[k];
   if(!R&&B&&text&&steps){const mk=chartMarks(c,m,steps);if(!mk)return text;const W=text.split(/\s+/),ins={};mk.forEach((a,i)=>{if(a.length)ins[i===0?0:B.cut[i-1]]=a.join(",")});return W.map((w,i)=>(ins[i]?"§"+ins[i]+"§ ":"")+w).join(" ")}
   if(!R||!B||!text)return text;
