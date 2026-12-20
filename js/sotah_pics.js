@@ -263,7 +263,48 @@ function causeSVG(li){let h=TTL(R("Who caused it? – the kesubah","מי גרם?
  h+=T(260,324,L(R("In both – she does not drink","בשניהם – אינה שותה","אין ביידע – זי טרינקט נישט"),li),{fs:14,c:GR,fw:600});
  return SV(h,340)}
 
+// 1:9
+function rewardSVG(li){let h=TTL(R("Reward is measure for measure – and even greater","וכן לענין הטובה – מידה טובה מרובה","שכר מדה כנגד מדה – און נאך מער"),li);
+ const rows=[[R("Miriam","מרים","מרים"),R("waited for Moshe – one hour","המתינה למשה – שעה אחת","האט געווארט אויף משה – איין שעה"),R("all Yisroel waited for her – 7 days","נתעכבו לה ישראל – שבעה ימים","גאנץ כלל ישראל האט געווארט – 7 טעג"),"⏳"],
+  [R("Yosef","יוסף","יוסף"),R("buried his father","קבר את אביו","האט באגראבן זיין טאטן"),R("Moshe himself took his bones","משה נתעסק בעצמותיו","משה אליין האט גענומען זיינע ביינער"),"⚱️"],
+  [R("Moshe","משה","משה"),R("took Yosef's bones","לקח את עצמות יוסף","האט גענומען יוסף׳ס ביינער"),R("Hashem Himself buried him","המקום קברו","השי״ת אליין האט אים באגראבן"),"⛰️"]];
+ rows.forEach((r,i)=>{const y=58+i*96;h+=BOX(14,y,492,84,i===1?GD:BL,.06,12);
+  h+=T(X(64,li),y+40,r[3],{fs:26})+T(X(64,li),y+70,L(r[0],li),{fs:15,c:BL,fw:900});
+  const W2=(t,x,c,b)=>{if(t.length<=20){h+=T(x,y+38,t,{fs:13.5,c,fw:b})}else{const m=t.lastIndexOf(" ",Math.ceil(t.length/2)+3);h+=T(x,y+28,t.slice(0,m),{fs:fs(t.slice(0,m),13.5,20),c,fw:b})+T(x,y+46,t.slice(m+1),{fs:fs(t.slice(m+1),13.5,20),c,fw:b})}};
+  W2(L(r[1],li),X(205,li),"#37474f",800);
+  h+=AR(X(290,li),y+38,X(314,li),y+38,GD);
+  W2(L(r[2],li),X(405,li),G,900);
+  h+=T(X(205,li),y+70,L(R("he did","עשה","האט געטון"),li),{fs:11.5,c:GR})+T(X(405,li),y+70,L(R("he received","קיבל","האט באקומען"),li),{fs:11.5,c:GR})});
+ h+=T(260,358,L(R("And so for all tzaddikim – “the glory of Hashem shall gather you in”","וכן לכל הצדיקים – כבוד ה׳ יאספך","און אזוי פאר אלע צדיקים – ״כבוד ה׳ יאספך״"),li),{fs:13,c:GD,fw:800});
+ return SV(h,372)}
+
+// 2:1
+function minchaSVG(li){let h=TTL(R("Every other mincha – and hers","כל המנחות – ומנחת סוטה","יעדע אנדערע מנחה – און אירע"),li);
+ const c1=X(250,li),c2=X(410,li);
+ h+=T(c1,72,L(R("every mincha","כל המנחות","יעדע מנחה"),li),{fs:15,c:G,fw:900})+T(c2,72,L(R("hers","מנחתה","אירע"),li),{fs:15,c:RD,fw:900});
+ const rows=[[R("brought in","בכלי","געברענגט אין"),R("a fine vessel","כלי שרת","א שיינע כלי"),R("a plain palm basket","כפיפה מצרית","א פשוט׳ע קארב"),"🧺"],[R("oil & frankincense","שמן ולבונה","אויל און לבונה"),R("yes","יש","יא"),R("neither","אין","ניין"),"🫒"],[R("grain","מין","תבואה"),R("wheat","חטים","ווייץ"),R("barley – animal food","שעורים – מאכל בהמה","גערשטן – עסן פאר א בהמה"),"🌾"],[R("flour","קמח","מעל"),R("fine, sifted","סולת","פיין, אויסגעזיפט"),R("plain, unsifted","קמח","פשוט, נישט געזיפט"),"⚪"]];
+ rows.forEach((r,i)=>{const y=88+i*62;h+=BOX(14,y,492,52,i%2?GD:BL,.05,10);
+  h+=T(X(30,li),y+34,r[3],{fs:20,a:li?"end":"start"})+T(X(62,li),y+32,L(r[0],li),{fs:fs(L(r[0],li),13.5,16),c:"#37474f",fw:900,a:li?"end":"start"});
+  h+=T(c1,y+32,L(r[1],li),{fs:13.5,c:G,fw:800})+T(c2,y+32,L(r[2],li),{fs:fs(L(r[2],li),13.5,18),c:RD,fw:800})});
+ h+=T(260,352,L(R("Rabban Gamliel: her deeds were like an animal's – so is her korban","רבן גמליאל: כשם שמעשיה מעשה בהמה כך קרבנה מאכל בהמה","רבן גמליאל: אירע מעשים זענען געווען ווי א בהמה – אזוי איז איר קרבן"),li),{fs:13,c:GD,fw:800});
+ return SV(h,366)}
+
+// 2:4
+function scrollSVG(li){let h=TTL(R("What is the scroll written on – and with what?","על מה כותבין ובמה","אויף וואס שרייבט מען, און מיט וואס?"),li);
+ const a=X(14,li,240),b=X(266,li,240);
+ h+=BOX(a,56,240,226,G,.07)+T(a+120,84,L(R("Valid","כשר","כשר"),li),{fs:18,c:G,fw:900});
+ h+=`<rect x="${a+70}" y="104" width="100" height="70" rx="6" fill="#fffbe9" stroke="${GD}" stroke-width="2.5"/><circle cx="${a+70}" cy="139" r="9" fill="#d7ccc8" stroke="${BR}"/><circle cx="${a+170}" cy="139" r="9" fill="#d7ccc8" stroke="${BR}"/>`+[0,1,2].map(k=>LN(a+84,120+k*16,a+156,120+k*16,"#333",2.5)).join("");
+ h+=T(a+120,204,L(R("a parchment scroll – “in a sefer”","מגילה – ״בספר״","א מגילה פון קלף – ״בספר״"),li),{fs:13.5,c:G,fw:800})+T(a+120,230,L(R("in ink – it can be erased","בדיו – ״ומחה״","מיט טינט – מ׳קען עס אפמעקן"),li),{fs:13.5,c:G,fw:800});
+ h+=BOX(b,56,240,226,RD,.07)+T(b+120,84,L(R("Not valid","פסול","פסול"),li),{fs:18,c:RD,fw:900});
+ h+=T(b+120,130,"🪵  📄",{fs:26})+T(b+120,172,L(R("board · paper · half-made hide","לוח · נייר · דפתרא","ברעט · פאפיר · האלב-געגארבטע הויט"),li),{fs:fs(L(R("board · paper · half-made hide","לוח · נייר · דפתרא","ברעט · פאפיר · האלב-געגארבטע הויט"),li),13.5,28),c:RD,fw:800});
+ h+=T(b+120,204,L(R("gum, kankantom –","קומוס, קנקנתום –","קומוס, קנקנתום –"),li),{fs:13.5,c:RD,fw:800})+T(b+120,230,L(R("anything that won't wash off","כל דבר שרושם","יעדע זאך וואס גייט נישט אראפ"),li),{fs:13.5,c:RD,fw:800});
+ h+=T(260,306,L(R("The writing must dissolve in the water","הכתב צריך להימחק במים","די שריפט מוז זיך אפמעקן אין וואסער"),li),{fs:14,c:BL,fw:800});
+ return SV(h,320)}
+
 const map={
+ "1-9":[R("Reward – measure for measure","מידה כנגד מידה לטובה","שכר – מדה כנגד מדה"),rewardSVG],
+ "2-1":[R("Her mincha","מנחת סוטה","איר מנחה"),minchaSVG],
+ "2-4":[R("The scroll","המגילה","די מגילה"),scrollSVG],
  "1-1":[R("Warning and seclusion","קינוי וסתירה","ווארענען און אליין-זיין"),warnSVG],
  "2-2":[R("The water and the dust","המים והעפר","די וואסער און די ערד"),waterSVG],
  "3-2":[R("Her mincha – in order","סדר המנחה","די מנחה – לויטן סדר"),minchaSVG],
