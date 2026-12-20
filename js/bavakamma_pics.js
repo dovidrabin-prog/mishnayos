@@ -141,14 +141,41 @@ function penSVG(li){let h=TTL(R("Sheep got out of the pen","הכניס צאן ל
   [R("robbers took them out","הוציאוה ליסטים","גזלנים האבן זיי ארויסגענומען"),"🏃",R("the robbers pay","הליסטים חייבים","די גזלנים צאלן"),RD]];
  rows.forEach((r,i)=>{const y=56+i*74;h+=BOX(20,y,480,62,r[3],.06)+T(X(52,li,0),y+42,r[1],{fs:26})+T(X(90,li,0),y+38,L(r[0],li),{fs:14,c:BL,a:li?"end":"start"})+T(X(480,li,0),y+38,L(r[2],li),{fs:15,c:r[3],a:li?"start":"end"})});
  return SV(h,360)}
+
+// 2:3 – the dog, the burning cake and the stack
+function dogSVG(li){let h=TTL(R("The dog and the burning cake","הכלב שנטל חררה","דער הונט מיט׳ן ברענענדיגן קוכן"),li);
+ const xa=X(70,li,0),xb=X(260,li,0),xc=X(450,li,0);
+ h+=T(xa,130,"🐕",{fs:46})+T(xa,166,L(R("takes a burning cake","נוטל חררה","נעמט א ברענענדיגן קוכן"),li),{fs:13,c:BL});
+ h+=AR(li?xa-45:xa+45,118,li?xb+45:xb-45,118,GR);
+ h+=T(xb,128,"🔥",{fs:34})+T(xb,166,L(R("eats the cake","אוכל החררה","עסט דעם קוכן"),li),{fs:13,c:BL});
+ h+=AR(li?xb-45:xb+45,118,li?xc+40:xc-40,118,GR);
+ h+=T(xc,130,"🌾",{fs:42})+T(xc,166,L(R("the stack burns","הדליק הגדיש","דער הויפן ברענט"),li),{fs:13,c:BL});
+ const xl=X(20,li,230),xr=X(270,li,230);
+ h+=BOX(xl,190,230,84,G,.07)+T(xl+115,220,L(R("The cake","על החררה","דער קוכן"),li),{fs:16,c:G})+T(xl+115,252,L(R("full damage (tooth)","נזק שלם – שן","גאנצע שאדן (שן)"),li),{fs:15,c:G});
+ h+=BOX(xr,190,230,84,GD,.07)+T(xr+115,220,L(R("The stack","על הגדיש","דער הויפן"),li),{fs:16,c:GD})+T(xr+115,252,L(R("half damage (like pebbles)","חצי נזק – כצרורות","האלבע שאדן (ווי צרורות)"),li),{fs:15,c:GD});
+ h+=BOX(20,288,480,56,BL,.05)+T(260,322,L(R("A dog or goat jumped from a roof and broke vessels – full","הכלב והגדי שקפצו מראש הגג – נזק שלם","א הונט אדער ציג געשפרונגען פון דאך – גאנצע שאדן"),li),{fs:14,c:BL});
+ return SV(h,358)}
+
+// 5:6 – a pit: covered or not
+function pitSVG(li){let h=TTL(R("Who pays for the pit?","בור של שני שותפין","ווער צאלט פאר דער גרוב?"),li);
+ const pit=(x,y,cov,ok)=>`<rect x="${x-34}" y="${y}" width="68" height="44" fill="#5d4037" fill-opacity=".75" rx="4"/>`+(cov?`<rect x="${x-40}" y="${y-8}" width="${cov==2?80:56}" height="9" fill="${BR}" rx="2"${cov==1?` transform="rotate(-12 ${x} ${y})"`:""}/>`:"");
+ const rows=[[2,R("covered properly","כיסהו כראוי","גוט צוגעדעקט"),R("exempt","פטור","פטור"),G],
+  [1,R("not covered properly","לא כיסהו כראוי","נישט גוט צוגעדעקט"),R("liable","חייב","חייב"),RD],
+  [0,R("partner #2 found it open, left it","השני מצאו מגולה ולא כיסהו","שותף #2 האט עס געלאזט אפן"),R("the 2nd pays","השני חייב","דער 2טער צאלט"),RD]];
+ rows.forEach((r,i)=>{const y=56+i*76;h+=BOX(20,y,480,64,r[3],.06)+pit(X(70,li,0),y+12,r[0])+T(X(124,li,0),y+38,L(r[1],li),{fs:fs(L(r[1],li),14,34),c:BL,a:li?"end":"start"})+T(X(482,li,0),y+38,L(r[2],li),{fs:15,c:r[3],a:li?"start":"end"})});
+ h+=BOX(20,288,480,56,GR,.05)+T(260,312,L(R("A pit pays for animals – not for people or vessels","בור – חייב על הבהמה, פטור על האדם ועל הכלים","א גרוב צאלט פאר בהמות – נישט פאר מענטשן אדער כלים"),li),{fs:14,c:GR});
+ h+=T(260,334,L(R("Scared by the digging: fell in – liable; fell outside – exempt","מקול הכרייה: נפל לפניו – חייב; לאחריו – פטור","דערשראקן פון גראבן: אריינגעפאלן – חייב; ארויס – פטור"),li),{fs:13,c:GR});
+ return SV(h,358)}
 const map={
  "1-1":[R("Four main kinds of damage","ארבעה אבות נזיקין","פיר הויפט-שאדנס"),avosSVG],
  "1-4":[R("Tam and mu'ad","תם ומועד","תם און מועד"),tamSVG],
+ "2-3":[R("The burning cake","החררה והגדיש","דער קוכן און דער הויפן"),dogSVG],
  "2-2":[R("Where it ate","היכן אכלה","וואו זי האט געגעסן"),squareSVG],
  "3-1":[R("The jug in the street","הכד ברשות הרבים","דער קרוג אין גאס"),jugSVG],
  "3-5":[R("The barrel and the beam","החבית והקורה","די פאס און דער באלקן"),beamSVG],
  "3-8":[R("Paying on the difference","משלמים במותר","באצאלן אויפן אונטערשייד"),diffSVG],
  "5-5":[R("A pit that kills","בור שיש בו כדי להמית","א גרוב וואס הרגעט"),depthSVG],
+ "5-6":[R("The pit","הבור","די גרוב"),pitSVG],
  "6-1":[R("The pen","הדיר","די שטאל"),penSVG],
  "6-4":[R("Where the fire stops","עברה הדליקה","וואו דאס פייער שטעלט זיך אפ"),crossSVG],
  "7-1":[R("Double, four and five","כפל, ארבעה וחמשה","טאפל, פיר און פינף"),payTheftSVG],
