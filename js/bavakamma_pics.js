@@ -119,13 +119,37 @@ function fiveSVG(li){let h=TTL(R("One who wounds his friend pays five","החוב
  h+=T(260,226,L(R("An ox pays only damage","שור – נזק בלבד","אן אקס באצאלט נאר שאדן"),li),{fs:16,c:RD,fw:800});
  return SV(h,244)}
 
+
+// 3:1 – a jug left in the street
+function jugSVG(li){let h=TTL(R("A jug left in the street","המניח את הכד ברשות הרבים","א קרוג איבערגעלאזט אין גאס"),li);
+ h+=`<rect x="20" y="52" width="480" height="96" rx="12" fill="#9e9e9e" fill-opacity=".12" stroke="#9e9e9e" stroke-width="2"/>`+T(X(40,li,0),74,L(R("public street","רשות הרבים","גאס"),li),{fs:13,c:GR,a:li?"end":"start"});
+ h+=T(X(150,li,0),126,"🏺",{fs:34})+T(X(220,li,0),126,"🚶",{fs:34});
+ h+=T(X(370,li,0),108,L(R("someone tripped on it","נתקל בה","איינער האט זיך אנגעשטויסן"),li),{fs:14,c:BL});
+ const row=(y,a,b,c)=>BOX(20,y,480,52,c,.06)+T(X(40,li,0),y+32,L(a,li),{fs:14,c:BL,a:li?"end":"start"})+T(X(480,li,0),y+32,L(b,li),{fs:14,c:c,a:li?"start":"end"});
+ h+=row(160,R("the jug broke","נשברה הכד","דער קרוג איז צובראכן"),R("he is exempt ✓","פטור ✓","ער איז פטור ✓"),G);
+ h+=row(222,R("he was hurt by the jug","הוזק בה","ער האט זיך געשעדיגט"),R("the jug's owner pays","בעל החבית חייב","דער בעל-הקרוג צאלט"),RD);
+ h+=BOX(20,286,480,88,GD,.06)+T(260,310,L(R("He slipped on the water or the pieces – is the owner liable?","הוחלק במים או לקה בחרסית – חייב?","ער איז אויסגעגליטשט אויף די וואסער אדער שערבלעך – איז דער בעל חייב?"),li),{fs:fs(L(R("He slipped on the water or the pieces – is the owner liable?","הוחלק במים או לקה בחרסית – חייב?","ער איז אויסגעגליטשט אויף די וואסער אדער שערבלעך – איז דער בעל חייב?"),li),14,58),c:GD});
+ h+=T(260,336,L(R("Tanna Kamma: liable","תנא קמא: חייב","תנא קמא: חייב"),li),{fs:14,c:GR});
+ h+=T(260,360,L(R("Rabbi Yehuda: only if he meant to keep them ✓","רבי יהודה: במתכוון – חייב, שלא במתכוון – פטור ✓","רבי יהודה: נאר אויב ער האט זיי געוואלט האלטן ✓"),li),{fs:14,c:G});
+ return SV(h,388)}
+
+// 6:1 – sheep in a pen that got out
+function penSVG(li){let h=TTL(R("Sheep got out of the pen","הכניס צאן לדיר","שאף זענען ארויס פון שטאל"),li);
+ const rows=[[R("locked properly","נעל כראוי","גוט פארשלאסן"),"🔒",R("exempt","פטור","פטור"),G],
+  [R("not locked properly","לא נעל כראוי","נישט גוט פארשלאסן"),"🔓",R("the owner pays","חייב","דער בעל-הבית צאלט"),RD],
+  [R("broke open at night / robbers broke it","נפרצה בלילה / פרצוה ליסטים","אויפגעבראכן ביינאכט / גזלנים"),"🌙",R("exempt","פטור","פטור"),G],
+  [R("robbers took them out","הוציאוה ליסטים","גזלנים האבן זיי ארויסגענומען"),"🏃",R("the robbers pay","הליסטים חייבים","די גזלנים צאלן"),RD]];
+ rows.forEach((r,i)=>{const y=56+i*74;h+=BOX(20,y,480,62,r[3],.06)+T(X(52,li,0),y+42,r[1],{fs:26})+T(X(90,li,0),y+38,L(r[0],li),{fs:14,c:BL,a:li?"end":"start"})+T(X(480,li,0),y+38,L(r[2],li),{fs:15,c:r[3],a:li?"start":"end"})});
+ return SV(h,360)}
 const map={
  "1-1":[R("Four main kinds of damage","ארבעה אבות נזיקין","פיר הויפט-שאדנס"),avosSVG],
  "1-4":[R("Tam and mu'ad","תם ומועד","תם און מועד"),tamSVG],
  "2-2":[R("Where it ate","היכן אכלה","וואו זי האט געגעסן"),squareSVG],
+ "3-1":[R("The jug in the street","הכד ברשות הרבים","דער קרוג אין גאס"),jugSVG],
  "3-5":[R("The barrel and the beam","החבית והקורה","די פאס און דער באלקן"),beamSVG],
  "3-8":[R("Paying on the difference","משלמים במותר","באצאלן אויפן אונטערשייד"),diffSVG],
  "5-5":[R("A pit that kills","בור שיש בו כדי להמית","א גרוב וואס הרגעט"),depthSVG],
+ "6-1":[R("The pen","הדיר","די שטאל"),penSVG],
  "6-4":[R("Where the fire stops","עברה הדליקה","וואו דאס פייער שטעלט זיך אפ"),crossSVG],
  "7-1":[R("Double, four and five","כפל, ארבעה וחמשה","טאפל, פיר און פינף"),payTheftSVG],
  "8-1":[R("The five payments","חמשה דברים","די פינף צאלונגען"),fiveSVG]};
