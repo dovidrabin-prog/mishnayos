@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.530",t:"2026-12-20T00:48:16Z"}</script><meta name="rating" content="general"><meta name="description" content="MyMishna – Torah learning for children and families: Mishnayos and Daf Yomi explained in Yiddish, Hebrew and English.">
+<head><script>window.BUILD={v:"3.531",t:"2026-12-20T00:54:30Z"}</script><meta name="rating" content="general"><meta name="description" content="MyMishna – Torah learning for children and families: Mishnayos and Daf Yomi explained in Yiddish, Hebrew and English.">
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3809,11 +3809,11 @@ function mk(){const sp=document.getElementById("setp");if(!sp)return;let d=docum
  if(!d){d=document.createElement("details");d.id="sitesec";sp.appendChild(d);
   d.addEventListener("change",e=>{const k=e.target&&e.target.dataset.k;if(!k)return;S[k]=e.target.checked?1:0;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}apply();if(window.__dirMk)window.__dirMk()})}
  const lb=sp.querySelector('.sp-h[data-l="lang"]'),ls=lb&&lb.closest(".sp-sec");
- if(ls){ls.id="combo";const hd=sp.querySelector(".sh");if(hd&&hd.nextElementSibling!==ls)hd.insertAdjacentElement("afterend",ls);if(ls.lastElementChild!==d)ls.appendChild(d)}
+ if(ls){ls.id="combo";const hd=sp.querySelector(".sh");if(hd&&hd.nextElementSibling!==ls)hd.insertAdjacentElement("afterend",ls);{const lc=ls.lastElementChild;if(lc!==d&&!(lc&&lc.id==="syncsec"&&lc.previousElementSibling===d))ls.appendChild(d)}}
  else{const rf=document.getElementById("rfBtn"),rs=rf&&rf.closest(".sp-sec");if(rs&&d.nextElementSibling!==rs)rs.insertAdjacentElement("beforebegin",d)}
  const sig=L+JSON.stringify(S);if(d.dataset.sig===sig)return;d.dataset.sig=sig;const op=d.open;
  d.innerHTML="<summary>"+TITLE[L]+"</summary>"+OPT.map(o=>'<label><input type="checkbox" data-k="'+o[0]+'"'+(on(o[0])?" checked":"")+"> "+(o[2][L]||o[2].en)+"</label>").join("");d.open=op}
-(function(){const c=document.createElement("style");c.textContent="#combo{border:2px solid #d9c9a0;border-radius:14px;background:#fffaf0;padding:10px 12px}#combo #hearRow{margin-top:8px;padding-top:8px;border-top:1px dashed #e2d6b8}#combo #hearRow .hl{display:inline-block;margin:0 0 6px}#combo #hearRow .hb{flex-wrap:nowrap;gap:5px}#combo #hearRow button{padding:4px 9px;font-size:13px;white-space:nowrap}#combo>#sitesec{margin:8px 0 0!important;padding-top:8px;border-top:1px dashed #e2d6b8;border-inline:0;border-bottom:0;border-radius:0;background:none}";document.head.appendChild(c)})();
+(function(){const c=document.createElement("style");c.textContent="#combo{border:2px solid #d9c9a0;border-radius:14px;background:#fffaf0;padding:10px 12px}#combo #hearRow{margin-top:8px;padding-top:8px;border-top:1px dashed #e2d6b8}#combo #hearRow .hl{display:inline-block;margin:0 0 6px}#combo #hearRow .hb{flex-wrap:wrap;gap:5px}#combo #hearRow button{padding:4px 9px;font-size:13px;white-space:nowrap}#combo>#sitesec{margin:8px 0 0!important;padding-top:8px;border-top:1px dashed #e2d6b8;border-inline:0;border-bottom:0;border-radius:0;background:none}";document.head.appendChild(c)})();
 apply();
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>{apply();mk()});else mk();
 setInterval(()=>{apply();mk()},1500);
