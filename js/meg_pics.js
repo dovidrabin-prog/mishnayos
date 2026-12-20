@@ -94,7 +94,7 @@ function gTurgum(li){const W=460,H=260;let h="",g="";const X=x=>li?W-x:x;
  h+=MIR(li,W,g);
  h+=T(X(117),150,L(R("Torah: 1 pasuk at a time","בתורה: פסוק אחד","תורה: איין פסוק אויפאמאל"),li),{fs:11,c:NAVY,fw:800})+T(X(117),168,L(R("so the translator won't err","שלא יטעה המתרגם","דער מתורגמן זאל זיך נישט טועה זיין"),li),{fs:9,c:"#555",fw:700});
  h+=T(X(343),150,L(R("Navi: up to 3 pesukim","בנביא: שלשה","נביא: ביז דריי פסוקים"),li),{fs:11,c:"#8a6d00",fw:800})+T(X(343),168,L(R("(halacha isn't learned from it)","(אין הלכה נלמדת ממנו)","(מ׳לערנט נישט פון דארט הלכות)"),li),{fs:9,c:"#555",fw:700});
- h+=T(W/2,212,L(R("Each one called up reads at least 3 pesukim","הקורא בתורה – לא יפחות משלשה פסוקים","יעדער וואס ווערט אויפגערופן לייענט מינדסטנס 3 פסוקים"),li),{fs:10.5,c:INK,fw:800});
+ h+=T(W/2,212,L(R("Each one called up reads at least 3 pesukim","הקורא בתורה – לא יפחות משלשה פסוקים","יעדער וואס ווערט אויפגערופן לייענט ווייניגסטנס 3 פסוקים"),li),{fs:10.5,c:INK,fw:800});
  h+=T(W/2,236,L(R("One may skip in Navi, but not in the Torah","מדלגין בנביא ואין מדלגין בתורה","אין נביא מעג מען איבערשפרינגען, אין דער תורה נישט"),li),{fs:10,c:"#555",fw:700});
  return SV(W,H,h)}
 
@@ -157,12 +157,12 @@ function gTefillin(li){const W=460,H=280;let h="",g="";const X=x=>li?W-x:x;
  h+=MIR(li,W,g);
  h+=T(X(117),154,L(R("✓ square (halacha l'Moshe miSinai)","✓ מרובעות – הלכה למשה מסיני","✓ פירעקיג – הלכה למשה מסיני"),li),{fs:10,c:GRN,fw:800});
  h+=T(X(343),154,L(R("✗ round – danger, no mitzvah","✗ עגולה – סכנה ואין בה מצוה","✗ קיילעכדיג – א סכנה, קיין מצוה"),li),{fs:10,c:RED,fw:800});
- const Rw=[[R("Head: above the hairline · Hand: upper arm, toward the heart","ראש: במקום שמוחו של תינוק רופס · יד: בזרוע כנגד הלב","קאפ: העכער פון די הארן · האנט: אויבן אויפ׳ן ארעם, אנטקעגן הארץ"),"✓"],
-  [R("On the forehead or the palm – the way of heretics","על מצחו או על פס ידו – דרך המינות","אויפ׳ן שטערן אדער אויף דער פאלעם – דרך המינות"),"✗"],
+ const Rw=[[R("Head: above the hairline · Hand: upper arm, toward the heart","ראש: במקום שמוחו של תינוק רופס · יד: בזרוע כנגד הלב","קאפ: העכער פון די האר · האנט: אויבן אויפ׳ן ארעם, אנטקעגן הארץ"),"✓"],
+  [R("On the forehead or the palm – the way of heretics","על מצחו או על פס ידו – דרך המינות","אויפ׳ן שטערן אדער אויף דער פלאכער האנט – דרך המינות"),"✗"],
   [R("Plated with gold, or on the sleeve – the way of outsiders","ציפן זהב, או על בית אונקלי – דרך החיצונים","באדעקט מיט גאלד, אדער אויפ׳ן ארבל – דרך החיצונים"),"✗"]];
  Rw.forEach((r,i)=>{const y=180+i*32;const ok=r[1]=="✓";h+=`<rect x="20" y="${y}" width="420" height="26" rx="7" fill="${ok?"#e8f5e9":"#fdecea"}" stroke="${ok?GRN:RED}" stroke-width="1.2"/>`+T(X(215),y+18,L(r[0],li),{fs:9.3,c:INK,fw:800})+T(X(424),y+19,r[1],{fs:14,c:ok?GRN:RED,fw:900});});
  return SV(W,H,h)}
 
-ADDMORE({"4-8":[R("Tefillin","תפילין","תפילין"),gTefillin,"mg48"],"3-6":[R("Special readings","מה קורין","וואס לייענט מען"),gReadings,"mg36"],"3-2":[R("Selling a shul","מוכרין בית הכנסת","פארקויפן א שול"),gSell,"mg32"],"2-3":[R("A traveler on Purim","בן עיר שהלך לכרך","א רייזנדער פורים"),gTravel,"mg23"],"1-1":[R("Walled city, town or village","כרך, עיר או כפר","שטאט, גרויסע שטאט אדער דארף"),gCities,"mg11"],"2-1":[R("Reading the Megillah","קריאת המגילה","לייענען די מגילה"),gRead,"mg21"],"4-3":[R("Ten are needed","צריך עשרה","מ׳דארף צען"),gTen,"mg43"],"3-3":[R("A destroyed shul","בית הכנסת שחרב","א חרוב׳ע שול"),gRuin,"mg33"],"4-4":[R("Torah reading and translator","קריאה ותרגום","לייענען און מתרגם זיין"),gTurgum,"mg44"]},"megillah");
+ADDMORE({"4-8":[R("Tefillin","תפילין","תפילין"),gTefillin,"mg48"],"3-6":[R("Special readings","מה קורין","וואס לייענט מען"),gReadings,"mg36"],"3-2":[R("Selling a shul","מוכרין בית הכנסת","פארקויפן א שול"),gSell,"mg32"],"2-3":[R("A traveler on Purim","בן עיר שהלך לכרך","א גאסט אום פורים"),gTravel,"mg23"],"1-1":[R("Walled city, town or village","כרך, עיר או כפר","כרך, שטאט אדער דארף"),gCities,"mg11"],"2-1":[R("Reading the Megillah","קריאת המגילה","לייענען די מגילה"),gRead,"mg21"],"4-3":[R("Ten are needed","צריך עשרה","מ׳דארף צען"),gTen,"mg43"],"3-3":[R("A destroyed shul","בית הכנסת שחרב","א חרוב׳ע שול"),gRuin,"mg33"],"4-4":[R("Torah reading and translator","קריאה ותרגום","לייענען און מתרגם זיין"),gTurgum,"mg44"]},"megillah");
 
 })();
