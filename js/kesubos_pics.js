@@ -190,7 +190,103 @@ function widSVG(li){let h=TTL(R("A widow fed from the orphans' estate","אלמנ
  h+=T(260,330,L(R("(her heirs get her kesubah – so they bury her)","(יורשיה יורשים את הכתובה – לכן קוברים אותה)","(אירע יורשים באקומען די כתובה – דעריבער באגראבן זיי זי)"),li),{fs:14,c:GR});
  return SV(h,346)}
 
-const map={"1-1":[R("Wedding days","ימי הנישואין","די חתונה טעג"),weekSVG],"1-2":[R("The kesubah amounts","סכום הכתובה","די כתובה סכום"),amtSVG],
+// ---- added Dec 20 ----
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}),NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const PER=(x,y,c)=>`<circle cx="${x}" cy="${y-8}" r="11" fill="#ffe0bd" stroke="${c}" stroke-width="2.2"/><path d="M${x-15} ${y+22} Q${x} ${y-2} ${x+15} ${y+22}Z" fill="${c}" fill-opacity=".8"/>`;
+const BR="#8d6e63";
+
+// 2:7
+function kohenSVG(li){let h=TTL(R("“I am a kohen” – who is believed?","כהן אני – מי נאמן?","״איך בין א כהן״ – ווער איז נאמן?"),li);
+ const half=(x,top,about,ok)=>{const a=X(x+12,li),b=X(x+140,li);
+  h+=PER(a,top+40,BL)+PER(b,top+40,BL)+T(a,top+86,L(R("A","א","א"),li),{fs:13,c:GR})+T(b,top+86,L(R("B","ב","ב"),li),{fs:13,c:GR});
+  if(about==="self"){h+=`<path d="M${a-10} ${top+14} q-26 -22 0 -30 q26 8 10 26" stroke="${RD}" stroke-width="2.2" fill="none"/>`+`<path d="M${b-10} ${top+14} q-26 -22 0 -30 q26 8 10 26" stroke="${RD}" stroke-width="2.2" fill="none"/>`}
+  else{h+=AR(a+(li?-20:20),top+20,b+(li?20:-20),top+20,G)+AR(b+(li?20:-20),top+34,a+(li?-20:20),top+34,G)}
+  h+=(ok?OK:NO)((a+b)/2,top+80)};
+ h+=BOX(X(14,li,240),56,240,200,RD,.06)+BOX(X(266,li,240),56,240,200,G,.06);
+ half(54,84,"self",0);half(314,84,"other",1);
+ const l1=X(14,li,240),l2=X(266,li,240);
+ h+=T(l1+120,214,L(R("each says it about himself","כל אחד על עצמו","יעדער זאגט אויף זיך אליין"),li),{fs:14,c:RD,fw:800})+T(l1+120,238,L(R("not believed","אינן נאמנין","נישט נאמן"),li),{fs:16,c:RD,fw:900});
+ h+=T(l2+120,214,L(R("each testifies about the other","זה מעיד על זה","יעדער זאגט עדות אויפן אנדערן"),li),{fs:14,c:G,fw:800})+T(l2+120,238,L(R("believed","נאמנין","נאמן"),li),{fs:16,c:G,fw:900});
+ return SV(h,270)}
+
+// 6:3
+function dowrySVG(li){let h=TTL(R("What the groom writes for her dowry","מה החתן פוסק כנגד הנדוניא","וואס דער חתן שרייבט פאר איר נדן"),li);
+ const row=(y,icon,give,write,why,c)=>{h+=BOX(14,y,492,110,c,.06);
+  h+=T(X(70,li),y+50,icon,{fs:32})+T(X(70,li),y+86,L(give[0],li),{fs:fs(L(give[0],li),13,11),c:GR,fw:800});
+  h+=T(X(190,li),y+46,L(give[1],li),{fs:22,c:BL,fw:900})+T(X(190,li),y+72,L(R("she brings","היא מכניסה","זי ברענגט"),li),{fs:12,c:GR});
+  h+=AR(X(262,li),y+42,X(300,li),y+42,GD);
+  h+=T(X(390,li),y+46,L(write,li),{fs:22,c,fw:900})+T(X(390,li),y+72,L(R("he writes","הוא כותב","ער שרייבט"),li),{fs:12,c:GR});
+  h+=T(260,y+100,L(why,li),{fs:12.5,c:GR})};
+ row(58,"💰",[R("cash","כספים","געלט"),R("1,000","אלף","1,000")],R("1,500","1,500","1,500"),R("a half more – he trades with the money and earns","מוסיף מחצה – משתכר בהן","א האלב מער – ער האנדלט דערמיט און פארדינט"),G);
+ row(182,"🧺",[R("goods (assessed)","שום","זאכן (אפגעשאצט)"),R("100","מנה","100")],R("80","פחות חומש","80"),R("a fifth less – goods wear out and are assessed high","פחות חומש – שמין ביוקר ומתבלין","א פינפטל ווייניגער – זאכן ווערן אפגעניצט"),RD);
+ return SV(h,306)}
+
+// 7:4
+function fatherHouseSVG(li){let h=TTL(R("He forbade her by vow to visit her father","המדיר את אשתו שלא תלך לבית אביה","ער האט גענדר׳ט אז זי זאל נישט גיין צו איר טאטן"),li);
+ const row=(y,where,ok,no)=>{h+=T(X(24,li),y+20,L(where,li),{fs:15,c:BL,fw:900,a:li?"end":"start"});
+  h+=BOX(X(24,li,230),y+32,230,58,G,.1)+T(X(24,li,230)+115,y+56,L(ok[0],li),{fs:16,c:G,fw:900})+T(X(24,li,230)+115,y+78,L(R("he may keep her","יקיים","ער מעג זי האלטן"),li),{fs:12.5,c:GR});
+  h+=BOX(X(266,li,230),y+32,230,58,RD,.1)+T(X(266,li,230)+115,y+56,L(no[0],li),{fs:16,c:RD,fw:900})+T(X(266,li,230)+115,y+78,L(R("divorce and pay the kesubah","יוציא ויתן כתובה","גט און כתובה"),li),{fs:12.5,c:GR})};
+ row(56,R("🏘 Her father lives in the same town","אביה עמה בעיר","🏘 דער טאטע וואוינט אין דער זעלבער שטאט"),[R("1 month","חודש אחד","1 חודש")],[R("2 months","שנים","2 חדשים")]);
+ row(166,R("🛣 Her father lives in another town","בעיר אחרת","🛣 דער טאטע וואוינט אין אן אנדער שטאט"),[R("1 festival","רגל אחד","1 יום טוב")],[R("3 festivals","שלשה רגלים","3 ימים טובים")]);
+ return SV(h,272)}
+
+// 8:3
+function produceSVG(li){let h=TTL(R("Produce that came to her with land","פירות שנפלו לה","פירות וואס זי האט ירש׳נט"),li);
+ const tree=(x,y)=>`<g transform="translate(${x},${y})"><rect x="-6" y="10" width="12" height="40" fill="${BR}"/><circle cx="0" cy="-6" r="30" fill="${G}" fill-opacity=".55"/>${[[-14,-10],[10,-16],[4,6],[-6,10],[16,0]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#e53935"/>`).join("")}</g>`;
+ const basket=(x,y)=>`<g transform="translate(${x},${y})"><path d="M-26 0 L26 0 L20 34 L-20 34Z" fill="#d7a86e" stroke="${BR}" stroke-width="2"/>${[[-12,-4],[0,-8],[12,-4]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#e53935"/>`).join("")}</g>`;
+ const a=X(14,li,240),b=X(266,li,240);
+ h+=BOX(a,56,240,250,G,.06)+tree(a+120,120)+T(a+120,196,L(R("still attached","מחוברין","נאך צוגעוואקסן"),li),{fs:16,c:G,fw:900});
+ h+=T(a+120,228,L(R("Chachamim ✓: his","חכמים ✓: שלו","חכמים ✓: זיינס"),li),{fs:14,c:G,fw:900})+T(a+120,254,L(R("Rabbi Meir: the fruit's value","רבי מאיר: שמין את הפירות","רבי מאיר: מ׳שאצט די פירות"),li),{fs:12.5,c:GR,fw:800})+T(a+120,274,L(R("buys land","ולוקחין קרקע","מ׳קויפט קרקע"),li),{fs:12.5,c:GR,fw:800});
+ h+=BOX(b,56,240,250,BL,.06)+basket(b+120,110)+T(b+120,196,L(R("already picked","תלושין","שוין אפגעריסן"),li),{fs:16,c:BL,fw:900});
+ h+=T(b+120,228,L(R("hers – land is bought with it","שלה – ילקח בהן קרקע","אירס – מ׳קויפט דערמיט קרקע"),li),{fs:14,c:BL,fw:900})+T(b+120,254,L(R("he eats the land's produce","והוא אוכל פירות","ער עסט די פירות פון קרקע"),li),{fs:12.5,c:GR,fw:800});
+ return SV(h,320)}
+
+// 10:5
+function fourWivesSVG(li){let h=TTL(R("Four wives – who collects the kesubah first?","ארבע נשים – מי קודמת?","פיר ווייבער – ווער מאנט די כתובה ערשט?"),li);
+ for(let i=0;i<4;i++){const x=X(70+i*125,li);h+=PER(x,110,i===3?GD:BL)+T(x,156,L(R(["1st","2nd","3rd","4th"][i],["ראשונה","שניה","שלישית","רביעית"][i],["ערשטע","צווייטע","דריטע","פערטע"][i]),li),{fs:14,c:BL,fw:900});
+  if(i<3){const nx=X(70+(i+1)*125,li);h+=AR(x+(li?-24:24),180,nx+(li?24:-24),180,GD)+T((x+nx)/2,202,L(R("swears to her","נשבעת לה","שווערט איר"),li),{fs:11.5,c:GR,fw:800})}}
+ h+=T(X(70,li),78,"①",{fs:16,c:GD});
+ h+=T(260,240,L(R("The last one – does she also need an oath?","הרביעית – צריכה שבועה?","די לעצטע – דארף זי אויך א שבועה?"),li),{fs:14,c:BL,fw:900});
+ h+=BOX(X(24,li,230),254,230,50,G,.08)+T(X(24,li,230)+115,284,L(R("Tanna Kamma ✓: no oath","תנא קמא ✓: שלא בשבועה","תנא קמא ✓: אן א שבועה"),li),{fs:13.5,c:G,fw:900});
+ h+=BOX(X(266,li,230),254,230,50,RD,.08)+T(X(266,li,230)+115,284,L(R("Ben Nanas: she too swears","בן ננס: אף היא בשבועה","בן ננס: זי שווערט אויך"),li),{fs:13.5,c:RD,fw:900});
+ return SV(h,318)}
+
+// 10:6
+function circleSVG(li){let h=TTL(R("Two wives and a sold field – a circle","שתי נשים ולוקח – חוזרות חלילה","צוויי ווייבער און א פארקויפטער פעלד – א קרייז"),li);
+ const P=[[260,96,R("the buyer","הלוקח","דער קונה"),GD],[X(110,li),236,R("1st wife (waived to the buyer)","הראשונה (כתבה ללוקח)","ערשטע (האט מוחל געווען דעם קונה)"),BL],[X(410,li),236,R("2nd wife","השניה","צווייטע"),RD]];
+ P.forEach(p=>h+=PER(p[0],p[1],p[3])+T(p[0],p[1]+44,L(p[2],li),{fs:fs(L(p[2],li),13,26),c:p[3],fw:900}));
+ const ar=(a,b,n)=>{const A=P[a],B=P[b];h+=AR(B[0]+(A[0]-B[0])*.22,B[1]+(A[1]-B[1])*.22+4,A[0]+(B[0]-A[0])*.22,A[1]+(B[1]-A[1])*.22+4,GR)+T((A[0]+B[0])/2+(b===0?(A[0]<260?-16:16):0),(A[1]+B[1])/2+(b===0?-8:16),n,{fs:16,c:GD,fw:900})};
+ ar(2,0,"①");ar(1,2,"②");ar(0,1,"③");
+ [R("① The 2nd wife takes the field from the buyer","① השניה מוציאה מהלוקח","① די צווייטע נעמט דעם פעלד פונעם קונה"),R("② The 1st wife takes it from the 2nd","② הראשונה מן השניה","② די ערשטע נעמט עס פון דער צווייטער"),R("③ The buyer takes it from the 1st (she waived to him)","③ הלוקח מן הראשונה","③ דער קונה נעמט עס פון דער ערשטער (זי האט אים מוחל געווען)")].forEach((t,i)=>h+=T(260,300+i*22,L(t,li),{fs:13,c:"#37474f",fw:800}));
+ h+=T(260,374,L(R("…round and round – until they make a compromise","וחוזרות חלילה עד שיעשו פשרה","…ארום און ארום – ביז זיי מאכן א פשרה"),li),{fs:14,c:GD,fw:900});
+ return SV(h,388)}
+
+// 13:4
+function jugsSVG(li){let h=TTL(R("He claimed jugs of oil – the other admitted the jugs","טענו כדי שמן – והודה בקנקנים","ער האט געמאנט קריג מיט אויל – יענער האט מודה געווען אויף די קריג"),li);
+ const jug=(x,y,full)=>`<g transform="translate(${x},${y})"><path d="M-16 -30 L16 -30 L16 -22 Q30 -14 30 10 Q30 34 0 34 Q-30 34 -30 10 Q-30 -14 -16 -22Z" fill="#d7a86e" stroke="${BR}" stroke-width="2"/>${full?`<path d="M-27 4 Q0 -2 27 4 Q28 30 0 31 Q-28 30 -27 4Z" fill="#fbc02d" fill-opacity=".85"/>`:""}</g>`;
+ const a=X(14,li,240),b=X(266,li,240);
+ h+=BOX(a,56,240,150,BL,.06)+jug(a+80,126,1)+jug(a+160,126,1)+T(a+120,196,L(R("claimed: jugs full of oil","טוען: כדי שמן","געמאנט: קריג פול מיט אויל"),li),{fs:13,c:BL,fw:900});
+ h+=BOX(b,56,240,150,GD,.06)+jug(b+80,126,0)+jug(b+160,126,0)+T(b+120,196,L(R("admitted: only the empty jugs","מודה: בקנקנים","מודה: נאר די ליידיגע קריג"),li),{fs:13,c:"#7a5a00",fw:900});
+ h+=T(260,232,L(R("Must he swear (admitting part)?","ישבע – מודה במקצת?","מוז ער שווערן (מודה במקצת)?"),li),{fs:14.5,c:BL,fw:900});
+ h+=BOX(X(14,li,240),246,240,56,G,.08)+T(X(14,li,240)+120,270,L(R("Admon ✓ (Rabban Gamliel agrees)","אדמון ✓ (ורבן גמליאל)","אדמון ✓ (רבן גמליאל איז מודה)"),li),{fs:13,c:G,fw:900})+T(X(14,li,240)+120,292,L(R("yes – he swears","ישבע","יא – ער שווערט"),li),{fs:13,c:GR,fw:800});
+ h+=BOX(X(266,li,240),246,240,56,RD,.08)+T(X(266,li,240)+120,270,L(R("Chachamim","חכמים","חכמים"),li),{fs:13,c:RD,fw:900})+T(X(266,li,240)+120,292,L(R("no – not the same kind","אין זו הודאה ממין הטענה","ניין – נישט פון דעם זעלבן מין"),li),{fs:13,c:GR,fw:800});
+ return SV(h,316)}
+
+// 13:7
+function pathSVG(li){let h=TTL(R("The path to his field was lost","אבדה דרך שדהו","דער וועג צו זיין פעלד איז פארלוירן געגאנגען"),li);
+ h+=`<rect x="20" y="60" width="480" height="190" rx="10" fill="#e8f5e9" stroke="${G}" stroke-width="2"/>`;
+ h+=`<rect x="${X(370,li,120)}" y="100" width="120" height="110" rx="8" fill="#fff59d" stroke="${GD}" stroke-width="2.5"/>`+T(X(430,li),162,L(R("his field","שדהו","זיין פעלד"),li),{fs:15,c:"#7a5a00",fw:900});
+ [[140,80],[140,160],[250,80],[250,160]].forEach(p=>h+=`<rect x="${X(p[0]-50,li,100)}" y="${p[1]-6}" width="100" height="52" rx="6" fill="#c8e6c9" stroke="${G}" stroke-width="1.5"/>`);
+
+ h+=`<path d="M${X(30,li)} 155 L${X(370,li)} 155" stroke="${RD}" stroke-width="3" stroke-dasharray="8 6"/>`+T(X(200,li),240,L(R("the shortest way – through other people's fields","בקצרה – דרך שדות אחרים","דער קירצסטער וועג – דורך אנדערע פעלדער"),li),{fs:12.5,c:RD,fw:800});
+ h+=BOX(X(14,li,240),262,240,58,RD,.08)+T(X(14,li,240)+120,286,L(R("Admon","אדמון","אדמון"),li),{fs:13.5,c:RD,fw:900})+T(X(14,li,240)+120,308,L(R("he goes the shortest way","ילך בקצרה","ער גייט דעם קירצסטן וועג"),li),{fs:13,c:GR,fw:800});
+ h+=BOX(X(266,li,240),262,240,58,G,.08)+T(X(266,li,240)+120,286,L(R("Chachamim ✓","חכמים ✓","חכמים ✓"),li),{fs:13.5,c:G,fw:900})+T(X(266,li,240)+120,308,L(R("buy a path – or fly through the air","יקנה דרך או יפרח באויר","קויף א וועג – אדער פלי אין דער לופט"),li),{fs:13,c:GR,fw:800});
+ return SV(h,334)}
+
+const map={"2-7":[R("“I am a kohen”","כהן אני","״איך בין א כהן״"),kohenSVG],"6-3":[R("The dowry","הנדוניא","דער נדן"),dowrySVG],"7-4":[R("Visiting her father","לבית אביה","צו איר טאטן"),fatherHouseSVG],"8-3":[R("Attached or picked","מחוברין ותלושין","צוגעוואקסן אדער אפגעריסן"),produceSVG],"10-5":[R("Four wives","ארבע נשים","פיר ווייבער"),fourWivesSVG],"10-6":[R("Round and round","חוזרות חלילה","ארום און ארום"),circleSVG],"13-4":[R("Jugs of oil","כדי שמן","קריג מיט אויל"),jugsSVG],"13-7":[R("The lost path","אבדה דרך שדהו","דער פארלוירענער וועג"),pathSVG],"1-1":[R("Wedding days","ימי הנישואין","די חתונה טעג"),weekSVG],"1-2":[R("The kesubah amounts","סכום הכתובה","די כתובה סכום"),amtSVG],
  "2-2":[R("The mouth that forbade","הפה שאסר","דאס מויל וואס האט פארבאטן"),pehSVG],"3-8":[R("Sale or kenas","מכר או קנס","מכר אדער קנס"),ageSVG],
  "4-10":[R("Kesubas benin dichrin – family tree","כתובת בנין דכרין – אילן","כתובת בנין דכרין – משפחה בוים"),bdSVG],"5-5":[R("Maidservants and her tasks","השפחות והמלאכות","די דינסטן און די ארבעט"),maidSVG],
  "6-5":[R("The least dowry","נדוניא מינימלית","די קלענסטע נדוניא"),dowSVG],"7-10":[R("Forced to divorce","כופין להוציא","מ׳צווינגט צו געבן א גט"),forceSVG],
