@@ -108,18 +108,18 @@ function kOlive(li){const W=460,H=280;let h="",g="";const X=x=>li?W-x:x;
  const ghost=x=>`<circle cx="${x}" cy="94" r="10" fill="none" stroke="#9e9e9e" stroke-width="2" stroke-dasharray="4 3"/><rect x="${x-11}" y="106" width="22" height="36" rx="7" fill="none" stroke="#9e9e9e" stroke-width="2" stroke-dasharray="4 3"/>`;
  g+=ghost(206)+ghost(254)+`<path d="M190 84 l80 64 M270 84 l-80 64" stroke="${RED}" stroke-width="3.5"/>`;
  // step 3: beam presses down on the olives in a basket; oil runs to a jar
- g+=`<rect x="308" y="34" width="140" height="150" rx="10" fill="#e8f5e9" stroke="${GRN}" stroke-width="2"/>`;
+ g+=`<rect x="308" y="34" width="140" height="150" rx="10" fill="#f4f8fc" stroke="#90a4ae" stroke-width="2"/>`;
  g+=`<rect x="318" y="86" width="10" height="70" fill="#5d4037"/>`;
  g+=`<path d="M340 150 h50 l-4 -26 h-42z" fill="#a1887f"/>`;for(let c=0;c<5;c++)g+=`<circle cx="${350+c*8}" cy="120" r="4" fill="${c%2?"#558b2f":"#263238"}"/>`;
  g+=`<line x1="322" y1="96" x2="440" y2="112" stroke="#5d4037" stroke-width="8" stroke-linecap="round"/><rect x="424" y="114" width="18" height="16" fill="#9e9e9e"/><rect x="426" y="130" width="14" height="14" fill="#9e9e9e"/>`;
  g+=`<path d="M392 150 q10 4 10 14" stroke="#c0a000" stroke-width="3" fill="none"/><path d="M394 164 h18 l-3 16 h-12z" fill="#d7ccc8" stroke="#8d6e63"/><ellipse cx="403" cy="164" rx="9" ry="3" fill="#f9a825"/>`;
  h+=MIR(li,W,g);
- h+=T(X(82),56,"1",{fs:16,c:NAVY,fw:900})+T(X(230),56,"2",{fs:16,c:RED,fw:900})+T(X(378),56,"3",{fs:16,c:GRN,fw:900});
+ h+=T(X(82),56,"1",{fs:16,c:NAVY,fw:900})+T(X(230),56,"2",{fs:16,c:RED,fw:900})+T(X(378),56,"3",{fs:16,c:NAVY,fw:900});
  h+=T(X(82),204,L(R("he turned his olives","הפך את זיתיו","ער האט זיי איבערגעקערט"),li),{fs:10,c:INK,fw:800});
  h+=T(X(230),204,L(R("workers didn't come (or mourning)","פועלים הטעוהו (או אבל)","די ארבעטער זענען נישט געקומען"),li),{fs:9,c:INK,fw:800});
- h+=T(X(378),204,L(R("R' Yehuda: only the first beam","ר׳ יהודה: קורה ראשונה","ר׳ יהודה: נאר דער ערשטער באלקן"),li),{fs:9.5,c:GRN,fw:800});
+ h+=T(X(378),204,L(R("R' Yehuda: only the first beam","ר׳ יהודה: קורה ראשונה","ר׳ יהודה: נאר דער ערשטער באלקן"),li),{fs:9.5,c:NAVY,fw:800});
  h+=T(W/2,232,L(R("…and leaves the rest until after the Moed – so the olives don't spoil","ומניח לאחר המועד – שלא יפסדו הזיתים","…און לאזט דאס איבריגע ביז נאכ׳ן מועד – זיי זאלן נישט פארדארבן ווערן"),li),{fs:10.5,c:"#555",fw:700});
- h+=T(W/2,256,L(R("✓ R' Yose (halacha): he presses it all and seals the barrels as usual","✓ רבי יוסי (הלכה): זף וגומר וגף כדרכו","✓ ר׳ יוסי (הלכה): ער מעג אויספרעסן אלעס און פארמאכן די פעסער ווי געווענליך"),li),{fs:10,c:"#555",fw:700});
+ h+=T(W/2,256,L(R("✓ R' Yose (halacha): he presses it all and seals the barrels as usual","✓ רבי יוסי (הלכה): זף וגומר וגף כדרכו","✓ ר׳ יוסי (הלכה): ער מעג אויספרעסן אלעס און פארמאכן די פעסער ווי געווענליך"),li),{fs:10,c:GRN,fw:800});
  return SV(W,H,h)}
 
 // 1:4 – trapping moles and mice on Chol Hamoed
@@ -194,7 +194,144 @@ function kDocs(li){const W=460,H=290;let h="";const X=x=>li?W-x:x;
  h+=T(W/2,252,L(R("and also: disiki, appraisal and support documents, chalitzah, mi'un, beis din's rulings","וכן: דייתיקי, אגרות שום ומזון, חליצה ומיאון, גזרות בית דין","און אויך: דייתיקי, שטרות פון שאצונג און שפייז, חליצה, מיאון, פסקים פון בית דין"),li),{fs:9.5,c:INK,fw:700});
  h+=T(W/2,276,L(R("Other writing on Chol Hamoed – no","שאר כתיבה במועד – אסור","אנדערע שרייבן חול המועד – נישט"),li),{fs:10,c:RED,fw:800});
  return SV(W,H,h)}
+
+// 1:8 – sewing on Chol Hamoed: expert vs non-expert
+function kSew(li){const W=460,H=260;let h="",g="";const X=x=>li?W-x:x;
+ h+=T(W/2,20,L(R("Sewing on Chol Hamoed","תופרין במועד","נייען חול המועד"),li),{fs:12.5,c:NAVY,fw:800});
+ g+=`<rect x="12" y="34" width="210" height="140" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2"/><rect x="238" y="34" width="210" height="140" rx="12" fill="#fff8e1" stroke="${GOLD}" stroke-width="2"/>`;
+ g+=`<rect x="32" y="84" width="170" height="40" fill="#bbdefb" stroke="#64b5f6"/><rect x="258" y="84" width="170" height="40" fill="#bbdefb" stroke="#64b5f6"/>`;
+ // ordinary (uneven) stitches of a non-expert
+ let s="M40 104";for(let q=0;q<10;q++)s+=` l8 ${q%3==0?-8:6} l8 ${q%3==0?8:-6}`;g+=`<path d="${s}" fill="none" stroke="#c62828" stroke-width="2.4"/>`;
+ // dog's teeth zigzag of an expert
+ let z="M266 96";for(let q=0;q<10;q++)z+=` l8 16 l8 -16`;g+=`<path d="${z}" fill="none" stroke="#c62828" stroke-width="2.4"/>`;
+ h+=MIR(li,W,g);
+ h+=T(X(117),58,L(R("one who isn't an expert","ההדיוט","איינער וואס איז נישט קיין מומחה"),li),{fs:10.5,c:NAVY,fw:800});
+ h+=T(X(343),58,L(R("an expert","האומן","א מומחה"),li),{fs:10.5,c:"#8a6d00",fw:800});
+ h+=T(X(117),152,L(R("✓ sews his usual way","✓ תופר כדרכו","✓ נייט ווי געווענליך"),li),{fs:10.5,c:GRN,fw:800});
+ h+=T(X(343),152,L(R("✓ only uneven stitches","✓ מכליב","✓ נאר אומגלייכע שטעך"),li),{fs:10.5,c:"#8a6d00",fw:800})+T(X(343),168,L(R("(like a dog's teeth)","(כשיני הכלב)","(ווי הינט׳ס ציין)"),li),{fs:9,c:"#555",fw:700});
+ h+=T(W/2,202,L(R("Beds: one may weave in new ropes ✓","מסרגין את המטות ✓","בעטן: מ׳מעג פלעכטן שטריק ✓"),li),{fs:10.5,c:INK,fw:800});
+ h+=T(W/2,226,L(R("R' Yose: only tighten old ones – the halacha is not like R' Yose","רבי יוסי: מותחין – ואין הלכה כרבי יוסי","רבי יוסי: נאר צוציען די אלטע – די הלכה איז נישט ווי ער"),li),{fs:9.5,c:"#555",fw:700});
+ return SV(W,H,h)}
+
+// 2:2 – wine left in the pit when trouble came
+function kWinePit(li){const W=460,H=270;let h="",g="";const X=x=>li?W-x:x;
+ h+=T(W/2,20,L(R("His wine was in the pit when trouble came (Chol Hamoed)","מי שהיה יינו בתוך הבור","זיין וויין איז געווען אין בור ווען א צרה איז געקומען"),li),{fs:11,c:NAVY,fw:800});
+ g+=`<rect x="12" y="34" width="210" height="160" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2"/><rect x="238" y="34" width="210" height="160" rx="12" fill="#f4f8fc" stroke="#90a4ae" stroke-width="2"/>`;
+ const pit=(x)=>`<path d="M${x-50} 130 L${x-40} 170 L${x+40} 170 L${x+50} 130 Z" fill="#8d6e63" stroke="#5d4037" stroke-width="2"/><path d="M${x-44} 140 L${x-37} 166 L${x+37} 166 L${x+44} 140 Z" fill="#7b1f3a"/>`;
+ const barrel=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="16" ry="6" fill="#a1887f"/><rect x="${x-16}" y="${y}" width="32" height="38" fill="#bcaaa4" stroke="#6d4c41" stroke-width="1.6"/><ellipse cx="${x}" cy="${y}" rx="16" ry="6" fill="#6d4c41"/>`;
+ g+=pit(70)+barrel(160,88)+barrel(196,96)+`<path d="M98 126 Q130 80 146 92" fill="none" stroke="#7b1f3a" stroke-width="3"/>`;
+ g+=pit(343)+[0,1,2,3,4].map(q=>`<rect x="${291+q*21}" y="122" width="19" height="8" fill="#d7a86e" stroke="#8d6e63"/>`).join("");
+ h+=MIR(li,W,g);
+ h+=T(X(117),58,L(R("R' Yose ✓","רבי יוסי ✓","רבי יוסי ✓"),li),{fs:11,c:GRN,fw:800})+T(X(117),76,L(R("pour into barrels, finish and seal","זולף וגומר וגף כדרכו","אריינגיסן, ענדיגן און פארמאכן"),li),{fs:9.5,c:INK,fw:800});
+ h+=T(X(343),58,L(R("R' Yehuda","רבי יהודה","רבי יהודה"),li),{fs:11,c:NAVY,fw:800})+T(X(343),76,L(R("only cover the pit with boards","עושה לו לוחים","נאר צודעקן מיט ברעטער"),li),{fs:9.5,c:INK,fw:800});
+ h+=T(W/2,214,L(R("Why at all? – so the wine won't spoil (a loss)","כדי שלא יחמיץ","פארוואס? – דער וויין זאל נישט ווערן זויער"),li),{fs:10.5,c:INK,fw:800});
+ h+=T(W/2,240,L(R("Mourning, an accident, or the workers let him down","אבל, אונס, או שהטעוהו פועלים","אבלות, אן אונס, אדער די ארבעטער האבן אים אפגענארט"),li),{fs:9.5,c:"#555",fw:700});
+ return SV(W,H,h)}
+
+// 3:2 – who may wash clothes on Chol Hamoed
+function kWash(li){const W=460,H=300;let h="",g="";const X=x=>li?W-x:x;
+ h+=T(W/2,20,L(R("Who may wash clothes on Chol Hamoed?","ואלו מכבסין במועד","ווער מעג וואשן קליידער חול המועד?"),li),{fs:12,c:NAVY,fw:800});
+ g+=`<line x1="30" y1="44" x2="430" y2="44" stroke="#8d6e63" stroke-width="2"/>`;
+ const shirt=(x,c)=>`<path d="M${x-14} 46 l-10 8 l6 8 l6 -4 v22 h24 v-22 l6 4 l6 -8 l-10 -8 q-10 6 -20 0z" fill="${c}" stroke="#607d8b" stroke-width="1.2"/>`;
+ [70,150,230,310,390].forEach((x,i)=>g+=shirt(x,["#e3f2fd","#fff","#e8f5e9","#fff3e0","#fce4ec"][i]));
+ h+=MIR(li,W,g);
+ const C=[[R("came from overseas / captivity / prison","בא ממדינת הים, מבית השביה, מבית האסורים","געקומען פון איבער׳ן ים / פון געפאנגענשאפט / תפיסה"),"✓"],
+  [R("a menudeh or a vow – released on the Moed","מנודה שהתירוהו / נשאל לחכם והותר","א מנודה אדער א נדר – מתיר געווען אויפ׳ן מועד"),"✓"],
+  [R("hand towels, barbers' cloths, bath towels","מטפחות הידים, הספרים והספג","הענט־טיכער, שערער׳ס טיכער, באד־טיכער"),"✓"],
+  [R("those going up from tumah to taharah","העולים מטומאה לטהרה","די וואס ווערן טהור"),"✓"],
+  [R("linen clothes / one who has only one shirt","בגדי פשתן / מי שאין לו אלא חלוק אחד","ליינענע קליידער / ווער ס׳האט נאר איין העמד"),"✓"],
+  [R("everyone else","ושאר כל אדם","אלע אנדערע"),"✗"]];
+ C.forEach((c,i)=>{const y=92+i*34;const ok=c[1]=="✓";h+=`<rect x="20" y="${y}" width="420" height="28" rx="7" fill="${ok?"#e8f5e9":"#fdecea"}" stroke="${ok?GRN:RED}" stroke-width="1.2"/>`+T(X(215),y+19,L(c[0],li),{fs:9.8,c:INK,fw:800})+T(X(420),y+20,c[1],{fs:15,c:ok?GRN:RED,fw:900});});
+ return SV(W,H,h)}
+
+// 3:4 – writing on Chol Hamoed: sefarim and loan documents
+function kWrite(li){const W=460,H=270;let h="";const X=x=>li?W-x:x;
+ h+=T(W/2,20,L(R("Writing on Chol Hamoed","אין כותבין במועד","שרייבן חול המועד"),li),{fs:12.5,c:NAVY,fw:800});
+ const torah=(x,y)=>`<rect x="${x-20}" y="${y}" width="40" height="44" fill="#fff8e1" stroke="#8d6e63" stroke-width="1.6"/><rect x="${x-28}" y="${y-6}" width="9" height="56" rx="4" fill="#6d4c41"/><rect x="${x+19}" y="${y-6}" width="9" height="56" rx="4" fill="#6d4c41"/>`;
+ const tef=(x,y)=>`<rect x="${x-16}" y="${y+6}" width="32" height="32" rx="2" fill="#212121"/><rect x="${x-22}" y="${y+36}" width="44" height="7" fill="#212121"/>`;
+ const mez=(x,y)=>`<rect x="${x-7}" y="${y}" width="14" height="48" rx="4" fill="#bcaaa4" stroke="#6d4c41" stroke-width="1.5"/><text x="${x}" y="${y+18}" text-anchor="middle" font-size="11" font-weight="800" fill="#4e342e" font-family="Frank Ruhl Libre,serif">ש</text>`;
+ h+=`<rect x="20" y="34" width="420" height="120" rx="12" fill="#fdecea" stroke="${RED}" stroke-width="1.8"/>`;
+ [[X(100),torah,R("Sefer Torah","ספר תורה","ספר תורה")],[X(230),tef,R("tefillin","תפילין","תפילין")],[X(360),mez,R("mezuzah","מזוזה","מזוזה")]].forEach(([x,f,n])=>{h+=f(x,50)+T(x,120,L(n,li),{fs:10.5,c:INK,fw:800});});
+ h+=T(W/2,144,L(R("✗ not written – not even one letter fixed","✗ אין כותבין, ואין מגיהין אפילו אות אחת","✗ מ׳שרייבט נישט – אפילו נישט פארריכטן איין אות"),li),{fs:10,c:RED,fw:800});
+ h+=`<rect x="20" y="164" width="420" height="94" rx="12" fill="#f4f8fc" stroke="${NAVY}" stroke-width="1.4"/>`;
+ h+=T(W/2,186,L(R("A loan document – normally not (write it after the Moed)","שטרי חוב – אין כותבין","א שטר חוב – געווענליך נישט (נאך׳ן מועד)"),li),{fs:10.5,c:INK,fw:800});
+ h+=T(W/2,210,L(R("✓ if the lender won't trust him without one","✓ אם אינו מאמינו","✓ אויב דער מלוה גלייבט אים נישט"),li),{fs:10.5,c:GRN,fw:800});
+ h+=T(W/2,232,L(R("✓ or the scribe has nothing to eat","✓ או שאין לו מה יאכל","✓ אדער דער סופר האט נישט וואס צו עסן"),li),{fs:10.5,c:GRN,fw:800});
+ h+=T(W/2,250,L(R("(R' Yehuda: tefillin and mezuzos for himself – allowed)","(רבי יהודה: כותב אדם תפילין ומזוזות לעצמו)","(רבי יהודה: תפילין און מזוזות פאר זיך אליין – מעג מען)"),li),{fs:9,c:"#555",fw:700});
+ return SV(W,H,h)}
+
+// 2:3 – bringing in produce and lifting flax
+function kFlax(li){const W=460,H=260;let h="",g="";const X=x=>li?W-x:x;
+ h+=T(W/2,20,L(R("Work allowed on Chol Hamoed – to prevent a loss","מפני הפסד – מותר במועד","ארבעט וואס מ׳מעג חול המועד – כדי נישט צו פארלירן"),li),{fs:11,c:NAVY,fw:800});
+ g+=`<rect x="12" y="34" width="210" height="130" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2"/><rect x="238" y="34" width="210" height="130" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2"/>`;
+ // sacks brought into a house
+ g+=`<rect x="140" y="70" width="60" height="50" fill="#fff3e0" stroke="#8d6e63" stroke-width="1.6"/><path d="M134 70 L170 46 L206 70Z" fill="#a1887f"/><rect x="162" y="94" width="16" height="26" fill="#6d4c41"/>`;
+ g+=`<path d="M40 120 q-4 -26 14 -30 q18 4 14 30z" fill="#d7ccc8" stroke="#8d6e63" stroke-width="1.4"/><path d="M78 120 q-4 -22 12 -26 q16 4 12 26z" fill="#d7ccc8" stroke="#8d6e63" stroke-width="1.4"/><path d="M110 108 L132 108" stroke="${GRN}" stroke-width="3"/><path d="M130 102 L138 108 L130 114Z" fill="${GRN}"/>`;
+ // flax lifted out of water
+ g+=`<rect x="262" y="104" width="160" height="34" rx="4" fill="#4fc3f7" opacity=".8"/>`;
+ for(let q=0;q<6;q++)g+=`<line x1="${300+q*12}" y1="66" x2="${304+q*12}" y2="100" stroke="#c0a060" stroke-width="3"/>`;
+ g+=`<path d="M346 96 L346 62" stroke="${GRN}" stroke-width="3"/><path d="M340 64 L346 54 L352 64Z" fill="${GRN}"/>`;
+ h+=MIR(li,W,g);
+ h+=T(X(117),152,L(R("✓ bring produce in – because of thieves","✓ מכניס פירותיו מפני הגנבים","✓ אריינברענגען די פירות – צוליב גנבים"),li),{fs:9.5,c:GRN,fw:800});
+ h+=T(X(343),152,L(R("✓ lift flax out of the soak – so it won't spoil","✓ שולה פשתנו מן המשרה","✓ ארויסנעמען דעם פלאקס פון וואסער"),li),{fs:9.5,c:GRN,fw:800});
+ h+=`<rect x="20" y="180" width="420" height="68" rx="12" fill="#fdecea" stroke="${RED}" stroke-width="1.6"/>`;
+ h+=T(W/2,202,L(R("✗ But if he planned his work for the Moed on purpose","✗ ובלבד שלא יכוין מלאכתו במועד","✗ אבער אויב ער האט עס אפגעלייגט אויפ׳ן מועד בכוונה"),li),{fs:10,c:RED,fw:800});
+ h+=T(W/2,226,L(R("– it must be lost (beis din lets it go to waste)","– יאבדו","– לאזט מען עס פארלוירן גיין"),li),{fs:10,c:INK,fw:700});
+ return SV(W,H,h)}
+
+// 2:5 – covering drying figs; selling privately
+function kFigs(li){const W=460,H=260;let h="",g="";const X=x=>li?W-x:x;
+ h+=T(W/2,20,L(R("Drying figs in the field – rain is coming","מחפין את הקציעות בקש","פייגן טריקענען זיך אין פעלד – ס׳קומט רעגן"),li),{fs:11.5,c:NAVY,fw:800});
+ g+=`<rect x="12" y="34" width="210" height="130" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2"/><rect x="238" y="34" width="210" height="130" rx="12" fill="#f4f8fc" stroke="#90a4ae" stroke-width="2"/>`;
+ const fig=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="8" ry="7" fill="#6a1b9a" opacity=".85"/>`;
+ for(let q=0;q<6;q++)g+=fig(50+q*24,124);
+ g+=`<path d="M38 118 q80 -22 160 0" fill="none" stroke="#e0c060" stroke-width="9" stroke-linecap="round"/>`;
+ for(let q=0;q<4;q++)g+=`<line x1="${60+q*36}" y1="52" x2="${56+q*36}" y2="66" stroke="#1e88e5" stroke-width="2.4" stroke-linecap="round"/>`;
+ for(let r=0;r<3;r++)for(let q=0;q<5-r;q++)g+=fig(296+q*18+r*9,128-r*12);
+ h+=MIR(li,W,g);
+ h+=T(X(117),152,L(R("Tanna Kamma: cover thinly with straw","תנא קמא: מחפין בקש","תנא קמא: צודעקן מיט שטרוי"),li),{fs:10,c:NAVY,fw:800});
+ h+=T(X(343),58,L(R("R' Yehuda","רבי יהודה","רבי יהודה"),li),{fs:10.5,c:NAVY,fw:800})+T(X(343),152,L(R("may even pile them up thick","אף מעבין","מ׳מעג זיי אפילו אנהויפן"),li),{fs:10,c:INK,fw:800});
+ h+=`<rect x="20" y="178" width="420" height="70" rx="12" fill="#fff8e1" stroke="${GOLD}" stroke-width="1.4"/>`;
+ h+=T(W/2,200,L(R("Sellers of produce, clothes and utensils – sell quietly, for the Moed's needs","מוכרי פירות כסות וכלים – מוכרין בצנעא לצורך המועד","פארקויפער פון פירות, קליידער און כלים – שטילערהייט, פאר׳ן מועד"),li),{fs:9.5,c:INK,fw:800});
+ h+=T(W/2,226,L(R("hunters, grain-pounders and bean-grinders – quietly, for the Moed","הציידין והדשושות והגרוסות – בצנעא לצורך המועד","יעגער, די וואס שטויסן ווייץ און מאלן בעבלעך – שטילערהייט"),li),{fs:9.5,c:"#555",fw:700});
+ return SV(W,H,h)}
+
+// 1:7 – no weddings on Chol Hamoed
+function kChuppah(li){const W=460,H=270;let h="",g="";const X=x=>li?W-x:x;
+ h+=T(W/2,20,L(R("Don't mix one simcha with another","אין מערבין שמחה בשמחה","מ׳מישט נישט איין שמחה מיט א צווייטע"),li),{fs:12,c:NAVY,fw:800});
+ const ch=(x,col)=>`<line x1="${x-46}" y1="64" x2="${x-46}" y2="140" stroke="#8d6e63" stroke-width="4"/><line x1="${x+46}" y1="64" x2="${x+46}" y2="140" stroke="#8d6e63" stroke-width="4"/><path d="M${x-54} 64 q54 -26 108 0 z" fill="${col}" stroke="#5d4037" stroke-width="1.5"/><path d="M${x-50} 66 h100" stroke="${GOLD}" stroke-width="3"/>`;
+ g+=`<rect x="12" y="32" width="210" height="160" rx="12" fill="#fdecea" stroke="${RED}" stroke-width="2"/><rect x="238" y="32" width="210" height="160" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2"/>`;
+ g+=ch(117,"#e3f2fd")+`<path d="M80 72 l74 64 M154 72 l-74 64" stroke="${RED}" stroke-width="4"/>`;
+ g+=ch(343,"#e3f2fd");
+ h+=MIR(li,W,g);
+ h+=T(X(117),162,L(R("✗ a chasuna on Chol Hamoed","✗ אין נושאין נשים במועד","✗ א חתונה אין חול המועד"),li),{fs:10.5,c:RED,fw:800});
+ h+=T(X(117),180,L(R("not even an almanah or yibum","לא בתולות ולא אלמנות ולא מייבמין","אפילו נישט אן אלמנה אדער יבום"),li),{fs:9,c:INK,fw:700});
+ h+=T(X(343),162,L(R("✓ after Yom Tov","✓ לאחר המועד","✓ נאך יום טוב"),li),{fs:10.5,c:GRN,fw:800});
+ h+=T(X(343),180,L(R("the Yom Tov simcha stays whole","שמחת הרגל בפני עצמה","די שמחה פון יום טוב בלייבט גאנץ"),li),{fs:9,c:INK,fw:700});
+ h+=`<rect x="20" y="204" width="420" height="54" rx="12" fill="#fff8e1" stroke="${GOLD}" stroke-width="1.4"/>`;
+ h+=T(W/2,226,L(R("✓ he may remarry his own divorced wife – a smaller simcha","✓ אבל מחזיר הוא את גרושתו","✓ ער מעג צוריקנעמען זיין געגט׳ע ווייב – א קלענערע שמחה"),li),{fs:9.5,c:GRN,fw:800});
+ h+=T(W/2,246,L(R("“You shall rejoice in your Chag” – not in your wife","ושמחת בחגך – ולא באשתך","ושמחת בחגך – נישט מיט דיין ווייב"),li),{fs:9,c:"#555",fw:700});
+ return SV(W,H,h)}
+
+// 1:6 – graves and coffins on Chol Hamoed
+function kGrave(li){const W=460,H=250;let h="",g="";const X=x=>li?W-x:x;
+ h+=T(W/2,20,L(R("Burial needs on Chol Hamoed","צרכי קבורה במועד","קבורה זאכן אין חול המועד"),li),{fs:12,c:NAVY,fw:800});
+ g+=`<rect x="12" y="32" width="140" height="140" rx="12" fill="#fdecea" stroke="${RED}" stroke-width="2"/><rect x="160" y="32" width="140" height="140" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2"/><rect x="308" y="32" width="140" height="140" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2"/>`;
+ // new grave being dug, with spade, crossed
+ g+=`<path d="M30 120 h104" stroke="#8d6e63" stroke-width="4"/><rect x="52" y="120" width="60" height="22" fill="#5d4037"/><line x1="120" y1="70" x2="108" y2="118" stroke="#6d4c41" stroke-width="4"/><path d="M102 112 l14 4 l-4 12 l-14 -4z" fill="#9e9e9e"/><path d="M40 60 l84 70 M124 60 l-84 70" stroke="${RED}" stroke-width="3.5"/>`;
+ // existing niche lengthened (arrows)
+ g+=`<rect x="180" y="74" width="100" height="40" rx="4" fill="#d7ccc8" stroke="#6d4c41" stroke-width="2"/><rect x="196" y="84" width="58" height="20" fill="#5d4037"/><path d="M256 94 h20 m-6 -6 l6 6 l-6 6" stroke="${GRN}" stroke-width="3" fill="none"/>`;
+ // plain wooden coffin
+ g+=`<rect x="328" y="88" width="100" height="34" rx="2" fill="#a1887f" stroke="#5d4037" stroke-width="2"/><rect x="324" y="78" width="108" height="12" rx="2" fill="#8d6e63" stroke="#5d4037" stroke-width="2"/><line x1="340" y1="100" x2="416" y2="100" stroke="#6d4c41" stroke-width="1"/><line x1="340" y1="110" x2="416" y2="110" stroke="#6d4c41" stroke-width="1"/>`;
+ h+=MIR(li,W,g);
+ h+=T(X(82),154,L(R("✗ dig a new grave","✗ אין חופרין קברות","✗ גראבן א נייעם קבר"),li),{fs:9.5,c:RED,fw:800});
+ h+=T(X(230),154,L(R("✓ adjust an existing one","✓ מחנכין את הכוכין","✓ צופאסן אן אלטן"),li),{fs:9.5,c:GRN,fw:800});
+ h+=T(X(378),154,L(R("✓ a coffin – when needed now","✓ ארון והמת בחצר","✓ אן ארון – ווען מ׳דארף יעצט"),li),{fs:9.5,c:GRN,fw:800});
+ h+=`<rect x="20" y="186" width="420" height="52" rx="12" fill="#fff8e1" stroke="${GOLD}" stroke-width="1.4"/>`;
+ h+=T(W/2,206,L(R("A new grave is for someone who will die later – that can wait","קברות – למת שימות אחר המועד","א נייער קבר איז פאר שפעטער – דאס קען ווארטן"),li),{fs:9.5,c:INK,fw:800});
+ h+=T(W/2,226,L(R("A coffin while the niftar is in the courtyard – it's clear what it's for","ארון והמת בחצר – ניכר לכל","אן ארון ווען דער נפטר איז אין הויף – מ׳זעט פאר וואס"),li),{fs:9,c:"#555",fw:700});
+ return SV(W,H,h)}
 const ADDMORE=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig&&s.fig.k===a[2]))x[Lg].s.push({fig:{t:a[0],svg:a[1],k:a[2]}})})});
-ADDMORE({"1-1":[R("Watering a field","השקאת בית השלחין","באוואסערן א פעלד"),kWater,"mk11"],"3-5":[R("Yom Tov and mourning","רגל ואבילות","יום טוב און אבילות"),kMourn,"mk35"],"3-1":[R("Who may cut hair","מי מגלח במועד","ווער טאר זיך שערן"),kHair,"mk31"],"1-2":[R("Public needs","צרכי רבים","צרכי רבים"),kPublic,"mk12"],"2-1":[R("Olives in the press","זיתים בבית הבד","איילבירטן אין דער פרעס"),kOlive,"mk21"],"3-3":[R("What may be written","ואלו כותבין במועד","וואס מ׳מעג שרייבן"),kDocs,"mk33"],"2-4":[R("Moving and buying","מפנין ולוקחין","אריבערטראגן און קויפן"),kMove,"mk24"],"1-3":[R("Tree to tree","מן האילן לאילן","פון בוים צו בוים"),kTrees,"mk13"],"1-4":[R("Trapping mice","צידת עכברים","כאפן מייז"),kMole,"mk14"]},"moedkatan");
+ADDMORE({"1-1":[R("Watering a field","השקאת בית השלחין","באוואסערן א פעלד"),kWater,"mk11"],"3-5":[R("Yom Tov and mourning","רגל ואבילות","יום טוב און אבילות"),kMourn,"mk35"],"3-1":[R("Who may cut hair","מי מגלח במועד","ווער טאר זיך שערן"),kHair,"mk31"],"1-2":[R("Public needs","צרכי רבים","צרכי רבים"),kPublic,"mk12"],"2-1":[R("Olives in the press","זיתים בבית הבד","איילבירטן אין דער פרעס"),kOlive,"mk21"],"1-6":[R("Graves and coffins","קברות וארון","קברים און ארונות"),kGrave,"mk16"],"1-7":[R("No weddings on the Moed","אין נושאין נשים במועד","קיין חתונות אין חול המועד"),kChuppah,"mk17"],"2-5":[R("Drying figs","קציעות","טריקענע פייגן"),kFigs,"mk25"],"2-3":[R("Preventing a loss","מפני הפסד","כדי נישט צו פארלירן"),kFlax,"mk23"],"3-4":[R("Writing sefarim","אין כותבין ספרים","שרייבן ספרים"),kWrite,"mk34"],"3-2":[R("Washing clothes","מכבסין במועד","וואשן קליידער"),kWash,"mk32"],"2-2":[R("Wine in the pit","יינו בתוך הבור","וויין אין בור"),kWinePit,"mk22"],"1-8":[R("Sewing","תופרין","נייען"),kSew,"mk18"],"3-3":[R("What may be written","ואלו כותבין במועד","וואס מ׳מעג שרייבן"),kDocs,"mk33"],"2-4":[R("Moving and buying","מפנין ולוקחין","אריבערטראגן און קויפן"),kMove,"mk24"],"1-3":[R("Tree to tree","מן האילן לאילן","פון בוים צו בוים"),kTrees,"mk13"],"1-4":[R("Trapping mice","צידת עכברים","כאפן מייז"),kMole,"mk14"]},"moedkatan");
 
 })();

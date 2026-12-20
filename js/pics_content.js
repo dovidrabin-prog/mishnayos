@@ -77,11 +77,11 @@ add("sukkah",1,6,2,["Boards for sechach","סיכוך בנסרים","ברעטער
         ["sk_oneboard",["One board 4 tefachim wide – kosher, but don't sleep under it","נסר רחב 4 טפחים – כשרה, ובלבד שלא יישן תחתיו","איין ברעט 4 טפחים ברייט – כשר, נאר מ׳זאל נישט שלאפן דערונטער"],"k"]]}]);
 
 add("sukkah",1,7,3,["A ceiling of boards with no plaster","תקרה שאין עליה מעזיבה","א סטעליע פון ברעטער אן טינק"],[
- ["A ceiling of nailed boards is like a house roof. How do you fix it?","תקרה של נסרים מסומרים היא כמו גג של בית. איך מתקנים?","א סטעליע פון צוגענאגלטע ברעטער איז ווי א דאך פון א הויז. ווי פאררעכט מען עס?"],
+ ["A ceiling of nailed boards is like a house roof. How do you fix it?","תקרה של נסרים מסומרים היא כמו גג של בית. איך מתקנים?","א סטעליע פון צוגענאגלטע ברעטער איז ווי א דאך פון א הויז. ווי פארריכט מען עס?"],
  {pics:[["sk_ceiling",["Closed ceiling of boards","תקרה סגורה של נסרים","א פארמאכטע סטעליע פון ברעטער"],"p"],
         ["sk_loosened",["Loosen them (shake them loose)","מפקפק – מזיז אותם","מפקפק – אויפלאזן זיי"],"m"],
         ["sk_removed",["Take out every other board","נוטל אחת מבינתיים","ארויסנעמען יעדן צווייטן ברעט"],"m"]]},
- ["How is such a ceiling fixed?","כיצד מתקנים תקרה כזו?","ווי פאררעכט מען אזא סטעליע?"],
+ ["How is such a ceiling fixed?","כיצד מתקנים תקרה כזו?","ווי פארריכט מען אזא סטעליע?"],
  {b:[["Rabbi Yehuda says Beis Shammai: loosen AND remove; Beis Hillel: loosen OR remove ✓","רבי יהודה אומר: בית שמאי – מפקפק ונוטל; בית הלל – מפקפק או נוטל ✓","רבי יהודה זאגט: בית שמאי – אויפלאזן און ארויסנעמען; בית הלל – אויפלאזן אדער ארויסנעמען ✓"],["Rabbi Meir: only removing helps, not loosening","רבי מאיר: נוטל אחת מבינתיים ואינו מפקפק","רבי מאיר: נאר ארויסנעמען, נישט אויפלאזן"]]}]);
 
 add("sukkah",1,8,2,["Metal spits, bed boards, and a haystack","שפודים, ארוכות המטה, וגדיש","שפּיזן, בעט־ברעטער, און א הויפן היי"],[
