@@ -1250,3 +1250,74 @@ function mixSVG(li){let h=TTL(R("A Pesach mixed up with other korbanos","הפס�
  return SV(h,250)}
 REPL({"9-4":[R("Pesach in tumah","פסח בטומאה","פסח בטומאה"),tumSVG],"9-5":[R("Egypt and generations","מצרים ודורות","מצרים און דורות"),egySVG],"9-6":[R("A lost Pesach","פסח שנמצא","א פארלוירענער פסח"),lostSVG],"9-7":[R("Not fit for a Pesach","אינו ראוי לפסח","טויג נישט פאר א פסח"),femSVG],"9-8":[R("Mixed up","נתערב","פארמישט"),mixSVG]},"pesachim");
 })();
+
+// Dec 21 (o) – drawn replacements
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800});
+const LAMB=(x,y,c)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="0" rx="16" ry="11" fill="${c||"#fafafa"}" stroke="#90a4ae" stroke-width="2"/><circle cx="16" cy="-6" r="6" fill="${c||"#eceff1"}" stroke="#90a4ae"/><path d="M-9 10 v7 M7 10 v7" stroke="#90a4ae" stroke-width="3"/></g>`;
+const PER=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="7" fill="#ffe0b2" stroke="#8d6e63"/><rect x="${x-8}" y="${y+8}" width="16" height="20" rx="5" fill="${c||"#fff"}" stroke="#90a4ae"/>`;
+// 9:9
+function lostgSVG(li){let h=TTL(R("A group lost its Pesach and sent one to find it","חבורה שאבד פסחה","א חבורה האט פארלוירן איר פסח און געשיקט איינעם זוכן"),li);
+ const rows=[[R("They told him: “go find it and slaughter for us”","אמרה לאחד צא ובקש ושחוט עלינו","זיי האבן אים געזאגט: ״גיי זוך און שחט פאר אונז״"),R("his first → all eat his · theirs first → each eats his own","שלו ראשון – כולם משלו · שלהן ראשון – כל אחד משלו","זיינער ערשט → אלע עסן זיינס · זייערער ערשט → יעדער זיינס")],[R("He told them: “if I'm late, slaughter for me”","אמר להן אם איחרתי צאו ושחטו עלי","ער האט געזאגט: ״אויב איך פארשפעט, שחט פאר מיר״"),R("theirs first → all eat theirs · his first → each eats his own","שלהן ראשון – כולם משלהן · שלו ראשון – כל אחד משלו","זייערער ערשט → אלע עסן זייערס · זיינער ערשט → יעדער זיינס")],[R("Both appointed each other","אמר להן ואמרו לו","ביידע האבן געזאגט"),R("all eat from whichever was slaughtered first","אוכלין כולם מן הראשון","אלע עסן פונעם ערשט-געשחט׳ן")]];
+ rows.forEach((r,i)=>{const y=52+i*58;h+=BOX(18,y,484,52,i==2?G:BL,.05,8)+TXT(260,y+21,r[0],li,"#37474f",64)+TXT(260,y+41,r[1],li,i==2?G:BL,66,11)});
+ h+=BOX(18,226,484,52,RD,.05,8)+TXT(260,246,R("Unknown which was first → the unappointed one's is burned,","אינו ידוע איזה נשחט ראשון – זה שלא נתמנה שלו נשרף","נישט באוואוסט וועלכער ערשט → איינער ווערט פארברענט,"),li,RD,66,11)+TXT(260,266,R("exempt from Pesach Sheni · neither appointed the other → not responsible","ופטורין מפסח שני · לא אמר ולא אמרו – אינן אחראין זה לזה","פטור פון פסח שני · קיינער נישט → נישט פאראנטווארטליך"),li,"#607d8b",66,11);
+ return SV(h,288)}
+// 9:10 & 9:11 shared drawing
+function swapFig(li,twoPeople){let h="";const a=X(30,li,200),b=X(290,li,200);
+ h+=`<rect x="${a}" y="60" width="200" height="80" rx="12" fill="${BL}" fill-opacity=".06" stroke="${BL}"/><rect x="${b}" y="60" width="200" height="80" rx="12" fill="${GD}" fill-opacity=".06" stroke="${GD}"/>`;
+ h+=LAMB(a+40,100)+LAMB(b+40,100);
+ if(twoPeople){h+=PER(a+120,86,"#bbdefb")+PER(a+160,86,"#e0e0e0")+PER(b+120,86,"#ffe0b2")+PER(b+160,86,"#e0e0e0")}
+ else{[0,1,2].forEach(k=>h+=PER(a+100+k*32,86,k==2?"#ffe0b2":"#bbdefb")+PER(b+100+k*32,86,k==2?"#bbdefb":"#ffe0b2"))}
+ const ca=a+100,cb=b+100;h+=`<path d="M${ca} 146 Q260 178 ${cb} 146" stroke="#607d8b" stroke-width="2" fill="none" stroke-dasharray="5 4"/><path d="M${cb} 146 l${cb>ca?-9:9} 2 l${cb>ca?-2:2} -9Z" fill="#607d8b"/><path d="M${ca} 146 l${ca>cb?-9:9} 2 l${ca>cb?-2:2} -9Z" fill="#607d8b"/>`;
+ return h}
+function grpSVG(li){let h=TTL(R("Two groups' Pesachs got mixed up","שתי חבורות שנתערבו פסחיהן","צוויי חבורות׳ס פסחים האבן זיך פארמישט"),li)+swapFig(li,0);
+ h+=TXT(260,188,R("Each group takes one; one member of each switches groups","אלו מושכין להן אחד ואלו אחד; אחד מאלו בא אצל אלו","יעדע חבורה נעמט איינס; איינער פון יעדער גייט איבער"),li,"#37474f",64);
+ h+=BOX(18,200,484,58,G,.05,10)+TXT(260,222,R("Condition: “if this Pesach is ours – you leave yours and join ours;","אם שלנו הוא – ידיך משוכות משלך ונמנית על שלנו","תנאי: ״אויב דער פסח איז אונזערער – גייסטו ארויס פון דיינעם און ביסט ביי אונז;"),li,G,66,11)+TXT(260,242,R("if it's yours – we leave ours and join yours”","ואם שלך הוא – ידינו משוכות משלנו ונמנינו על שלך","אויב ס׳איז דיינער – גייען מיר ארויס פון אונזערן און זענען ביי דיר״"),li,G,66,11);
+ h+=TXT(260,276,R("The same for five groups of five or of ten – one from each group","וכן חמש חבורות – מושכין אחד מכל חבורה","דאס זעלבע ביי פינף חבורות – איינער פון יעדער חבורה"),li,"#607d8b",64,11);
+ return SV(h,286)}
+function twoSVG(li){let h=TTL(R("Two people's Pesachs got mixed up","שנים שנתערבו פסחיהם","צוויי מענטשנ׳ס פסחים האבן זיך פארמישט"),li)+swapFig(li,1);
+ h+=TXT(260,188,R("Each takes one and adds one person from the street; then they switch","זה מושך אחד וממנה עמו אחד מן השוק; זה בא אצל זה","יעדער נעמט איינס און שרייבט אן איינעם פון גאס; דערנאך בייטן זיי"),li,"#37474f",64);
+ h+=BOX(18,200,484,58,G,.05,10)+TXT(260,222,R("Condition: “if this Pesach is mine – you leave yours and join mine;","אם שלי הוא פסח זה – ידיך משוכות משלך ונמנית על שלי","תנאי: ״אויב דער פסח איז מיינער – גייסטו ארויס פון דיינעם און ביסט ביי מיר;"),li,G,66,11)+TXT(260,242,R("if it's yours – I leave mine and join yours”","ואם שלך הוא – ידי משוכות משלי ונמניתי על שלך","אויב ס׳איז דיינער – גיי איך ארויס פון מיינעם און בין ביי דיר״"),li,G,66,11);
+ h+=TXT(260,276,R("(the new person keeps each Pesach from being left with no owner)","","(דער נייער מענטש איז דא אז קיין פסח זאל נישט בלייבן אן א בעל הבית)"),li,"#607d8b",64,11);
+ return SV(h,286)}
+// 10:2
+function kidSVG(li){let h=TTL(R("The first cup – which bracha first?","מזגו לו כוס ראשון","דער ערשטער כוס – וועלכע ברכה ערשט?"),li);
+ const cx=X(70,li);h+=`<path d="M${cx-18} 70 h36 q0 30 -18 34 q-18 -4 -18 -34Z" fill="#c2185b" fill-opacity=".8" stroke="#6d4c41" stroke-width="2"/><rect x="${cx-3}" y="104" width="6" height="18" fill="#6d4c41"/><rect x="${cx-14}" y="122" width="28" height="5" fill="#6d4c41"/>`;
+ h+=TXT(X(300,li),96,R("Two brachos: on the wine (hagafen) and on the day (kiddush)","ברכת היין וברכת היום","צוויי ברכות: אויפ׳ן וויין (הגפן) און אויפ׳ן טאג (קידוש)"),li,"#37474f",46,11);
+ const rows=[[R("Beis Shammai","בית שמאי","בית שמאי"),[R("the day","היום","דער טאג"),R("the wine","היין","דער וויין")],GR],[R("Beis Hillel ✓","בית הלל ✓","בית הלל ✓"),[R("the wine","היין","דער וויין"),R("the day","היום","דער טאג")],G]];
+ rows.forEach((r,i)=>{const y=146+i*52;h+=BOX(18,y,484,44,r[2],.05,10)+TXT(X(90,li),y+27,r[0],li,r[2],16);
+  const p1=X(220,li,100),p2=X(372,li,100);h+=`<rect x="${p1}" y="${y+8}" width="100" height="28" rx="6" fill="#fff" stroke="${r[2]}"/>`+TXT(p1+50,y+27,r[1][0],li,"#37474f",14)+`<rect x="${p2}" y="${y+8}" width="100" height="28" rx="6" fill="#fff" stroke="${r[2]}"/>`+TXT(p2+50,y+27,r[1][1],li,"#37474f",14)+T(X(346,li),y+28,li?"←":"→",{fs:16,c:"#607d8b",fw:900})});
+ return SV(h,256)}
+// 10:3
+function plateSVG(li){let h=TTL(R("What is brought to the table","הביאו לפניו","וואס מ׳ברענגט צום טיש"),li);
+ h+=TXT(260,72,R("First he dips lettuce – before the meal","מטבל בחזרת עד שמגיע לפרפרת הפת","צו ערשט טונקט ער סאלאט – פאר׳ן סעודה"),li,"#455a64",64,11);
+ const it=[[`<rect x="-22" y="-10" width="44" height="20" rx="3" fill="#ffe0b2" stroke="#bf8f5f" stroke-width="2"/>`,R("matzah","מצה","מצה")],[`<path d="M-20 6 q4 -22 20 -16 q16 -6 20 16Z" fill="#aed581" stroke="#558b2f" stroke-width="2"/>`,R("maror (lettuce)","חזרת","מרור (חזרת)")],[`<path d="M-18 -6 Q0 20 18 -6Z" fill="#8d6e63" stroke="#4e342e"/>`,R("charoses","חרוסת","חרוסת")],[`<ellipse cx="-10" cy="0" rx="10" ry="7" fill="#ffecb3" stroke="#8d6e63"/><ellipse cx="12" cy="0" rx="10" ry="7" fill="#ef9a9a" stroke="#8d6e63"/>`,R("two cooked foods","שני תבשילין","צוויי תבשילין")]];
+ it.forEach((c,i)=>{const x=X(18+i*124,li,112);h+=BOX(x,84,112,84,GD,.05,10)+`<g transform="translate(${x+56},114)">${c[0]}</g>`+TXT(x+56,154,c[1],li,"#37474f",16,11)});
+ h+=TXT(260,192,R("Is charoses a mitzva?","האם חרוסת מצוה","איז חרוסת א מצוה?"),li,"#37474f",40,13);
+ h+=BOX(18,202,484,26,GR,.05,8)+TXT(260,220,R("Tanna Kamma: not a mitzva","תנא קמא: אין חרוסת מצוה","תנא קמא: נישט קיין מצוה"),li,GR,64);
+ h+=BOX(18,232,484,26,GR,.05,8)+TXT(260,250,R("Rabbi Elazar son of Rabbi Tzadok: a mitzva","רבי אלעזר ברבי צדוק: מצוה","רבי אלעזר ברבי צדוק: א מצוה"),li,GR,64);
+ h+=TXT(260,278,R("In the Mikdash – the Pesach itself was brought before him","ובמקדש היו מביאים לפניו גופו של פסח","אין מקדש – האט מען געברענגט דעם פסח אליין"),li,"#607d8b",64,11);
+ return SV(h,288)}
+REPL({"9-9":[R("Sent to find it","שלח לבקש","געשיקט זוכן"),lostgSVG],"9-10":[R("Two groups mixed","שתי חבורות","צוויי חבורות"),grpSVG],"9-11":[R("Two people mixed","שנים שנתערבו","צוויי מענטשן"),twoSVG],"10-2":[R("Kiddush","קידוש","קידוש"),kidSVG],"10-3":[R("The table","השולחן","דער טיש"),plateSVG]},"pesachim");
+})();
