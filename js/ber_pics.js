@@ -731,3 +731,71 @@ function afterSVG(li){let h=TTL(R("Brachos after fruit – and on water","אכל
  return SV(h,252)}
 REPL({"6-5":[R("Covers","פוטר","פטר׳ט"),covSVG],"6-6":[R("Each, or one for all","כל אחד או אחד לכולם","יעדער אדער איינער"),seatSVG],"6-7":[R("Main and secondary","עיקר וטפלה","עיקר און טפל"),ikarSVG],"6-8":[R("After fruit; water","אחרי פירות; מים","נאך פרוכט; וואסער"),afterSVG]},"berachos");
 })();
+
+// Dec 21 (h) – drawn replacements for emoji panels
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800});
+const PP=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="6" fill="#ffe0b2" stroke="#8d6e63"/><rect x="${x-7}" y="${y+7}" width="14" height="14" rx="4" fill="${c||"#fff"}" stroke="#90a4ae"/>`;
+const TABLE=(x,y,w)=>`<rect x="${x-w/2}" y="${y}" width="${w}" height="10" rx="3" fill="#a1887f"/>`;
+// 7:1
+function zimSVG(li){let h=TTL(R("Three ate together → zimun","שלשה שאכלו כאחד חייבין לזמן","דריי האבן געגעסן צוזאמען → זימון"),li);
+ h+=TABLE(X(80,li),96,90)+[0,1,2].map(k=>PP(X(56+k*24,li),70)).join("")+TXT(X(300,li),88,R("Who counts toward the three?","מי מצטרף לזימון?","ווער ווערט גערעכנט?"),li,"#37474f",40,13);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,116,236,120,G,.05,12)+TXT(a+118,138,R("counted","מזמנין עליהם","מ׳רעכנט"),li,G,30,13);
+ [R("ate demai","אכל דמאי","דמאי געגעסן"),R("tithed or redeemed food","מעשר שניטלה תרומתו / שנפדה","מעושר׳דיג אדער אויסגעלייזט"),R("a waiter who ate a kezayis","שמש שאכל כזית","א שמש וואס האט געגעסן א כזית"),R("a Kuti","הכותי","א כותי")].forEach((t,i)=>h+=TXT(a+118,162+i*20,t,li,"#37474f",32,11));
+ h+=BOX(b,116,236,120,RD,.05,12)+TXT(b+118,138,R("not counted","אין מזמנין עליהם","מ׳רעכנט נישט"),li,RD,30,13);
+ [R("ate tevel","אכל טבל","טבל געגעסן"),R("untithed or unredeemed food","שלא ניטלה / שלא נפדה","נישט מעושר / נישט אויסגעלייזט"),R("a waiter who ate less","שמש שאכל פחות מכזית","א שמש – ווייניגער ווי א כזית"),R("a non-Jew","הנכרי","א גוי")].forEach((t,i)=>h+=TXT(b+118,162+i*20,t,li,"#37474f",32,11));
+ return SV(h,246)}
+// 7:2
+function kzSVG(li){let h=TTL(R("How much must one eat to be counted?","עד כמה מזמנין","וויפיל מוז מען עסן צו ווערן גערעכנט?"),li);
+ h+=BOX(18,52,484,40,GR,.05,10)+TXT(260,77,R("Women, servants and minors are not counted with the men","נשים ועבדים וקטנים אין מזמנין עליהם","נשים, עבדים און קטנים ווערן נישט צוגערעכנט"),li,GR,66,11);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,102,236,100,G,.06,12)+`<ellipse cx="${a+118}" cy="140" rx="12" ry="9" fill="#9ccc65" stroke="#558b2f"/>`+TXT(a+118,172,R("Tanna Kamma ✓","תנא קמא ✓","תנא קמא ✓"),li,G,30)+TXT(a+118,192,R("a kezayis (olive)","כזית","א כזית"),li,"#37474f",30);
+ h+=BOX(b,102,236,100,GR,.05,12)+`<ellipse cx="${b+118}" cy="140" rx="15" ry="19" fill="#fff8e1" stroke="#bcaaa4" stroke-width="2"/>`+TXT(b+118,176,R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),li,GR,30)+TXT(b+118,194,R("a kebeitzah (egg)","כביצה","א כביצה"),li,"#37474f",30);
+ return SV(h,212)}
+// 7:3
+function grwSVG(li){let h=TTL(R("The zimun grows with the group","כיצד מזמנין","דער זימון וואקסט מיט דער גרופע"),li);
+ const rows=[["3",R("“Nevarech…”","נברך","״נברך...״")],["10",R("+ “Elokeinu”","נברך לאלקינו","+ ״לאלקינו״")],["100",R("+ “laShem Elokeinu”","נברך לה׳ אלקינו","+ ״לה׳ אלקינו״")],["1,000",R("+ “Elokei Yisrael”","...אלקי ישראל","+ ״אלקי ישראל״")],["10,000",R("+ “Elokei hatzeva'os…”","...אלקי הצבאות יושב הכרובים","+ ״אלקי הצבאות...״")]];
+ rows.forEach((r,i)=>{const y=52+i*34;h+=`<rect x="18" y="${y}" width="484" height="30" rx="6" fill="${BL}" fill-opacity="${.04+i*.04}" stroke="${BL}"/>`+`<rect x="${X(24,li,40+i*18)}" y="${y+6}" width="${40+i*18}" height="18" rx="4" fill="${BL}" fill-opacity=".25"/>`+T(X(60,li),y+20,r[0],{fs:13,c:BL,fw:900})+TXT(X(330,li),y+20,r[1],li,"#37474f",40,11)});
+ h+=TXT(260,236,R("In shul – what does the chazzan say?","בבית הכנסת","אין שול – וואס זאגט דער חזן?"),li,"#37474f",40,13);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,246,236,30,GR,.05,8)+TXT(a+118,266,R("Rabbi Akiva: “Barchu es Hashem”","רבי עקיבא: ברכו את ה׳","רבי עקיבא: ״ברכו את ה׳״"),li,GR,32,11);
+ h+=BOX(b,246,236,30,G,.06,8)+TXT(b+118,266,R("Rabbi Yishmael ✓: “…hamevorach”","רבי ישמעאל ✓: ברכו את ה׳ המבורך","רבי ישמעאל ✓: ״...המבורך״"),li,G,32,11);
+ return SV(h,286)}
+// 7:4
+function splitSVG(li){let h=TTL(R("May a group split up for zimun?","אינן רשאין ליחלק","מעג א גרופע זיך צעטיילן?"),li);
+ const rows=[["3–5",0,R("no – each part would lose the zimun","לא – אינן רשאין","ניין – יעדער טייל פארלירט דעם זימון")],["6–9",1,R("yes – each part still has three","נחלקין","יא – יעדער טייל האט נאך דריי")],["10–19",0,R("no – they'd lose “Elokeinu”","לא – עד שיהיו עשרים","ניין – זיי פארלירן ״אלקינו״")],["20+",1,R("yes – each part still has ten","נחלקין","יא – יעדער טייל האט נאך צען")]];
+ rows.forEach((r,i)=>{const y=52+i*44;h+=BOX(18,y,484,38,r[1]?G:RD,.05,8)+T(X(64,li),y+25,r[0],{fs:15,c:r[1]?G:RD,fw:900})+TXT(X(300,li),y+24,r[2],li,"#37474f",50,11)+(r[1]?OK(X(470,li),y+30):NO(X(470,li),y+30))});
+ return SV(h,232)}
+// 7:5
+function twoSVG(li){let h=TTL(R("Two groups in one house – and undiluted wine","שתי חבורות שהיו אוכלות בבית אחד","צוויי גרופעס אין איין הויז – און וויין אן וואסער"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,52,236,104,G,.05,12)+[0,1,2].map(k=>PP(a+40+k*20,74)).join("")+[0,1,2].map(k=>PP(a+156+k*20,74)).join("")+`<path d="M${a+90} 84 h56" stroke="${G}" stroke-width="2" stroke-dasharray="4 3"/>`+TXT(a+118,124,R("some see each other","מקצתן רואין אלו את אלו","טייל זעען איינער דעם אנדערן"),li,"#37474f",30,11)+TXT(a+118,144,R("→ join for zimun","מצטרפין לזימון","שליסן זיך אן"),li,G,30);
+ h+=BOX(b,52,236,104,GD,.05,12)+[0,1,2].map(k=>PP(b+40+k*20,74)).join("")+[0,1,2].map(k=>PP(b+156+k*20,74)).join("")+`<rect x="${b+113}" y="62" width="10" height="36" fill="#8d6e63"/>`+TXT(b+118,124,R("can't see each other","ואם לאו","זעען זיך נישט"),li,"#37474f",30,11)+TXT(b+118,144,R("→ each on its own","אלו לעצמן ואלו לעצמן","יעדע פאר זיך"),li,GD,30);
+ h+=TXT(260,180,R("Undiluted wine – a bracha?","יין חי – מברכין?","וויין אן וואסער – מאכט מען א ברכה?"),li,"#37474f",40,13);
+ h+=BOX(a,190,236,44,GR,.05,10)+TXT(a+118,208,R("Rabbi Eliezer","רבי אליעזר","רבי אליעזר"),li,GR,30)+TXT(a+118,226,R("only after adding water","עד שיתן לתוכו מים","נאר נאכ׳ן צוגיסן וואסער"),li,"#37474f",30,11);
+ h+=BOX(b,190,236,44,G,.06,10)+TXT(b+118,208,R("Chachamim ✓","חכמים ✓","חכמים ✓"),li,G,30)+TXT(b+118,226,R("one does bless","מברכין","מ׳מאכט א ברכה"),li,"#37474f",30,11);
+ return SV(h,244)}
+REPL({"7-1":[R("Who is counted","מי מצטרף","ווער ווערט גערעכנט"),zimSVG],"7-2":[R("Kezayis or kebeitzah","כזית או כביצה","כזית אדער כביצה"),kzSVG],"7-3":[R("The zimun grows","הזימון גדל","דער זימון וואקסט"),grwSVG],"7-4":[R("Splitting up","ליחלק","זיך צעטיילן"),splitSVG],"7-5":[R("Two groups","שתי חבורות","צוויי גרופעס"),twoSVG]},"berachos");
+})();
