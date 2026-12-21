@@ -629,3 +629,49 @@ function limbSVG(li){let h=TTL(R("Where the limbs were placed on the ramp","הי
  return SV(h,284)}
 REPL({"4-4":[R("Leftover terumah","מותר התרומה","איבריגע תרומה"),leftoverSVG],"7-7":[R("More enactments","תקנות בית דין","מער תקנות"),sevenSVG],"8-7":[R("Two more opinions","מקום שריפה","וואו פארברענט מען"),whereSVG],"8-8":[R("Without the Mikdash","בפני הבית ושלא בפני הבית","אן דעם מקדש"),limbSVG]},"shekalim");
 })();
+
+// Dec 21 (i) – drawn replacements
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+// 2:5 – leftovers
+function lo25SVG(li){let h=TTL(R("Money left over – where does it go?","מותר המעות","איבריג געלט – וואוהין גייט עס?"),li);
+ const it=[[R("shekalim","שקלים","שקלים"),R("chullin","חולין","חולין")],[R("chatas, asham, kinnin…","חטאת, אשם, קינים…","חטאת, אשם, קינים…"),R("nedavah","נדבה","נדבה")],[R("olah, mincha, shelamim","עולה, מנחה, שלמים","עולה, מנחה, שלמים"),R("same kind","לאותו מין","דאס זעלבע")],[R("Pesach","פסח","פסח"),R("shelamim","שלמים","שלמים")],[R("nezirim / a nazir","נזירים / נזיר","נזירים / א נזיר"),R("nezirim / nedavah","נזירים / נדבה","נזירים / נדבה")],[R("the poor / a poor man","עניים / עני","ארימעלייט / ארימאן"),R("same","לאותו","דאס זעלבע")],[R("captives / a captive","שבויים / שבוי","געפאנגענע / איינער"),R("same","לאותו","דאס זעלבע")],[R("the dead","מתים","מתים"),R("other dead","למתים","אנדערע מתים")]];
+ it.forEach((r,i)=>{const col=i%2,row=Math.floor(i/2),x=X(18+col*246,li,238),y=52+row*36;h+=`<rect x="${x}" y="${y}" width="238" height="32" rx="6" fill="#eceff1" stroke="#b0bec5"/>`+T(x+(li?230:8),y+21,L(r[0],li),{fs:fs(L(r[0],li),13,19),c:"#37474f",fw:800,a:li?"end":"start"})+T(x+(li?8:230),y+21,L(r[1],li),{fs:fs(L(r[1],li),13,14),c:GD,fw:900,a:li?"start":"end"})});
+ h+=BOX(18,198,484,80,GR,.04,10)+T(260,216,L(R("Left over from one dead man?","מותר המת","איבריגע פון איין מת?"),li),{fs:13,c:"#37474f",fw:900});
+ [[R("Tanna Kamma ✓: to his heirs","תנא קמא ✓: ליורשיו","תנא קמא ✓: פאר די יורשים"),G],[R("Rabbi Meir: put aside until Eliyahu comes","רבי מאיר: יהא מונח עד שיבא אליהו","רבי מאיר: ליגט ביז אליהו קומט"),GR],[R("Rabbi Nasan: a monument on his grave","רבי נתן: יבנו לו נפש על קברו","רבי נתן: א מצבה אויף זיין קבר"),GR]].forEach(([t,c],i)=>h+=T(260,236+i*18,L(t,li),{fs:13,c,fw:800}));
+ return SV(h,286)}
+// 5:1 – officers of the Mikdash
+function offSVG(li){let h=TTL(R("The officers of the Mikdash","אלו הן הממונין שהיו במקדש","די ממונים אינעם מקדש"),li);
+ const it=[[R("Yochanan ben Pinchas","יוחנן בן פנחס","יוחנן בן פנחס"),R("the seals","החותמות","חותמות")],[R("Achiyah","אחיה","אחיה"),R("nesachim","הנסכים","נסכים")],[R("Matisyahu ben Shmuel","מתתיה בן שמואל","מתתיה בן שמואל"),R("the lotteries","הפייסות","פייסות")],[R("Pesachyah (Mordechai)","פתחיה (מרדכי)","פתחיה (מרדכי)"),R("bird-pairs","הקינין","קינים")],[R("Ben Achiyah","בן אחיה","בן אחיה"),R("stomach illness","חולי מעיין","בויך-קרענק")],[R("Nechunya","נחוניא","נחוניא"),R("digging wells","חופר שיחין","גראבן ברונעמס")],[R("Gevini","גביני","גביני"),R("the announcer","כרוז","דער אויסרופער")],[R("Ben Gever","בן גבר","בן גבר"),R("locking the gates","נעילת שערים","פארשליסן די טויערן")],[R("Ben Bevai","בן בבי","בן בבי"),R("the wicks","הפקיע","פתילות")],[R("Ben Arzah","בן ארזה","בן ארזה"),R("the cymbal","הצלצל","דער צימבל")],[R("Hugras ben Levi","הוגרס בן לוי","הוגרס בן לוי"),R("the song","השיר","די שירה")],[R("Beis Garmu","בית גרמו","בית גרמו"),R("lechem hapanim","לחם הפנים","לחם הפנים")],[R("Beis Avtinas","בית אבטינס","בית אבטינס"),R("the ketores","הקטורת","קטורת")],[R("Elazar","אלעזר","אלעזר"),R("the curtains","הפרוכות","פרוכות")],[R("Pinchas","פנחס","פנחס"),R("the garments","המלבוש","די בגדים")]];
+ it.forEach((r,i)=>{const col=i%3,row=Math.floor(i/3),x=X(18+col*164,li,156),y=54+row*44;h+=`<rect x="${x}" y="${y}" width="156" height="38" rx="7" fill="${GD}" fill-opacity=".07" stroke="${GD}"/>`+T(x+78,y+16,L(r[0],li),{fs:fs(L(r[0],li),12,22),c:"#37474f",fw:900})+T(x+78,y+32,L(r[1],li),{fs:fs(L(r[1],li),11,24),c:GD,fw:800})});
+ return SV(h,280)}
+// 6:4 – thirteen tables
+function tabSVG(li){let h=TTL(R("The 13 tables in the Mikdash","שלשה עשר שלחנות היו במקדש","די 13 טישן אינעם מקדש"),li);
+ const TB=(x,y,c,sc)=>`<rect x="${x-11}" y="${y-6}" width="22" height="10" fill="${c}" stroke="${sc}" stroke-width="1.5"/><line x1="${x-8}" y1="${y+4}" x2="${x-8}" y2="${y+14}" stroke="${sc}" stroke-width="2"/><line x1="${x+8}" y1="${y+4}" x2="${x+8}" y2="${y+14}" stroke="${sc}" stroke-width="2"/>`;
+ const MAR=["#eceff1","#78909c"],SIL=["#cfd8dc","#546e7a"],GOL=["#ffd54f","#ff8f00"];
+ const rows=[[R("Slaughtering area","בבית המטבחיים","שחיטה-ארט"),[...Array(8)].map(()=>MAR),R("8 marble – rinsing the innards","שמונה של שיש – מדיחין עליהן את הקרביים","8 מירמל – שווענקען די קרביים")],[R("West of the ramp","במערב הכבש","מערב פונעם כבש"),[MAR,SIL],R("marble: limbs · silver: service vessels","של שיש – איברים · של כסף – כלי שרת","מירמל: אברים · זילבער: כלי שרת")],[R("Ulam, at the Heichal door","באולם על פתח הבית","אולם, ביי דער היכל-טיר"),[MAR,GOL],R("marble: lechem hapanim in · gold: out","של שיש – בכניסתו · של זהב – ביציאתו","מירמל: אריין · גאלד: ארויס")],[R("Inside the Heichal","מבפנים","אינעם היכל"),[GOL],R("1 gold – lechem hapanim always","של זהב – שעליו לחם הפנים תמיד","1 גאלד – לחם הפנים שטענדיג")]];
+ rows.forEach((r,i)=>{const y=54+i*52;h+=`<rect x="18" y="${y}" width="484" height="48" rx="8" fill="#f5f5f5" stroke="#cfd8dc"/>`+T(X(28,li),y+19,L(r[0],li),{fs:13,c:"#37474f",fw:900,a:li?"end":"start"});r[1].forEach((c,k)=>h+=TB(X(300+k*26,li),y+16,c[0],c[1]));h+=T(X(28,li),y+40,L(r[2],li),{fs:fs(L(r[2],li),12,62),c:"#455a64",fw:800,a:li?"end":"start"})});
+ h+=T(260,276,L(R("Why gold on the way out? “We go up in holiness, not down”","מעלין בקודש ולא מורידין","פארוואס גאלד ביים ארויסנעמען? – מעלין בקודש ולא מורידין"),li),{fs:12,c:GD,fw:800});
+ return SV(h,288)}
+REPL({"2-5":[R("Where does leftover money go?","מותר המעות","וואוהין גייט איבריג געלט?"),lo25SVG],"5-1":[R("Officers of the Mikdash","הממונים במקדש","די ממונים אינעם מקדש"),offSVG],"6-4":[R("Thirteen tables","שלשה עשר שלחנות","דרייצן טישן"),tabSVG]},"shekalim");
+})();
