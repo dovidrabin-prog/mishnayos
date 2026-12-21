@@ -603,3 +603,61 @@ function untilSVG(li){let h=TTL(R("Until when was testimony accepted?","עד מ�
  return SV(h,236)}
 REPL({"1-2":[R("Four times of judgment","בארבעה פרקים העולם נדון","פיר מאל א יאר געמשפט"),judgeSVG],"1-3":[R("Messengers go out","שלוחין יוצאין","שלוחים גייען"),msgSVG],"3-4":[R("The shofar of fast days","שופר של תעניות","שופר פון תעניות"),fastSVG],"4-4":[R("Accepting witnesses","קבלת עדות החודש","אננעמען עדות"),untilSVG]},"roshhashana");
 })();
+
+// Dec 21 (i) – drawn replacements
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const DICE=`<rect x="-14" y="-14" width="28" height="28" rx="5" fill="#fff" stroke="#37474f" stroke-width="2"/><circle cx="-6" cy="-6" r="2.5" fill="#37474f"/><circle cx="6" cy="6" r="2.5" fill="#37474f"/><circle cx="0" cy="0" r="2.5" fill="#37474f"/>`;
+const COINS=`<ellipse cx="0" cy="8" rx="14" ry="5" fill="#ffca28" stroke="#ff8f00"/><ellipse cx="0" cy="2" rx="14" ry="5" fill="#ffca28" stroke="#ff8f00"/><ellipse cx="0" cy="-4" rx="14" ry="5" fill="#ffd54f" stroke="#ff8f00"/><text x="18" y="-8" font-size="14" font-weight="900" fill="${RD}">%</text>`;
+const BIRD=`<ellipse cx="0" cy="0" rx="14" ry="9" fill="#b0bec5" stroke="#546e7a" stroke-width="2"/><circle cx="12" cy="-7" r="6" fill="#b0bec5" stroke="#546e7a" stroke-width="2"/><path d="M17 -7 L23 -5 L17 -4Z" fill="#ff8f00"/><path d="M-4 -4 Q-14 -20 -20 -8" fill="#90a4ae" stroke="#546e7a"/>`;
+const BASKET=`<path d="M-16 -2 L16 -2 L12 16 L-12 16Z" fill="#a1887f" stroke="#5d4037" stroke-width="2"/><circle cx="-7" cy="-6" r="5" fill="#e53935"/><circle cx="3" cy="-8" r="5" fill="#fb8c00"/><circle cx="10" cy="-4" r="4.5" fill="#7cb342"/>`;
+// 1:8 – invalid witnesses
+function invSVG(li){let h=TTL(R("Who may not testify on the new moon?","אלו הן הפסולין","ווער איז פסול צו זאגן עדות?"),li);
+ const it=[[DICE,R("dice players","המשחק בקוביא","קוביא-שפילער")],[COINS,R("lenders on interest","מלוה ברבית","ווער ס׳לייט אויף רבית")],[BIRD,R("pigeon racers","מפריחי יונים","מפריחי יונים")],[BASKET,R("Shemitah traders","סוחרי שביעית","ווער ס׳האנדלט מיט שביעית")],[P(0,0,GR),R("slaves","ועבדים","עבדים")]];
+ it.forEach((c,i)=>{const x=X(18+i*98,li,92);h+=BOX(x,56,92,124,RD,.05,10)+`<g transform="translate(${x+46},96)">${c[0]}</g>`+NO(x+46,172);const t=L(c[1],li),w=t.split(" ");const ln=t.length>13&&w.length>1?[w.slice(0,Math.ceil(w.length/2)).join(" "),w.slice(Math.ceil(w.length/2)).join(" ")]:[t];ln.forEach((q,k)=>h+=T(x+46,134+k*16,q,{fs:fs(q,12,13),c:"#37474f",fw:800}))});
+ h+=BOX(18,192,484,44,GD,.07,10)+T(260,219,L(R("The rule: any testimony a woman is not valid for – they are not valid for either","זה הכלל: כל עדות שאין האשה כשרה לה – אף הן אינן כשרין לה","דער כלל: וואו א פרוי איז נישט כשר פאר עדות – זיי אויך נישט"),li),{fs:fs(L(R("The rule: any testimony a woman is not valid for – they are not valid for either","זה הכלל: כל עדות שאין האשה כשרה לה – אף הן אינן כשרין לה","דער כלל: וואו א פרוי איז נישט כשר פאר עדות – זיי אויך נישט"),li),12,72),c:GD,fw:800});
+ return SV(h,248)}
+// 2:5 – Beis Ya'azek
+function yaazekSVG(li){let h=TTL(R("Beis Ya'azek – where the witnesses gathered","חצר גדולה היתה בירושלים – בית יעזק","בית יעזק – וואו די עדים האבן זיך געזאמלט"),li);
+ const cx=X(150,li);h+=`<rect x="${cx-110}" y="62" width="220" height="140" rx="8" fill="${GD}" fill-opacity=".07" stroke="${GD}" stroke-width="2.5"/>`+`<rect x="${cx-90}" y="132" width="180" height="16" rx="4" fill="#a1887f"/>`+[-63,-21,21,63].map(d=>P(cx+d,110,BL)).join("")+[-60,-20,20,60].map(d=>`<circle cx="${cx+d}" cy="140" r="5" fill="#fff" stroke="#8d6e63"/>`).join("")+T(cx,184,L(R("big meals – so they'll want to come","סעודות גדולות – כדי שיהו רגילין לבא","גרויסע סעודות – זיי זאלן ווילן קומען"),li),{fs:11,c:GD,fw:800});
+ const tx=X(282,li,220),a=li?"end":"start",t0=li?tx+220:tx;
+ [[R("At first: they could not leave all day","בראשונה – לא היו זזין משם כל היום","אמאל: נישט אוועק א גאנצן טאג"),GR],[R("Rabban Gamliel the Elder:","התקין רבן גמליאל הזקן:","רבן גמליאל הזקן:"),G],[R("2,000 amos in every direction","שיהו מהלכין אלפים אמה לכל רוח","2000 אמה אויף יעדער זייט"),G]].forEach(([t,c],i)=>h+=T(t0,84+i*26,L(t,li),{fs:fs(L(t,li),12,32),c,fw:800,a}));
+ h+=T(t0,176,L(R("Same for: a midwife, one who saves from fire,","ולא אלו בלבד – אלא אף החכמה הבאה לילד,","דאס זעלבע: א הייבאם, ווער ס׳ראטעוועט פון פייער,"),li),{fs:fs(L(R("Same for: a midwife, one who saves from fire,","ולא אלו בלבד – אלא אף החכמה הבאה לילד,","דאס זעלבע: א הייבאם, ווער ס׳ראטעוועט פון פייער,"),li),11,34),c:"#37474f",fw:700,a});
+ h+=T(t0,196,L(R("from troops, from a river or a collapse","והבא להציל מן הדליקה ומן הגייס ומן הנהר ומן המפולת","פון חיילות, פון א טייך אדער אן איינפאל"),li),{fs:fs(L(R("from troops, from a river or a collapse","והבא להציל מן הדליקה ומן הגייס ומן הנהר ומן המפולת","פון חיילות, פון א טייך אדער אן איינפאל"),li),11,34),c:"#37474f",fw:700,a});
+ return SV(h,216)}
+// 2:9 – Rabbi Yehoshua obeys
+function yehSVG(li){let h=TTL(R("Rabbi Yehoshua comes on “his” Yom Kippur","רבי יהושע בא ביום הכפורים שחל להיות בחשבונו","רבי יהושע קומט אויף ״זיין״ יום כפור"),li);
+ const st=[[R("Rabban Gamliel orders:","גוזרני עליך","רבן גמליאל האט באפוילן:"),R("come with your staff and money","שתבוא אצלי במקלך ובמעותיך","קום מיט שטעקן און געלט"),GD],[R("Rabbi Akiva:","רבי עקיבא:","רבי עקיבא:"),R("beis din's days are the Yomim Tovim","אשר תקראו אתם – בין בזמנן בין שלא בזמנן","בית דין׳ס טעג זענען די ימים טובים"),BL],[R("Rabbi Dosa:","רבי דוסא:","רבי דוסא:"),R("every beis din is like Moshe's","כל בית דין שעמד – כבית דינו של משה","יעדער בית דין – ווי משה רבינו׳ס"),BL],[R("He came – Rabban Gamliel kissed him:","עמד ונשקו על ראשו:","ער איז געקומען – רבן גמליאל האט אים געקושט:"),R("“my rebbe and my talmid”","רבי ותלמידי","״מיין רבי און מיין תלמיד״"),G]];
+ st.forEach((s,i)=>{const y=56+i*56;h+=BOX(18,y,484,48,s[2],.05,10)+T(X(40,li),y+30,String(i+1),{fs:18,c:s[2],fw:900})+T(X(66,li),y+20,L(s[0],li),{fs:12,c:s[2],fw:900,a:li?"end":"start"})+T(X(66,li),y+38,L(s[1],li),{fs:fs(L(s[1],li),12,58),c:"#37474f",fw:800,a:li?"end":"start"})});
+ h+=`<line x1="${X(440,li)}" y1="70" x2="${X(452,li)}" y2="96" stroke="#6d4c41" stroke-width="4"/><circle cx="${X(472,li)}" cy="88" r="7" fill="#ffca28" stroke="#ff8f00"/>`;
+ return SV(h,286)}
+// 3:8 – looking upward
+function upSVG(li){let h=TTL(R("Looking upward to our Father in Heaven","משעבדין את לבם לאביהם שבשמים","ארויפקוקן צום טאטן אין הימל"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,56,236,140,BL,.05,12)+T(a+118,80,L(R("Moshe's hands","והיה כאשר ירים משה ידו","משה רבינו׳ס הענט"),li),{fs:13,c:BL,fw:900})+`<circle cx="${a+118}" cy="132" r="14" fill="${BL}" fill-opacity=".15" stroke="${BL}" stroke-width="2.5"/><path d="M${a+104} 128 L${a+88} 100 M${a+132} 128 L${a+148} 100" stroke="${BL}" stroke-width="5" stroke-linecap="round"/>`+T(a+118,178,L(R("raised → Yisroel prevailed","וגבר ישראל","אויפגעהויבן → כלל ישראל האט געוואונען"),li),{fs:11,c:G,fw:800});
+ h+=BOX(b,56,236,140,BR,.05,12)+T(b+118,80,L(R("The copper serpent","נחש הנחושת","דער נחש הנחושת"),li),{fs:13,c:BR,fw:900})+`<line x1="${b+118}" y1="96" x2="${b+118}" y2="164" stroke="#6d4c41" stroke-width="5"/><path d="M${b+118} 104 q16 6 0 14 q-16 6 0 14 q16 6 0 14" fill="none" stroke="#b87333" stroke-width="6" stroke-linecap="round"/>`+T(b+118,178,L(R("looked up → healed","היו מסתכלין כלפי מעלה – מתרפאים","ארויפגעקוקט → געהיילט"),li),{fs:11,c:G,fw:800});
+ h+=T(260,214,L(R("Not the hands or the serpent – but looking upward to Hashem","וכי ידיו של משה עושות מלחמה... אלא כל זמן שמסתכלין כלפי מעלה","נישט די הענט אדער דער נחש – נאר ארויפקוקן צום אויבערשטן"),li),{fs:12,c:"#37474f",fw:800});
+ h+=BOX(18,228,484,44,RD,.05,10)+T(260,246,L(R("Cheresh, shoteh, katan – cannot blow for others","חרש שוטה וקטן אין מוציאין את הרבים ידי חובתן","חרש, שוטה, קטן – קענען נישט מוציא זיין אנדערע"),li),{fs:12,c:RD,fw:800})+T(260,264,L(R("The rule: not obligated → cannot fulfill for others","זה הכלל: כל שאינו מחויב בדבר אינו מוציא","דער כלל: ווער ס׳איז נישט מחויב קען נישט מוציא זיין"),li),{fs:11,c:"#37474f",fw:700});
+ return SV(h,284)}
+REPL({"1-8":[R("Invalid witnesses","פסולי עדות","פסול׳ע עדים"),invSVG],"2-5":[R("Beis Ya'azek","בית יעזק","בית יעזק"),yaazekSVG],"2-9":[R("Rabbi Yehoshua obeys","רבי יהושע","רבי יהושע פאלגט"),yehSVG],"3-8":[R("Looking upward","משעבדין את לבם","ארויפקוקן"),upSVG]},"roshhashana");
+})();
