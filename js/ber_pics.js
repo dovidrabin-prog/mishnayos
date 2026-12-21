@@ -799,3 +799,76 @@ function twoSVG(li){let h=TTL(R("Two groups in one house – and undiluted wine"
  return SV(h,244)}
 REPL({"7-1":[R("Who is counted","מי מצטרף","ווער ווערט גערעכנט"),zimSVG],"7-2":[R("Kezayis or kebeitzah","כזית או כביצה","כזית אדער כביצה"),kzSVG],"7-3":[R("The zimun grows","הזימון גדל","דער זימון וואקסט"),grwSVG],"7-4":[R("Splitting up","ליחלק","זיך צעטיילן"),splitSVG],"7-5":[R("Two groups","שתי חבורות","צוויי גרופעס"),twoSVG]},"berachos");
 })();
+
+// Dec 21 (i) – drawn replacements for emoji panels
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800});
+const CUP=(x,y)=>`<path d="M${x-11} ${y-12} h22 q0 16 -11 18 q-11 -2 -11 -18Z" fill="#c2185b" fill-opacity=".8" stroke="#6d4c41" stroke-width="2"/><rect x="${x-2}" y="${y+6}" width="4" height="8" fill="#6d4c41"/><rect x="${x-8}" y="${y+14}" width="16" height="3" fill="#6d4c41"/>`;
+const HANDS=(x,y)=>`<path d="M${x-14} ${y+8} v-14 q0 -6 4 -6 v10 M${x-10} ${y-2} v-10 q0 -4 4 -4 v14" fill="#ffe0b2" stroke="#8d6e63" stroke-width="2"/><path d="M${x+2} ${y-16} q4 6 0 10" stroke="#42a5f5" stroke-width="3" fill="none"/>`;
+const DAY=(x,y)=>`<rect x="${x-14}" y="${y-12}" width="28" height="26" rx="4" fill="#fff" stroke="${BL}" stroke-width="2"/><rect x="${x-14}" y="${y-12}" width="28" height="8" rx="3" fill="${BL}"/>`;
+const TOWEL=(x,y)=>`<rect x="${x-14}" y="${y-10}" width="28" height="20" rx="3" fill="#e3f2fd" stroke="#64b5f6" stroke-width="2"/><path d="M${x-14} ${y-2} h28" stroke="#64b5f6"/>`;
+const BROOM=(x,y)=>`<line x1="${x}" y1="${y-16}" x2="${x}" y2="${y+4}" stroke="#8d6e63" stroke-width="3"/><path d="M${x-9} ${y+4} h18 l3 10 h-24Z" fill="#ffca28" stroke="#8d6e63"/>`;
+const CANDLE=(x,y)=>`<rect x="${x-4}" y="${y-4}" width="8" height="20" fill="#fff8e1" stroke="#bcaaa4"/><path d="M${x} ${y-6} q-6 -8 0 -16 q6 8 0 16Z" fill="#ff9800"/>`;
+const SPICE=(x,y)=>`<rect x="${x-9}" y="${y-8}" width="18" height="22" rx="4" fill="#d7ccc8" stroke="#8d6e63"/><path d="M${x-4} ${y-12} q4 -6 8 0" stroke="#a1887f" fill="none"/>`;
+const BENTCH=(x,y)=>`<rect x="${x-12}" y="${y-12}" width="24" height="26" rx="2" fill="#5c6bc0"/><rect x="${x-9}" y="${y-9}" width="18" height="20" fill="#e8eaf6"/>`;
+const HAVD=(x,y)=>`<circle cx="${x}" cy="${y}" r="12" fill="none" stroke="${GD}" stroke-width="2"/><text x="${x}" y="${y+5}" font-size="13" font-weight="900" fill="${GD}" text-anchor="middle">ה</text>`;
+const PATH=(xs,y,li)=>{let s="";for(let k=0;k<xs.length-1;k++){const a=xs[k],b=xs[k+1];s+=`<line x1="${a+(b>a?18:-18)}" y1="${y}" x2="${b+(b>a?-18:18)}" y2="${y}" stroke="#90a4ae" stroke-width="2"/><path d="M${b+(b>a?-18:18)} ${y} l${b>a?-7:7} -4 v8Z" fill="#90a4ae"/>`}return s};
+// generic "order" comparison
+function ORD(li,title,rows,note){let h=TTL(title,li);
+ rows.forEach((r,i)=>{const y=52+i*86;h+=BOX(18,y,484,78,r[2]?G:GR,r[2]?.06:.05,12)+TXT(X(90,li),y+44,r[0],li,r[2]?G:GR,18);
+  const n=r[1].length,xs=r[1].map((_,k)=>X(210+k*(260/Math.max(1,n-1||1)),li));
+  if(n==2){xs[0]=X(220,li);xs[1]=X(400,li)}
+  r[1].forEach((it,k)=>h+=it[0](xs[k],y+30)+TXT(xs[k],y+66,it[1],li,"#37474f",14,11));h+=PATH(xs,y+30,li)});
+ if(note)h+=TXT(260,52+rows.length*86+16,note,li,"#607d8b",66,11);
+ return SV(h,52+rows.length*86+(note?28:6))}
+const W_=[CUP,R("wine","יין","וויין")],D_=[DAY,R("the day","היום","דער טאג")],H_=[HANDS,R("wash","נטילה","וואשן")],P_=[CUP,R("pour the cup","מוזגין","אנגיסן")],S_=[BROOM,R("sweep","מכבדין","אויסקערן")];
+const C_=[CANDLE,R("candle","נר","ליכט")],SP_=[SPICE,R("spices","בשמים","בשמים")],M_=[BENTCH,R("bentching","מזון","בענטשן")],HV_=[HAVD,R("havdalah","הבדלה","הבדלה")];
+const BS=R("Beis Shammai","בית שמאי","בית שמאי"),BH=R("Beis Hillel ✓","בית הלל ✓","בית הלל ✓"),BS1=R("Beis Shammai ✓","בית שמאי ✓","בית שמאי ✓"),BH0=R("Beis Hillel","בית הלל","בית הלל");
+const s81=li=>ORD(li,R("Kiddush – which bracha first?","מברך על היום ואחר כך על היין","קידוש – וועלכע ברכה ערשט?"),[[BS,[D_,W_],0],[BH,[W_,D_],1]]);
+const s82=li=>ORD(li,R("Wash first, or pour the cup first?","נוטלין לידים ואחר כך מוזגין","ערשט וואשן, אדער ערשט אנגיסן?"),[[BS,[H_,P_],0],[BH,[P_,H_],1]]);
+function s83(li){let h=TTL(R("After wiping the hands – where does the towel go?","מקנח ידיו במפה","נאכ׳ן אפווישן די הענט – וואו לייגט מען דאס האנטעך?"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,52,236,120,GR,.05,12)+TXT(a+118,76,BS,li,GR,30)+`<rect x="${a+58}" y="118" width="120" height="10" rx="3" fill="#a1887f"/><path d="M${a+70} 128 v24 M${a+166} 128 v24" stroke="#8d6e63" stroke-width="3"/>`+TOWEL(a+118,108)+TXT(a+118,164,R("on the table","על השלחן","אויפ׳ן טיש"),li,"#37474f",30);
+ h+=BOX(b,52,236,120,G,.06,12)+TXT(b+118,76,BH,li,G,30)+`<rect x="${b+68}" y="116" width="100" height="22" rx="10" fill="#ce93d8" stroke="#8e24aa"/>`+TOWEL(b+118,106)+TXT(b+118,164,R("on the cushion","על הכסת","אויפ׳ן קישן"),li,"#37474f",30);
+ return SV(h,182)}
+const s84=li=>ORD(li,R("Sweep first, or wash first?","מכבדין את הבית ואחר כך נוטלין","ערשט אויסקערן, אדער ערשט וואשן?"),[[BS1,[S_,H_],1],[BH0,[H_,S_],0]],R("Bartenura: here the halacha follows Beis Shammai","ברטנורא: כאן הלכה כבית שמאי","ברטנורא: דא איז די הלכה ווי בית שמאי"));
+function s85(li){const base=ORD(li,R("One cup on motzaei Shabbos – what order?","נר ומזון ובשמים והבדלה","איין כוס מוצאי שבת – וועלכער סדר?"),[[BS,[C_,M_,SP_,HV_],0],[BH,[C_,SP_,M_,HV_],1]]);
+ return base.replace('</svg>',`${TXT(260,236,R("Bracha on the fire – BS: “shebara me'or ha'eish” · BH ✓: “borei me'orei ha'eish”","בית שמאי: שברא מאור האש · בית הלל ✓: בורא מאורי האש","ברכה אויף פייער – ב״ש: ״שברא מאור האש״ · ב״ה ✓: ״בורא מאורי האש״"),li,"#455a64",66,11)}</svg>`).replace(/viewBox="0 0 (\d+) (\d+)"/,(m,w,hh)=>`viewBox="0 0 ${w} ${Math.max(+hh,250)}"`)}
+function s86(li){let h=TTL(R("Candle and spices for havdalah – which not?","אין מברכין על הנר ועל הבשמים","ליכט און בשמים פאר הבדלה – אויף וועלכע נישט?"),li);
+ h+=CANDLE(X(60,li),76)+SPICE(X(96,li),82);
+ h+=BOX(18,108,484,86,RD,.05,10)+TXT(260,128,R("No bracha on a candle or spices:","אין מברכין על הנר ועל הבשמים:","קיין ברכה אויף א ליכט אדער בשמים:"),li,RD,64);
+ [R("of idol-worshippers","של עובדי כוכבים","פון עובדי כוכבים"),R("made in honor of the dead","של מתים","לכבוד מתים"),R("standing before avodah zarah","שלפני עבודה זרה","פאר עבודה זרה")].forEach((t,i)=>h+=TXT(260,150+i*16,t,li,"#37474f",64,11));
+ h+=BOX(18,204,484,36,G,.05,8)+TXT(260,227,R("A bracha on a candle only when one can use its light","אין מברכין על הנר עד שיאותו לאורו","א ברכה אויף א ליכט נאר ווען מ׳קען נוצן איר ליכטיגקייט"),li,G,66,11);
+ h+=TXT(X(290,li),80,R("Havdalah: “borei me'orei ha'eish” and besamim","הבדלה: נר ובשמים","הבדלה: ליכט און בשמים"),li,"#607d8b",40,11);
+ return SV(h,250)}
+function s87(li){let h=TTL(R("Forgot to bentch and left – where does he bentch?","מי שאכל ושכח ולא ברך","פארגעסן צו בענטשן און אוועקגעגאנגען – וואו בענטשט ער?"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,52,236,110,GR,.05,12)+TXT(a+118,76,BS,li,GR,30)+`<rect x="${a+40}" y="96" width="40" height="8" rx="3" fill="#a1887f"/><circle cx="${a+160}" cy="100" r="6" fill="#ffe0b2" stroke="#8d6e63"/><path d="M${a+148} 104 Q${a+110} 82 ${a+86} 98" stroke="${GR}" stroke-width="2" fill="none" stroke-dasharray="4 3"/>`+TXT(a+118,140,R("go back to where he ate","יחזור למקומו ויברך","צוריקגיין וואו ער האט געגעסן"),li,"#37474f",30,11);
+ h+=BOX(b,52,236,110,G,.06,12)+TXT(b+118,76,BH,li,G,30)+`<circle cx="${b+118}" cy="100" r="6" fill="#ffe0b2" stroke="#8d6e63"/><rect x="${b+111}" y="107" width="14" height="10" rx="3" fill="#fff" stroke="#90a4ae"/>`+TXT(b+118,140,R("bentch where he remembered","יברך במקום שנזכר","בענטשן וואו ער האט זיך דערמאנט"),li,"#37474f",30,11);
+ h+=TXT(260,186,R("Until when? As long as the food isn't digested","עד כדי שיתעכל המזון שבמעיו","ביז ווען? כל זמן דאס עסן איז נישט פארדייעט"),li,BL,64);
+ return SV(h,198)}
+function s88(li){const base=ORD(li,R("One cup after the meal – which first?","מברך על היין ואחר כך על המזון","איין כוס נאכ׳ן עסן – וואס ערשט?"),[[BS,[W_,M_],0],[BH,[M_,W_],1]]);
+ return base.replace('</svg>',`${TXT(260,236,R("“Amen” after a Jew who blesses · after a Kuti – only if he heard the whole bracha","עונין אמן אחר ישראל המברך · אחר הכותי – עד שישמע כל הברכה","״אמן״ נאך א איד · נאך א כותי – נאר ווען ער האט געהערט די גאנצע ברכה"),li,"#455a64",66,11)}</svg>`).replace(/viewBox="0 0 (\d+) (\d+)"/,(m,w,hh)=>`viewBox="0 0 ${w} ${Math.max(+hh,250)}"`)}
+REPL({"8-1":[R("Kiddush","קידוש","קידוש"),s81],"8-2":[R("Wash or pour","נטילה או מזיגה","וואשן אדער אנגיסן"),s82],"8-3":[R("The towel","המפה","דאס האנטעך"),s83],"8-4":[R("Sweep or wash","כיבוד או נטילה","קערן אדער וואשן"),s84],"8-5":[R("Havdalah order","סדר הבדלה","סדר הבדלה"),s85],"8-6":[R("Candle and spices","נר ובשמים","ליכט און בשמים"),s86],"8-7":[R("Forgot to bentch","שכח ולא ברך","פארגעסן צו בענטשן"),s87],"8-8":[R("One cup","כוס אחד","איין כוס"),s88]},"berachos");
+})();
