@@ -892,3 +892,72 @@ function oilSVG(li){let h=TTL(R("Pesach anointed with terumah or maaser sheni oi
  return SV(h,272)}
 REPL({"6-4":[R("Chagigah and Pesach","חגיגה ופסח","חגיגה און פסח"),chg4SVG],"6-5":[R("Wrong name on Shabbos","שלא לשמו בשבת","שלא לשמו אום שבת"),nameSVG],"6-6":[R("Liable or exempt","חייב או פטור","חייב אדער פטור"),lexSVG],"7-2":[R("Roasting","צלייה","בראטן"),roastSVG],"7-3":[R("Anointed with oil","סכו בשמן","געשמירט מיט אויל"),oilSVG]},"pesachim");
 })();
+
+// Dec 21 (j) – drawn replacements
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800});
+const DOT=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="5" fill="${c}"/>`;
+const LT=(x,y,s,li,c)=>T(x,y,s,{fs:12,c:c||"#37474f",fw:800,a:li?"end":"start"});
+const MEAT=(x,y,c)=>`<path d="M${x-20} ${y} q0 -14 18 -14 q22 0 22 14 q0 12 -20 12 q-20 0 -20 -12Z" fill="${c||"#ef9a9a"}" stroke="#8d6e63" stroke-width="2"/>`;
+const FAT=(x,y,c)=>`<ellipse cx="${x}" cy="${y}" rx="14" ry="9" fill="${c||"#fff9c4"}" stroke="#bfa76f" stroke-width="2"/>`;
+const TAM=(x,y)=>`<circle cx="${x}" cy="${y}" r="9" fill="#78909c" fill-opacity=".85"/>`;
+// 7:4 – five things
+function fiveSVG(li){let h=TTL(R("Brought in tumah – but eaten in tumah?","חמשה דברים באין בטומאה","געבראכט בטומאה – אבער געגעסן בטומאה?"),li);
+ h+=BOX(18,52,484,150,GR,.05,12)+TXT(260,74,R("Five offerings: brought in tumah, NOT eaten in tumah","באין בטומאה ואינן נאכלין בטומאה","פינף קרבנות: געבראכט בטומאה, נישט געגעסן בטומאה"),li,GR,64);
+ [R("the omer","העומר","דער עומר"),R("the two loaves (Shavuos)","שתי הלחם","די שתי הלחם (שבועות)"),R("the lechem hapanim","לחם הפנים","דער לחם הפנים"),R("public shelamim","זבחי שלמי צבור","שלמי ציבור"),R("Rosh Chodesh goats","שעירי ראשי חדשים","די ראש חודש שעירים")].forEach((t,i)=>h+=DOT(X(50,li),92+i*22,GR)+LT(X(64,li),96+i*22,L(t,li),li));
+ h+=BOX(18,212,484,64,G,.06,12)+TXT(260,236,R("The Pesach brought in tumah – IS eaten in tumah","הפסח שבא בטומאה – נאכל בטומאה","דער פסח געבראכט בטומאה – ווערט יא געגעסן בטומאה"),li,G,64)+TXT(260,260,R("it came from the start only to be eaten","שלא בא מתחלתו אלא לאכילה","ער איז פון אנהייב נאר געקומען צום עסן"),li,"#455a64",64,11);
+ return SV(h,286)}
+// 7:5 – meat or fats tamei
+function fatSVG(li){let h=TTL(R("Meat or fats became tamei – is the blood thrown?","נטמא הבשר והחלב קיים","פלייש אדער חלב טמא געווארן – שפריצט מען דאס בלוט?"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=TXT(260,74,R("The Pesach","בפסח","דער פסח"),li,BL,30,13);
+ h+=BOX(a,84,236,110,RD,.05,12)+MEAT(a+80,118)+TAM(a+92,104)+FAT(a+156,118)+TXT(a+118,154,R("meat tamei, fats fine","נטמא הבשר והחלב קיים","פלייש טמא, חלב גוט"),li,"#37474f",30)+TXT(a+118,178,R("don't throw the blood","אינו זורק את הדם","מ׳שפריצט נישט"),li,RD,30);
+ h+=BOX(b,84,236,110,G,.05,12)+MEAT(b+80,118)+FAT(b+156,118)+TAM(b+166,106)+TXT(b+118,154,R("fats tamei, meat fine","נטמא החלב והבשר קיים","חלב טמא, פלייש גוט"),li,"#37474f",30)+TXT(b+118,178,R("throw the blood","זורק את הדם","מ׳שפריצט"),li,G,30);
+ h+=BOX(18,206,484,56,GD,.06,10)+TXT(260,228,R("Other korbanos: even if the meat is tamei and the fats fine","ובמוקדשין: אף על פי שנטמא הבשר והחלב קיים","אנדערע קרבנות: אפילו פלייש טמא און חלב גוט"),li,GD,64)+TXT(260,250,R("→ throw the blood","זורק את הדם","מ׳שפריצט"),li,G,64);
+ h+=TXT(260,280,R("(the Pesach is mainly for eating – the others, for the fats on the mizbe'ach)","","(דער פסח איז עיקר צום עסן)"),li,"#607d8b",66,11);
+ return SV(h,290)}
+// 7:6 – community tamei
+function comSVG(li){let h=TTL(R("When the people are tamei","נטמא קהל או רובו","ווען דער ציבור איז טמא"),li);
+ const BAR=(x,y,w,frac)=>`<rect x="${x}" y="${y}" width="${w}" height="20" rx="4" fill="#e8f5e9" stroke="#90a4ae"/><rect x="${li?x+w*(1-frac):x}" y="${y}" width="${w*frac}" height="20" rx="4" fill="#78909c"/>`;
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,54,236,170,GD,.05,12)+TXT(a+118,78,R("all or most are tamei","נטמא קהל או רובו","אלע אדער רוב טמא"),li,GD,30)+BAR(a+28,92,180,.7)+TXT(a+118,134,R("or the kohanim are tamei","או שהיו הכהנים טמאים","אדער די כהנים זענען טמא"),li,"#37474f",30,11)+TXT(a+118,170,R("→ brought in tumah","יעשה בטומאה","מ׳ברענגט בטומאה"),li,GD,30)+TXT(a+118,194,R("(on the 14th)","בארבעה עשר","(אום י״ד)"),li,"#607d8b",30,11);
+ h+=BOX(b,54,236,170,BL,.05,12)+TXT(b+118,78,R("a minority is tamei","נטמא מיעוט הקהל","א מיעוט איז טמא"),li,BL,30)+BAR(b+28,92,180,.25)+TXT(b+118,140,R("tahor ones → the first (14 Nisan)","הטהורין עושין את הראשון","טהורים → דער ערשטער (י״ד ניסן)"),li,G,30,11)+TXT(b+118,164,R("tamei ones → the second (14 Iyar)","והטמאין עושין את השני","טמאים → דער צווייטער (י״ד אייר)"),li,"#607d8b",30,11);
+ return SV(h,234)}
+// 7:7 – the tzitz
+function tzizSVG(li){let h=TTL(R("The tzitz atones – for what?","הציץ מרצה","דער ציץ איז מכפר – אויף וואס?"),li);
+ const tz=X(70,li);h+=`<path d="M${tz-40} 96 q40 -26 80 0" stroke="#5d4037" stroke-width="3" fill="none"/><rect x="${tz-26}" y="76" width="52" height="16" rx="6" fill="#ffd54f" stroke="#b8860b" stroke-width="2"/>`+TXT(tz,124,R("the tzitz","הציץ","דער ציץ"),li,"#b8860b",12);
+ h+=TXT(X(310,li),84,R("Blood already thrown – then found out it was tamei","הפסח שנזרק דמו ואחר כך נודע שהוא טמא","דאס בלוט שוין געשפריצט – נאכדעם געוואוסט אז ס׳איז טמא"),li,"#37474f",48,11);
+ const rows=[[R("the korban (meat/blood) was tamei","נטמא הבשר / הדם","דער קרבן (פלייש/בלוט) איז טמא"),R("the tzitz atones","הציץ מרצה","דער ציץ איז מכפר"),1],[R("the person was tamei","נטמא הגוף","דער מענטש איז טמא"),R("doesn't atone – Pesach Sheni","אין הציץ מרצה","נישט מכפר – פסח שני"),0],[R("tumah of a hidden grave (tehom)","טומאת התהום","טומאה פון א באהאלטענעם קבר (תהום)"),R("the tzitz atones","הציץ מרצה","דער ציץ איז מכפר"),1]];
+ rows.forEach((r,i)=>{const y=140+i*40;h+=BOX(18,y,484,34,r[2]?G:RD,.05,8)+TXT(X(170,li),y+22,r[0],li,"#37474f",36,11)+TXT(X(400,li),y+22,r[1],li,r[2]?G:RD,28,11)});
+ return SV(h,268)}
+// 7:8 – burning tamei Pesach
+function burnSVG(li){let h=TTL(R("Burning a Pesach that became tamei","נטמא שלם או רובו","פארברענען א פסח וואס איז טמא געווארן"),li);
+ const FIREP=(x,y)=>`<path d="M${x-16} ${y+14} h32" stroke="#6d4c41" stroke-width="5"/>`+[-8,0,8].map(d=>`<path d="M${x+d} ${y+10} q-8 -12 0 -26 q8 14 0 26Z" fill="#ff7043"/>`).join("");
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,54,236,150,RD,.05,12)+`<rect x="${a+86}" y="76" width="64" height="40" fill="#ffe082" stroke="#8d6e63"/><path d="M${a+86} 76 l10 -10 l10 10 l11 -10 l11 10 l11 -10 l11 10" fill="#ffe082" stroke="#8d6e63"/>`+FIREP(a+118,130)+TXT(a+118,166,R("all or most tamei","נטמא שלם או רובו","גאנץ אדער רוב טמא"),li,"#37474f",30)+TXT(a+118,188,R("before the Bira, with mizbe'ach wood","לפני הבירה מעצי המערכה","פאר דער בירה, מיט מזבח-האלץ"),li,RD,34,11);
+ h+=BOX(b,54,236,150,GD,.05,12)+`<path d="M${b+88} 112 v-26 l30 -20 l30 20 v26Z" fill="#d7ccc8" stroke="#5d4037"/>`+FIREP(b+118,130)+TXT(b+118,166,R("a little tamei, or leftover","נטמא מיעוטו, והנותר","א ביסל טמא, אדער נותר"),li,"#37474f",30)+TXT(b+118,188,R("at home or on the roof, own wood","בחצרותיהן או על גגותיהן מעצי עצמן","אינדערהיים, מיט אייגן האלץ"),li,GD,34,11);
+ h+=TXT(260,228,R("Stingy people burned it before the Bira – to use the mizbe'ach wood","הציקנין שורפין אותו לפני הבירה – בשביל ליהנות מעצי המערכה","קמצנים האבן עס פארברענט פאר דער בירה – צוליב דאס האלץ"),li,"#607d8b",66,11);
+ return SV(h,240)}
+REPL({"7-4":[R("Eaten in tumah","נאכל בטומאה","געגעסן בטומאה"),fiveSVG],"7-5":[R("Meat or fats tamei","בשר או חלב טמא","פלייש אדער חלב טמא"),fatSVG],"7-6":[R("The people tamei","נטמא קהל","דער ציבור טמא"),comSVG],"7-7":[R("The tzitz","הציץ","דער ציץ"),tzizSVG],"7-8":[R("Burning it","שריפתו","פארברענען"),burnSVG]},"pesachim");
+})();
