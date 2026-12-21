@@ -75,9 +75,14 @@ let shotTok=0,h2cP=null;
 function h2c(){if(window.html2canvas)return Promise.resolve(window.html2canvas);if(h2cP)return h2cP;
  const ld=src=>new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=()=>window.html2canvas?res(window.html2canvas):rej();s.onerror=rej;document.head.appendChild(s)});
  h2cP=ld(location.origin+"/js/html2canvas.min.js").catch(()=>ld("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js")).catch(()=>{h2cP=null;return null});return h2cP}
-async function autoShot(){try{const f=await h2c();if(!f)return null;
+async function autoShot(){try{if(window.parent!==window){try{if(window.parent.fbAutoShot)return await window.parent.fbAutoShot()}catch(e){}}const f=await h2c();if(!f)return null;
  const c=await Promise.race([f(document.body,{x:window.scrollX,y:window.scrollY,width:window.innerWidth,height:window.innerHeight,windowWidth:document.documentElement.clientWidth,scale:Math.min(window.devicePixelRatio||1,1.5),useCORS:true,logging:false,backgroundColor:"#ffffff",ignoreElements:e=>e.id==="fbDlg"}),new Promise(r=>setTimeout(()=>r(null),15000))]);
- if(!c)return null;let w=c.width,h=c.height,m=1280;if(w>m||h>m){const s=m/Math.max(w,h);w=Math.round(w*s);h=Math.round(h*s)}
+ if(!c)return null;
+ // split screen (Gemara + Daf Bites): html2canvas leaves iframes blank – draw each visible same-site iframe into the picture at its place
+ try{const sc=c.width/window.innerWidth,cx=c.getContext("2d");for(const fr of document.querySelectorAll("iframe")){try{const r=fr.getBoundingClientRect();if(r.width<40||r.height<40||r.bottom<=0||r.top>=window.innerHeight||getComputedStyle(fr).display==="none")continue;const dd=fr.contentDocument,fw=fr.contentWindow;if(!dd||!dd.body)continue;
+  const ic=await Promise.race([f(dd.body,{x:fw.scrollX,y:fw.scrollY,width:fw.innerWidth,height:fw.innerHeight,windowWidth:dd.documentElement.clientWidth,scale:Math.min(window.devicePixelRatio||1,1.5),useCORS:true,logging:false,backgroundColor:"#ffffff",ignoreElements:e=>e.id==="fbDlg"}),new Promise(z=>setTimeout(()=>z(null),12000))]);
+  if(ic)cx.drawImage(ic,r.left*sc,r.top*sc,r.width*sc,r.height*sc)}catch(e){}}}catch(e){}
+ let w=c.width,h=c.height,m=1280;if(w>m||h>m){const s=m/Math.max(w,h);w=Math.round(w*s);h=Math.round(h*s)}
  const o=document.createElement("canvas");o.width=w;o.height=h;o.getContext("2d").drawImage(c,0,0,w,h);let q=.75,d=o.toDataURL("image/jpeg",q);while(d.length>650000&&q>.3){q-=.15;d=o.toDataURL("image/jpeg",q)}return d}catch(e){return null}}
 function open(ab,card){about=typeof ab==="string"?ab:"";shot=null;const d=dlg(),L=lg(),b=d.firstChild;b.dir=L==="en"?"ltr":"rtl";const dir=hasDir();
  if(dir){const a=card||curCard(),id=a&&a.id.match(/^m(\d+)-(\d+)$/);D={mas:mas,c:id?+id[1]:1,m:id?+id[2]:0}}
@@ -102,7 +107,7 @@ async function send(){const b=document.getElementById("fbBox"),m=b.querySelector
  btn.disabled=true;m.textContent=t("sending");
  try{const r=await fetch(URL,{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(body)});
   if(!r.ok)throw new Error(r.status);m.textContent=t("ok");setTimeout(close,1800)}catch(e){m.textContent=t("err");btn.disabled=false}}
-window.openFeedback=open;
+window.openFeedback=open;window.fbAutoShot=autoShot;
 // ⚙️ panel button
 function panel(){const sp=document.getElementById("setp")||document.getElementById("dsetp");if(!sp){const hd=document.querySelector("header");if(hd&&!document.getElementById("fbHd")){const o=document.createElement("a");o.id="fbHd";o.href="#";o.textContent="💬";o.title=t("title");o.onclick=e=>{e.preventDefault();open(document.title)};hd.appendChild(o)}return}let o=document.getElementById("fbOpen");if(!o){o=document.createElement("button");o.id="fbOpen";o.onclick=()=>{document.body.classList.remove("set-open","dset-open");open(hasDir()?"":document.title)};sp.appendChild(o)}
  if(o.textContent!==t("btn"))o.textContent=t("btn")}
