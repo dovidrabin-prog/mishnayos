@@ -422,3 +422,66 @@ function vidSVG(li){let h=TTL(R("The first viduy – over his bull","בא לו �
  return SV(h,252)}
 REPL({"3-4":[R("The first tevilah","טבילה ראשונה","די ערשטע טבילה"),tev1SVG],"3-5":[R("Ketores times · warm water","זמני הקטורת · חמין","קטורת · הייס וואסער"),ketSVG],"3-6":[R("Into white garments","בגדי לבן","ווייסע בגדים"),whiteSVG],"3-7":[R("The white garments","בגדי לבן","די ווייסע בגדים"),worthSVG],"3-8":[R("The first viduy","וידוי ראשון","דער ערשטער וידוי"),vidSVG]},"yoma");
 })();
+
+// Dec 21 (e) – drawn replacements
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const ANIM=(x,y,s=1,c=BR)=>`<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="0" rx="34" ry="16" fill="${c}" fill-opacity=".25" stroke="${c}" stroke-width="2.5"/><line x1="-22" y1="12" x2="-24" y2="38" stroke="${c}" stroke-width="4"/><line x1="-10" y1="14" x2="-10" y2="38" stroke="${c}" stroke-width="4"/><line x1="12" y1="14" x2="12" y2="38" stroke="${c}" stroke-width="4"/><line x1="24" y1="12" x2="26" y2="38" stroke="${c}" stroke-width="4"/><path d="M30 -6 L44 -26 L56 -20 L42 -2Z" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width="2.5"/><line x1="46" y1="-26" x2="44" y2="-38" stroke="${c}" stroke-width="3"/></g>`;
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const KG=(x,y,c=GD)=>P(x,y,c)+`<rect x="${x-9}" y="${y-22}" width="18" height="7" rx="3" fill="#fff" stroke="${c}" stroke-width="1.5"/>`;
+const GOAT=(x,y,s=.6,red=0,fl=0)=>`<g transform="translate(${x},${y}) scale(${fl?-s:s},${s})">${ANIM(0,0,1,"#795548")}<path d="M30 -24 l6 -10 M24 -24 l2 -10" stroke="#5d4037" stroke-width="3"/>${red?'<path d="M22 -20 q8 -6 16 0" stroke="#d32f2f" stroke-width="5" fill="none"/>':""}</g>`;
+const URN=(x,y)=>`<path d="M${x-18} ${y-16} L${x+18} ${y-16} L${x+14} ${y+16} L${x-14} ${y+16}Z" fill="#bcaaa4" stroke="#6d4c41" stroke-width="2"/>`+`<rect x="${x-10}" y="${y-26}" width="8" height="14" fill="#ffd54f" stroke="#ff8f00"/><rect x="${x+2}" y="${y-26}" width="8" height="14" fill="#ffd54f" stroke="#ff8f00"/>`;
+// 3:9 – two goats, two lots
+function lotsSVG(li){let h=TTL(R("Two goats and two lots","שני שעירים וקלפי","צוויי ציגן און צוויי גורלות"),li);
+ h+=GOAT(X(100,li),110,.6,0,li)+GOAT(X(420,li),110,.6,0,!li)+URN(X(260,li),104);
+ h+=KG(X(260,li),160)+P(X(320,li),160,BL)+P(X(200,li),160,GR)+T(X(320,li),196,L(R("Segan (right)","הסגן בימינו","סגן (רעכטס)"),li),{fs:11,c:BL,fw:800})+T(X(200,li),196,L(R("head of beis av (left)","ראש בית אב משמאלו","ראש בית אב (לינקס)"),li),{fs:11,c:GR,fw:800});
+ h+=T(260,226,L(R("East of the Azarah, north of the mizbe'ach","במזרח העזרה, צפון למזבח","מזרח פון דער עזרה, צפון פונעם מזבח"),li),{fs:12,c:"#37474f",fw:800})+T(260,246,L(R("The lots were of wood – Ben Gamla made them of gold","של אשכרוע היו – ועשאן בן גמלא של זהב","בן גמלא האט געמאכט די גורלות פון גאלד"),li),{fs:fs(L(R("The lots were of wood – Ben Gamla made them of gold","של אשכרוע היו – ועשאן בן גמלא של זהב","בן גמלא האט געמאכט די גורלות פון גאלד"),li),12,70),c:GD,fw:800});
+ return SV(h,258)}
+// 3:10 – remembered for praise
+function praiseSVG(li){let h=TTL(R("Remembered for praise","ואלו לשבח","דערמאנט צום שבח"),li);
+ const it=[[R("Ben Gamla","בן גמלא","בן גמלא"),R("gold lots","גורלות של זהב","גאלדענע גורלות")],[R("Ben Katin","בן קטין","בן קטין"),R("12 spouts and a machine for the kiyor","שנים עשר דד לכיור ומוכני","12 קראנען און א מאשין פארן כיור")],[R("King Munbaz","מונבז המלך","מונבז המלך"),R("gold handles for the Yom Kippur vessels","ידות הכלים של יום הכפורים של זהב","גאלדענע הענטלעך פאר די כלים")],[R("Queen Heleni","הילני אמו","הילני המלכה"),R("gold lamp · gold tablet with the sotah parshah","נברשת של זהב · טבלא של זהב שפרשת סוטה כתובה עליה","גאלדענע לאמפ · גאלדענע טאוול מיט פרשת סוטה")],[R("Nikanor","ניקנור","ניקנור"),R("miracles happened to his doors","נעשו נסים לדלתותיו","נסים מיט זיינע טירן")]];
+ it.forEach((r,i)=>{const y=54+i*42;h+=`<rect x="18" y="${y}" width="484" height="36" rx="8" fill="${GD}" fill-opacity=".07" stroke="${GD}"/>`+`<circle cx="${X(38,li)}" cy="${y+18}" r="9" fill="#ffd54f" stroke="#ff8f00"/>`+T(X(56,li),y+23,L(r[0],li),{fs:13,c:GD,fw:900,a:li?"end":"start"})+T(X(492,li),y+23,L(r[1],li),{fs:fs(L(r[1],li),12,42),c:"#37474f",fw:800,a:li?"start":"end"})});
+ return SV(h,270)}
+// 3:11 – remembered for shame
+function shameSVG(li){let h=TTL(R("Remembered for shame – they kept their skill to themselves","ואלו לגנאי","דערמאנט צום גנאי – זיי האבן נישט געוואלט לערנען"),li);
+ const it=[[R("Beis Garmu","של בית גרמו","בית גרמו"),R("baking lechem hapanim","לא רצו ללמד על מעשה לחם הפנים","באקן לחם הפנים")],[R("Beis Avtinas","של בית אבטינס","בית אבטינס"),R("making the ketores","על מעשה הקטורת","מאכן די קטורת")],[R("Hugras ben Levi","הוגרס בן לוי","הוגרס בן לוי"),R("a way of singing","פרק בשיר","א וועג פון זינגען")],[R("Ben Kamtzar","בן קמצר","בן קמצר"),R("a way of writing","על מעשה הכתב","א וועג פון שרייבן")]];
+ it.forEach((r,i)=>{const col=i%2,row=Math.floor(i/2),x=X(18+col*246,li,238),y=56+row*62;h+=BOX(x,y,238,54,RD,.05,10)+T(x+119,y+22,L(r[0],li),{fs:13,c:RD,fw:900})+T(x+119,y+42,L(r[1],li),{fs:fs(L(r[1],li),12,30),c:"#37474f",fw:800})});
+ h+=BOX(18,186,484,34,G,.07,10)+T(260,208,L(R("Those who gave: “Zecher tzaddik livracha”","על הראשונים נאמר: זכר צדיק לברכה","די וואס האבן געגעבן: ״זכר צדיק לברכה״"),li),{fs:12,c:G,fw:800});
+ h+=BOX(18,226,484,34,RD,.05,10)+T(260,248,L(R("Those who held back: “Vesheim resha'im yirkav”","ועל אלו נאמר: ושם רשעים ירקב","די וואס האבן באהאלטן: ״ושם רשעים ירקב״"),li),{fs:12,c:RD,fw:800});
+ return SV(h,272)}
+// 4:2 – red strip · second viduy
+function redSVG(li){let h=TTL(R("The red strip and the second viduy","קשר לשון של זהורית","די רויטע שנור און דער צווייטער וידוי"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,56,236,104,RD,.05,12)+GOAT(a+70,104,.55,1,li)+T(a+160,96,L(R("for Azazel","לעזאזל","פאר עזאזל"),li),{fs:13,c:RD,fw:900})+T(a+160,116,L(R("red strip on its head","בראשו","רויטע שנור אויפ׳ן קאפ"),li),{fs:11,c:"#37474f",fw:800})+T(a+118,148,L(R("faces where it is sent","כנגד בית שילוחו","קעגן וואו מ׳שיקט אים"),li),{fs:11,c:"#455a64",fw:700});
+ h+=BOX(b,56,236,104,BL,.05,12)+GOAT(b+70,104,.55,0,li)+T(b+160,96,L(R("for Hashem","לשם","לשם"),li),{fs:13,c:BL,fw:900})+T(b+118,148,L(R("faces where it is slaughtered","כנגד בית שחיטתו","קעגן וואו מ׳שעכט אים"),li),{fs:11,c:"#455a64",fw:700});
+ h+=T(260,184,L(R("Second viduy on his bull: himself, his household and all the kohanim","וידוי שני על פרו: אני וביתי ובני אהרן עם קדושיך","צווייטער וידוי אויף זיין פר: ער, זיין הויז און אלע כהנים"),li),{fs:fs(L(R("Second viduy on his bull: himself, his household and all the kohanim","וידוי שני על פרו: אני וביתי ובני אהרן עם קדושיך","צווייטער וידוי אויף זיין פר: ער, זיין הויז און אלע כהנים"),li),12,70),c:"#37474f",fw:800});
+ h+=BOX(18,198,484,32,GR,.05,10)+T(260,219,L(R("Rabbi Meir (our mishna): aviti, pashati, chatati","רבי מאיר (משנתנו): עויתי פשעתי חטאתי","רבי מאיר (אונזער משנה): עויתי פשעתי חטאתי"),li),{fs:12,c:GR,fw:800});
+ h+=BOX(18,236,484,32,G,.07,10)+T(260,257,L(R("Chachamim ✓: chatati, aviti, pashati","חכמים ✓: חטאתי עויתי פשעתי","חכמים ✓: חטאתי עויתי פשעתי"),li),{fs:12,c:G,fw:800});
+ return SV(h,280)}
+// 4:3 – the bull's blood · the coals
+function coalSVG(li){let h=TTL(R("The bull's blood and the coals","שחטו וקבל את דמו","דאס בלוט פונעם פר און די קוילן"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,56,236,140,"#c62828",.04,12)+`<path d="M${a+80} 104 Q${a+118} 140 ${a+156} 104Z" fill="#c62828" stroke="#7f0000" stroke-width="2"/>`+`<path d="M${a+124} 78 L${a+112} 112" stroke="#8d6e63" stroke-width="4"/>`+P(a+170,96,BL,null,li,12)+T(a+118,146,L(R("blood in a bowl – someone stirs it","נותנו למי שהוא ממרס בו","בלוט אין א שיסל – מ׳מישט"),li),{fs:fs(L(R("blood in a bowl – someone stirs it","נותנו למי שהוא ממרס בו","בלוט אין א שיסל – מ׳מישט"),li),12,32),c:"#37474f",fw:800})+T(a+118,166,L(R("so it won't congeal","כדי שלא יקרוש","כדי ס׳זאל נישט פארגליווערן"),li),{fs:11,c:"#c62828",fw:800});
+ h+=BOX(b,56,236,140,"#e65100",.04,12)+`<rect x="${b+60}" y="96" width="70" height="16" rx="3" fill="#ffd54f" stroke="#ff8f00" stroke-width="2"/><rect x="${b+130}" y="100" width="40" height="7" fill="#ff8f00"/>`+[0,1,2,3].map(i=>`<circle cx="${b+72+i*16}" cy="92" r="7" fill="#e65100"/>`).join("")+T(b+118,146,L(R("fire pan – the inner, well-burned coals","נטל את המחתה – מגחלים המעוכלות הפנימיות","מחתה – די אינעווייניגסטע קוילן"),li),{fs:fs(L(R("fire pan – the inner, well-burned coals","נטל את המחתה – מגחלים המעוכלות הפנימיות","מחתה – די אינעווייניגסטע קוילן"),li),12,32),c:"#37474f",fw:800})+T(b+118,166,L(R("placed on the 4th row in the Azarah","והניחה על רובד הרביעי","אוועקגעלייגט אויף דער 4טער ריי"),li),{fs:11,c:"#e65100",fw:800});
+ return SV(h,208)}
+REPL({"3-9":[R("Two goats, two lots","שני שעירים","צוויי ציגן"),lotsSVG],"3-10":[R("Remembered for praise","לשבח","צום שבח"),praiseSVG],"3-11":[R("Remembered for shame","לגנאי","צום גנאי"),shameSVG],"4-2":[R("The red strip · the second viduy","לשון של זהורית · וידוי שני","די רויטע שנור · צווייטער וידוי"),redSVG],"4-3":[R("The bull's blood · the coals","דם הפר · הגחלים","דאס בלוט · די קוילן"),coalSVG]},"yoma");
+})();
