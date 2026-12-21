@@ -399,3 +399,78 @@ function e26(li){let h=TTL(R("Rabbi Ila'i heard three things from Rabbi Eliezer"
  return SV(h,212)}
 REPL({"2-2":[R("Closer or further","להקריב ולהרחיק","נענטער אדער ווייטער"),e22],"2-3":[R("How big","כמה גדול","ווי גרויס"),e23],"2-4":[R("A road; which wells","דרך; איזה באר","א וועג; וועלכע ברונעמס"),e24],"2-5":[R("A fenced garden","גינה מוקפת","א פארצוימטער גארטן"),e25],"2-6":[R("Rabbi Ila'i","רבי אלעאי","רבי אלעאי"),e26]},"eruvin");
 })();
+
+// Dec 21 (d) – drawn replacements for emoji panels
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800});
+const BREAD=(x,y)=>`<path d="M${x-16} ${y+8} q0 -18 16 -18 q16 0 16 18Z" fill="#d7a86e" stroke="#8d6e63" stroke-width="2"/>`;
+const TREE=(x,y)=>`<rect x="${x-5}" y="${y}" width="10" height="70" fill="#8d6e63"/><circle cx="${x}" cy="${y-6}" r="28" fill="#a5d6a7" stroke="#388e3c"/>`;
+const PP=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="6" fill="#ffe0b2" stroke="#8d6e63"/><rect x="${x-7}" y="${y+7}" width="14" height="14" rx="4" fill="${c||"#fff"}" stroke="#90a4ae"/>`;
+// 3:1
+function e31(li){let h=TTL(R("What may an eruv be made with?","בכל מערבין","מיט וואס מאכט מען אן עירוב?"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,52,236,80,G,.05,10)+BREAD(a+60,92)+`<ellipse cx="${a+100}" cy="94" rx="10" ry="7" fill="#ffecb3" stroke="#8d6e63"/>`+TXT(a+170,90,R("any food","בכל מערבין","יעדע עסן"),li,G,14)+OK(a+170,120);
+ h+=BOX(b,52,236,80,RD,.05,10)+`<path d="M${b+42} 80 h20 l-3 26 h-14Z" fill="#e3f2fd" stroke="#64b5f6" stroke-width="2"/><rect x="${b+82}" y="84" width="16" height="22" rx="3" fill="#fff" stroke="#90a4ae"/>`+TXT(b+164,90,R("except water and salt","חוץ מן המים ומן המלח","אחוץ וואסער און זאלץ"),li,RD,20,11)+NO(b+164,120);
+ h+=TXT(260,154,R("(the same two are excluded for maaser sheni money and a vow against “food”)","והכל ניקח בכסף מעשר חוץ מן המים ומן המלח, והנודר מן המזון","(די זעלבע צוויי – ביי מעשר שני געלט און א נדר פון ״עסן״)"),li,"#607d8b",66,11);
+ h+=BOX(18,166,484,90,BL,.05,10)+TXT(260,186,R("Even food he himself may not eat – it is fit for others:","ראוי לאחרים","אפילו עסן וואס ער אליין טאר נישט – טויג פאר אנדערע:"),li,BL,66,11);
+ [R("a nazir – with wine","מערבין לנזיר ביין","פאר א נזיר – מיט וויין"),R("a Yisrael – with terumah (Sumchos: only chullin)","ולישראל בתרומה; סומכוס: בחולין","פאר א ישראל – מיט תרומה (סומכוס: נאר חולין)"),R("a kohen – in a beis hapras (Rabbi Yehuda: even in a cemetery)","ולכהן בבית הפרס; רבי יהודה: אפילו בבית הקברות","פאר א כהן – אין א בית הפרס (רבי יהודה: אפילו אויפ׳ן בית עולם)")].forEach((t,i)=>h+=TXT(260,208+i*18,t,li,"#37474f",66,11));
+ return SV(h,266)}
+// 3:2
+function e32(li){let h=TTL(R("Which food – and who may bring it","מערבין בדמאי","וועלכע עסן – און ווער מעג עס ברענגען"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,52,236,92,G,.05,10)+TXT(a+118,74,R("may be eaten → valid","ראוי לאכילה – מערבין","מ׳מעג עסן → כשר"),li,G,30)+TXT(a+118,98,R("demai, redeemed maaser sheni,","דמאי, מעשר שני שנפדה,","דמאי, אויסגעלייזטער מעשר שני,"),li,"#37474f",32,11)+TXT(a+118,116,R("tithed maaser rishon","מעשר ראשון שניטלה תרומתו","מעשר ראשון; כהנים: תרומה"),li,"#37474f",32,11);
+ h+=BOX(b,52,236,92,RD,.05,10)+TXT(b+118,74,R("forbidden to eat → not valid","אסור באכילה – אין מערבין","טאר נישט עסן → נישט כשר"),li,RD,30)+TXT(b+118,98,R("tevel, unredeemed maaser sheni","טבל, מעשר שני שלא נפדה","טבל, נישט אויסגעלייזט מעשר שני"),li,"#37474f",32,11)+TXT(b+118,116,R("untithed maaser rishon","מעשר ראשון שלא ניטלה תרומתו","מעשר ראשון אן תרומה"),li,"#37474f",32,11);
+ h+=TXT(260,166,R("Who brings it to the place?","ביד מי שולחין","ווער ברענגט עס אהין?"),li,"#37474f",40,13);
+ h+=BOX(a,178,236,62,RD,.05,10)+TXT(a+118,200,R("sent with a deaf-mute, shoteh or child","ביד חרש, שוטה וקטן","געשיקט מיט א חרש, שוטה אדער קטן"),li,"#37474f",32,11)+TXT(a+118,222,R("→ no eruv","אינו ערוב","נישט קיין עירוב"),li,RD,30);
+ h+=BOX(b,178,236,62,G,.05,10)+TXT(b+118,200,R("an adult takes it from them","אמר לאחר לקבלו ממנו","א גרויסער נעמט עס פון זיי"),li,"#37474f",32,11)+TXT(b+118,222,R("→ valid","הרי זה ערוב","כשר"),li,G,30);
+ return SV(h,250)}
+// 3:3
+function e33(li){let h=TTL(R("Where was the eruv put?","נתנו באילן","וואו האט מען אוועקגעלייגט דעם עירוב?"),li);
+ const it=[[TREE(0,0)+BREAD(18,-14),R("tree, above 10 tefachim","באילן למעלה מעשרה","אין א בוים, העכער 10 טפחים"),0],[TREE(0,0)+BREAD(18,40),R("below 10 tefachim","למטה מעשרה טפחים","נידעריגער ווי 10 טפחים"),1],[`<rect x="-16" y="-4" width="32" height="74" fill="#5d4037" fill-opacity=".25" stroke="#5d4037"/>`+BREAD(0,60),R("in a pit, even 100 amos deep","בבור – אפילו עמוק מאה אמה","אין א גרוב – אפילו 100 אמות טיף"),1],[`<rect x="-3" y="-20" width="6" height="90" fill="#8d6e63"/>`+BREAD(0,-24),R("atop a pole in the ground","בראש הקנה תלוש ונעוץ","אויף א שטעקן אריינגעשטעקט"),1]];
+ it.forEach((c,i)=>{const x=X(18+(i%2)*248,li,236),y=52+Math.floor(i/2)*82;h+=BOX(x,y,236,76,c[2]?G:RD,.05,10)+`<g transform="translate(${x+(li?196:40)},${y+30}) scale(.55)">${c[0]}</g>`+TXT(x+(li?96:140),y+34,c[1],li,"#37474f",22,11)+(c[2]?OK(x+(li?96:140),y+62):NO(x+(li?96:140),y+62))});
+ h+=BOX(18,220,484,52,BL,.05,10)+TXT(260,240,R("In a locked cupboard and the key was lost → still valid","נתנו במגדל ואבד המפתח – הרי זה ערוב","אין א פארשלאסענעם שאנק, דער שליסל פארלוירן → כשר"),li,BL,66,11)+TXT(260,260,R("not sure the key is there: Tanna Kamma ✓ valid · Rabbi Eliezer: not","אינו יודע שהמפתח במקומו – רבי אליעזר: אינו ערוב","נישט זיכער: תנא קמא ✓ כשר · רבי אליעזר: נישט"),li,"#607d8b",66,11);
+ return SV(h,282)}
+// 3:4
+function e34(li){let h=TTL(R("The eruv was lost – before or after dark?","נתגלגל חוץ לתחום","דער עירוב איז פארלוירן געווארן – פאר אדער נאך נאכט?"),li);
+ h+=TXT(260,70,R("rolled out of the techum, buried, burnt, or terumah became tamei","נתגלגל חוץ לתחום, נפל עליו גל, נשרף, או תרומה ונטמאת","ארויסגעקייקלט פונעם תחום, באגראבן, פארברענט, אדער תרומה טמא געווארן"),li,"#37474f",66,11);
+ const tx=x=>li?520-x:x;h+=`<line x1="${tx(40)}" y1="104" x2="${tx(480)}" y2="104" stroke="#90a4ae" stroke-width="3"/><rect x="${li?520-300:220}" y="94" width="80" height="20" fill="#7986cb" fill-opacity=".4"/>`+TXT(tx(260),132,R("twilight – the eruv takes effect","בין השמשות – קונה עירוב","בין השמשות – דער עירוב ווירקט"),li,"#3949ab",34,11);
+ h+=TXT(tx(120),92,R("before dark","מבעוד יום","פאר נאכט"),li,RD,14,11)+TXT(tx(410),92,R("after dark","משחשכה","נאך נאכט"),li,G,14,11);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,144,236,44,RD,.05,10)+TXT(a+118,170,R("lost before dark → no eruv","אינו ערוב","פאר נאכט → נישט קיין עירוב"),li,RD,32,11);
+ h+=BOX(b,144,236,44,G,.05,10)+TXT(b+118,170,R("lost after dark → valid","הרי זה ערוב","נאך נאכט → כשר"),li,G,32,11);
+ h+=TXT(260,208,R("In doubt?","אם ספק","א ספק?"),li,"#37474f",30,13);
+ h+=BOX(a,218,236,52,GR,.05,10)+TXT(a+118,238,R("Rabbi Meir & Rabbi Yehuda:","רבי מאיר ורבי יהודה:","רבי מאיר און רבי יהודה:"),li,GR,32,11)+TXT(a+118,258,R("“donkey-camel driver” – stuck","הרי זה חמר גמל","״א חמר גמל״ – פארשטעקט ביידע זייטן"),li,"#37474f",32,11);
+ h+=BOX(b,218,236,52,G,.06,10)+TXT(b+118,238,R("Rabbi Yosi & Rabbi Shimon ✓:","רבי יוסי ורבי שמעון ✓:","רבי יוסי און רבי שמעון ✓:"),li,G,32,11)+TXT(b+118,258,R("a doubtful eruv is valid","ספק ערוב כשר","א ספק עירוב איז כשר"),li,"#37474f",32,11);
+ return SV(h,280)}
+// 3:5
+function e35(li){let h=TTL(R("Two eruvin – east and west – decide later","מתנה אדם על ערובו","צוויי עירובין – מזרח און מערב – באשליסן שפעטער"),li);
+ const cx=260;h+=`<rect x="${cx-30}" y="62" width="60" height="44" fill="#ffe082" stroke="#8d6e63"/>`+TXT(cx,124,R("his town","עירו","זיין שטאט"),li,"#5d4037",12,11);
+ h+=`<line x1="${cx-40}" y1="84" x2="${cx-150}" y2="84" stroke="#90a4ae" stroke-width="2" stroke-dasharray="5 4"/><line x1="${cx+40}" y1="84" x2="${cx+150}" y2="84" stroke="#90a4ae" stroke-width="2" stroke-dasharray="5 4"/>`+`<path d="M${cx-178} 92 q0 -18 18 -18 q18 0 18 18Z" fill="#d7a86e" stroke="#8d6e63"/><path d="M${cx+142} 92 q0 -18 18 -18 q18 0 18 18Z" fill="#d7a86e" stroke="#8d6e63"/>`;
+ h+=T(cx-160,112,L(li?R("east","מזרח","מזרח"):R("west","מערב","מערב"),li),{fs:12,c:BL,fw:800})+T(cx+160,112,L(li?R("west","מערב","מערב"):R("east","מזרח","מזרח"),li),{fs:12,c:BL,fw:800});
+ const rows=[[R("Raiders come from the east → my eruv is west","באו גוים מן המזרח – ערובי למערב","שונאים פון מזרח → מיין עירוב איז מערב"),RD],[R("A sage comes from the east → my eruv is east","בא חכם מן המזרח – ערובי למזרח","א חכם פון מזרח → מיין עירוב איז מזרח"),G],[R("Neither → I am like the people of my town","לא באו – הריני כבני עירי","קיינער נישט → איך בין ווי מיין שטאט"),BL]];
+ rows.forEach((r,i)=>{const y=134+i*36;h+=BOX(18,y,484,30,r[1],.05,8)+TXT(260,y+20,r[0],li,r[1],66,11)});
+ h+=TXT(260,260,R("Rabbi Yehuda: if one of the sages is his rebbi – he goes to his rebbi","רבי יהודה: אם היה אחד מהן רבו – הולך אצל רבו","רבי יהודה: אויב איינער פון זיי איז זיין רבי – גייט ער צו זיין רבי"),li,"#607d8b",66,11);
+ return SV(h,272)}
+REPL({"3-1":[R("Any food","בכל מערבין","יעדע עסן"),e31],"3-2":[R("Which food; who brings it","איזה מאכל; ביד מי","וועלכע עסן; ווער"),e32],"3-3":[R("Where it was put","היכן נתנו","וואו"),e33],"3-4":[R("Before or after dark","מבעוד יום או משחשכה","פאר אדער נאך נאכט"),e34],"3-5":[R("Two eruvin","שני ערובין","צוויי עירובין"),e35]},"eruvin");
+})();
