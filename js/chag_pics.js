@@ -314,3 +314,50 @@ function cWhen(li){const W=460,H=300;let h="",g="";const X=x=>li?W-x:x;
 ADDMORE({"1-3":[R("Korbanos on the Moed","עולות ושלמים במועד","קרבנות אין מועד"),cWhen,"cg13"],"2-4":[R("Shavuos and Shabbos","יום טבוח","שבועות און שבת"),cShavuos,"cg24"],"1-4":[R("Simchah – with what","במה יוצאין ידי שמחה","מיט וואס שמחה"),cSimcha,"cg14"],"2-3":[R("On Yom Tov itself","מביאין ביום טוב","אום יום טוב אליין"),cYomTov,"cg23"],"3-6":[R("All are chaverim","כל ישראל חברים","אלע זענען חברים"),cChaverim,"cg36"],"3-7":[R("After the regel","עבר הרגל","נאכ׳ן רגל"),cAfter,"cg37"],"3-1":[R("Terumah vs kodesh","חומר בקודש","תרומה און קודש"),cTK31,"cg31"],"3-2":[R("More for kodesh","עוד חומר בקודש","נאך ביי קודש"),cTK32,"cg32"],"3-3":[R("Terumah vs kodesh","חומר בקודש","תרומה און קודש"),cTK33,"cg33"],"2-6":[R("Immersed for which level?","הטובל לחולין…","פאר וועלכער מדרגה געטובלט?"),cTevila,"cg26"],"1-8":[R("Mountains on a hair","הררים התלויין בשערה","בערג אויף א האר"),cHair,"cg18"],"2-2":[R("The five pairs","הזוגות","די פינף זוגות"),cZugos,"cg22"],"2-7":[R("Levels of taharah","מעלות בטהרה","מדרגות פון טהרה"),cLevels,"cg27"],"1-6":[R("Making up the chagigah","תשלומין","משלים זיין די חגיגה"),cMakeup,"cg16"],"2-5":[R("Washing and dipping the hands","נטילה וטבילת ידיים","הענט וואשן און טובל זיין"),cHands,"cg25"],"1-2":[R("Re'iyah and chagigah","ראייה וחגיגה","ראיה און חגיגה"),cMaah,"cg12"],"2-1":[R("How many may learn","כמה לומדים","וויפל מעגן לערנען"),cTeach,"cg21"],"1-1":[R("Which child?","איזהו קטן","וועלכעס קינד?"),cChild,"cg11"],"1-5":[R("Shelamim or olos?","שלמים או עולות","שלמים אדער עולות?"),cEaters,"cg15"],"3-8":[R("The vessels of the Mikdash","כלי המקדש","די כלים פונעם מקדש"),cVessels,"cg38"]},"chagigah");
 
 })();
+
+// added Dec 21 – more pictures
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const ADD=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach((Lg,li)=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig))x[Lg].s.push({fig:{t:a[0],svg:a[1]}})})});
+// 3:4 – wine and oil from an am ha'aretz
+function pressSVG(li){let h=TTL(R("Wine and oil from an am ha'aretz – when is he trusted?","עם הארץ ביין ובשמן – מתי נאמן?","אן עם הארץ מיט וויין און אויל – ווען גלייבט מען אים?"),li);
+ const rows=[[R("At the winepress / olive press","בשעת הגיתות והבדים","ביי דער פרעס צייט"),R("trusted – even for terumah","נאמן – אף על התרומה","מ׳גלייבט – אפילו פאר תרומה"),G,1],
+             [R("All year, in Yehudah","כל השנה ביהודה","א גאנץ יאר, אין יהודה"),R("trusted for the wine and oil of kodesh","נאמנין על טהרת יין ושמן","מ׳גלייבט פאר קדשים וויין און אויל"),G,1],
+             [R("After the press season","אחר הגיתות","נאך דער פרעס צייט"),R("not accepted – left for the next season","אין מקבלין – יניחנו לגת הבאה","מ׳נעמט נישט – מ׳לאזט עס ביז די קומענדיגע פרעס"),RD,0]];
+ rows.forEach((r,i)=>{const y=62+i*86;h+=BOX(18,y,484,74,r[2],.07,12);
+  h+=T(X(30,li),y+30,L(r[0],li),{fs:16,c:BL,fw:800,a:li?"end":"start"})+T(X(30,li),y+56,L(r[1],li),{fs:fs(L(r[1],li),14,44),c:r[2],fw:700,a:li?"end":"start"});
+  h+=(r[3]?OK:NO)(X(470,li),y+46);});
+ h+=BOX(18,326,484,46,GD,.08,10)+T(260,354,L(R("'I set aside a kodesh portion in it' – believed (people respect kodesh)","״הפרשתי לתוכה רביעית קודש״ – נאמן","׳איך האב אפגעטיילט קודש דערין׳ – מ׳גלייבט (קודש איז חשוב)"),li),{fs:fs(L(R("'I set aside a kodesh portion in it' – believed (people respect kodesh)","״הפרשתי לתוכה רביעית קודש״ – נאמן","׳איך האב אפגעטיילט קודש דערין׳ – מ׳גלייבט (קודש איז חשוב)"),li),14,58),c:"#5d4300",fw:800});
+ return SV(h,386)}
+// 3:5 – Modi'is
+function modiisSVG(li){let h=TTL(R("The potter – inside or outside Modi'is?","היוצר – לפנים מן המודיעית או חוץ?","דער טעפער – אינעווייניג פון מודיעית אדער אויסן?"),li);
+ h+=`<circle cx="${X(200,li)}" cy="210" r="140" fill="${G}" fill-opacity=".07" stroke="${G}" stroke-width="2.5" stroke-dasharray="8 6"/>`;
+ h+=`<rect x="${X(200,li)-56}" y="186" width="112" height="44" rx="6" fill="${GD}" fill-opacity=".25" stroke="${GD}" stroke-width="2.5"/>`+T(X(200,li),214,L(R("Yerushalayim","ירושלים","ירושלים"),li),{fs:13,c:"#5d4300",fw:800});
+ h+=T(X(200,li),92,L(R("up to Modi'is","עד המודיעית","ביז מודיעית"),li),{fs:13,c:G,fw:800});
+ const pot=(x,y)=>`<path d="M${x-10} ${y-12} L${x+10} ${y-12} Q${x+18} ${y} ${x+12} ${y+12} L${x-12} ${y+12} Q${x-18} ${y} ${x-10} ${y-12}Z" fill="#d7a86e" stroke="#8d6e63" stroke-width="2"/>`;
+ h+=P(X(150,li),290,BL,null,li)+pot(X(178,li),292)+OK(X(108,li),300)+T(X(150,li),262,L(R("trusted","נאמן","מ׳גלייבט"),li),{fs:13,c:G,fw:800});
+ h+=P(X(430,li),290,BL,null,li)+pot(X(458,li),292)+NO(X(388,li),300)+T(X(430,li),262,L(R("not trusted","אינו נאמן","מ׳גלייבט נישט"),li),{fs:13,c:RD,fw:800});
+ h+=T(X(430,li),120,L(R("outside","חוץ למודיעית","אויסן"),li),{fs:14,c:RD,fw:800});
+ h+=T(260,384,L(R("The same potter, pots and buyers – only the place matters","אותו היוצר, אותן הקדרות ואותן הלוקחין – רק המקום","דער זעלבער טעפער, די זעלבע טעפ און קונים – נאר דער ארט"),li),{fs:13,c:BL,fw:800});
+ return SV(h,398)}
+ADD({"3-4":[R("Wine and oil at the press","בשעת הגיתות","וויין און אויל ביי דער פרעס"),pressSVG],"3-5":[R("The Modi'is boundary","המודיעית","די מודיעית גרענעץ"),modiisSVG]},"chagigah");
+})();
