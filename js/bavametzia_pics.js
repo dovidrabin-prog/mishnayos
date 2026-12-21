@@ -295,3 +295,48 @@ function simlaSVG(li){let h=TTL(R("Learn from the garment","מה שמלה מיו
  return SV(h,252)}
 ADDB({"1-2":[R("Two hold one animal","שנים אוחזין בבהמה","צוויי האלטן א בהמה"),rideSVG],"1-7":[R("Found documents","מצא שטרות","געפונען שטרות"),docsSVG],"2-2":[R("Must be announced","חייב להכריז","מ׳דארף מכריז זיין"),annSVG],"2-5":[R("Like the garment","מה שמלה","אזוי ווי דער בגד"),simlaSVG]},"bavametzia");
 })();
+
+// Dec 21 – new pictures 5:3 5:6 5:8 7:4
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const ADDB=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig))x[Lg].s.push({fig:{t:a[0],svg:a[1]}})})});
+// rows: [label, ok(bool), note]
+const ROWS=(h,li,y0,rows,rh=50)=>{rows.forEach((r,i)=>{const y=y0+i*(rh+8),c=r[1]?G:RD;h+=BOX(18,y,484,rh,c,.05,10)+T(X(42,li),y+rh/2+8,r[1]?"✓":"✗",{fs:24,c,fw:900});
+ const t=L(r[0],li);h+=T(X(66,li),y+(r[2]?20:rh/2+6),t,{fs:fs(t,14,46),c:"#263238",fw:800,a:li?"end":"start"});
+ if(r[2]){const n=L(r[2],li);h+=T(X(66,li),y+40,n,{fs:fs(n,12,56),c:c,fw:700,a:li?"end":"start"})}});return h};
+function s53(li){let h=TTL(R("A field with a 'take it back' condition","מכר שדה – אימתי שתרצה","א פעלד מיט א תנאי צוריקצונעמען"),li);
+ h=ROWS(h,li,52,[[R("Sold, paid part: 'bring the rest whenever you want, take your field'","מכר ונתן מקצת דמים: ״אימתי שתרצה הבא מעות וטול את שלך״","פארקויפט, באצאלט א טייל: ׳ברענג דאס איבריגע ווען דו ווילסט׳"),0,R("Forbidden – one of them eats the produce for waiting","אסור – אחד מהם אוכל פירות בשכר המתנת מעות","אסור – איינער עסט די פירות פארן ווארטן אויפן געלט")],[R("A loan on a field: 'not paid in 3 years – it is mine'","הלוהו על שדהו: ״אם לא תתן עד שלש שנים – הרי היא שלי״","א הלוואה אויף א פעלד: ׳נישט באצאלט אין דריי יאר – איז עס מיינס׳"),1,R("It is his – the field is sold from now","הרי היא שלו – מכירה גמורה מעכשיו","עס איז זיינס – פארקויפט פון יעצט אן")]],62);
+ h+=T(260,206,L(R("So did Baisos ben Zonin, on the advice of the Chachamim","וכך היה ביתוס בן זונין עושה על פי חכמים","אזוי האט ביתוס בן זונין געטון, לויט די חכמים"),li),{fs:13,c:GD,fw:800});
+ return SV(h,220)}
+function s56(li){let h=TTL(R("Tzon barzel – and a non-Jew's money","צאן ברזל – ומעות של נכרי","צאן ברזל – און א גוי׳ס געלט"),li);
+ h=ROWS(h,li,50,[[R("Tzon barzel from a Jew","צאן ברזל מישראל","צאן ברזל פון א איד"),0,R("Interest – he carries all the risk and still shares the profit","רבית – כל האחריות עליו והריוח לשניהם","רבית – ער טראגט די גאנצע אחריות און טיילט דאך דעם פארדינסט")],[R("Tzon barzel from a non-Jew or a ger toshav","מן הנכרים ומגר תושב","פון א גוי אדער א גר תושב"),1,R("Also borrowing from them and lending them with interest","ולווין מהן ומלוין אותן ברבית","אויך לייען פון זיי און זיי לייען מיט רבית")],[R("Lending a non-Jew's money – the non-Jew is the lender","מלוה מעות נכרי מדעת הנכרי","לייען א גוי׳ס געלט – דער גוי איז דער מלוה"),1],[R("…but the Jew is the lender","…אבל לא מדעת ישראל","…אבער נישט אז דער איד איז דער מלוה"),0]],50);
+ return SV(h,282)}
+function s58(li){let h=TTL(R("Wheat for wheat to his sharecroppers","מלוה לאריסיו חטים בחטים","ווייץ פאר ווייץ צו זיינע אריסים"),li);
+ h=ROWS(h,li,52,[[R("To sow","לזרע","צום זייען"),1,R("Part of their deal – not a real loan","מעין שותפות – אינו כהלוואה","א טייל פון זייער שותפות – נישט קיין הלוואה")],[R("To eat","לאכול","צום עסן"),0,R("A loan – he may get back more than he gave","הלוואה – שמא יוקירו","א הלוואה – מעגליך באקומט ער צוריק מער")]],56);
+ h+=BOX(18,186,484,50,GD,.06,10)+T(260,207,L(R("Rabban Gamliel took back at the cheaper price,","רבן גמליאל נטל כשער הזול,","רבן גמליאל האט צוריקגענומען לויטן ביליגערן פרייז,"),li),{fs:13,c:GD,fw:800})+T(260,226,L(R("not the law – he was strict with himself","ולא מפני שהלכה כן, אלא החמיר על עצמו","נישט ווייל אזוי איז די הלכה, נאר ער האט זיך מחמיר געווען"),li),{fs:13,c:GD,fw:800});
+ return SV(h,246)}
+function s74(li){let h=TTL(R("What and when a worker eats","הפועל – ממה ומתי אוכל","א ארבעטער – וואס און ווען ער עסט"),li);
+ h=ROWS(h,li,50,[[R("From the fruit he is working on","ממה שהוא עושה בו","פון די פירות וואס ער ארבעט מיט זיי"),1],[R("Working with figs – eating grapes","עושה בתאנים – אוכל בענבים","ארבעט מיט פייגן – עסט ווינטרויבן"),0],[R("Waiting until he reaches the good ones","מונע עצמו עד מקום היפות","ווארטן ביז ער קומט צו די שענערע"),1],[R("Walking between rows, coming back from the winepress","בהליכתן מאומן לאומן ובחזירתן מן הגת","גייענדיג צווישן די רייען, צוריק פון דער וויינפרעס"),1]],40);
+ h+=T(260,252,L(R("(so the owner loses no work time)","(משום השב אבדה לבעלים)","(כדי דער בעל הבית זאל נישט פארלירן ארבעט-צייט)"),li),{fs:13,c:G,fw:800});
+ return SV(h,264)}
+ADDB({"5-3":[R("A field with a condition","מכר שדה בתנאי","א פעלד מיט א תנאי"),s53],"5-6":[R("Tzon barzel","צאן ברזל","צאן ברזל"),s56],"5-8":[R("Wheat for wheat","חטים בחטים","ווייץ פאר ווייץ"),s58],"7-4":[R("What a worker eats","מה הפועל אוכל","וואס א ארבעטער עסט"),s74]},"bavametzia");
+})();
