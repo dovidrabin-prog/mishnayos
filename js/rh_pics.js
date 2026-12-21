@@ -353,7 +353,7 @@ function mekSVG(li){let h=TTL(R("“Mekudash!”","מקודש","״מקודש!״"
  h+=`<rect x="${X(290,li,180)}" y="66" width="180" height="32" rx="14" fill="#e3f2fd" stroke="${BL}"/>`+T(X(380,li),88,L(R("Mekudash, mekudash!","מקודש מקודש!","מקודש, מקודש!"),li),{fs:14,c:BL,fw:900});
  h+=T(260,164,L(R("If the moon was not seen on the 30th – do they still say “mekudash”?","לא נראה בזמנו – מקדשין?","נישט געזען דעם 30סטן טאג – זאגט מען ״מקודש״?"),li),{fs:12,c:"#37474f",fw:800});
  h+=BOX(18,178,484,40,GR,.05,10)+T(260,203,L(R("Tanna Kamma: they say it either way","תנא קמא: מקדשין","תנא קמא: מ׳זאגט סיי ווי"),li),{fs:12,c:GR,fw:800});
- h+=BOX(18,226,484,40,G,.07,10)+T(260,251,L(R("Rabbi Elazar ben Rabbi Tzadok ✓: no – Heaven already sanctified it","רבי אלעזר ברבי צדוק ✓: אין מקדשין – שכבר קדשוהו שמים","רבי אלעזר בר׳ צדוק ✓: ניין – דער הימל האט עס שוין מקדש געווען"),li),{fs:12,c:G,fw:800});
+ h+=BOX(18,226,484,40,G,.07,10)+T(260,251,L(R("Rabbi Elazar ben Rabbi Tzadok ✓: no – Heaven already sanctified it","רבי אלעזר ברבי צדוק ✓: אין מקדשין – שכבר קדשוהו שמים","רבי אלעזר ברבי צדוק ✓: ניין – דער הימל האט עס שוין מקדש געווען"),li),{fs:12,c:G,fw:800});
  return SV(h,278)}
 REPL({"1-5":[R("Seen clearly – still go","נראה בעליל","גוט געזען – פונדעסטוועגן גיין"),clearSVG],"1-6":[R("Forty pairs in Lud","ארבעים זוג בלוד","פערציג פּאָר אין לוד"),ludSVG],"2-3":[R("Lighting the torches","כיצד משיאין משואות","ווי צינדט מען די פאקלען"),torchMkSVG],"2-7":[R("“Mekudash!”","מקודש","״מקודש!״"),mekSVG]},"roshhashana");
 })();
