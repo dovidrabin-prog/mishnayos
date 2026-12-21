@@ -160,3 +160,60 @@ function eightSVG(li){let h=TTL(R("Eight days or seven?","שמונה או שבע
  return SV(h,370)}
 REPL({"4-2":[R("Lulav – 7 or 6","לולב שבעה","לולב – 7 אדער 6"),lulav7SVG],"4-3":[R("Aravah – 7 or 6","ערבה שבעה","ערבה – 7 אדער 6"),aravah7SVG],"4-8":[R("Eight and seven","שמונה ושבעה","אכט און זיבן"),eightSVG]},"sukkah");
 })();
+
+// Dec 21 (2) – drawn replacements
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const ESROG=(x,y,s=1,c="#fdd835")=>`<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="0" rx="22" ry="16" fill="${c}" stroke="#f9a825" stroke-width="2"/><circle cx="22" cy="-2" r="3" fill="#8d6e63"/><path d="M-22 0 l-6 -3" stroke="#6d4c41" stroke-width="2"/></g>`;
+const LULAV=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-4" y="-46" width="8" height="70" rx="3" fill="#7cb342" stroke="#558b2f" stroke-width="1.5"/><path d="M0 -40 l-10 -10 M0 -30 l10 -10 M0 -20 l-10 -10 M0 -10 l10 -10" stroke="#558b2f" stroke-width="2"/></g>`;
+// 3:5 – which esrog is pasul (by source)
+function esrogSrcSVG(li){let h=TTL(R("Which esrog is kosher – by where it came from","אתרוג – פסול מצד מקורו","וועלכער אתרוג איז כשר – לויט פון וואו ער שטאמט"),li);
+ const bad=[R("stolen","גזול","געגנבעט"),R("dried out","יבש","אויסגעטריקנט"),R("orlah","ערלה","ערלה"),R("tamei terumah","תרומה טמאה","טמאע תרומה"),R("asheira","אשירה","אשירה")];
+ h+=BOX(18,54,484,128,RD,.05,12)+T(260,78,L(R("pasul ✗","פסול ✗","פסול ✗"),li),{fs:16,c:RD,fw:900});
+ bad.forEach((b,i)=>{const x=X(66+i*97,li);h+=ESROG(x,116,.9,"#e0e0a0")+NO(x+18,108)+T(x,158,L(b,li),{fs:12,c:RD,fw:800})});
+ h+=BOX(18,194,484,74,GD,.06,12)+ESROG(X(66,li),232,.9)+T(X(110,li),224,L(R("tahor terumah or maaser sheni:","תרומה טהורה או מעשר שני:","טהורע תרומה אדער מעשר שני:"),li),{fs:13,c:"#5d4300",fw:900,a:li?"end":"start"})+T(X(110,li),248,L(R("don't take it – but if he did, kosher","לא יטול – ואם נטל כשר","נישט נעמען – אבער אויב יא, כשר"),li),{fs:13,c:"#5d4300",fw:700,a:li?"end":"start"});
+ h+=BOX(18,280,484,74,BL,.06,12)+ESROG(X(66,li),318,.9)+T(X(110,li),308,L(R("demai (unsure if maaser was taken):","דמאי:","דמאי (ספק צי מ׳האט אפגעשיידט מעשר):"),li),{fs:13,c:BL,fw:900,a:li?"end":"start"})+T(X(110,li),334,L(R("Beis Hillel: kosher ✓ · Beis Shammai: pasul","בית הלל: כשר ✓ · בית שמאי: פסול","בית הלל: כשר ✓ · בית שמאי: פסול"),li),{fs:13,c:BL,fw:700,a:li?"end":"start"});
+ return SV(h,368)}
+// 3:11 – lulav in Shmita
+function shmitaLulavSVG(li){let h=TTL(R("Buying a lulav and esrog in Shmita","הלוקח לולב מחבירו בשביעית","קויפן א לולב און אתרוג אין שמיטה"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,56,236,200,G,.06)+LULAV(a+118,140,1.1)+T(a+118,196,L(R("lulav – not Shmita fruit","לולב – אין בו קדושת שביעית","לולב – נישט קיין שמיטה פרוכט"),li),{fs:13,c:G,fw:800})+T(a+118,226,L(R("pay for it ✓","משלם דמיו ✓","באצאלן דערפאר ✓"),li),{fs:15,c:G,fw:900});
+ h+=BOX(b,56,236,200,GD,.06)+ESROG(b+118,130,1.4)+T(b+118,196,L(R("esrog – Shmita fruit","אתרוג – פירות שביעית","אתרוג – שמיטה פרוכט"),li),{fs:13,c:"#5d4300",fw:800})+T(b+118,226,L(R("receive it as a gift","נותן לו במתנה","באקומען אלס מתנה"),li),{fs:15,c:"#5d4300",fw:900});
+ h+=T(260,282,L(R("(one may not do business with Shmita fruit)","(אין עושין סחורה בפירות שביעית)","(מ׳טאר נישט האנדלען מיט שמיטה פירות)"),li),{fs:13,c:GR,fw:700});
+ return SV(h,298)}
+// 3:14 – carried the lulav on Shabbos
+function carrySVG(li){let h=TTL(R("First day on Shabbos – he carried the lulav out by mistake","הוציא את הלולב לרשות הרבים בשבת","דער ערשטער טאג שבת – ער האט ארויסגעטראגן דעם לולב בטעות"),li);
+ const hx=X(30,li,160);h+=`<path d="M${hx-6} 104 L${hx+80} 66 L${hx+166} 104Z" fill="#bcaaa4" stroke="#5d4037" stroke-width="2"/><rect x="${hx}" y="104" width="160" height="110" fill="${BL}" fill-opacity=".1" stroke="${BL}" stroke-width="2.5"/>`+T(hx+80,232,L(R("his house","ביתו","זיין הויז"),li),{fs:13,c:BL,fw:800});
+ h+=`<rect x="${X(260,li,240)}" y="150" width="240" height="64" fill="#cfd8dc" fill-opacity=".6"/>`+T(X(380,li),232,L(R("the street (public domain)","רשות הרבים","די גאס (רשות הרבים)"),li),{fs:13,c:GR,fw:800});
+ h+=P(X(330,li),168,BL,null,li)+LULAV(X(356,li),170,.8)+AR(X(200,li),180,X(296,li),180,GR);
+ h+=BOX(18,250,484,64,G,.07,10)+T(260,274,L(R("Rabbi Yose: patur – no korban chatas ✓","רבי יוסי: פטור ✓","רבי יוסי: פטור – נישט קיין חטאת ✓"),li),{fs:14,c:G,fw:900})+T(260,300,L(R("he was busy with a mitzva when he forgot","שהוציאו ברשות – טרוד במצוה","ער איז געווען פארנומען מיט א מצוה"),li),{fs:13,c:G,fw:700});
+ return SV(h,328)}
+// 4:10 – water libation on Shabbos
+function waterShabbosSVG(li){let h=TTL(R("The water libation when it falls on Shabbos","ניסוך המים בשבת","ניסוך המים ווען עס פאלט שבת"),li);
+ const BAR=(x,y)=>`<g transform="translate(${x},${y})"><path d="M-22 -30 L22 -30 Q30 0 22 30 L-22 30 Q-30 0 -22 -30Z" fill="#ffd54f" stroke="#c49000" stroke-width="2.5"/><line x1="-26" y1="-10" x2="26" y2="-10" stroke="#c49000" stroke-width="2"/><line x1="-26" y1="10" x2="26" y2="10" stroke="#c49000" stroke-width="2"/></g>`;
+ const steps=[[R("Friday","ערב שבת","פרייטאג"),R("fill a gold barrel","ממלא חבית של זהב","מ׳פילט א גאלדענע פאס"),BAR],[R("overnight","בלילה","איבער נאכט"),R("kept in a chamber","מניחה בלשכה","אוועקגעלייגט אין א לשכה"),(x,y)=>`<rect x="${x-40}" y="${y-34}" width="80" height="68" rx="6" fill="#efebe9" stroke="#8d6e63" stroke-width="2.5"/>`+BAR(x,y+4).replace('scale(1)','')],[R("Shabbos","שבת","שבת"),R("poured on the mizbeach","מנסכים על המזבח","גיסן אויפן מזבח"),(x,y)=>`<rect x="${x-34}" y="${y-14}" width="68" height="48" fill="#bcaaa4" stroke="#5d4037" stroke-width="2.5"/><rect x="${x-36}" y="${y-24}" width="12" height="12" fill="#a1887f" stroke="#5d4037" stroke-width="2"/><rect x="${x+24}" y="${y-24}" width="12" height="12" fill="#a1887f" stroke="#5d4037" stroke-width="2"/>${[-10,0,10].map(d=>`<path d="M${x+d} ${y-44} q-4 7 0 10 q4 -3 0 -10Z" fill="${SEA}"/>`).join("")}`]];
+ steps.forEach((s,i)=>{const x=X(96+i*164,li);h+=BOX(x-74,56,148,200,i==2?G:BL,.05,12)+T(x,82,L(s[0],li),{fs:15,c:i==2?G:BL,fw:900})+s[2](x,146)+T(x,222,L(s[1],li),{fs:fs(L(s[1],li),12,20),c:"#37474f",fw:800});if(i<2)h+=AR(x+(li?-78:78),146,x+(li?-86:86),146,GR)});
+ h+=BOX(18,270,484,48,RD,.06,10)+T(260,299,L(R("Spilled or left uncovered? – fill from the kiyor","נשפכה או נתגלתה – ממלא מן הכיור","אויסגעגאסן אדער אנטדעקט? – פילט מען פונעם כיור"),li),{fs:13,c:RD,fw:800});
+ return SV(h,332)}
+REPL({"3-5":[R("Esrog – by its source","אתרוג – לפי מקורו","אתרוג – לויט זיין מקור"),esrogSrcSVG],"3-11":[R("Lulav in Shmita","לולב בשביעית","לולב אין שמיטה"),shmitaLulavSVG],"3-14":[R("Carried by mistake","הוציא בשבת","ארויסגעטראגן בטעות"),carrySVG],"4-10":[R("Water on Shabbos","ניסוך המים בשבת","וואסער שבת"),waterShabbosSVG]},"sukkah");
+})();
