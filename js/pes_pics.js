@@ -1321,3 +1321,62 @@ function plateSVG(li){let h=TTL(R("What is brought to the table","הביאו ל�
  return SV(h,288)}
 REPL({"9-9":[R("Sent to find it","שלח לבקש","געשיקט זוכן"),lostgSVG],"9-10":[R("Two groups mixed","שתי חבורות","צוויי חבורות"),grpSVG],"9-11":[R("Two people mixed","שנים שנתערבו","צוויי מענטשן"),twoSVG],"10-2":[R("Kiddush","קידוש","קידוש"),kidSVG],"10-3":[R("The table","השולחן","דער טיש"),plateSVG]},"pesachim");
 })();
+
+// Dec 21 (p) – drawn replacements
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800});
+// 10:6
+function hallSVG(li){let h=TTL(R("Hallel before the meal – until where?","עד היכן הוא אומר","הלל פאר׳ן סעודה – ביז וואו?"),li);
+ const tx=x=>li?520-x:x;
+ h+=`<rect x="${li?40:40}" y="62" width="440" height="22" rx="6" fill="#eceff1" stroke="#cfd8dc"/>`;
+ h+=`<rect x="${li?520-40-160:40}" y="62" width="160" height="22" rx="6" fill="${GR}" fill-opacity=".35"/><rect x="${li?520-40-260:40}" y="62" width="260" height="22" rx="6" fill="${G}" fill-opacity=".25"/>`;
+ h+=TXT(tx(70),78,R("Hallel","הלל","הלל"),li,"#37474f",10,11);
+ h+=`<line x1="${tx(200)}" y1="56" x2="${tx(200)}" y2="92" stroke="${GR}" stroke-width="3"/><line x1="${tx(300)}" y1="56" x2="${tx(300)}" y2="92" stroke="${G}" stroke-width="3"/>`;
+ h+=TXT(tx(200),106,R("“Em habanim semeichah”","אם הבנים שמחה","אם הבנים שמחה"),li,GR,22,11)+TXT(tx(310),122,R("“Chalamish lemayno mayim”","חלמיש למעינו מים","חלמיש למעינו מים"),li,G,26,11);
+ h+=BOX(18,130,484,28,GR,.05,8)+TXT(260,149,R("Beis Shammai: until “Em habanim semeichah” (end of the 1st chapter)","בית שמאי: עד אם הבנים שמחה","בית שמאי: ביז ״אם הבנים שמחה״"),li,GR,66,11);
+ h+=BOX(18,162,484,28,G,.06,8)+TXT(260,181,R("Beis Hillel ✓: until “Chalamish lemayno mayim” (end of the 2nd)","בית הלל ✓: עד חלמיש למעינו מים","בית הלל ✓: ביז ״חלמיש למעינו מים״"),li,G,66,11);
+ h+=TXT(260,210,R("Then the bracha of geulah – how does it end?","וחותם בגאולה","דערנאך די ברכה פון גאולה – ווי ענדיגט מען?"),li,"#37474f",64,13);
+ h+=BOX(18,220,484,28,GR,.05,8)+TXT(260,239,R("Rabbi Tarfon: “asher ge'alanu…” – no closing bracha","רבי טרפון: אשר גאלנו... ולא היה חותם","רבי טרפון: ״אשר גאלנו...״ – אן א חתימה"),li,GR,66,11);
+ h+=BOX(18,252,484,28,G,.06,8)+TXT(260,271,R("Rabbi Akiva ✓: adds “ken Hashem…” and closes “ga'al Yisrael”","רבי עקיבא ✓: כן ה׳ אלקינו... עד ברוך אתה ה׳ גאל ישראל","רבי עקיבא ✓: לייגט צו ״כן ה׳...״ און ענדיגט ״גאל ישראל״"),li,G,66,11);
+ return SV(h,288)}
+// 10:8
+function afiSVG(li){let h=TTL(R("After the Pesach – nothing more to eat","אין מפטירין אחר הפסח אפיקומן","נאכ׳ן פסח – מ׳עסט מער גארנישט"),li);
+ h+=BOX(18,52,484,40,BL,.06,10)+TXT(260,77,R("No dessert after the Pesach – the taste of the Pesach should stay","אין מפטירין אחר הפסח אפיקומן","קיין נאכשפייז נאכ׳ן פסח – דער טעם פונעם פסח זאל בלייבן"),li,BL,64);
+ const Z=(x,y,k)=>Array.from({length:k},(_,i)=>`<text x="${x+i*10}" y="${y-i*8}" font-size="${12+i*2}" font-weight="900" fill="#7986cb">z</text>`).join("");
+ const PER=(x,y,sl)=>`<circle cx="${x}" cy="${y}" r="7" fill="#ffe0b2" stroke="#8d6e63"/><rect x="${x-8}" y="${y+8}" width="16" height="20" rx="5" fill="#fff" stroke="#90a4ae"/>`+(sl?Z(x+8,y-6,2):"");
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,100,236,92,G,.05,12);[0,1,2,3].forEach(k=>h+=PER(a+50+k*44,124,k<2));h+=TXT(a+118,180,R("some fell asleep → may eat","ישנו מקצתן – יאכלו","טייל איינגעשלאפן → מעגן עסן"),li,G,32);
+ h+=BOX(b,100,236,92,RD,.05,12);[0,1,2,3].forEach(k=>h+=PER(b+50+k*44,124,1));h+=TXT(b+118,180,R("all fell asleep → may not","כולן – לא יאכלו","אלע איינגעשלאפן → נישט"),li,RD,32);
+ h+=BOX(18,202,484,56,GD,.06,10)+TXT(260,224,R("Rabbi Yosi: just dozed → may eat","רבי יוסי: נתנמנמו – יאכלו","רבי יוסי: נאר געדרימלט → מעגן עסן"),li,GD,64)+TXT(260,246,R("fell into deep sleep → may not","נרדמו – לא יאכלו","טיף איינגעשלאפן → נישט"),li,RD,64);
+ return SV(h,268)}
+// 10:9
+function hands9SVG(li){let h=TTL(R("Makes the hands tamei – and one bracha for two?","הפסח אחר חצות מטמא את הידים","מאכט די הענט טמא – און איין ברכה פאר צוויי?"),li);
+ h+=BOX(18,52,484,64,RD,.05,10)+TXT(260,74,R("These make the hands tamei (a rabbinic decree):","מטמאין את הידים:","די מאכן די הענט טמא (א גזירה):"),li,RD,64)+TXT(260,98,R("the Pesach after midnight · pigul · nossar","הפסח אחר חצות · הפיגול · והנותר","דער פסח נאך חצות · פיגול · נותר"),li,"#37474f",64);
+ h+=TXT(260,140,R("The bracha on the Pesach and the bracha on the zevach (chagigah):","ברכת הפסח וברכת הזבח","די ברכה אויפ׳ן פסח און די ברכה אויפ׳ן זבח (חגיגה):"),li,"#37474f",64,13);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,152,236,100,GR,.05,12)+TXT(a+118,176,R("Rabbi Yishmael","רבי ישמעאל","רבי ישמעאל"),li,GR,30)+TXT(a+118,202,R("Pesach's bracha covers the zevach","ברך של פסח – פטר של זבח","פסח׳ס ברכה פטר׳ט דעם זבח"),li,"#37474f",32,11)+TXT(a+118,226,R("zevach's doesn't cover the Pesach","של זבח – לא פטר של פסח","זבח׳ס ברכה פטר׳ט נישט דעם פסח"),li,"#37474f",32,11);
+ h+=BOX(b,152,236,100,G,.06,12)+TXT(b+118,176,R("Rabbi Akiva ✓","רבי עקיבא ✓","רבי עקיבא ✓"),li,G,30)+TXT(b+118,214,R("neither covers the other","לא זו פוטרת זו ולא זו פוטרת זו","קיינע פטר׳ט נישט די אנדערע"),li,"#37474f",32,11);
+ return SV(h,262)}
+REPL({"10-6":[R("Hallel and geulah","הלל וגאולה","הלל און גאולה"),hallSVG],"10-8":[R("Afikoman","אפיקומן","אפיקומן"),afiSVG],"10-9":[R("Hands tamei; brachos","טומאת ידים; ברכות","טומאת ידים; ברכות"),hands9SVG]},"pesachim");
+})();
