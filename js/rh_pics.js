@@ -292,3 +292,68 @@ function shabSVG(li){let h=TTL(R("Rosh Hashana on Shabbos – where is the shofa
  return SV(h,280)}
 REPL({"1-4":[R("Which months?","באיזה חדשים","וועלכע חדשים?"),monthsSVG],"1-9":[R("Going to testify","הולכין להעיד","גיין עדות זאגן"),wayWSVG],"3-7":[R("Hearing the shofar","שמיעת שופר","הערן דעם שופר"),pitSVG],"4-1":[R("Rosh Hashana on Shabbos","ר״ה שחל בשבת","ר״ה שבת"),shabSVG]},"roshhashana");
 })();
+
+// Dec 21 (d) – drawn replacements
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const MOON=(x,y,r=16)=>`<path d="M${x} ${y-r} A${r} ${r} 0 1 0 ${x} ${y+r} A${r*0.75} ${r} 0 1 1 ${x} ${y-r}Z" fill="#ffd54f" stroke="#f9a825" stroke-width="1.5"/>`;
+const SKY=(x,y,w,hh)=>`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="8" fill="#1a237e" fill-opacity=".85"/>`;
+// 1:5 – seen clearly by all
+function clearSVG(li){let h=TTL(R("The new moon was seen clearly by everyone","נראה בעליל","די לבנה איז קלאר געזען געווארן"),li);
+ h+=SKY(X(18,li,484),56,484,92)+MOON(X(260,li),100,22);
+ [120,170,350,400].forEach(x=>h+=P(X(x,li),128,"#fff"));
+ h+=T(260,170,L(R("Do the witnesses still desecrate Shabbos to come and testify?","האם מחללין את השבת לבוא להעיד?","זאלן די עדים פונדעסטוועגן מחלל שבת זיין צו קומען?"),li),{fs:12,c:"#37474f",fw:800});
+ h+=BOX(18,184,484,40,G,.07,10)+T(260,209,L(R("Tanna Kamma ✓: yes – they come either way","תנא קמא ✓: בין שנראה בעליל בין שלא נראה – מחללין","תנא קמא ✓: יא – סיי ווי קומען זיי"),li),{fs:12,c:G,fw:800});
+ h+=BOX(18,232,484,40,GR,.05,10)+T(260,257,L(R("Rabbi Yose: if seen clearly – no (beis din saw it too)","רבי יוסי: אם נראה בעליל – אין מחללין","רבי יוסי: אויב קלאר געזען – ניין (בית דין האט אויך געזען)"),li),{fs:12,c:GR,fw:800});
+ return SV(h,284)}
+// 1:6 – forty pairs in Lud
+function ludSVG(li){let h=TTL(R("More than forty pairs of witnesses in Lud","יותר מארבעים זוג","מער ווי פערציג פּאָר עדים אין לוד"),li);
+ for(let i=0;i<12;i++)h+=P(X(46+i*39,li),84,BL);
+ h+=T(X(40,li),120,L(R("Rabbi Akiva held them back in Lud","עכבן רבי עקיבא בלוד","רבי עקיבא האט זיי אפגעהאלטן אין לוד"),li),{fs:12,c:"#37474f",fw:800,a:li?"end":"start"});
+ h+=BOX(18,136,484,44,GR,.05,10)+T(260,163,L(R("Rabbi Akiva: they are not needed – hold them back","רבי עקיבא: אין צריך – עכבן","רבי עקיבא: מ׳דארף זיי נישט – אפהאלטן"),li),{fs:12,c:GR,fw:800});
+ h+=BOX(18,188,484,60,G,.07,10)+T(260,212,L(R("Rabban Gamliel ✓: don't hold them back –","רבן גמליאל ✓: אם מעכבן –","רבן גמליאל ✓: נישט אפהאלטן –"),li),{fs:12,c:G,fw:800})+T(260,234,L(R("otherwise next time they won't come","נמצאת מכשילן לעתיד לבא","אנדערש וועלן זיי די קומענדיגע מאל נישט קומען"),li),{fs:12,c:G,fw:800});
+ return SV(h,260)}
+// 2:3 – how the torches were made and waved
+function torchMkSVG(li){let h=TTL(R("How were the torches lit?","כיצד היו משיאין משואות","ווי האט מען אנגעצונדן די פאקלען?"),li);
+ const bx=X(30,li,200);h+=BOX(bx,56,200,190,BR,.05,12);
+ const cx=bx+100;
+ h+=`<rect x="${cx-6}" y="96" width="12" height="130" fill="#8d6e63"/>`+[[-14,"#a1887f"],[14,"#bcaaa4"]].map(([d,c])=>`<rect x="${cx+d-4}" y="110" width="8" height="116" fill="${c}"/>`).join("")+`<rect x="${cx-22}" y="150" width="44" height="6" fill="#5d4037"/><rect x="${cx-22}" y="190" width="44" height="6" fill="#5d4037"/>`+`<path d="M${cx} 64 Q${cx+26} 86 ${cx+14} 104 L${cx-14} 104 Q${cx-26} 86 ${cx} 64Z" fill="#ff8f00" stroke="#e65100"/>`;
+ h+=T(cx,240,L(R("tied with a cord","וכורך במשיחה","צוגעבונדן מיט א שטריק"),li),{fs:11,c:BR,fw:800});
+ const tx=X(250,li,250),a=li?"end":"start",tx0=li?tx+250:tx;
+ [[R("long cedar poles","כלונסאות של ארז ארוכין","לאנגע שטעקנס פון ארז"),76],[R("reeds","קנים","קנים"),100],[R("oily wood","עצי שמן","האלץ מיט אויל"),124],[R("flax tow","נעורת של פשתן","פשתן"),148]].forEach(([t,y])=>h+=T(tx0,y,"• "+L(t,li),{fs:13,c:"#37474f",fw:800,a}));
+ h+=`<g transform="translate(${tx+125},200)"><path d="M-40 20 L0 -12 L40 20Z" fill="#8d9b7a" stroke="#5d6b4a"/><line x1="0" y1="-12" x2="-18" y2="-40" stroke="#6d4c41" stroke-width="3"/><path d="M-26 -50 l8 10 l-12 2z" fill="#ff8f00"/><path d="M-30 -36 Q0 -60 30 -36" fill="none" stroke="#ff8f00" stroke-width="2" stroke-dasharray="4 3"/></g>`;
+ h+=T(tx+125,240,L(R("waved up and down, back and forth","מוליך ומביא, מעלה ומוריד","אהין און צוריק, ארויף און אראפ"),li),{fs:11,c:"#e65100",fw:800});
+ h+=T(260,268,L(R("…until he sees the next mountain doing the same","עד שהיה רואה את חבירו שהוא עושה כן","…ביז ער זעט אז דער נעקסטער בארג טוט אויך אזוי"),li),{fs:12,c:"#37474f",fw:700});
+ return SV(h,282)}
+// 2:7 – Mekudash
+function mekSVG(li){let h=TTL(R("“Mekudash!”","מקודש","״מקודש!״"),li);
+ h+=P(X(80,li),100,GD)+T(X(80,li),136,L(R("head of beis din","ראש בית דין","ראש בית דין"),li),{fs:11,c:GD,fw:800});
+ h+=`<rect x="${X(116,li,128)}" y="72" width="128" height="34" rx="14" fill="#fff8e1" stroke="${GD}"/>`+T(X(180,li),95,L(R("Mekudash!","מקודש!","מקודש!"),li),{fs:15,c:GD,fw:900});
+ [300,340,380,420,460].forEach(x=>h+=P(X(x,li),118,BL));
+ h+=`<rect x="${X(290,li,180)}" y="66" width="180" height="32" rx="14" fill="#e3f2fd" stroke="${BL}"/>`+T(X(380,li),88,L(R("Mekudash, mekudash!","מקודש מקודש!","מקודש, מקודש!"),li),{fs:14,c:BL,fw:900});
+ h+=T(260,164,L(R("If the moon was not seen on the 30th – do they still say “mekudash”?","לא נראה בזמנו – מקדשין?","נישט געזען דעם 30סטן טאג – זאגט מען ״מקודש״?"),li),{fs:12,c:"#37474f",fw:800});
+ h+=BOX(18,178,484,40,GR,.05,10)+T(260,203,L(R("Tanna Kamma: they say it either way","תנא קמא: מקדשין","תנא קמא: מ׳זאגט סיי ווי"),li),{fs:12,c:GR,fw:800});
+ h+=BOX(18,226,484,40,G,.07,10)+T(260,251,L(R("Rabbi Elazar ben Rabbi Tzadok ✓: no – Heaven already sanctified it","רבי אלעזר ברבי צדוק ✓: אין מקדשין – שכבר קדשוהו שמים","רבי אלעזר בר׳ צדוק ✓: ניין – דער הימל האט עס שוין מקדש געווען"),li),{fs:12,c:G,fw:800});
+ return SV(h,278)}
+REPL({"1-5":[R("Seen clearly – still go","נראה בעליל","גוט געזען – פונדעסטוועגן גיין"),clearSVG],"1-6":[R("Forty pairs in Lud","ארבעים זוג בלוד","פערציג פּאָר אין לוד"),ludSVG],"2-3":[R("Lighting the torches","כיצד משיאין משואות","ווי צינדט מען די פאקלען"),torchMkSVG],"2-7":[R("“Mekudash!”","מקודש","״מקודש!״"),mekSVG]},"roshhashana");
+})();
