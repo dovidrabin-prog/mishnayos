@@ -381,7 +381,7 @@ function e24(li){let h=TTL(R("A public road through the pasim – and which well
  h+=BOX(18,252,484,30,G,.06,8)+TXT(260,272,R("Rabbi Yehuda ben Bava ✓: pasim only for a public well","רבי יהודה בן בבא ✓: אלא לבאר הרבים בלבד","רבי יהודה בן בבא ✓: פסין נאר פאר א ציבור׳ס באר"),li,G,66,11);
  return SV(h,292)}
 // 2:5
-function e25(li){let h=TTL(R("A fenced garden 70⅔ × 70⅔ amos","שבעים אמה ושירים על שבעים אמה ושירים","א פארצוימטער גארטן 70⅔ × 70⅔ אמות"),li);
+function e25(li){let h=TTL(R("A fenced garden 70⅔ × 70⅔ amos","שבעים אמה ושירים על שבעים אמה ושירים","א פארצוימטער גארטן \u206670⅔\u2069 × \u206670⅔\u2069 אמות"),li);
  const cx=X(80,li);h+=`<rect x="${cx-50}" y="62" width="100" height="100" fill="#e8f5e9" stroke="#8d6e63" stroke-width="4"/>`+TXT(cx,180,R("fence 10 tefachim","גדר עשרה טפחים","א פלויט 10 טפחים"),li,"#37474f",18,11);
  const a=X(150,li,352);
  h+=TXT(a+176,64,R("When may one carry there?","מתי מטלטלין בתוכה","ווען מעג מען דארט טראגן?"),li,"#37474f",40,13);
@@ -619,4 +619,76 @@ function e49(li){let h=TTL(R("“A poor man makes his eruv with his feet”","ה
  h+=BOX(b,140,236,62,G,.06,10)+TXT(b+118,162,R("Rabbi Yehuda ✓","רבי יהודה ✓","רבי יהודה ✓"),li,G,30)+TXT(b+118,184,R("rich or poor by foot; bread is easier","אחד עני ואחד עשיר","רייך אדער ארעם; ברויט איז גרינגער"),li,"#37474f",32,11);
  return SV(h,212)}
 REPL({"4-2":[R("Rabban Gamliel's tube","השפופרת","רבן גמליאל׳ס רער"),e42],"4-3":[R("With permission","ברשות","מיט רשות"),e43],"4-4":[R("Near a city","סמוך לעיר","נאענט צו א שטאט"),e44],"4-5":[R("Slept on the road","ישן בדרך","געשלאפן אויפ׳ן וועג"),e45],"4-9":[R("By foot","ברגליו","מיט די פיס"),e49]},"eruvin");
+})();
+
+// Dec 21 (g) – drawn replacements for emoji panels
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800});
+const PER=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="7" fill="#ffe0b2" stroke="#8d6e63"/><rect x="${x-8}" y="${y+8}" width="16" height="16" rx="4" fill="${c||"#fff"}" stroke="#90a4ae"/>`;
+const TOWN=(x,y,w)=>{w=w||52;return `<rect x="${x-w/2}" y="${y-18}" width="${w}" height="36" fill="#ffe082" stroke="#8d6e63"/>`};
+// 4:10
+function e410(li){let h=TTL(R("Set out to make an eruv – and a friend turned him back","והחזירו חבירו","ארויס מאכן אן עירוב – א חבר האט אים צוריקגעדרייט"),li);
+ const tx=x=>li?520-x:x;h+=TOWN(tx(70),100)+TOWN(tx(420),100)+TXT(tx(70),136,R("his town","עירו","זיין שטאט"),li,"#5d4037",14,11)+TXT(tx(420),136,R("the other town","עיר שמערבין בה","די אנדערע שטאט"),li,"#5d4037",18,11);
+ h+=`<line x1="${tx(100)}" y1="100" x2="${tx(230)}" y2="100" stroke="#90a4ae" stroke-width="2" stroke-dasharray="5 4"/>`+PER(tx(240),86)+PER(tx(272),86,"#c8e6c9")+TXT(tx(256),72,R("“go back”","החזירו","״קער זיך אום״"),li,GR,14,11);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,150,236,62,G,.06,10)+TXT(a+118,172,R("Rabbi Yehuda ✓","רבי יהודה ✓","רבי יהודה ✓"),li,G,30)+TXT(a+118,194,R("he may go; his townsmen may not","הוא מותר, וכל בני העיר אסורין","ער מעג; די שטאט-לייט נישט"),li,"#37474f",32,11);
+ h+=BOX(b,150,236,62,GR,.05,10)+TXT(b+118,172,R("Rabbi Meir","רבי מאיר","רבי מאיר"),li,GR,30)+TXT(b+118,194,R("could have, didn't → “chamar gamal”","יכול לערב ולא ערב – חמר גמל","געקענט און נישט → ״חמר גמל״"),li,"#37474f",32,11);
+ return SV(h,222)}
+// 4:11
+function e411(li){let h=TTL(R("Stepped outside the techum","מי שיצא חוץ לתחום","ארויסגעטרעטן פונעם תחום"),li);
+ const tx=x=>li?520-x:x;const ln=tx(200);
+ h+=`<rect x="${li?ln:40}" y="70" width="${li?480-ln:ln-40}" height="60" fill="#e8f5e9"/><line x1="${ln}" y1="62" x2="${ln}" y2="138" stroke="${G}" stroke-width="3"/>`+TXT(tx(120),100,R("inside the techum","בתוך התחום","אינעם תחום"),li,G,20,11)+TXT(tx(300),56,R("outside","חוץ לתחום","דרויסן"),li,RD,12,11);
+ [[1,RD],[2,GD],[3,RD]].forEach(([n,c],i)=>{const x=tx(200+n*44);h+=PER(x,92,"#fff")+T(x,138,(li?"\u2066"+n+"\u2069":n)+" "+L(R("amah","אמה","אמה"),li),{fs:11,c:c,fw:800})});
+ h+=BOX(18,152,484,28,RD,.05,8)+TXT(260,171,R("Tanna Kamma: out on purpose, even 1 amah → may not come back in","תנא קמא: אפילו אמה אחת – לא יכנס","תנא קמא: אפילו 1 אמה → טאר נישט צוריק"),li,RD,66,11);
+ h+=BOX(18,184,484,28,GR,.05,8)+TXT(260,203,R("Rabbi Eliezer: 2 amos → may come in · 3 → not","רבי אליעזר: שתים – יכנס, שלש – לא יכנס","רבי אליעזר: 2 → מעג אריין · 3 → נישט"),li,GR,66,11);
+ h+=BOX(18,216,484,40,BL,.05,8)+TXT(260,232,R("Was outside when Shabbos began → may not enter","החשיך חוץ לתחום – לא יכנס","געווען דרויסן ווען שבת איז אריין → טאר נישט"),li,BL,66,11)+TXT(260,248,R("Rabbi Shimon: up to 15 amos – surveyors mark a bit inside","רבי שמעון: אפילו חמש עשרה אמות – שאין המשוחות ממצין","רבי שמעון: ביז 15 אמות – די מעסטער צייכענען א ביסל אינעווייניג"),li,"#607d8b",66,11);
+ return SV(h,266)}
+// 5:2
+function e52(li){let h=TTL(R("The karpef – 70⅔ extra amos around a city","נותנין קרפף לעיר","דער קרפף – \u206670⅔\u2069 עקסטרא אמות ארום א שטאט"),li);
+ const tx=x=>li?520-x:x;
+ h+=`<rect x="${tx(150)-62}" y="62" width="124" height="96" fill="none" stroke="${BL}" stroke-dasharray="5 4"/>`+TOWN(tx(150),110,70)+TXT(tx(150),176,R("+70⅔ amos (karpef)","קרפף – שבעים אמה ושירים","+\u206670⅔\u2069 אמות (קרפף)"),li,BL,22,11);
+ const a=X(266,li,236);
+ h+=BOX(a,56,236,34,GR,.05,8)+TXT(a+118,77,R("Rabbi Meir: every city gets a karpef","רבי מאיר: נותנין קרפף לעיר","רבי מאיר: יעדע שטאט באקומט"),li,GR,32,11);
+ h+=BOX(a,96,236,34,G,.06,8)+TXT(a+118,117,R("Chachamim ✓: only between two cities","חכמים ✓: בין שתי עירות","חכמים ✓: נאר צווישן צוויי שטעט"),li,G,32,11);
+ h+=TOWN(tx(80),232,56)+TOWN(tx(260),232,56)+`<rect x="${li?520-230:110}" y="222" width="120" height="20" fill="${G}" fill-opacity=".15" stroke="${G}" stroke-dasharray="4 3"/>`+TXT(tx(170),266,R("up to 141⅓ amos apart → joined into one city","עד מאה ארבעים ואחת ושליש – כעיר אחת","ביז \u2066141⅓\u2069 אמות → איין שטאט"),li,G,40,11);
+ return SV(h,278)}
+// 5:5
+function e55(li){let h=TTL(R("Who measures the techum – and whom do we believe?","אין מודדין אלא מן המומחה","ווער מעסט דעם תחום – און וועמען גלייבט מען?"),li);
+ h+=BOX(18,52,484,36,BL,.05,8)+TXT(260,75,R("Only an expert measures the techum","אין מודדין אלא מן המומחה","נאר אן עקספערט מעסט"),li,BL,64);
+ const rows=[[R("gave more in one place, less in another","ריבה למקום אחד ומיעט למקום אחר","מער אויף איין ארט, ווייניגער אויף אן אנדערן"),R("follow where he gave more","שומעין למקום שריבה","מ׳גייט נאך דעם מער")],[R("longer for one person, shorter for another","ריבה לאחד ומיעט לאחר","לענגער פאר איינעם, קירצער פאר אן אנדערן"),R("accept the longer","שומעין למרבה","מ׳נעמט דאס לענגערע")]];
+ rows.forEach((r,i)=>{const y=96+i*44;h+=BOX(18,y,484,38,G,.05,8)+TXT(X(170,li),y+24,r[0],li,"#37474f",40,11)+TXT(X(410,li),y+24,r[1],li,G,24,11)});
+ h+=BOX(18,190,484,52,GD,.06,10)+TXT(260,210,R("Even a slave or maid is believed: “the techum ends here”","אפילו עבד אפילו שפחה נאמנין: עד כאן תחום שבת","אפילו אן עבד אדער א שפחה ווערט געגלייבט: ״ביז דא איז דער תחום״"),li,GD,66,11)+TXT(260,230,R("the techum rule was made to be lenient","שלא אמרו חכמים את הדבר להחמיר אלא להקל","תחום איז געמאכט צו זיין מקל"),li,"#607d8b",66,11);
+ return SV(h,252)}
+// 5:6
+function e56(li){let h=TTL(R("A city of one owner, or a city of many","עיר של יחיד ונעשית של רבים","א שטאט פון איין בעלים, אדער פון פילע"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,52,236,100,G,.05,12)+TOWN(a+118,86,90)+TXT(a+118,124,R("one owner → became many","של יחיד ונעשית של רבים","פון איינעם → געווארן פון פילע"),li,"#37474f",32,11)+TXT(a+118,142,R("one eruv for all of it","מערבין את כולה","איין עירוב פאר אלעס"),li,G,30,11);
+ h+=BOX(b,52,236,100,RD,.05,12)+TOWN(b+100,86,70)+`<rect x="${b+148}" y="72" width="30" height="28" fill="#fff" stroke="${RD}" stroke-dasharray="4 3"/>`+TXT(b+118,124,R("many → became one owner","של רבים ונעשית של יחיד","פון פילע → געווארן פון איינעם"),li,"#37474f",32,11)+TXT(b+118,142,R("must leave a part out","אין מערבין את כולה","מ׳מוז לאזן א טייל אינדרויסן"),li,RD,30,11);
+ h+=TXT(260,174,R("Why? So people won't forget that an eruv is needed","שלא ישכחו תורת עירוב","פארוואס? מ׳זאל נישט פארגעסן אז מ׳דארף אן עירוב"),li,"#607d8b",64,11);
+ h+=TXT(260,198,R("How much is left out?","כמה מניחים","וויפיל לאזט מען?"),li,"#37474f",40,13);
+ h+=BOX(a,208,236,44,GR,.05,10)+TXT(a+118,226,R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),li,GR,30,11)+TXT(a+118,244,R("like Ir Chadasha – 50 residents","כעיר חדשה – חמשים דיורים","ווי עיר חדשה – 50 איינוואוינער"),li,"#37474f",32,11);
+ h+=BOX(b,208,236,44,GR,.05,10)+TXT(b+118,226,R("Rabbi Shimon","רבי שמעון","רבי שמעון"),li,GR,30,11)+TXT(b+118,244,R("three courtyards of two houses","שלש חצרות של שני בתים","דריי חצרות פון צוויי הייזער"),li,"#37474f",32,11);
+ return SV(h,262)}
+REPL({"4-10":[R("Turned back","החזירו","צוריקגעדרייט"),e410],"4-11":[R("Stepped out","יצא חוץ לתחום","ארויסגעטרעטן"),e411],"5-2":[R("The karpef","קרפף","דער קרפף"),e52],"5-5":[R("Measuring the techum","מדידת תחום","מעסטן דעם תחום"),e55],"5-6":[R("City of one or many","של יחיד או של רבים","פון איינעם אדער פילע"),e56]},"eruvin");
 })();
