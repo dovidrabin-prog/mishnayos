@@ -136,3 +136,63 @@ ADDFIGM({"1-4":[[R("Kohanim and the half-shekel","כהנים ושקלים","כה
 "8-7":[[R("Two more opinions","עוד שיטות","נאך צוויי שיטות"),li=>shPanels(li,R("Where is it burned?","היכן נשרף?","וואו פארברענט מען?"),[["⚖️",R("R' Eliezer: av – outside, vlad – inside","ר׳ אליעזר: אב בחוץ, ולד בפנים","ר׳ אליעזר: אב אינדרויסן"),null],["📍",R("R' Akiva: where it became tamei","ר׳ עקיבא: מקום טומאתו – שם שריפתו","ר׳ עקיבא: וואו ס׳איז טמא געווארן"),null]],2),"pp8_7_0"]],
 "8-8":[[R("Without the Mikdash","שלא בפני הבית","אן דעם מקדש"),li=>shPanels(li,R("Which mitzvos apply today?","מה נוהג היום?","וואס גילט היינט?"),[["🪙",R("shekalim – only with the Mikdash","שקלים – בפני הבית","שקלים – נאר מיט׳ן מקדש"),null],["🍇",R("bikkurim – only with the Mikdash","ביכורים – בפני הבית","ביכורים – נאר מיט׳ן מקדש"),null],["🌾",R("ma'aser and bechoros – always","מעשר ובכורות – בין בפני הבית","מעשר און בכורות – שטענדיג"),"ok"]],3),"pp8_8_0"]]},"shekalim");
 })();
+
+// Dec 21 – drawn replacements for emoji panels (a)
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const COIN=(x,y,r=13,lab="",c="#cfd8dc",sc="#78909c")=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${sc}" stroke-width="2"/>`+(lab?`<text x="${x}" y="${y+4}" font-size="${r*0.8}" font-weight="900" text-anchor="middle" fill="#455a64" font-family="Arial">${lab}</text>`:"");
+const HALF=(x,y,r=14)=>`<path d="M${x} ${y-r} A${r} ${r} 0 0 0 ${x} ${y+r}Z" fill="#cfd8dc" stroke="#78909c" stroke-width="2"/>`;
+const SM=(x,y)=>COIN(x,y,6,"","#ffca28","#ff8f00");
+const BREAD=(x,y)=>`<rect x="${x-14}" y="${y-8}" width="28" height="16" rx="7" fill="#d7a86e" stroke="#8d6e63" stroke-width="2"/>`;
+// 1:4 – kohanim and the half-shekel
+function kohSVG(li){let h=TTL(R("Must a kohen give the half-shekel?","הכהנים – שוקלין?","מוז א כהן געבן די מחצית השקל?"),li);
+ h+=P(X(80,li),96,GD)+T(X(80,li),132,L(R("a kohen","כהן","א כהן"),li),{fs:12,c:GD,fw:800})+HALF(X(140,li),96)+T(X(140,li),132,L(R("half-shekel","מחצית השקל","מחצית השקל"),li),{fs:12,c:"#546e7a",fw:800});
+ h+=T(X(200,li),80,L(R("The kohanim argued:","הכהנים דורשים:","די כהנים האבן געטענה׳ט:"),li),{fs:12,c:"#37474f",fw:900,a:li?"end":"start"})+T(X(200,li),100,L(R("“a kohen's mincha may not be eaten” –","וכל מנחת כהן כליל תהיה לא תאכל","״א מנחה פון א כהן טאר מען נישט עסן״ –"),li),{fs:11,c:"#37474f",fw:700,a:li?"end":"start"})+T(X(200,li),118,L(R("if we gave, the omer and breads would be ours too","ואם שוקלין – עומר ושתי הלחם ולחם הפנים שלנו הן","גיבן מיר – וואלטן דער עומר און די ברויטן געווען אונזערס"),li),{fs:fs(L(R("if we gave, the omer and breads would be ours too","ואם שוקלין – עומר ושתי הלחם ולחם הפנים שלנו הן","גיבן מיר – וואלטן דער עומר און די ברויטן געווען אונזערס"),li),11,50),c:"#37474f",fw:700,a:li?"end":"start"})+BREAD(X(220,li),140)+BREAD(X(256,li),140)+BREAD(X(292,li),140);
+ h+=BOX(18,166,484,40,GR,.05,10)+T(260,191,L(R("Ben Buchri: not obligated – but if he gives, no sin","בן בוכרי: כל כהן ששוקל – אינו חוטא","בן בוכרי: נישט מחויב – גיט ער, איז קיין חטא"),li),{fs:12,c:GR,fw:800});
+ h+=BOX(18,214,484,40,G,.07,10)+T(260,239,L(R("Rabban Yochanan ben Zakkai ✓: obligated – if he doesn't give, he sins","רבן יוחנן בן זכאי ✓: כל כהן שאינו שוקל – חוטא","רבן יוחנן בן זכאי ✓: מחויב – גיט ער נישט, איז ער א חוטא"),li),{fs:12,c:G,fw:800});
+ return SV(h,266)}
+// 1:5 – what is accepted
+function accSVG(li){let h=TTL(R("Whose shekel and korbanos are accepted?","אין מקבלין מהן / מקבלין מהן","פון וועמען נעמט מען אן?"),li);
+ const cells=[[HALF(0,0),R("half-shekel from women, slaves, minors","שקל מנשים, מעבדים, מקטנים","שקל פון פרויען, עבדים, קינדער"),1],[HALF(0,0),R("half-shekel from a non-Jew or Kuti","שקל מן הנכרי ומן הכותי","שקל פון א גוי אדער כותי"),0],[[-12,12].map(d=>`<g transform="translate(${d},0)"><ellipse cx="0" cy="2" rx="9" ry="6" fill="#b0bec5" stroke="#546e7a" stroke-width="1.5"/><circle cx="7" cy="-4" r="4" fill="#b0bec5" stroke="#546e7a" stroke-width="1.5"/><path d="M10 -4 L14 -3 L10 -2Z" fill="#ff8f00"/></g>`).join(""),R("their bird-pairs, chata'os, ashamos","קיני זבין וזבות, חטאות ואשמות","זייערע קינים, חטאות, אשמות"),0],[`<rect x="-14" y="-10" width="28" height="20" rx="4" fill="#fff8e1" stroke="${GD}" stroke-width="2"/>`,R("their nedarim and nedavos","נדרים ונדבות","זייערע נדרים און נדבות"),1]];
+ cells.forEach((c,i)=>{const x=X(18+i*123,li,115),ok=c[2];h+=BOX(x,56,115,150,ok?G:RD,.05,12)+`<g transform="translate(${x+57},90)">${c[0]}</g>`;const w=L(c[1],li).split(" "),ln=[];let cur="";w.forEach(q=>{if((cur+" "+q).trim().length>15){ln.push(cur.trim());cur=q}else cur+=" "+q});ln.push(cur.trim());ln.slice(0,4).forEach((q,k)=>h+=T(x+57,122+k*15,q,{fs:11,c:"#37474f",fw:800}));h+=ok?OK(x+57,200):NO(x+57,200)});
+ h+=BOX(18,218,484,40,GD,.07,10)+T(260,243,L(R("Rule: what can be vowed or donated – accepted; otherwise – not","זה הכלל: כל שנידר ונידב – מקבלין מידן","כלל: וואס מ׳קען נודר זיין אדער נדב׳ן – מ׳נעמט אן"),li),{fs:12,c:GD,fw:800});
+ return SV(h,270)}
+// 1:6 – kalbon
+function kalbSVG(li){let h=TTL(R("The kalbon – a small extra coin","קלבון","קלבון – א קליינע צוגאב"),li);
+ h+=HALF(X(220,li),92,22)+`<text x="${X(260,li)}" y="100" font-size="22" font-weight="900" text-anchor="middle" fill="#455a64">+</text>`+SM(X(290,li),92)+T(X(220,li),130,L(R("half-shekel","מחצית השקל","מחצית השקל"),li),{fs:12,c:"#546e7a",fw:800})+T(X(290,li),130,L(R("kalbon","קלבון","קלבון"),li),{fs:12,c:GD,fw:900});
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,146,236,66,G,.05,10)+T(a+118,168,L(R("pays a kalbon ✓","חייבין בקלבון ✓","צאלט א קלבון ✓"),li),{fs:13,c:G,fw:900})+T(a+118,192,L(R("Levi'im, Yisraelim, converts, freed slaves","לוים וישראלים וגרים ועבדים משוחררים","לוים, ישראלים, גרים, באפרייטע עבדים"),li),{fs:fs(L(R("Levi'im, Yisraelim, converts, freed slaves","לוים וישראלים וגרים ועבדים משוחררים","לוים, ישראלים, גרים, באפרייטע עבדים"),li),11,31),c:"#37474f",fw:700});
+ h+=BOX(b,146,236,66,RD,.05,10)+T(b+118,168,L(R("no kalbon ✗","פטורין ✗","קיין קלבון ✗"),li),{fs:13,c:RD,fw:900})+T(b+118,192,L(R("kohanim, women, slaves, minors","כהנים ונשים ועבדים וקטנים","כהנים, פרויען, עבדים, קינדער"),li),{fs:11,c:"#37474f",fw:700});
+ h+=T(260,236,L(R("Pays for himself and his friend together:","השוקל על ידי עצמו ועל ידי חבירו:","ער צאלט פאר זיך און זיין חבר צוזאמען:"),li),{fs:12,c:"#37474f",fw:800});
+ h+=T(260,258,L(R("Tanna Kamma ✓: one kalbon · Rabbi Meir: two kalbonos","תנא קמא ✓: קלבון אחד · רבי מאיר: שני קלבונות","תנא קמא ✓: איין קלבון · רבי מאיר: צוויי קלבונות"),li),{fs:12,c:G,fw:800});
+ return SV(h,272)}
+// 1:7 – gift or loan
+function giftSVG(li){let h=TTL(R("Gift or loan?","השוקל על ידי עני","מתנה אדער הלוואה?"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,56,236,112,RD,.05,12)+P(a+60,96,BL)+P(a+176,96,GR)+HALF(a+118,96,12)+`<path d="M${a+84} 114 L${a+150} 114" stroke="${RD}" stroke-width="2.5"/><path d="M${a+150} 109 L${a+158} 114 L${a+150} 119Z" fill="${RD}"/>`+T(a+118,138,L(R("pays for a poor man as a gift","נתן לעני במתנה","גיט פאר אן ארימאן ווי א מתנה"),li),{fs:11,c:"#37474f",fw:800})+T(a+118,158,L(R("no kalbon","פטור","קיין קלבון"),li),{fs:13,c:RD,fw:900});
+ h+=BOX(b,56,236,112,G,.05,12)+P(b+60,96,BL)+P(b+176,96,GR)+HALF(b+118,96,12)+`<path d="M${b+84} 112 L${b+150} 112" stroke="${G}" stroke-width="2.5"/><path d="M${b+150} 107 L${b+158} 112 L${b+150} 117Z" fill="${G}"/><path d="M${b+152} 120 L${b+86} 120" stroke="${G}" stroke-width="2.5" stroke-dasharray="4 3"/><path d="M${b+86} 115 L${b+78} 120 L${b+86} 125Z" fill="${G}"/>`+T(b+118,138,L(R("lends it to him","הלוהו","לייט אים"),li),{fs:11,c:"#37474f",fw:800})+T(b+118,158,L(R("kalbon ✓","חייב בקלבון ✓","קלבון ✓"),li),{fs:13,c:G,fw:900});
+ h+=BOX(18,178,484,44,BL,.05,10)+T(260,197,L(R("Brothers as partners: kalbon ✓, ma'aser beheimah ✗","האחין והשותפין: חייבין בקלבון ופטורין ממעשר בהמה","ברידער ווי שותפים: קלבון ✓, מעשר בהמה ✗"),li),{fs:12,c:BL,fw:800})+T(260,215,L(R("Brothers who haven't divided: ma'aser beheimah ✓, kalbon ✗","בזמן שחייבין במעשר בהמה – פטורין מן הקלבון","ברידער נאך נישט צעטיילט: מעשר בהמה ✓, קלבון ✗"),li),{fs:12,c:BL,fw:800});
+ h+=T(260,246,L(R("How much? Rabbi Meir: a silver ma'ah · Chachamim ✓: half a ma'ah","כמה הוא קלבון? רבי מאיר: מעה כסף · חכמים ✓: חצי מעה","וויפיל? רבי מאיר: א זילבערנע מעה · חכמים ✓: א האלבע מעה"),li),{fs:12,c:G,fw:800});
+ return SV(h,258)}
+REPL({"1-4":[R("Kohanim and the half-shekel","הכהנים ומחצית השקל","כהנים און דער מחצית השקל"),kohSVG],"1-5":[R("Whose shekel is accepted?","ממי מקבלין","פון וועמען נעמט מען אן?"),accSVG],"1-6":[R("The kalbon","הקלבון","דער קלבון"),kalbSVG],"1-7":[R("Gift or loan","מתנה או הלואה","מתנה אדער הלוואה"),giftSVG]},"shekalim");
+})();
