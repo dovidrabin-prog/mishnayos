@@ -454,3 +454,67 @@ function s59(li){let h=TTL(R("Lending wheat to be returned as wheat","הלוני
  return SV(h,256)}
 ADDB({"3-5":[R("Two vessels","שני כלים","צוויי כלים"),s35],"4-3":[R("Ona'ah","אונאה","אונאה"),s43],"4-5":[R("A worn sela","סלע שחסרה","א אפגעריבענער סלע"),s45],"5-9":[R("Wheat for wheat","סאה בסאה","ווייץ פאר ווייץ"),s59]},"bavametzia");
 })();
+
+// Dec 21 – new pictures 4:9 4:12 5:5 5:7
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const ROWS=(h,li,y0,rows,rh=50)=>{rows.forEach((r,i)=>{const y=y0+i*(rh+8),c=r[1]?G:RD;h+=BOX(18,y,484,rh,c,.05,10)+T(X(42,li),y+rh/2+8,r[1]?"✓":"✗",{fs:24,c,fw:900});
+ const t=L(r[0],li);h+=T(X(66,li),y+(r[2]?20:rh/2+6),t,{fs:fs(t,14,46),c:"#263238",fw:800,a:li?"end":"start"});
+ if(r[2]){const n=L(r[2],li);h+=T(X(66,li),y+40,n,{fs:fs(n,12,56),c:c,fw:700,a:li?"end":"start"})}});return h};
+const ADDB=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig))x[Lg].s.push({fig:{t:a[0],svg:a[1]}})})});
+const MACH=(h,li,y,a,b,okA,hh=62)=>{[[a,okA],[b,!okA]].forEach((p,i)=>{const x=X(18+i*246,li,238),c=p[1]?G:GR;h+=BOX(x,y,238,hh,c,p[1]?.08:.04,10);
+ const nm=L(p[0][0],li)+(p[1]?" ✓":"");h+=T(x+119,y+22,nm,{fs:fs(nm,14,28),c,fw:900});const v=L(p[0][1],li);h+=T(x+119,y+46,v,{fs:fs(v,13,34),c:"#37474f",fw:700})});return h};
+// N-way machlokes: opts=[[name,view]], ok=index or -1
+const MN=(h,li,y,opts,ok,hh=52)=>{const n=opts.length,w=(484-(n-1)*8)/n;opts.forEach((p,i)=>{const x=X(18+i*(w+8),li,w),g=i===ok,c=g?G:GR;h+=BOX(x,y,w,hh,c,g?.08:.04,10);
+ const nm=L(p[0],li)+(g?" ✓":"");h+=T(x+w/2,y+19,nm,{fs:fs(nm,13,Math.round(w/8.5)),c,fw:900});const v=L(p[1],li);h+=T(x+w/2,y+40,v,{fs:fs(v,12,Math.round(w/7)),c:"#37474f",fw:700})});return h};
+const Q=(h,li,y,t)=>h+T(260,y,L(t,li),{fs:fs(L(t,li),14,60),c:BL,fw:900});
+function s49(li){let h=TTL(R("Things with no ona'ah","דברים שאין להם אונאה","זאכן אן אונאה"),li);
+ const it=[[R("slaves","עבדים","עבדים"),"👤"],[R("documents","שטרות","שטרות"),"d"],[R("land","קרקעות","קרקעות"),"l"],[R("hekdesh","הקדשות","הקדש"),"🏛"]];
+ it.forEach((t,i)=>{const x=X(18+i*124,li,116);h+=BOX(x,48,116,88,GD,.05,10);
+  h+=t[1]=="d"?DOC(x+58,78,1):t[1]=="l"?`<path d="M${x+28} 92 q15 -22 30 -6 q15 -18 30 6Z" fill="#a5d6a7" stroke="${G}" stroke-width="2"/>`:t[1]=="🏛"?T(x+58,88,"🏛",{fs:26}):P(x+58,80,BR,"",li);
+  h+=T(x+58,124,L(t[0],li),{fs:14,c:"#37474f",fw:900})});
+ h+=T(260,158,L(R("Also no double payment, no 4–5, no guard's oath or payment","אין להם תשלומי כפל, ולא ד׳ וה׳, שומר חנם אינו נשבע ונושא שכר אינו משלם","אויך נישט כפל, נישט ד׳ און ה׳, נישט קיין שומר׳ס שבועה אדער באצאלן"),li),{fs:12,c:GR,fw:800});
+ h=Q(h,li,186,R("Anything else without ona'ah?","עוד דברים שאין להם אונאה?","נאך זאכן אן אונאה?"));
+ h=MN(h,li,196,[[R("Tanna Kamma","תנא קמא","תנא קמא"),R("only these","רק אלו","נאר די")],[R("Rabbi Shimon","רבי שמעון","רבי שמעון"),R("guaranteed hekdesh – has it","שחייב באחריותן – יש","מיט אחריות – יא")],[R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),R("+ Torah, animal, pearl","אף ספר תורה, בהמה, מרגלית","+ ספר תורה, בהמה, פערל")]],0,56);
+ return SV(h,262)}
+function s412(li){let h=TTL(R("Honest business","משא ומתן באמונה","ערליך האנדלען"),li);
+ h+=BOX(18,46,484,34,G,.06,10)+T(260,68,L(R("Mixing grain from five floors in one bin – only if not to fool","נוטל מחמש גרנות – ובלבד שלא יתכוון לערב","מישן תבואה פון פינף גרנות – נאר נישט כדי צו נארן"),li),{fs:12,c:G,fw:800});
+ const qs=[[R("Nuts to children (to draw them to his store)?","לחלק קליות ואגוזים לתינוקות?","ניס פאר קינדער (צוצוציען צו זיין קראם)?"),[[R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),R("no","לא יחלק","ניין")],[R("Chachamim","חכמים","חכמים"),R("allowed","מתירין","ערלויבט")]],-1],
+  [R("Lowering his price?","לפחות את השער?","אראפלאזן דעם פרייז?"),[[R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),R("no – takes others' living","לא יפחות","ניין – נעמט אוועק פרנסה")],[R("Chachamim","חכמים","חכמים"),R("remembered for good","זכור לטוב","מ׳געדענקט אים צום גוטן")]],1],
+  [R("Sifting waste from beans (and charging more)?","לבור את הגריסין?","אויסקלייבן אפפאל פון באבעס?"),[[R("Abba Shaul","אבא שאול","אבא שאול"),R("no","לא יבור","ניין")],[R("Chachamim","חכמים","חכמים"),R("allowed – the buyer sees","מתירין – רואה הוא","ערלויבט – דער קונה זעט")]],1]];
+ let y=92;qs.forEach(q=>{h=Q(h,li,y+10,q[0]);h=MN(h,li,y+18,q[1],q[2],44);y+=74});
+ h+=T(260,y+10,L(R("All agree: no dressing up a slave, animal or vessel to fool a buyer","מודים: אין מפרכסין לא אדם ולא בהמה ולא כלים","אלע מודים: מ׳פוצט נישט אויס א קנעכט, בהמה אדער כלי צו נארן"),li),{fs:12,c:RD,fw:800});
+ return SV(h,y+22)}
+function s55(li){let h=TTL(R("Raising an animal for half","שמין פרה וחמור למחצה","א בהמה אויפציען אויף האלב"),li);
+ h=ROWS(h,li,48,[[R("A cow or donkey that works and eats – assessed for half","שמין פרה וחמור וכל דבר שעושה ואוכל למחצה","א קו אדער אייזל וואס ארבעט און עסט – אפגעשאצט אויף האלב"),1,R("its work pays the one raising it","עבודתה שכר המגדל","איר ארבעט באצאלט דעם וואס ציט עס אויף")],[R("A tenant pays more rent for a loan to improve the field","מוסיפין על השדה ואין חוששין משום רבית","א אריס צאלט מער פאר א הלוואה צו פארבעסערן דאס פעלד"),1,R("a better field – not interest","שבח השדה – אין כאן רבית","א בעסער פעלד – נישט קיין רבית")]],50);
+ h=Q(h,li,176,R("A calf with its mother – pay only for the mother?","שמין עגל עם אמו?","א קעלבל מיט דער מוטער – באצאלן נאר פאר דער מוטער?"));
+ h=MN(h,li,186,[[R("Tanna Kamma","תנא קמא","תנא קמא"),R("no","אין שמין","ניין")],[R("Rabban Shimon ben Gamliel","רבן שמעון בן גמליאל","רבן שמעון בן גמליאל"),R("yes","שמין","יא")]],0,48);
+ return SV(h,244)}
+function s57(li){let h=TTL(R("Paying now for produce later","פסיקה על הפירות","באצאלן יעצט פאר פירות שפעטער"),li);
+ h=ROWS(h,li,48,[[R("Market price is set – others have it","יצא השער – אף שאין לזה יש לזה","דער פרייז איז באשטימט – אנדערע האבן"),1],[R("Before the price – only if he has it already","קודם השער – רק כשיש לו","פארן פרייז – נאר ווען ער האט שוין"),1,R("a stack, grapes, olives, potter's clay, lime","גדיש, עביט, מעטן, ביצים של יוצר, סיד","א גדיש, ווינטרויבן, איילבירטן, ליים, קאלך")]],46);
+ h=Q(h,li,168,R("Manure – may one set a price when he has none?","זבל – פוסקין אף שאין לו?","מיסט – מעג מען אפמאכן א פרייז ווען ער האט נישט?"));
+ h=MN(h,li,178,[[R("Tanna Kamma","תנא קמא","תנא קמא"),R("all year","כל ימות השנה","דעם גאנצן יאר")],[R("Rabbi Yosi","רבי יוסי","רבי יוסי"),R("only if in his heap","אם יש לו באשפה","נאר אויב ער האט")],[R("Chachamim","חכמים","חכמים"),R("allow in summer","מתירין בימות החמה","ערלויבן זומער")]],2,48);
+ h=Q(h,li,250,R("The price dropped – no 'cheapest price' agreed?","הוזל השער ולא פסק כשער הזול?","דער פרייז איז געפאלן – נישט אפגעמאכט דעם ביליגסטן?"));
+ h=MN(h,li,260,[[R("Tanna Kamma","תנא קמא","תנא קמא"),R("as agreed","כפי שפסק","ווי אפגעמאכט")],[R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),R("'give me like now, or my money'","תן לי כזה או תן לי מעותי","גיב ווי יעצט, אדער מיין געלט")]],0,48);
+ return SV(h,318)}
+ADDB({"4-9":[R("No ona'ah","אין להם אונאה","אן אונאה"),s49],"4-12":[R("Honest business","משא ומתן באמונה","ערליך האנדלען"),s412],"5-5":[R("Raising for half","שמין למחצה","אויפציען אויף האלב"),s55],"5-7":[R("Paying ahead","פסיקה","פריער באצאלן"),s57]},"bavametzia");
+})();
