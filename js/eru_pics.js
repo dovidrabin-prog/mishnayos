@@ -769,3 +769,73 @@ function e62(li){let h=TTL(R("The Tzeduki in the mavoi in Yerushalayim","מעש�
  return SV(h,246)}
 REPL({"5-7":[R("Home and eruv","בית וערוב","היים און עירוב"),e57],"5-8":[R("Inside a city","בתוך עיר","אין א שטאט"),e58],"5-9":[R("In a cave","במערה","אין א הייל"),e59],"6-1":[R("With a non-Jew","עם הנכרי","מיט א גוי"),e61],"6-2":[R("The Tzeduki","הצדוקי","דער צדוקי"),e62]},"eruvin");
 })();
+
+// Dec 21 (i) – drawn replacements for emoji panels
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800});
+const HOME=(x,y,c1,c2)=>`<path d="M${x-14} ${y+12} v-14 l14 -11 l14 11 v14Z" fill="${c1||"#bbdefb"}" stroke="${c2||"#1565c0"}" stroke-width="2"/>`;
+const ROW=(y,txt,li,c)=>BOX(18,y,484,30,c,.05,8)+TXT(260,y+20,txt,li,c,66,11);
+const PAIR=(y,t1,s1,c1,t2,s2,c2,li)=>{const a=X(18,li,236),b=X(266,li,236);return BOX(a,y,236,50,c1,.05,8)+TXT(a+118,y+20,t1,li,c1,30,11)+TXT(a+118,y+38,s1,li,"#37474f",32,11)+BOX(b,y,236,50,c2,.05,8)+TXT(b+118,y+20,t2,li,c2,30,11)+TXT(b+118,y+38,s2,li,"#37474f",32,11)};
+const YARD=(y,n,bad,li)=>{let h=`<rect x="110" y="${y}" width="300" height="70" fill="#f5f5f5" stroke="#8d6e63" stroke-width="3"/>`;for(let i=0;i<n;i++){const x=X(150+i*(220/(n-1)),li);h+=HOME(x,y+30,bad.includes(i)?"#ffcdd2":0,bad.includes(i)?RD:0)}return h};
+// 6:3
+function e63(li){let h=TTL(R("One neighbor forgot to join the eruv","ששכח אחד מהן ולא ערב","איין שכן האט פארגעסן צו מאכן עירוב"),li);
+ h+=YARD(52,4,[3],li)+TXT(X(370,li),112,R("forgot","שכח","פארגעסן"),li,RD,10,11)+TXT(260,112,R("courtyard","חצר","חצר"),li,"#607d8b",10,11);
+ h+=ROW(132,R("He gives up his rights → his house ✗, their houses ✓ – for all of them","ביתו אסור לו ולהם, ושלהם מותרין לו ולהם","ער גיט אוועק זיין רשות → זיין הויז ✗, זייערע ✓ – פאר אלע"),li,BL);
+ h+=ROW(166,R("They give their rights to him → he ✓, they ✗","נתנו לו רשותן – הוא מותר והן אסורין","זיי געבן אים זייער רשות → ער ✓, זיי ✗"),li,GD);
+ h+=ROW(200,R("Two forgot → they forbid each other","היו שנים – אוסרין זה על זה","צוויי האבן פארגעסן → זיי זענען אוסר איינער דעם אנדערן"),li,RD);
+ h+=TXT(260,250,R("One person can give or receive rights; two can give but not receive","אחד נותן רשות ונוטל רשות, שנים נותנים ואין נוטלין","איינער קען געבן אדער נעמען; צוויי קענען געבן, נישט נעמען"),li,"#607d8b",66,11);
+ return SV(h,262)}
+// 6:4
+function e64(li){let h=TTL(R("Giving up rights – when, and what undoes it","מאימתי נותנין רשות","אוועקגעבן רשות – ווען, און וואס מאכט עס בטל"),li);
+ h+=TXT(260,62,R("Until when may he give up his rights?","מאימתי נותנין רשות?","ביז ווען קען מען אוועקגעבן?"),li,BL,60);
+ h+=PAIR(72,R("Beis Shammai","בית שמאי","בית שמאי"),R("only while it is still day","מבעוד יום","נאר ווען ס׳איז נאך טאג"),GR,R("Beis Hillel ✓","בית הלל ✓","בית הלל ✓"),R("even after dark, on Shabbos","משחשכה","אפילו נאכן פינסטער ווערן"),G,li);
+ h+=TXT(260,146,R("He gave up his rights, then carried out from his house – does he forbid again?","נתן רשותו והוציא – מה דינו?","ער האט אוועקגעגעבן, און דערנאך ארויסגעטראגן – איז ער ווידער אוסר?"),li,BL,66,11);
+ h+=PAIR(156,R("Rabbi Meir","רבי מאיר","רבי מאיר"),R("by mistake or on purpose → forbids","בין בשוגג בין במזיד – אוסר","סיי בשוגג סיי במזיד → אוסר"),GR,R("Rabbi Yehuda ✓","רבי יהודה ✓","רבי יהודה ✓"),R("only on purpose forbids","במזיד אוסר, בשוגג אינו אוסר","נאר במזיד איז אוסר"),G,li);
+ return SV(h,220)}
+// 6:5
+function e65(li){let h=TTL(R("Already partners in food with the neighbors","שהיה שותף לשכנים","שוין שותפים אין עסן מיט די שכנים"),li);
+ const JAR=(x,y,c)=>`<path d="M${x-9} ${y-14} h18 v4 q8 4 8 14 v12 q0 6 -6 6 h-22 q-6 0 -6 -6 v-12 q0 -10 8 -14Z" fill="${c}" stroke="#5d4037" stroke-width="1.5"/>`;
+ const WINE="#ad1457",OIL="#fbc02d";
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,52,236,110,G,.05,12)+JAR(a+80,88,WINE)+JAR(a+156,88,WINE)+TXT(a+80,124,R("wine","יין","וויין"),li,WINE,8,11)+TXT(a+156,124,R("wine","יין","וויין"),li,WINE,8,11)+TXT(a+118,150,R("no eruv needed ✓","אינם צריכים לערב","קיין עירוב נישט נויטיג ✓"),li,G,30,11);
+ h+=BOX(b,52,236,110,RD,.05,12)+JAR(b+80,88,WINE)+JAR(b+156,88,OIL)+TXT(b+80,124,R("wine","יין","וויין"),li,WINE,8,11)+TXT(b+156,124,R("oil","שמן","בוימל"),li,"#8d6e00",8,11)+TXT(b+118,150,R("eruv needed","צריכים לערב","מ׳דארף א עירוב"),li,RD,30,11);
+ h+=ROW(176,R("Rabbi Shimon: wine-wine or wine-oil – no eruv needed either way","רבי שמעון: אחד זה ואחד זה אינם צריכים לערב","רבי שמעון: סיי אזוי סיי אזוי – קיין עירוב נישט נויטיג"),li,GR);
+ return SV(h,218)}
+// 6:6
+function e66(li){let h=TTL(R("Five groups in one big hall","חמש חבורות בטרקלין אחד","פינף חבורות אין איין גרויסן זאל"),li);
+ h+=`<rect x="110" y="52" width="300" height="70" fill="#fff8e1" stroke="#8d6e63" stroke-width="3"/>`;
+ for(let i=0;i<5;i++){const x=150+i*55;h+=`<circle cx="${x}" cy="80" r="13" fill="#c5cae9" stroke="#3949ab"/>`+T(x,85,String(i+1),{fs:12,c:"#1a237e",fw:800})}
+ h+=TXT(260,112,R("one hall","טרקלין אחד","איין זאל"),li,"#5d4037",20,11);
+ h+=PAIR(134,R("Beis Shammai","בית שמאי","בית שמאי"),R("an eruv for each group","ערוב לכל חבורה וחבורה","א עירוב פאר יעדע חבורה"),GR,R("Beis Hillel ✓","בית הלל ✓","בית הלל ✓"),R("one eruv for all","ערוב אחד לכולן","איין עירוב פאר אלע"),G,li);
+ h+=ROW(196,R("All agree: some sleep in rooms or upstairs → an eruv for each group","ומודים: מקצתן בחדרים או בעליות – ערוב לכל חבורה","אלע מודה: טייל שלאפן אין חדרים אדער אויבן → א עירוב פאר יעדע"),li,BL);
+ return SV(h,238)}
+// 6:7
+function e67(li){let h=TTL(R("Brothers at their father's table","האחין שהיו אוכלין על שלחן אביהם","ברידער ביים טאטנ׳ס טיש"),li);
+ h+=HOME(X(110,li),80,"#ffe0b2","#8d6e63")+TXT(X(110,li),112,R("father's table","שלחן אביהם","טאטנ׳ס טיש"),li,"#5d4037",14,11);
+ [250,320,390].forEach(x=>h+=HOME(X(x,li),80));h+=TXT(X(320,li),112,R("each sleeps in his own home","ישנים בבתיהם","יעדער שלאפט אין זיין הויז"),li,BL,30,11);
+ h+=ROW(126,R("Usually each must join the eruv – one who forgot gives up his rights","צריכין ערוב לכל אחד ואחד; שכח – מבטל רשותו","געווענליך דארף יעדער – ווער ס׳האט פארגעסן גיט אוועק זיין רשות"),li,BL);
+ h+=PAIR(166,R("No eruv needed if…","אינן צריכין לערב…","קיין עירוב נישט נויטיג ווען…"),R("the eruv is put in their father's house","ערוב בא אצלן","דער עירוב ליגט ביים טאטן"),G,R("No eruv needed if…","אינן צריכין לערב…","קיין עירוב נישט נויטיג ווען…"),R("no other residents share the courtyard","אין עמהן דיורין בחצר","קיין אנדערע וואוינען נישט אין חצר"),G,li);
+ return SV(h,230)}
+REPL({"6-3":[R("One forgot","שכח אחד","איינער פארגעסן"),e63],"6-4":[R("Giving up rights","ביטול רשות","אוועקגעבן רשות"),e64],"6-5":[R("Wine and oil","יין ושמן","וויין און בוימל"),e65],"6-6":[R("Five groups","חמש חבורות","פינף חבורות"),e66],"6-7":[R("Brothers","האחין","ברידער"),e67]},"eruvin");
+})();
