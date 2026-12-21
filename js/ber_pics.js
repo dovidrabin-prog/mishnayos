@@ -315,3 +315,72 @@ function partsSVG(li){let h=TTL(R("“Between the parts” – where are the bre
  return SV(h,274)}
 REPL({"1-3":[R("Lying or standing","מטין או עומדין","ליגן אדער שטיין"),lieSVG],"1-4":[R("Brachos of Shema","ברכות קריאת שמע","ברכות פון שמע"),brSVG],"1-5":[R("At night too","גם בלילות","אויך ביינאכט"),nightSVG],"2-1":[R("Intention and greeting","כוונה ושאלת שלום","כוונה און גריסן"),kavSVG],"2-2":[R("Between the parts","בין הפרקים","בין הפרקים"),partsSVG]},"berachos");
 })();
+
+// Dec 21 (b) – drawn replacements for emoji panels
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800});
+const EAR=(x,y)=>`<path d="M${x-6} ${y+14} q-10 -2 -10 -14 q0 -16 14 -16 q14 0 14 14 q0 8 -8 12 q-4 2 -4 8" fill="#ffe0b2" stroke="#8d6e63" stroke-width="2"/>`;
+const SCROLL=(x,y)=>`<rect x="${x-24}" y="${y-14}" width="48" height="28" fill="#fff8e1" stroke="#8d6e63"/><rect x="${x-30}" y="${y-18}" width="6" height="36" rx="3" fill="#8d6e63"/><rect x="${x+24}" y="${y-18}" width="6" height="36" rx="3" fill="#8d6e63"/>`;
+const TREE=(x,y)=>`<rect x="${x-5}" y="${y}" width="10" height="44" fill="#8d6e63"/><circle cx="${x}" cy="${y-8}" r="26" fill="#81c784" stroke="#388e3c"/>`;
+const WALL=(x,y)=>[0,1,2,3].map(r=>[0,1,2].map(c=>`<rect x="${x-33+c*22+(r%2?11:0)}" y="${y+r*12}" width="22" height="12" fill="#bcaaa4" stroke="#8d6e63"/>`).join("")).join("");
+const WORK=(x,y)=>`<circle cx="${x}" cy="${y}" r="7" fill="#ffe0b2" stroke="#8d6e63"/><rect x="${x-8}" y="${y+8}" width="16" height="18" rx="5" fill="#fff" stroke="#90a4ae"/>`;
+// 2:3
+function earSVG(li){let h=TTL(R("Saying Shema – hearing, clear letters, order","הקורא את שמע ולא השמיע לאזנו","קריאת שמע – הערן, קלארע אותיות, סדר"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,52,236,118,BL,.05,12)+EAR(a+40,90)+TXT(a+150,80,R("didn't hear himself","לא השמיע לאזנו","נישט געהערט מיט די אויערן"),li,"#37474f",22,11)+TXT(a+118,124,R("Tanna Kamma ✓: yotzei","תנא קמא ✓: יצא","תנא קמא ✓: יוצא"),li,G,30)+TXT(a+118,148,R("Rabbi Yosi: not yotzei","רבי יוסי: לא יצא","רבי יוסי: נישט יוצא"),li,GR,30);
+ h+=BOX(b,52,236,118,BL,.05,12)+`<text x="${b+40}" y="98" font-size="28" font-weight="900" fill="#90a4ae" text-anchor="middle">אב</text>`+TXT(b+150,80,R("letters not clear","לא דקדק באותיותיה","נישט קלאר ארויסגעזאגט"),li,"#37474f",22,11)+TXT(b+118,124,R("Rabbi Yosi ✓: yotzei","רבי יוסי ✓: יצא","רבי יוסי ✓: יוצא"),li,G,30)+TXT(b+118,148,R("Rabbi Yehuda: not yotzei","רבי יהודה: לא יצא","רבי יהודה: נישט יוצא"),li,GR,30);
+ h+=BOX(18,180,236,52,RD,.05,10).replace('x="18"',`x="${a}"`)+TXT(a+118,202,R("out of order (backwards)","הקורא למפרע","נישט על הסדר"),li,"#37474f",30)+TXT(a+118,222,R("not yotzei","לא יצא","נישט יוצא"),li,RD,30);
+ h+=BOX(266,180,236,52,GD,.05,10).replace('x="266"',`x="${b}"`)+TXT(b+118,202,R("made a mistake","קרא וטעה","האט זיך געטעות׳ט"),li,"#37474f",30)+TXT(b+118,222,R("go back to where he erred","יחזור למקום שטעה","צוריק צום ארט פון טעות"),li,GD,30);
+ return SV(h,242)}
+// 2:4
+function treeSVG(li){let h=TTL(R("Workers up a tree or on a wall","האומנין קורין בראש האילן","בעלי מלאכה אויף א בוים אדער אויף א וואנט"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,52,236,170,G,.05,12)+TREE(a+70,100)+WORK(a+70,62)+WALL(a+170,104)+WORK(a+170,74)+TXT(a+118,180,R("Shema – may say it up there","קריאת שמע – קורין שם","קריאת שמע – מ׳מעג דארט"),li,G,30)+OK(a+118,210);
+ h+=BOX(b,52,236,170,RD,.05,12)+TREE(b+70,100)+WORK(b+70,62)+WALL(b+170,104)+WORK(b+170,74)+TXT(b+118,180,R("Tefillah – must come down","תפלה – אינן רשאין","שמונה עשרה – מוז אראפקומען"),li,RD,30)+NO(b+118,210);
+ h+=TXT(260,244,R("Shema needs less concentration than Tefillah","קריאת שמע אינה צריכה כוונה כמו תפלה","קריאת שמע דארף ווייניגער כוונה ווי שמונה עשרה"),li,"#607d8b",64,11);
+ return SV(h,254)}
+// 2:5
+function chasSVG(li){let h=TTL(R("A chassan and Shema","חתן פטור מקריאת שמע","א חתן און קריאת שמע"),li);
+ h+=BOX(18,52,484,56,GD,.05,10)+TXT(260,74,R("A chassan is exempt from Shema the first night (until after Shabbos)","חתן פטור מקריאת שמע בלילה הראשון עד מוצאי שבת","א חתן איז פטור פון קריאת שמע די ערשטע נאכט (ביז מוצאי שבת)"),li,GD,66,11)+TXT(260,94,R("his mind is too busy to concentrate","לפי שטרוד","ער איז פארנומען און קען נישט מכוון זיין"),li,"#607d8b",66,11);
+ h+=BOX(18,118,484,104,BL,.05,12)+TXT(260,140,R("Rabban Gamliel said it anyway","מעשה ברבן גמליאל שקרא","רבן גמליאל האט פונדעסטוועגן געזאגט"),li,BL,64);
+ h+=TXT(260,166,R("His students: “Didn't you teach us a chassan is exempt?”","אמרו לו תלמידיו: לא למדתנו רבנו שחתן פטור","די תלמידים: ״האסטו אונז נישט געלערנט אז א חתן איז פטור?״"),li,"#37474f",66,11)+TXT(260,192,R("“I won't remove Hashem's kingship from myself even for a moment”","אינני שומע לכם לבטל ממני מלכות שמים אפילו שעה אחת","״איך וועל נישט אפלייגן עול מלכות שמים אפילו איין רגע״"),li,G,66,11);
+ return SV(h,232)}
+// 2:6
+function bathSVG(li){let h=TTL(R("Rabban Gamliel and bathing as a mourner","רחץ לילה הראשון","רבן גמליאל און וואשן זיך ווי אן אבל"),li);
+ h+=BOX(18,52,484,40,GR,.05,10)+TXT(260,77,R("A mourner may not bathe","אבל אסור לרחוץ","אן אבל טאר זיך נישט וואשן"),li,GR,64);
+ h+=BOX(18,100,484,84,BL,.05,12)+TXT(260,124,R("Rabban Gamliel bathed – his students asked","רבן גמליאל רחץ – אמרו לו תלמידיו","רבן גמליאל האט זיך געוואשן – די תלמידים האבן געפרעגט"),li,"#37474f",64)+TXT(260,152,R("“I am delicate (istenis) – not like everyone”","אינני כשאר כל אדם, אסטניס אני","״איך בין א איסטניס – נישט ווי יעדער״"),li,BL,64)+TXT(260,172,R("for him it was needed for his health","שאצלו היא רפואה","פאר אים איז עס געווען א רפואה"),li,"#607d8b",64,11);
+ return SV(h,196)}
+// 2:7
+function taviSVG(li){let h=TTL(R("Condolences for Tavi his servant","כשמת טבי עבדו","טבי זיין קנעכט"),li);
+ h+=BOX(18,52,484,40,GR,.05,10)+TXT(260,77,R("Normally no condolences are accepted for servants","אין מקבלין תנחומין על העבדים","געווענליך נעמט מען נישט אן קיין תנחומים פאר עבדים"),li,GR,64);
+ h+=BOX(18,100,484,64,BL,.05,12)+TXT(260,124,R("Rabban Gamliel accepted them for Tavi","קבל עליו תנחומין","רבן גמליאל האט אנגענומען פאר טבי"),li,"#37474f",64)+TXT(260,150,R("“Tavi was not like other servants – he was a tzaddik”","אין טבי עבדי כשאר כל העבדים, כשר היה","״טבי איז נישט געווען ווי אנדערע עבדים – ער איז געווען כשר״"),li,BL,64);
+ return SV(h,176)}
+// 2:8
+function want8SVG(li){let h=TTL(R("May a chassan say Shema the first night if he wants?","חתן אם רצה לקרות","מעג א חתן זאגן קריאת שמע די ערשטע נאכט?"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,52,236,96,G,.06,12)+TXT(a+118,78,R("Tanna Kamma ✓","תנא קמא ✓","תנא קמא ✓"),li,G,30)+TXT(a+118,108,R("if he wants – he says it","אם רצה – קורא","אויב ער וויל – זאגט ער"),li,"#37474f",30);
+ h+=BOX(b,52,236,96,GR,.05,12)+TXT(b+118,78,R("Rabban Shimon ben Gamliel","רבן שמעון בן גמליאל","רבן שמעון בן גמליאל"),li,GR,30)+TXT(b+118,104,R("not everyone who wants","לא כל הרוצה ליטול את השם","נישט יעדער וואס וויל"),li,"#37474f",30,11)+TXT(b+118,124,R("may take the name – looks like showing off","יטול – יוהרא","מעג – זעט אויס ווי גאוה"),li,"#37474f",30,11);
+ return SV(h,158)}
+REPL({"2-3":[R("Hearing and letters","השמעה ודקדוק","הערן און אותיות"),earSVG],"2-4":[R("Tree and wall","אילן ונדבך","בוים און וואנט"),treeSVG],"2-5":[R("A chassan","חתן","א חתן"),chasSVG],"2-6":[R("Delicate","אסטניס","איסטניס"),bathSVG],"2-7":[R("Tavi","טבי","טבי"),taviSVG],"2-8":[R("If he wants","אם רצה","אויב ער וויל"),want8SVG]},"berachos");
+})();
