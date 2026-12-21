@@ -564,3 +564,44 @@ function sickSVG(li){let h=TTL(R("A dying animal on Yom Tov – when may it be s
  return SV(h,240)}
 REPL({"1-8":[R("Sorting legumes","בורר קטניות","קלייבן בעבלעך"),sortSVG],"3-3":[R("A dying animal","בהמה מסוכנת","א קראנקע בהמה"),sickSVG]},"beitzah");
 })();
+
+// Dec 21 (10) – drawn replacements
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const FISH=(x,y,c="#4fc3f7")=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="0" rx="12" ry="6" fill="${c}" stroke="#0277bd" stroke-width="1.2"/><path d="M12 0 l8 -6 l0 12Z" fill="${c}" stroke="#0277bd" stroke-width="1.2"/></g>`;
+// 3:2 – traps set before Yom Tov
+function trapSVG(li){let h=TTL(R("Traps set before Yom Tov – is the catch permitted?","מצודות חיה ועוף ודגים","פאלן געשטעלט ערב יום טוב – מעג מען עסן וואס איז געכאפט?"),li);
+ const NET=(x,y)=>`<path d="M${x-40} ${y-20} L${x+40} ${y-20} L${x+30} ${y+24} L${x-30} ${y+24}Z" fill="none" stroke="#5d4037" stroke-width="2"/>${[-24,-8,8,24].map(d=>`<line x1="${x+d}" y1="${y-20}" x2="${x+d*.75}" y2="${y+24}" stroke="#8d6e63" stroke-width="1"/>`).join("")}<line x1="${x-36}" y1="${y}" x2="${x+36}" y2="${y}" stroke="#8d6e63" stroke-width="1"/>`;
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,56,236,180,G,.05)+T(a+118,82,L(R("known: caught before Yom Tov","ידוע שניצודו מערב יום טוב","באקאנט: געכאפט פאר יום טוב"),li),{fs:12,c:G,fw:900})+NET(a+118,140)+FISH(a+104,146)+FISH(a+134,134)+T(a+118,212,L(R("permitted ✓","מותרין ✓","מותר ✓"),li),{fs:15,c:G,fw:900});
+ h+=BOX(b,56,236,180,RD,.05)+T(b+118,82,L(R("not known when","אין ידוע","מ׳ווייסט נישט ווען"),li),{fs:12,c:RD,fw:900})+NET(b+118,140)+FISH(b+104,146)+FISH(b+134,134)+T(b+118,128,"?",{fs:30,c:RD,fw:900})+T(b+118,212,L(R("forbidden – maybe caught today ✗","אסורין – ספק ניצודו היום ✗","אסור – אפשר געכאפט היינט ✗"),li),{fs:12,c:RD,fw:900});
+ h+=T(260,262,L(R("Rabban Gamliel permitted, but the halacha is not like him","רבן גמליאל מתיר – ואין הלכה כמותו","רבן גמליאל מתיר – אבער די הלכה איז נישט ווי ער"),li),{fs:13,c:GR,fw:800});
+ return SV(h,276)}
+// 3:5 – a dead animal on Yom Tov
+function deadSVG(li){let h=TTL(R("An animal that died on Yom Tov","בהמה שמתה ביום טוב","א בהמה וואס איז געשטארבן יום טוב"),li);
+ h+=BOX(18,56,484,150,RD,.05,12)+`<line x1="${X(50,li)}" y1="170" x2="${X(200,li)}" y2="170" stroke="#8d6e63" stroke-width="2"/><g transform="translate(${X(110,li)},150) scale(.9)"><ellipse cx="0" cy="0" rx="36" ry="16" fill="#d7ccc8" stroke="#8d6e63" stroke-width="2.5"/><path d="M30 4 L52 14 L44 20 L26 12Z" fill="#d7ccc8" stroke="#8d6e63" stroke-width="2"/><line x1="-24" y1="14" x2="-34" y2="20" stroke="#8d6e63" stroke-width="4"/><line x1="16" y1="14" x2="26" y2="20" stroke="#8d6e63" stroke-width="4"/></g>`+AR(X(150,li),110,X(200,li),110,GR)+T(X(175,li),118,"✗",{fs:30,c:RD,fw:900});
+ h+=T(X(330,li),112,L(R("may not be moved","לא יזיזנה ממקומה","מ׳טאר זי נישט רירן"),li),{fs:16,c:RD,fw:900})+T(X(330,li),142,L(R("(muktzeh – it was not ready","(מוקצה – לא היתה מוכנת","(מוקצה – זי איז נישט געווען גרייט"),li),{fs:12,c:GR,fw:700})+T(X(330,li),162,L(R("as food before Yom Tov)","לאכילה מבעוד יום)","צום עסן פאר יום טוב)"),li),{fs:12,c:GR,fw:700});
+ h+=T(260,232,L(R("Rabbi Tarfon asked in the beis medrash – also tamei challah may not be moved","שאלו את רבי טרפון עליה ועל החלה שנטמאת","רבי טרפון האט געפרעגט – אויך טמאע חלה טאר מען נישט רירן"),li),{fs:fs(L(R("Rabbi Tarfon asked in the beis medrash – also tamei challah may not be moved","שאלו את רבי טרפון עליה ועל החלה שנטמאת","רבי טרפון האט געפרעגט – אויך טמאע חלה טאר מען נישט רירן"),li),12,66),c:BL,fw:800});
+ return SV(h,246)}
+REPL({"3-2":[R("Traps","מצודות","פאלן"),trapSVG],"3-5":[R("A dead animal","בהמה שמתה","א טויטע בהמה"),deadSVG]},"beitzah");
+})();
