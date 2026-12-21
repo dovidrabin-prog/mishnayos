@@ -1060,3 +1060,77 @@ function e88(li){let h=TTL(R("Drawing water from a balcony over the water","גז
  return SV(h,210)}
 REPL({"8-1":[R("For the whole town","לכל בני עירי","פאר דער גאנצער שטאט"),e81],"8-2":[R("Two meals","שתי סעודות","צוויי סעודות"),e82],"8-4":[R("Where to put it","היכן מניחין","וואו מ׳לייגט"),e84],"8-5":[R("An empty house","בית ריק","א ליידיגע הויז"),e85],"8-7":[R("A water channel","אמת המים","א וואסער־קאנאל"),e87],"8-8":[R("A balcony over water","גזוזטרא","א באלקאן איבערן וואסער"),e88]},"eruvin");
 })();
+
+// Dec 21 (m) – drawn replacements for emoji panels
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800});
+const ROW=(y,txt,li,c)=>BOX(18,y,484,30,c,.05,8)+TXT(260,y+20,txt,li,c,66,11);
+const PAIR=(y,t1,s1,c1,t2,s2,c2,li)=>{const a=X(18,li,236),b=X(266,li,236);return BOX(a,y,236,50,c1,.05,8)+TXT(a+118,y+20,t1,li,c1,30,11)+TXT(a+118,y+38,s1,li,"#37474f",32,11)+BOX(b,y,236,50,c2,.05,8)+TXT(b+118,y+20,t2,li,c2,30,11)+TXT(b+118,y+38,s2,li,"#37474f",32,11)};
+const PIT2=(x,y,cov)=>`<path d="M${x-26} ${y} v26 q0 8 8 8 h36 q8 0 8 -8 v-26" fill="#90caf9" stroke="#5d4037" stroke-width="2"/>`+(cov?`<rect x="${x-32}" y="${y-6}" width="64" height="8" fill="#8d6e63"/>`:"");
+const DRIP=(x,y)=>`<path d="M${x} ${y} q-5 8 0 12 q5 -4 0 -12Z" fill="#42a5f5"/>`;
+// 8:9
+function e89(li){let h=TTL(R("A tiny courtyard and dirty water","חצר פחותה מארבע אמות","א קליינער חצר און שמוציג וואסער"),li);
+ const cx=X(130,li);h+=`<rect x="${cx-90}" y="56" width="180" height="60" fill="#f5f5f5" stroke="#8d6e63" stroke-width="3"/>`+TXT(cx,80,R("under 4×4 amos","פחות מד׳ אמות","ווייניגער פון 4 אמות"),li,"#5d4037",20,11)+DRIP(cx-20,92)+DRIP(cx+20,92);
+ h+=TXT(cx,134,R("it runs out to the street","יוצאין לרשות הרבים","ס׳לויפט ארויס אין גאס"),li,RD,24,11);
+ const a=X(266,li,236);h+=BOX(a,52,236,96,G,.05,10)+PIT2(a+118,84,0)+TXT(a+118,136,R("Fix: a pit holding 2 se'ah","עוקה מחזקת סאתים","תיקון: א גרוב וואס האלט 2 סאה"),li,G,30,11);
+ h+=PAIR(164,R("Pit inside the courtyard","עוקה מבפנים","די גרוב אינעווייניג"),R("no cover needed","אין צריך לקמור","מ׳דארף נישט צודעקן"),G,R("Pit outside, in the street","עוקה מבחוץ","די גרוב אינדרויסן, אין גאס"),R("must be covered","צריך לקמור","מ׳מוז צודעקן"),GD,li);
+ return SV(h,228)}
+// 8:10
+function e810(li){let h=TTL(R("Pouring into a covered drain","ביב שהוא קמור","גיסן אין א צוגעדעקטן קאנאל"),li);
+ h+=PAIR(52,R("Rabbi Eliezer ben Yaakov","רבי אליעזר בן יעקב","רבי אליעזר בן יעקב"),R("covered 4 amos – may pour straight in","קמור ד׳ אמות – שופכין לתוכו","צוגעדעקט 4 אמות – מעג גלייך גיסן"),GR,R("Chachamim ✓","חכמים ✓","חכמים ✓"),R("not straight in – even from a big yard","לא ישפוך על פי הביב","נישט גלייך אריין – אפילו פון א גרויסן הויף"),G,li);
+ const x1=X(150,li),x2=X(370,li);h+=`<rect x="${Math.min(x1,x2)-70}" y="132" width="${Math.abs(x2-x1)+140}" height="14" fill="#90a4ae"/>`+`<rect x="${x1-50}" y="118" width="100" height="14" fill="#bcaaa4"/>`+DRIP(x1,104)+TXT(x1,170,R("pour on the roof…","שופך על הגג…","גיסן אויפן דאך…"),li,G,20,11)+TXT(x2,170,R("…it runs down to the drain ✓","…והמים יורדין לביב ✓","…און עס לויפט אראפ אין קאנאל ✓"),li,G,26,11);
+ h+=ROW(186,R("A courtyard and its porch together make up the 4 amos","החצר והאכסדרה מצטרפין לארבע אמות","דער חצר מיטן גאניק צוזאמען מאכן די 4 אמות"),li,BL);
+ return SV(h,228)}
+// 8:11
+function e811(li){let h=TTL(R("Two upper apartments facing each other","שתי דיוטאות זו כנגד זו","צוויי אויבערשטע וואוינונגען אנטקעגן"),li);
+ const a=X(30,li,150),b=X(340,li,150);
+ h+=`<rect x="${a}" y="56" width="150" height="80" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/><rect x="${b}" y="56" width="150" height="80" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/><rect x="180" y="126" width="160" height="10" fill="#eceff1" stroke="#90a4ae"/>`;
+ h+=PIT2(a+75,100,0)+TXT(a+75,154,R("made a pit – may pour ✓","עשו עוקה – מותרין ✓","געמאכט א גרוב – מעג ✓"),li,G,20,11);
+ h+=DRIP(b+75,96)+TXT(b+75,154,R("no pit – may not ✗","לא עשו – אסורין ✗","נישט געמאכט – אסור ✗"),li,RD,20,11);
+ h+=TXT(260,110,R("small space between","בינתיים","קליין פלאץ צווישן"),li,"#607d8b",14,11);
+ return SV(h,170)}
+// 9:1
+function e91(li){let h=TTL(R("All the roofs of the city","כל גגות העיר","אלע דעכער פון דער שטאט"),li);
+ [[60,80],[130,80],[200,64],[270,80],[340,80],[410,80]].forEach(([x,y],i)=>{const xx=li?520-x-60:x;h+=`<rect x="${xx}" y="${y}" width="60" height="${130-y}" fill="${i==2?"#ffcdd2":"#ffe0b2"}" stroke="#8d6e63"/><rect x="${xx-3}" y="${y-5}" width="66" height="6" fill="#8d6e63"/>`});
+ h+=TXT(X(230,li),58,R("10 higher","גבוה עשרה","10 העכער"),li,RD,10,11);
+ const rows=[[R("Rabbi Meir","רבי מאיר","רבי מאיר"),R("one domain – unless one is 10 higher or lower","רשות אחת – ובלבד שלא יהא גבוה או נמוך עשרה","איין רשות – חוץ ווען 10 העכער אדער נידעריגער"),GR],[R("Chachamim","חכמים","חכמים"),R("each roof is its own domain","כל אחד רשות בפני עצמו","יעדער דאך – א רשות פאר זיך"),GR],[R("Rabbi Shimon ✓","רבי שמעון ✓","רבי שמעון ✓"),R("roofs, yards, karpefs – one, for things there at nightfall","גגות, חצרות, קרפיפות – רשות אחת לכלים ששבתו לתוכן","דעכער, חצרות, קרפפים – איינס, פאר כלים וואס זענען דארט ביי שבת"),G]];
+ rows.forEach((r,i)=>{const y=146+i*36;h+=BOX(18,y,484,30,r[2],.05,8)+TXT(X(80,li),y+20,r[0],li,r[2],14,11)+TXT(X(300,li),y+20,r[1],li,"#37474f",50,11)});
+ h+=TXT(260,268,R("Things that were in the house at nightfall – not allowed","ולא לכלים ששבתו בתוך הבית","כלים וואס זענען געווען אין הויז – נישט"),li,RD,66,11);
+ return SV(h,280)}
+// 9:2
+function e92(li){let h=TTL(R("A big courtyard broken open into a small one","חצר גדולה שנפרצה לקטנה","א גרויסער חצר צעבראכן אין א קליינעם"),li);
+ const bx=X(40,li,260),sx=X(300,li,140);h+=`<rect x="${bx}" y="54" width="260" height="96" fill="#e8f5e9" stroke="#8d6e63" stroke-width="3"/><rect x="${sx}" y="78" width="140" height="48" fill="#ffebee" stroke="#8d6e63" stroke-width="3"/>`;
+ const gx=li?sx+140:sx;h+=`<line x1="${gx}" y1="80" x2="${gx}" y2="124" stroke="#fff" stroke-width="6"/>`;
+ h+=TXT(bx+130,100,R("big – permitted ✓","גדולה – מותרת ✓","גרויסער – מותר ✓"),li,G,24,11)+TXT(bx+130,120,R("the gap is like its doorway","כפתחה של גדולה","דער אפענונג ווי א טיר"),li,"#37474f",24,11)+TXT(sx+70,106,R("small – forbidden ✗","קטנה – אסורה ✗","קליינער – אסור ✗"),li,RD,14,11);
+ h+=TXT(260,174,R("A courtyard broken open to the street:","חצר שנפרצה לרשות הרבים:","א חצר צעבראכן צום גאס:"),li,BL,60);
+ h+=PAIR(184,R("Rabbi Eliezer","רבי אליעזר","רבי אליעזר"),R("it is now public – liable","כרשות הרבים – חייב","איז יעצט רשות הרבים – חייב"),GR,R("Chachamim ✓","חכמים ✓","חכמים ✓"),R("a karmelis – exempt (still forbidden)","ככרמלית – פטור אבל אסור","א כרמלית – פטור (אבער אסור)"),G,li);
+ return SV(h,248)}
+// 9:3
+function e93(li){let h=TTL(R("Walls fell on Shabbos itself","נפרצה בשבת","די ווענט זענען אראפגעפאלן אום שבת"),li);
+ const cx=X(110,li);h+=`<path d="M${cx-70} 60 H${cx+70} V140 H${cx-70}Z" fill="#f5f5f5" stroke="#8d6e63" stroke-width="3" stroke-dasharray="40 26"/>`+TXT(cx,104,R("broken on two sides","נפרצה משתי רוחותיה","צעבראכן פון צוויי זייטן"),li,RD,18,11);
+ const a=X(220,li,282);h+=BOX(a,56,282,84,BL,.04,10)+TXT(a+141,80,R("also: a mavoi that lost its lechi or korah","וכן מבוי שניטלו קורותיו או לחייו","אויך: א מבוי וואס האט פארלוירן לחי אדער קורה"),li,BL,38,11)+TXT(a+141,104,R("from next Shabbos on – forbidden","לעתיד לבא – אסורין","פון קומענדיגן שבת – אסור"),li,RD,38,11)+TXT(a+141,126,R("and for this Shabbos?","ולאותה שבת?","און פאר דעם שבת?"),li,"#37474f",38,11);
+ h+=PAIR(156,R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),R("this Shabbos still permitted","מותרין באותה שבת","דעם שבת נאך מותר"),GR,R("Rabbi Yosi ✓","רבי יוסי ✓","רבי יוסי ✓"),R("forbidden later → forbidden now","אסורין לעתיד – אסורין לאותה שבת","אסור שפעטער → אסור יעצט"),G,li);
+ return SV(h,218)}
+REPL({"8-9":[R("A tiny courtyard","חצר קטנה","א קליינער חצר"),e89],"8-10":[R("A covered drain","ביב קמור","א צוגעדעקטער קאנאל"),e810],"8-11":[R("Two apartments","שתי דיוטאות","צוויי וואוינונגען"),e811],"9-1":[R("The roofs","גגות העיר","די דעכער"),e91],"9-2":[R("Broken open","שנפרצה","צעבראכן"),e92],"9-3":[R("Fell on Shabbos","נפרצה בשבת","געפאלן אום שבת"),e93]},"eruvin");
+})();
