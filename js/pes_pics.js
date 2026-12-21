@@ -1380,3 +1380,72 @@ function hands9SVG(li){let h=TTL(R("Makes the hands tamei – and one bracha for
  return SV(h,262)}
 REPL({"10-6":[R("Hallel and geulah","הלל וגאולה","הלל און גאולה"),hallSVG],"10-8":[R("Afikoman","אפיקומן","אפיקומן"),afiSVG],"10-9":[R("Hands tamei; brachos","טומאת ידים; ברכות","טומאת ידים; ברכות"),hands9SVG]},"pesachim");
 })();
+
+// Dec 21 (q) – drawn replacements for the older emoji panels
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPLT=(mas,key,title,t,fn)=>(window.PX[mas]||[]).forEach(x=>{if(x.c+"-"+x.m!==key)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const i=s.findIndex(v=>v&&v.fig&&v.fig.t&&(v.fig.t[0]===title||v.fig.t===title));if(i>=0)s[i]={fig:{t:t,svg:fn}}})});
+const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800});
+const ROW=(y,txt,li,c)=>BOX(18,y,484,30,c,.05,8)+TXT(260,y+20,txt,li,c,66,11);
+const PAIR=(y,t1,s1,c1,t2,s2,c2,li)=>{const a=X(18,li,236),b=X(266,li,236);return BOX(a,y,236,50,c1,.05,8)+TXT(a+118,y+20,t1,li,c1,30,11)+TXT(a+118,y+38,s1,li,"#37474f",32,11)+BOX(b,y,236,50,c2,.05,8)+TXT(b+118,y+20,t2,li,c2,30,11)+TXT(b+118,y+38,s2,li,"#37474f",32,11)};
+const LIST=(y,rows,li,c)=>{let h="";rows.forEach((r,i)=>{const yy=y+i*30;const cc=r[2]||c;h+=`<rect x="18" y="${yy}" width="484" height="28" rx="6" fill="${cc}" fill-opacity=".05" stroke="${cc}"/>`+TXT(X(140,li),yy+19,r[0],li,cc,30,11)+TXT(X(375,li),yy+19,r[1],li,"#37474f",32,11)});return h};
+const CELLS=(y,items,li,c,per)=>{let h="";const w=(484-(per-1)*6)/per;items.forEach((t,i)=>{const r=Math.floor(i/per),k=i%per;const x=X(18+k*(w+6),li,w),yy=y+r*44;h+=BOX(x,yy,w,38,c,.06,8)+TXT(x+w/2,yy+24,t,li,"#37474f",w/7.2,11)});return h};
+const Q=(y,t,li)=>TXT(260,y,t,li,BL,60);
+const GRID=(y,W,rows,li)=>{let h="";rows.forEach((r,i)=>{let x=18;r.forEach((c,j)=>{const xx=li?520-x-W[j]:x;const isS=typeof c==="string";const col=isS?(c.indexOf("✓")>=0?G:c.indexOf("✗")>=0?RD:"#37474f"):(i==0?BL:j==0?GD:"#37474f");h+=`<rect x="${xx}" y="${y+i*30}" width="${W[j]}" height="30" fill="${i==0?"#e8eaf6":"#fff"}" stroke="#90a4ae"/>`+(isS?T(xx+W[j]/2,y+i*30+20,c,{fs:13,c:col,fw:800}):TXT(xx+W[j]/2,y+i*30+20,c,li,col,W[j]/6.8,11));x+=W[j]});});return h};
+const M="pesachim";
+const CELLAR=(x,y)=>{let h=`<rect x="${x-70}" y="${y-36}" width="140" height="72" fill="#efebe9" stroke="#6d4c41" stroke-width="2"/>`;for(let r=0;r<3;r++)for(let c=0;c<5;c++)h+=`<circle cx="${x-56+c*28}" cy="${y-22+r*22}" r="9" fill="${r==0?"#ffcc80":"#bcaaa4"}" stroke="#6d4c41"/>`;return h};
+REPLT(M,"1-1","The wine cellar",R("The wine cellar","שתי שורות במרתף","דער וויין־קעלער"),li=>{let h=TTL(R("Which rows of the wine cellar are checked?","שתי שורות במרתף","וועלכע רייען אינעם קעלער באדקנט מען?"),li);
+ h+=CELLAR(260,160)+TXT(260,214,R("the outer top rows – where he takes wine from","העליונות החיצונות – שמשם נוטל","די אויבערשטע אויסערלעכע רייען – פון דארט נעמט מען"),li,GD,60,11);
+ h+=PAIR(56,R("Beis Shammai","בית שמאי","בית שמאי"),R("two rows along the whole front","שתי שורות על פני כל המרתף","צוויי רייען איבערן גאנצן פראנט"),GR,R("Beis Hillel ✓","בית הלל ✓","בית הלל ✓"),R("the two outer, top rows","שתי שורות החיצונות העליונות","די צוויי אויבערשטע אויסערלעכע"),G,li).replace(/x="18"|x="266"/g,m=>m);
+ return SV(h,226)});
+REPLT(M,"1-5","The two loaves",R("The two loaves","שתי החלות","די צוויי חלות"),li=>{let h=TTL(R("The two loaves on the roof – a sign for the people","שתי חלות על גג האצטבא","די צוויי חלות אויפן דאך – א סימן"),li);
+ const LO=(x,y,on)=>on?`<path d="M${x-22} ${y+8} q0 -16 22 -16 q22 0 22 16Z" fill="#d7a86e" stroke="#8d6e63" stroke-width="2"/>`:`<path d="M${x-22} ${y+8} q0 -16 22 -16 q22 0 22 16Z" fill="none" stroke="#bdbdbd" stroke-dasharray="4 3"/>`;
+ [[1,1,R("both there","שתיהן מונחות","ביידע דארט"),R("everyone eats ✓","כל העם אוכלים ✓","אלע עסן ✓"),G],[1,0,R("one taken","נטלה אחת","איינע אוועק"),R("wait – neither","תולין","ווארטן"),GD],[0,0,R("both taken","נטלו שתיהן","ביידע אוועק"),R("everyone burns","כל העם שורפין","אלע ברענען"),RD]].forEach((r,i)=>{const x=X(18+i*164,li,156);h+=BOX(x,52,156,96,r[4],.05,10)+`<rect x="${x+20}" y="90" width="116" height="6" fill="#8d6e63"/>`+LO(x+52,82,r[0])+LO(x+104,82,r[1])+TXT(x+78,114,r[2],li,"#37474f",20,11)+TXT(x+78,136,r[3],li,r[4],20,11)});
+ h+=GRID(158,[160,162,162],[[R("Rabban Gamliel","רבן גמליאל","רבן גמליאל"),R("chullin","חולין","חולין"),R("terumah","תרומה","תרומה")],[R("hours 1–4","ארבע שעות","שעות 1–4"),"✓","✓"],[R("hour 5","שעה חמישית","שעה 5"),R("wait","תולין","ווארטן"),"✓"],[R("start of hour 6","בתחלת שש","אנהייב שעה 6"),"✗","✗"]],li);
+ return SV(h,282)});
+REPLT(M,"1-7","Doubtful terumah",R("Doubtful terumah","תרומה תלויה","א ספק תרומה"),li=>{let h=TTL(R("Doubtful terumah with tamei terumah","התלויה והטמאה","א ספק תרומה מיט טמא׳נער תרומה"),li);
+ h+=ROW(52,R("All agree: tahor and tamei terumah are burned separately","מודים ששורפין זו לעצמה וזו לעצמה","אלע מודה: טהור און טמא – באזונדער"),li,BL);
+ h+=PAIR(92,R("Rabbi Eliezer","רבי אליעזר","רבי אליעזר"),R("each separately","זו לעצמה וזו לעצמה","יעדעס באזונדער"),GR,R("Rabbi Yehoshua","רבי יהושע","רבי יהושע"),R("both together","שתיהן כאחת","ביידע צוזאמען"),GR,li);
+ return SV(h,154)});
+REPLT(M,"2-1","Destroying chametz",R("Destroying chametz","ביעור חמץ","פארניכטן חמץ"),li=>{let h=TTL(R("How is chametz destroyed?","ביעור חמץ","ווי פארניכטעט מען חמץ?"),li);
+ const a=X(18,li,156),b=X(182,li,156),c=X(346,li,156);
+ h+=BOX(a,52,156,96,G,.05,10)+FIRE(a+78,90)+TXT(a+78,132,R("burning","שריפה","פארברענען"),li,G,18,11);
+ h+=BOX(b,52,156,96,BL,.05,10)+`<path d="M${b+50} 84 q14 -10 28 0 t28 0 M${b+50} 98 q14 -10 28 0 t28 0" fill="none" stroke="#90a4ae" stroke-width="3"/>`+TXT(b+78,132,R("crumble to the wind","מפרר וזורה לרוח","צעברעקלען צום ווינט"),li,BL,18,11);
+ h+=BOX(c,52,156,96,BL,.05,10)+`<rect x="${c+40}" y="84" width="76" height="20" fill="#90caf9" stroke="#1e88e5"/>`+TXT(c+78,132,R("throw into the sea","מטיל לים","ווארפן אין ים"),li,BL,18,11);
+ h+=PAIR(160,R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),R("only burning","אין ביעור חמץ אלא שריפה","נאר פארברענען"),GR,R("Chachamim","חכמים","חכמים"),R("any of these ways","אף מפרר וזורה לרוח או מטיל לים","יעדער פון די וועגן"),GR,li);
+ return SV(h,222)});
+REPLT(M,"2-5","Five grains",R("Five grains","חמשת המינים","פינף תבואות"),li=>{let h=TTL(R("Matzah from the five grains","חמשת המינים","מצה פון די פינף תבואות"),li);
+ h+=CELLS(52,[R("wheat","חטים","ווייץ"),R("barley","שעורים","גערשטן"),R("spelt","כוסמין","שפעלץ"),R("rye","שיפון","קארן"),R("oats","שבולת שועל","האבער")],li,GD,5);
+ h+=PAIR(104,R("Permitted food","דמאי, מעשר שני שנפדה","מותר׳דיגע שפייז"),R("demai, redeemed maaser ✓","יוצאין ✓","דמאי, אויסגעלייזטער מעשר ✓"),G,R("Forbidden food","טבל, מעשר שני שלא נפדה","אסור׳דיגע שפייז"),R("tevel, unredeemed ✗","אין יוצאין ✗","טבל, נישט אויסגעלייזט ✗"),RD,li);
+ h+=PAIR(166,R("Todah loaves made for himself","חלות תודה שעשאן לעצמו","תודה־ברויט פאר זיך"),R("✗","אין יוצאין ✗","✗"),RD,R("Made to sell in the market","עשאן למכור בשוק","געמאכט צו פארקויפן"),R("✓","יוצאין ✓","✓"),G,li);
+ return SV(h,228)});
+REPLT(M,"2-6","Five vegetables",R("Five vegetables","חמשה ירקות","פינף מינים גרינצייג"),li=>{let h=TTL(R("Maror from five kinds","ירקות של מרור","מרור פון פינף מינים"),li);
+ h+=CELLS(52,[R("chazeres","חזרת","חזרת"),R("ulshin","עולשין","עולשין"),R("tamcha","תמכא","תמכא"),R("charchavina","חרחבינה","חרחבינה"),R("maror","מרור","מרור")],li,G,5);
+ h+=PAIR(104,R("Fresh or dry","בין לחין בין יבשין","פריש אדער טרוקן"),R("✓","יוצאין ✓","✓"),G,R("Pickled or cooked","כבושין ושלוקין ומבושלין","איינגעלייגט אדער געקאכט"),R("✗","אין יוצאין ✗","✗"),RD,li);
+ h+=ROW(166,R("They combine to make a kezayis","ומצטרפין לכזית","זיי גייען צוזאמען אויף א כזית"),li,BL);
+ return SV(h,208)});
+REPLT(M,"5-2","Not for its sake",R("Not for its sake","שלא לשמו","שלא לשמו"),li=>{let h=TTL(R("Not for its sake – in any order","לשמו ושלא לשמו","שלא לשמו – אין יעדער סדר"),li);
+ h+=CELLS(52,[R("shechita","שחיטה","שחיטה"),R("receiving the blood","קבלה","קבלה"),R("walking","הולכה","הולכה"),R("throwing","זריקה","זריקה")],li,BL,4);
+ h+=ROW(102,R("Any one of the four not for its sake → invalid","שלא לשמו באחת מהן – פסול","איינע פון די פיר שלא לשמו ← פסול"),li,RD);
+ h+=PAIR(142,R("For its sake, then not","לשמו ושלא לשמו","לשמו, דערנאך שלא לשמו"),R("as a Pesach, then a shelamim ✗","לשם פסח ולשם שלמים ✗","ווי א פסח, דערנאך שלמים ✗"),RD,R("Not, then for its sake","שלא לשמו ולשמו","שלא לשמו, דערנאך לשמו"),R("as a shelamim, then a Pesach ✗","לשם שלמים ולשם פסח ✗","ווי שלמים, דערנאך א פסח ✗"),RD,li);
+ return SV(h,204)});
+})();
