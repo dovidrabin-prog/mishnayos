@@ -690,3 +690,47 @@ function rgKulosSVG(li){let h=TTL(R("Rabban Gamliel's three kulos – Chachamim 
  return SV(h,276)}
 REPL({"1-6":[R("Gifts to the kohen","מתנות לכהן","מתנות צום כהן"),kohenGiftSVG],"2-7":[R("Three kulos","שלשה דברים","דריי קולות"),rgKulosSVG]},"beitzah");
 })();
+
+// Dec 21 (13) – drawn replacements
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const ANIM=(x,y,s=1,c=BR)=>`<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="0" rx="34" ry="16" fill="${c}" fill-opacity=".25" stroke="${c}" stroke-width="2.5"/><line x1="-22" y1="12" x2="-24" y2="38" stroke="${c}" stroke-width="4"/><line x1="-10" y1="14" x2="-10" y2="38" stroke="${c}" stroke-width="4"/><line x1="12" y1="14" x2="12" y2="38" stroke="${c}" stroke-width="4"/><line x1="24" y1="12" x2="26" y2="38" stroke="${c}" stroke-width="4"/><path d="M30 -6 L44 -26 L56 -20 L42 -2Z" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width="2.5"/><line x1="46" y1="-26" x2="44" y2="-38" stroke="${c}" stroke-width="3"/></g>`;
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+// 5:3 – like the feet of the owner
+function techumSVG(li){let h=TTL(R("An animal and vessels – like the feet of the owner","הבהמה והכלים כרגלי הבעלים","א בהמה און כלים – ווי דעם בעל הבית׳ס פיס"),li);
+ const cx=X(170,li);
+ h+=`<circle cx="${cx}" cy="180" r="96" fill="${G}" fill-opacity=".06" stroke="${G}" stroke-width="2.5" stroke-dasharray="8 6"/>`+P(cx,170,BL,null,li)+T(cx,206,L(R("the owner","הבעלים","דער בעל הבית"),li),{fs:12,c:BL,fw:800})+ANIM(cx+(li?-60:50),130,.45,BR)+T(cx,72,L(R("his 2,000 amos","אלפים אמה שלו","זיינע 2000 אמות"),li),{fs:12,c:G,fw:800});
+ h+=ANIM(X(330,li),110,.45,BR)+T(X(345,li),160,"✗",{fs:24,c:RD,fw:900})+T(X(345,li),184,L(R("beyond – may not take it","חוץ לתחומו – אסור","ווייטער – טאר מען נישט"),li),{fs:11,c:RD,fw:800});
+ const bx=X(300,li,202);
+ h+=BOX(bx,206,202,70,BL,.05,10)+T(bx+101,230,L(R("given to his son or shepherd –","מסרה לבנו או לרועה –","געגעבן צום זון אדער פאסטעך –"),li),{fs:11,c:BL,fw:800})+T(bx+101,252,L(R("still like the owner","כרגלי הבעלים","פונדעסטוועגן ווי דער בעל הבית"),li),{fs:11,c:BL,fw:800});
+ return SV(h,292)}
+// 5:5 – coal and flame
+function coalSVG(li){let h=TTL(R("A borrowed coal or a flame – the difference","גחלת ושלהבת","א קויל אדער א פלאם – דער אונטערשייד"),li);
+ const COAL=(x,y)=>`<path d="M${x-20} ${y+10} L${x-14} ${y-8} L${x+4} ${y-12} L${x+18} ${y-2} L${x+16} ${y+12}Z" fill="#424242" stroke="#212121"/><path d="M${x-10} ${y} l6 -4 l4 6Z M${x+4} ${y+4} l6 -6 l2 8Z" fill="#ff7043"/>`;
+ const FLAME=(x,y)=>`<path d="M${x} ${y+16} C${x-16} ${y+12} ${x-16} ${y-4} ${x-4} ${y-12} C${x-4} ${y-4} ${x+2} ${y-2} ${x+2} ${y-8} C${x+2} ${y-16} ${x+8} ${y-20} ${x+8} ${y-24} C${x+18} ${y-12} ${x+18} ${y+12} ${x} ${y+16}Z" fill="#ffb300" stroke="#ef6c00" stroke-width="1.5"/>`;
+ h+=COAL(X(300,li),74)+T(X(300,li),108,L(R("coal","גחלת","קויל"),li),{fs:14,c:"#424242",fw:900})+FLAME(X(430,li),74)+T(X(430,li),108,L(R("flame","שלהבת","פלאם"),li),{fs:14,c:"#ef6c00",fw:900});
+ const rows=[[R("techum","תחום","תחום"),R("like the owner","כרגלי הבעלים","ווי דער בעל הבית"),R("anywhere","בכל מקום","אומעטום")],[R("hekdesh","הקדש","הקדש"),R("me'ilah","מועלין","מעילה"),R("no me'ilah","אין מועלין","נישט קיין מעילה")],[R("carrying out on Shabbos","המוציא בשבת","ארויסטראגן שבת"),R("chayav","חייב","חייב"),R("patur","פטור","פטור")]];
+ rows.forEach((r,i)=>{const y=122+i*52;h+=BOX(18,y,484,44,i%2?BL:GD,.05,8)+T(X(32,li),y+28,L(r[0],li),{fs:13,c:"#37474f",fw:900,a:li?"end":"start"})+T(X(300,li),y+28,L(r[1],li),{fs:13,c:"#424242",fw:800})+T(X(430,li),y+28,L(r[2],li),{fs:13,c:"#ef6c00",fw:800})});
+ h+=T(260,296,L(R("A coal is a real thing; a flame has no substance","גחלת – יש בה ממש; שלהבת – אין בה ממש","א קויל איז א ממשות׳דיגע זאך; א פלאם – נישט"),li),{fs:12,c:GR,fw:700});
+ return SV(h,310)}
+REPL({"5-3":[R("Like the feet of the owner","כרגלי הבעלים","ווי דעם בעל הבית׳ס פיס"),techumSVG],"5-5":[R("Coal and flame","גחלת ושלהבת","קויל און פלאם"),coalSVG]},"beitzah");
+})();
