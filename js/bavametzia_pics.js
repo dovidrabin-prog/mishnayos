@@ -1,0 +1,160 @@
+// Bava Metzia – pictures (Bartenura-based, our own drawings and wording). One picture per mishna slot, added as the last flow step.
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const ANIM=(x,y,s=1,c=BR)=>`<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="0" rx="34" ry="16" fill="${c}" fill-opacity=".25" stroke="${c}" stroke-width="2.5"/><line x1="-22" y1="12" x2="-24" y2="38" stroke="${c}" stroke-width="4"/><line x1="-10" y1="14" x2="-10" y2="38" stroke="${c}" stroke-width="4"/><line x1="12" y1="14" x2="12" y2="38" stroke="${c}" stroke-width="4"/><line x1="24" y1="12" x2="26" y2="38" stroke="${c}" stroke-width="4"/><path d="M30 -6 L44 -26 L56 -20 L42 -2Z" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width="2.5"/><line x1="46" y1="-26" x2="44" y2="-38" stroke="${c}" stroke-width="3"/></g>`;
+const SACK=(x,y,c="#a1887f")=>`<g transform="translate(${x},${y})"><path d="M-18 14 L-20 -6 Q-20 -14 -10 -14 L10 -14 Q20 -14 20 -6 L18 14Z" fill="${c}" stroke="#5d4037" stroke-width="2"/><line x1="-8" y1="-14" x2="-4" y2="-20" stroke="#5d4037" stroke-width="2"/><line x1="8" y1="-14" x2="4" y2="-20" stroke="#5d4037" stroke-width="2"/></g>`;
+const COIN=(x,y,c,lab,r=30)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" fill-opacity=".25" stroke="${c}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${r-6}" fill="none" stroke="${c}" stroke-width="1.5"/>`+T(x,y+5,lab,{fs:lab.length>6?Math.max(11,Math.round(14*6/lab.length)):14,c:"#1f2633",fw:800});
+
+// 1:1 – two holding a tallis
+function tallisSVG(li){let h=TTL(R("Two holding a tallis – how do they divide?","שנים אוחזין בטלית – כיצד חולקין?","צוויי האלטן א טלית – ווי טיילן זיי?"),li);
+ const rows=[[R("'It's all mine'","״כולה שלי״","׳אלעס איז מיינס׳"),R("'It's all mine'","״כולה שלי״","׳אלעס איז מיינס׳"),.5,"½","½"],
+            [R("'It's all mine'","״כולה שלי״","׳אלעס איז מיינס׳"),R("'Half is mine'","״חציה שלי״","׳האלב איז מיינס׳"),.75,"¾","¼"]];
+ rows.forEach((r,i)=>{const y=96+i*138,W=340,wA=W*r[2],wB=W-wA;
+  const pa=X(48,li),pb=X(472,li);
+  h+=P(pa,y+24,BL,null,li)+P(pb,y+24,GD,null,li);
+  h+=T(pa,y-18,L(r[0],li),{fs:14,c:BL,fw:800})+T(pb,y-18,L(r[1],li),{fs:14,c:"#5d4300",fw:800});
+  const xa=X(90,li,wA),xb=X(90+wA,li,wB);
+  h+=`<rect x="${xa}" y="${y}" width="${wA}" height="50" fill="${BL}" fill-opacity=".14" stroke="${BL}" stroke-width="2"/>`;
+  h+=`<rect x="${xb}" y="${y}" width="${wB}" height="50" fill="${GD}" fill-opacity=".16" stroke="${GD}" stroke-width="2"/>`;
+  [0,1,2,3].forEach(k=>h+=LN(X(100+k*8,li),y+50,X(100+k*8,li),y+62,"#90a4ae",2)+LN(X(420-k*8,li),y+50,X(420-k*8,li),y+62,"#90a4ae",2));
+  h+=T(xa+wA/2,y+34,r[3],{fs:24,c:BL,fw:900})+T(xb+wB/2,y+34,r[4],{fs:24,c:"#5d4300",fw:900});});
+ h+=BOX(18,330,484,50,G,.08,10)+T(260,352,L(R("Each first swears he has no less than what he takes","כל אחד נשבע שאין לו בה פחות ממה שנוטל","יעדער שווערט פריער אז ער האט נישט ווייניגער ווי וואס ער נעמט"),li),{fs:14,c:G,fw:800});
+ h+=T(260,372,L(R("(so no one grabs his friend's tallis and says 'it's mine')","(שלא יהא כל אחד הולך ותוקף בטליתו של חבירו)","(אז קיינער זאל נישט כאפן יענעמ׳ס טלית און זאגן ׳ס׳איז מיינס׳)"),li),{fs:12,c:GR,fw:500});
+ return SV(h,392)}
+
+// 2:10 – unloading and loading
+function loadSVG(li){let h=TTL(R("Helping a friend's donkey with its load","פריקה וטעינה","העלפן מיט א חבר׳ס אייזל"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,56,236,250,G,.07)+T(a+118,84,L(R("Unloading","פריקה","אראפנעמען"),li),{fs:19,c:G,fw:800})+T(a+118,106,L(R("the animal is crushed under it","רובץ תחת משאו","די בהמה ליגט אונטער דער לאסט"),li),{fs:13,c:GR,fw:500});
+ h+=ANIM(a+92,170,.95)+SACK(a+92,146)+AR(a+122,150,a+176,208,G)+SACK(a+190,220);
+ h+=T(a+118,268,L(R("for free – a mitzva ✓","בחנם – מצוה ✓","אומזיסט – א מצוה ✓"),li),{fs:16,c:G,fw:800});
+ h+=T(a+118,292,L(R("even 4 or 5 times","אפילו ארבעה וחמשה פעמים","אפילו 4 אדער 5 מאל"),li),{fs:13,c:GR,fw:500});
+ h+=BOX(b,56,236,250,BL,.07)+T(b+118,84,L(R("Loading back up","טעינה","ארויפלייגן צוריק"),li),{fs:19,c:BL,fw:800})+T(b+118,106,L(R("the load is on the ground","המשא על הארץ","די לאסט ליגט אויף דער ערד"),li),{fs:13,c:GR,fw:500});
+ h+=ANIM(b+92,170,.95)+SACK(b+190,220)+AR(b+176,206,b+124,152,BL)+SACK(b+92,146,"#d7ccc8");
+ h+=T(b+118,268,L(R("only for pay ✓","בשכר ✓","נאר פאר באצאלט ✓"),li),{fs:16,c:BL,fw:800});
+ h+=T(b+118,292,L(R("(Rabbi Shimon: for free too)","(רבי שמעון: אף בחנם)","(רבי שמעון: אויך אומזיסט)"),li),{fs:13,c:GR,fw:500});
+ h+=BOX(18,318,484,50,RD,.06,10)+T(260,340,L(R("The owner sat aside and said 'you do it' → exempt","הלך הבעלים וישב לו → פטור","דער בעל הבית האט זיך אוועקגעזעצט: ׳טו דו׳ → פטור"),li),{fs:14,c:RD,fw:800})+T(260,360,L(R("('with him' – unless the owner is old or sick)","(״עמו״ – אלא אם כן זקן או חולה)","(׳עמו׳ – סיידן דער בעל הבית איז אלט אדער קראנק)"),li),{fs:12,c:GR,fw:500});
+ return SV(h,382)}
+
+// 4:1 – what acquires what
+function coinsSVG(li){let h=TTL(R("Pulling the 'goods' side closes the deal","המטבע – הגרוע קונה את היפה","ציען די ׳סחורה׳ שליסט אפ דעם האנדל"),li);
+ h+=T(260,64,L(R("The more 'money' side is the price; whoever pulls the other side acquires it","היפה הוא המעות; משך את הגרוע – קנה את היפה","די מער ׳געלט׳ זייט איז דער פרייז; ווער עס ציט די אנדערע זייט – קויפט עס"),li),{fs:fs(L(R("The more 'money' side is the price; whoever pulls the other side acquires it","היפה הוא המעות; משך את הגרוע – קנה את היפה","די מער ׳געלט׳ זייט איז דער פרייז; ווער עס ציט די אנדערע זייט – קויפט עס"),li),13,64),c:GR,fw:600});
+ const rows=[[["#c9a227",R("gold","זהב","גאלד")],["#9e9e9e",R("silver","כסף","זילבער")]],
+             [["#b87333",R("copper","נחושת","קופער")],["#9e9e9e",R("silver","כסף","זילבער")]],
+             [["#757575",R("bad coin","רעה","שלעכטע")],["#43a047",R("good coin","יפה","גוטע")]],
+             [[BR,R("goods","פירות","סחורה")],["#9e9e9e",R("coin","מטבע","מטבע")]]];
+ rows.forEach((r,i)=>{const y=110+i*62,xa=X(110,li),xb=X(410,li);
+  h+=`<rect x="20" y="${y-27}" width="480" height="54" rx="10" fill="${i%2?"#f7f7f7":"#fff"}" stroke="#e0e0e0"/>`;
+  h+=(i==3?`<rect x="${xa-26}" y="${y-18}" width="52" height="36" rx="5" fill="${BR}" fill-opacity=".25" stroke="${BR}" stroke-width="2.5"/>`+T(xa,y+6,L(r[0][1],li),{fs:14,fw:800}):COIN(xa,y,r[0][0],L(r[0][1],li)));
+  h+=COIN(xb,y,r[1][0],L(r[1][1],li));
+  h+=AR(X(150,li),y,X(370,li),y,BL)+T(260,y-8,L(R("pull this → acquires that","משך זה – קנה זה","ציען דאס → קויפט יענץ"),li),{fs:13,c:BL,fw:700});});
+ h+=BOX(18,352,484,44,G,.08,10)+T(260,380,L(R("Goods for goods – pulling either side acquires the other","כל המטלטלין קונין זה את זה","סחורה פאר סחורה – ציען יעדע זייט קויפט די אנדערע"),li),{fs:14,c:G,fw:800});
+ return SV(h,410)}
+
+// 6:3 – mountain and valley
+function routeSVG(li){let h=TTL(R("Rented for the mountain, took it to the valley","שכרה להר והוליכה לבקעה","געדינגען פארן בארג, אוועקגעפירט אין טאל"),li);
+ const MT=(x,y)=>`<path d="M${x-50} ${y+30} L${x} ${y-30} L${x+50} ${y+30}Z" fill="#8d6e63" fill-opacity=".3" stroke="#5d4037" stroke-width="2.5"/><path d="M${x-12} ${y-16} L${x} ${y-30} L${x+12} ${y-16}" fill="#fff" stroke="#5d4037" stroke-width="1.5"/>`;
+ const VL=(x,y)=>`<path d="M${x-55} ${y-10} Q${x} ${y+40} ${x+55} ${y-10}" fill="#aed581" fill-opacity=".4" stroke="#558b2f" stroke-width="2.5"/><circle cx="${x+34}" cy="${y-26}" r="11" fill="#ffca28" stroke="#f57f17" stroke-width="2"/>`;
+ const rows=[[MT,VL,R("from the mountain to the valley","מן ההר לבקעה","פון בארג אין טאל")],[VL,MT,R("from the valley to the mountain","מן הבקעה להר","פון טאל אויפן בארג")]];
+ h+=T(X(330,li),74,L(R("Slipped","החליקה","אויסגעגליטשט"),li),{fs:15,c:BL,fw:800})+T(X(440,li),74,L(R("Overheated","הוחמה","איבערהיצט"),li),{fs:15,c:"#e65100",fw:800});
+ const res=[[NO,OK],[OK,NO]];
+ rows.forEach((r,i)=>{const y=134+i*110;h+=BOX(18,y-44,484,96,i?BL:GD,.05,12);
+  h+=r[0](X(82,li),y)+AR(X(140,li),y,X(166,li),y,GR)+r[1](X(226,li),y);
+  h+=T(X(154,li),y+46,L(r[2],li),{fs:13,c:GR,fw:700});
+  const ok=(f,x)=>f===OK?T(x,y+8,L(R("liable","חייב","חייב"),li),{fs:17,c:RD,fw:900}):T(x,y+8,L(R("exempt","פטור","פטור"),li),{fs:17,c:G,fw:900});
+  h+=ok(res[i][0],X(330,li))+ok(res[i][1],X(440,li));});
+ h+=T(260,330,L(R("Mountains are slippery; valleys are hot – he pays only if it came from his change","הרים מחליקים, בקעות מחממות – חייב רק כשבא מחמת השינוי","בערג זענען גליטשיג, טאלן זענען הייס – ער באצאלט נאר ווען עס איז געקומען פון זיין טויש"),li),{fs:fs(L(R("Mountains are slippery; valleys are hot – he pays only if it came from his change","הרים מחליקים, בקעות מחממות – חייב רק כשבא מחמת השינוי","בערג זענען גליטשיג, טאלן זענען הייס – ער באצאלט נאר ווען עס איז געקומען פון זיין טויש"),li),13,62),c:GR,fw:600});
+ return SV(h,346)}
+
+// 8:1 – borrowed with its owner
+function ownerSVG(li){let h=TTL(R("Borrowed the cow 'with its owner' – it died","שאל את הפרה ״בעליו עמו״ – מתה","געבארגט די קו ׳בעליו עמו׳ – זי איז געשטארבן"),li);
+ const COW=(x,y)=>ANIM(x,y,.62,BR);
+ const rows=[[R("first the owner (he works for him), then the cow","שאל את הבעלים תחילה, ואחר כך את הפרה","פריער דעם בעל הבית (ער ארבעט פאר אים), דערנאך די קו"),"o",R("exempt","פטור","פטור"),G],
+             [R("first the cow, then the owner","שאל את הפרה תחילה, ואחר כך את הבעלים","פריער די קו, דערנאך דעם בעל הבית"),"c",R("liable","חייב","חייב"),RD]];
+ rows.forEach((r,i)=>{const y=70+i*128;h+=BOX(18,y,484,112,r[3],.06,12);
+  h+=T(260,y+24,L(r[0],li),{fs:fs(L(r[0],li),14,58),c:GR,fw:700});
+  const x1=X(80,li),x2=X(200,li);
+  const first=r[1]=="o"?P(x1,y+66,BL,null,li):COW(x1-6,y+64), second=r[1]=="o"?COW(x2-6,y+64):P(x2,y+66,BL,null,li);
+  h+=T(x1,y+104,"1",{fs:14,c:GR})+T(x2,y+104,"2",{fs:14,c:GR})+first+second+AR(X(118,li),y+66,X(156,li),y+66,GR);
+  h+=T(X(390,li),y+76,L(r[2],li),{fs:24,c:r[3],fw:900});});
+ h+=T(260,340,L(R("What counts is the time of borrowing, not the time it died","הולכים אחר שעת השאלה","מ׳גייט נאך דער צייט פון בארגן, נישט ווען זי איז געשטארבן"),li),{fs:14,c:BL,fw:800});
+ return SV(h,356)}
+
+// 10:1 – house and upper story fell
+const BLD=(x,y,brk)=>{let h=`<rect x="${x}" y="${y}" width="110" height="52" fill="${GD}" fill-opacity=".18" stroke="${GD}" stroke-width="2.5"/><rect x="${x}" y="${y+52}" width="110" height="60" fill="${BL}" fill-opacity=".14" stroke="${BL}" stroke-width="2.5"/>`;return h};
+const ST=(x,y,c,br)=>`<rect x="${x}" y="${y}" width="22" height="13" rx="2" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width="1.8"/>`+(br?`<path d="M${x+5} ${y} L${x+11} ${y+7} L${x+8} ${y+13}" stroke="#1f2633" stroke-width="1.6" fill="none"/>`:"");
+function houseSVG(li){let h=TTL(R("House and upper story fell – whose stones broke?","הבית והעלייה שנפלו – אלו נשברו?","הויז און אויבערשטער שטאק איינגעפאלן – וועלכע זענען צעבראכן?"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=`<rect x="${a+40}" y="60" width="30" height="14" fill="${GD}" fill-opacity=".3" stroke="${GD}"/>`+T(a+80,72,L(R("upper story","עלייה","אויבערשטער שטאק"),li),{fs:12,c:"#5d4300",a:"start"});
+ h+=`<rect x="${b+40}" y="60" width="30" height="14" fill="${BL}" fill-opacity=".3" stroke="${BL}"/>`+T(b+80,72,L(R("house below","בית","הויז אונטן"),li),{fs:12,c:BL,a:"start"});
+ [[a,R("Fell straight down","נחבט ממקומו","גלייך אראפגעפאלן"),0],[b,R("Fell far out","נפל להלן ממנו","ווייט אוועקגעפאלן"),1]].forEach(([x,t,far])=>{
+  h+=BOX(x,88,236,206,far?GD:BL,.05,12)+T(x+118,114,L(t,li),{fs:16,c:BL,fw:800});
+  h+=LN(x+14,250,x+222,250,"#8d6e63",3);
+  if(!far){for(let k=0;k<6;k++)h+=ST(x+50+k*24,234,BL,1);for(let k=0;k<5;k++)h+=ST(x+60+k*24,220,GD,0);
+   h+=AR(x+118,138,x+118,210,GR);}
+  else{for(let k=0;k<5;k++)h+=ST(x+20+k*24,234,BL,0);for(let k=0;k<4;k++)h+=ST(x+136+k*22,234-(k%2)*14,GD,1);
+   h+=`<path d="M${x+40} 150 Q${x+120} 120 ${x+190} 210" fill="none" stroke="${GR}" stroke-width="2.5" stroke-dasharray="6 4"/>`;}
+  h+=T(x+118,280,L(far?R("the top ones broke (fell from high)","העליונות נשברו","די אויבערשטע צעבראכן (פון הויך)"):R("the bottom ones broke","התחתונות נשברו","די אונטערשטע צעבראכן"),li),{fs:14,c:RD,fw:800});});
+ h+=BOX(18,306,484,58,G,.08,10)+T(260,330,L(R("Otherwise they divide; one who recognizes whole stones of his","ושניהם חולקים; המכיר מקצת אבניו","אנדערש טיילן זיי; דער וואס דערקענט גאנצע שטיינער פון זיינע"),li),{fs:14,c:G,fw:800})+T(260,352,L(R("takes them, and they count toward his share","נוטלן, ועולות לו מן החשבון","נעמט זיי, און זיי ווערן גערעכנט אין זיין חלק"),li),{fs:14,c:G,fw:800});
+ return SV(h,378)}
+
+// 10:2 – the upper story broke through
+function holeSVG(li){let h=TTL(R("The rented upper story broke through","נפחתה העלייה","דער געדינגענער אויבערשטער שטאק איז דורכגעבראכן"),li);
+ const x=X(40,li,220);
+ h+=`<path d="M${x-10} 96 L${x+110} 56 L${x+230} 96Z" fill="#bcaaa4" stroke="#5d4037" stroke-width="2.5"/>`;
+ h+=`<rect x="${x}" y="96" width="220" height="90" fill="${GD}" fill-opacity=".15" stroke="${GD}" stroke-width="2.5"/><rect x="${x}" y="186" width="220" height="96" fill="${BL}" fill-opacity=".12" stroke="${BL}" stroke-width="2.5"/>`;
+ h+=`<rect x="${x+120}" y="181" width="54" height="10" fill="#fff" stroke="${RD}" stroke-width="2.5" stroke-dasharray="4 3"/>`;
+ h+=T(x+110,120,L(R("rented upper story","העלייה המושכרת","דער געדינגענער שטאק"),li),{fs:13,c:"#5d4300",fw:700})+T(x+110,274,L(R("the owner's house","בית של בעל הבית","דעם בעל הבית׳ס הויז"),li),{fs:13,c:BL,fw:700});
+ h+=P(x+60,150,GD,null,li)+AR(x+60,172,x+60,222,GD)+P(x+60,240,GD,null,li);
+ h+=T(x+147,207,L(R("hole","פחת","לאך"),li),{fs:12,c:RD,fw:800});
+ const bx=X(286,li,214);
+ h+=BOX(bx,70,214,104,GD,.07,12)+T(bx+107,96,L(R("The owner won't fix it","אין בעל הבית רוצה לתקן","דער בעל הבית וויל נישט פאררעכטן"),li),{fs:13,c:"#5d4300",fw:800})+T(bx+107,126,L(R("→ the tenant lives below","יורד ודר למטה","דער דינגער וואוינט אונטן"),li),{fs:14,c:G,fw:800})+T(bx+107,152,L(R("until it is fixed","עד שיתקן לו","ביז מ׳פאררעכט"),li),{fs:13,c:GR});
+ h+=BOX(bx,186,214,96,BL,.07,12)+T(bx+107,210,L(R("Who gives the plaster?","מי נותן את המעזיבה?","ווער גיט דעם לעם-שמיר?"),li),{fs:13,c:BL,fw:800})+T(bx+107,238,L(R("Chachamim: the lower one ✓","חכמים: התחתון ✓","חכמים: דער אונטערשטער ✓"),li),{fs:13,c:G,fw:800})+T(bx+107,264,L(R("Rabbi Yosi: the upper one","רבי יוסי: העליון","רבי יוסי: דער אויבערשטער"),li),{fs:13,c:GR});
+ return SV(h,298)}
+
+// 10:6 – vegetables between two gardens
+function gardenSVG(li){let h=TTL(R("Vegetables on the step between two gardens","הירק שבין שתי הגינות","גרינסן אויף דער טרעפ צווישן צוויי גערטנער"),li);
+ const wx=X(230,li),s=li?-1:1,U=130,D=290,B=334;
+ const up=`M${X(0,li)} ${U} L${wx} ${U} L${wx} ${B} L${X(0,li)} ${B}Z`, lo=`M${wx} ${D} L${X(520,li)} ${D} L${X(520,li)} ${B} L${wx} ${B}Z`;
+ h+=`<path d="${up}" fill="#8d6e63" fill-opacity=".35" stroke="#5d4037" stroke-width="2"/><path d="${lo}" fill="#8d6e63" fill-opacity=".35" stroke="#5d4037" stroke-width="2"/>`;
+ for(let k=0;k<5;k++)h+=`<g transform="translate(${wx+s*6},${150+k*30}) rotate(${s*90})">`+LEAF(0,0)+`</g>`;
+ h+=P(X(115,li),104,GD,null,li)+T(X(115,li),200,L(R("upper garden","גינה עליונה","אויבערשטער גארטן"),li),{fs:15,c:"#3e2723",fw:800});
+ h+=P(X(460,li),264,BL,null,li)+T(X(420,li),318,L(R("lower garden","גינה תחתונה","אונטערשטער גארטן"),li),{fs:15,c:"#3e2723",fw:800});
+ const bx=wx+s*38;
+ h+=LN(bx,U,bx,205,GD,3.5)+LN(bx-8,205,bx+8,205,GD,3)+LN(bx-8,U,bx+8,U,GD,3)+LN(bx,207,bx,D,BL,3.5)+LN(bx-8,D,bx+8,D,BL,3);
+ h+=T(bx+s*12,166,L(R("he can reach –","יכול לפשוט ידו –","ער קען דערלאנגען –"),li),{fs:14,c:"#5d4300",fw:800,a:li?"end":"start"})+T(bx+s*12,186,L(R("the upper one's","של עליון","דעם אויבערשטנס"),li),{fs:14,c:"#5d4300",fw:800,a:li?"end":"start"});
+ h+=T(bx+s*12,240,L(R("the rest –","השאר –","דאס איבעריגע –"),li),{fs:14,c:BL,fw:800,a:li?"end":"start"})+T(bx+s*12,260,L(R("the lower one's","של תחתון","דעם אונטערשטנס"),li),{fs:14,c:BL,fw:800,a:li?"end":"start"});
+ h+=BOX(18,346,484,44,G,.08,10)+T(260,373,L(R("The halacha is like Rabbi Shimon","הלכה כרבי שמעון","די הלכה איז ווי רבי שמעון"),li),{fs:15,c:G,fw:800});
+ return SV(h,402)}
+
+const map={
+ "1-1":[R("Two holding a tallis","שנים אוחזין בטלית","צוויי האלטן א טלית"),tallisSVG],
+ "2-10":[R("Unloading and loading","פריקה וטעינה","אראפנעמען און ארויפלייגן"),loadSVG],
+ "4-1":[R("What acquires what","מה קונה מה","וואס קויפט וואס"),coinsSVG],
+ "6-3":[R("Mountain or valley","הר או בקעה","בארג אדער טאל"),routeSVG],
+ "8-1":[R("With its owner","בעליו עמו","בעליו עמו"),ownerSVG],
+ "10-1":[R("Whose stones broke","אלו אבנים נשברו","וועמענס שטיינער זענען צעבראכן"),houseSVG],
+ "10-2":[R("The upper story broke","נפחתה העלייה","דער אויבערשטער שטאק איז צעבראכן"),holeSVG],
+ "10-6":[R("The two gardens","שתי הגינות","די צוויי גערטנער"),gardenSVG]};
+(window.PX.bavametzia||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach((Lg,li)=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig))x[Lg].s.push({fig:{t:a[0],svg:a[1]}})})});
+window.BMPIC=map;
+})();
