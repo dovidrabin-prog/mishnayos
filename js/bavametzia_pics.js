@@ -399,3 +399,58 @@ function s34(li){let h=TTL(R("A maneh and two hundred – each says 'the 200 is 
  return SV(h,226)}
 ADDB({"2-6":[R("Until when to announce","עד מתי מכריז","ביז ווען מכריז זיין"),s26],"2-7":[R("Keeping it meanwhile","שמירה בינתיים","היטן דערווייל"),s27],"3-2":[R("Rented and lent","שוכר והשאיל","געדינגען און געבארגט"),s32],"3-4":[R("100 and 200","מנה ומאתים","100 און 200"),s34]},"bavametzia");
 })();
+
+// Dec 21 – new pictures 3:5 4:3 4:5 5:9
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const ROWS=(h,li,y0,rows,rh=50)=>{rows.forEach((r,i)=>{const y=y0+i*(rh+8),c=r[1]?G:RD;h+=BOX(18,y,484,rh,c,.05,10)+T(X(42,li),y+rh/2+8,r[1]?"✓":"✗",{fs:24,c,fw:900});
+ const t=L(r[0],li);h+=T(X(66,li),y+(r[2]?20:rh/2+6),t,{fs:fs(t,14,46),c:"#263238",fw:800,a:li?"end":"start"});
+ if(r[2]){const n=L(r[2],li);h+=T(X(66,li),y+40,n,{fs:fs(n,12,56),c:c,fw:700,a:li?"end":"start"})}});return h};
+const ADDB=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig))x[Lg].s.push({fig:{t:a[0],svg:a[1]}})})});
+const MACH=(h,li,y,a,b,okA,hh=62)=>{[[a,okA],[b,!okA]].forEach((p,i)=>{const x=X(18+i*246,li,238),c=p[1]?G:GR;h+=BOX(x,y,238,hh,c,p[1]?.08:.04,10);
+ const nm=L(p[0][0],li)+(p[1]?" ✓":"");h+=T(x+119,y+22,nm,{fs:fs(nm,14,28),c,fw:900});const v=L(p[0][1],li);h+=T(x+119,y+46,v,{fs:fs(v,13,34),c:"#37474f",fw:700})});return h};
+const VES=(x,y,s,c)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-14 -24 h28 v6 q14 8 14 26 q0 18 -16 24 h-24 q-16 -6 -16 -24 q0 -18 14 -26Z" fill="${c}" fill-opacity=".25" stroke="${c}" stroke-width="2.5"/></g>`;
+function s35(li){let h=TTL(R("Two vessels – each says 'the good one is mine'","שני כלים – זה אומר יפה שלי","צוויי כלים – יעדער זאגט: די שיינע איז מיינע"),li);
+ h+=VES(X(90,li),88,1,BR)+T(X(90,li),150,"\u2066100\u2069",{fs:14,c:BR,fw:900})+VES(X(210,li),80,1.4,GD)+T(X(210,li),150,"\u20661000\u2069",{fs:14,c:GD,fw:900});
+ const st=[R("small one → to one","הקטן – לאחד","די קליינע – צו איינעם"),R("its value, from the big one → to the other","דמי קטן מן הגדול – לשני","איר ווערט, פון דער גרויסער – צום צווייטן"),R("the rest waits until Eliyahu comes","השאר מונח עד שיבא אליהו","דאס איבריגע ווארט ביז אליהו קומט")];
+ st.forEach((t,i)=>{h+=T(X(290,li),66+i*28,L(t,li),{fs:fs(L(t,li),13,34),c:i==2?GD:G,fw:800,a:li?"end":"start"})});
+ h=MACH(h,li,164,[R("Tanna Kamma","תנא קמא","תנא קמא"),R("as above","כנ״ל","ווי אויבן")],[R("Rabbi Yosi","רבי יוסי","רבי יוסי"),R("what did the cheat lose? – all waits","מה הפסיד הרמאי? הכל מונח","וואס פארלירט דער רמאי? אלעס ווארט")],true);
+ return SV(h,238)}
+function s43(li){let h=TTL(R("Ona'ah – how much, and until when?","אונאה – כמה, ועד מתי","אונאה – וויפל, און ביז ווען?"),li);
+ h+=BOX(18,48,484,54,BL,.05,10)+T(260,70,L(R("Overcharged by a sixth → he returns the overcharge","אונאה שתות – מחזיר האונאה","מער געצאלט מיט א זעקסטל – גיט מען צוריק די אונאה"),li),{fs:14,c:BL,fw:800})+T(260,92,L(R("The buyer may complain until he can show it to a merchant or relative","עד כדי שיראה לתגר או לקרובו","ביז ער קען עס ווייזן א סוחר אדער א קרוב"),li),{fs:12,c:GR,fw:700});
+ h=MACH(h,li,114,[R("Chachamim","חכמים","חכמים"),R("a sixth; until he can show it","שתות; כדי שיראה","א זעקסטל; ביז ער קען ווייזן")],[R("Rabbi Tarfon","רבי טרפון","רבי טרפון"),R("a third; all day long","שליש; כל היום","א דריטל; דעם גאנצן טאג")],true);
+ h+=T(260,204,L(R("The merchants of Lud chose to go back to the Chachamim","חזרו תגרי לוד לדברי חכמים","די סוחרים פון לוד האבן זיך אומגעקערט צו די חכמים"),li),{fs:12,c:GD,fw:800});
+ return SV(h,216)}
+function s45(li){let h=TTL(R("A worn sela – how much may it lack?","סלע שחסרה – כמה תחסר","א אפגעריבענער סלע – וויפל מעג פעלן?"),li);
+ const op=[[R("Rabbi Meir","רבי מאיר","רבי מאיר"),"1/24",1/24,0],[R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),"1/12",1/12,0],[R("Rabbi Shimon","רבי שמעון","רבי שמעון"),"1/6",1/6,1]];
+ op.forEach((o,i)=>{const x=X(18+i*164,li,156),c=o[3]?G:GR;h+=BOX(x,50,156,150,c,o[3]?.08:.04,10)+T(x+78,72,L(o[0],li)+(o[3]?" ✓":""),{fs:14,c,fw:900});
+  const cx=x+78,cy=126,r=36,a=2*Math.PI*o[2];h+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#ffe082" stroke="${GD}" stroke-width="2.5"/><path d="M${cx} ${cy} L${cx} ${cy-r} A${r} ${r} 0 0 1 ${cx+r*Math.sin(a)} ${cy-r*Math.cos(a)}Z" fill="#fff" stroke="${RD}" stroke-width="2" stroke-dasharray="3 2"/>`;
+  h+=T(x+78,186,"\u2066"+o[1]+"\u2069",{fs:16,c,fw:900})});
+ h+=T(260,222,L(R("Rabbi Shimon: a sixth – like all ona'ah","רבי שמעון: שתות – כשיעור אונאה","רבי שמעון: א זעקסטל – ווי יעדע אונאה"),li),{fs:13,c:G,fw:800});
+ return SV(h,234)}
+function s59(li){let h=TTL(R("Lending wheat to be returned as wheat","הלוני כור חטים","לייען ווייץ אויף צוריקגעבן ווייץ"),li);
+ h=ROWS(h,li,48,[[R("'Lend me a kor – I'll return it at harvest'","הלוני כור חטים ואני אתן לך לגורן","לייען מיר א כור – איך גיב צוריק ביי דער שניט"),0,R("the price may go up – interest","שמא יוקירו – רבית","דער פרייז קען ארויפגיין – רבית")],[R("'…until my son comes / I find the key'","עד שיבא בני / עד שאמצא מפתח","…ביז מיין זון קומט / ביז איך געפין דעם שליסל"),1,R("he already has wheat","יש לו חטים","ער האט שוין ווייץ")]],50);
+ h+=T(260,174,L(R("A woman lends her friend a loaf – without setting a price?","השאלת אשה ככר לחברתה","א פרוי לייט א ברויט צו איר שכנה – אן א פרייז?"),li),{fs:14,c:BL,fw:900});
+ h=MACH(h,li,184,[R("Hillel","הלל","הלל"),R("no – the wheat may go up","אסור – שמא יוקירו","ניין – די ווייץ קען טייערער ווערן")],[R("Chachamim","חכמים","חכמים"),R("yes – plain loan, plain return","לוין סתם ופורעין סתם","יא – לייען סתם, צוריקגעבן סתם")],false);
+ return SV(h,256)}
+ADDB({"3-5":[R("Two vessels","שני כלים","צוויי כלים"),s35],"4-3":[R("Ona'ah","אונאה","אונאה"),s43],"4-5":[R("A worn sela","סלע שחסרה","א אפגעריבענער סלע"),s45],"5-9":[R("Wheat for wheat","סאה בסאה","ווייץ פאר ווייץ"),s59]},"bavametzia");
+})();
