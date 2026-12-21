@@ -234,3 +234,84 @@ ADDFIGM({"1-1":[[R("Shema at night","קריאת שמע של ערבית","שמע 
 "9-4":[[R("Entering a big city","הנכנס לכרך","אריין אין א שטאט"),li=>shPanels(li,R("A tefillah in and out","תפילה בכניסה וביציאה","א תפילה אריין און ארויס"),[["🏘️",R("entering – 'let me enter in peace'","בכניסתו – שאכנס לשלום","אריין – בשלום"),null],["📖",R("leaving – thanks","ביציאתו – הודאה","ארויס – א דאנק"),null],["4️⃣",R("Ben Azzai: four tefillos","בן עזאי: ארבע","בן עזאי: פיר"),null]],3),"pp9_4_0"]],
 "9-5":[[R("Respect for Har HaBayis","כבוד הר הבית","כבוד הר הבית"),li=>shPanels(li,R("Bless for the bad as for the good","מברך על הרעה כעל הטובה","בענטשן אויף אלעס"),[["❤️",R("love Hashem with all your heart","בכל לבבך","מיט דיין גאנצן הארץ"),"ok"],["🦯",R("no stick on Har HaBayis","לא במקלו","נישט מיט א שטעקן"),"no"],["👞",R("no shoes, no dusty feet","לא במנעלו ובאבק","נישט מיט שיך"),"no"],["👋",R("greet with Hashem's Name","שאילת שלום בשם","גרייסן מיט השם"),"ok"]],4),"pp9_5_0"]]},"berachos");
 })();
+
+// Dec 21 (a) – drawn replacements for emoji panels
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800});
+const PSTAND=(x,y)=>`<circle cx="${x}" cy="${y}" r="8" fill="#ffe0b2" stroke="#8d6e63"/><rect x="${x-9}" y="${y+9}" width="18" height="34" rx="5" fill="#fff" stroke="#90a4ae"/>`;
+const PLIE=(x,y)=>`<circle cx="${x-24}" cy="${y}" r="8" fill="#ffe0b2" stroke="#8d6e63"/><rect x="${x-15}" y="${y-8}" width="40" height="16" rx="6" fill="#fff" stroke="#90a4ae"/><rect x="${x-34}" y="${y+8}" width="66" height="6" rx="2" fill="#a1887f"/>`;
+const PWALK=(x,y)=>`<circle cx="${x}" cy="${y}" r="8" fill="#ffe0b2" stroke="#8d6e63"/><rect x="${x-9}" y="${y+9}" width="18" height="22" rx="5" fill="#fff" stroke="#90a4ae"/><path d="M${x-4} ${y+31} l-6 12 M${x+4} ${y+31} l6 12" stroke="#90a4ae" stroke-width="3"/>`;
+const SUN=(x,y)=>`<circle cx="${x}" cy="${y}" r="11" fill="#ffca28"/>`+[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return `<line x1="${x+15*Math.cos(r)}" y1="${y+15*Math.sin(r)}" x2="${x+21*Math.cos(r)}" y2="${y+21*Math.sin(r)}" stroke="#ffb300" stroke-width="2"/>`}).join("");
+const MOON=(x,y)=>`<path d="M${x} ${y-12} A12 12 0 1 1 ${x} ${y+12} A8 12 0 1 0 ${x} ${y-12}Z" fill="#ffd54f" stroke="#c49a3c" stroke-width="1"/>`;
+// 1:3
+function lieSVG(li){let h=TTL(R("How is Shema said – lying, standing, or any way?","כיצד קורין את שמע","ווי זאגט מען קריאת שמע – ליגנדיג, שטייענדיג, אדער סיי ווי?"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,52,236,124,GR,.05,12)+TXT(a+118,74,R("Beis Shammai","בית שמאי","בית שמאי"),li,GR,30)+`<rect x="${a+12}" y="84" width="104" height="60" rx="8" fill="#1a237e" fill-opacity=".85"/>`+MOON(a+30,98)+PLIE(a+70,124)+SUN(a+204,92)+PSTAND(a+166,112)+TXT(a+64,164,R("night: lie down","ערב: יטו","ביינאכט: ליגן"),li,"#37474f",18,11)+TXT(a+170,164,R("morning: stand","בוקר: יעמדו","אינדערפרי: שטיין"),li,"#37474f",18,11);
+ h+=BOX(b,52,236,124,G,.05,12)+TXT(b+118,74,R("Beis Hillel ✓","בית הלל ✓","בית הלל ✓"),li,G,30)+PWALK(b+70,96)+PSTAND(b+118,96)+PLIE(b+180,130)+TXT(b+118,164,R("each in his usual way","כל אדם קורא כדרכו","יעדער ווי ער איז"),li,G,30);
+ h+=BOX(18,186,484,46,BL,.05,10)+TXT(260,205,R("“When you lie down and when you rise” = the TIME people lie down and rise","בשעה שבני אדם שוכבים ובשעה שבני אדם עומדים","״בשכבך ובקומך״ = די צייט וואס מענטשן גייען שלאפן און שטייען אויף"),li,BL,66,11)+TXT(260,223,R("not the position","ולא בדרך השכיבה והקימה","נישט ווי מ׳ליגט אדער שטייט"),li,"#607d8b",66,11);
+ h+=TXT(260,254,R("Rabbi Tarfon lay down as Beis Shammai say – and was in danger from bandits","רבי טרפון הטה כדברי בית שמאי – וסכן בעצמו מפני הליסטים","רבי טרפון האט זיך געלייגט ווי בית שמאי – און איז געווען אין סכנה פון רויבער"),li,RD,66,11);
+ return SV(h,266)}
+// 1:4
+function brSVG(li){let h=TTL(R("The brachos around Shema","ברכות קריאת שמע","די ברכות ארום קריאת שמע"),li);
+ const BL2=(x,y,w,c,t)=>`<rect x="${x}" y="${y}" width="${w}" height="30" rx="6" fill="${c}" fill-opacity=".15" stroke="${c}"/>`+T(x+w/2,y+20,t,{fs:12,c:c,fw:800});
+ const rows=[[SUN,R("Morning","שחר","אינדערפרי"),2,1],[MOON,R("Night","ערב","ביינאכט"),2,2]];
+ rows.forEach((r,i)=>{const y=58+i*70;h+=BOX(18,y,484,60,i?BL:GD,.04,10)+r[0](X(46,li),y+30)+TXT(X(100,li),y+35,r[1],li,"#37474f",12);
+  const seq=[];for(let k=0;k<r[2];k++)seq.push([R("bracha","ברכה","ברכה"),GD]);seq.push([R("Shema","שמע","שמע"),BL]);for(let k=0;k<r[3];k++)seq.push([R("bracha","ברכה","ברכה"),GD]);
+  seq.forEach((q,k)=>{const x=X(150+k*70,li,62);h+=BL2(x,y+15,62,q[1],L(q[0],li))})});
+ h+=TXT(260,218,R("morning: 2 before, 1 after · night: 2 before, 2 after","בשחר שתים לפניה ואחת לאחריה · בערב שתים לפניה ושתים לאחריה","אינדערפרי: 2 פאר, 1 נאך · ביינאכט: 2 פאר, 2 נאך"),li,"#37474f",66);
+ h+=BOX(18,230,484,34,G,.06,8)+TXT(260,252,R("Keep the Chachamim's form: don't lengthen, shorten, add or drop the ending","מקום שאמרו להאריך אינו רשאי לקצר... לחתום אינו רשאי שלא לחתום","האלטן די חכמים׳ס נוסח: נישט לענגער, נישט קירצער, חתימה ווי באשטימט"),li,G,66,11);
+ return SV(h,274)}
+// 1:5
+function nightSVG(li){let h=TTL(R("Yetzias Mitzrayim – at night too","מזכירין יציאת מצרים בלילות","יציאת מצרים – אויך ביינאכט"),li);
+ h+=BOX(18,52,484,50,BL,.05,10)+SUN(X(50,li),77)+MOON(X(84,li),77)+TXT(X(290,li),82,R("We mention leaving Egypt day and night","מזכירין יציאת מצרים בלילות","מ׳דערמאנט יציאת מצרים טאג און נאכט"),li,BL,46);
+ h+=TXT(260,126,R("“All the days of your life” – what does “all” add?","כל ימי חייך – לרבות מה?","״כל ימי חייך״ – וואס לערנט מען פון ״כל״?"),li,"#37474f",64,13);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,138,236,94,GR,.05,12)+TXT(a+118,162,R("Ben Zoma","בן זומא","בן זומא"),li,GR,30)+MOON(a+118,190)+TXT(a+118,220,R("the nights","הלילות","די נעכט"),li,"#37474f",30);
+ h+=BOX(b,138,236,94,GR,.05,12)+TXT(b+118,162,R("Chachamim","חכמים","חכמים"),li,GR,30)+`<path d="M${b+100} 198 l18 -16 l18 16 v10 h-36Z" fill="#ffe082" stroke="#8d6e63"/>`+TXT(b+118,220,R("the days of Mashiach","ימות המשיח","די ימות המשיח"),li,"#37474f",30);
+ h+=TXT(260,254,R("Rabbi Elazar ben Azarya: “I am like seventy” – until Ben Zoma explained it","רבי אלעזר בן עזריה: הרי אני כבן שבעים שנה... עד שדרשה בן זומא","רבי אלעזר בן עזריה: ״איך בין ווי זיבעציג״ – ביז בן זומא האט עס מסביר געווען"),li,"#607d8b",66,11);
+ return SV(h,266)}
+// 2:1
+function kavSVG(li){let h=TTL(R("Reading the Torah when the time for Shema came","היה קורא בתורה והגיע זמן המקרא","געלערנט אין דער תורה ווען ס׳איז געקומען די צייט פון שמע"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,52,236,52,G,.05,10)+TXT(a+118,74,R("had in mind the mitzva","כיון לבו","האט געהאט אין זינען די מצוה"),li,"#37474f",30)+TXT(a+118,94,R("yotzei","יצא","יוצא"),li,G,30);
+ h+=BOX(b,52,236,52,RD,.05,10)+TXT(b+118,74,R("did not have it in mind","לא כיון","נישט געהאט אין זינען"),li,"#37474f",30)+TXT(b+118,94,R("not yotzei","לא יצא","נישט יוצא"),li,RD,30);
+ h+=TXT(260,126,R("Greeting someone, or answering, during Shema","שאלת שלום באמצע קריאת שמע","גריסן אדער ענטפערן בשעת קריאת שמע"),li,"#37474f",64,13);
+ const bands=[[R("Between the parts","בין הפרקים","צווישן די טיילן"),BL,R("greet out of respect, and answer","שואל מפני הכבוד ומשיב","גריסט פון דרך ארץ און ענטפערט"),R("greet out of respect, answer everyone","שואל מפני הכבוד ומשיב שלום לכל אדם","גריסט פון דרך ארץ, ענטפערט יעדן")],[R("In the middle","באמצע","אינמיטן"),GD,R("greet and answer only out of fear","שואל מפני היראה ומשיב","גריסט און ענטפערט נאר פון מורא"),R("greet from fear, answer from respect","שואל מפני היראה ומשיב מפני הכבוד","גריסט פון מורא, ענטפערט פון דרך ארץ")]];
+ const ca=X(18,li,236),cb=X(266,li,236);
+ h+=TXT(ca+118,148,R("Rabbi Meir","רבי מאיר","רבי מאיר"),li,GR,30)+TXT(cb+118,148,R("Rabbi Yehuda ✓","רבי יהודה ✓","רבי יהודה ✓"),li,G,30);
+ bands.forEach((r,i)=>{const y=156+i*58;h+=BOX(18,y,484,52,r[1],.05,8)+TXT(260,y+16,r[0],li,r[1],40,11)+TXT(ca+118,y+38,r[2],li,"#37474f",36,11)+TXT(cb+118,y+38,r[3],li,"#37474f",36,11)});
+ return SV(h,272)}
+// 2:2
+function partsSVG(li){let h=TTL(R("“Between the parts” – where are the breaks?","אלו הן בין הפרקים","״בין הפרקים״ – וואו זענען די הפסקות?"),li);
+ const seq=[R("Bracha 1","ברכה א׳","ברכה 1"),R("Bracha 2","ברכה ב׳","ברכה 2"),R("Shema","שמע","שמע"),R("Vehaya","והיה אם שמוע","והיה"),R("Vayomer","ויאמר","ויאמר"),R("Emes…","אמת ויציב","אמת ויציב")];
+ seq.forEach((t,i)=>{const x=X(18+i*82,li,74);h+=`<rect x="${x}" y="60" width="74" height="34" rx="6" fill="${i<2||i==5?GD:BL}" fill-opacity=".12" stroke="${i<2||i==5?GD:BL}"/>`+TXT(x+37,82,t,li,"#37474f",11,11)});
+ for(let i=0;i<5;i++){const x=X(96+i*82,li);h+=`<line x1="${x}" y1="56" x2="${x}" y2="100" stroke="${i==4?RD:G}" stroke-width="3" stroke-dasharray="${i==4?"4 3":""}"/>`}
+ h+=TXT(260,120,R("Each line is a break “between the parts”","כל אלו בין הפרקים","יעדע ליניע איז ״בין הפרקים״"),li,G,64,11);
+ h+=BOX(18,132,484,30,RD,.05,8)+TXT(260,152,R("Rabbi Yehuda ✓: between Vayomer and Emes v'yatziv – no stop at all","רבי יהודה ✓: בין ויאמר לאמת ויציב לא יפסיק","רבי יהודה ✓: צווישן ויאמר און אמת ויציב – בכלל נישט אפשטעלן"),li,RD,66,11);
+ h+=TXT(260,184,R("Rabbi Yehoshua ben Korcha: why this order?","רבי יהושע בן קרחה: למה קדמה?","רבי יהושע בן קרחה: פארוואס דער סדר?"),li,"#37474f",64,13);
+ h+=BOX(18,194,484,32,BL,.05,8)+TXT(260,215,R("Shema before Vehaya: first accept Hashem's kingship, then the mitzvos","שמע לוהיה – עול מלכות שמים תחלה ואחר כך עול מצות","שמע פאר והיה: צו ערשט קבלת עול מלכות שמים, דערנאך מצוות"),li,BL,66,11);
+ h+=BOX(18,232,484,32,BL,.05,8)+TXT(260,253,R("Vehaya before Vayomer: Vehaya applies day and night, tzitzis only by day","והיה לויאמר – שוהיה נוהג ביום ובלילה, ויאמר אינו נוהג אלא ביום","והיה פאר ויאמר: והיה איז טאג און נאכט, ויאמר (ציצית) נאר ביי טאג"),li,BL,66,11);
+ return SV(h,274)}
+REPL({"1-3":[R("Lying or standing","מטין או עומדין","ליגן אדער שטיין"),lieSVG],"1-4":[R("Brachos of Shema","ברכות קריאת שמע","ברכות פון שמע"),brSVG],"1-5":[R("At night too","גם בלילות","אויך ביינאכט"),nightSVG],"2-1":[R("Intention and greeting","כוונה ושאלת שלום","כוונה און גריסן"),kavSVG],"2-2":[R("Between the parts","בין הפרקים","בין הפרקים"),partsSVG]},"berachos");
+})();
