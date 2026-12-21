@@ -605,3 +605,44 @@ function deadSVG(li){let h=TTL(R("An animal that died on Yom Tov","בהמה שמ
  return SV(h,246)}
 REPL({"3-2":[R("Traps","מצודות","פאלן"),trapSVG],"3-5":[R("A dead animal","בהמה שמתה","א טויטע בהמה"),deadSVG]},"beitzah");
 })();
+
+// Dec 21 (11) – drawn replacements
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+// 1:10 – sending clothes: the rule
+function clothesSVG(li){let h=TTL(R("Sending clothes and shoes on Yom Tov","משלחין כלים","שיקן קליידער און שיך יום טוב"),li);
+ const SHIRT=(x,y,c)=>`<path d="M${x-22} ${y-20} L${x-8} ${y-26} Q${x} ${y-20} ${x+8} ${y-26} L${x+22} ${y-20} L${x+28} ${y-6} L${x+18} ${y-2} L${x+18} ${y+24} L${x-18} ${y+24} L${x-18} ${y-2} L${x-28} ${y-6}Z" fill="${c}" fill-opacity=".3" stroke="${c}" stroke-width="2"/>`;
+ const SHOE=(x,y,nails,c="#6d4c41")=>`<path d="M${x-28} ${y+8} L${x-28} ${y-8} Q${x-10} ${y-14} ${x+4} ${y-4} L${x+26} ${y} Q${x+30} ${y+8} ${x+24} ${y+8}Z" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width="2"/>`+(nails?[-20,-10,0,10,20].map(d=>`<circle cx="${x+d}" cy="${y+10}" r="2" fill="#37474f"/>`).join(""):"");
+ const items=[[SHIRT,R("clothes – sewn or not","כלים – תפורין ושאינן תפורין","קליידער – גענייט אדער נישט"),1,BL],[(x,y)=>SHOE(x,y,1),R("a nailed sandal","סנדל המסומר","א סאנדאל מיט נעגל"),0],[(x,y)=>SHOE(x,y,0,"#9e9e9e"),R("a white shoe (Rabbi Yehuda: no)","מנעל לבן (ר׳ יהודה: לא)","א ווייסער שוך (ר׳ יהודה: ניין)"),1]];
+ items.forEach((it,i)=>{const x=X(18+i*164,li,152),ok=it[2];h+=BOX(x,56,152,170,ok?G:RD,.05,12)+it[0](x+76,118,it[3]||BR)+L(it[1],li).replace(" (","|(").replace(" – ","|").split("|").map((u,k)=>T(x+76,170+k*18,u,{fs:fs(u,12,22),c:"#37474f",fw:800})).join("")+(ok?OK(x+76,218):NO(x+76,218))});
+ h+=BOX(18,236,484,48,BL,.06,10)+T(260,265,L(R("The rule: whatever can be used on a weekday as it is – may be sent","כל הנאות ביום החול – משתלח ביום טוב","דער כלל: וואס מ׳קען נוצן אינדערוואך ווי עס איז – מ׳מעג שיקן"),li),{fs:fs(L(R("The rule: whatever can be used on a weekday as it is – may be sent","כל הנאות ביום החול – משתלח ביום טוב","דער כלל: וואס מ׳קען נוצן אינדערוואך ווי עס איז – מ׳מעג שיקן"),li),13,62),c:BL,fw:800});
+ return SV(h,298)}
+// 2:3 – hashakah
+function hashakahSVG(li){let h=TTL(R("Touching water to the mikveh on Yom Tov","משיקין מים ביום טוב","צורירן וואסער צום מקוה יום טוב"),li);
+ const MIK=(x,y)=>`<rect x="${x-70}" y="${y-10}" width="140" height="50" fill="#b3e5fc" stroke="#0277bd" stroke-width="2"/>`;
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,56,236,190,G,.05)+T(a+118,82,L(R("water in a stone vessel","מים בכלי אבן","וואסער אין א שטיינערנער כלי"),li),{fs:13,c:G,fw:900})+MIK(a+118,170)+`<path d="M${a+88} 120 L${a+148} 120 L${a+142} 162 L${a+94} 162Z" fill="#cfd8dc" stroke="#546e7a" stroke-width="2"/><rect x="${a+92}" y="138" width="52" height="22" fill="#4fc3f7"/>`+T(a+118,232,L(R("touch it to the mikveh ✓","משיקין ✓","צורירן צום מקוה ✓"),li),{fs:13,c:G,fw:900});
+ h+=BOX(b,56,236,190,RD,.05)+T(b+118,82,L(R("a tamei vessel","כלי טמא","א טמאע כלי"),li),{fs:13,c:RD,fw:900})+MIK(b+118,170)+`<path d="M${b+96} 150 L${b+140} 150 L${b+136} 184 L${b+100} 184Z" fill="#d7a86e" stroke="#8d6e63" stroke-width="2"/>`+T(b+118,232,L(R("may not be immersed ✗","אין מטבילין ✗","מ׳טאר נישט טובל׳ן ✗"),li),{fs:13,c:RD,fw:900});
+ return SV(h,260)}
+REPL({"1-10":[R("Sending clothes","משלוח כלים","שיקן קליידער"),clothesSVG],"2-3":[R("Hashakah","השקה","השקה"),hashakahSVG]},"beitzah");
+})();
