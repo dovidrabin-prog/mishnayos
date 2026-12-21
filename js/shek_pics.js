@@ -318,3 +318,72 @@ function itemsSVG(li){let h=TTL(R("Property made hekdesh with things fit for kor
  return SV(h,268)}
 REPL({"4-2":[R("Terumah or leftovers","תרומה או שירים","תרומה אדער שיירים"),fromSVG],"4-3":[R("Business with hekdesh?","משתכרין בהקדש?","געשעפט מיט הקדש?"),bizSVG],"4-5":[R("Leftover ketores","מותר הקטורת","איבריגע קטורת"),ketSVG],"4-6":[R("Hekdesh items for korbanos","דברים הראויין לקרבנות","הקדש-זאכן פאר קרבנות"),itemsSVG]},"shekalim");
 })();
+
+// Dec 21 (d) – drawn replacements
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const ANIM=(x,y,s=1,c=BR)=>`<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="0" rx="34" ry="16" fill="${c}" fill-opacity=".25" stroke="${c}" stroke-width="2.5"/><line x1="-22" y1="12" x2="-24" y2="38" stroke="${c}" stroke-width="4"/><line x1="-10" y1="14" x2="-10" y2="38" stroke="${c}" stroke-width="4"/><line x1="12" y1="14" x2="12" y2="38" stroke="${c}" stroke-width="4"/><line x1="24" y1="12" x2="26" y2="38" stroke="${c}" stroke-width="4"/><path d="M30 -6 L44 -26 L56 -20 L42 -2Z" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width="2.5"/><line x1="46" y1="-26" x2="44" y2="-38" stroke="${c}" stroke-width="3"/></g>`;
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const COIN=(x,y,r=8)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#cfd8dc" stroke="#78909c" stroke-width="2"/>`;
+const ALT=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-22" y="-14" width="44" height="30" fill="#bcaaa4" stroke="#6d4c41" stroke-width="2"/><rect x="-26" y="-20" width="52" height="8" fill="#a1887f" stroke="#6d4c41" stroke-width="2"/><path d="M-8 -20 Q0 -34 8 -20" fill="#ff8f00"/></g>`;
+const HOUSE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-24 0 L0 -20 L24 0Z" fill="#90a4ae" stroke="#455a64" stroke-width="2"/><rect x="-18" y="0" width="36" height="22" fill="#eceff1" stroke="#455a64" stroke-width="2"/><rect x="-5" y="8" width="10" height="14" fill="#8d6e63"/></g>`;
+// 4:7 – hekdesh animals
+function animSVG(li){let h=TTL(R("Property made hekdesh – with animals for the mizbe'ach","המקדיש נכסיו והיו בהן בהמות ראויות לגבי המזבח","פארמעגן הקדש – מיט בהמות פארן מזבח"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,56,236,150,G,.05,12)+T(a+118,78,L(R("Rabbi Eliezer ✓","רבי אליעזר ✓","רבי אליעזר ✓"),li),{fs:14,c:G,fw:900})+T(a+118,102,L(R("males → sold for olos","זכרים – ימכרו לצרכי עולות","זכרים → פארקויפט פאר עולות"),li),{fs:12,c:"#37474f",fw:800})+T(a+118,124,L(R("females → sold for shelamim","נקבות – ימכרו לצרכי זבחי שלמים","נקבות → פארקויפט פאר שלמים"),li),{fs:12,c:"#37474f",fw:800})+COIN(a+90,154)+`<path d="M${a+102} 154 L${a+130} 154" stroke="#78909c" stroke-width="2.5"/>`+HOUSE(a+156,156,.8)+T(a+118,192,L(R("the money → bedek habayis","ודמיהן יפלו עם שאר נכסים לבדק הבית","דאס געלט → בדק הבית"),li),{fs:12,c:G,fw:800});
+ h+=BOX(b,56,236,150,GR,.05,12)+T(b+118,78,L(R("Rabbi Yehoshua","רבי יהושע","רבי יהושע"),li),{fs:14,c:GR,fw:900})+T(b+118,102,L(R("males → offered as olos","זכרים – עצמן יקרבו עולות","זכרים → אליין עולות"),li),{fs:12,c:"#37474f",fw:800})+T(b+118,124,L(R("females → sold, money buys olos","נקבות – ימכרו ויביאו בדמיהן עולות","נקבות → פארקויפט, פארן געלט עולות"),li),{fs:12,c:"#37474f",fw:800})+ALT(b+118,166,.9);
+ h+=T(260,226,L(R("Rabbi Akiva prefers Rabbi Eliezer – males and females alike","רואה אני את דברי רבי אליעזר – שהשוה את מדתו","רבי עקיבא האלט פון רבי אליעזר – זכרים און נקבות גלייך"),li),{fs:12,c:"#37474f",fw:700});
+ h+=T(260,248,L(R("Rabbi Papias: “my animals and property” – like R' Eliezer; just “hekdesh” – like R' Yehoshua","רבי פפייס: אם פירש – כר״א; ואם סתם – כר׳ יהושע","רבי פפייס: ״מיינע בהמות און פארמעגן״ – ווי ר״א; נאר ״הקדש״ – ווי ר׳ יהושע"),li),{fs:fs(L(R("Rabbi Papias: “my animals and property” – like R' Eliezer; just “hekdesh” – like R' Yehoshua","רבי פפייס: אם פירש – כר״א; ואם סתם – כר׳ יהושע","רבי פפייס: ״מיינע בהמות און פארמעגן״ – ווי ר״א; נאר ״הקדש״ – ווי ר׳ יהושע"),li),11,74),c:"#37474f",fw:700});
+ return SV(h,262)}
+// 4:8 – wine, oil and birds
+function woSVG(li){let h=TTL(R("Wine, oil and birds in the hekdesh property","יינות שמנים ועופות","וויין, אויל און פויגל אינעם הקדש-פארמעגן"),li);
+ const jar=(x,y,c)=>`<path d="M${x-10} ${y-18} L${x+10} ${y-18} L${x+14} ${y} Q${x+14} ${y+18} ${x} ${y+18} Q${x-14} ${y+18} ${x-14} ${y} Z" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width="2"/>`;
+ const bird=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="2" rx="12" ry="8" fill="#b0bec5" stroke="#546e7a" stroke-width="2"/><circle cx="10" cy="-6" r="5" fill="#b0bec5" stroke="#546e7a" stroke-width="2"/><path d="M14 -6 L19 -5 L14 -3Z" fill="#ff8f00"/></g>`;
+ const x1=X(66,li),x2=X(206,li),x3=X(336,li),x4=X(456,li);
+ h+=jar(x1-22,100,"#7b1fa2")+jar(x1+2,100,"#f9a825")+bird(x1+30,104)+T(x1,138,L(R("wine · oil · birds","יין · שמן · עופות","וויין · אויל · פויגל"),li),{fs:11,c:"#37474f",fw:800});
+ h+=P(x2,100,BL)+T(x2,138,L(R("sold to those","ימכרו","פארקויפט צו"),li),{fs:11,c:"#37474f",fw:800})+T(x2,154,L(R("who need them","לצרכי אותו המין","די וואס דארפן"),li),{fs:11,c:"#37474f",fw:800})+COIN(x3,100,12)+T(x3,138,L(R("the money","ויביא בדמיהן","דאס געלט"),li),{fs:11,c:"#37474f",fw:800})+ALT(x4,104)+T(x4,138,L(R("olos","עולות","עולות"),li),{fs:13,c:G,fw:900});
+ [[x1,x2],[x2,x3],[x3,x4]].forEach(([p,q])=>{const d=li?-1:1;h+=`<path d="M${p+d*44} 100 L${q-d*44} 100" stroke="#78909c" stroke-width="2.5"/><path d="M${q-d*44} 95 L${q-d*36} 100 L${q-d*44} 105Z" fill="#78909c"/>`});
+ h+=BOX(18,170,484,44,BL,.06,10)+HOUSE(X(56,li),196,.7)+T(260,198,L(R("The rest of the property → bedek habayis","ושאר נכסים – יפלו לבדק הבית","דאס רעשט פארמעגן → בדק הבית"),li),{fs:13,c:BL,fw:800});
+ return SV(h,226)}
+// 5:2 – public money
+function pubSVG(li){let h=TTL(R("Public money is never handled by one person alone","אין עושין שררה על הציבור בממון פחות משנים","ציבור-געלט – קיינמאל נישט ביי איינעם אליין"),li);
+ h+=[0,1,2].map(i=>P(X(80+i*44,li),100,GD)).join("")+T(X(124,li),136,L(R("at least 3 gizbarim","אין פוחתין משלשה גזברין","ווייניגסטנס 3 גזברים"),li),{fs:12,c:GD,fw:800});
+ h+=[0,1,2,3,4,5,6].map(i=>P(X(270+i*34,li),100,BL,null,li,12)).join("")+T(X(372,li),136,L(R("and 7 amarkalin","ומשבעה אמרכלין","און 7 אמרכלים"),li),{fs:12,c:BL,fw:800});
+ h+=BOX(18,156,484,40,G,.06,10)+[0,1].map(i=>P(X(50+i*30,li),176,G,null,li,10)).join("")+T(260,181,L(R("Public money – always at least two in charge","אין עושין שררה על הציבור בממון פחות משנים","ציבור-געלט – תמיד ווייניגסטנס צוויי"),li),{fs:13,c:G,fw:800});
+ h+=T(260,222,L(R("Except Ben Achiyah and Elazar – the public trusted them","חוץ מבן אחיה ומאלעזר – שהסכימו עליהן הציבור","חוץ בן אחיה און אלעזר – דער ציבור האט זיי געטרויט"),li),{fs:12,c:"#37474f",fw:700});
+ return SV(h,236)}
+// 5:3 – the seals
+function sealSVG(li){let h=TTL(R("The seals (tokens) for nesachim","ארבעה חותמות היו במקדש","די חותמות פאר נסכים"),li);
+ const S=[[R("Calf","עגל","עגל"),R("all cattle","בקר","אלע רינדער")],[R("Kid","גדי","גדי"),R("sheep and goats (not rams)","צאן חוץ מאילים","שאף און ציגן (נישט אילים)")],[R("Ram","זכר","זכר"),R("rams only","אילים בלבד","נאר אילים")],[R("Sinner","חוטא","חוטא"),R("the metzora's 3 animals","שלש בהמות של מצורע","דעם מצורע׳ס 3 בהמות")]];
+ S.forEach((s,i)=>{const x=X(18+i*123,li,115);h+=BOX(x,56,115,150,GD,.05,12)+`<circle cx="${x+57}" cy="98" r="30" fill="#fff8e1" stroke="${GD}" stroke-width="3"/><circle cx="${x+57}" cy="98" r="24" fill="none" stroke="${GD}" stroke-width="1" stroke-dasharray="3 2"/>`+T(x+57,103,L(s[0],li),{fs:13,c:GD,fw:900});const w=L(s[1],li).split(" "),m=Math.ceil(w.length/2),ln=w.length>3?[w.slice(0,m).join(" "),w.slice(m).join(" ")]:[L(s[1],li)];ln.forEach((q,k)=>h+=T(x+57,148+k*18,q,{fs:fs(q,12,15),c:"#37474f",fw:800}))});
+ h+=BOX(18,216,484,40,GR,.05,10)+T(260,241,L(R("Tanna Kamma ✓: four · Ben Azzai: five – the sinner split into poor and rich","תנא קמא ✓: ארבעה · בן עזאי: חמשה – חוטא דל וחוטא עשיר","תנא קמא ✓: פיר · בן עזאי: פינף – א ארימער און א רייכער חוטא"),li),{fs:fs(L(R("Tanna Kamma ✓: four · Ben Azzai: five – the sinner split into poor and rich","תנא קמא ✓: ארבעה · בן עזאי: חמשה – חוטא דל וחוטא עשיר","תנא קמא ✓: פיר · בן עזאי: פינף – א ארימער און א רייכער חוטא"),li),12,70),c:"#37474f",fw:800});
+ return SV(h,268)}
+// 5:5 – a lost seal
+function lostSVG(li){let h=TTL(R("He lost his seal","מי שאבד ממנו חותמו","ער האט פארלוירן זיין חותם"),li);
+ h+=P(X(80,li),104,BL)+`<circle cx="${X(130,li)}" cy="124" r="14" fill="#fff8e1" stroke="${GD}" stroke-width="2.5" stroke-dasharray="4 3"/>`+T(X(130,li),129,"?",{fs:14,c:GD,fw:900})+T(X(105,li),156,L(R("wait until evening","ממתינין לו עד הערב","ווארטן ביז ביינאכט"),li),{fs:12,c:BL,fw:800});
+ const a=X(200,li,140),b=X(356,li,146);
+ h+=BOX(a,60,140,110,G,.05,12)+[0,1].map(i=>`<circle cx="${a+56+i*28}" cy="94" r="10" fill="#cfd8dc" stroke="#78909c" stroke-width="2"/>`).join("")+T(a+70,128,L(R("extra money found","מצאו מותר","איבריג געלט געפונען"),li),{fs:fs(L(R("extra money found","מצאו מותר","איבריג געלט געפונען"),li),12,16),c:"#37474f",fw:800})+T(a+70,152,L(R("he gets it ✓","נותנין לו ✓","מ׳גיט אים ✓"),li),{fs:13,c:G,fw:900});
+ h+=BOX(b,60,146,110,RD,.05,12)+`<rect x="${b+53}" y="82" width="40" height="26" rx="4" fill="none" stroke="#b0bec5" stroke-width="2" stroke-dasharray="4 3"/>`+T(b+73,128,L(R("nothing found","ואם לאו","נישט געפונען"),li),{fs:12,c:"#37474f",fw:800})+T(b+73,152,L(R("nothing ✗","לא היה לו ✗","ער באקומט נישט ✗"),li),{fs:13,c:RD,fw:900});
+ h+=T(260,198,L(R("The date is written on each seal – because of cheaters","ושם היום כתוב עליהן – מפני הרמאין","דער טאג שטייט אויף יעדן חותם – צוליב שווינדלער"),li),{fs:12,c:"#37474f",fw:700});
+ return SV(h,212)}
+REPL({"4-7":[R("Hekdesh animals","בהמות הקדש","הקדש-בהמות"),animSVG],"4-8":[R("Wine, oil and birds","יינות שמנים ועופות","וויין, אויל און פויגל"),woSVG],"5-2":[R("Public money","ממון הציבור","ציבור-געלט"),pubSVG],"5-3":[R("The seals","החותמות","די חותמות"),sealSVG],"5-5":[R("A lost seal","אבד חותמו","א פארלוירענער חותם"),lostSVG]},"shekalim");
+})();
