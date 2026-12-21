@@ -183,3 +183,59 @@ const map={
 (window.PX.bavakamma||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach((Lg,li)=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig))x[Lg].s.push({fig:{t:a[0],svg:a[1]}})})});
 window.BKPIC=map;
 })();
+
+// added Dec 21
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const ADD=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach((Lg,li)=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig))x[Lg].s.push({fig:{t:a[0],svg:a[1]}})})});
+const ANIM=(x,y,s=1,c=BR)=>`<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="0" rx="34" ry="16" fill="${c}" fill-opacity=".25" stroke="${c}" stroke-width="2.5"/><line x1="-22" y1="12" x2="-24" y2="38" stroke="${c}" stroke-width="4"/><line x1="-10" y1="14" x2="-10" y2="38" stroke="${c}" stroke-width="4"/><line x1="12" y1="14" x2="12" y2="38" stroke="${c}" stroke-width="4"/><line x1="24" y1="12" x2="26" y2="38" stroke="${c}" stroke-width="4"/><path d="M30 -6 L44 -26 L56 -20 L42 -2Z" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width="2.5"/><line x1="46" y1="-26" x2="44" y2="-38" stroke="${c}" stroke-width="3"/></g>`;
+const POT=(x,y,c="#d7a86e",broken=0)=>broken?`<path d="M${x-14} ${y+12} L${x-6} ${y-2} L${x-2} ${y+12}Z M${x+2} ${y+12} L${x+8} ${y-6} L${x+14} ${y+12}Z" fill="${c}" stroke="#8d6e63" stroke-width="1.8"/>`:`<path d="M${x-10} ${y-14} L${x+10} ${y-14} Q${x+18} ${y} ${x+12} ${y+12} L${x-12} ${y+12} Q${x-18} ${y} ${x-10} ${y-14}Z" fill="${c}" stroke="#8d6e63" stroke-width="2"/>`;
+// 2:1 – foot damage: full or half
+function footSVG(li){let h=TTL(R("Foot damage – full or half?","רגל – נזק שלם או חצי נזק?","פוס-שאדן – גאנץ אדער האלב?"),li);
+ const rows=[[R("stepped on a vessel and broke it – its normal way","דרסה על הכלי ושברתו – כדרכה","געטרעטן אויף א כלי און צעבראכן – זיין וועג"),R("full","נזק שלם","גאנץ"),G,0],[R("kicked it – not its normal way","בעטה","געשטויסן מיטן פוס – נישט זיין וועג"),R("half","חצי נזק","האלב"),GD,1],[R("pebbles flew from under its feet","צרורות שנתזו מתחת רגליה","שטיינדלעך זענען ארויסגעשפרונגען פון אונטער די פיס"),R("half","חצי נזק","האלב"),GD,2]];
+ rows.forEach((r,i)=>{const y=56+i*90;h+=BOX(18,y,484,80,r[2],.05,12);const x=X(70,li);
+  h+=ANIM(x-10,y+30,.6,BR);
+  if(r[3]==0)h+=POT(x+26,y+52,"#d7a86e",1);
+  if(r[3]==1)h+=AR(x+18,y+46,x+44,y+46,RD)+POT(x+56,y+46,"#d7a86e",1);
+  if(r[3]==2)h+=[0,1,2].map(k=>`<circle cx="${x+22+k*10}" cy="${y+58-k*6}" r="3" fill="#795548"/>`).join("")+POT(x+60,y+48,"#d7a86e",1);
+  h+=T(X(140,li),y+46,L(r[0],li),{fs:fs(L(r[0],li),13,38),c:"#37474f",fw:800,a:li?"end":"start"})+T(X(486,li),y+46,L(r[1],li),{fs:16,c:r[2],fw:900,a:li?"start":"end"})});
+ h+=BOX(18,330,484,44,BL,.06,10)+T(260,357,L(R("All this in the injured man's yard; in the public street – the foot is exempt","ברשות הניזק; ברשות הרבים – רגל פטורה","דאס אלץ אין דעם ניזק׳ס הויף; אין רשות הרבים – רגל פטור"),li),{fs:fs(L(R("All this in the injured man's yard; in the public street – the foot is exempt","ברשות הניזק; ברשות הרבים – רגל פטורה","דאס אלץ אין דעם ניזק׳ס הויף; אין רשות הרבים – רגל פטור"),li),13,62),c:BL,fw:800});
+ return SV(h,388)}
+// 3:2 – hazards in the street
+function streetSVG(li){let h=TTL(R("Things left in the public street","המניח ברשות הרבים","זאכן געלאזט אין רשות הרבים"),li);
+ h+=`<rect x="18" y="56" width="484" height="150" rx="10" fill="#cfd8dc" fill-opacity=".5" stroke="#90a4ae" stroke-width="2"/>`+T(X(30,li),76,L(R("the public street","רשות הרבים","רשות הרבים"),li),{fs:13,c:GR,fw:800,a:li?"end":"start"});
+ const items=[[X(90,li),`<ellipse cx="0" cy="0" rx="34" ry="10" fill="${SEA}" fill-opacity=".45"/>`,R("poured water","שופך מים","אויסגעגאסן וואסער")],[X(210,li),`<path d="M-24 6 L-12 -10 L0 6 L12 -12 L24 6" fill="none" stroke="#5d4037" stroke-width="3"/>`,R("thorns","קוצים","דערנער")],[X(320,li),`<path d="M-18 8 L-8 -8 L0 6Z M4 8 L14 -10 L20 8Z" fill="#b3e5fc" stroke="#0277bd" stroke-width="1.8"/>`,R("broken glass","זכוכית","צעבראכן גלאז")],[X(430,li),`<rect x="-30" y="-6" width="60" height="14" fill="#bcaaa4" stroke="#5d4037" stroke-width="2"/>`,R("a fallen fence","גדר שנפלה","א געפאלענער פלויט")]];
+ items.forEach(it=>h+=`<g transform="translate(${it[0]},140)">${it[1]}</g>`+T(it[0],180,L(it[2],li),{fs:13,c:"#37474f",fw:800}));
+ h+=BOX(18,218,236,74,RD,.07,10)+T(136,248,L(R("someone was hurt","והוזק בהן אחר","עמיצער איז געשעדיגט געווארן"),li),{fs:13,c:RD,fw:800})+T(136,274,L(R("liable","חייב","חייב"),li),{fs:15,c:RD,fw:900});
+ h+=BOX(266,218,236,74,G,.07,10)+T(384,248,L(R("kept inside his own place","הצניע ברשותו","געהאלטן אין זיין אייגענעם ארט"),li),{fs:13,c:G,fw:800})+T(384,274,L(R("exempt","פטור","פטור"),li),{fs:15,c:G,fw:900});
+ return SV(h,306)}
+// 9:1 – the robber pays as at the time of the robbery
+function robberSVG(li){let h=TTL(R("A robber pays as it was at the time of the robbery","כל הגזלנין משלמין כשעת הגזלה","א גזלן באצאלט ווי עס איז געווען ביים גזל"),li);
+ const rows=[[R("stole wood","גזל עצים","גע׳גזל׳ט האלץ"),R("made vessels","ועשאן כלים","געמאכט כלים"),R("pays for the wood","משלם עצים","באצאלט פארן האלץ")],[R("stole wool","גזל צמר","גע׳גזל׳ט וואל"),R("made clothing","ועשאו בגדים","געמאכט קליידער"),R("pays for the wool","משלם צמר","באצאלט פאר דער וואל")],[R("stole a cow","גזל פרה","גע׳גזל׳ט א קו"),R("it gave birth","וילדה","זי האט געבוירן"),R("pays for the cow|the calf is his","משלם פרה|הולד שלו","באצאלט פאר דער קו|דאס קעלבל איז זיינס")]];
+ rows.forEach((r,i)=>{const y=56+i*80;h+=BOX(18,y,484,70,BL,.04,10);
+  h+=`<rect x="${X(28,li,130)}" y="${y+14}" width="130" height="42" rx="8" fill="#fff" stroke="${GD}" stroke-width="2"/>`+T(X(93,li),y+41,L(r[0],li),{fs:13,c:"#5d4300",fw:800})+AR(X(162,li),y+35,X(190,li),y+35,GR);
+  h+=`<rect x="${X(194,li,120)}" y="${y+14}" width="120" height="42" rx="8" fill="#fff" stroke="${BL}" stroke-width="2"/>`+T(X(254,li),y+41,L(r[1],li),{fs:13,c:BL,fw:800})+AR(X(318,li),y+35,X(340,li),y+35,GR);
+  const t=L(r[2],li).split("|");t.forEach((u,k)=>h+=T(X(420,li),y+41+(k-(t.length-1)/2)*18,u,{fs:fs(u,13,22),c:G,fw:900}));});
+ h+=T(260,312,L(R("The change he made acquired it for him – he pays its value","שינוי קונה – ומשלם דמי הגזלה","די ענדערונג האט עס פאר אים געקויפט – ער באצאלט דעם ווערט"),li),{fs:13,c:BL,fw:800});
+ return SV(h,326)}
+ADD({"2-1":[R("Foot damage","נזקי רגל","פוס-שאדן"),footSVG],"3-2":[R("In the street","ברשות הרבים","אין גאס"),streetSVG],"9-1":[R("As at the time of the robbery","כשעת הגזלה","ווי ביים גזל"),robberSVG]},"bavakamma");
+})();
