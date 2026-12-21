@@ -376,3 +376,53 @@ function rainSVG(li){let h=TTL(R("Rain is coming – saving the fruit on the roo
  return SV(h,260)}
 REPL({"3-7":[R("Sharpening a knife","השחזת סכין","שארפן א מעסער"),knifeSVG],"3-8":[R("No measuring","בלי מדה","נישט מעסטן"),measureSVG],"5-1":[R("Saving fruit from rain","משילין פירות","ראטעווען פירות פון רעגן"),rainSVG]},"beitzah");
 })();
+
+// Dec 21 (6) – drawn replacements
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const LAMP=(x,y,lit)=>`<path d="M${x-22} ${y} Q${x} ${y+16} ${x+22} ${y} L${x+30} ${y-4} L${x+22} ${y-6} Q${x} ${y+4} ${x-22} ${y-6}Z" fill="#d7a86e" stroke="#8d6e63" stroke-width="2"/>`+(lit?`<path d="M${x+28} ${y-6} q-6 -10 2 -20 q8 10 2 20Z" fill="#ffb300" stroke="#ef6c00" stroke-width="1"/>`:"");
+// 4:3 – the storehouse broke open
+function storeSVG(li){let h=TTL(R("A sealed storehouse broke open on Yom Tov","בית מלא פירות סתום ונפחת","א פארמאכטע שטוב מיט פירות האט זיך געעפנט"),li);
+ const x=X(130,li);
+ h+=`<rect x="${x-90}" y="70" width="180" height="140" fill="#efebe9" stroke="#5d4037" stroke-width="3"/>`+[...Array(12)].map((_,i)=>`<circle cx="${x-70+(i%6)*28}" cy="${180-Math.floor(i/6)*24}" r="10" fill="#ff8a65" stroke="#d84315"/>`).join("")+`<path d="M${x+90} 120 l-14 10 l10 12 l-12 14 l16 0" fill="#fff" stroke="#5d4037" stroke-width="2.5"/>`;
+ h+=AR(x+(li?-110:110),150,x+(li?-60:60),150,G);
+ const bx=X(250,li,252);
+ h+=BOX(bx,70,252,70,G,.07,10)+T(bx+126,98,L(R("Tanna Kamma ✓: takes only","תנא קמא ✓: נוטל","תנא קמא ✓: נעמט נאר"),li),{fs:13,c:G,fw:900})+T(bx+126,120,L(R("from where it broke open","ממקום הנפחת","פון וואו עס האט זיך געעפנט"),li),{fs:13,c:G,fw:800});
+ h+=BOX(bx,150,252,60,GR,.05,10)+T(bx+126,186,L(R("Rabbi Meir: may even open it","רבי מאיר: אף פוחת לכתחילה","רבי מאיר: מעג אפילו עפענען"),li),{fs:13,c:GR,fw:800});
+ return SV(h,226)}
+// 4:4 – the wick
+function wickSVG(li){let h=TTL(R("Cutting a wick in two on Yom Tov","פתילה – חותכין לשנים?","שניידן א קנויט אויף צוויי יום טוב"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,56,236,170,RD,.05)+T(a+118,82,L(R("with a knife","בסכין","מיט א מעסער"),li),{fs:14,c:RD,fw:900})+`<line x1="${a+60}" y1="140" x2="${a+176}" y2="140" stroke="#fff3e0" stroke-width="7"/><line x1="${a+60}" y1="140" x2="${a+176}" y2="140" stroke="#8d6e63" stroke-width="1.5" stroke-dasharray="2 2"/><path d="M${a+112} 112 L${a+124} 112 L${a+120} 164 L${a+116} 164Z" fill="#cfd8dc" stroke="#546e7a"/>`+T(a+118,202,L(R("forbidden – like making a vessel","אסור – מתקן מנא","אסור – ווי מאכן א כלי"),li),{fs:13,c:RD,fw:900});
+ h+=BOX(b,56,236,170,G,.05)+T(b+118,82,L(R("burned through the middle","מבהבהה באור","דורכגעברענט אין מיטן"),li),{fs:14,c:G,fw:900})+LAMP(b+56,150,1)+LAMP(b+170,150,1)+`<path d="M${b+86} 140 Q${b+118} 128 ${b+146} 140" stroke="#fff3e0" stroke-width="6" fill="none"/>`+T(b+118,202,L(R("Rabbi Yehuda ✓: for two lamps","רבי יהודה ✓: לשתי נרות","רבי יהודה ✓: פאר צוויי לעמפלעך"),li),{fs:13,c:G,fw:900});
+ h+=T(260,252,L(R("Tanna Kamma: not cut at all","תנא קמא: אין חותכין","תנא קמא: מ׳שניידט בכלל נישט"),li),{fs:13,c:GR,fw:700});
+ return SV(h,266)}
+// 5:4 – borrowed things
+function borrowSVG(li){let h=TTL(R("A borrowed vessel – whose techum does it follow?","השואל כלי – כרגלי מי?","א געבארגטע כלי – וועמענס תחום?"),li);
+ const VES=(x,y)=>`<path d="M${x-14} ${y-16} L${x+14} ${y-16} Q${x+22} ${y} ${x+14} ${y+16} L${x-14} ${y+16} Q${x-22} ${y} ${x-14} ${y-16}Z" fill="#d7a86e" stroke="#8d6e63" stroke-width="2"/>`;
+ const rows=[[R("borrowed before Yom Tov","שאל מערב יום טוב","געבארגט ערב יום טוב"),R("goes like the borrower","כרגלי השואל","גייט ווי דער שואל"),1],[R("borrowed on Yom Tov","שאל ביום טוב","געבארגט יום טוב"),R("goes like the lender","כרגלי המשאיל","גייט ווי דער משאיל"),0]];
+ h+=T(X(110,li),72,L(R("lender","משאיל","משאיל"),li),{fs:13,c:GD,fw:900})+T(X(410,li),72,L(R("borrower","שואל","שואל"),li),{fs:13,c:BL,fw:900});
+ rows.forEach((r,i)=>{const y=82+i*96;h+=BOX(18,y,484,84,r[2]?BL:GD,.05,10)+P(X(110,li),y+46,GD,null,li)+P(X(410,li),y+46,BL,null,li)+VES(X(370,li),y+48)+AR(X(160,li),y+30,X(352,li),y+30,GR)+(r[2]?"":LN(X(354,li),y+50,X(128,li),y+50,GD,2.5,"5 4"))+T(260,y+24,L(r[0],li),{fs:13,c:"#37474f",fw:900})+T(260,y+74,L(r[1],li),{fs:13,c:r[2]?BL:"#5d4300",fw:900})});
+ return SV(h,278)}
+REPL({"4-3":[R("The storehouse","בית מלא פירות","די שטוב מיט פירות"),storeSVG],"4-4":[R("The wick","הפתילה","דער קנויט"),wickSVG],"5-4":[R("Borrowed vessels","השואל כלים","געבארגטע כלים"),borrowSVG]},"beitzah");
+})();
