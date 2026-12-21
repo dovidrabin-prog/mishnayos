@@ -485,3 +485,71 @@ function coalSVG(li){let h=TTL(R("The bull's blood and the coals","שחטו וק
  return SV(h,208)}
 REPL({"3-9":[R("Two goats, two lots","שני שעירים","צוויי ציגן"),lotsSVG],"3-10":[R("Remembered for praise","לשבח","צום שבח"),praiseSVG],"3-11":[R("Remembered for shame","לגנאי","צום גנאי"),shameSVG],"4-2":[R("The red strip · the second viduy","לשון של זהורית · וידוי שני","די רויטע שנור · צווייטער וידוי"),redSVG],"4-3":[R("The bull's blood · the coals","דם הפר · הגחלים","דאס בלוט · די קוילן"),coalSVG]},"yoma");
 })();
+
+// Dec 21 (f) – drawn replacements
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const PAN=(x,y,c,sc,hl)=>`<rect x="${x-24}" y="${y-8}" width="48" height="16" rx="3" fill="${c}" stroke="${sc}" stroke-width="2"/><rect x="${x+24}" y="${y-3}" width="${hl}" height="6" fill="${sc}"/>`;
+const WOOD=(x,y)=>`<g transform="translate(${x},${y})">${[0,1,2].map(i=>`<rect x="-14" y="${-i*7}" width="28" height="6" rx="3" fill="${i%2?"#a1887f":"#8d6e63"}"/>`).join("")}<path d="M-6 -18 q6 -14 12 0 q-6 -6 -12 0" fill="#ff8f00"/></g>`;
+// 4:4 – the fire pan: every day vs Yom Kippur
+function panSVG(li){let h=TTL(R("The fire pan – every day vs. Yom Kippur","בכל יום חותה בשל כסף... והיום בשל זהב","די מחתה – יעדן טאג קעגן יום כיפור"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ const col=(x,t,c,sc,hl,lines,cc)=>{h+=BOX(x,56,236,196,cc,.05,12)+T(x+118,80,L(t,li),{fs:14,c:cc,fw:900})+PAN(x+100,108,c,sc,hl);lines.forEach((q,i)=>h+=T(x+118,144+i*24,L(q,li),{fs:fs(L(q,li),12,30),c:"#37474f",fw:800}))};
+ col(a,R("Every day","בכל יום","יעדן טאג"),"#cfd8dc","#607d8b",16,[R("silver – then poured into gold","של כסף – ומערה לתוך של זהב","זילבער – דערנאך אין גאלד"),R("4 kav · heavy · short handle","ארבעת קבין · כבדה · ידה קצרה","4 קב · שווער · קורצער הענטל"),R("greenish gold","זהב ירוק","גרינליך גאלד"),R("ketores: ½ maneh morning, ½ afternoon","פרס בשחרית ופרס בין הערבים","½ מנה אינדערפרי, ½ נאכמיטאג")],BL);
+ col(b,R("Yom Kippur","היום","יום כיפור"),"#ffd54f","#ff8f00",34,[R("gold – goes in with it","של זהב – ובה היה מכניס","גאלד – גייט אריין דערמיט"),R("3 kav · light · long handle","שלשת קבין · קלה · ידה ארוכה","3 קב · גרינג · לאנגער הענטל"),R("red gold","זהב אדום","רויט גאלד"),R("+ a full handful – finest of the fine","ומוסיף מלא חפניו – דקה מן הדקה","+ מלוא חפניו – דקה מן הדקה")],GD);
+ h+=T(260,272,L(R("Daily pan size: Tanna Kamma – 4 kav · Rabbi Yose – a se'ah","תנא קמא: ארבעת קבין · רבי יוסי: סאה","גרייס: תנא קמא – 4 קב · רבי יוסי – א סאה"),li),{fs:12,c:GR,fw:700});
+ return SV(h,286)}
+// 4:5 – ramp and washing
+function rampSVG(li){let h=TTL(R("Up the ramp and washing – every day vs. Yom Kippur","בכל יום עולין במזרח הכבש","דער כבש און וואשן – יעדן טאג קעגן יום כיפור"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ const RAMP=(x)=>`<path d="M${x+28} 140 L${x+208} 140 L${x+208} 100 L${x+148} 100Z" fill="#d7ccc8" stroke="#6d4c41" stroke-width="2"/>`;
+ h+=BOX(a,56,236,150,BL,.05,12)+T(a+118,78,L(R("Every day","בכל יום","יעדן טאג"),li),{fs:14,c:BL,fw:900})+`<rect x="${a+40}" y="96" width="156" height="44" rx="4" fill="#d7ccc8" stroke="#6d4c41" stroke-width="2"/>`+`<path d="M${a+60} 108 L${a+176} 108" stroke="${G}" stroke-width="3"/><path d="M${a+176} 103 L${a+184} 108 L${a+176} 113Z" fill="${G}"/><path d="M${a+176} 128 L${a+60} 128" stroke="${RD}" stroke-width="3"/><path d="M${a+60} 123 L${a+52} 128 L${a+60} 133Z" fill="${RD}"/>`+T(a+118,160,L(R("up the east · down the west","עולין במזרח ויורדין במערב","ארויף מזרח · אראפ מערב"),li),{fs:12,c:"#37474f",fw:800})+T(a+118,184,L(R("washes from the kiyor","מקדש מן הכיור","וואשט פונעם כיור"),li),{fs:12,c:"#37474f",fw:800});
+ h+=BOX(b,56,236,150,GD,.05,12)+T(b+118,78,L(R("Yom Kippur","היום","יום כיפור"),li),{fs:14,c:GD,fw:900})+`<rect x="${b+40}" y="96" width="156" height="44" rx="4" fill="#d7ccc8" stroke="#6d4c41" stroke-width="2"/>`+`<path d="M${b+60} 118 L${b+176} 118" stroke="${GD}" stroke-width="3"/><path d="M${b+176} 113 L${b+184} 118 L${b+176} 123Z" fill="${GD}"/><path d="M${b+60} 113 L${b+52} 118 L${b+60} 123Z" fill="${GD}"/>`+T(b+118,160,L(R("up and down the middle","עולה באמצע ויורד באמצע","ארויף און אראפ אין מיטן"),li),{fs:12,c:"#37474f",fw:800})+T(b+118,184,L(R("washes from a golden pitcher","מקדש מן הקיתון של זהב","וואשט פון א גאלדענעם קרוג"),li),{fs:12,c:"#37474f",fw:800});
+ h+=T(260,226,L(R("Rabbi Yehuda: a Kohen Gadol always goes up the middle","רבי יהודה: לעולם כהן גדול עולה באמצע","רבי יהודה: א כהן גדול גייט שטענדיג אין מיטן"),li),{fs:12,c:GR,fw:700});
+ return SV(h,240)}
+// 4:6 – woodpiles
+function pileSVG(li){let h=TTL(R("How many woodpiles on the mizbe'ach?","בכל יום היו שם... מערכות","וויפיל מערכות אויפן מזבח?"),li);
+ const rows=[[R("Rabbi Meir","רבי מאיר","רבי מאיר"),4,5,GR],[R("Rabbi Yose ✓","רבי יוסי ✓","רבי יוסי ✓"),3,4,G],[R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),2,3,GR]];
+ h+=T(X(244,li),70,L(R("Every day","בכל יום","יעדן טאג"),li),{fs:12,c:"#607d8b",fw:900})+T(X(404,li),70,L(R("Yom Kippur","ביום הכפורים","יום כיפור"),li),{fs:12,c:"#607d8b",fw:900});
+ rows.forEach((r,i)=>{const y=80+i*52;h+=BOX(18,y,484,46,r[3],.05,10)+T(X(90,li),y+28,L(r[0],li),{fs:13,c:r[3],fw:900});for(let k=0;k<r[1];k++)h+=WOOD(X(196+k*32,li),y+34);for(let k=0;k<r[2];k++)h+=WOOD(X(340+k*32,li),y+34)});
+ h+=T(260,254,L(R("All agree: on Yom Kippur one more – for the coals of the ketores","הכל מודים: ביום הכפורים מוסיפין אחת – לגחלי הקטורת","אלע מודה: יום כיפור איינס מער – פאר די קוילן פון דער קטורת"),li),{fs:12,c:GD,fw:800});
+ return SV(h,268)}
+// 5:1 – into the Kodesh HaKodashim
+function pathSVG(li){let h=TTL(R("Into the Kodesh HaKodashim","נכנס לקודש הקדשים","אריין אין קודש הקדשים"),li);
+ const x0=40,x1=480;h+=`<rect x="${x0}" y="64" width="${x1-x0}" height="150" fill="#f5f5f5" stroke="#9e9e9e"/>`;
+ const cx=X(300,li),d=li?-1:1;h+=`<line x1="${cx-10}" y1="64" x2="${cx-10}" y2="214" stroke="#7e57c2" stroke-width="5"/><line x1="${cx+10}" y1="64" x2="${cx+10}" y2="214" stroke="#7e57c2" stroke-width="5"/>`+`<rect x="${cx-d*12-3}" y="${li?64:186}" width="6" height="28" fill="#f5f5f5"/>`.replace(/x="[^"]*"/,'x="'+(cx-d*10-3)+'"')+`<rect x="${cx+d*10-3}" y="${li?186:64}" width="6" height="28" fill="#f5f5f5"/>`+T(cx,58,L(R("two curtains","שתי פרוכות","צוויי פרוכות"),li),{fs:11,c:"#7e57c2",fw:900});
+ const ar=X(420,li);h+=`<rect x="${ar-22}" y="126" width="44" height="26" fill="#ffd54f" stroke="#ff8f00" stroke-width="2"/>`+T(ar,170,L(R("the Aron","הארון","דער ארון"),li),{fs:11,c:GD,fw:900});
+ h+=`<path d="M${X(120,li)} 200 L${cx} 200 L${cx} 78 L${cx+d*40} 78 L${ar} 120" stroke="${RD}" stroke-width="3" fill="none" stroke-dasharray="6 4"/><path d="M${ar-5} 112 L${ar} 122 L${ar+5} 112Z" fill="${RD}"/>`+T(X(110,li),194,L(R("enters (south)","נכנס בדרום","אריין (דרום)"),li),{fs:11,c:RD,fw:800})+T(X(58,li),78,L(R("N","צפון","צפון"),li),{fs:11,c:"#90a4ae",fw:900})+T(X(58,li),208,L(R("S","דרום","דרום"),li),{fs:11,c:"#90a4ae",fw:900});
+ h+=T(X(170,li),120,L(R("Heichal","היכל","היכל"),li),{fs:12,c:"#607d8b",fw:900})+T(X(420,li),200,L(R("Kodesh HaKodashim","קודש הקדשים","קודש הקדשים"),li),{fs:12,c:"#607d8b",fw:900});
+ h+=T(260,248,L(R("Tanna Kamma: two curtains, one amah apart · Rabbi Yose: only one","תנא קמא: שתי פרוכות, אמה ביניהן · רבי יוסי: פרוכת אחת","תנא קמא: צוויי פרוכות, אן אמה צווישן · רבי יוסי: נאר איינע"),li),{fs:fs(L(R("Tanna Kamma: two curtains, one amah apart · Rabbi Yose: only one","תנא קמא: שתי פרוכות, אמה ביניהן · רבי יוסי: פרוכת אחת","תנא קמא: צוויי פרוכות, אן אמה צווישן · רבי יוסי: נאר איינע"),li),12,70),c:"#37474f",fw:700});
+ h+=T(260,270,L(R("Ketores on the coals → smoke fills the House → a short prayer outside","נתן את הקטורת על הגחלים · ומתפלל תפילה קצרה","קטורת אויף די קוילן → רויך → א קורצע תפילה אינדרויסן"),li),{fs:fs(L(R("Ketores on the coals → smoke fills the House → a short prayer outside","נתן את הקטורת על הגחלים · ומתפלל תפילה קצרה","קטורת אויף די קוילן → רויך → א קורצע תפילה אינדרויסן"),li),12,70),c:GD,fw:800});
+ return SV(h,284)}
+// 5:2 – the Even Shesiyah
+function evenSVG(li){let h=TTL(R("The Even Shesiyah","אבן שתיה","די אבן שתיה"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,56,236,140,GD,.05,12)+T(a+118,80,L(R("First Beis HaMikdash","בית ראשון","ערשטער בית המקדש"),li),{fs:13,c:GD,fw:900})+`<rect x="${a+90}" y="104" width="56" height="34" fill="#ffd54f" stroke="#ff8f00" stroke-width="2"/><line x1="${a+70}" y1="120" x2="${a+166}" y2="120" stroke="#8d6e63" stroke-width="3"/>`+T(a+118,168,L(R("the Aron – pan between its poles","הארון – בין הבדים","דער ארון – צווישן די שטאנגען"),li),{fs:12,c:"#37474f",fw:800});
+ h+=BOX(b,56,236,140,BR,.05,12)+T(b+118,80,L(R("Second Beis HaMikdash","בית שני","צווייטער בית המקדש"),li),{fs:13,c:BR,fw:900})+`<path d="M${b+70} 140 Q${b+80} 112 ${b+118} 110 Q${b+156} 112 ${b+166} 140Z" fill="#bcaaa4" stroke="#5d4037" stroke-width="2"/>`+T(b+118,168,L(R("no Aron – the Even Shesiyah","משניטל ארון – אבן היתה שם","קיין ארון – די אבן שתיה"),li),{fs:12,c:"#37474f",fw:800});
+ h+=T(260,216,L(R("3 fingers high – the pan was placed on it","גבוהה מן הארץ שלש אצבעות – ועליה היה נותן","3 פינגער הויך – מ׳האט אויף איר געשטעלט די מחתה"),li),{fs:12,c:"#37474f",fw:800});
+ return SV(h,230)}
+REPL({"4-4":[R("Every day vs. Yom Kippur","בכל יום והיום","יעדן טאג קעגן יום כיפור"),panSVG],"4-5":[R("The ramp and the washing","הכבש והקידוש","דער כבש און דאס וואשן"),rampSVG],"4-6":[R("How many woodpiles?","כמה מערכות","וויפיל מערכות?"),pileSVG],"5-1":[R("Into the Kodesh HaKodashim","לקודש הקדשים","אין קודש הקדשים"),pathSVG],"5-2":[R("The Even Shesiyah","אבן שתיה","די אבן שתיה"),evenSVG]},"yoma");
+})();
