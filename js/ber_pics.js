@@ -666,3 +666,68 @@ function manySVG(li){let h=TTL(R("Many kinds of fruit before him – which first
  return SV(h,204)}
 REPL({"6-1":[R("Which bracha","איזו ברכה","וועלכע ברכה"),brSVG],"6-2":[R("Wrong bracha","ברכה לא נכונה","א פאלשע ברכה"),wrongSVG],"6-3":[R("Shehakol","שהכל","שהכל"),shkSVG],"6-4":[R("Many kinds","מינים הרבה","פיל מינים"),manySVG]},"berachos");
 })();
+
+// Dec 21 (g) – drawn replacements for emoji panels
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800});
+const CUP=(x,y)=>`<path d="M${x-12} ${y-14} h24 q0 18 -12 20 q-12 -2 -12 -20Z" fill="#c2185b" fill-opacity=".8" stroke="#6d4c41" stroke-width="2"/><rect x="${x-2}" y="${y+6}" width="4" height="10" fill="#6d4c41"/><rect x="${x-9}" y="${y+16}" width="18" height="3" fill="#6d4c41"/>`;
+const BREAD=(x,y)=>`<path d="M${x-18} ${y+8} q0 -20 18 -20 q18 0 18 20Z" fill="#d7a86e" stroke="#8d6e63" stroke-width="2"/>`;
+const DISH=(x,y)=>`<ellipse cx="${x}" cy="${y+6}" rx="18" ry="6" fill="#eceff1" stroke="#90a4ae"/><circle cx="${x-6}" cy="${y+1}" r="4" fill="#aed581"/><circle cx="${x+5}" cy="${y}" r="4" fill="#ffb74d"/>`;
+const FISH=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="18" ry="8" fill="#90a4ae"/><path d="M${x+16} ${y} l10 -8 v16Z" fill="#90a4ae"/><circle cx="${x-10}" cy="${y-2}" r="1.8" fill="#263238"/>`;
+const PP=(x,y)=>`<circle cx="${x}" cy="${y}" r="6" fill="#ffe0b2" stroke="#8d6e63"/><rect x="${x-7}" y="${y+7}" width="14" height="14" rx="4" fill="#fff" stroke="#90a4ae"/>`;
+// 6:5
+function covSVG(li){let h=TTL(R("Which bracha covers which?","ברך על היין שלפני המזון","וועלכע ברכה פטר׳ט וועלכע?"),li);
+ const rows=[[CUP,R("wine before the meal","היין שלפני המזון","וויין פאר׳ן עסן"),CUP,R("wine after the meal","היין שלאחר המזון","וויין נאכ׳ן עסן"),1],[DISH,R("a side dish before the meal","הפרפרת שלפני המזון","א צושפייז פאר׳ן עסן"),DISH,R("the side dish after","הפרפרת שלאחר המזון","דאס צושפייז נאכדעם"),1],[BREAD,R("bread","הפת","ברויט"),DISH,R("the side dishes","הפרפרת","די צושפייזן"),1],[DISH,R("a side dish","הפרפרת","א צושפייז"),BREAD,R("the bread","הפת","דאס ברויט"),0]];
+ rows.forEach((r,i)=>{const y=74+i*46;h+=BOX(18,y,484,40,r[4]?G:RD,.05,8)+r[0](X(46,li),y+20)+TXT(X(150,li),y+25,r[1],li,"#37474f",24,11)+T(X(258,li),y+26,r[4]?(li?"←":"→"):"✗",{fs:16,c:r[4]?G:RD,fw:900})+r[2](X(300,li),y+20)+TXT(X(410,li),y+25,r[3],li,"#37474f",22,11)});
+ h+=TXT(X(150,li),66,R("bracha on…","ברך על…","ברכה אויף…"),li,"#607d8b",16,11)+TXT(X(410,li),66,R("covers…","פוטר…","פטר׳ט…"),li,"#607d8b",16,11);
+ h+=TXT(260,276,R("Beis Shammai: not even a cooked dish (it needs its own bracha)","בית שמאי: אף לא מעשה קדרה","בית שמאי: אפילו נישט א געקאכטס"),li,GR,66,11);
+ return SV(h,288)}
+// 6:6
+function seatSVG(li){let h=TTL(R("Who says the bracha – each, or one for all?","היו יושבין לאכול","ווער מאכט די ברכה – יעדער, אדער איינער פאר אלע?"),li);
+ const rows=[[R("sitting (each on his own)","היו יושבין","זיצן (יעדער פאר זיך)"),0],[R("reclining together","הסבו","אנגעלענט צוזאמען"),1],[R("wine during the meal","יין בתוך המזון","וויין בשעת׳ן עסן"),0],[R("wine after the meal","יין לאחר המזון","וויין נאכ׳ן עסן"),1]];
+ rows.forEach((r,i)=>{const y=52+i*48;h+=BOX(18,y,484,42,r[1]?G:BL,.05,8)+TXT(X(130,li),y+26,r[0],li,"#37474f",28,11);
+  [0,1,2].forEach(k=>h+=PP(X(280+k*30,li),y+10));
+  if(r[1]){const p1=X(280,li),p2=X(340,li);h+=`<path d="M${p1} ${y+6} Q${(p1+p2)/2} ${y-6} ${p2} ${y+6}" stroke="${G}" stroke-width="2" fill="none"/>`}
+  h+=TXT(X(430,li),y+26,r[1]?R("one for all","אחד מברך לכולן","איינער פאר אלע"):R("each himself","כל אחד לעצמו","יעדער פאר זיך"),li,r[1]?G:BL,18,11)});
+ h+=TXT(260,252,R("The besamim after the meal – he says that bracha too","והוא אומר על המוגמר","אויף די בשמים נאכ׳ן עסן – זאגט ער אויך"),li,"#607d8b",64,11);
+ return SV(h,264)}
+// 6:7
+function ikarSVG(li){let h=TTL(R("Main food and side food","עיקר וטפלה","דאס עיקר און דאס טפל"),li);
+ h+=BOX(18,52,484,90,BL,.05,12)+FISH(X(100,li),90)+BREAD(X(190,li),94)+TXT(X(130,li),124,R("salty fish – the main food","מליח – עיקר","געזאלצענע פיש – דער עיקר"),li,BL,26,11)+TXT(X(370,li),94,R("+ bread, only to soften the salt","ופת עמו – טפלה","+ ברויט, נאר צו מילדערן"),li,"#37474f",28,11);
+ h+=TXT(260,166,R("He blesses on the fish – it covers the bread","מברך על המליח ופוטר את הפת","ער מאכט א ברכה אויף די פיש – פטר׳ט דאס ברויט"),li,"#37474f",64);
+ h+=BOX(18,180,484,40,G,.06,10)+TXT(260,205,R("Rule ✓: bless on the main food – it covers the secondary","זה הכלל ✓: מברך על העיקר ופוטר את הטפלה","דער כלל ✓: ברכה אויפ׳ן עיקר – פטר׳ט דאס טפל"),li,G,64);
+ return SV(h,230)}
+// 6:8
+function afterSVG(li){let h=TTL(R("Brachos after fruit – and on water","אכל תאנים ענבים ורמונים","ברכות נאך פרוכט – און אויף וואסער"),li);
+ h+=`<circle cx="${X(200,li)}" cy="74" r="11" fill="#8d6e63"/>`+[[0,0],[-6,-7],[6,-7],[-6,7],[6,7]].map(([a,b])=>`<circle cx="${X(260,li)+a}" cy="${74+b}" r="5" fill="#7b1fa2"/>`).join("")+`<circle cx="${X(320,li)}" cy="74" r="11" fill="#c62828"/>`;
+ h+=TXT(260,104,R("figs, grapes, pomegranates – which bracha after?","תאנים ענבים ורמונים – מברך אחריהן","פייגן, ווייטרויבן, מילגרוים – וועלכע ברכה נאכדעם?"),li,"#37474f",64,13);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,114,236,50,GR,.05,10)+TXT(a+118,134,R("Rabban Gamliel","רבן גמליאל","רבן גמליאל"),li,GR,30)+TXT(a+118,154,R("three brachos (full bentching)","שלש ברכות","דריי ברכות (גאנץ בענטשן)"),li,"#37474f",30,11);
+ h+=BOX(b,114,236,50,G,.06,10)+TXT(b+118,134,R("Chachamim ✓","חכמים ✓","חכמים ✓"),li,G,30)+TXT(b+118,154,R("one: me'ein shalosh","ברכה אחת מעין שלש","איינע: מעין שלש"),li,"#37474f",30,11);
+ h+=TXT(260,184,R("Rabbi Akiva: even boiled vegetables as his meal → three brachos","רבי עקיבא: אפילו אכל שלק והוא מזונו – שלש ברכות","רבי עקיבא: אפילו געקאכטע גרינצייג אלס מאלצייט → דריי ברכות"),li,"#607d8b",66,11);
+ h+=`<path d="M${X(46,li)-10} 204 h20 l-3 30 h-14Z" fill="#e3f2fd" stroke="#64b5f6" stroke-width="2"/>`+TXT(X(270,li),216,R("Water to quench thirst – which bracha before?","השותה מים לצמאו","וואסער פאר דורשט – וועלכע ברכה פריער?"),li,"#37474f",52,11);
+ h+=TXT(X(170,li),240,R("Tanna Kamma ✓: shehakol","תנא קמא ✓: שהכל נהיה בדברו","תנא קמא ✓: שהכל"),li,G,24,11)+TXT(X(380,li),240,R("Rabbi Tarfon: borei nefashos","רבי טרפון: בורא נפשות רבות","רבי טרפון: בורא נפשות"),li,GR,24,11);
+ return SV(h,252)}
+REPL({"6-5":[R("Covers","פוטר","פטר׳ט"),covSVG],"6-6":[R("Each, or one for all","כל אחד או אחד לכולם","יעדער אדער איינער"),seatSVG],"6-7":[R("Main and secondary","עיקר וטפלה","עיקר און טפל"),ikarSVG],"6-8":[R("After fruit; water","אחרי פירות; מים","נאך פרוכט; וואסער"),afterSVG]},"berachos");
+})();
