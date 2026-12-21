@@ -441,3 +441,63 @@ function coinsSVG(li){let h=TTL(R("Coins found – ma'aser sheni or chullin?","�
  return SV(h,254)}
 REPL({"6-1":[R("Thirteen in the Mikdash","שלשה עשר במקדש","דרייצן אינעם מקדש"),thirteenSVG],"6-2":[R("The hidden Aron","הארון הגנוז","דער באהאלטענער ארון"),aronSVG],"6-6":[R("Smallest gifts","לא יפחות מ...","דאס ווייניגסטע"),giftSVG],"7-2":[R("Coins found in Yerushalayim","מעות שנמצאו בירושלים","געלט געפונען אין ירושלים"),coinsSVG]},"shekalim");
 })();
+
+// Dec 21 (f) – drawn replacements
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const ANIM=(x,y,s=1,c=BR)=>`<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="0" rx="34" ry="16" fill="${c}" fill-opacity=".25" stroke="${c}" stroke-width="2.5"/><line x1="-22" y1="12" x2="-24" y2="38" stroke="${c}" stroke-width="4"/><line x1="-10" y1="14" x2="-10" y2="38" stroke="${c}" stroke-width="4"/><line x1="12" y1="14" x2="12" y2="38" stroke="${c}" stroke-width="4"/><line x1="24" y1="12" x2="26" y2="38" stroke="${c}" stroke-width="4"/><path d="M30 -6 L44 -26 L56 -20 L42 -2Z" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width="2.5"/><line x1="46" y1="-26" x2="44" y2="-38" stroke="${c}" stroke-width="3"/></g>`;
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const COIN=(x,y,r=8)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#cfd8dc" stroke="#78909c" stroke-width="2"/>`;
+const MEAT=(x,y,whole)=>whole?`<path d="M${x-18} ${y} Q${x-10} ${y-14} ${x+8} ${y-8} Q${x+20} ${y-4} ${x+16} ${y+6} Q${x} ${y+12} ${x-18} ${y}Z" fill="#e57373" stroke="#b71c1c" stroke-width="1.5"/><circle cx="${x+18}" cy="${y-6}" r="4" fill="#fff" stroke="#bdbdbd"/>`:[0,1,2].map(i=>`<rect x="${x-16+i*11}" y="${y-5+(i%2)*4}" width="9" height="8" rx="2" fill="#e57373" stroke="#b71c1c"/>`).join("");
+// 7:3 – meat found
+function meatSVG(li){let h=TTL(R("Meat that was found – what is it?","בשר שנמצא","פלייש געפונען – וואס איז עס?"),li);
+ const H=[R("Where","היכן","וואו"),R("Whole limbs","אברים","גאנצע אברים"),R("Pieces","חתיכות","שטיקער")];
+ const rows=[[R("Azarah","בעזרה","עזרה"),R("olos","עולות","עולות"),R("chata'os","חטאות","חטאות"),GD],[R("Yerushalayim","בירושלים","ירושלים"),R("shelamim","זבחי שלמים","שלמים"),R("shelamim","זבחי שלמים","שלמים"),BL],[R("Outside – normal days","בגבולין – בשאר ימות השנה","אויסערהאלב – וואכנטאג"),R("forbidden ✗","נבלות ✗","אסור ✗"),R("permitted ✓","מותרות ✓","מותר ✓"),GR],[R("Outside – festival time","בגבולין – בשעת הרגל","אויסערהאלב – יום טוב"),R("permitted ✓","מותר ✓","מותר ✓"),R("permitted ✓","מותר ✓","מותר ✓"),G]];
+ const cx=[110,290,430].map(v=>X(v,li));
+ h+=MEAT(cx[1],70,1)+MEAT(cx[2],70,0);
+ H.forEach((t,i)=>h+=T(cx[i],98,L(t,li),{fs:12,c:"#607d8b",fw:900}));
+ rows.forEach((r,i)=>{const y=106+i*36;h+=`<rect x="18" y="${y}" width="484" height="32" rx="6" fill="${r[3]}" fill-opacity=".07" stroke="${r[3]}"/>`+[0,1,2].map(k=>T(cx[k],y+21,L(r[k],li),{fs:fs(L(r[k],li),12,k?16:24),c:k?r[3]:"#37474f",fw:k?900:800})).join("")});
+ h+=T(260,268,L(R("Azarah or Yerushalayim: wait until it becomes nosar, then burn it","בעזרה ובירושלים – תעובר צורתן ויצאו לבית השרפה","עזרה אדער ירושלים: ווארטן ביז ס׳ווערט נותר, דאן פארברענען"),li),{fs:12,c:RD,fw:700});
+ return SV(h,282)}
+// 7:4 – an animal found
+function animFSVG(li){let h=TTL(R("An animal found near Yerushalayim","בהמה שנמצאת מירושלים ועד מגדל עדר","א בהמה געפונען נעבן ירושלים"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,56,236,104,BL,.05,12)+`<g transform="translate(${a+70},96)">${ANIM(0,0,.6,BR)}</g>`+T(a+160,100,L(R("male","זכרים","זכר"),li),{fs:14,c:BL,fw:900})+T(a+160,126,L(R("→ olah","עולות","עולה"),li),{fs:13,c:"#37474f",fw:800});
+ h+=BOX(b,56,236,104,BR,.05,12)+`<g transform="translate(${b+70},96)">${ANIM(0,0,.6,BR)}</g>`+T(b+160,100,L(R("female","נקבות","נקבה"),li),{fs:14,c:BR,fw:900})+T(b+160,126,L(R("→ shelamim","זבחי שלמים","שלמים"),li),{fs:13,c:"#37474f",fw:800});
+ h+=T(260,186,L(R("Fit for a Pesach, found within 30 days before Pesach?","ראוי לפסח – שלשים יום לפני הרגל?","פאסט פאר א פסח, 30 טעג פאר פסח?"),li),{fs:12,c:"#37474f",fw:800});
+ h+=BOX(18,198,484,36,G,.07,10)+T(260,221,L(R("Tanna Kamma ✓: still an olah (a male)","תנא קמא ✓: עולה","תנא קמא ✓: נאך אלץ עולה"),li),{fs:12,c:G,fw:800});
+ h+=BOX(18,240,484,36,GR,.05,10)+T(260,263,L(R("Rabbi Yehuda: a Pesach","רבי יהודה: הראוי לפסח – פסחים","רבי יהודה: א פסח"),li),{fs:12,c:GR,fw:800});
+ return SV(h,288)}
+// 7:5 – who pays the nesachim
+function nesSVG(li){let h=TTL(R("Who pays the nesachim for a found animal?","נסכים לבהמה שנמצאת","ווער באצאלט די נסכים פאר א געפונענע בהמה?"),li);
+ const st=[[R("At first: the finder gave a pledge (mashkon) until he brought nesachim","בראשונה – ממשכנין את מוצאיה עד שהוא מביא נסכיה","אנהייב: דער געפינער האט געגעבן א משכון ביז ער ברענגט נסכים"),GR],[R("People began leaving the animals and running away","התחילו מניחין אותה ובורחין","מענטשן האבן אנגעהויבן איבערלאזן און אנטלויפן"),RD],[R("Beis din enacted ✓: nesachim from public funds","התקינו בית דין – שיהו נסכיהן באין משל ציבור ✓","בית דין האט מתקן געווען ✓: נסכים פונעם ציבור"),G]];
+ st.forEach((s,i)=>{const y=56+i*66;h+=BOX(18,y,484,56,s[1],.05,10)+`<circle cx="${X(46,li)}" cy="${y+28}" r="14" fill="${s[1]}"/>`+T(X(46,li),y+33,String(i+1),{fs:14,c:"#fff",fw:900})+T(X(72,li),y+33,L(s[0],li),{fs:fs(L(s[0],li),12,58),c:"#37474f",fw:800,a:li?"end":"start"});if(i<2)h+=`<path d="M${X(46,li)} ${y+44} L${X(46,li)} ${y+64}" stroke="#90a4ae" stroke-width="2"/>`});
+ return SV(h,256)}
+// 7:6 – non-Jew and Kohen Gadol
+function goySVG(li){let h=TTL(R("Who pays for the nesachim and the mincha?","נסכי עולת נכרי ומנחת כהן גדול","ווער באצאלט די נסכים און די מנחה?"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,56,236,110,BL,.05,12)+T(a+118,80,L(R("A non-Jew's olah","נכרי ששלח עולתו","א גוי׳ס עולה"),li),{fs:13,c:BL,fw:900})+T(a+118,106,L(R("sent nesachim → from his","שלח עמה נסכים – משלו","מיט נסכים → פון זיינע"),li),{fs:12,c:"#37474f",fw:800})+T(a+118,128,L(R("without → from public funds","ואם לאו – משל ציבור","אן → פונעם ציבור"),li),{fs:12,c:"#37474f",fw:800})+T(a+118,152,L(R("(a convert who died – the same)","וכן גר שמת","(א גר וואס איז נפטר – די זעלבע)"),li),{fs:11,c:GR,fw:700});
+ h+=BOX(b,56,236,110,GD,.05,12)+T(b+118,80,L(R("A Kohen Gadol who died","כהן גדול שמת","א כהן גדול וואס איז נפטר געווארן"),li),{fs:fs(L(R("A Kohen Gadol who died","כהן גדול שמת","א כהן גדול וואס איז נפטר געווארן"),li),13,28),c:GD,fw:900})+T(b+118,104,L(R("who pays for his mincha?","מנחתו – משל מי?","ווער באצאלט זיין מנחה?"),li),{fs:12,c:"#37474f",fw:800})+T(b+118,126,L(R("Tanna Kamma: public funds","תנא קמא: משל ציבור","תנא קמא: פונעם ציבור"),li),{fs:12,c:GR,fw:800})+T(b+118,148,L(R("Rabbi Yehuda ✓: his heirs","רבי יהודה ✓: משל יורשים","רבי יהודה ✓: די יורשים"),li),{fs:12,c:G,fw:800});
+ h+=T(260,190,L(R("It is brought whole – a full isaron, not two halves","ושלמה היתה קריבה – עשרון שלם, לא חצאין","מ׳ברענגט עס גאנץ – א פולער עשרון, נישט צוויי העלפטן"),li),{fs:12,c:"#37474f",fw:700});
+ return SV(h,204)}
+REPL({"7-3":[R("Meat that was found","בשר שנמצא","געפונענע פלייש"),meatSVG],"7-4":[R("An animal found","בהמה שנמצאת","א געפונענע בהמה"),animFSVG],"7-5":[R("Who pays the nesachim?","נסכיה משל מי","ווער באצאלט די נסכים?"),nesSVG],"7-6":[R("Enactments of beis din","תקנות בית דין","תקנות פון בית דין"),goySVG]},"shekalim");
+})();
