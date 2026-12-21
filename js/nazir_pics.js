@@ -141,3 +141,64 @@ const map={
 (window.PX.nazir||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach((Lg,li)=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig))x[Lg].s.push({fig:{t:a[0],svg:a[1]}})})});
 window.NAZPIC=map;
 })();
+
+// added Dec 21 – more pictures
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const ADD=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach((Lg,li)=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig))x[Lg].s.push({fig:{t:a[0],svg:a[1]}})})});
+const DAYS=(y,n,mark,li)=>{let h="";const w=Math.min(15,460/n);for(let d=1;d<=n;d++){const x=X(30+(d-1)*w,li,w-2),m=mark[d];h+=`<rect x="${x}" y="${y}" width="${w-2}" height="22" rx="3" fill="${m?m:"#eceff1"}" fill-opacity="${m?.55:1}" stroke="#b0bec5" stroke-width=".8"/>`;if(d===1||d===30||d===31||d===n)h+=T(x+(w-2)/2,y+36,String(d),{fs:10,c:GR,fw:700})}return h};
+// 3:1 – shaving day
+function shaveDaySVG(li){let h=TTL(R("When does the nazir shave?","מתי מגלח?","ווען שערט זיך דער נזיר?"),li);
+ const rows=[[R("“I am a nazir” (plain)","״הריני נזיר״ (סתם)","׳איך בין א נזיר׳ (סתם)"),R("shaved on day 30 – fulfilled","גילח ביום שלשים – יצא","געשוירן אויפן טאג 30 – יוצא"),G],
+             [R("“a nazir thirty days”","״נזיר שלשים יום״","׳א נזיר דרייסיג טעג׳"),R("shaved on day 30 – not fulfilled","גילח ביום שלשים – לא יצא","געשוירן אויפן טאג 30 – נישט יוצא"),RD]];
+ rows.forEach((r,i)=>{const y=60+i*126;h+=BOX(18,y,484,112,r[2],.05,12)+T(X(30,li),y+24,L(r[0],li),{fs:15,c:BL,fw:900,a:li?"end":"start"});
+  h+=DAYS(y+38,31,{30:r[2],31:G},li)+T(X(30,li),y+98,L(r[1],li),{fs:14,c:r[2],fw:800,a:li?"end":"start"})+T(X(490,li),y+98,L(R("proper day: 31","מצותו: ביום ל״א","דער ריכטיגער טאג: 31"),li),{fs:13,c:G,fw:800,a:li?"start":"end"});});
+ return SV(h,316)}
+// 4:1 – "and I"
+function andISVG(li){let h=TTL(R("“And I” – a chain of nezirim","״ואני״ – שרשרת נזירים","׳און איך׳ – א קייט פון נזירים"),li);
+ const xs=[0,1,2,3].map(k=>X(80+k*120,li));
+ const row=(y,rel)=>{xs.forEach((x,k)=>{h+=P(x,y,rel.includes(k)?G:BL,null,li)+T(x,y+36,k==0?L(R("“I am a nazir”","״הריני נזיר״","׳איך בין א נזיר׳"),li):L(R("“and I”","״ואני״","׳און איך׳"),li),{fs:12,c:GR,fw:700});if(k)h+=AR(xs[k-1]+(li?-24:24),y,x+(li?24:-24),y,"#90a4ae")})};
+ h+=BOX(18,56,484,118,G,.05,12)+T(260,78,L(R("The first was released → all are released","הותר הראשון – הותרו כולן","דער ערשטער איז מותר געווארן → אלע זענען מותר"),li),{fs:14,c:G,fw:900});row(116,[0,1,2,3]);
+ h+=BOX(18,186,484,118,BL,.05,12)+T(260,208,L(R("The last was released → only he; the others stay","הותר האחרון – הוא מותר, וכולן אסורין","דער לעצטער איז מותר געווארן → נאר ער; די אנדערע בלייבן"),li),{fs:14,c:BL,fw:900});row(246,[3]);
+ h+=`<circle cx="${X(40,li)}" cy="326" r="7" fill="${G}" fill-opacity=".4" stroke="${G}"/>`+T(X(54,li),331,L(R("released","מותר","מותר"),li),{fs:12,c:G,fw:800,a:li?"end":"start"})+`<circle cx="${X(130,li)}" cy="326" r="7" fill="${BL}" fill-opacity=".3" stroke="${BL}"/>`+T(X(144,li),331,L(R("still a nazir","נשאר נזיר","בלייבט א נזיר"),li),{fs:12,c:BL,fw:800,a:li?"end":"start"});
+ h+=T(X(350,li),331,L(R("Each 'and I' hangs on the one before him","כל אחד תלוי בזה שלפניו","יעדער ׳און איך׳ הענגט אויף דעם פאר אים"),li),{fs:12,c:GR,fw:800});
+ return SV(h,342)}
+// 6:6 – the shaving of tumah
+function tumahDaysSVG(li){let h=TTL(R("A nazir who became tamei – the order of days","גילוח הטומאה – סדר הימים","א נזיר וואס איז טמא געווארן – דער סדר פון די טעג"),li);
+ const w=56,ev={3:[R("sprinkling","הזאה","שפריצן"),SEA],7:[R("sprinkling + shaving","הזאה + גילוח","שפריצן + שערן"),SEA],8:[R("korbanos","קרבנות","קרבנות"),GD]};
+ for(let d=1;d<=8;d++){const x=X(24+(d-1)*w+(d-1)*2,li,w),e=ev[d];h+=`<rect x="${x}" y="96" width="${w}" height="56" rx="8" fill="${e?e[1]:"#eceff1"}" fill-opacity="${e?.22:1}" stroke="${e?e[1]:"#b0bec5"}" stroke-width="${e?2.5:1}"/>`+T(x+w/2,130,String(d),{fs:20,c:e?e[1]:GR,fw:900});
+  if(e){const lab=L(e[0],li);h+=LN(x+w/2,152,x+w/2,d==7?186:170,e[1],2)+T(x+w/2,d==7?202:186,lab,{fs:12,c:e[1],fw:800})}}
+ h+=T(X(24,li),84,L(R("day","יום","טאג"),li),{fs:12,c:GR,a:li?"end":"start"});
+ h+=BOX(18,222,484,88,BL,.06,12)+T(260,246,L(R("Shaved on day 8 – korbanos the same day?","גילח בשמיני – מביא קרבנותיו בו ביום?","געשוירן אויפן 8טן – ברענגט ער די קרבנות דעם זעלבן טאג?"),li),{fs:14,c:BL,fw:900});
+ h+=T(260,272,L(R("Rabbi Akiva: yes ✓","רבי עקיבא: כן ✓","רבי עקיבא: יא ✓"),li),{fs:14,c:G,fw:800})+T(260,296,L(R("Rabbi Tarfon: no – the next day, like a metzora","רבי טרפון: למחר, כמצורע","רבי טרפון: ניין – דעם צווייטן טאג, ווי א מצורע"),li),{fs:13,c:GR,fw:700});
+ return SV(h,324)}
+// 1:6 – "from here to such-and-such place"
+function roadSVG(li){let h=TTL(R("“A nazir from here to that place”","״מכאן ועד מקום פלוני״","׳א נזיר פון דא ביז יענעם ארט׳"),li);
+ const a=X(50,li),b=X(470,li);
+ h+=`<path d="M${a} 120 Q${(a+b)/2} 70 ${b} 120" fill="none" stroke="#a1887f" stroke-width="10" stroke-linecap="round"/><path d="M${a} 120 Q${(a+b)/2} 70 ${b} 120" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="10 8"/>`;
+ h+=P(a,150,BL,null,li)+T(a,192,L(R("here","מכאן","דא"),li),{fs:13,c:BL,fw:800})+`<rect x="${b-16}" y="128" width="32" height="26" fill="${GD}" fill-opacity=".3" stroke="${GD}" stroke-width="2"/>`+T(b,176,L(R("that place","מקום פלוני","יענער ארט"),li),{fs:13,c:"#5d4300",fw:800});
+ h+=T(260,72,L(R("count the days of walking","אומדין כמה ימים","מ׳רעכנט וויפיל טעג צו גיין"),li),{fs:13,c:GR,fw:800});
+ const rows=[[R("less than 30 days' walk","פחות משלשים יום","ווייניגער ווי 30 טעג"),R("nazir 30 days","נזיר שלשים יום","נזיר 30 טעג")],[R("30 days' walk or more","שלשים יום או יותר","30 טעג אדער מער"),R("nazir as many days as the walk","נזיר כמנין הימים","נזיר אזויפיל טעג ווי דער וועג")]];
+ rows.forEach((r,i)=>{const y=212+i*58;h+=BOX(18,y,484,48,i?GD:BL,.06,10)+T(X(34,li),y+30,L(r[0],li),{fs:14,c:"#37474f",fw:800,a:li?"end":"start"})+T(X(486,li),y+30,L(r[1],li),{fs:14,c:i?"#5d4300":BL,fw:900,a:li?"start":"end"})});
+ return SV(h,334)}
+ADD({"3-1":[R("The shaving day","יום הגילוח","דער טאג פון שערן"),shaveDaySVG],"4-1":[R("“And I”","ואני","און איך"),andISVG],"6-6":[R("The days of tumah","ימי הטומאה","די טעג פון טומאה"),tumahDaysSVG],"1-6":[R("From here to there","מכאן ועד מקום פלוני","פון דא ביז דארט"),roadSVG]},"nazir");
+})();
