@@ -872,3 +872,68 @@ function s88(li){const base=ORD(li,R("One cup after the meal – which first?","
  return base.replace('</svg>',`${TXT(260,236,R("“Amen” after a Jew who blesses · after a Kuti – only if he heard the whole bracha","עונין אמן אחר ישראל המברך · אחר הכותי – עד שישמע כל הברכה","״אמן״ נאך א איד · נאך א כותי – נאר ווען ער האט געהערט די גאנצע ברכה"),li,"#455a64",66,11)}</svg>`).replace(/viewBox="0 0 (\d+) (\d+)"/,(m,w,hh)=>`viewBox="0 0 ${w} ${Math.max(+hh,250)}"`)}
 REPL({"8-1":[R("Kiddush","קידוש","קידוש"),s81],"8-2":[R("Wash or pour","נטילה או מזיגה","וואשן אדער אנגיסן"),s82],"8-3":[R("The towel","המפה","דאס האנטעך"),s83],"8-4":[R("Sweep or wash","כיבוד או נטילה","קערן אדער וואשן"),s84],"8-5":[R("Havdalah order","סדר הבדלה","סדר הבדלה"),s85],"8-6":[R("Candle and spices","נר ובשמים","ליכט און בשמים"),s86],"8-7":[R("Forgot to bentch","שכח ולא ברך","פארגעסן צו בענטשן"),s87],"8-8":[R("One cup","כוס אחד","איין כוס"),s88]},"berachos");
 })();
+
+// Dec 21 (j) – drawn replacements for emoji panels
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800});
+const BOLT=(x,y)=>`<path d="M${x+4} ${y-16} l-12 16 h8 l-4 14 l12 -18 h-8Z" fill="#ffd54f" stroke="#f9a825"/>`;
+const MTN=(x,y)=>`<path d="M${x-22} ${y+12} l14 -24 l8 12 l6 -8 l16 20Z" fill="#a5d6a7" stroke="#388e3c"/>`;
+const RAIN=(x,y)=>`<ellipse cx="${x}" cy="${y-4}" rx="16" ry="8" fill="#b0bec5"/>`+[-8,0,8].map(d=>`<line x1="${x+d}" y1="${y+6}" x2="${x+d-3}" y2="${y+14}" stroke="#42a5f5" stroke-width="2"/>`).join("");
+const NEWS=(x,y)=>`<rect x="${x-12}" y="${y-12}" width="24" height="24" rx="3" fill="#fff" stroke="#90a4ae" stroke-width="2"/><path d="M${x-7} ${y-5} h14 M${x-7} ${y} h14 M${x-7} ${y+5} h10" stroke="#90a4ae"/>`;
+const HOUSE=(x,y)=>`<path d="M${x-16} ${y+12} v-14 l16 -12 l16 12 v14Z" fill="#ffe082" stroke="#8d6e63" stroke-width="2"/>`;
+const WAVES2=(x,y)=>[0,1].map(k=>`<path d="M${x-20} ${y+k*7} q5 -5 10 0 q5 5 10 0 q5 -5 10 0 q5 5 10 0" stroke="#29b6f6" stroke-width="2.5" fill="none"/>`).join("");
+// 9:1
+function nesSVG(li){let h=TTL(R("Seeing a place of miracles","הרואה מקום שנעשו בו נסים","זעען אן ארט וואו ס׳זענען געשען ניסים"),li);
+ const rows=[[R("a place where miracles were done for Yisrael","מקום שנעשו בו נסים לישראל","אן ארט וואו ס׳זענען געשען ניסים פאר כלל ישראל"),R("“…she'asah nissim la'avoseinu bamakom hazeh”","ברוך שעשה נסים לאבותינו במקום הזה","״...שעשה נסים לאבותינו במקום הזה״"),G],[R("a place where avodah zarah was uprooted","מקום שנעקרה ממנו עבודה זרה","אן ארט וואו עבודה זרה איז אויסגעווארצלט געווארן"),R("“…she'akar avodah zarah me'artzeinu”","ברוך שעקר עבודה זרה מארצנו","״...שעקר עבודה זרה מארצנו״"),BL]];
+ rows.forEach((r,i)=>{const y=52+i*74;h+=BOX(18,y,484,66,r[2],.05,10)+`<path d="M${X(46,li)} ${y+50} v-26 m-10 10 l10 -10 l10 10" stroke="${r[2]}" stroke-width="3" fill="none"/>`+TXT(X(275,li),y+26,r[0],li,"#37474f",56,11)+TXT(X(275,li),y+48,r[1],li,r[2],56,11)});
+ return SV(h,210)}
+// 9:2
+function natSVG(li){let h=TTL(R("Brachos on sights and on news","על הזיקין ועל הזועות","ברכות אויף וואס מ׳זעט און הערט"),li);
+ const rows=[[BOLT,R("lightning, thunder, quakes, storms","זיקין, זועות, ברקים, רעמים, רוחות","בליץ, דונער, ערדציטערניש, שטורעמס"),R("shekocho ugevuraso…","שכחו וגבורתו מלא עולם","שכחו וגבורתו מלא עולם"),BL],[MTN,R("mountains, hills, seas, rivers, deserts","הרים, גבעות, ימים, נהרות, מדברות","בערג, בערגלעך, ימים, טייכן, מדבריות"),R("oseh ma'aseh bereishis","עושה מעשה בראשית","עושה מעשה בראשית"),G],[RAIN,R("rain, good news","גשמים, בשורות טובות","רעגן, גוטע בשורות"),R("hatov vehameitiv","הטוב והמטיב","הטוב והמטיב"),GD],[NEWS,R("bad news","שמועות רעות","שלעכטע ידיעות"),R("dayan ha'emes","דיין האמת","דיין האמת"),GR]];
+ rows.forEach((r,i)=>{const y=52+i*46;h+=BOX(18,y,484,40,r[3],.05,8)+r[0](X(46,li),y+20)+TXT(X(210,li),y+25,r[1],li,"#37474f",34,11)+TXT(X(410,li),y+25,r[2],li,r[3],24,11)});
+ h+=WAVES2(X(46,li),246)+TXT(X(285,li),252,R("Rabbi Yehuda: the great sea – “she'asah es hayam hagadol”","רבי יהודה: הים הגדול לפרקים – שעשה את הים הגדול","רבי יהודה: דער גרויסער ים, פון צייט צו צייט – ״שעשה את הים הגדול״"),li,"#607d8b",58,11);
+ return SV(h,264)}
+// 9:3
+function shehSVG(li){let h=TTL(R("Shehecheyanu – and praying for the past","בנה בית חדש","שהחיינו – און דאוונען אויף וואס איז שוין געווען"),li);
+ h+=BOX(18,52,484,56,G,.05,10)+HOUSE(X(50,li),80)+`<path d="M${X(84,li)-8} 78 h16 l-3 12 h-10Z" fill="#cfd8dc" stroke="#607d8b"/>`+TXT(X(300,li),76,R("built a new house, bought new vessels","בנה בית חדש וקנה כלים חדשים","געבויט א נייע הויז, געקויפט נייע כלים"),li,"#37474f",46,11)+TXT(X(300,li),96,R("→ shehecheyanu","שהחיינו","שהחיינו"),li,G,46);
+ h+=BOX(18,116,484,40,BL,.05,10)+TXT(260,141,R("Bless according to what is happening now – good or bad","מברך על הרעה מעין הטובה ועל הטובה מעין הרעה","מ׳מאכט די ברכה לויט וואס איז יעצט – גוט אדער שלעכט"),li,BL,66,11);
+ h+=BOX(18,164,484,56,RD,.05,10)+TXT(260,186,R("Crying out about something that already happened = a vain prayer","הצועק לשעבר – הרי זו תפלת שוא","שרייען אויף עפעס וואס איז שוין געשען = א תפילת שוא"),li,RD,66,11)+TXT(260,206,R("e.g. hearing a cry in town: “may it not be my family”","שמע קול צוחה בעיר: יהי רצון שלא יהיו אלו בני ביתי","למשל, הערט א געשריי: ״הלוואי ס׳זאל נישט זיין מיינע״"),li,"#607d8b",66,11);
+ return SV(h,230)}
+// 9:4
+function cityTSVG(li){let h=TTL(R("Entering a city – tefillos","הנכנס לכרך","אריינגיין אין א שטאט – תפילות"),li);
+ const cx=X(260,li);h+=`<rect x="${cx-50}" y="60" width="100" height="56" fill="#ffe082" stroke="#8d6e63"/><path d="M${cx-50} 60 l12 -10 l12 10 l12 -10 l12 10 l12 -10 l12 10 l12 -10 l14 10" fill="#ffe082" stroke="#8d6e63"/><rect x="${cx-12}" y="86" width="24" height="30" fill="#8d6e63"/>`;
+ h+=TXT(X(100,li),94,R("entering","בכניסתו","אריין"),li,BL,12)+TXT(X(420,li),94,R("leaving","ביציאתו","ארויס"),li,G,12);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,130,236,66,GR,.05,10)+TXT(a+118,152,R("Tanna Kamma","תנא קמא","תנא קמא"),li,GR,30)+TXT(a+118,176,R("two: one entering, one leaving","שתים – אחת בכניסתו ואחת ביציאתו","צוויי: איינע אריין, איינע ארויס"),li,"#37474f",32,11);
+ h+=BOX(b,130,236,66,GR,.05,10)+TXT(b+118,152,R("Ben Azzai","בן עזאי","בן עזאי"),li,GR,30)+TXT(b+118,172,R("four: thanks for the past,","ארבע – הודאה לשעבר","פיר: דאנקען פאר׳ן פארגאנגענעם,"),li,"#37474f",32,11)+TXT(b+118,188,R("a plea for the future","וצועק לעתיד לבוא","בעטן פאר׳ן קומענדיגן"),li,"#37474f",32,11);
+ return SV(h,206)}
+// 9:5
+function loveSVG(li){let h=TTL(R("Bless on the bad as on the good","חייב אדם לברך על הרעה","מ׳מוז מברך זיין אויף שלעכטס ווי אויף גוטס"),li);
+ const rows=[[R("“with all your heart”","בכל לבבך","״בכל לבבך״"),R("with both inclinations","בשני יצריך","מיט ביידע יצרים")],[R("“with all your soul”","בכל נפשך","״בכל נפשך״"),R("even if He takes your life","אפילו הוא נוטל את נפשך","אפילו ווען ער נעמט די נשמה")],[R("“with all your might”","בכל מאדך","״בכל מאדך״"),R("with all your money · thank Him for everything","בכל ממונך · בכל מדה שמודד לך","מיט אלע געלט · דאנקען פאר אלעס")]];
+ rows.forEach((r,i)=>{const y=52+i*40;h+=BOX(18,y,484,34,BL,.05,8)+TXT(X(120,li),y+22,r[0],li,BL,24,11)+TXT(X(340,li),y+22,r[1],li,"#37474f",40,11)});
+ h+=BOX(18,176,484,58,RD,.05,10)+TXT(260,196,R("Har HaBayis: not with a stick, shoes, money-belt or dusty feet","לא יכנס להר הבית במקלו, במנעלו, בפונדתו ובאבק שעל רגליו","הר הבית: נישט מיט א שטעקן, שיך, געלט-גארטל אדער שטויביגע פיס"),li,RD,66,11)+TXT(260,218,R("and not as a shortcut","ולא יעשנו קפנדריא","און נישט אלס א קיצור-וועג"),li,"#607d8b",66,11);
+ h+=TXT(260,256,R("“Min ha'olam ve'ad ha'olam” · they instituted greeting with Hashem's Name","מן העולם ועד העולם · שיהא אדם שואל בשלום חברו בשם","״מן העולם ועד העולם״ · גריסן מיט השם׳ס נאמען"),li,"#607d8b",66,11);
+ return SV(h,268)}
+REPL({"9-1":[R("A place of miracles","מקום נסים","אן ארט פון ניסים"),nesSVG],"9-2":[R("Sights and news","ראיות ושמועות","זעען און הערן"),natSVG],"9-3":[R("Shehecheyanu","שהחיינו","שהחיינו"),shehSVG],"9-4":[R("Entering a city","הנכנס לכרך","אריין אין א שטאט"),cityTSVG],"9-5":[R("With all your heart","בכל לבבך","בכל לבבך"),loveSVG]},"berachos");
+})();
