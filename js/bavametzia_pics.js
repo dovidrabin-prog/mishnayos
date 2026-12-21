@@ -238,3 +238,60 @@ function payTimeSVG(li){let h=TTL(R("Paying a worker – until when?","זמן ת
  return SV(h,352)}
 ADD({"9-11":[R("Until when to pay","עד מתי משלם","ביז ווען צו באצאלן"),payTimeSVG]},"bavametzia");
 })();
+
+// Dec 21 – new pictures 1:2 1:7 2:2 2:5
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const ADDB=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig))x[Lg].s.push({fig:{t:a[0],svg:a[1]}})})});
+const DONK=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="0" rx="46" ry="18" fill="#9e9e9e" stroke="#616161" stroke-width="2.5"/><path d="M40 -6 L62 -26 L74 -20 L56 4Z" fill="#9e9e9e" stroke="#616161" stroke-width="2.5"/><path d="M62 -26 L60 -40 L66 -27 M68 -24 L70 -38 L72 -23" stroke="#616161" stroke-width="2.5" fill="#bdbdbd"/>${[-32,-16,18,34].map(a=>`<line x1="${a}" y1="14" x2="${a}" y2="40" stroke="#616161" stroke-width="5" stroke-linecap="round"/>`).join("")}<path d="M-46 -4 Q-58 6 -54 20" stroke="#616161" stroke-width="3" fill="none"/></g>`;
+const MAN=(x,y,c,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><circle cx="0" cy="-22" r="8" fill="#ffe0b2" stroke="${c}" stroke-width="2.2"/><path d="M-11 -12 h22 v20 h-22Z" fill="${c}"/><line x1="-6" y1="8" x2="-7" y2="28" stroke="${c}" stroke-width="5" stroke-linecap="round"/><line x1="6" y1="8" x2="7" y2="28" stroke="${c}" stroke-width="5" stroke-linecap="round"/></g>`;
+// 1:2
+function rideSVG(li){let h=TTL(R("Two hold one animal – each says 'all mine'","שנים אוחזין בבהמה – כולה שלי","צוויי האלטן איין בהמה – יעדער זאגט: אלעס מיינס"),li);
+ const cards=[[18,R("both riding","שניהם רוכבים","ביידע רייטן")],[268,R("one rides, one leads","אחד רוכב ואחד מנהיג","איינער רייט, איינער פירט")]];
+ cards.forEach((c,i)=>{const x=X(c[0],li,234);h+=BOX(x,50,234,150,BL,.04,12)+T(x+117,74,L(c[1],li),{fs:14,c:BL,fw:900});
+  h+=DONK(x+110,150,.85);
+  if(i==0){h+=MAN(x+92,118,"#6d4c41",.8)+MAN(x+122,118,"#1565c0",.8)}
+  else{h+=MAN(x+112,118,"#6d4c41",.8)+`<line x1="${x+190}" y1="126" x2="${x+170}" y2="128" stroke="#5d4037" stroke-width="2"/>`+MAN(x+206,150,"#1565c0",.8)}});
+ h+=BOX(18,212,484,46,G,.07,10)+T(260,241,L(R("Each swears: 'I have no less than half' – and they divide","כל אחד נשבע: אין לי בה פחות מחציה – ויחלקו","יעדער שווערט: מיר געהערט נישט ווייניגער ווי האלב – און מ׳טיילט"),li),{fs:14,c:G,fw:800});
+ h+=BOX(18,266,484,40,GR,.05,10)+T(260,291,L(R("They admit to each other or have witnesses → divide with no oath","מודים זה לזה או יש עדים – חולקים בלא שבועה","זיי מודה זיך צווישן זיך אדער ס׳זענען דא עדים – טיילן אן א שבועה"),li),{fs:13,c:GR,fw:800});
+ return SV(h,316)}
+// 1:7
+function docsSVG(li){let h=TTL(R("Found documents – not returned","מצא שטרות – לא יחזיר","געפונען שטרות – מ׳גיט נישט צוריק"),li);
+ const ds=[R("a get","גט אשה","א גט"),R("slave's release","שחרור עבד","שחרור פון א קנעכט"),R("a will","דייתיקי","א צוואה"),R("gift deed","שטר מתנה","א שטר מתנה"),R("a receipt","שובר","א קבלה")];
+ ds.forEach((d,i)=>{const x=X(18+i*98,li,90);h+=BOX(x,52,90,110,GD,.05,10)+DOC(x+45,82,1.0)+T(x+45,122,L(d,li),{fs:fs(L(d,li),13,12),c:"#37474f",fw:800})+NO(x+45,152)});
+ h+=BOX(18,174,484,70,RD,.05,12)+T(260,200,L(R("Why? Maybe it was written,","למה? שאני אומר: כתובים היו,","פארוואס? אפשר איז עס געשריבן געווארן,"),li),{fs:15,c:RD,fw:800})+T(260,226,L(R("and then he changed his mind not to give it","ונמלך עליהם שלא לתנם","און דערנאך האט ער זיך איבערגעטראכט עס נישט צו געבן"),li),{fs:14,c:RD,fw:800});
+ return SV(h,256)}
+// 2:2
+function annSVG(li){let h=TTL(R("These must be announced","ואלו חייב להכריז","די דארף מען מכריז זיין"),li);
+ const it=[R("fruit in a vessel","פירות בכלי","פירות אין א כלי"),R("coins in a purse","מעות בכיס","געלט אין א בייטל"),R("piles of fruit or coins","צבורי פירות, צבורי מעות","הויפנס פירות אדער געלט"),R("three coins one on another","שלשה מטבעות זה על גב זה","דריי מטבעות איינס אויפן אנדערן"),R("sheaves in a private place","כריכות ברשות היחיד","געבונדענע תבואה אין א רשות היחיד"),R("a householder's loaves","ככרות של בעל הבית","א בעל הבית׳ס ברויטן"),R("wool from the craftsman","גיזי צמר מבית האומן","וואל פון בײַם בעל מלאכה"),R("jugs of wine or oil","כדי יין וכדי שמן","קריגן וויין אדער בוימל")];
+ it.forEach((t,i)=>{const c=i%2,r=Math.floor(i/2),x=X(18+c*246,li,238),y=50+r*50;h+=BOX(x,y,238,42,BL,.04,10)+T(x+119,y+26,L(t,li),{fs:fs(L(t,li),13,30),c:"#263238",fw:800})});
+ h+=BOX(18,256,484,42,G,.07,10)+T(260,283,L(R("Each has a siman (the vessel, the number, the place) → announce","יש בהם סימן – הכלי, המנין, המקום – חייב להכריז","ס׳איז דא א סימן (די כלי, די צאל, דער ארט) – מ׳דארף מכריז זיין"),li),{fs:13,c:G,fw:800});
+ return SV(h,308)}
+// 2:5
+function simlaSVG(li){let h=TTL(R("Learn from the garment","מה שמלה מיוחדת","לערנען פון דעם בגד"),li);
+ h+=`<g transform="translate(${X(80,li)},120)"><path d="M-34 -40 L-12 -48 Q0 -38 12 -48 L34 -40 L46 -10 L30 -4 L28 44 L-28 44 L-30 -4 L-46 -10Z" fill="#90caf9" stroke="${BL}" stroke-width="2.5"/></g>`;
+ const rows=[R("it has simanim","יש בה סימנים","ס׳איז דא סימנים"),R("it has owners who claim it","יש לה תובעים","ס׳איז דא בעלים וואס מאנען עס")];
+ rows.forEach((r,i)=>{const x=X(150,li,350),y=64+i*58;h+=BOX(x,y,350,46,BL,.05,10)+T(X(176,li),y+29,"✓",{fs:22,c:G,fw:900})+T(X(200,li),y+29,L(r,li),{fs:15,c:"#263238",fw:800,a:li?"end":"start"})});
+ h+=BOX(18,190,484,50,G,.08,10)+T(260,221,L(R("Anything like it – must be announced","אף כל דבר שיש בו סימנים ויש לו תובעים – חייב להכריז","יעדע זאך אזוי ווי עס – דארף מען מכריז זיין"),li),{fs:15,c:G,fw:800});
+ return SV(h,252)}
+ADDB({"1-2":[R("Two hold one animal","שנים אוחזין בבהמה","צוויי האלטן א בהמה"),rideSVG],"1-7":[R("Found documents","מצא שטרות","געפונען שטרות"),docsSVG],"2-2":[R("Must be announced","חייב להכריז","מ׳דארף מכריז זיין"),annSVG],"2-5":[R("Like the garment","מה שמלה","אזוי ווי דער בגד"),simlaSVG]},"bavametzia");
+})();
