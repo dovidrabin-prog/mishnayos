@@ -327,3 +327,67 @@ const map={
 (window.PX.sotah||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach((Lg,li)=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig))x[Lg].s.push({fig:{t:a[0],svg:a[1]}})})});
 window.SOTPIC=map;
 })();
+
+// added Dec 21 – more pictures
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const ADD=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach((Lg,li)=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig))x[Lg].s.push({fig:{t:a[0],svg:a[1]}})})});
+const ANIM=(x,y,s=1,c=BR)=>`<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="0" rx="34" ry="16" fill="${c}" fill-opacity=".25" stroke="${c}" stroke-width="2.5"/><line x1="-22" y1="12" x2="-24" y2="38" stroke="${c}" stroke-width="4"/><line x1="-10" y1="14" x2="-10" y2="38" stroke="${c}" stroke-width="4"/><line x1="12" y1="14" x2="12" y2="38" stroke="${c}" stroke-width="4"/><line x1="24" y1="12" x2="26" y2="38" stroke="${c}" stroke-width="4"/><path d="M30 -6 L44 -26 L56 -20 L42 -2Z" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width="2.5"/><line x1="46" y1="-26" x2="44" y2="-38" stroke="${c}" stroke-width="3"/></g>`;
+const HOUSE=(x,y,c=BL,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-26 -4 L0 -26 L26 -4Z" fill="#bcaaa4" stroke="#5d4037" stroke-width="2"/><rect x="-22" y="-4" width="44" height="34" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2"/><rect x="-6" y="12" width="12" height="18" fill="#8d6e63"/></g>`;
+const TREE=(x,y,fruit=1)=>`<g transform="translate(${x},${y})"><rect x="-3" y="2" width="6" height="18" fill="#6d4c41"/><circle cx="0" cy="-8" r="13" fill="#66bb6a" stroke="${G}" stroke-width="1.5"/>${fruit?`<circle cx="-5" cy="-10" r="3" fill="#e53935"/><circle cx="5" cy="-4" r="3" fill="#e53935"/>`:""}</g>`;
+// 8:3 – who does not go back
+function noBackSVG(li){let h=TTL(R("Going back from the war – who goes, who stays?","החוזרים מעורכי המלחמה","צוריקגיין פון דער מלחמה – ווער גייט, ווער בלייבט?"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,54,236,40,G,.1,10)+T(a+118,80,L(R("goes back ✓","חוזר ✓","גייט צוריק ✓"),li),{fs:15,c:G,fw:900})+BOX(b,54,236,40,RD,.08,10)+T(b+118,80,L(R("does not go back ✗","אינו חוזר ✗","גייט נישט צוריק ✗"),li),{fs:15,c:RD,fw:900});
+ const rows=[[x=>HOUSE(x,0),R("built a new house","בנה בית","געבויט א הויז"),x=>`<g transform="translate(${x},0)"><path d="M-24 -6 L24 -6 L24 -2 L-24 -2Z" fill="#bcaaa4" stroke="#5d4037" stroke-width="2"/><rect x="-22" y="-2" width="6" height="32" fill="#8d6e63"/><rect x="16" y="-2" width="6" height="32" fill="#8d6e63"/></g>`,R("a gatehouse, a porch","בית שער, אכסדרה","א טויער-שטוב, א גאניק")],
+            [x=>[0,1,2,3,4].map(k=>TREE(x-44+k*22,4,1)).join(""),R("5 fruit trees – a vineyard","חמשה אילני מאכל","5 פרוכט-ביימער – א כרם"),x=>[0,1,2,3].map(k=>TREE(x-33+k*22,4,1)).join(""),R("only 4 fruit trees","ארבעה אילני מאכל","נאר 4 פרוכט-ביימער")],
+            [x=>`<g transform="translate(${x},0)">${DOC(0,6,1.1,G)}</g>`,R("betrothed a woman","ארס אשה","א שידוך – ארוסין"),x=>`<g transform="translate(${x},0)">${DOC(0,6,1.1,RD)}</g>`,R("took back his divorced wife","המחזיר גרושתו","צוריקגענומען זיין גרושה")]];
+ rows.forEach((r,i)=>{const y=150+i*96;h+=BOX(a,y-46,236,88,G,.04,10)+BOX(b,y-46,236,88,RD,.04,10);
+  h+=`<g transform="translate(0,${y-8})">${r[0](a+118)}${r[2](b+118)}</g>`;
+  h+=T(a+118,y+34,L(r[1],li),{fs:13,c:G,fw:800})+T(b+118,y+34,L(r[3],li),{fs:13,c:RD,fw:800});});
+ return SV(h,394)}
+// 8:7 – kinds of war
+function warSVG(li){let h=TTL(R("Which war – who goes out?","איזו מלחמה – מי יוצא?","וועלכע מלחמה – ווער גייט ארויס?"),li);
+ const rows=[[R("A mitzvah war: conquering Eretz Yisroel, against Amalek","מלחמת מצוה: כיבוש הארץ, עמלק","א מלחמת מצוה: כובש זיין ארץ ישראל, קעגן עמלק"),R("everyone goes out – even a chassan","הכל יוצאין – אפילו חתן","אלע גייען ארויס – אפילו א חתן"),RD],
+             [R("A reshus war: Beis Dovid widening the borders","מלחמת רשות: להרחיב גבול","א מלחמת רשות: בית דוד ברייטערן די גרעניצן"),R("those listed go back","החוזרים חוזרים","די אויסגערעכנטע גייען צוריק"),G]];
+ rows.forEach((r,i)=>{const y=58+i*92;h+=BOX(18,y,484,80,r[2],.05,12)+T(X(32,li),y+32,L(r[0],li),{fs:fs(L(r[0],li),14,50),c:BL,fw:900,a:li?"end":"start"})+T(X(32,li),y+60,L(r[1],li),{fs:14,c:r[2],fw:800,a:li?"end":"start"})});
+ h+=BOX(18,246,484,98,GD,.06,12)+T(260,270,L(R("Against enemies, so they won't grow strong and attack?","להתיש כח האויבים שלא יבואו עליהם?","קעגן שונאים, אז זיי זאלן נישט ווערן שטארק און אטאקירן?"),li),{fs:14,c:"#5d4300",fw:900});
+ h+=T(260,298,L(R("Tanna Kamma: reshus – the listed ones go back ✓","תנא קמא: רשות ✓","תנא קמא: רשות – די אויסגערעכנטע גייען צוריק ✓"),li),{fs:13,c:G,fw:800})+T(260,324,L(R("Rabbi Yehuda: a mitzvah – they are free, busy with a mitzvah","רבי יהודה: מצוה – העוסק במצוה פטור","רבי יהודה: א מצוה – ווער עס איז עוסק אין א מצוה איז פטור"),li),{fs:13,c:GR,fw:700});
+ return SV(h,358)}
+// 9:1 – measuring to the nearest town
+function measureSVG(li){let h=TTL(R("Eglah arufah – which town is closest?","עגלה ערופה – איזו עיר קרובה?","עגלה ערופה – וועלכע שטאט איז די נאנטסטע?"),li);
+ const c={x:X(250,li),y:200};
+ h+=`<rect x="20" y="52" width="480" height="300" rx="14" fill="#f1f8e9" stroke="#c5e1a5" stroke-width="2"/>`;
+ h+=T(c.x,c.y+6,"✕",{fs:26,c:RD,fw:900})+T(c.x+(li?-48:48),c.y+26,L(R("found here","מקום המציאה","דא געפונען"),li),{fs:12,c:RD,fw:800});
+ const towns=[[X(90,li),110,R("town A","עיר א","שטאט א"),0],[X(420,li),120,R("town B","עיר ב","שטאט ב"),0],[X(150,li),300,R("town C – closest","עיר ג – הקרובה","שטאט ג – די נאנטסטע"),1]];
+ towns.forEach(t=>{h+=LN(c.x,c.y,t[0],t[1],t[3]?G:"#90a4ae",t[3]?3.5:2,"7 5")+HOUSE(t[0],t[1]-6,t[3]?G:BL,.8)+T(t[0],t[1]+34,L(t[2],li),{fs:13,c:t[3]?G:BL,fw:900})});
+ h+=BOX(18,362,484,66,BL,.06,10)+T(260,386,L(R("Judges of the Great Beis Din go out and measure","זקני בית דין הגדול יוצאין ומודדין","ריכטער פון בית דין הגדול גייען ארויס און מעסטן"),li),{fs:13,c:BL,fw:800})+T(260,412,L(R("how many? Tanna Kamma: three · Rabbi Yehuda: five","כמה? תנא קמא: שלשה · רבי יהודה: חמשה","וויפיל? תנא קמא: דריי · רבי יהודה: פינף"),li),{fs:13,c:GR,fw:700});
+ return SV(h,442)}
+// 9:7 – the killer is found
+function foundSVG(li){let h=TTL(R("The killer was found – what about the calf?","נמצא ההורג – מה דין העגלה?","מ׳האט געפונען דעם רוצח – וואס מיטן קאלב?"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,56,236,240,G,.06)+T(a+118,84,L(R("before the neck was broken","קודם שתיערף","פאר מ׳האט אפגעהאקט"),li),{fs:14,c:G,fw:900})+ANIM(a+108,160,.9,BR)+T(a+118,236,L(R("the calf goes back","תצא","דער קאלב גייט צוריק"),li),{fs:14,c:G,fw:800})+T(a+118,260,L(R("to the herd","ותרעה בעדר","צו דער סטאדע"),li),{fs:14,c:G,fw:800});
+ h+=BOX(b,56,236,240,GD,.06)+T(b+118,84,L(R("after the neck was broken","משנערפה","נאכדעם"),li),{fs:14,c:"#5d4300",fw:900})+`<path d="M${b+70} 190 Q${b+118} 150 ${b+166} 190Z" fill="#a1887f" stroke="#5d4037" stroke-width="2"/>`+T(b+118,236,L(R("buried in its place","תקבר במקומה","באגראבן אויף איר ארט"),li),{fs:14,c:"#5d4300",fw:800})+T(b+118,260,L(R("it atoned for the doubt","על ספק באה","עס האט מכפר געווען אויפן ספק"),li),{fs:13,c:GR,fw:700});
+ h+=BOX(18,308,484,44,RD,.06,10)+T(260,335,L(R("Either way the killer is judged – 'remove the innocent blood'","וההורג – ״ואתה תבער הדם הנקי״","סיי ווי ווערט דער רוצח גע׳משפט – ׳ואתה תבער הדם הנקי׳"),li),{fs:13,c:RD,fw:800});
+ return SV(h,366)}
+ADD({"8-3":[R("Who does not go back","אלו שאינן חוזרין","ווער גייט נישט צוריק"),noBackSVG],"8-7":[R("Kinds of war","מלחמת מצוה ורשות","סארטן מלחמות"),warSVG],"9-1":[R("The closest town","העיר הקרובה","די נאנטסטע שטאט"),measureSVG],"9-7":[R("The killer is found","נמצא ההורג","דער רוצח איז געפונען"),foundSVG]},"sotah");
+})();
