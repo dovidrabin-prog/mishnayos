@@ -195,3 +195,68 @@ const map={
 (window.PX.nedarim||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach((Lg,li)=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig))x[Lg].s.push({fig:{t:a[0],svg:a[1]}})})});
 window.NEDPIC=map;
 })();
+
+// added Dec 21 – more pictures
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const ADD=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach((Lg,li)=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig))x[Lg].s.push({fig:{t:a[0],svg:a[1]}})})});
+// 5:4 – "I am cherem to you"
+function cheremSVG(li){let h=TTL(R("“Cherem” – who becomes forbidden?","חרם – מי נאסר?","חרם – ווער ווערט אסור?"),li);
+ const rows=[[R("“I am cherem to you”","״הריני עליך חרם״","׳איך בין חרם אויף דיר׳"),[0,1]],[R("“You are cherem to me”","״הרי את עלי חרם״","׳דו ביסט חרם אויף מיר׳"),[1,0]],[R("both said it","שניהם אמרו","ביידע האבן געזאגט"),[1,1]]];
+ h+=T(X(130,li),70,L(R("the one who vowed","הנודר","דער נודר"),li),{fs:13,c:BL,fw:800})+T(X(390,li),70,L(R("the other","חבירו","דער אנדערער"),li),{fs:13,c:GD,fw:800});
+ rows.forEach((r,i)=>{const y=86+i*92;h+=BOX(18,y,484,80,GR,.04,12)+T(260,y+22,L(r[0],li),{fs:14,c:"#37474f",fw:800});
+  const a=X(130,li),b=X(390,li);h+=P(a,y+50,BL,null,li)+P(b,y+50,GD,null,li);
+  h+=(r[1][0]?T(a+(li?-62:62),y+58,L(R("forbidden","אסור","אסור"),li),{fs:14,c:RD,fw:900}):T(a+(li?-62:62),y+58,L(R("permitted","מותר","מותר"),li),{fs:14,c:G,fw:900}));
+  h+=(r[1][1]?T(b+(li?62:-62),y+58,L(R("forbidden","אסור","אסור"),li),{fs:14,c:RD,fw:900}):T(b+(li?62:-62),y+58,L(R("permitted","מותר","מותר"),li),{fs:14,c:G,fw:900}));});
+ h+=T(260,374,L(R("The one made 'cherem' is forbidden to benefit from the other","מי שנעשה ״חרם״ – אסור ליהנות מחבירו","דער וואס איז געמאכט ׳חרם׳ – טאר נישט הנאה האבן פון יענעם"),li),{fs:13,c:BL,fw:800});
+ return SV(h,388)}
+// 7:4 – house and upper floor
+function upperSVG(li){let h=TTL(R("Vowed from “the house” – what about the upper floor?","נדר מן הבית – מה בעלייה?","א נדר פון ׳דאס הויז׳ – וואס מיט דעם אויבערשטן שטאק?"),li);
+ const x=X(30,li,200);
+ h+=`<path d="M${x-10} 104 L${x+100} 62 L${x+210} 104Z" fill="#bcaaa4" stroke="#5d4037" stroke-width="2.5"/><rect x="${x}" y="104" width="200" height="80" fill="${GD}" fill-opacity=".18" stroke="${GD}" stroke-width="2.5"/><rect x="${x}" y="184" width="200" height="90" fill="${BL}" fill-opacity=".14" stroke="${BL}" stroke-width="2.5"/>`;
+ h+=T(x+100,150,L(R("upper floor","עלייה","אויבערשטער שטאק"),li),{fs:15,c:"#5d4300",fw:800})+T(x+100,236,L(R("house","בית","הויז"),li),{fs:15,c:BL,fw:800});
+ const bx=X(260,li,240);
+ h+=BOX(bx,70,240,120,BL,.06,12)+T(bx+120,96,L(R("Vowed from the house:","נדר מן הבית:","א נדר פון הויז:"),li),{fs:14,c:BL,fw:900})+T(bx+120,128,L(R("Chachamim: the upper floor too ✓","חכמים: אף העלייה ✓","חכמים: אויך דער אויבערשטער שטאק ✓"),li),{fs:13,c:G,fw:800})+T(bx+120,156,L(R("Rabbi Meir: upper floor permitted","רבי מאיר: העלייה מותרת","רבי מאיר: אויבן איז מותר"),li),{fs:13,c:GR,fw:700});
+ h+=BOX(bx,206,240,68,GD,.07,12)+T(bx+120,232,L(R("Vowed from the upper floor:","נדר מן העלייה:","א נדר פון אויבערשטן שטאק:"),li),{fs:14,c:"#5d4300",fw:900})+T(bx+120,258,L(R("the house is permitted","הבית מותר","דאס הויז איז מותר"),li),{fs:13,c:G,fw:800});
+ return SV(h,290)}
+// 8:2 – until Pesach
+function pesachUntilSVG(li){let h=TTL(R("“Until Pesach” – until when?","״עד הפסח״ – עד מתי?","׳ביז פסח׳ – ביז ווען?"),li);
+ const x0=X(60,li),x1=X(300,li),x2=X(440,li),w=Math.abs(x2-x1);
+ h+=`<rect x="${Math.min(x1,x2)}" y="70" width="${w}" height="34" rx="6" fill="${GD}" fill-opacity=".25" stroke="${GD}" stroke-width="2"/>`+T((x1+x2)/2,93,L(R("Pesach","פסח","פסח"),li),{fs:15,c:"#5d4300",fw:900});
+ h+=LN(X(30,li),116,X(490,li),116,"#90a4ae",2);
+ const bar=(y,end,c,lab)=>{h+=`<rect x="${Math.min(x0,end)}" y="${y}" width="${Math.abs(end-x0)}" height="20" rx="5" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width="1.8"/>`+T(X(36,li),y-6,L(lab,li),{fs:13,c,fw:800,a:li?"end":"start"})};
+ bar(150,x1,RD,R("“until Pesach” – forbidden until it arrives","״עד הפסח״ – עד שיגיע","׳ביז פסח׳ – אסור ביז עס קומט"));
+ bar(208,x2,RD,R("“until it will be Pesach” – until it ends","״עד שיהא הפסח״ – עד שיצא","׳ביז עס וועט זיין פסח׳ – ביז עס גייט אוועק"));
+ h+=BOX(18,246,484,64,BL,.06,10)+T(260,268,L(R("“Until before Pesach”:","״עד לפני הפסח״:","׳ביז פאר פסח׳:"),li),{fs:14,c:BL,fw:900})+T(260,294,L(R("Rabbi Yose: until it ends ✓ · Rabbi Meir: until it arrives","רבי יוסי: עד שיצא ✓ · רבי מאיר: עד שיגיע","רבי יוסי: ביז עס גייט אוועק ✓ · רבי מאיר: ביז עס קומט"),li),{fs:13,c:BL,fw:700});
+ return SV(h,324)}
+// 10:1 – father and husband
+function bothSVG(li){let h=TTL(R("An engaged naarah – father and husband annul together","נערה המאורסה – אביה ובעלה מפירין","א פארקנסטע נערה – דער טאטע און דער חתן מבטל זיין צוזאמען"),li);
+ h+=T(X(150,li),74,L(R("father","אב","טאטע"),li),{fs:15,c:BL,fw:900})+T(X(270,li),74,L(R("husband (arus)","בעל (ארוס)","חתן (ארוס)"),li),{fs:15,c:GD,fw:900})+T(X(420,li),74,L(R("her vow","הנדר","דער נדר"),li),{fs:15,c:GR,fw:900});
+ const rows=[[1,1,1],[1,0,0],[0,1,0]];
+ rows.forEach((r,i)=>{const y=86+i*72;h+=BOX(18,y,484,60,r[2]?G:RD,.05,10);
+  h+=(r[0]?T(X(150,li),y+38,L(R("annulled","הפר","מבטל"),li),{fs:14,c:G,fw:800}):T(X(150,li),y+38,L(R("didn't","לא הפר","נישט"),li),{fs:14,c:GR,fw:800}));
+  h+=(r[1]?T(X(270,li),y+38,L(R("annulled","הפר","מבטל"),li),{fs:14,c:G,fw:800}):T(X(270,li),y+38,L(R("didn't","לא הפר","נישט"),li),{fs:14,c:GR,fw:800}));
+  h+=DOC(X(392,li),y+30,.8,r[2]?G:RD)+T(X(450,li),y+38,L(r[2]?R("annulled","מופר","בטל"):R("stands","קיים","בלייבט"),li),{fs:15,c:r[2]?G:RD,fw:900});});
+ h+=T(260,326,L(R("Only when both annul is the vow annulled","רק כשהפירו שניהם – מופר","נאר ווען ביידע זענען מבטל – איז עס בטל"),li),{fs:14,c:BL,fw:800});
+ return SV(h,342)}
+ADD({"5-4":[R("Who is cherem?","הריני עליך חרם","ווער איז חרם?"),cheremSVG],"7-4":[R("House and upper floor","בית ועלייה","הויז און אויבערשטער שטאק"),upperSVG],"8-2":[R("Until Pesach","עד הפסח","ביז פסח"),pesachUntilSVG],"10-1":[R("Both annul","שניהם מפירין","ביידע זענען מבטל"),bothSVG]},"nedarim");
+})();
