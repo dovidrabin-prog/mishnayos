@@ -226,3 +226,53 @@ function spiceSVG(li){let h=TTL(R("Crushing spices and salt on Yom Tov","שחי�
  return SV(h,340)}
 REPL({"1-7":[R("Spices and salt","תבלין ומלח","געווירץ און זאלץ"),spiceSVG]},"beitzah");
 })();
+
+// Dec 21 (3) – drawn replacements
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const DAYC=(x,y,w,lab,c,sub)=>`<rect x="${x}" y="${y}" width="${w}" height="54" rx="8" fill="${c}" fill-opacity=".18" stroke="${c}" stroke-width="2"/>`+T(x+w/2,y+24,lab,{fs:14,c,fw:900})+(sub?T(x+w/2,y+44,sub,{fs:11,c:GR,fw:700}):"");
+// 2:1 – eruv tavshilin
+function eruvTSVG(li){let h=TTL(R("Yom Tov on Friday – eruv tavshilin","יום טוב שחל להיות ערב שבת – עירוב תבשילין","יום טוב פרייטאג – עירוב תבשילין"),li);
+ const w=148;[[R("Thursday","יום חמישי","דאנערשטאג"),R("Erev Yom Tov","ערב יום טוב","ערב יום טוב"),GD],[R("Friday","יום ששי","פרייטאג"),R("Yom Tov","יום טוב","יום טוב"),BL],[R("Shabbos","שבת","שבת"),"",G]].forEach((d,i)=>h+=DAYC(X(24+i*(w+10),li,w),58,w,L(d[0],li),d[2],d[1]?L(d[1],li):""));
+ const x0=X(24,li,w),x1=X(24+w+10,li,w),x2=X(24+2*(w+10),li,w);
+ const POT=(x,y)=>`<path d="M${x-22} ${y-8} L${x+22} ${y-8} L${x+18} ${y+14} L${x-18} ${y+14}Z" fill="#8d6e63" stroke="#4e342e" stroke-width="2"/><rect x="${x-26}" y="${y-12}" width="52" height="6" rx="2" fill="#6d4c41"/><path d="M${x-8} ${y-18} q4 -6 0 -10 M${x+6} ${y-18} q4 -6 0 -10" stroke="#90a4ae" stroke-width="2" fill="none"/>`;
+ h+=POT(x0+w/2,146)+T(x0+w/2,184,L(R("one dish set aside ✓","תבשיל אחד ✓","איין געקאכטס ✓"),li),{fs:12,c:G,fw:800})+T(x0+w/2,202,L(R("(Beis Shammai: two)","(בית שמאי: שנים)","(בית שמאי: צוויי)"),li),{fs:11,c:GR});
+ h+=AR(x0+w/2+(li?-34:34),146,x1+w/2+(li?44:-44),146,GD)+AR(x1+w/2+(li?-44:44),146,x2+w/2+(li?44:-44),146,BL)+T(x1+w/2,184,L(R("cooks for Shabbos","מבשל לשבת","קאכט אויף שבת"),li),{fs:12,c:BL,fw:800})+T(x1+w/2,202,L(R("(relying on the dish)","(סומך על העירוב)","(פארלאזט זיך אויפן עירוב)"),li),{fs:11,c:GR});
+ h+=BOX(18,214,484,72,RD,.05,10)+T(260,238,L(R("The dish was eaten or lost? – may not cook relying on it","נאכל או אבד – לא יבשל עליו","דאס געקאכטס איז אויפגעגעסן אדער פארלוירן – טאר נישט קאכן"),li),{fs:fs(L(R("The dish was eaten or lost? – may not cook relying on it","נאכל או אבד – לא יבשל עליו","דאס געקאכטס איז אויפגעגעסן אדער פארלוירן – טאר נישט קאכן"),li),13,58),c:RD,fw:800})+T(260,264,L(R("Any amount left – he relies on it","שייר ממנו כל שהוא – סומך עליו","עפעס געבליבן – מעג מען זיך פארלאזן"),li),{fs:13,c:G,fw:800});
+ return SV(h,300)}
+// 2:2 – immersing before Yom Tov on Sunday
+function tevilahSVG(li){let h=TTL(R("Shabbos, then Yom Tov on Sunday – when to immerse?","יום טוב שחל להיות אחר השבת – מתי מטבילין?","שבת, דערנאך יום טוב זונטאג – ווען טובל׳ן?"),li);
+ const w=148;[[R("Friday","ערב שבת","פרייטאג"),GD],[R("Shabbos","שבת","שבת"),"#7e57c2"],[R("Sunday – Yom Tov","יום טוב","זונטאג – יום טוב"),BL]].forEach((d,i)=>h+=DAYC(X(24+i*(w+10),li,w),58,w,L(d[0],li),d[1],""));
+ const x0=X(24,li,w),x1=X(24+w+10,li,w);
+ h+=BOX(18,128,484,70,GR,.04,10)+T(X(32,li),152,L(R("Beis Shammai:","בית שמאי:","בית שמאי:"),li),{fs:13,c:GR,fw:900,a:li?"end":"start"})+T(x0+w/2,180,L(R("vessels + person","כלים ואדם","כלים און מענטש"),li),{fs:13,c:GR,fw:800});
+ h+=BOX(18,208,484,82,G,.06,10)+T(X(32,li),232,L(R("Beis Hillel ✓:","בית הלל ✓:","בית הלל ✓:"),li),{fs:13,c:G,fw:900,a:li?"end":"start"})+T(x0+w/2,266,L(R("vessels","כלים","כלים"),li),{fs:13,c:G,fw:800})+T(x1+w/2,266,L(R("the person","אדם","דער מענטש"),li),{fs:13,c:G,fw:800});
+ return SV(h,304)}
+// 2:9 – the pepper mill
+function millSVG(li){let h=TTL(R("The pepper mill – three vessels in one","רחיים של פלפלין – שלשה כלים","די פעפער-מיל – דריי כלים אין איינעם"),li);
+ const x=X(150,li);
+ h+=`<path d="M${x-40} 70 L${x+40} 70 L${x+30} 130 L${x-30} 130Z" fill="#b0bec5" stroke="#455a64" stroke-width="2.5"/>`+`<rect x="${x-34}" y="132" width="68" height="40" fill="#ffe0b2" stroke="#8d6e63" stroke-width="2.5"/>`+[...Array(6)].map((_,i)=>`<line x1="${x-28+i*11}" y1="136" x2="${x-28+i*11}" y2="168" stroke="#8d6e63" stroke-width="1"/>`).join("")+`<path d="M${x-44} 174 L${x+44} 174 L${x+38} 226 L${x-38} 226Z" fill="#d7ccc8" stroke="#5d4037" stroke-width="2.5"/>`;
+ const lab=[[100,R("top – metal (grinds): tamei as a metal vessel","עליון – של מתכת: טמא משום כלי מתכות","אויבן – מעטאל (מאלט): טמא ווי א מעטאל-כלי"),"#455a64"],[152,R("middle – sieve: tamei as a sieve","אמצעי – כברה: טמא משום כברה","מיטן – זיפ: טמא ווי א זיפ"),"#8d6e63"],[200,R("bottom – receptacle: tamei as a vessel","תחתון – בית קיבול: טמא משום כלי","אונטן – א בית קיבול: טמא ווי א כלי"),"#5d4037"]];
+ lab.forEach(([y,t,c])=>h+=LN(X(196,li),y,X(232,li),y,c,1.5,"4 3")+T(X(238,li),y+5,L(t,li),{fs:fs(L(t,li),12,40),c,fw:800,a:li?"end":"start"}));
+ return SV(h,244)}
+REPL({"2-1":[R("Eruv tavshilin","עירוב תבשילין","עירוב תבשילין"),eruvTSVG],"2-2":[R("Immersing before Yom Tov","טבילה לפני יום טוב","טובל׳ן פאר יום טוב"),tevilahSVG],"2-9":[R("The pepper mill","רחיים של פלפלין","די פעפער-מיל"),millSVG]},"beitzah");
+})();
