@@ -839,3 +839,72 @@ function e67(li){let h=TTL(R("Brothers at their father's table","האחין שה
  return SV(h,230)}
 REPL({"6-3":[R("One forgot","שכח אחד","איינער פארגעסן"),e63],"6-4":[R("Giving up rights","ביטול רשות","אוועקגעבן רשות"),e64],"6-5":[R("Wine and oil","יין ושמן","וויין און בוימל"),e65],"6-6":[R("Five groups","חמש חבורות","פינף חבורות"),e66],"6-7":[R("Brothers","האחין","ברידער"),e67]},"eruvin");
 })();
+
+// Dec 21 (j) – drawn replacements for emoji panels
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800});
+const ROW=(y,txt,li,c)=>BOX(18,y,484,30,c,.05,8)+TXT(260,y+20,txt,li,c,66,11);
+const PAIR=(y,t1,s1,c1,t2,s2,c2,li)=>{const a=X(18,li,236),b=X(266,li,236);return BOX(a,y,236,50,c1,.05,8)+TXT(a+118,y+20,t1,li,c1,30,11)+TXT(a+118,y+38,s1,li,"#37474f",32,11)+BOX(b,y,236,50,c2,.05,8)+TXT(b+118,y+20,t2,li,c2,30,11)+TXT(b+118,y+38,s2,li,"#37474f",32,11)};
+const YD=(x,w,lab,li)=>`<rect x="${x}" y="58" width="${w}" height="74" fill="#f5f5f5" stroke="#8d6e63" stroke-width="3"/>`+TXT(x+w/2,100,lab,li,"#607d8b",w/9,11);
+const GROUND=(y)=>`<rect x="30" y="${y}" width="460" height="12" fill="#a1887f"/>`;
+const WALL=(x,y,hh)=>`<rect x="${x-7}" y="${y}" width="14" height="${hh}" fill="#90a4ae" stroke="#546e7a"/>`;
+const SIDE=(li)=>TXT(X(140,li),72,R("courtyard 1","חצר א","חצר 1"),li,"#607d8b",14,11)+TXT(X(380,li),72,R("courtyard 2","חצר ב","חצר 2"),li,"#607d8b",14,11);
+// 6:10
+function e610(li){let h=TTL(R("An inner courtyard that goes out through an outer one","פנימית וחיצונה","אן אינערלעכער חצר וואס גייט ארויס דורך אן אויסערלעכן"),li);
+ const o=X(40,li,300),i=X(350,li,130);
+ h+=YD(o,300,R("outer","חיצונה","אויסערלעכער"),li)+YD(i,130,R("inner","פנימית","אינערלעכער"),li);
+ const dx=li?520-345:345;h+=`<rect x="${dx-6}" y="84" width="12" height="26" fill="#fff" stroke="#8d6e63"/>`;
+ h+=PAIR(146,R("One from the outer forgot","שכח אחד מן החיצונה","איינער פונעם אויסערלעכן"),R("inner ✓, outer ✗","הפנימית מותרת, החיצונה אסורה","אינערלעכער ✓, אויסערלעכער ✗"),GD,R("One from the inner forgot","שכח אחד מן הפנימית","איינער פונעם אינערלעכן"),R("both ✗ – he walks through the outer","שתיהן אסורות","ביידע ✗ – ער גייט דורכן אויסערלעכן"),RD,li);
+ h+=ROW(206,R("One joint eruv for both, and anyone forgot → both ✗","נתנו ערובן במקום אחד ושכח אחד – שתיהן אסורות","איין עירוב פאר ביידע, און איינער פארגעסן → ביידע ✗"),li,RD);
+ h+=ROW(240,R("Each courtyard has only one resident → no eruv needed ✓","היו של יחידים – אינן צריכין לערב","יעדער חצר האט נאר איין איינוואוינער → נישט נויטיג ✓"),li,G);
+ return SV(h,282)}
+// 7:1
+function e71(li){let h=TTL(R("A window between two courtyards","חלון שבין שתי חצרות","א פענצטער צווישן צוויי חצרות"),li);
+ h+=SIDE(li)+GROUND(150)+WALL(260,60,90);
+ h+=`<rect x="248" y="108" width="24" height="24" fill="#e3f2fd" stroke="${BL}" stroke-width="2"/>`;
+ h+=`<line x1="${X(300,li)}" y1="132" x2="${X(300,li)}" y2="150" stroke="${GD}" stroke-width="2"/>`+TXT(X(345,li),146,R("within 10","בתוך עשרה","אונטער 10"),li,GD,10,11)+TXT(X(330,li),114,R("4×4","4×4","4×4"),li,BL,6,11);
+ h+=PAIR(176,R("4×4 tefachim, within 10 of the ground","ארבעה על ארבעה, בתוך עשרה","4×4 טפחים, אונטער 10"),R("one eruv or two – their choice ✓","מערבין שנים, ואם רצו – אחד","איין אדער צוויי – ווי זיי ווילן ✓"),G,R("Smaller, or higher than 10","פחות מארבעה או למעלה מעשרה","קלענער, אדער העכער פון 10"),R("only two eruvin","מערבין שנים ואין מערבין אחד","נאר צוויי עירובין"),RD,li);
+ return SV(h,240)}
+// 7:3
+function e73(li){let h=TTL(R("A ditch between two courtyards","חריץ שבין שתי חצרות","א גראבן צווישן צוויי חצרות"),li);
+ h+=SIDE(li)+`<rect x="30" y="100" width="200" height="12" fill="#a1887f"/><rect x="290" y="100" width="200" height="12" fill="#a1887f"/><path d="M230 100 v70 h60 v-70" fill="#efebe9" stroke="#5d4037" stroke-width="2"/>`;
+ h+=TXT(260,190,R("10 deep, 4 wide","עמוק עשרה, רחב ארבעה","10 טיף, 4 ברייט"),li,"#5d4037",30,11);
+ h+=PAIR(200,R("Full of straw or hay","מלא קש או תבן","פול מיט שטרוי אדער היי"),R("still divides → two eruvin","מערבין שנים ואין מערבין אחד","טיילט נאך אלץ → צוויי עירובין"),GD,R("Full of earth or pebbles","מלא עפר או צרורות","פול מיט ערד אדער שטיינדלעך"),R("filled in → one eruv","מערבין אחד ואין מערבין שנים","אנגעפילט → איין עירוב"),G,li);
+ return SV(h,264)}
+// 7:4
+function e74(li){let h=TTL(R("A plank over the ditch","נסר על החריץ","א ברעט איבערן גראבן"),li);
+ h+=SIDE(li)+`<rect x="30" y="100" width="200" height="12" fill="#a1887f"/><rect x="290" y="100" width="200" height="12" fill="#a1887f"/><path d="M230 112 v58 h60 v-58" fill="#efebe9" stroke="#5d4037" stroke-width="2"/><rect x="214" y="92" width="92" height="8" fill="#d7a86e" stroke="#8d6e63"/>`;
+ h+=TXT(260,86,R("plank","נסר","ברעט"),li,"#8d6e63",10,11);
+ h+=TXT(260,190,R("Same for two balconies facing each other","וכן שתי גזזטראות זו כנגד זו","דאס זעלבע מיט צוויי באלקאנען אנטקעגן"),li,"#607d8b",60,11);
+ h+=PAIR(200,R("Plank 4 tefachim wide","נסר רחב ארבעה טפחים","ברעט 4 טפחים ברייט"),R("like a doorway: one or two ✓","מערבין שנים, ואם רצו – אחד","ווי א טיר: איין אדער צוויי ✓"),G,R("Narrower","פחות מכאן","שמעלער"),R("only two eruvin","מערבין שנים ואין מערבין אחד","נאר צוויי עירובין"),RD,li);
+ return SV(h,264)}
+// 7:5
+function e75(li){let h=TTL(R("A haystack between two courtyards","מתבן שבין שתי חצרות","א היי־הויפן צווישן צוויי חצרות"),li);
+ h+=SIDE(li)+GROUND(150)+`<path d="M200 150 Q205 62 260 62 Q315 62 320 150Z" fill="#fff176" stroke="#c0a000" stroke-width="2"/>`;
+ h+=`<line x1="${X(340,li)}" y1="62" x2="${X(340,li)}" y2="150" stroke="${BL}" stroke-width="2"/>`+TXT(X(376,li),110,R("10 tefachim","עשרה טפחים","10 טפחים"),li,BL,12,11);
+ h+=ROW(170,R("10 tefachim high → a divider: two eruvin; each side may feed animals from it","גבוה עשרה – מערבין שנים; אלו מאכילין מכאן ואלו מכאן","10 טפחים הויך → א מחיצה: צוויי עירובין; יעדער זייט מעג פיטערן"),li,GD);
+ h+=ROW(204,R("The hay went down below 10 → no divider: one eruv","נתמעט התבן מעשרה – מערבין אחד ואין מערבין שנים","דאס היי איז אראפ אונטער 10 – שוין נישט קיין מחיצה: איין עירוב"),li,G);
+ return SV(h,246)}
+REPL({"6-10":[R("Inner and outer","פנימית וחיצונה","אינערלעכער און אויסערלעכער"),e610],"7-1":[R("A window","חלון","א פענצטער"),e71],"7-3":[R("A ditch","חריץ","א גראבן"),e73],"7-4":[R("A plank","נסר","א ברעט"),e74],"7-5":[R("A haystack","מתבן","א היי־הויפן"),e75]},"eruvin");
+})();
