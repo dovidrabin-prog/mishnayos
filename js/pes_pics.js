@@ -374,3 +374,67 @@ function terChSVG(li){let h=TTL(R("A non-kohen ate terumah-chametz on Pesach","�
  return SV(h,212)}
 REPL({"1-7":[R("Burning terumah on Erev Pesach","שריפת תרומה","פארברענען תרומה"),terSVG],"2-1":[R("Benefit from chametz","הנאה מחמץ","הנאה פון חמץ"),benSVG],"2-2":[R("Chametz after Pesach","חמץ שעבר עליו הפסח","חמץ נאך פסח"),afterSVG],"2-3":[R("Chametz as security","חמץ במשכון","חמץ אלס משכון"),secSVG],"2-4":[R("Eating terumah-chametz","תרומת חמץ","תרומה-חמץ"),terChSVG]},"pesachim");
 })();
+
+// Dec 21 (c) – drawn replacements
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const POT=(x,y,steam)=>`<path d="M${x-20} ${y-8} L${x+20} ${y-8} L${x+16} ${y+14} L${x-16} ${y+14}Z" fill="#90a4ae" stroke="#455a64" stroke-width="2"/>`+(steam?[-8,0,8].map(d=>`<path d="M${x+d} ${y-12} q4 -6 0 -12" stroke="#b0bec5" stroke-width="2" fill="none"/>`).join(""):"");
+const DOUGH=(x,y,c="#ffe0b2")=>`<ellipse cx="${x}" cy="${y}" rx="22" ry="12" fill="${c}" stroke="#bf8f5f" stroke-width="2"/>`;
+// 2:7 – what makes chametz
+function makeSVG(li){let h=TTL(R("What makes chametz?","אין שורין את המורסן","וואס מאכט חמץ?"),li);
+ const it=[[POT(0,6,0)+`<circle cx="-6" cy="2" r="3" fill="#d7a86e"/><circle cx="4" cy="4" r="3" fill="#d7a86e"/>`,R("soaking bran for chickens","שורין מורסן לתרנגולים","איינווייקן קלייען פאר הינער"),0],[POT(0,6,1),R("scalding in boiling water","חולטין","אין זידנדיג וואסער"),1],[`<rect x="-20" y="-6" width="40" height="20" rx="4" fill="#e0f7fa" stroke="#00838f"/>`,R("bran in the bathhouse – dry only","בבית המרחץ – יבש","קלייען אין באד – נאר טרוקן"),2],[`<circle cx="0" cy="0" r="14" fill="#ffccbc" stroke="#bf360c"/><circle cx="6" cy="-2" r="3" fill="#d7a86e"/>`,R("chewing wheat for a wound","לא יכוס חטין ויניח על מכתו","קייען ווייץ פאר א וואונד"),0]];
+ it.forEach((c,i)=>{const x=X(18+i*123,li,115),ok=c[2];h+=BOX(x,56,115,140,ok===1?G:ok===2?GD:RD,.05,12)+`<g transform="translate(${x+57},94)">${c[0]}</g>`;const w=L(c[1],li).split(" "),m=Math.ceil(w.length/2);[w.slice(0,m).join(" "),w.slice(m).join(" ")].forEach((q,k)=>h+=T(x+57,134+k*16,q,{fs:11,c:"#37474f",fw:800}));h+=ok===1?OK(x+57,186):ok===2?T(x+57,184,"~",{fs:18,c:GD,fw:900}):NO(x+57,186)});
+ h+=T(260,220,L(R("Grain + water, left alone → it ferments","מפני שהן מחמיצות","תבואה + וואסער, אליין געלאזט → ווערט חמץ"),li),{fs:12,c:"#455a64",fw:700});
+ return SV(h,234)}
+// 2:8 – flour in charoses / mustard
+function mustSVG(li){let h=TTL(R("Flour in charoses or mustard","אין נותנין קמח לתוך החרוסת","מעל אין חרוסת אדער זענעפט"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,56,236,110,RD,.05,12)+`<path d="M${a+80} 96 Q${a+118} 126 ${a+156} 96Z" fill="#8d6e63" stroke="#4e342e"/>`+T(a+118,140,L(R("in charoses – all forbid","בחרוסת – לדברי הכל אסור","אין חרוסת – אלע אסור"),li),{fs:12,c:RD,fw:900});
+ h+=BOX(b,56,236,110,GD,.05,12)+`<path d="M${b+80} 96 Q${b+118} 126 ${b+156} 96Z" fill="#fdd835" stroke="#f9a825"/>`+T(b+118,140,L(R("in mustard – may it be eaten?","ואם נתן לתוך החרדל","אין זענעפט – מעג מען עסן?"),li),{fs:12,c:GD,fw:900});
+ h+=BOX(18,176,236,30,G,.07,8).replace('x="18"',`x="${b}"`)+T(b+118,196,L(R("Tanna Kamma ✓: eat it right away","תנא קמא ✓: יאכל מיד","תנא קמא ✓: תיכף עסן"),li),{fs:12,c:G,fw:800});
+ h+=BOX(b,210,236,30,GR,.05,8)+T(b+118,230,L(R("Rabbi Meir: forbidden","רבי מאיר אוסר","רבי מאיר: אסור"),li),{fs:12,c:GR,fw:800});
+ h+=T(X(136,li),196,L(R("Korban Pesach: roast only","אין מבשלין את הפסח","קרבן פסח: נאר געבראטן"),li),{fs:12,c:"#37474f",fw:800})+T(X(136,li),216,L(R("baker's water – pour it out","מי תשמיש של נחתום ישפכו","בעקער׳ס וואסער – אויסגיסן"),li),{fs:12,c:"#37474f",fw:800});
+ return SV(h,252)}
+// 3:1 – mixtures with grain
+function mixSVG(li){let h=TTL(R("Mixtures with grain – forbidden, but no kares","ואלו עוברין בפסח","געמישן מיט תבואה – אסור, אבער נישט קיין כרת"),li);
+ const it=[R("Babylonian kutach","כותח הבבלי","כותח"),R("Median beer","שכר המדי","ביר"),R("Edomite vinegar","חומץ האדומי","עסיג"),R("Egyptian zeisom","זיתום המצרי","זיתום"),R("dyers' paste","זומן של צבעים","זומן"),R("cooks' dough","עמילן של טבחים","עמילן"),R("scribes' paste","קולן של סופרים","קולן")];
+ it.forEach((t,i)=>{const col=i%4,row=Math.floor(i/4),x=X(18+col*123,li,115),y=58+row*54;h+=`<rect x="${x}" y="${y}" width="115" height="46" rx="8" fill="${GD}" fill-opacity=".07" stroke="${GD}"/>`+T(x+57,y+28,L(t,li),{fs:fs(L(t,li),12,13),c:"#37474f",fw:800})});
+ h+=BOX(18,174,484,40,BL,.06,10)+T(260,199,L(R("Rule: anything made from the five grains","זה הכלל: כל שהוא ממין דגן","דער כלל: אלעס וואס איז פון די פינף מיני דגן"),li),{fs:12,c:BL,fw:900});
+ h+=T(260,236,L(R("Forbidden on Pesach – but not punished with kares","הרי זה עובר בפסח – באזהרה ואין בהן כרת","אסור אויף פסח – אבער נישט קיין כרת"),li),{fs:12,c:RD,fw:800});
+ return SV(h,250)}
+// 3:2 – dough in the cracks
+function crackSVG(li){let h=TTL(R("Dough in the cracks of the kneading trough","בצק שבסדקי עריבה","טייג אין די שפאלטן פון דער מולטער"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ const TROUGH=(x)=>`<path d="M${x+40} 96 L${x+196} 96 L${x+180} 136 L${x+56} 136Z" fill="#bcaaa4" stroke="#5d4037" stroke-width="2"/><path d="M${x+110} 98 l6 18 l-4 14" stroke="#4e342e" stroke-width="2" fill="none"/>`;
+ h+=BOX(a,56,236,124,RD,.05,12)+TROUGH(a)+DOUGH(a+118,110,"#ffcc80")+T(a+118,160,L(R("a kezayis in one place → must remove","אם יש כזית במקום אחד – חייב לבער","א כזית אויף איין ארט → אוועקנעמען"),li),{fs:fs(L(R("a kezayis in one place → must remove","אם יש כזית במקום אחד – חייב לבער","א כזית אויף איין ארט → אוועקנעמען"),li),12,32),c:RD,fw:800});
+ h+=BOX(b,56,236,124,G,.05,12)+TROUGH(b)+`<circle cx="${b+112}" cy="108" r="4" fill="#ffcc80"/>`+T(b+118,160,L(R("less – nullified","פחות מכזית – בטל","ווייניגער – בטל"),li),{fs:12,c:G,fw:800});
+ h+=BOX(18,192,484,44,GD,.07,10)+T(260,219,L(R("“Deaf” dough: if a similar dough soured → it is chametz","בצק החרש: אם יש כיוצא בו שהחמיץ – הרי זה אסור","״טויבער״ טייג: אויב א גלייכער איז חמץ געווארן → אסור"),li),{fs:fs(L(R("“Deaf” dough: if a similar dough soured → it is chametz","בצק החרש: אם יש כיוצא בו שהחמיץ – הרי זה אסור","״טויבער״ טייג: אויב א גלייכער איז חמץ געווארן → אסור"),li),12,70),c:GD,fw:800});
+ return SV(h,248)}
+// 3:3 – tamei challah on Yom Tov
+function challahSVG(li){let h=TTL(R("Challah that became tamei – on Yom Tov","כיצד מפרישין חלה בטומאה ביום טוב","טמא׳נע חלה – אויף יום טוב"),li);
+ h+=DOUGH(X(80,li),100)+`<path d="M${X(110,li)} 100 L${X(150,li)} 100" stroke="#90a4ae" stroke-width="2"/>`+DOUGH(X(176,li),100,"#e0e0e0")+T(X(176,li),130,L(R("tamei challah","חלה טמאה","טמא׳נע חלה"),li),{fs:12,c:RD,fw:800})+T(X(320,li),96,L(R("It can't be eaten or burned on Yom Tov –","אינה נאכלת ואין שורפין ביום טוב","מ׳קען נישט עסן אדער פארברענען יום טוב –"),li),{fs:11,c:"#455a64",fw:700})+T(X(320,li),114,L(R("but if baked it becomes chametz","ואם אפאה – הרי היא חמץ","און ווען געבאקן ווערט עס חמץ"),li),{fs:11,c:"#455a64",fw:700});
+ const rows=[[R("Rabbi Eliezer ✓: don't call it challah until it is baked","רבי אליעזר ✓: לא תקרא לה שם עד שתאפה","רבי אליעזר ✓: נישט רופן חלה ביז געבאקן"),G],[R("Rabbi Yehuda ben Beseira: put it in cold water","רבי יהודה בן בתירא: תטיל בצונן","רבי יהודה בן בתירא: אין קאלט וואסער"),GR],[R("Rabbi Yehoshua: leave it – it is not his chametz","רבי יהושע: לא זה הוא חמץ שמוזהרין עליו – מפרישה ומניחה","רבי יהושע: לאזן – ס׳איז נישט זיין חמץ"),GR]];
+ rows.forEach((r,i)=>{const y=146+i*36;h+=BOX(18,y,484,30,r[1],.05,8)+T(260,y+20,L(r[0],li),{fs:fs(L(r[0],li),12,64),c:r[1],fw:800})});
+ return SV(h,260)}
+REPL({"2-7":[R("What makes chametz","מה מחמיץ","וואס מאכט חמץ"),makeSVG],"2-8":[R("Charoses and the Pesach","חרוסת","חרוסת"),mustSVG],"3-1":[R("Mixtures with grain","תערובות","געמישן"),mixSVG],"3-2":[R("Dough in the cracks","בצק בסדקים","טייג אין שפאלטן"),crackSVG],"3-3":[R("Tamei challah on Yom Tov","חלה טמאה ביום טוב","טמא׳נע חלה"),challahSVG]},"pesachim");
+})();
