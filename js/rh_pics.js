@@ -174,3 +174,62 @@ function blastsSVG(li){let h=TTL(R("The order of the blasts","סדר התקיע�
  return SV(h,276)}
 REPL({"3-6":[R("A damaged shofar","שופר פגום","א צעבראכענער שופר"),damagedSVG],"4-9":[R("The order of the blasts","סדר התקיעות","דער סדר פון די תקיעות"),blastsSVG]},"roshhashana");
 })();
+
+// Dec 21 (b) – drawn replacements
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const MT=(x,y,w,hh,c="#8d9b7a")=>`<path d="M${x-w/2} ${y} L${x} ${y-hh} L${x+w/2} ${y}Z" fill="${c}" stroke="#5d6b4a" stroke-width="1.5"/>`;
+const TORCH=(x,y)=>`<line x1="${x}" y1="${y}" x2="${x}" y2="${y-22}" stroke="#6d4c41" stroke-width="3"/><path d="M${x} ${y-40} Q${x+9} ${y-28} ${x+4} ${y-22} L${x-4} ${y-22} Q${x-9} ${y-28} ${x} ${y-40}Z" fill="#ff8f00" stroke="#e65100"/>`;
+const HORN=(x,y,kind,s=1)=>{let p;if(kind==="ram")p=`<path d="M-40 6 Q-28 -26 8 -24 Q34 -22 44 -8 L40 4 Q28 -8 8 -8 Q-20 -8 -30 14Z" fill="#d7b88a" stroke="#8d6e63" stroke-width="2"/>`;else if(kind==="ibex")p=`<path d="M-44 -4 L44 -10 L44 -5 L-44 14Z" fill="#cfa86a" stroke="#8d6e63" stroke-width="2"/><path d="M-50 -5 L-42 -4 L-42 14 L-50 16Z" fill="#ffca28" stroke="#ff8f00"/>`;else p=`<path d="M-30 10 Q-10 -20 30 -22 L32 -12 Q0 -8 -20 14Z" fill="#9e9e9e" stroke="#616161" stroke-width="2"/>`;return `<g transform="translate(${x},${y}) scale(${s})">${p}</g>`};
+const TRUMP=(x,y,flip)=>`<g transform="translate(${x},${y}) scale(${flip?-1:1},1)"><rect x="-26" y="-4" width="44" height="8" fill="#b0bec5" stroke="#607d8b"/><path d="M18 -4 L30 -12 L30 12 L18 4Z" fill="#cfd8dc" stroke="#607d8b"/></g>`;
+// 2:4 – torches mountain to mountain
+function torchSVG(li){let h=TTL(R("Torches from mountain to mountain","משואות מהר להר","פאקלען פון בארג צו בארג"),li);
+ const nm=[R("Mount of Olives","הר המשחה","הר הזיתים"),R("Sartava","סרטבא","סרטבא"),R("Grofina","גרופינא","גרופינא"),R("Chavran","חוורן","חוורן"),R("Beis Baltin","בית בלתין","בית בלתין")];
+ nm.forEach((n,i)=>{const x=X(60+i*100,li),y=200;h+=MT(x,y,90,70+((i%2)?10:0))+TORCH(x,y-70-((i%2)?10:0)+2)+T(x,y+20,L(n,li),{fs:12,c:"#37474f",fw:800});if(i<4){const x2=X(160+i*100,li);h+=`<path d="M${x+(li?-22:22)} ${y-115} Q${(x+x2)/2} ${y-140} ${x2+(li?22:-22)} ${y-115}" fill="none" stroke="#ff8f00" stroke-width="2" stroke-dasharray="5 4"/>`}});
+ h+=`<g opacity=".9">${[0,1,2,3,4,5].map(k=>TORCH(X(400+(k%3)*30,li),268+Math.floor(k/3)*0)).join("")}</g>`;
+ h+=T(X(170,li),262,L(R("Beis Baltin → all of Bavel lights up like a bonfire","מבית בלתין – כל הגולה כמדורת האש","בית בלתין → גאנץ בבל ווי א פייער"),li),{fs:12,c:"#e65100",fw:800});
+ return SV(h,282)}
+// 3:2 – which shofar
+function hornSVG(li){let h=TTL(R("Which horn can be a shofar?","איזה שופר כשר","וועלכער הארן קען זיין א שופר?"),li);
+ [[HORN(0,0,"ram"),R("ram","איל","א װידער"),1],[HORN(0,0,"ibex"),R("ibex","יעל","א יעל"),1],[HORN(0,0,"cow"),R("cow","פרה","א קו"),0]].forEach((it,i)=>{const x=X(18+i*164,li,154);h+=BOX(x,56,154,116,it[2]?G:RD,.05,12)+`<g transform="translate(${x+77},90)">${it[0]}</g>`+T(x+77,128,L(it[1],li),{fs:14,c:"#37474f",fw:800})+(it[2]?OK(x+77,162):NO(x+77,162))});
+ h+=BOX(18,186,484,46,G,.07,10)+T(260,214,L(R("Tanna Kamma ✓: all kosher except a cow's – it is called “keren”, not shofar","תנא קמא ✓: כולן כשרין חוץ משל פרה – שהוא קרן","תנא קמא ✓: אלע כשר חוץ פון א קו – ״קרן״, נישט שופר"),li),{fs:12,c:G,fw:800});
+ h+=BOX(18,240,484,40,GR,.05,10)+T(260,265,L(R("Rabbi Yose: all shofars are called “keren” – a cow's too","רבי יוסי: והלא כל השופרות נקראו קרן","רבי יוסי: אלע שופרות הייסן ״קרן״ – אויך א קו"),li),{fs:12,c:GR,fw:800});
+ return SV(h,292)}
+// 3:3 – shofar in the Mikdash
+function mikSVG(li){let h=TTL(R("Rosh Hashana in the Mikdash","שופר במקדש בראש השנה","ראש השנה אין בית המקדש"),li);
+ h+=HORN(260,110,"ibex",1.3)+TRUMP(96,110,0)+TRUMP(424,110,1);
+ h+=T(260,72,L(R("an ibex horn · straight · mouth covered with gold","של יעל · פשוט · פיו מצופה זהב","א יעל׳ס הארן · גלייך · מויל באדעקט מיט גאלד"),li),{fs:12,c:"#8d6e63",fw:800});
+ h+=T(96,146,L(R("trumpet","חצוצרה","טרומייט"),li),{fs:12,c:"#607d8b",fw:800})+T(424,146,L(R("trumpet","חצוצרה","טרומייט"),li),{fs:12,c:"#607d8b",fw:800});
+ h+=`<rect x="140" y="168" width="240" height="14" rx="7" fill="#ff8f00"/><rect x="60" y="196" width="80" height="12" rx="6" fill="#90a4ae"/><rect x="380" y="196" width="80" height="12" rx="6" fill="#90a4ae"/>`;
+ h+=T(260,226,L(R("the shofar blows long – the trumpets short","שופר מאריך – חצוצרות מקצרות","דער שופר בלאזט לאנג – די טרומייטן קורץ"),li),{fs:13,c:"#37474f",fw:800});
+ h+=T(260,252,L(R("because the mitzvah of the day is the shofar","שמצות היום בשופר","ווייל די מצוה פון דעם טאג איז דער שופר"),li),{fs:12,c:G,fw:800});
+ return SV(h,266)}
+// 2:2 – torches, then messengers
+function kusimSVG(li){let h=TTL(R("How they let people know: before and after","משואות ושלוחין","ווי מ׳האט געלאזט וויסן: פריער און שפעטער"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,56,236,170,GD,.05,12)+T(a+118,82,L(R("At first","בראשונה","אמאל"),li),{fs:15,c:GD,fw:900})+MT(a+70,190,90,70)+TORCH(a+70,122)+MT(a+170,190,80,60)+TORCH(a+170,132)+T(a+118,212,L(R("torches on the mountains","משיאין משואות","פאקלען אויף די בערג"),li),{fs:12,c:"#37474f",fw:800});
+ h+=BOX(b,56,236,170,BL,.05,12)+T(b+118,82,L(R("After the Kusim spoiled it","משקלקלו הכותים","נאך די כותים׳ קלקול"),li),{fs:fs(L(R("After the Kusim spoiled it","משקלקלו הכותים","נאך די כותים׳ קלקול"),li),13,30),c:BL,fw:900})+P(b+80,160,BL)+P(b+150,160,BL)+T(b+118,212,L(R("messengers go out","שלוחין יוצאין","שלוחים גייען ארויס"),li),{fs:12,c:"#37474f",fw:800});
+ h+=T(260,250,L(R("The Kusim lit false torches on the wrong night","הכותים היו משיאין משואות שלא בזמנן","די כותים האבן אנגעצונדן פאקלען אין דער אומרעכטער נאכט"),li),{fs:12,c:RD,fw:700});
+ return SV(h,264)}
+REPL({"2-4":[R("Torches from mountain to mountain","משואות מהר להר","פאקלען פון בארג צו בארג"),torchSVG],"3-2":[R("Which shofar is kosher?","איזה שופר כשר","וועלכער שופר איז כשר?"),hornSVG],"3-3":[R("The shofar in the Mikdash","שופר במקדש","שופר אין מקדש"),mikSVG],"2-2":[R("Torches → messengers","משואות ← שלוחין","פאקלען → שלוחים"),kusimSVG]},"roshhashana");
+})();
