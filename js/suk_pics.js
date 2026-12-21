@@ -109,3 +109,54 @@ ADDFIGM({"3-5":[[R("Which esrog is kosher?","אתרוג – כשר ופסול","
 "4-8":[[R("Hallel and simcha 8 days","הלל ושמחה שמונה","הלל און שמחה 8 טעג"),li=>shPanels(li,R("The last day too","גם יום טוב האחרון","אויך דער לעצטער טאג"),[["🎶",R("Hallel and simcha – all 8 days","הלל ושמחה – שמונה","הלל און שמחה – 8"),"ok"],["⛺",R("sukkah – 7 days","סוכה – שבעה","סוכה – 7"),null],["🍽️",R("don't take it down – take the dishes down","לא יתיר סוכתו – מוריד את הכלים","נישט צענעמען – נאר די כלים אראפ"),"ok"]],3),"pp4_8_0"]],
 "4-10":[[R("Water libation on Shabbos","ניסוך המים בשבת","ניסוך המים שבת"),li=>shPanels(li,R("Filled the day before","ממלא מערב שבת","געפילט פריער"),[["🏺",R("a gold barrel filled on Friday from the Shiloach","חבית של זהב מערב שבת","א גאלדענע פאס פרייטאג"),null],["🔒",R("kept in a chamber","מניחה בלשכה","אין א לשכה"),null],["⚠️",R("spilled or uncovered – from the kiyor","נשפכה או נתגלתה – מן הכיור","אויסגעגאסן – פונעם כיור"),null]],3),"pp4_10_0"]]},"sukkah");
 })();
+
+// Dec 21 – drawn replacements for emoji panels
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const DAYROW=(y,n,cells,li,w=56)=>{let h="";for(let d=1;d<=n;d++){const c=cells[d]||{},x=X(26+(d-1)*(w+4),li,w);h+=`<rect x="${x}" y="${y}" width="${w}" height="50" rx="8" fill="${c.bg||"#fff"}" stroke="${c.st||"#b0bec5"}" stroke-width="${c.st?2.2:1}"/>`+T(x+w/2,y+18,c.lab||String(d),{fs:12,c:c.lc||GR,fw:800})+(c.mark?T(x+w/2,y+42,c.mark,{fs:18,c:c.mc||G,fw:900}):"")}return h};
+const SHB={bg:"#ede7f6",st:"#7e57c2",lc:"#4527a0"};
+function lulav7SVG(li){let h=TTL(R("Lulav – 7 days or 6?","לולב – שבעה או ששה?","לולב – 7 טעג אדער 6?"),li);
+ const sh=L(R("Shabbos","שבת","שבת"),li);
+ h+=T(X(26,li),68,L(R("First day on Shabbos → lulav all 7 days","יום טוב ראשון בשבת – לולב שבעה","דער ערשטער טאג שבת → לולב אלע 7 טעג"),li),{fs:14,c:G,fw:900,a:li?"end":"start"});
+ const A={};for(let d=1;d<=7;d++)A[d]={mark:"✓"};A[1]=Object.assign({},SHB,{lab:sh,mark:"✓"});h+=DAYROW(78,7,A,li);
+ h+=T(X(26,li),166,L(R("Shabbos on another day → 6 days (not that Shabbos)","שבת בחול המועד – לולב ששה","שבת אין חול המועד → 6 טעג (נישט יענעם שבת)"),li),{fs:14,c:RD,fw:900,a:li?"end":"start"});
+ const B={};for(let d=1;d<=7;d++)B[d]={mark:"✓"};B[4]=Object.assign({},SHB,{lab:sh,mark:"✗",mc:RD});h+=DAYROW(176,7,B,li);
+ h+=BOX(18,244,484,48,GD,.08,10)+T(260,273,L(R("Why? The first day is a Torah mitzva everywhere – it overrides Shabbos","יום ראשון – מן התורה בכל מקום, ודוחה שבת","פארוואס? דער ערשטער טאג איז א מצוה פון דער תורה – עס איז דוחה שבת"),li),{fs:fs(L(R("Why? The first day is a Torah mitzva everywhere – it overrides Shabbos","יום ראשון – מן התורה בכל מקום, ודוחה שבת","פארוואס? דער ערשטער טאג איז א מצוה פון דער תורה – עס איז דוחה שבת"),li),13,62),c:"#5d4300",fw:800});
+ return SV(h,304)}
+function aravah7SVG(li){let h=TTL(R("The aravah in the Mikdash – 7 days or 6?","ערבה – שבעה או ששה?","ערבה אינעם מקדש – 7 טעג אדער 6?"),li);
+ const sh=L(R("Shabbos","שבת","שבת"),li);
+ h+=T(X(26,li),68,L(R("7th day (Hoshana Rabbah) on Shabbos → aravah all 7","יום שביעי בשבת – ערבה שבעה","דער 7טער טאג (הושענא רבה) שבת → ערבה אלע 7"),li),{fs:14,c:G,fw:900,a:li?"end":"start"});
+ const A={};for(let d=1;d<=7;d++)A[d]={mark:"✓"};A[7]=Object.assign({},SHB,{lab:sh,mark:"✓"});h+=DAYROW(78,7,A,li);
+ h+=T(X(26,li),166,L(R("Shabbos on another day → 6 days","שבת ביום אחר – ששה","שבת אויף אן אנדער טאג → 6 טעג"),li),{fs:14,c:RD,fw:900,a:li?"end":"start"});
+ const B={};for(let d=1;d<=7;d++)B[d]={mark:"✓"};B[3]=Object.assign({},SHB,{lab:sh,mark:"✗",mc:RD});h+=DAYROW(176,7,B,li);
+ h+=BOX(18,244,484,48,GD,.08,10)+T(260,273,L(R("So people would know the aravah of the Mikdash is from the Torah","להודיע שערבה דאורייתא","אז מ׳זאל וויסן אז די ערבה אין מקדש איז פון דער תורה"),li),{fs:13,c:"#5d4300",fw:800});
+ return SV(h,304)}
+function eightSVG(li){let h=TTL(R("Eight days or seven?","שמונה או שבעה?","אכט טעג אדער זיבן?"),li);
+ const w=40;for(let d=1;d<=8;d++){const x=X(150+(d-1)*(w+4),li,w);h+=`<rect x="${x}" y="58" width="${w}" height="30" rx="6" fill="${d==8?GD:"#eceff1"}" fill-opacity="${d==8?.3:1}" stroke="${d==8?GD:"#b0bec5"}"/>`+T(x+w/2,79,String(d),{fs:14,c:d==8?"#5d4300":GR,fw:900})}
+ h+=T(X(150+7*(w+4)+w/2,li),106,L(R("Shemini Atzeres","שמיני עצרת","שמיני עצרת"),li),{fs:11,c:"#5d4300",fw:800});
+ const rows=[[R("Hallel · simcha","הלל ושמחה","הלל · שמחה"),8,G],[R("Sukkah","סוכה","סוכה"),7,BL],[R("Water libation","ניסוך המים","ניסוך המים"),7,SEA],[R("Lulav · aravah","לולב · ערבה","לולב · ערבה"),7,"#7e57c2"]];
+ rows.forEach((r,i)=>{const y=122+i*46;h+=T(X(140,li),y+21,L(r[0],li),{fs:14,c:r[2],fw:900,a:li?"start":"end"});const x0=X(150,li),x1=X(150+r[1]*(w+4)-4,li);h+=`<rect x="${Math.min(x0,x1)}" y="${y+4}" width="${Math.abs(x1-x0)}" height="24" rx="6" fill="${r[2]}" fill-opacity=".3" stroke="${r[2]}" stroke-width="2"/>`+T((x0+x1)/2,y+21,r[1]+" "+L(R("days","ימים","טעג"),li)+(i==3?" (6–7)":""),{fs:13,c:r[2],fw:900})});
+ h+=BOX(18,312,484,44,BL,.06,10)+T(260,339,L(R("Last day of Sukkos: from mincha bring the dishes into the house","מן המנחה ולמעלה – מוריד את הכלים","דעם לעצטן טאג: פון מנחה – ברענגט מען די כלים אין שטוב"),li),{fs:13,c:BL,fw:800});
+ return SV(h,370)}
+REPL({"4-2":[R("Lulav – 7 or 6","לולב שבעה","לולב – 7 אדער 6"),lulav7SVG],"4-3":[R("Aravah – 7 or 6","ערבה שבעה","ערבה – 7 אדער 6"),aravah7SVG],"4-8":[R("Eight and seven","שמונה ושבעה","אכט און זיבן"),eightSVG]},"sukkah");
+})();
