@@ -836,3 +836,72 @@ function chatSVG(li){let h=TTL(R("One chatas or two?","אכל ושתה בהעל�
  return SV(h,240)}
 REPL({"7-4":[R("Home in peace","יוצא בשלום","אהיים בשלום"),homeSVG],"7-5":[R("The eight garments","שמונה בגדים","די אכט בגדים"),eightSVG],"8-1":[R("The five innuyim","חמשה עינויים","די פינף עינויים"),innSVG],"8-2":[R("How much makes one chayav?","השיעורין","וויפיל?"),shiurSVG],"8-3":[R("One chatas or two?","חטאת אחת או שתים","איין חטאת אדער צוויי?"),chatSVG]},"yoma");
 })();
+
+// Dec 21 (k) – drawn replacements
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const CLOCK=(x,y,r=16,fill=0)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#607d8b" stroke-width="2"/>`+(fill?`<path d="M${x} ${y} L${x} ${y-r} A${r} ${r} 0 0 1 ${x+r*Math.sin(fill*2*Math.PI)} ${y-r*Math.cos(fill*2*Math.PI)}Z" fill="${GD}" fill-opacity=".5"/>`:"")+`<path d="M${x} ${y} L${x} ${y-r*.7} M${x} ${y} L${x+r*.5} ${y+r*.2}" stroke="#37474f" stroke-width="2"/>`;
+// 8:4 – children
+function kidsSVG(li){let h=TTL(R("Children and Yom Kippur","התינוקות – אין מענין אותן","קינדער און יום כיפור"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,56,236,130,G,.05,12)+P(a+118,100,BL,null,li,10)+T(a+118,140,L(R("small children","התינוקות","קליינע קינדער"),li),{fs:13,c:BL,fw:900})+T(a+118,164,L(R("not made to fast","אין מענין אותן ביום הכפורים","מ׳לאזט זיי נישט פאסטן"),li),{fs:12,c:"#37474f",fw:800});
+ h+=BOX(b,56,236,130,GD,.05,12)+P(b+80,100,BL)+CLOCK(b+150,100,18,.25)+T(b+118,140,L(R("a year or two before","קודם לשנה וקודם לשנתים","א יאר אדער צוויי פריער"),li),{fs:13,c:GD,fw:900})+T(b+118,164,L(R("trained for some hours","מחנכין אותן","מ׳איז מחנך – עטליכע שעה"),li),{fs:12,c:"#37474f",fw:800});
+ h+=T(260,208,L(R("so they get used to mitzvos","בשביל שיהיו רגילין במצות","כדי זיי זאלן זיך צוגעוואוינען צו מצות"),li),{fs:12,c:G,fw:800});
+ return SV(h,220)}
+// 8:5 – pregnant woman · sick person
+function sickSVG(li){let h=TTL(R("When may one eat on Yom Kippur?","עוברה שהריחה · חולה","ווען מעג מען עסן יום כיפור?"),li);
+ const it=[[R("A pregnant woman who craves","עוברה שהריחה","א טראגעדיגע פרוי וואס גלוסט"),R("she is fed until she recovers","מאכילין אותה עד שתשיב נפשה","מ׳גיט איר עסן ביז זי קומט צו זיך"),GD],[R("A sick person","חולה","א קראנקער"),R("fed according to experts (doctors)","מאכילין אותו על פי בקיאין","לויט מומחים (דאקטוירים)"),BL],[R("No experts there","אם אין שם בקיאין","קיין מומחים נישטא"),R("according to himself – until he says “enough”","מאכילין אותו על פי עצמו עד שיאמר די","לויט זיך – ביז ער זאגט ״גענוג״"),G]];
+ it.forEach((r,i)=>{const y=56+i*58;h+=BOX(18,y,484,50,r[2],.05,10)+`<circle cx="${X(42,li)}" cy="${y+25}" r="12" fill="${r[2]}"/>`+T(X(42,li),y+30,String(i+1),{fs:12,c:"#fff",fw:900})+T(X(66,li),y+21,L(r[0],li),{fs:13,c:r[2],fw:900,a:li?"end":"start"})+T(X(66,li),y+40,L(r[1],li),{fs:fs(L(r[1],li),12,56),c:"#37474f",fw:800,a:li?"end":"start"})});
+ h+=T(260,240,L(R("Pikuach nefesh comes first","ספק נפשות","פיקוח נפש איז פריער"),li),{fs:12,c:RD,fw:900});
+ return SV(h,252)}
+// 8:6 – bulmus · mad dog · sore throat
+function bulSVG(li){let h=TTL(R("Danger to life pushes aside the rules","מי שאחזו בולמוס · ספק נפשות","סכנה דוחה אלעס"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,56,236,100,RD,.05,12)+T(a+118,80,L(R("Bulmus (faint from hunger)","מי שאחזו בולמוס","בולמוס (שוואך פון הונגער)"),li),{fs:fs(L(R("Bulmus (faint from hunger)","מי שאחזו בולמוס","בולמוס (שוואך פון הונגער)"),li),13,24),c:RD,fw:900})+T(a+118,106,L(R("fed even non-kosher","מאכילין אותו אפילו דברים טמאים","מ׳גיט אפילו טריפה"),li),{fs:12,c:"#37474f",fw:800})+T(a+118,128,L(R("until his eyes light up","עד שיאורו עיניו","ביז די אויגן ווערן ליכטיג"),li),{fs:12,c:"#37474f",fw:800});
+ h+=BOX(b,56,236,100,BL,.05,12)+T(b+118,80,L(R("Sore throat on Shabbos","החושש בגרונו","ווייטאג אין האלדז שבת"),li),{fs:13,c:BL,fw:900})+T(b+118,106,L(R("medicine is given","מטילין לו סם בתוך פיו בשבת","מ׳גיט רפואה"),li),{fs:12,c:"#37474f",fw:800})+T(b+118,126,L(R("any doubt of danger","שספק נפשות הוא","יעדער ספק נפשות"),li),{fs:12,c:"#37474f",fw:800})+T(b+118,144,L(R("pushes aside Shabbos","וכל ספק נפשות דוחה את השבת","איז דוחה שבת"),li),{fs:12,c:"#37474f",fw:800});
+ h+=T(260,178,L(R("Bitten by a mad dog – may he be fed its liver?","מי שנשכו כלב שוטה – מאכילין אותו מחצר כבד שלו?","געביסן פון א משוגענעם הונט – מעג מען געבן דעם לעבער?"),li),{fs:12,c:"#37474f",fw:900});
+ h+=BOX(18,188,484,30,G,.07,8)+T(260,208,L(R("Chachamim ✓: no – it is not a real cure","חכמים ✓: אין מאכילין אותו","חכמים ✓: ניין – ס׳איז נישט קיין רפואה"),li),{fs:12,c:G,fw:800});
+ h+=BOX(18,224,484,30,GR,.05,8)+T(260,244,L(R("Rabbi Masya ben Charash: permitted","רבי מתיא בן חרש מתיר","רבי מתיא בן חרש: מותר"),li),{fs:12,c:GR,fw:800});
+ return SV(h,266)}
+// 8:7 – collapse
+function colSVG(li){let h=TTL(R("A building collapsed on Shabbos","מי שנפלה עליו מפולת","א בנין איינגעפאלן שבת"),li);
+ const px=X(110,li);h+=`<path d="M${px-80} 170 L${px-50} 120 L${px-10} 100 L${px+40} 110 L${px+80} 170Z" fill="#bcaaa4" stroke="#5d4037" stroke-width="2"/>`+[[-40,140],[0,125],[30,145],[-15,155]].map(([dx,dy])=>`<rect x="${px+dx-10}" y="${dy-6}" width="20" height="12" fill="#a1887f" stroke="#5d4037"/>`).join("")+T(px,92,"?",{fs:28,c:RD,fw:900});
+ const tx=X(220,li,282);h+=BOX(tx,58,282,40,GR,.05,10)+T(tx+141,83,L(R("Is he there? alive? Jewish?","ספק הוא שם ספק אינו שם · ספק חי ספק מת","צי ער איז דארט? לעבעדיג? א איד?"),li),{fs:fs(L(R("Is he there? alive? Jewish?","ספק הוא שם ספק אינו שם · ספק חי ספק מת","צי ער איז דארט? לעבעדיג? א איד?"),li),12,40),c:"#37474f",fw:800});
+ h+=BOX(tx,104,282,40,RD,.07,10)+T(tx+141,129,L(R("any doubt → clear the pile","מפקחין עליו את הגל","יעדער ספק → אפגראבן"),li),{fs:13,c:RD,fw:900});
+ h+=BOX(18,190,236,44,G,.07,10).replace('x="18"',`x="${X(18,li,236)}"`)+T(X(136,li),217,L(R("found alive → keep clearing","מצאוהו חי – מפקחין","לעבעדיג → ווייטער גראבן"),li),{fs:12,c:G,fw:800});
+ h+=BOX(X(266,li,236),190,236,44,GR,.05,10)+T(X(384,li),217,L(R("not alive → leave him","מת – יניחוהו","נישט לעבעדיג → לאזט מען"),li),{fs:12,c:GR,fw:800});
+ return SV(h,246)}
+// 8:8 – what atones
+function atoneSVG(li){let h=TTL(R("What atones?","מה מכפר","וואס איז מכפר?"),li);
+ const it=[[R("Chatas · asham vaddai","חטאת ואשם ודאי","חטאת · אשם ודאי"),R("atone","מכפרין","מכפר"),GD],[R("Death · Yom Kippur","מיתה ויום הכפורים","מיתה · יום כיפור"),R("atone – with teshuvah","מכפרין עם התשובה","מכפר – מיט תשובה"),BL],[R("Teshuvah – light sins","תשובה – עבירות קלות","תשובה – גרינגע עבירות"),R("atones","מכפרת על עשה ולא תעשה","מכפר"),G],[R("Teshuvah – severe sins","ועל החמורות","תשובה – שווערע עבירות"),R("holds off until Yom Kippur","תולה עד שיבא יום הכפורים ויכפר","האלט אפ ביז יום כיפור"),RD]];
+ it.forEach((r,i)=>{const y=56+i*50;h+=`<rect x="18" y="${y}" width="484" height="44" rx="8" fill="${r[2]}" fill-opacity=".07" stroke="${r[2]}"/>`+T(X(32,li),y+27,L(r[0],li),{fs:13,c:r[2],fw:900,a:li?"end":"start"})+T(X(490,li),y+27,L(r[1],li),{fs:fs(L(r[1],li),12,26),c:"#37474f",fw:800,a:li?"start":"end"})});
+ return SV(h,264)}
+// 8:9 – teshuvah and Yom Kippur
+function teshSVG(li){let h=TTL(R("Teshuvah and Yom Kippur","האומר אחטא ואשוב","תשובה און יום כיפור"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,56,236,104,RD,.05,12)+T(a+118,80,L(R("“I will sin and repent”","אחטא ואשוב","״זינדיגן און תשובה טון״"),li),{fs:12,c:RD,fw:900})+T(a+118,100,L(R("→ not given the chance","אין מספיקין בידו לעשות תשובה","מ׳גיט נישט די מעגליכקייט"),li),{fs:fs(L(R("→ not given the chance","אין מספיקין בידו לעשות תשובה","מ׳גיט נישט די מעגליכקייט"),li),12,28),c:"#37474f",fw:800})+T(a+118,126,L(R("“Yom Kippur will atone”","אחטא ויום הכפורים מכפר","״יום כיפור וועט מכפר זיין״"),li),{fs:12,c:RD,fw:900})+T(a+118,146,L(R("→ it does not atone","אין יום הכפורים מכפר","נישט מכפר"),li),{fs:12,c:"#37474f",fw:800});
+ h+=BOX(b,56,236,104,G,.05,12)+T(b+118,80,L(R("Between man and Hashem","עבירות שבין אדם למקום","צווישן מענטש און דעם אויבערשטן"),li),{fs:fs(L(R("Between man and Hashem","עבירות שבין אדם למקום","צווישן מענטש און דעם אויבערשטן"),li),12,28),c:G,fw:900})+T(b+118,100,L(R("→ Yom Kippur atones","יום הכפורים מכפר","יום כיפור מכפר"),li),{fs:12,c:"#37474f",fw:800})+T(b+118,126,L(R("Between man and his friend","שבין אדם לחבירו","צווישן מענטש און זיין חבר"),li),{fs:12,c:BL,fw:900})+T(b+118,146,L(R("→ only after he appeases him","עד שירצה את חבירו","נאר ווען ער איז אים מפייס"),li),{fs:fs(L(R("→ only after he appeases him","עד שירצה את חבירו","נאר ווען ער איז אים מפייס"),li),12,28),c:"#37474f",fw:800});
+ h+=BOX(18,172,484,58,GD,.07,10)+T(260,194,L(R("Rabbi Akiva: “Fortunate are you, Yisroel – who purifies you?","אמר רבי עקיבא: אשריכם ישראל – לפני מי אתם מטהרין?","רבי עקיבא: ״אשריכם ישראל – פאר וועמען ווערט איר טהור?"),li),{fs:fs(L(R("Rabbi Akiva: “Fortunate are you, Yisroel – who purifies you?","אמר רבי עקיבא: אשריכם ישראל – לפני מי אתם מטהרין?","רבי עקיבא: ״אשריכם ישראל – פאר וועמען ווערט איר טהור?"),li),12,62),c:GD,fw:900})+T(260,214,L(R("Your Father in Heaven” – Hashem is the mikveh of Yisroel","אביכם שבשמים – מקוה ישראל ה׳","דער טאטע אין הימל״ – מקוה ישראל ה׳"),li),{fs:12,c:"#37474f",fw:800});
+ return SV(h,242)}
+REPL({"8-4":[R("Children and Yom Kippur","התינוקות","קינדער"),kidsSVG],"8-5":[R("Pikuach nefesh","פיקוח נפש","פיקוח נפש"),sickSVG],"8-6":[R("Bulmus · a mad dog","בולמוס","בולמוס"),bulSVG],"8-7":[R("A building collapse","מפולת","א מפולת"),colSVG],"8-8":[R("What atones?","מה מכפר","וואס איז מכפר?"),atoneSVG],"8-9":[R("Teshuvah and Yom Kippur","תשובה ויום הכפורים","תשובה און יום כיפור"),teshSVG]},"yoma");
+})();
