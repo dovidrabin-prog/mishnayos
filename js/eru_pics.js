@@ -1134,3 +1134,77 @@ function e93(li){let h=TTL(R("Walls fell on Shabbos itself","נפרצה בשבת
  return SV(h,218)}
 REPL({"8-9":[R("A tiny courtyard","חצר קטנה","א קליינער חצר"),e89],"8-10":[R("A covered drain","ביב קמור","א צוגעדעקטער קאנאל"),e810],"8-11":[R("Two apartments","שתי דיוטאות","צוויי וואוינונגען"),e811],"9-1":[R("The roofs","גגות העיר","די דעכער"),e91],"9-2":[R("Broken open","שנפרצה","צעבראכן"),e92],"9-3":[R("Fell on Shabbos","נפרצה בשבת","געפאלן אום שבת"),e93]},"eruvin");
 })();
+
+// Dec 21 (n) – drawn replacements for emoji panels
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800});
+const ROW=(y,txt,li,c)=>BOX(18,y,484,30,c,.05,8)+TXT(260,y+20,txt,li,c,66,11);
+const PAIR=(y,t1,s1,c1,t2,s2,c2,li)=>{const a=X(18,li,236),b=X(266,li,236);return BOX(a,y,236,50,c1,.05,8)+TXT(a+118,y+20,t1,li,c1,30,11)+TXT(a+118,y+38,s1,li,"#37474f",32,11)+BOX(b,y,236,50,c2,.05,8)+TXT(b+118,y+20,t2,li,c2,30,11)+TXT(b+118,y+38,s2,li,"#37474f",32,11)};
+const TEF=(x,y)=>`<rect x="${x-11}" y="${y-11}" width="22" height="22" fill="#212121" stroke="#000"/><rect x="${x-15}" y="${y+11}" width="30" height="5" fill="#212121"/><path d="M${x+15} ${y+14} q16 4 12 22" fill="none" stroke="#212121" stroke-width="3"/>`;
+const PER=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="7" fill="#ffe0b2" stroke="#8d6e63"/><rect x="${x-8}" y="${y+8}" width="16" height="16" rx="4" fill="${c||"#fff"}" stroke="#90a4ae"/>`;
+const DOM=(li)=>{const a=X(30,li,200),b=X(290,li,200);return `<rect x="${a}" y="56" width="200" height="80" fill="#e3f2fd" stroke="${BL}" stroke-width="2"/><rect x="${b}" y="56" width="200" height="80" fill="#fff3e0" stroke="${GD}" stroke-width="2"/>`+TXT(a+100,74,R("private domain","רשות היחיד","רשות היחיד"),li,BL,20,11)+TXT(b+100,74,R("public domain","רשות הרבים","רשות הרבים"),li,GD,20,11)};
+// 10:1
+function e101(li){let h=TTL(R("Tefillin found lying in a field on Shabbos","המוצא תפילין","תפילין געפונען אין פעלד אום שבת"),li);
+ [120,170,220].forEach(x=>h+=TEF(X(x,li),82));h+=TXT(X(170,li),126,R("don't leave them disgraced","שלא יהיו מבוזין","נישט לאזן ליגן אין בזיון"),li,"#37474f",24,11);
+ const a=X(290,li,212);h+=BOX(a,54,212,84,BL,.05,10)+TXT(a+106,76,R("Old ones: wear them in","ישנות – מכניסן","אלטע: אריינטראגן אנגעטאן"),li,BL,26,11)+TXT(a+106,98,R("one pair at a time ✓","זוג זוג ✓","איין פאר יעדעס מאל ✓"),li,G,26,11)+TXT(a+106,120,R("Rabban Gamliel: two pairs","רבן גמליאל: שנים שנים","רבן גמליאל: צוויי פאר"),li,GR,26,11);
+ h+=ROW(150,R("New ones – exempt: maybe they aren't real tefillin","חדשות – פטור","נייע – פטור: אפשר זענען עס נישט קיין תפילין"),li,GR);
+ h+=PAIR(190,R("A big heap of them","מצאן צבתים או כריכות","א גרויסע הויפן"),R("guard them until dark, then bring","מחשיך עליהן ומביאן","היטן ביז נאכט, דערנאך ברענגען"),BL,R("In danger","בסכנה","ביי סכנה"),R("cover them and go","מכסן והולך לו","צודעקן און אוועקגיין"),RD,li);
+ return SV(h,252)}
+// 10:2
+function e102(li){let h=TTL(R("Handing on, person to person","נותנן לחברו וחברו לחברו","איבערגעבן פון איינעם צום צווייטן"),li);
+ [0,1,2,3,4].forEach(i=>{const x=X(70+i*95,li);h+=PER(x,70,"#c8e6c9");if(i<4)h+=`<line x1="${x+(li?-14:14)}" y1="84" x2="${X(70+(i+1)*95,li)-(li?-14:14)}" y2="84" stroke="${G}" stroke-width="2" stroke-dasharray="4 3"/>`+TXT((x+X(70+(i+1)*95,li))/2,78,R("< 4 amos","פחות מד׳","< 4 אמות"),li,G,8,11)});
+ h+=ROW(108,R("Rabbi Shimon ✓: tefillin or a baby born in the field – even a hundred people","רבי שמעון ✓: וכן בנו – אפילו מאה","רבי שמעון ✓: תפילין אדער א קינד געבוירן אין פעלד – אפילו הונדערט"),li,G);
+ h+=TXT(260,164,R("An ownerless barrel – even past the techum?","חבית של הפקר – אפילו חוץ לתחום?","א הפקר פאס – אפילו ווייטער פונעם תחום?"),li,BL,60);
+ h+=PAIR(174,R("Rabbi Yehuda ✓","רבי יהודה ✓","רבי יהודה ✓"),R("yes – ownerless things have no techum","הפקר אין לו שביתה","יא – הפקר האט נישט קיין תחום"),G,R("Chachamim","חכמים","חכמים"),R("no further than its owner may walk","לא תהלך יותר מרגלי בעליה","נישט ווייטער ווי דער בעל הבית מעג גיין"),GR,li);
+ return SV(h,236)}
+// 10:4
+function e104(li){let h=TTL(R("Standing in one domain, moving things in the other","עומד ברשות היחיד ומטלטל ברשות הרבים","שטייען אין איין רשות, טראגן אין דער אנדערער"),li);
+ h+=DOM(li);const a=X(30,li,200),b=X(290,li,200);h+=PER(a+170,96,"#bbdefb")+`<rect x="${b+20}" y="100" width="20" height="16" fill="#a1887f"/><line x1="${b+42}" y1="108" x2="${b+120}" y2="108" stroke="${G}" stroke-width="2"/>`+TXT(b+90,130,R("under 4 amos ✓","פחות מד׳ אמות ✓","אונטער 4 אמות ✓"),li,G,16,11);
+ h+=ROW(150,R("Allowed – as long as nothing crosses from one domain to the other","מותר – ובלבד שלא יוציא מרשות לרשות","מותר – אבי מ׳טראגט נישט פון איין רשות אין דער אנדערער"),li,G);
+ h+=ROW(186,R("A ledge outside the window: may put things on it and take from it","זיז שלפני חלון – נותנין עליו ונוטלין ממנו","א שטיקל פארן פענצטער: מ׳מעג אויפלייגן און אראפנעמען"),li,BL);
+ return SV(h,228)}
+// 10:5
+function e105(li){let h=TTL(R("What leaves his body counts as carrying","כהוצאה","וואס גייט ארויס פונעם גוף – ווי ארויסטראגן"),li);
+ h+=DOM(li);h+=`<line x1="${X(236,li)}" y1="106" x2="${X(284,li)}" y2="106" stroke="${RD}" stroke-width="3"/>`+TXT(260,98,"✗",li,RD,2,16);
+ h+=TXT(X(130,li),112,R("standing here…","עומד כאן…","שטייט דא…"),li,"#37474f",16,11)+TXT(X(390,li),112,R("…not into there","…לא לשם","…נישט אהין"),li,"#37474f",16,11);
+ h+=ROW(150,R("Not from one domain into the other – nor spitting","לא מרשות לרשות – וכן לא ירוק","נישט פון איין רשות אין דער אנדערער – אויך נישט שפייען"),li,RD);
+ h+=ROW(186,R("Rabbi Yehuda: once gathered in his mouth – not 4 amos (not the halacha)","רבי יהודה: משנתלש רוקו – לא יהלך ד׳ אמות (אין הלכה כמותו)","רבי יהודה: שוין אין מויל – נישט 4 אמות (נישט די הלכה)"),li,GR);
+ return SV(h,228)}
+// 10:6
+function e106(li){let h=TTL(R("Drinking across domains","ישתה ברשות הרבים","טרינקען פון אן אנדערער רשות"),li);
+ h+=DOM(li);const b=X(290,li,200);h+=`<rect x="${b+120}" y="96" width="40" height="30" fill="#90caf9" stroke="#1e88e5"/>`+PER(X(250,li),92,"#bbdefb")+TXT(X(130,li),116,R("standing here","עומד כאן","שטייט דא"),li,"#37474f",14,11);
+ h+=ROW(150,R("Forbidden – unless his head and most of his body are where he drinks ✓","אלא אם כן הכניס ראשו ורובו למקום שהוא שותה ✓","אסור – חוץ ווען זיין קאפ און רוב גוף איז דארט ✓"),li,G);
+ h+=PAIR(190,R("Roof-gutter","מזחלה","דאך־רינע"),R("catch only below 10 tefachim","למטה מעשרה טפחים","נאר אונטער 10 טפחים"),GD,R("Spout","צינור","רער"),R("drink any way","מכל מקום שותה","מ׳מעג טרינקען אויף יעדן אופן"),G,li);
+ return SV(h,252)}
+// 10:7
+function e107(li){let h=TTL(R("A 10-tefach pit or heap in the street","בור ואשפה ברשות הרבים","א גרוב אדער הויפן פון 10 אין גאס"),li);
+ h+=`<rect x="20" y="150" width="480" height="10" fill="#bcaaa4"/>`;
+ const a=X(60,li,180),b=X(300,li,180);
+ h+=`<rect x="${a+20}" y="56" width="40" height="94" fill="#eceff1" stroke="#90a4ae"/><rect x="${a+56}" y="80" width="8" height="18" fill="#90caf9"/><rect x="${a+90}" y="110" width="60" height="40" fill="#d7ccc8" stroke="#5d4037" stroke-width="2"/><rect x="${a+98}" y="118" width="44" height="26" fill="#90caf9"/>`+TXT(a+120,104,R("rim 10 high","חוליה עשרה","ראנד 10 הויך"),li,"#5d4037",12,11);
+ h+=`<rect x="${b+20}" y="56" width="40" height="94" fill="#eceff1" stroke="#90a4ae"/><rect x="${b+56}" y="80" width="8" height="18" fill="#90caf9"/><path d="M${b+80} 150 Q${b+120} 96 ${b+160} 150Z" fill="#a1887f" stroke="#5d4037"/>`+TXT(b+120,104,R("heap 10 high","אשפה עשרה","הויפן 10 הויך"),li,"#5d4037",12,11);
+ h+=TXT(a+90,180,R("draw water from the window above ✓","ממלאין מחלון שעל גביו ✓","שעפן פונעם פענצטער אויבן ✓"),li,G,26,11)+TXT(b+90,180,R("pour water onto it from the window ✓","שופכין לתוכה מים ✓","גיסן וואסער דערויף ✓"),li,G,26,11);
+ h+=ROW(196,R("10 tefachim high makes it a private domain of its own","גבוה עשרה – רשות היחיד בפני עצמה","10 טפחים הויך – א רשות היחיד פאר זיך"),li,BL);
+ return SV(h,238)}
+REPL({"10-1":[R("Tefillin in a field","המוצא תפילין","תפילין אין פעלד"),e101],"10-2":[R("Person to person","מיד ליד","פון האנט צו האנט"),e102],"10-4":[R("Across domains","מרשות לרשות","פון רשות צו רשות"),e104],"10-5":[R("Like carrying","כהוצאה","ווי ארויסטראגן"),e105],"10-6":[R("Drinking","השתיה","טרינקען"),e106],"10-7":[R("Pit and heap","בור ואשפה","גרוב און הויפן"),e107]},"eruvin");
+})();
