@@ -158,3 +158,47 @@ const map={
 (window.PX.bavametzia||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach((Lg,li)=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig))x[Lg].s.push({fig:{t:a[0],svg:a[1]}})})});
 window.BMPIC=map;
 })();
+
+// added Dec 21 (2)
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const ADD=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach((Lg,li)=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig))x[Lg].s.push({fig:{t:a[0],svg:a[1]}})})});
+const COIN=(x,y,c,lab,r=30)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" fill-opacity=".25" stroke="${c}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${r-6}" fill="none" stroke="${c}" stroke-width="1.5"/>`+T(x,y+5,lab,{fs:lab.length>6?Math.max(11,Math.round(14*6/lab.length)):14,c:"#1f2633",fw:800});
+// 2:11 – whose lost object first
+function firstSVG(li){let h=TTL(R("Two lost objects – whose comes first?","אבדתו ואבדת אביו – של מי קודמת?","צוויי אבידות – וועמענס קומט ערשט?"),li);
+ const rows=[[R("his own","שלו","זיינס"),R("his father's","אביו","זיין טאטנס"),0],[R("his own","שלו","זיינס"),R("his rebbi's","רבו","זיין רבינס"),0],[R("his rebbi's","רבו","זיין רבינס"),R("his father's","אביו","זיין טאטנס"),0],[R("his father's – a talmid chacham","אביו – חכם","זיין טאטנס – א תלמיד חכם"),R("his rebbi's","רבו","זיין רבינס"),0]];
+ rows.forEach((r,i)=>{const y=58+i*66;h+=BOX(18,y,484,56,i==3?GD:BL,.05,10);
+  const a=X(30,li,200),b=X(290,li,200);h+=`<rect x="${a}" y="${y+10}" width="200" height="36" rx="8" fill="${G}" fill-opacity=".18" stroke="${G}" stroke-width="2"/>`+T(a+100,y+33,"① "+L(r[0],li),{fs:fs(L(r[0],li),14,22),c:G,fw:900});
+  h+=`<rect x="${b}" y="${y+10}" width="200" height="36" rx="8" fill="#eceff1" stroke="#b0bec5"/>`+T(b+100,y+33,"② "+L(r[1],li),{fs:14,c:GR,fw:800})+T(260,y+33,L(R("before","קודם ל","פאר"),li),{fs:11,c:GR})});
+ h+=BOX(18,328,484,64,G,.06,10)+T(260,352,L(R("His rebbi brings him to Olam Haba; his father only to this world","רבו מביאו לחיי העולם הבא","זיין רבי ברענגט אים צו עולם הבא, זיין טאטע נאר צו דער וועלט"),li),{fs:fs(L(R("His rebbi brings him to Olam Haba; his father only to this world","רבו מביאו לחיי העולם הבא","זיין רבי ברענגט אים צו עולם הבא, זיין טאטע נאר צו דער וועלט"),li),13,62),c:G,fw:800})+T(260,378,L(R("'his rebbi' = the one he learned most of his wisdom from","רבו שלמדו חכמה – רוב חכמתו","׳זיין רבי׳ = פון וועמען ער האט געלערנט רוב חכמה"),li),{fs:12,c:GR,fw:700});
+ return SV(h,406)}
+// 5:1 – neshech: interest
+function interestSVG(li){let h=TTL(R("Neshech – interest from the Torah","נשך – ריבית דאורייתא","נשך – ריבית פון דער תורה"),li);
+ const a=X(90,li),b=X(430,li);
+ const row=(y,give,back,lab)=>{h+=BOX(18,y,484,110,RD,.04,12)+T(260,y+22,L(lab,li),{fs:14,c:BL,fw:900})+P(a,y+66,BL,null,li)+P(b,y+66,GD,null,li);
+  h+=AR(a+(li?-28:28),y+50,b+(li?28:-28),y+50,BL)+T(260,y+44,give,{fs:15,c:BL,fw:900})+AR(b+(li?28:-28),y+84,a+(li?-28:28),y+84,RD)+T(260,y+104,back,{fs:15,c:RD,fw:900})};
+ row(56,L(R("lends 1 sela (4 dinarim)","מלוה סלע (ד׳ דינרים)","לייגט 1 סלע (4 דינרים)"),li),L(R("gets back 5 dinarim ✗","מחזיר ה׳ דינרים ✗","באקומט צוריק 5 דינרים ✗"),li),R("Money","בכסף","געלט"));
+ row(178,L(R("lends 2 se'ah of wheat","מלוה סאתיים חטים","לייגט 2 סאה ווייץ"),li),L(R("gets back 3 se'ah ✗","מחזיר שלש ✗","באקומט צוריק 3 סאה ✗"),li),R("Produce","בפירות","פירות"));
+ h+=T(260,316,L(R("He 'bites' (noshech) the borrower – he gets back more than he gave","נושך – שמקבל יותר ממה שנתן","ער ׳בייסט׳ דעם לוה – ער באקומט צוריק מער ווי ער האט געגעבן"),li),{fs:fs(L(R("He 'bites' (noshech) the borrower – he gets back more than he gave","נושך – שמקבל יותר ממה שנתן","ער ׳בייסט׳ דעם לוה – ער באקומט צוריק מער ווי ער האט געגעבן"),li),13,62),c:RD,fw:800});
+ return SV(h,332)}
+ADD({"2-11":[R("Whose comes first","של מי קודמת","וועמענס ערשט"),firstSVG],"5-1":[R("Neshech","נשך","נשך"),interestSVG]},"bavametzia");
+})();

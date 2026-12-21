@@ -168,3 +168,53 @@ const map={
 (window.PX.kiddushin||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach((Lg,li)=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig))x[Lg].s.push({fig:{t:a[0],svg:a[1]}})})});
 window.KIDPIC=map;
 })();
+
+// added Dec 21
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const ADD=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach((Lg,li)=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig))x[Lg].s.push({fig:{t:a[0],svg:a[1]}})})});
+const ANIM=(x,y,s=1,c=BR)=>`<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="0" rx="34" ry="16" fill="${c}" fill-opacity=".25" stroke="${c}" stroke-width="2.5"/><line x1="-22" y1="12" x2="-24" y2="38" stroke="${c}" stroke-width="4"/><line x1="-10" y1="14" x2="-10" y2="38" stroke="${c}" stroke-width="4"/><line x1="12" y1="14" x2="12" y2="38" stroke="${c}" stroke-width="4"/><line x1="24" y1="12" x2="26" y2="38" stroke="${c}" stroke-width="4"/><path d="M30 -6 L44 -26 L56 -20 L42 -2Z" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width="2.5"/><line x1="46" y1="-26" x2="44" y2="-38" stroke="${c}" stroke-width="3"/></g>`;
+// 1:4 – acquiring an animal
+function animalSVG(li){let h=TTL(R("How is an animal acquired?","בהמה – במה נקנית?","מיט וואס קויפט מען א בהמה?"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,56,236,200,BL,.05)+ANIM(a+100,142,1.0,BR)+T(a+118,92,L(R("large animal (cow, donkey)","בהמה גסה","גרויסע בהמה (קו, אייזל)"),li),{fs:13,c:BL,fw:900});
+ h+=T(a+118,206,L(R("R. Meir, R. Eliezer: by handing over","ר״מ ור״א: במסירה","ר׳ מאיר, ר׳ אליעזר: דורך איבערגעבן"),li),{fs:12,c:GR,fw:700});
+ h+=BOX(b,56,236,200,GD,.05)+ANIM(b+104,148,.7,BR)+T(b+118,92,L(R("small animal (sheep, goat)","בהמה דקה","קליינע בהמה (שעפעלע, ציג)"),li),{fs:13,c:"#5d4300",fw:900});
+ h+=T(b+118,206,L(R("R. Meir, R. Eliezer: by lifting","ר״מ ור״א: בהגבהה","ר׳ מאיר, ר׳ אליעזר: דורך אויפהייבן"),li),{fs:12,c:GR,fw:700})+T(b+118,228,L(R("Chachamim: also by pulling","חכמים: אף במשיכה","חכמים: אויך דורך ציען"),li),{fs:12,c:GR,fw:700});
+ h+=BOX(18,268,484,52,G,.08,10)+T(260,300,L(R("The halacha: both are acquired by pulling (and surely by lifting) ✓","הלכה: שתיהן נקנות במשיכה ✓","די הלכה: ביידע קויפט מען מיט ציען (און זיכער מיט אויפהייבן) ✓"),li),{fs:fs(L(R("The halacha: both are acquired by pulling (and surely by lifting) ✓","הלכה: שתיהן נקנות במשיכה ✓","די הלכה: ביידע קויפט מען מיט ציען (און זיכער מיט אויפהייבן) ✓"),li),14,60),c:G,fw:900});
+ return SV(h,334)}
+// 1:7 – men and women
+function mitzvosSVG(li){let h=TTL(R("Which mitzvos – men, women?","מצוות – אנשים ונשים","וועלכע מצוות – מענער, פרויען?"),li);
+ const rows=[[R("time-bound positive (sukkah, lulav, shofar)","מצות עשה שהזמן גרמא","מצות עשה שהזמן גרמא (סוכה, לולב, שופר)"),1,0],[R("positive, not time-bound (mezuzah, tzedakah)","מצות עשה שלא הזמן גרמא","מצות עשה וואס איז נישט תלוי אין צייט (מזוזה, צדקה)"),1,1],[R("negative mitzvos (except three)","מצות לא תעשה (חוץ משלש)","לאווין (חוץ פון דריי)"),1,1],[R("honoring and fearing parents","כיבוד ומורא אב ואם","כיבוד און מורא פון עלטערן"),1,1],[R("a father's mitzvos for his son","מצות האב על הבן","דעם טאטנס מצוות פאר זיין זון"),1,0]];
+ h+=T(X(372,li),68,L(R("men","אנשים","מענער"),li),{fs:14,c:BL,fw:900})+T(X(450,li),68,L(R("women","נשים","פרויען"),li),{fs:14,c:"#7e57c2",fw:900});
+ rows.forEach((r,i)=>{const y=78+i*54;h+=BOX(18,y,484,46,GR,.03,8)+T(X(28,li),y+29,L(r[0],li),{fs:fs(L(r[0],li),13,44),c:"#37474f",fw:800,a:li?"end":"start"})+(r[1]?OK(X(372,li),y+32):NO(X(372,li),y+32))+(r[2]?OK(X(450,li),y+32):NO(X(450,li),y+32))});
+ return SV(h,358)}
+// 1:9 – mitzvos of the land
+function landSVG(li){let h=TTL(R("Mitzvos tied to the land – where do they apply?","מצוה התלויה בארץ","מצוות וואס זענען תלוי אין לאנד – וואו גילט עס?"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,56,236,190,G,.07)+T(a+118,84,L(R("Eretz Yisroel","ארץ ישראל","ארץ ישראל"),li),{fs:16,c:G,fw:900});
+ [R("terumah, maaser","תרומות ומעשרות","תרומה, מעשר"),R("orlah, kilayim","ערלה וכלאים","ערלה, כלאים"),R("chadash","חדש","חדש"),R("mitzvos of the body","חובת הגוף","חובת הגוף")].forEach((t,i)=>h+=T(a+118,116+i*30,"✓ "+L(t,li),{fs:13,c:G,fw:800}));
+ h+=BOX(b,56,236,190,BL,.06)+T(b+118,84,L(R("outside the Land","חוץ לארץ","חוץ לארץ"),li),{fs:16,c:BL,fw:900});
+ [[R("terumah, maaser","תרומות ומעשרות","תרומה, מעשר"),0],[R("orlah, kilayim","ערלה וכלאים","ערלה, כלאים"),1],[R("chadash (Rabbi Eliezer)","חדש (רבי אליעזר)","חדש (רבי אליעזר)"),1],[R("mitzvos of the body","חובת הגוף","חובת הגוף"),1]].forEach(([t,ok],i)=>h+=T(b+118,116+i*30,(ok?"✓ ":"✗ ")+L(t,li),{fs:13,c:ok?G:RD,fw:800}));
+ return SV(h,262)}
+ADD({"1-4":[R("Acquiring an animal","קניין בהמה","קויפן א בהמה"),animalSVG],"1-7":[R("Men and women","אנשים ונשים","מענער און פרויען"),mitzvosSVG],"1-9":[R("In the Land or outside","בארץ ובחוץ לארץ","אין לאנד אדער אויסן"),landSVG]},"kiddushin");
+})();
