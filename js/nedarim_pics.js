@@ -260,3 +260,57 @@ function bothSVG(li){let h=TTL(R("An engaged naarah – father and husband annul
  return SV(h,342)}
 ADD({"5-4":[R("Who is cherem?","הריני עליך חרם","ווער איז חרם?"),cheremSVG],"7-4":[R("House and upper floor","בית ועלייה","הויז און אויבערשטער שטאק"),upperSVG],"8-2":[R("Until Pesach","עד הפסח","ביז פסח"),pesachUntilSVG],"10-1":[R("Both annul","שניהם מפירין","ביידע זענען מבטל"),bothSVG]},"nedarim");
 })();
+
+// added Dec 21 (2) – more pictures
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const ADD=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach((Lg,li)=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig))x[Lg].s.push({fig:{t:a[0],svg:a[1]}})})});
+// 4:5 – the field and its overhanging fruit
+function shmitaSVG(li){let h=TTL(R("His friend's field – enter? eat the overhanging fruit?","שדה חבירו – יורד? אוכל הנוטות?","זיין חבר׳ס פעלד – אריינגיין? עסן די פירות וואס הענגען ארויס?"),li);
+ const cx=[X(250,li,120),X(380,li,120)];
+ h+=T(cx[0]+60,72,L(R("before Shemitah","שלא בשביעית","פאר שמיטה"),li),{fs:14,c:BL,fw:900})+T(cx[1]+60,72,L(R("in Shemitah","בשביעית","אין שמיטה"),li),{fs:14,c:G,fw:900});
+ const rows=[[R("forbidden from all benefit","מודר הנאה","אסור אין הנאה"),[[0,0],[0,1]]],[R("forbidden from food","מודר מאכל","אסור אין עסן"),[[1,0],[1,1]]]];
+ const ic=(x,y,ok,lab)=>(ok?OK(x,y+8):NO(x,y+8))+T(x,y+30,L(lab,li),{fs:12,c:ok?G:RD,fw:800});
+ rows.forEach((r,i)=>{const y=86+i*110;h+=BOX(18,y,484,98,i?GD:BL,.05,12);
+  h+=T(X(30,li),y+54,L(r[0],li),{fs:14,c:"#37474f",fw:900,a:li?"end":"start"});
+  r[1].forEach((c,j)=>{const x=cx[j];h+=`<rect x="${x}" y="${y+10}" width="120" height="78" rx="8" fill="#fff" stroke="#cfd8dc"/>`+ic(x+32,y+34,c[0],R("enter","יורד","אריין"))+ic(x+88,y+34,c[1],R("eat","אוכל","עסן"))});});
+ h+=BOX(18,312,484,44,G,.08,10)+T(260,339,L(R("In Shemitah the fruit is hefker – but the land is still his","בשביעית הפירות הפקר – אבל הקרקע לא","אין שמיטה זענען די פירות הפקר – אבער די ערד נישט"),li),{fs:14,c:G,fw:800});
+ return SV(h,370)}
+// 10:2 – father or husband stronger
+function strongSVG(li){let h=TTL(R("Father or husband – who is stronger?","כח האב וכח הבעל","דער טאטע אדער דער חתן – ווער איז שטארקער?"),li);
+ const rows=[[R("The father died","מת האב","דער טאטע איז נפטר געווארן"),[null,0],R("the husband cannot annul alone","אין הבעל מפר לבדו","דער חתן קען נישט אליין מבטל זיין")],
+             [R("The husband died","מת הבעל","דער חתן איז נפטר געווארן"),[1,null],R("the father annuls alone","האב מפר לבדו","דער טאטע איז אליין מבטל")],
+             [R("She became a bogeres","בגרה","זי איז געווארן א בוגרת"),[0,1],R("the husband annuls, the father does not","הבעל מפר, ולא האב","דער חתן איז מבטל, נישט דער טאטע")]];
+ h+=T(X(310,li),70,L(R("father","אב","טאטע"),li),{fs:14,c:BL,fw:900})+T(X(420,li),70,L(R("husband","בעל","חתן"),li),{fs:14,c:GD,fw:900});
+ rows.forEach((r,i)=>{const y=82+i*92;h+=BOX(18,y,484,80,GR,.04,12)+T(X(30,li),y+30,L(r[0],li),{fs:15,c:"#37474f",fw:900,a:li?"end":"start"})+T(X(30,li),y+58,L(r[2],li),{fs:fs(L(r[2],li),12,30),c:BL,fw:700,a:li?"end":"start"});
+  [[X(310,li),BL],[X(420,li),GD]].forEach(([x,c],k)=>{const v=r[1][k];h+=v===null?T(x,y+46,"—",{fs:20,c:"#bbb"}):P(x,y+38,c,null,li)+(v?OK(x+(li?-26:26),y+60):NO(x+(li?-26:26),y+60))});});
+ return SV(h,364)}
+// 11:9 – by the time of the vow
+function timeSVG(li){let h=TTL(R("Widow or divorcee – we go by the time of the vow","אלמנה וגרושה – לפי שעת הנדר","אלמנה און גרושה – לויט ווען זי האט געטאן דעם נדר"),li);
+ const rows=[[R("vowed before marriage → then married","נדרה פנויה → ונישאת","געטאן פאר דער חתונה → דערנאך חתונה געהאט"),R("cannot annul","אינו יכול להפר","קען נישט מבטל זיין"),RD],
+             [R("vowed while married → widowed / divorced","נדרה תחת בעלה → נתאלמנה / נתגרשה","געטאן ווען חתונה געהאט → אלמנה / גרושה"),R("the vow was annulled – it stays annulled","הופר – מופר","מבטל געווען – בלייבט בטל"),G],
+             [R("divorced and remarried the same day","נתגרשה והחזירה בו ביום","גרושה און צוריק חתונה געהאט דעם זעלבן טאג"),R("cannot annul","אינו יכול להפר","קען נישט מבטל זיין"),RD]];
+ rows.forEach((r,i)=>{const y=62+i*90;h+=BOX(18,y,484,78,r[2],.06,12)+DOC(X(52,li),y+38,.9,r[2])+T(X(84,li),y+32,L(r[0],li),{fs:fs(L(r[0],li),13,46),c:"#37474f",fw:800,a:li?"end":"start"})+T(X(84,li),y+60,L(r[1],li),{fs:14,c:r[2],fw:900,a:li?"end":"start"})});
+ h+=BOX(18,338,484,44,BL,.07,10)+T(260,365,L(R("Once she was on her own for even a moment – no annulment","כיון שיצתה לרשות עצמה שעה אחת – אינו יכול להפר","ווי באלד זי איז געווען אויף איר אייגן אפילו א רגע – קען מען נישט מבטל זיין"),li),{fs:fs(L(R("Once she was on her own for even a moment – no annulment","כיון שיצתה לרשות עצמה שעה אחת – אינו יכול להפר","ווי באלד זי איז געווען אויף איר אייגן אפילו א רגע – קען מען נישט מבטל זיין"),li),13,64),c:BL,fw:800});
+ return SV(h,396)}
+ADD({"4-5":[R("The field in Shemitah","השדה בשביעית","דאס פעלד אין שמיטה"),shmitaSVG],"10-2":[R("Father or husband","כח האב וכח הבעל","טאטע אדער חתן"),strongSVG],"11-9":[R("By the time of the vow","לפי שעת הנדר","לויט דער צייט פון נדר"),timeSVG]},"nedarim");
+})();
