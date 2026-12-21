@@ -233,3 +233,138 @@ function s62(li){let h=TTL(R("What a man may not go out with","במה האיש �
  return SV(h,250)}
 REPL({"4-2":[R("Insulating food","הטמנה","איינוויקלען"),s42],"5-1":[R("No burden","משאוי","קיין משא"),s51],"5-2":[R("Protective gear","לשמירה","באשיצונג"),s52],"5-3":[R("May not go out","לא יצא","טאר נישט"),s53],"5-4":[R("A burden","משאוי","א משא"),s54],"6-1":[R("Ornaments","תכשיטין","צירונג"),s61],"6-2":[R("For a man","האיש","פאר א מאן"),s62]},"shabbos");
 })();
+
+// Dec 21 (d) – drawn replacements for emoji panels
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800});
+const ROW=(y,txt,li,c)=>BOX(18,y,484,30,c,.05,8)+TXT(260,y+20,txt,li,c,66,11);
+const PAIR=(y,t1,s1,c1,t2,s2,c2,li)=>{const a=X(18,li,236),b=X(266,li,236);return BOX(a,y,236,50,c1,.05,8)+TXT(a+118,y+20,t1,li,c1,30,11)+TXT(a+118,y+38,s1,li,"#37474f",32,11)+BOX(b,y,236,50,c2,.05,8)+TXT(b+118,y+20,t2,li,c2,30,11)+TXT(b+118,y+38,s2,li,"#37474f",32,11)};
+const LIST=(y,rows,li,c)=>{let h="";rows.forEach((r,i)=>{const yy=y+i*30;const cc=r[2]||c;h+=`<rect x="18" y="${yy}" width="484" height="28" rx="6" fill="${cc}" fill-opacity=".05" stroke="${cc}"/>`+TXT(X(130,li),yy+19,r[0],li,cc,28,11)+TXT(X(360,li),yy+19,r[1],li,"#37474f",36,11)});return h};
+// 6:3
+function s63(li){let h=TTL(R("Not her ornaments – real carrying","אינן תכשיט לה","נישט קיין צירונג פאר איר – ממש טראגן"),li);
+ h+=LIST(52,[[R("sewing needle with an eye","מחט נקובה","א נאדל מיט אן אויער"),R("chatas ✗","חייבת חטאת ✗","חייב חטאת ✗")],[R("ring with a seal","טבעת שיש עליה חותם","א רינג מיט א חותם"),R("chatas ✗","חייבת חטאת ✗","חייב חטאת ✗")],[R("a kolyar","כוליאר","א כוליאר"),R("chatas ✗","חייבת חטאת ✗","חייב חטאת ✗")]],li,RD);
+ h+=TXT(260,160,R("A perfume box or balsam flask?","כובלת וצלוחית של פלייטון?","א פארפום־שעכטעלע אדער פלעשל?"),li,BL,60);
+ h+=PAIR(170,R("Rabbi Meir","רבי מאיר","רבי מאיר"),R("liable for a chatas","חייבת חטאת","חייב חטאת"),GR,R("Chachamim ✓","חכמים ✓","חכמים ✓"),R("exempt – but still not allowed","פוטרין – ולכתחלה אסור","פטור – אבער אויך נישט ערלויבט"),G,li);
+ return SV(h,232)}
+// 6:4
+function s64(li){let h=TTL(R("A man may not go out armed","לא יצא האיש בסייף","א מאן טאר נישט ארויסגיין מיט כלי זיין"),li);
+ h+=ROW(52,R("Sword, bow, shield, club or spear – if he did: chatas","לא בסייף, קשת, תריס, אלה ורומח – ואם יצא חייב חטאת","שווערד, בויגן, שילד, שטעקן, שפיז – אויב יא: חטאת"),li,RD);
+ h+=PAIR(92,R("Rabbi Eliezer","רבי אליעזר","רבי אליעזר"),R("they are his ornaments – exempt","תכשיטין הן לו","זיין צירונג – פטור"),GR,R("Chachamim ✓","חכמים ✓","חכמים ✓"),R("only a disgrace","אינן אלא לגנאי","נאר א בזיון"),G,li);
+ h+=TXT(260,164,R("“They shall beat their swords into plowshares”","וכתתו חרבותם לאתים","״זיי וועלן פארשמידן זייערע שווערדן אויף אקער־אייזנס״"),li,"#607d8b",66,11);
+ h+=PAIR(176,R("Leg garter","בירית","א פוס־גומע"),R("tahor · may go out ✓","טהורה · יוצאין בה ✓","טהור · מ׳מעג ✓"),G,R("Chain between the garters","כבלים","די קייט צווישן"),R("tamei · not ✗ – she may show it","טמאים · אין יוצאין ✗","טמא · נישט ✗ – זי קען עס ווייזן"),RD,li);
+ return SV(h,238)}
+// 6:5
+function s65(li){let h=TTL(R("What she may go out with","יוצאה אשה","מיט וואס זי מעג ארויסגיין"),li);
+ h+=LIST(52,[[R("braids","בחוטי שער","צעפ"),R("her own, a friend's or an animal's ✓","בין משלה בין משל חברתה ✓","אירע, א פריינדינס אדער פון א בהמה ✓"),G],[R("forehead band, ornaments","בטוטפת ובסנבוטין","שטערן־באנד, צירונג"),R("if sewn on ✓","בזמן שהן תפורין ✓","ווען צוגענייט ✓"),G],[R("cap and wig","בכבול ובפאה נכרית","היטל און שייטל"),R("only in the courtyard","לחצר","נאר אינעם חצר"),GD],[R("cotton in ear or sandal","מוך שבאזנה ובסנדלה","וואטע אין אויער אדער שוך"),R("✓","✓","✓"),G],[R("pepper or salt in her mouth","פלפל וגרגר מלח","פעפער אדער זאלץ אין מויל"),R("put in before Shabbos ✓","ובלבד שלא תתן לכתחלה בשבת ✓","אריינגעלייגט פאר שבת ✓"),G]],li,G);
+ h+=PAIR(210,R("A false tooth – Rabbi Yehuda HaNasi","שן תותבת – רבי","א פאלשער צאן – רבי"),R("permitted","מתיר","מותר"),GR,R("Chachamim ✓","חכמים ✓","חכמים ✓"),R("forbidden","אוסרין","אסור"),G,li);
+ return SV(h,272)}
+// 6:6
+function s66(li){let h=TTL(R("Things worn for a reason – allowed","יוצאין בסלע שעל הצינית","זאכן וואס מ׳טראגט פאר א צוועק – ערלויבט"),li);
+ h+=LIST(52,[[R("a coin on a foot sore","סלע שעל הצינית","א מטבע אויף א וואונד"),R("it heals ✓","רפואה ✓","עס היילט ✓")],[R("girls","הבנות","מיידלעך"),R("threads or chips in their ears ✓","בחוטין ובקיסמין שבאזניהן ✓","פעדעם אדער שטעקעלעך אין אויער ✓")],[R("Arabia · Media","ערביות · מדיות","אראביע · מדי"),R("veiled · cloaks fastened ✓","רעולות · פורפות ✓","פארדעקט · מאנטלען צוגעקנעפלט ✓")]],li,G);
+ h+=ROW(150,R("“And so anyone” – the Chachamim spoke of the usual case","וכל אדם – אלא שדברו חכמים בהווה","״און יעדער איינער״ – די חכמים האבן גערעדט פון דעם געווענליכן"),li,BL);
+ return SV(h,192)}
+// 6:7
+function s67(li){let h=TTL(R("Fastening a cloak around a coin","פורפת על האבן","צוקנעפלען א מאנטל ארום א מטבע"),li);
+ const cx=X(90,li);h+=`<path d="M${cx-40} 66 q40 -16 80 0 v60 q-40 10 -80 0Z" fill="#c5cae9" stroke="#3949ab" stroke-width="2"/><circle cx="${cx}" cy="80" r="8" fill="#ffd54f" stroke="#f57f17"/>`+TXT(cx,150,R("a pebble, nut or coin","אבן, אגוז, מטבע","א שטיינדל, ניס, מטבע"),li,"#5d4037",20,11);
+ const a=X(180,li,322);h+=BOX(a,56,322,44,G,.05,8)+TXT(a+161,74,R("Fastened before Shabbos","פרפה מערב שבת","צוגעקנעפלט פאר שבת"),li,G,40,11)+TXT(a+161,92,R("may go out ✓","יוצאה ✓","מ׳מעג ✓"),li,"#37474f",40,11);
+ h+=BOX(a,108,322,44,RD,.05,8)+TXT(a+161,126,R("First time on Shabbos","לכתחלה בשבת","דאס ערשטע מאל אום שבת"),li,RD,40,11)+TXT(a+161,144,R("✗ – the coin is muktzeh","✗ – מטבע מוקצה","✗ – די מטבע איז מוקצה"),li,"#37474f",40,11);
+ return SV(h,166)}
+// 6:8
+function s68(li){let h=TTL(R("An amputee's wooden foot and supports","הקיטע יוצא בקב שלו","א קיטע׳ס הילצערנער פוס"),li);
+ h+=PAIR(52,R("Rabbi Meir","רבי מאיר","רבי מאיר"),R("may go out – it is his shoe","יוצא – מנעל דידיה","מעג – עס איז זיין שוך"),GR,R("Rabbi Yosi ✓","רבי יוסי ✓","רבי יוסי ✓"),R("forbidden","אוסר","אסור"),G,li);
+ h+=TXT(X(260,li),126,"",li,"#000",1);
+ const W=[200,142,142],hd=[R("","",""),R("go out on Shabbos","יוצא בשבת","ארויסגיין אום שבת"),R("enter the Azarah","נכנס לעזרה","אריין אין עזרה")];
+ const rows=[[R("leather knee-pads","סמוכות של עור","לעדערנע קני־שוץ"),"✓","✓"],[R("a low stool he moves on","כסא ומסמכותיו","א בענקל וואס ער רוקט"),"✗","✗"],[R("masks","פרצופות","מאסקעס"),"✗","—"]];
+ let y=116;[[...hd],...rows].forEach((r,i)=>{let x=18;r.forEach((c,j)=>{const xx=li?520-x-W[j]:x;const col=c==="✓"?G:c==="✗"?RD:"#37474f";h+=`<rect x="${xx}" y="${y}" width="${W[j]}" height="28" fill="${i==0?"#e8eaf6":"#fff"}" stroke="#90a4ae"/>`+(typeof c==="string"?T(xx+W[j]/2,y+19,c,{fs:13,c:col,fw:800}):TXT(xx+W[j]/2,y+19,c,li,i==0?BL:col,W[j]/6.6,11));x+=W[j]});y+=28});
+ return SV(h,238)}
+// 6:9
+function s69(li){let h=TTL(R("Worn by custom – allowed","הבנים יוצאין בקשרים","געטראגן לויט מנהג – ערלויבט"),li);
+ h+=PAIR(52,R("Boys","הבנים","יינגלעך"),R("with knots – a remedy ✓","בקשרים ✓","מיט קנויפן – א רפואה ✓"),G,R("Princes","בני מלכים","קיניגס קינדער"),R("bells sewn on their clothes ✓","בזגין ✓","גלעקלעך צוגענייט ✓"),G,li);
+ h+=ROW(116,R("“And so anyone” – the Chachamim spoke of the usual case","וכל אדם – אלא שדברו חכמים בהווה","״און יעדער איינער״ – גערעדט פון דעם געווענליכן"),li,BL);
+ return SV(h,158)}
+// 6:10
+function s610(li){let h=TTL(R("Going out with a folk remedy","יוצאין בביצת החרגול","ארויסגיין מיט א רפואה"),li);
+ h+=LIST(52,[[R("locust egg","ביצת החרגול","א היישעריק־איי"),R("for earache","לצרתה","פאר אויער־ווייטאג")],[R("fox tooth","שן של שועל","א פוקס׳ס צאן"),R("for sleep","לשינה","צום שלאפן")],[R("a nail","מסמר","א נאגל"),R("for swelling","לנפח","פאר א געשוואלעכץ")]],li,BL);
+ h+=PAIR(150,R("Rabbi Meir ✓","רבי מאיר ✓","רבי מאיר ✓"),R("may go out – it is a remedy","יוצאין – משום רפואה","מעג – עס איז א רפואה"),G,R("Chachamim","חכמים","חכמים"),R("forbidden – “ways of the Emori”","אוסרין – משום דרכי האמורי","אסור – ״דרכי האמורי״"),GR,li);
+ h+=TXT(260,226,R("Whatever works as a remedy is not “ways of the Emori”","כל שיש בו משום רפואה – אין בו משום דרכי האמורי","וואס ארבעט ווי א רפואה – איז נישט דרכי האמורי"),li,"#607d8b",66,11);
+ return SV(h,238)}
+REPL({"6-3":[R("Not an ornament","אינו תכשיט","נישט קיין צירונג"),s63],"6-4":[R("Armed","כלי זיין","מיט כלי זיין"),s64],"6-5":[R("She may go out","יוצאה","זי מעג"),s65],"6-6":[R("For a reason","לרפואה","פאר א צוועק"),s66],"6-7":[R("A coin in a cloak","פורפת","א מטבע אין א מאנטל"),s67],"6-8":[R("A wooden foot","קב","א הילצערנער פוס"),s68],"6-9":[R("By custom","בהווה","לויט מנהג"),s69],"6-10":[R("A remedy","רפואה","א רפואה"),s610]},"shabbos");
+})();
+
+// Dec 21 (e) – drawn replacements for emoji panels
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const REPLT=(key,title,t,fn,mas)=>(window.PX[mas]||[]).forEach(x=>{if(x.c+"-"+x.m!==key)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const i=s.findIndex(v=>v&&v.fig&&v.fig.t&&(v.fig.t[0]===title||v.fig.t===title));if(i>=0)s[i]={fig:{t:t,svg:fn}}})});
+const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800});
+const ROW=(y,txt,li,c)=>BOX(18,y,484,30,c,.05,8)+TXT(260,y+20,txt,li,c,66,11);
+const PAIR=(y,t1,s1,c1,t2,s2,c2,li)=>{const a=X(18,li,236),b=X(266,li,236);return BOX(a,y,236,50,c1,.05,8)+TXT(a+118,y+20,t1,li,c1,30,11)+TXT(a+118,y+38,s1,li,"#37474f",32,11)+BOX(b,y,236,50,c2,.05,8)+TXT(b+118,y+20,t2,li,c2,30,11)+TXT(b+118,y+38,s2,li,"#37474f",32,11)};
+const LIST=(y,rows,li,c)=>{let h="";rows.forEach((r,i)=>{const yy=y+i*30;const cc=r[2]||c;h+=`<rect x="18" y="${yy}" width="484" height="28" rx="6" fill="${cc}" fill-opacity=".05" stroke="${cc}"/>`+TXT(X(130,li),yy+19,r[0],li,cc,28,11)+TXT(X(360,li),yy+19,r[1],li,"#37474f",36,11)});return h};
+const CELLS=(y,items,li,c,per)=>{per=per||4;let h="";const w=(484-(per-1)*6)/per;items.forEach((t,i)=>{const r=Math.floor(i/per),k=i%per;const x=X(18+k*(w+6),li,w),yy=y+r*44;h+=BOX(x,yy,w,38,c,.06,8)+T(li?x+w-12:x+12,yy+24,String(i+1),{fs:11,c:c,fw:900})+TXT(x+w/2+(li?-6:6),yy+24,t,li,"#37474f",w/7.6,11)});return h};
+const M=(en,he)=>R(en,he,he);
+// 7:1
+function s71(li){let h=TTL(R("Did melacha by mistake – how many chatas offerings?","כלל גדול אמרו בשבת","געטון א מלאכה בשוגג – וויפיל חטאות?"),li);
+ h+=LIST(52,[[R("forgot Shabbos exists at all","שכח עיקר שבת","פארגעסן אז ס׳איז דא שבת"),R("one chatas for everything","חטאת אחת","איין חטאת פאר אלעס")],[R("forgot it was Shabbos today","יודע עיקר שבת","פארגעסן אז היינט איז שבת"),R("one for each Shabbos","על כל שבת ושבת","איינס פאר יעדן שבת")],[R("forgot the melacha is forbidden","יודע שהוא שבת","פארגעסן אז די מלאכה איז אסור"),R("one for each av melacha","על כל אב מלאכה","איינס פאר יעדע אב מלאכה")]],li,BL);
+ h+=ROW(150,R("Many melachos of one av → one chatas","העושה מלאכות הרבה מעין מלאכה אחת – אינו חייב אלא חטאת אחת","אסאך מלאכות פון איין אב ← איין חטאת"),li,G);
+ return SV(h,192)}
+const BREAD=[M("sowing","זורע"),M("plowing","חורש"),M("reaping","קוצר"),M("binding sheaves","מעמר"),M("threshing","דש"),M("winnowing","זורה"),M("selecting","בורר"),M("grinding","טוחן"),M("sifting","מרקד"),M("kneading","לש"),M("baking","אופה")];
+const CLOTH=[M("shearing","גוזז"),M("whitening","מלבן"),M("combing","מנפץ"),M("dyeing","צובע"),M("spinning","טווה"),M("warping","מיסך"),M("two loops","עושה שתי בתי נירין"),M("weaving 2 threads","אורג שני חוטין"),M("separating 2 threads","פוצע שני חוטין"),M("tying","קושר"),M("untying","מתיר"),M("sewing 2 stitches","תופר שתי תפירות"),M("tearing to sew","קורע על מנת לתפור")];
+const HIDE=[M("trapping a deer","צד צבי"),M("slaughtering","שוחטו"),M("skinning","מפשיטו"),M("salting","מולחו"),M("tanning","מעבד את עורו"),M("scraping","ממחקו"),M("cutting to size","מחתכו")];
+const REST=[M("writing 2 letters","כותב שתי אותיות"),M("erasing to write","מוחק על מנת לכתוב"),M("building","בונה"),M("demolishing","סותר"),M("extinguishing","מכבה"),M("kindling","מבעיר"),M("final hammer blow","מכה בפטיש"),M("carrying out","מוציא מרשות לרשות")];
+const G39=(ttl,items,c,per,off)=>li=>{let h=TTL(ttl,li);h+=CELLS(52,items,li,c,per);const rows=Math.ceil(items.length/per);return SV(h,52+rows*44+6)};
+function s71b(li){return ""}
+// 7:3
+function s73(li){let h=TTL(R("Carrying counts only for something of value","כל הכשר להצניע","טראגן איז נאר א מלאכה ביי א זאך פון ווערט"),li);
+ h+=PAIR(52,R("Something people save","הכשר להצניע ומצניעין כמוהו","א זאך וואס מענטשן האלטן"),R("anyone who carries it is liable","חייב עליו כל אדם","יעדער וואס טראגט – חייב"),RD,R("Something people don't save","שאינו כשר להצניע","א זאך וואס מ׳האלט נישט"),R("only one who saved it himself","אינו חייב אלא המצניעו","נאר דער וואס האט עס אליין געהאלטן"),GD,li);
+ return SV(h,114)}
+// 7:4
+function s74(li){let h=TTL(R("How much animal food makes one liable?","המוציא תבן כמלא פי פרה","וויפל בהמה־עסן מאכט חייב?"),li);
+ h+=LIST(52,[[R("straw","תבן","שטרוי"),R("a cow's mouthful","כמלא פי פרה","א מויל פול פון א קו")],[R("bean stalks","עצה","באבעס־שטענגלעך"),R("a camel's mouthful","כמלא פי גמל","א מויל פול פון א קעמל")],[R("grain stalks","עמיר","תבואה־שטענגלעך"),R("a lamb's mouthful","כמלא פי טלה","א מויל פול פון א לעמעלע")],[R("grass","עשבים","גראז"),R("a kid's mouthful","כמלא פי גדי","א מויל פול פון א ציגעלע")]],li,BL);
+ h+=PAIR(180,R("Animal foods, different shiurim","אינן מצטרפין","בהמה־עסן מיט אנדערע שיעורים"),R("don't add up ✗","✗","גייען נישט צוזאמען ✗"),RD,R("Human foods – all a dried fig","אוכלי אדם – כגרוגרת","מענטשן־עסן – אלע א גרוגרת"),R("add up ✓","מצטרפין ✓","גייען צוזאמען ✓"),G,li);
+ return SV(h,242)}
+REPL({"7-1":[R("How many chatas?","כמה חטאות","וויפיל חטאות"),s71],"7-3":[R("Something of value","הכשר להצניע","א זאך פון ווערט"),s73],"7-4":[R("Animal food","מאכל בהמה","בהמה־עסן"),s74]},"shabbos");
+REPLT("7-2","39 melachos: making bread – 11",R("39 melachos: making bread – 11","ל״ט מלאכות: סדר הפת – 11","ל״ט מלאכות: סדר הפת – 11"),G39(R("Making bread – 11 melachos","סדר הפת – י״א מלאכות","סדר הפת – 11 מלאכות"),BREAD,GD,4),"shabbos");
+REPLT("7-2","39 melachos: making cloth – 13",R("39 melachos: making cloth – 13","ל״ט מלאכות: סדר הבגד – 13","ל״ט מלאכות: סדר הבגד – 13"),G39(R("Making cloth – 13 melachos","סדר הבגד – י״ג מלאכות","סדר הבגד – 13 מלאכות"),CLOTH,BL,3),"shabbos");
+REPLT("7-2","39 melachos: making hides – 7",R("39 melachos: making hides – 7","ל״ט מלאכות: סדר העור – 7","ל״ט מלאכות: סדר העור – 7"),G39(R("Making hides – 7 melachos","סדר העור – ז׳ מלאכות","סדר העור – 7 מלאכות"),HIDE,BR,4),"shabbos");
+(window.PX.shabbos||[]).forEach(x=>{if(x.c+"-"+x.m!=="7-2")return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const i=s.findIndex(v=>v&&v.fig&&v.fig.t&&String(v.fig.t[0]||v.fig.t).indexOf("39 melachos: writing")===0);if(i>=0)s[i]={fig:{t:R("39 melachos: writing, building, fire, carrying – 8","ל״ט מלאכות: כתיבה, בנין, אש, הוצאה – 8","ל״ט מלאכות: כתיבה, בנין, אש, הוצאה – 8"),svg:G39(R("Writing, building, fire, carrying – 8","כתיבה, בנין, אש והוצאה – ח׳ מלאכות","כתיבה, בנין, אש, הוצאה – 8 מלאכות"),REST,RD,3)}}})});
+})();
