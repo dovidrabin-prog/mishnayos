@@ -420,3 +420,66 @@ function bdSawSVG(li){let h=TTL(R("Who saw the moon?","ראוהו בית דין"
  return SV(h,286)}
 REPL({"2-1":[R("Known witnesses","עדים מוכרים","באקאנטע עדים"),knownSVG],"2-6":[R("Checking the witnesses","בדיקת העדים","אויספרעגן די עדים"),checkSVG],"2-8":[R("Rabban Gamliel's moon pictures","דמות צורות לבנות","רבן גמליאל׳ס בילדער פון דער לבנה"),picsSVG],"3-1":[R("Beis din saw it","ראוהו בית דין","בית דין האט געזען"),bdSawSVG]},"roshhashana");
 })();
+
+// Dec 21 (f) – drawn replacements
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const HORN=(x,y,kind,s=1)=>{let p;if(kind==="ram")p=`<path d="M-40 6 Q-28 -26 8 -24 Q34 -22 44 -8 L40 4 Q28 -8 8 -8 Q-20 -8 -30 14Z" fill="#d7b88a" stroke="#8d6e63" stroke-width="2"/>`;else p=`<path d="M-44 -4 L44 -10 L44 -5 L-44 14Z" fill="#cfa86a" stroke="#8d6e63" stroke-width="2"/>`;return `<g transform="translate(${x},${y}) scale(${s})">${p}</g>`};
+// 1:7 – father and son
+function relSVG(li){let h=TTL(R("A father and son saw the new moon","אב ובנו שראו את החודש","א טאטע און זון האבן געזען די לבנה"),li);
+ h+=P(X(200,li),92,BL)+P(X(250,li),96,BL,null,li,12)+T(X(225,li),130,L(R("father and son","אב ובנו","טאטע און זון"),li),{fs:12,c:BL,fw:800});
+ h+=`<path d="M${X(300,li)} 92 L${X(380,li)} 92" stroke="${BL}" stroke-width="2.5"/><path d="M${X(380,li)} 86 L${X(392,li)} 92 L${X(380,li)} 98Z" fill="${BL}" transform="${li?`rotate(180 ${X(386,li)} 92)`:""}"/>`+T(X(440,li),97,L(R("both go","ילכו","ביידע גייען"),li),{fs:13,c:BL,fw:900});
+ h+=BOX(18,146,484,46,G,.07,10)+T(260,166,L(R("Tanna Kamma ✓: they can't testify together – but both go,","תנא קמא ✓: ילכו – לא שמצטרפין זה עם זה,","תנא קמא ✓: נישט צוזאמען – אבער ביידע גייען,"),li),{fs:12,c:G,fw:800})+T(260,184,L(R("in case one is disqualified, the other joins someone else","אלא שאם יפסל אחד מהן – יצטרף השני עם אחר","טאמער ווערט איינער פסול – גייט דער צווייטער מיט אן אנדערן"),li),{fs:12,c:G,fw:800});
+ h+=BOX(18,200,484,38,GR,.05,10)+T(260,224,L(R("Rabbi Shimon: relatives are valid for the new moon","רבי שמעון: אב ובנו וכל הקרובין כשרין לעדות החודש","רבי שמעון: קרובים זענען כשר פאר עדות החודש"),li),{fs:12,c:GR,fw:800});
+ h+=T(260,258,L(R("Toviah the doctor: the kohanim took him + his son, not his slave;","טוביה הרופא: קבלו הכהנים אותו ואת בנו, ופסלו את עבדו;","טוביה הרופא: די כהנים – ער און זיין זון, נישט דער קנעכט;"),li),{fs:11,c:"#37474f",fw:700})+T(260,276,L(R("beis din took him + his freed slave, not his son","ובית דין קבלו אותו ואת עבדו, ופסלו את בנו","בית דין – ער און דער באפרייטער קנעכט, נישט דער זון"),li),{fs:11,c:"#37474f",fw:700});
+ return SV(h,288)}
+// 3:5 – Yovel and Rosh Hashana
+function yovSVG(li){let h=TTL(R("Yovel is like Rosh Hashana for the shofar","שוה היובל לראש השנה לתקיעה ולברכות","יובל איז ווי ראש השנה פארן שופר"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,56,236,84,GD,.05,12)+T(a+118,80,L(R("Rosh Hashana","ראש השנה","ראש השנה"),li),{fs:14,c:GD,fw:900})+HORN(a+118,114,"ram",.8);
+ h+=BOX(b,56,236,84,BL,.05,12)+T(b+118,80,L(R("Yom Kippur of Yovel","יום הכפורים של יובל","יום כפור פון יובל"),li),{fs:14,c:BL,fw:900})+HORN(b+118,114,"ram",.8);
+ h+=BOX(18,152,484,38,GR,.05,10)+T(260,176,L(R("Tanna Kamma: the same shofar for both","תנא קמא: שוה היובל לראש השנה","תנא קמא: דער זעלבער שופר פאר ביידע"),li),{fs:12,c:GR,fw:800});
+ h+=BOX(18,196,484,38,GR,.05,10)+T(260,220,L(R("Rabbi Yehuda: Rosh Hashana – rams'; Yovel – ibex","רבי יהודה: בראש השנה – בזכרים; וביובלות – ביעלים","רבי יהודה: ראש השנה – ווידערס; יובל – יעל"),li),{fs:12,c:GR,fw:800});
+ h+=BOX(18,240,484,38,G,.07,10)+T(260,264,L(R("Halacha (Bartenura): both with a bent rams' horn","הלכה: בשניהם בשל איל כפוף","הלכה (ברטנורא): ביידע מיט א געבויגענעם ווידער-הארן"),li),{fs:12,c:G,fw:800});
+ return SV(h,290)}
+// 4:2 – Yerushalayim vs Yavneh
+function yerSVG(li){let h=TTL(R("Shofar on Shabbos: Yerushalayim vs. Yavneh","ירושלים יתירה על יבנה","שופר שבת: ירושלים קעגן יבנה"),li);
+ const a=X(18,li,236),b=X(266,li,236),ca=a+118,cb=b+118;
+ h+=BOX(a,56,236,190,GD,.05,12)+T(ca,80,L(R("Yerushalayim","ירושלים","ירושלים"),li),{fs:17,c:GD,fw:900})+`<circle cx="${ca}" cy="150" r="58" fill="${GD}" fill-opacity=".08" stroke="${GD}" stroke-dasharray="5 4"/><rect x="${ca-24}" y="134" width="48" height="32" fill="${GD}" fill-opacity=".3" stroke="${GD}"/>`+[[-44,-30],[44,-30],[-40,34],[40,34]].map(([dx,dy])=>`<rect x="${ca+dx-9}" y="${150+dy-8}" width="18" height="16" fill="#fff" stroke="${G}"/>`).join("")+OK(ca,240-6);
+  h+=BOX(b,56,236,190,BL,.05,12)+T(cb,80,L(R("Yavneh","יבנה","יבנה"),li),{fs:17,c:BL,fw:900})+`<rect x="${cb-24}" y="134" width="48" height="32" fill="${BL}" fill-opacity=".3" stroke="${BL}"/>`+[[-60,-30],[60,-30],[-56,34],[56,34]].map(([dx,dy])=>`<rect x="${cb+dx-9}" y="${150+dy-8}" width="18" height="16" fill="#fff" stroke="${RD}"/>`).join("");
+ h+=T(260,268,L(R("Yerushalayim: also every town around it","ירושלים: גם כל עיר שסביבה","ירושלים: אויך יעדע שטאט ארום"),li),{fs:15,c:GD,fw:800});
+ h+=T(260,290,L(R("that sees, hears, is near and can come","שהיא רואה ושומעת וקרובה ויכולה לבוא","וואס זעט, הערט, איז נאנט און קען קומען"),li),{fs:14,c:GD,fw:800});
+ h+=T(260,318,L(R("Yavneh: only in the beis din itself","ביבנה – בבית דין בלבד","יבנה: נאר אינעם בית דין אליין"),li),{fs:15,c:BL,fw:800});
+ return SV(h,330)}
+// 4:3 – lulav seven days
+function lulSVG(li){let h=TTL(R("Lulav: how many days?","לולב – כמה ימים","לולב: וויפיל טעג?"),li);
+ const row=(y,lab,col,n)=>{h+=T(X(80,li),y+20,L(lab,li),{fs:fs(L(lab,li),15,14),c:col,fw:900});for(let i=0;i<7;i++){const x=X(160+i*48,li,40),on=i<n;h+=`<rect x="${x}" y="${y}" width="40" height="30" rx="6" fill="${on?col:"#eceff1"}" fill-opacity="${on?.25:1}" stroke="${on?col:"#cfd8dc"}"/>`+T(x+20,y+21,String(i+1),{fs:15,c:on?col:"#b0bec5",fw:900})}};
+ h+=T(260,66,L(R("At first","בראשונה","אמאל"),li),{fs:15,c:"#37474f",fw:900});
+ row(78,R("in the Mikdash","במקדש","אין מקדש"),GD,7);row(116,R("in the country","במדינה","אין דער מדינה"),GR,1);
+ h+=T(260,174,L(R("After the Churban – Rabban Yochanan ben Zakkai","משחרב בית המקדש – התקין רבן יוחנן בן זכאי","נאכן חורבן – רבן יוחנן בן זכאי"),li),{fs:15,c:"#37474f",fw:900});
+ row(186,R("everywhere","בכל מקום","אומעטום"),BL,7);
+ h+=T(260,240,L(R("seven days everywhere – zecher laMikdash","שיהא לולב ניטל במדינה שבעה – זכר למקדש","זיבן טעג אומעטום – זכר למקדש"),li),{fs:14,c:BL,fw:800});
+ h+=T(260,262,L(R("and the whole day of the Omer-waving (16 Nisan) – new grain is forbidden","ושיהא יום הנף כולו אסור","און דער גאנצער טאג פון הנפת העומר – חדש איז אסור"),li),{fs:13,c:"#37474f",fw:700});
+ return SV(h,274)}
+REPL({"1-7":[R("Father and son","אב ובנו","טאטע און זון"),relSVG],"3-5":[R("Yovel and Rosh Hashana","יובל וראש השנה","יובל און ראש השנה"),yovSVG],"4-2":[R("Yerushalayim vs. Yavneh","ירושלים ויבנה","ירושלים און יבנה"),yerSVG],"4-3":[R("Takanos after the Churban","תקנות רבן יוחנן בן זכאי","תקנות נאכן חורבן"),lulSVG]},"roshhashana");
+})();
