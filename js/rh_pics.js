@@ -483,3 +483,62 @@ function lulSVG(li){let h=TTL(R("Lulav: how many days?","לולב – כמה י�
  return SV(h,274)}
 REPL({"1-7":[R("Father and son","אב ובנו","טאטע און זון"),relSVG],"3-5":[R("Yovel and Rosh Hashana","יובל וראש השנה","יובל און ראש השנה"),yovSVG],"4-2":[R("Yerushalayim vs. Yavneh","ירושלים ויבנה","ירושלים און יבנה"),yerSVG],"4-3":[R("Takanos after the Churban","תקנות רבן יוחנן בן זכאי","תקנות נאכן חורבן"),lulSVG]},"roshhashana");
 })();
+
+// Dec 21 (g) – drawn replacements
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const SH=(x,y,s=.45)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-40 6 Q-28 -26 8 -24 Q34 -22 44 -8 L40 4 Q28 -8 8 -8 Q-20 -8 -30 14Z" fill="#d7b88a" stroke="#8d6e63" stroke-width="3"/></g>`;
+// 4:5 – order of brachos in Mussaf
+function mussafSVG(li){let h=TTL(R("The brachos of Mussaf on Rosh Hashana","סדר ברכות של ראש השנה","די ברכות פון מוסף ראש השנה"),li);
+ const B=[[R("Avos","אבות","אבות"),0],[R("Gevuros","גבורות","גבורות"),0],[R("Kedushas Hashem","קדושת השם","קדושת השם"),0],[R("Malchuyos|with Kedushas HaYom","מלכיות|עם קדושת היום","מלכיות|מיט קדושת היום"),1],[R("Zichronos","זכרונות","זכרונות"),1],[R("Shofaros","שופרות","שופרות"),1],[R("Avodah","עבודה","עבודה"),0],[R("Hoda'ah","הודאה","הודאה"),0],[R("Birkas Kohanim","ברכת כהנים","ברכת כהנים"),0]];
+ B.forEach((b,i)=>{const col=i<3?0:i<6?1:2,row=i%3,x=X(18+col*164,li,154),y=56+row*50,on=b[1];h+=`<rect x="${x}" y="${y}" width="154" height="42" rx="8" fill="${on?GD:"#eceff1"}" fill-opacity="${on?.18:1}" stroke="${on?GD:"#b0bec5"}" stroke-width="${on?2:1}"/>`+(L(b[0],li).includes("|")?T(x+(li?96:58),y+19,(i+1)+". "+L(b[0],li).split("|")[0],{fs:13,c:GD,fw:800})+T(x+(li?96:58),y+35,L(b[0],li).split("|")[1],{fs:10,c:GD,fw:700}):T(x+(on?(li?96:58):77),y+26,(i+1)+". "+L(b[0],li),{fs:fs((i+1)+". "+L(b[0],li),13,(on?15:20)),c:on?GD:"#455a64",fw:800}))+(on?SH(li?x+28:x+126,y+22):"")});
+ h+=T(260,226,L(R("Rabbi Akiva ✓: Malchuyos with Kedushas HaYom – and blow","רבי עקיבא ✓: אומר מלכיות עם קדושת היום ותוקע","רבי עקיבא ✓: מלכיות מיט קדושת היום – און מ׳בלאזט"),li),{fs:13,c:G,fw:800});
+ h+=T(260,250,L(R("Rabbi Yochanan ben Nuri: with Kedushas Hashem – no blowing","רבי יוחנן בן נורי: עם הקדושות – ואינו תוקע","רבי יוחנן בן נורי: מיט קדושת השם – נישט בלאזן"),li),{fs:13,c:GR,fw:800});
+ return SV(h,264)}
+// 4:6 – how many pesukim
+function pesSVG(li){let h=TTL(R("How many pesukim in each part?","אין פוחתין מעשרה","וויפיל פסוקים אין יעדן חלק?"),li);
+ const parts=[R("Malchuyos","מלכיות","מלכיות"),R("Zichronos","זכרונות","זכרונות"),R("Shofaros","שופרות","שופרות")];
+ const row=(y,n,col,lab)=>{h+=T(X(88,li),y+18,L(lab,li),{fs:fs(L(lab,li),12,24),c:col,fw:900});parts.forEach((p,k)=>{const x0=X(176+k*112,li,108);h+=T(x0+54,y-4,L(p,li),{fs:11,c:"#607d8b",fw:800});for(let i=0;i<10;i++){const xx=x0+2+i*10.4;h+=`<rect x="${xx}" y="${y+4}" width="8.4" height="18" rx="2" fill="${i<n?col:"#eceff1"}" fill-opacity="${i<n?.7:1}" stroke="${i<n?col:"#cfd8dc"}"/>`}})};
+ row(72,10,GR,R("Tanna Kamma","תנא קמא","תנא קמא"));row(124,3,G,R("Rabbi Yochanan ben Nuri ✓","רבי יוחנן בן נורי ✓","רבי יוחנן בן נורי ✓"));
+ h+=T(260,176,L(R("3 of each is enough: one from Torah, one from Kesuvim, one from Neviim","שלש שלש: אחת מן התורה, אחת מן הכתובים, אחת מן הנביאים","דריי פון יעדן: תורה, כתובים, נביאים"),li),{fs:12,c:G,fw:800});
+ h+=BOX(18,190,484,38,RD,.05,10)+T(260,214,L(R("No pesukim of punishment","אין מזכירין זכרון מלכות ושופר של פורענות","קיין פסוקים פון שטראף"),li),{fs:13,c:RD,fw:800});
+ h+=T(260,250,L(R("Begin with Torah, complete with Neviim","מתחיל בתורה ומשלים בנביא","מ׳הייבט אן מיט תורה, מ׳ענדיגט מיט נביא"),li),{fs:13,c:"#37474f",fw:800});
+ return SV(h,264)}
+// 4:7 – who blows
+function whoSVG(li){let h=TTL(R("Rosh Hashana: shofar with Mussaf","בראש השנה – השני מתקיע","ראש השנה: שופר ביי מוסף"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,56,236,130,BL,.05,12)+T(a+118,82,L(R("1st chazzan – Shacharis","הראשון – שחרית","ערשטער חזן – שחרית"),li),{fs:13,c:BL,fw:900})+P(a+118,124,BL)+T(a+118,170,L(R("Hallel (on days of Hallel)","בשעת ההלל – הראשון","הלל – ביי שחרית"),li),{fs:12,c:"#37474f",fw:800});
+ h+=BOX(b,56,236,130,GD,.05,12)+T(b+118,82,L(R("2nd chazzan – Mussaf","השני – מוסף","צווייטער חזן – מוסף"),li),{fs:13,c:GD,fw:900})+P(b+100,124,GD)+SH(b+150,120,.6)+T(b+118,170,L(R("the shofar is blown here","השני מתקיע","דא בלאזט מען שופר"),li),{fs:12,c:"#37474f",fw:800});
+ h+=T(260,206,L(R("Why? Once, enemies thought the morning blasts were a call to war,","בשעת גזירה שנו – שפעם אחת תקעו בשחרית,","פארוואס? איינמאל האבן די שונאים געמיינט אז דאס בלאזן אינדערפרי"),li),{fs:12,c:G,fw:700});
+ h+=T(260,224,L(R("so the shofar was moved to Mussaf","וכסבורים האויבים שעליהם הם באים","איז א סימן פון מלחמה – דערפאר בלאזט מען ביי מוסף"),li),{fs:12,c:G,fw:700});
+ return SV(h,238)}
+// 4:8 – shofar on Yom Tov
+function ytSVG(li){let h=TTL(R("Getting a shofar on Yom Tov","שופר של ראש השנה","א שופר יום טוב"),li);
+ const no=[R("walk past the techum","מעבירין עליו את התחום","גיין חוץ לתחום"),R("clear away rubble","מפקחין עליו את הגל","אפראמען א הויפן"),R("climb a tree","עולין באילן","קריכן אויף א בוים"),R("ride an animal","רוכבין על גבי בהמה","רייטן אויף א בהמה"),R("swim","שטין על פני המים","שווימען"),R("cut it","חותכין אותו","שניידן"),];
+ no.forEach((t,i)=>{const col=i%3,row=Math.floor(i/3),x=X(18+col*164,li,154),y=56+row*50;h+=`<rect x="${x}" y="${y}" width="154" height="42" rx="8" fill="${RD}" fill-opacity=".06" stroke="${RD}"/>`+T(x+(li?140:14),y+27,"✗",{fs:16,c:RD,fw:900})+T(x+(li?70:84),y+26,L(t,li),{fs:fs(L(t,li),12,17),c:"#37474f",fw:800})});
+ h+=T(260,170,L(R("not for a shofar – not even a shevus","אין עושין לו – ולא דבר שהוא משום שבות","פאר א שופר נישט – אפילו נישט קיין שבות"),li),{fs:12,c:RD,fw:800});
+ h+=BOX(18,184,484,38,G,.07,10)+T(260,208,L(R("✓ allowed: putting water or wine into it","✓ רוצה ליתן לתוכו מים או יין – יתן","✓ מותר: אריינגיסן וואסער אדער וויין"),li),{fs:13,c:G,fw:800});
+ h+=T(260,244,L(R("Children may blow – one teaches them · practicing → not yotzei","אין מעכבין את התינוקות – מתעסקין עמהן · המתעסק לא יצא","קינדער מעגן בלאזן · ווער ס׳איבט זיך – נישט יוצא"),li),{fs:12,c:"#37474f",fw:700});
+ return SV(h,258)}
+REPL({"4-5":[R("The order of Mussaf","סדר ברכות","דער סדר פון מוסף"),mussafSVG],"4-6":[R("Pesukim in Mussaf","פסוקים","פסוקים"),pesSVG],"4-7":[R("Who leads?","העובר לפני התיבה","ווער דאווענט פאר?"),whoSVG],"4-8":[R("Getting a shofar on Yom Tov","שופר ביום טוב","א שופר יום טוב"),ytSVG]},"roshhashana");
+})();
