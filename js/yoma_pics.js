@@ -905,3 +905,57 @@ function teshSVG(li){let h=TTL(R("Teshuvah and Yom Kippur","האומר אחטא 
  return SV(h,242)}
 REPL({"8-4":[R("Children and Yom Kippur","התינוקות","קינדער"),kidsSVG],"8-5":[R("Pikuach nefesh","פיקוח נפש","פיקוח נפש"),sickSVG],"8-6":[R("Bulmus · a mad dog","בולמוס","בולמוס"),bulSVG],"8-7":[R("A building collapse","מפולת","א מפולת"),colSVG],"8-8":[R("What atones?","מה מכפר","וואס איז מכפר?"),atoneSVG],"8-9":[R("Teshuvah and Yom Kippur","תשובה ויום הכפורים","תשובה און יום כיפור"),teshSVG]},"yoma");
 })();
+
+// Dec 21 (x) – drawn replacements for the older emoji panels
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPLT=(mas,key,title,t,fn)=>(window.PX[mas]||[]).forEach(x=>{if(x.c+"-"+x.m!==key)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const i=s.findIndex(v=>v&&v.fig&&v.fig.t&&(v.fig.t[0]===title||v.fig.t===title));if(i>=0)s[i]={fig:{t:t,svg:fn}}})});
+const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800});
+const ROW=(y,txt,li,c)=>BOX(18,y,484,30,c,.05,8)+TXT(260,y+20,txt,li,c,66,11);
+const PAIR=(y,t1,s1,c1,t2,s2,c2,li)=>{const a=X(18,li,236),b=X(266,li,236);return BOX(a,y,236,50,c1,.05,8)+TXT(a+118,y+20,t1,li,c1,30,11)+TXT(a+118,y+38,s1,li,"#37474f",32,11)+BOX(b,y,236,50,c2,.05,8)+TXT(b+118,y+20,t2,li,c2,30,11)+TXT(b+118,y+38,s2,li,"#37474f",32,11)};
+const LIST=(y,rows,li,c)=>{let h="";rows.forEach((r,i)=>{const yy=y+i*30;const cc=r[2]||c;h+=`<rect x="18" y="${yy}" width="484" height="28" rx="6" fill="${cc}" fill-opacity=".05" stroke="${cc}"/>`+TXT(X(140,li),yy+19,r[0],li,cc,30,11)+TXT(X(375,li),yy+19,r[1],li,"#37474f",32,11)});return h};
+const CELLS=(y,items,li,c,per)=>{let h="";const w=(484-(per-1)*6)/per;items.forEach((t,i)=>{const r=Math.floor(i/per),k=i%per;const x=X(18+k*(w+6),li,w),yy=y+r*44;h+=BOX(x,yy,w,38,c,.06,8)+TXT(x+w/2,yy+24,t,li,"#37474f",w/7.2,11)});return h};
+const Q=(y,t,li)=>TXT(260,y,t,li,BL,60);
+const GRID=(y,W,rows,li)=>{let h="";rows.forEach((r,i)=>{let x=18;r.forEach((c,j)=>{const xx=li?520-x-W[j]:x;const isS=typeof c==="string";const col=isS?(c.indexOf("✓")>=0?G:c.indexOf("✗")>=0?RD:"#37474f"):(i==0?BL:j==0?GD:"#37474f");h+=`<rect x="${xx}" y="${y+i*30}" width="${W[j]}" height="30" fill="${i==0?"#e8eaf6":"#fff"}" stroke="#90a4ae"/>`+(isS?T(xx+W[j]/2,y+i*30+20,c,{fs:13,c:col,fw:800}):TXT(xx+W[j]/2,y+i*30+20,c,li,col,W[j]/6.8,11));x+=W[j]});});return h};
+const M="yoma";
+REPLT(M,"1-1","The week before",R("The week before","השבוע שלפני","די וואך פאר"),li=>{let h=TTL(R("Seven days before Yom Kippur","שבעת ימים קודם יוה״כ","זיבן טעג פאר יום כיפור"),li);
+ h+=PAIR(52,R("The Kohen Gadol moves","מפרישין כהן גדול מביתו","דער כהן גדול גייט אוועק"),R("to the Palhedrin chamber","ללשכת פלהדרין","צו דער לשכת פלהדרין"),BL,R("Another kohen is prepared","מתקינין לו כהן אחר","מ׳גרייט צו אן אנדערן כהן"),R("in case he becomes pasul","שמא יארע בו פסול","טאמער ווערט ער פסול"),BL,li);
+ h+=TXT(260,126,R("Another wife prepared too?","אף אשה אחרת?","אויך אן אנדער ווייב?"),li,BL,60);
+ h+=PAIR(136,R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),R("yes – “his household” is his wife","וכפר בעדו ובעד ביתו","יא – ״ביתו״ איז זיין ווייב"),GR,R("Chachamim ✓","חכמים ✓","חכמים ✓"),R("no – then there's no end to it","אם כן אין לדבר סוף","ניין – אנדערש איז קיין סוף"),G,li);
+ return SV(h,198)});
+REPLT(M,"2-6","Tamid · ram · bull",R("The ram – eleven kohanim","איל באחד עשר","דער איל – עלף כהנים"),li=>{let h=TTL(R("The ram is brought by eleven kohanim","איל קרב באחד עשר","דער איל ווערט געבראכט מיט עלף כהנים"),li);
+ h+=CELLS(52,[R("meat – 5","הבשר בחמשה","פלייש – 5"),R("innards – 2","הקרבים – 2","אינגעווייד – 2"),R("flour – 2","הסלת – 2","מעל – 2"),R("wine – 2","היין – 2","וויין – 2")],li,BL,4);
+ h+=ROW(104,R("5 + 2 + 2 + 2 = 11 kohanim","\u2066 5 + 2 + 2 + 2 = 11 \u2069","\u2066 5 + 2 + 2 + 2 = 11 \u2069 כהנים"),li,G);
+ return SV(h,146)});
+REPLT(M,"4-1","The two lots",R("The two lots","שני הגורלות","די צוויי גורלות"),li=>{let h=TTL(R("The two lots","טרף בקלפי","די צוויי גורלות"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,52,236,70,G,.05,10)+`<rect x="${a+14}" y="60" width="22" height="22" rx="3" fill="#ffd54f" stroke="#f57f17"/>`+TXT(a+118,76,R("“For Hashem”","לה׳","״לה׳״"),li,G,22,12)+TXT(a+118,104,R("in his right → the Segan: raise it","בימינו – הסגן אומר הגבה ימינך","אין רעכטס ← דער סגן: ״הייב אויף״"),li,"#37474f",32,11);
+ h+=BOX(b,52,236,70,GD,.05,10)+`<rect x="${b+14}" y="60" width="22" height="22" rx="3" fill="#ffd54f" stroke="#f57f17"/>`+TXT(b+118,76,R("“For Azazel”","לעזאזל","״לעזאזל״"),li,GD,22,12)+TXT(b+118,104,R("in his left → head of the beis av","בשמאל – ראש בית אב","אין לינקס ← ראש בית אב"),li,"#37474f",32,11);
+ h+=TXT(260,146,R("What does he say when placing it?","מה אומר?","וואס זאגט ער?"),li,BL,60);
+ h+=PAIR(156,R("Tanna Kamma ✓","תנא קמא ✓","תנא קמא ✓"),R("“To Hashem – a chatas”","לה׳ חטאת","״לה׳ חטאת״"),G,R("Rabbi Yishmael","רבי ישמעאל","רבי ישמעאל"),R("only “To Hashem”","לה׳ בלבד","נאר ״לה׳״"),GR,li);
+ return SV(h,218)});
+REPLT(M,"6-4","Ten booths",R("Ten booths","עשר סוכות","צען סוכות"),li=>{let h=TTL(R("Ten booths on the way out","עשר סוכות","צען סוכות אויפן וועג"),li);
+ for(let i=0;i<10;i++){const x=X(42+i*48,li);h+=`<path d="M${x-14} 96 l14 -16 l14 16Z" fill="#a5d6a7" stroke="#2e7d32"/><rect x="${x-14}" y="96" width="28" height="16" fill="#c8e6c9" stroke="#2e7d32"/>`+T(x,128,String(i+1),{fs:11,c:G,fw:800})}
+ h+=ROW(142,R("10 booths · 90 ris = 12 mil","עשר סוכות, תשעים ריס – שנים עשר מיל","10 סוכות · 90 ריס = 12 מיל"),li,BL);
+ h+=ROW(178,R("A ramp – because of the Babylonians pulling its hair","כבש עשו לו – מפני הבבליים","א כבש – צוליב די בבלים וואס האבן געריסן די האר"),li,GD);
+ return SV(h,220)});
+})();
