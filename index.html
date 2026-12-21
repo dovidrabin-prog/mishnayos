@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.635",t:"2026-12-21T15:33:00Z"}</script><meta name="rating" content="general"><meta name="description" content="MyMishna – Torah learning for children and families: Mishnayos and Daf Yomi explained in Yiddish, Hebrew and English.">
+<head><script>window.BUILD={v:"3.637",t:"2026-12-21T17:58:08Z"}</script><meta name="rating" content="general"><meta name="description" content="MyMishna – Torah learning for children and families: Mishnayos and Daf Yomi explained in Yiddish, Hebrew and English.">
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4094,8 +4094,38 @@ function mk(){const sp=document.getElementById("setp");if(!sp)return;let d=docum
  const lb=sp.querySelector('.sp-h[data-l="lang"]'),ls=lb&&lb.closest(".sp-sec");
  if(ls){ls.id="combo";const hd=sp.querySelector(".sh");if(hd&&hd.nextElementSibling!==ls)hd.insertAdjacentElement("afterend",ls);{const lc=ls.lastElementChild;if(lc!==d&&!(lc&&lc.id==="syncsec"&&lc.previousElementSibling===d))ls.appendChild(d)}}
  else{const rf=document.getElementById("rfBtn"),rs=rf&&rf.closest(".sp-sec");if(rs&&d.nextElementSibling!==rs)rs.insertAdjacentElement("beforebegin",d)}
- const sig=L+JSON.stringify(S);if(d.dataset.sig===sig)return;d.dataset.sig=sig;const op=d.open;
- d.innerHTML="<summary>"+TITLE[L]+"</summary>"+OPT.map(o=>'<label><input type="checkbox" data-k="'+o[0]+'"'+(on(o[0])?" checked":"")+"> "+(o[2][L]||o[2].en)+"</label>").join("");d.open=op}
+ const sig=L+JSON.stringify(S);if(d.dataset.sig===sig){offRow(d);return}d.dataset.sig=sig;const op=d.open;
+ d.innerHTML="<summary>"+TITLE[L]+"</summary>"+OPT.map(o=>'<label><input type="checkbox" data-k="'+o[0]+'"'+(on(o[0])?" checked":"")+"> "+(o[2][L]||o[2].en)+"</label>").join("");d.open=op;offRow(d)}
+
+// ---- Save everything for offline (installed app works without internet) ----
+const OFF={yi:["📥 אראפלאדן אלעס פאר אן אינטערנעט","לאדט אראפ…","✓ אלעס אראפגעלאדן – ארבעט אן אינטערנעט","⚠️ האט נישט געקענט אלעס אראפלאדן – פרובירט נאכאמאל מיט אינטערנעט","🔄 עס איז דא א נייע ווערסיע – לאדט נאכאמאל אראפ","(אן די הערן־רעקארדירונגען)"],
+ he:["📥 הורדת הכל לשימוש ללא אינטרנט","מוריד…","✓ הכל הורד – עובד ללא אינטרנט","⚠️ לא הצלחנו להוריד הכל – נסו שוב עם אינטרנט","🔄 יש גרסה חדשה – הורידו שוב","(ללא ההקלטות)"],
+ en:["📥 Save everything for offline","Saving…","✓ Everything saved – works without internet","⚠️ Couldn't save everything – try again online","🔄 A new version is out – save again","(not including the audio)"]};
+const OKEY="mish-offline";const CN="mishnayos-v3";
+const offList=()=>{const u=new Set(["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png"]);
+ document.querySelectorAll('script[src]').forEach(e=>{const a=e.getAttribute("src");if(a&&/^js\/.*\?v=/.test(a))u.add(a)});
+ const Z=window.LAZY||{};Object.keys(Z).forEach(k=>(Z[k]||[]).forEach(x=>u.add(x)));return [...u]};
+const bv=()=>(window.BUILD&&BUILD.v)||"";
+let busy=0,msg="";
+function offRow(d){if(!("caches" in window))return;const L=lg(),T=OFF[L]||OFF.en;let r=d.querySelector("#offRow");
+ if(!r){r=document.createElement("div");r.id="offRow";r.style.cssText="padding:8px 4px 4px;font:600 14px Heebo,sans-serif";d.appendChild(r)}
+ let st={};try{st=JSON.parse(localStorage.getItem(OKEY)||"{}")}catch(e){}
+ const lab=busy?T[1]+" "+msg:(st.v?(st.v===bv()?T[2]:T[4]):"");
+ const sig=L+"|"+lab+"|"+busy;if(r.dataset.sig===sig)return;r.dataset.sig=sig;
+ r.innerHTML='<button type="button" id="offBtn" style="font:800 14px Heebo,sans-serif;padding:7px 12px;border-radius:10px;border:2px solid #1d3e7a;background:#fff;color:#1d3e7a;cursor:pointer"'+(busy?" disabled":"")+">"+T[0]+'</button> <span style="font-size:12px;color:#607d8b">'+T[5]+"</span>"+(lab?'<div style="margin-top:6px">'+lab+"</div>":"");
+ r.querySelector("#offBtn").onclick=saveAll}
+async function saveAll(){if(busy)return;busy=1;const T=OFF[lg()]||OFF.en;const list=offList();let n=0,bad=0;
+ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
+ const upd=()=>{msg=n+"/"+list.length;const d=document.getElementById("sitesec");d&&offRow(d)};upd();
+ try{const c=await caches.open(CN);let i=0;
+  const work=async()=>{while(i<list.length){const u=list[i++];try{if(!(await c.match(u))){const r=await fetch(u,{cache:"reload"});if(!r.ok)throw 0;await c.put(u,r)}}catch(e){bad++}n++;upd()}};
+  await Promise.all([work(),work(),work(),work()]);
+  // drop old copies of files that have a newer version now
+  const keep=new Set(list.map(u=>new URL(u,location.href).href));
+  for(const q of await c.keys()){const x=new URL(q.url);if(x.searchParams.has("v")&&/\.js$/.test(x.pathname)&&!keep.has(x.href))await c.delete(q)}
+ }catch(e){bad++}
+ busy=0;msg="";try{if(!bad)localStorage.setItem(OKEY,JSON.stringify({v:bv(),t:Date.now()}));else localStorage.removeItem(OKEY)}catch(e){}
+ const d=document.getElementById("sitesec");if(d){offRow(d);if(bad){const r=d.querySelector("#offRow");r&&r.insertAdjacentHTML("beforeend",'<div style="margin-top:6px;color:#c62828">'+T[3]+"</div>")}}}
 (function(){const c=document.createElement("style");c.textContent="#combo{border:2px solid #d9c9a0;border-radius:14px;background:#fffaf0;padding:10px 12px}#combo #hearRow{margin-top:8px;padding-top:8px;border-top:1px dashed #e2d6b8}#combo #hearRow .hl{display:inline-block;margin:0 0 6px}#combo #hearRow .hb{flex-wrap:wrap;gap:5px}#combo #hearRow button{padding:4px 9px;font-size:13px;white-space:nowrap}#combo>#sitesec{margin:8px 0 0!important;padding-top:8px;border-top:1px dashed #e2d6b8;border-inline:0;border-bottom:0;border-radius:0;background:none}";document.head.appendChild(c)})();
 apply();
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>{apply();mk()});else mk();
