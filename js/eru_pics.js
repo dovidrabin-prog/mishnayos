@@ -474,3 +474,72 @@ function e35(li){let h=TTL(R("Two eruvin – east and west – decide later","מ
  return SV(h,272)}
 REPL({"3-1":[R("Any food","בכל מערבין","יעדע עסן"),e31],"3-2":[R("Which food; who brings it","איזה מאכל; ביד מי","וועלכע עסן; ווער"),e32],"3-3":[R("Where it was put","היכן נתנו","וואו"),e33],"3-4":[R("Before or after dark","מבעוד יום או משחשכה","פאר אדער נאך נאכט"),e34],"3-5":[R("Two eruvin","שני ערובין","צוויי עירובין"),e35]},"eruvin");
 })();
+
+// Dec 21 (e) – drawn replacements for emoji panels
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800});
+const DAY=(x,y,t,c)=>`<rect x="${x-46}" y="${y}" width="92" height="30" rx="6" fill="${c}" fill-opacity=".14" stroke="${c}"/>`+T(x,y+20,t,{fs:12,c:c,fw:800});
+const BREAD=(x,y)=>`<path d="M${x-12} ${y+6} q0 -14 12 -14 q12 0 12 14Z" fill="#d7a86e" stroke="#8d6e63" stroke-width="2"/>`;
+// 3:6
+function e36(li){let h=TTL(R("Yom Tov next to Shabbos – two eruvin?","יום טוב הסמוך לשבת","יום טוב לעבן שבת – צוויי עירובין?"),li);
+ const d1=X(170,li),d2=X(350,li);h+=DAY(d1,56,L(R("Day 1","יום ראשון","טאג 1"),li),GD)+DAY(d2,56,L(R("Day 2","יום שני","טאג 2"),li),BL);
+ h+=BOX(18,96,484,52,G,.06,10)+TXT(260,116,R("Rabbi Eliezer ✓: two eruvin, two directions – they are two kedushos","רבי אליעזר ✓: שני ערובין לשתי רוחות – שתי קדושות","רבי אליעזר ✓: צוויי עירובין, צוויי זייטן – צוויי קדושות"),li,G,66,11)+TXT(260,136,R("east for day 1, west for day 2 (or the reverse)","ערובי הראשון למזרח והשני למערב","מזרח פאר טאג 1, מערב פאר טאג 2"),li,"#37474f",66,11);
+ h+=BOX(18,154,484,52,GR,.05,10)+TXT(260,174,R("Chachamim: one direction for both days – or none at all","חכמים: מערב לרוח אחת או אינו מערב כל עיקר","חכמים: איין זייט פאר ביידע טעג – אדער גארנישט"),li,GR,66,11)+TXT(260,194,R("Day 1: bring it, wait for dark, take it back · Day 2: eat it after dark","מוליכו בראשון, מחשיך עליו ונוטלו; בשני מחשיך עליו ואוכלו","טאג 1: ברענגען, ווארטן ביז נאכט, צוריקנעמען · טאג 2: עסן נאך נאכט"),li,"#607d8b",68,11);
+ h+=TXT(260,228,R("Eaten on day 1 → it works for day 1 only","נאכל בראשון – ערובו לראשון ואינו ערוב לשני","געגעסן טאג 1 → נאר פאר טאג 1"),li,RD,64,11);
+ return SV(h,240)}
+// 3:7
+function e37(li){let h=TTL(R("Rosh Hashana – two days out of doubt","ראש השנה שהיה ירא שמא תתעבר","ראש השנה – צוויי טעג צוליב א ספק"),li);
+ const d1=X(170,li),d2=X(350,li);h+=DAY(d1,56,L(R("Day 1","יום ראשון","טאג 1"),li),GD)+DAY(d2,56,L(R("Day 2","יום שני","טאג 2"),li),GD)+TXT(260,108,R("(they feared Elul might be extended)","שמא יעברו את אלול","(זיי האבן מורא געהאט אז אלול ווערט מעובר)"),li,"#607d8b",64,11);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,120,236,62,GR,.05,10)+TXT(a+118,142,R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),li,GR,30)+TXT(a+118,164,R("two eruvin – one for each day","מערב שני ערובין","צוויי עירובין – איינס פאר יעדן טאג"),li,"#37474f",32,11);
+ h+=BOX(b,120,236,62,G,.06,10)+TXT(b+118,142,R("Chachamim ✓","חכמים ✓ – לא הודו לו","חכמים ✓"),li,G,30)+TXT(b+118,164,R("no – it is one kedusha","קדושה אחת היא","ניין – ס׳איז איין קדושה"),li,"#37474f",32,11);
+ return SV(h,192)}
+// 3:8
+function e38(li){let h=TTL(R("Rabbi Yehuda: a condition on the basket and the egg","מתנה אדם על הכלכלה","רבי יהודה: א תנאי אויף דעם קארב און דעם איי"),li);
+ const BASK=(x,y)=>`<path d="M${x-24} ${y-6} h48 l-6 24 h-36Z" fill="#d7a86e" stroke="#8d6e63" stroke-width="2"/>`+[[-10,-12,"#e53935"],[2,-14,"#ffb300"],[13,-11,"#7cb342"]].map(([a,b,c])=>`<circle cx="${x+a}" cy="${y+b}" r="6" fill="${c}"/>`).join("");
+ h+=BASK(X(70,li),86)+`<ellipse cx="${X(70,li)}" cy="148" rx="11" ry="14" fill="#fff8e1" stroke="#bcaaa4" stroke-width="2"/>`;
+ h+=BOX(X(124,li,378),52,378,58,BL,.05,10)+TXT(X(313,li),72,R("Day 1: “if today is a weekday – let these be tithed;","אם היום חול – יהיו מתוקנים","טאג 1: ״אויב היינט איז וואכנטאג – זאל עס זיין מעושר;"),li,"#37474f",56,11)+TXT(X(313,li),92,R("if it is Yom Tov – my words mean nothing” → eats it on day 2","ואם קודש – אין בדבריי כלום; ואוכלה בשני","אויב יום טוב – זענען מיינע ווערטער גארנישט״ → עסט עס טאג 2"),li,"#37474f",56,11);
+ h+=BOX(X(124,li,378),118,378,44,BL,.05,10)+TXT(X(313,li),145,R("An egg laid on day 1 – may be eaten on day 2","ביצה שנולדה בראשון תאכל בשני","אן איי געלייגט טאג 1 – מעג מען עסן טאג 2"),li,"#37474f",56,11);
+ h+=TXT(260,190,R("Chachamim did not agree – the two days are one kedusha","ולא הודו לו חכמים","די חכמים זענען נישט מודה – ביידע טעג זענען איין קדושה"),li,RD,64,11);
+ return SV(h,202)}
+// 3:9
+function e39(li){let h=TTL(R("Rabbi Dosa: the chazzan's words on Rosh Hashana","החליצנו ה׳ אלקינו","רבי דוסא: דעם חזנ׳ס ווערטער ראש השנה"),li);
+ h+=BOX(18,52,484,40,BL,.05,10)+TXT(260,77,R("“Strengthen us, Hashem our G-d, on this day of Rosh Chodesh…”","החליצנו ה׳ אלקינו את יום ראש חודש הזה","״החליצנו... את יום ראש חודש הזה...״"),li,BL,66,11);
+ const d1=X(140,li),d2=X(380,li);
+ h+=BOX(X(18,li,236),100,236,64,GD,.05,10)+TXT(d1,124,R("Day 1","יום ראשון","טאג 1"),li,GD,20)+TXT(d1,148,R("“…whether today or tomorrow”","אם היום אם למחר","״אם היום אם למחר״"),li,"#37474f",30,11);
+ h+=BOX(X(266,li,236),100,236,64,GD,.05,10)+TXT(d2,124,R("Day 2","יום שני","טאג 2"),li,GD,20)+TXT(d2,148,R("“…whether today or yesterday”","אם היום אם אמש","״אם היום אם אמש״"),li,"#37474f",30,11);
+ h+=TXT(260,190,R("Chachamim did not agree","ולא הודו לו חכמים","די חכמים זענען נישט מודה"),li,RD,64);
+ return SV(h,202)}
+// 4:1
+function e41(li){let h=TTL(R("Taken out of the techum against his will","מי שהוציאוהו גוים","ארויסגענומען פונעם תחום קעגן זיין ווילן"),li);
+ const cx=X(90,li);h+=`<circle cx="${cx}" cy="110" r="52" fill="#e8f5e9" stroke="${G}" stroke-dasharray="5 4"/>`+TXT(cx,176,R("his techum","תחומו","זיין תחום"),li,G,14,11)+`<circle cx="${X(170,li)}" cy="110" r="9" fill="#ffe0b2" stroke="#8d6e63"/><rect x="${X(170,li)-12}" y="98" width="24" height="24" fill="none" stroke="${RD}" stroke-dasharray="3 2"/>`+TXT(X(170,li),140,R("4 amos","ד׳ אמות","4 אמות"),li,RD,8,11);
+ const a=X(220,li,282);
+ h+=BOX(a,52,282,34,RD,.05,8)+TXT(a+141,74,R("taken out → only 4 amos","הוציאוהו – אין לו אלא ארבע אמות","ארויסגענומען → נאר 4 אמות"),li,RD,40,11);
+ h+=BOX(a,92,282,34,G,.05,8)+TXT(a+141,114,R("brought back → as if he never left","החזירוהו – כאילו לא יצא","צוריקגעברענגט → ווי ער וואלט נישט ארויס"),li,G,40,11);
+ h+=TXT(260,206,R("Put in another walled city, a pen or a ship:","הוליכוהו לעיר אחרת, לדיר או לסהר:","אוועקגעשטעלט אין אן אנדער שטאט, א שטאל אדער א שיף:"),li,"#37474f",64,13);
+ h+=BOX(18,216,484,28,G,.06,8)+TXT(260,235,R("Rabban Gamliel & Rabbi Elazar ben Azarya ✓: walks all of it","רבן גמליאל ורבי אלעזר בן עזריה ✓: מהלך את כולה","רבן גמליאל און רבי אלעזר בן עזריה ✓: גייט אומעטום"),li,G,66,11);
+ h+=BOX(18,248,484,28,GR,.05,8)+TXT(260,267,R("Rabbi Yehoshua & Rabbi Akiva: only 4 amos (strict on themselves)","רבי יהושע ורבי עקיבא: ארבע אמות – רצו להחמיר על עצמן","רבי יהושע און רבי עקיבא: נאר 4 אמות (אויף דער שיף – זיך מחמיר)"),li,GR,68,11);
+ return SV(h,286)}
+REPL({"3-6":[R("Two kedushos","שתי קדושות","צוויי קדושות"),e36],"3-7":[R("Rosh Hashana","ראש השנה","ראש השנה"),e37],"3-8":[R("Basket and egg","כלכלה וביצה","קארב און איי"),e38],"3-9":[R("Rabbi Dosa","רבי דוסא","רבי דוסא"),e39],"4-1":[R("Taken out","הוציאוהו","ארויסגענומען"),e41]},"eruvin");
+})();
