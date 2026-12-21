@@ -106,7 +106,7 @@ ADDFIGM({"1-2":[[R("Four times of judgment","בארבעה פרקים העולם 
 "1-7":[[R("Father and son","אב ובנו","טאטע און זון"),li=>shPanels(li,R("Both go","ילכו שניהם","ביידע גייען"),[["👨‍👦",R("relatives – not valid together ✓","קרובים – אין מצטרפין ✓","קרובים – נישט צוזאמען ✓"),"ok"],["🚶",R("both go – in case one is disqualified","ילכו – שמא ייפסל אחד","ביידע גייען"),"ok"]],2),"pp1_7_0"]],
 "1-8":[[R("Invalid witnesses","פסולי עדות","פסול׳ע עדים"),li=>shPanels(li,R("Not trusted","אינם כשרים","נישט כשר"),[["🎲",R("dice players","המשחק בקוביא","שפילער מיט ביינדלעך"),"no"],["🪙",R("lenders with interest","מלוי ברבית","די וואס לייען אויף רבית"),"no"],["🕊️",R("pigeon racers","מפריחי יונים","די וואס לאזן פליען טויבן"),"no"],["🌾",R("Shemitah traders","סוחרי שביעית","שמיטה הענדלער"),"no"]],4),"pp1_8_0"]],
 "1-9":[[R("Going to testify on Shabbos","הולכין להעיד","גיין עדות זאגן שבת"),li=>shPanels(li,R("Even far","אפילו רחוק","אפילו ווייט"),[["🐴",R("can't walk – on a donkey or a bed","חולה – על החמור או במטה","קראנק – אויף אן אייזל"),"ok"],["🪵",R("bandits – take sticks","ליסטים – לוקחין מקלות","גזלנים – שטעקנס"),"ok"],["🍞",R("a long way – take food","דרך רחוקה – מזונות","ווייטער וועג – עסן"),"ok"]],3),"pp1_9_0"]],
-"2-1":[[R("Known witnesses","עדים מוכרים","באקאנטע עדים"),li=>shPanels(li,R("After the minim spoiled it","משקלקלו המינין","נאכדעם וואס די מינים האבן קאליע געמאכט"),[["🤝",R("unknown – another comes to vouch","אין מכירין – משלחין אחר","אומבאקאנט – א צווייטער באגלייט"),null],["✅",R("only from known people","אלא מן המכירין","נאר פון באקאנטע"),"ok"]],2),"pp2_1_0"]],
+"2-1":[[R("Known witnesses","עדים מוכרים","באקאנטע עדים"),li=>shPanels(li,R("After the minim spoiled it","משקלקלו המינין","נאך די מינים׳ קלקול"),[["🤝",R("unknown – another comes to vouch","אין מכירין – משלחין אחר","אומבאקאנט – א צווייטער באגלייט"),null],["✅",R("only from known people","אלא מן המכירין","נאר פון באקאנטע"),"ok"]],2),"pp2_1_0"]],
 "2-2":[[R("Torches → messengers","משואות ← שלוחין","פאקלען ← שלוחים"),li=>shPanels(li,R("After the Kusim spoiled it","משקלקלו הכותים","נאך די כותים"),[["🔥",R("at first – torches on the mountains","בראשונה – משיאין משואות","אמאל – פאקלען"),null],["🏃",R("then – messengers","התקינו שיהו שלוחין","דערנאך – שלוחים"),"ok"]],2),"pp2_2_0"]],
 "2-3":[[R("Lighting the torches","כיצד משיאין משואות","ווי צינדט מען"),li=>shPanels(li,R("On the mountaintops","בראשי ההרים","אויף די בערג"),[["🌲",R("long cedar poles and flax","כלונסאות של ארז ונעורת","לאנגע צעדער-שטאנגען"),null],["↕️",R("waved up and down, back and forth","מוליך ומביא, מעלה ומוריד","ארויף און אראפ"),null],["⛰️",R("until the next mountain does the same","עד שרואה את חבירו","ביזן קומענדיגן בארג"),"ok"]],3),"pp2_3_0"]],
 "2-4":[[R("The chain of mountains","משואות","די קייט פון בערג"),li=>shPanels(li,R("From Yerushalayim to Bavel","מירושלים לגולה","פון ירושלים ביז בבל"),[["⛰️",R("Mount of Olives → Sartava → Grofina","הר המשחה ← סרטבא ← גרופינא","הר הזיתים ← סרטבא"),null],["🔥",R("all of Bavel like a bonfire","כל הגולה כמדורת אש","גאנץ בבל ווי א פייער"),"ok"]],2),"pp2_4_0"]],
@@ -356,4 +356,67 @@ function mekSVG(li){let h=TTL(R("“Mekudash!”","מקודש","״מקודש!״"
  h+=BOX(18,226,484,40,G,.07,10)+T(260,251,L(R("Rabbi Elazar ben Rabbi Tzadok ✓: no – Heaven already sanctified it","רבי אלעזר ברבי צדוק ✓: אין מקדשין – שכבר קדשוהו שמים","רבי אלעזר בר׳ צדוק ✓: ניין – דער הימל האט עס שוין מקדש געווען"),li),{fs:12,c:G,fw:800});
  return SV(h,278)}
 REPL({"1-5":[R("Seen clearly – still go","נראה בעליל","גוט געזען – פונדעסטוועגן גיין"),clearSVG],"1-6":[R("Forty pairs in Lud","ארבעים זוג בלוד","פערציג פּאָר אין לוד"),ludSVG],"2-3":[R("Lighting the torches","כיצד משיאין משואות","ווי צינדט מען די פאקלען"),torchMkSVG],"2-7":[R("“Mekudash!”","מקודש","״מקודש!״"),mekSVG]},"roshhashana");
+})();
+
+// Dec 21 (e) – drawn replacements
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const MOON=(x,y,r=16,fl=0)=>`<g transform="translate(${x},${y}) scale(${fl?-1:1},1)"><path d="M0 ${-r} A${r} ${r} 0 1 0 0 ${r} A${r*0.75} ${r} 0 1 1 0 ${-r}Z" fill="#ffd54f" stroke="#f9a825" stroke-width="1.5"/></g>`;
+const SUN=(x,y,r=18)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffb300" stroke="#ff6f00" stroke-width="2"/>`+[0,45,90,135,180,225,270,315].map(a=>{const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180);return `<line x1="${x+c*(r+4)}" y1="${y+s*(r+4)}" x2="${x+c*(r+11)}" y2="${y+s*(r+11)}" stroke="#ff8f00" stroke-width="2.5"/>`}).join("");
+// 2:1 – known witnesses
+function knownSVG(li){let h=TTL(R("If beis din doesn't know the witness","אם אינן מכירין אותו","אז בית דין קען נישט דעם עד"),li);
+ const bd=X(390,li);h+=`<rect x="${bd-70}" y="64" width="140" height="18" rx="4" fill="${GD}" fill-opacity=".25" stroke="${GD}"/>`+[-40,0,40].map(d=>P(bd+d,104,GD)).join("")+T(bd,142,L(R("beis din","בית דין","בית דין"),li),{fs:12,c:GD,fw:800});
+ h+=P(X(70,li),104,BL)+T(X(70,li),142,L(R("the witness","העד","דער עד"),li),{fs:12,c:BL,fw:800})+P(X(200,li),104,G)+T(X(200,li),142,L(R("one who knows him","מי שמכירו","איינער וואס קען אים"),li),{fs:12,c:G,fw:800});
+ h+=`<path d="M${X(186,li)} 92 Q${X(135,li)} 76 ${X(84,li)} 92" fill="none" stroke="${G}" stroke-width="2"/>`+T(X(135,li),74,L(R("I vouch!","מעידו","איך זאג פאר אים"),li),{fs:11,c:G,fw:800});
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,162,236,64,GR,.05,10)+T(a+118,186,L(R("At first","בראשונה","אמאל"),li),{fs:13,c:GR,fw:900})+T(a+118,210,L(R("accepted from anyone","מקבלין מכל אדם","מ׳האט אנגענומען פון יעדן"),li),{fs:12,c:"#37474f",fw:800});
+ h+=BOX(b,162,236,64,RD,.05,10)+T(b+118,186,L(R("After the minim spoiled it","משקלקלו המינין","נאך די מינים׳ קלקול"),li),{fs:fs(L(R("After the minim spoiled it","משקלקלו המינין","נאך די מינים׳ קלקול"),li),13,30),c:RD,fw:900})+T(b+118,210,L(R("only from people they know","אלא מן המכירין","נאר פון באקאנטע"),li),{fs:12,c:"#37474f",fw:800});
+ return SV(h,238)}
+// 2:6 – checking the witnesses
+function checkSVG(li){let h=TTL(R("How beis din checks the witnesses","כיצד בודקין את העדים","ווי בית דין פרעגט אויס די עדים"),li);
+ const sx=X(18,li,300);h+=`<rect x="${sx}" y="56" width="300" height="150" rx="10" fill="#1a237e" fill-opacity=".85"/><rect x="${sx}" y="176" width="300" height="30" fill="#5d4037" fill-opacity=".8"/>`;
+ h+=SUN(X(120,li),186,16)+MOON(X(196,li),120,16,li)+`<circle cx="${X(80,li)}" cy="120" r="14" fill="none" stroke="#ef5350" stroke-width="2.5" stroke-dasharray="4 3"/>`+T(X(80,li),96,"✗",{fs:18,c:"#ef5350",fw:900});
+ h+=T(X(196,li),96,"?",{fs:16,c:"#fff",fw:900});
+ const qx=X(332,li,170),a=li?"end":"start",q0=li?qx+170:qx;
+ [R("before or after the sun?","לפני החמה או לאחר החמה?","פאר אדער הינטער דער זון?"),R("north or south?","לצפונה או לדרומה?","צפון אדער דרום?"),R("how high? which way leaning?","כמה היה גבוה? ולאין היה נוטה?","ווי הויך? וואוהין געבויגן?"),R("how wide?","וכמה היה רחב?","ווי ברייט?")].forEach((t,i)=>h+=T(q0,80+i*30,"• "+L(t,li),{fs:fs("• "+L(t,li),12,24),c:"#37474f",fw:800,a}));
+ h+=T(260,226,L(R("“In front of the sun” → worthless – the new moon is never there","לפני החמה – לא אמר כלום","״פאר דער זון״ → גארנישט געזאגט – די נייע לבנה איז קיינמאל נישט דארט"),li),{fs:12,c:RD,fw:800});
+ h+=T(260,250,L(R("The first pair first; the older one first · words match → valid","זוג הבא ראשון בודקין ראשון · נמצאו דבריהם מכוונים – עדותן קיימת","דער ערשטער פּאָר ערשט · עס שטימט → די עדות איז גילטיג"),li),{fs:12,c:G,fw:800});
+ return SV(h,264)}
+// 2:8 – Rabban Gamliel's moon pictures
+function picsSVG(li){let h=TTL(R("Rabban Gamliel's pictures of the moon","דמות צורות לבנות","רבן גמליאל׳ס בילדער פון דער לבנה"),li);
+ h+=`<rect x="110" y="56" width="300" height="80" rx="8" fill="#efebe9" stroke="#6d4c41" stroke-width="3"/>`;
+ [[150,10],[210,13],[270,16],[330,19],[380,22]].forEach(([x,r],i)=>h+=MOON(X(x,li),96,r,1));
+ h+=P(X(60,li),120,GD)+T(X(60,li),156,L(R("Rabban Gamliel","רבן גמליאל","רבן גמליאל"),li),{fs:11,c:GD,fw:800});
+ h+=T(260,160,L(R("“Did you see it like this, or like this?”","הכזה ראית או כזה?","״האסטו געזען אזוי, אדער אזוי?״"),li),{fs:13,c:"#37474f",fw:900});
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,176,236,92,GR,.05,10)+T(a+118,198,L(R("“morning in the east,","שחרית במזרח","״אינדערפרי אין מזרח,"),li),{fs:12,c:"#37474f",fw:800})+T(a+118,218,L(R("evening in the west”","וערבית במערב","אוונט אין מערב״"),li),{fs:12,c:"#37474f",fw:800})+T(a+118,240,L(R("Rabbi Yochanan ben Nuri: false","רבי יוחנן בן נורי: עדי שקר הם","רבי יוחנן בן נורי: פאלשע עדים"),li),{fs:fs(L(R("Rabbi Yochanan ben Nuri: false","רבי יוחנן בן נורי: עדי שקר הם","רבי יוחנן בן נורי: פאלשע עדים"),li),11,30),c:RD,fw:800})+T(a+118,260,L(R("Rabban Gamliel accepted them","קבלן רבן גמליאל","רבן גמליאל האט אנגענומען"),li),{fs:11,c:G,fw:800});
+ h+=BOX(b,176,236,92,GR,.05,10)+T(b+118,198,L(R("“seen in its time, but not","ראינוהו בזמנו","״געזען אין זיין צייט, אבער"),li),{fs:12,c:"#37474f",fw:800})+T(b+118,218,L(R("on the night after”","ובליל עיבורו לא נראה","נישט די נאכט דערנאך״"),li),{fs:12,c:"#37474f",fw:800})+T(b+118,240,L(R("Rabbi Dosa: false","רבי דוסא: עדי שקר הם","רבי דוסא: פאלשע עדים"),li),{fs:11,c:RD,fw:800})+T(b+118,260,L(R("Rabban Gamliel accepted them","קבלן רבן גמליאל","רבן גמליאל האט אנגענומען"),li),{fs:11,c:G,fw:800});
+ return SV(h,280)}
+// 3:1 – beis din saw it
+function bdSawSVG(li){let h=TTL(R("Who saw the moon?","ראוהו בית דין","ווער האט געזען די לבנה?"),li);
+ const rows=[[R("Everyone saw it – but it got dark before “mekudash”","ראוהו כל ישראל – ולא הספיקו לומר מקודש עד שחשכה","אלע האבן געזען – נישט באוויזן ״מקודש״ פאר נאכט"),R("→ the month is full (30 days)","הרי זה מעובר","דער חודש איז מלא (30 טעג)"),GR],[R("Only beis din saw it","ראוהו בית דין בלבד","נאר בית דין האט געזען"),R("→ two judges testify before the others","יעמדו שנים ויעידו בפניהם","צוויי דיינים זאגן עדות פאר די אנדערע"),BL],[R("Only the three judges saw it","ראוהו שלשה והן בית דין","נאר די דריי דיינים האבן געזען"),R("→ add judges next to the one left","יעמדו השנים ויושיבו מחבריהם אצל היחיד","מ׳זעצט צו דיינים צום איינעם וואס בלייבט"),GD]];
+ rows.forEach((r,i)=>{const y=56+i*70;h+=BOX(18,y,484,60,r[2],.05,10)+MOON(X(46,li),y+30,14,1)+T(X(74,li),y+24,L(r[0],li),{fs:fs(L(r[0],li),12,52),c:r[2],fw:900,a:li?"end":"start"})+T(X(74,li),y+46,L(r[1],li),{fs:fs(L(r[1],li),12,52),c:"#37474f",fw:800,a:li?"end":"start"})});
+ h+=T(260,274,L(R("A single judge is not trusted on his own","שאין היחיד נאמן על ידי עצמו","א דיין אליין איז נישט נאמן"),li),{fs:12,c:RD,fw:800});
+ return SV(h,286)}
+REPL({"2-1":[R("Known witnesses","עדים מוכרים","באקאנטע עדים"),knownSVG],"2-6":[R("Checking the witnesses","בדיקת העדים","אויספרעגן די עדים"),checkSVG],"2-8":[R("Rabban Gamliel's moon pictures","דמות צורות לבנות","רבן גמליאל׳ס בילדער פון דער לבנה"),picsSVG],"3-1":[R("Beis din saw it","ראוהו בית דין","בית דין האט געזען"),bdSawSVG]},"roshhashana");
 })();
