@@ -384,3 +384,85 @@ function want8SVG(li){let h=TTL(R("May a chassan say Shema the first night if he
  return SV(h,158)}
 REPL({"2-3":[R("Hearing and letters","השמעה ודקדוק","הערן און אותיות"),earSVG],"2-4":[R("Tree and wall","אילן ונדבך","בוים און וואנט"),treeSVG],"2-5":[R("A chassan","חתן","א חתן"),chasSVG],"2-6":[R("Delicate","אסטניס","איסטניס"),bathSVG],"2-7":[R("Tavi","טבי","טבי"),taviSVG],"2-8":[R("If he wants","אם רצה","אויב ער וויל"),want8SVG]},"berachos");
 })();
+
+// Dec 21 (c) – drawn replacements for emoji panels
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800});
+const PP=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="6" fill="#ffe0b2" stroke="#8d6e63"/><rect x="${x-7}" y="${y+7}" width="14" height="16" rx="4" fill="${c||"#fff"}" stroke="#90a4ae"/>`;
+const CELL=(x,y,w,t,li,c,ok)=>`<rect x="${x}" y="${y}" width="${w}" height="30" rx="6" fill="${c}" fill-opacity=".08" stroke="${c}"/>`+TXT(x+w/2,y+20,t,li,c,Math.round(w/7),11);
+// 3:1
+function onenSVG(li){let h=TTL(R("Busy with the dead – exempt from Shema?","מי שמתו מוטל לפניו","פארנומען מיט׳ן מת – פטור פון קריאת שמע?"),li);
+ h+=BOX(18,52,484,40,GR,.05,10)+TXT(260,77,R("An onen (his relative not yet buried): exempt from Shema, Tefillah, tefillin","מי שמתו מוטל לפניו – פטור מקריאת שמע, מן התפלה ומן התפלין","אן אונן: פטור פון קריאת שמע, שמונה עשרה, תפילין"),li,GR,66,11);
+ h+=TXT(260,116,R("The bier-carriers and those taking turns:","נושאי המטה וחילופיהן","די טרעגער פון דער מטה און די וואס בייטן זיי:"),li,"#37474f",64,13);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,128,236,88,G,.05,12);[0,1,2].forEach(k=>h+=PP(a+80+k*36,148));h+=TXT(a+118,190,R("still needed for the bier","שלמטה צורך בהן","מ׳דארף זיי נאך פאר דער מטה"),li,"#37474f",30,11)+TXT(a+118,208,R("exempt from Shema","פטורים","פטור פון שמע"),li,G,30);
+ h+=BOX(b,128,236,88,GD,.05,12);[0,1,2].forEach(k=>h+=PP(b+80+k*36,148,"#eceff1"));h+=TXT(b+118,190,R("no longer needed","שאין למטה צורך בהן","מ׳דארף זיי שוין נישט"),li,"#37474f",30,11)+TXT(b+118,208,R("must say Shema","חייבין","מוזן זאגן שמע"),li,GD,30);
+ h+=TXT(260,238,R("Both groups – exempt from Tefillah","אלו ואלו פטורים מן התפלה","ביידע – פטור פון שמונה עשרה"),li,BL,64);
+ return SV(h,250)}
+// 3:2
+function shuraSVG(li){let h=TTL(R("Returning from the burial – the line of comforters","קברו את המת וחזרו","צוריק פון דער לוויה – די שורה פון מנחמים"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,52,236,64,G,.05,10)+TXT(a+118,76,R("can finish Shema before the line","יכולין לגמור עד שלא יגיעו לשורה","קען פארענדיגן שמע פאר דער שורה"),li,"#37474f",32,11)+TXT(a+118,100,R("begin","יתחילו","אנהייבן"),li,G,30);
+ h+=BOX(b,52,236,64,RD,.05,10)+TXT(b+118,76,R("can't finish in time","ואם לאו","קען נישט פארענדיגן"),li,"#37474f",32,11)+TXT(b+118,100,R("don't begin","לא יתחילו","נישט אנהייבן"),li,RD,30);
+ h+=TXT(260,140,R("Standing in the line:","העומדים בשורה:","די וואס שטייען אין דער שורה:"),li,"#37474f",40,13);
+ for(let r=0;r<2;r++)for(let k=0;k<6;k++)h+=PP(X(116+k*44,li),152+r*36,r?"#eceff1":"#c8e6c9");
+ h+=PP(X(60,li),168,"#90a4ae")+TXT(X(60,li),206,R("mourner","אבל","אבל"),li,"#607d8b",8,11);
+ h+=TXT(X(440,li),168,R("inner row – exempt","הפנימים פטורים","אינעווייניג – פטור"),li,G,16,11)+TXT(X(440,li),204,R("outer row – must say","החיצונים חייבין","דרויסן – חייב"),li,GD,16,11);
+ h+=TXT(260,240,R("(the inner row can see the mourner and comfort him)","(הפנימים – הרואים פני האבל)","(די אינעווייניגסטע זעען דעם אבל און טרייסטן אים)"),li,"#607d8b",64,11);
+ return SV(h,252)}
+// 3:3
+function womSVG(li){let h=TTL(R("Women, servants and children – which mitzvos?","נשים ועבדים וקטנים","נשים, עבדים און קטנים – וועלכע מצוות?"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,52,236,150,GR,.05,12)+TXT(a+118,76,R("exempt","פטורין","פטור"),li,GR,30,13)+TXT(a+118,96,R("(time-bound mitzvos)","מצות עשה שהזמן גרמא","(מצוות וואס האבן א צייט)"),li,"#607d8b",30,11);
+ [R("Krias Shema","קריאת שמע","קריאת שמע"),R("Tefillin","תפלין","תפילין")].forEach((t,i)=>h+=CELL(a+28,110+i*40,180,t,li,GR));
+ h+=BOX(b,52,236,150,G,.05,12)+TXT(b+118,76,R("obligated","חייבין","חייב"),li,G,30,13);
+ [R("Tefillah","תפלה","שמונה עשרה"),R("Mezuzah","מזוזה","מזוזה"),R("Birkas Hamazon","ברכת המזון","ברכת המזון")].forEach((t,i)=>h+=CELL(b+28,94+i*36,180,t,li,G));
+ return SV(h,212)}
+// 3:4
+function ezraSVG(li){let h=TTL(R("Ezra's takanah – brachos before immersing","בעל קרי מהרהר בלבו","עזרא׳ס תקנה – ברכות פאר׳ן טובלן"),li);
+ h+=BOX(18,52,484,40,BL,.05,10)+TXT(260,77,R("Ezra enacted: one with this tumah immerses before words of Torah","תקנת עזרא – בעל קרי טובל לדברי תורה","עזרא האט מתקן געווען: מיט די טומאה טובל׳ט מען פאר דברי תורה"),li,BL,66,11);
+ h+=TXT(260,114,R("Before immersing:","קודם שטבל:","פאר׳ן טובלן:"),li,"#37474f",40,13);
+ h+=BOX(18,124,484,52,GR,.05,10)+TXT(260,144,R("Tanna Kamma: Shema in his heart, no brachos before or after","תנא קמא: מהרהר בלבו ואינו מברך לא לפניה ולא לאחריה","תנא קמא: שמע אין הארצן, קיין ברכות פאר אדער נאך"),li,GR,66,11)+TXT(260,164,R("food – bracha after it, not before","ועל המזון מברך לאחריו ואינו מברך לפניו","עסן – ברכה נאכדעם, נישט פריער"),li,GR,66,11);
+ h+=BOX(18,182,484,30,GR,.05,8)+TXT(260,202,R("Rabbi Yehuda: says the brachos before and after","רבי יהודה: מברך לפניהם ולאחריהם","רבי יהודה: זאגט די ברכות פאר און נאך"),li,GR,66,11);
+ h+=TXT(260,234,R("Bartenura: this takanah was later cancelled – today as usual","ברטנורא: בטלה תקנה זו","ברטנורא: די תקנה איז שפעטער בטל געווארן – היינט ווי געווענליך"),li,G,66,11);
+ return SV(h,246)}
+// 3:5
+function shortSVG(li){let h=TTL(R("Remembered in the middle of Tefillah","היה עומד בתפלה ונזכר","געדענקט אינמיטן שמונה עשרה"),li);
+ h+=BOX(18,52,484,36,BL,.05,10)+TXT(260,75,R("Don't stop – shorten each bracha","לא יפסיק אלא יקצר","נישט אפשטעלן – מאכן קירצער"),li,BL,64);
+ h+=TXT(260,110,R("Went to immerse before sunrise (to say Shema in time):","ירד לטבול:","געגאנגען טובלן פאר הנץ החמה:"),li,"#37474f",64,13);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,120,236,62,G,.05,10)+TXT(a+118,142,R("time to come out and dress","יכול לעלות ולהתכסות","צייט ארויסצוגיין און זיך אנטאן"),li,"#37474f",32,11)+TXT(a+118,166,R("come out, dress, say it","יעלה ויתכסה ויקרא","ארויס, אנטאן, זאגן"),li,G,32,11);
+ h+=BOX(b,120,236,62,GD,.05,10)+TXT(b+118,142,R("no time","ואם לאו","נישט קיין צייט"),li,"#37474f",32,11)+TXT(b+118,166,R("say it covered by the water","יתכסה במים ויקרא","זאגן באדעקט אין וואסער"),li,GD,32,11);
+ h+=BOX(18,192,484,40,RD,.05,8)+TXT(260,209,R("Not in dirty or foul-smelling water","לא במים הרעים ולא במי המשרה","נישט אין שמוציגע אדער שטינקנדיגע וואסער"),li,RD,66,11)+TXT(260,225,R("keep 4 amos away from them","וירחיק מהן ארבע אמות","אוועקגיין 4 אמות"),li,"#607d8b",66,11);
+ return SV(h,242)}
+// 3:6
+function zavSVG(li){let h=TTL(R("Already tamei – does this need immersion too?","צריכין טבילה","שוין טמא – דארף מען נאך טובלן?"),li);
+ h+=BOX(18,52,484,44,BL,.05,10)+TXT(260,79,R("One already in a strong tumah, and this tumah came too","מי שהוא טמא טומאה חמורה וראה גם קרי","איינער וואס איז שוין טמא, און די טומאה איז אויך געקומען"),li,"#37474f",66,11);
+ h+=TXT(260,118,R("Must he immerse for words of Torah?","האם צריך טבילה לדברי תורה","דארף ער טובלן פאר דברי תורה?"),li,"#37474f",40,13);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,128,236,52,GR,.05,10)+TXT(a+118,150,R("Tanna Kamma","תנא קמא","תנא קמא"),li,GR,30)+TXT(a+118,170,R("needs immersion","צריכין טבילה","דארף טובלן"),li,"#37474f",30);
+ h+=BOX(b,128,236,52,GR,.05,10)+TXT(b+118,150,R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),li,GR,30)+TXT(b+118,170,R("exempt","פוטר","פטור"),li,"#37474f",30);
+ return SV(h,190)}
+REPL({"3-1":[R("The bier-carriers","נושאי המטה","די טרעגער"),onenSVG],"3-2":[R("The line of comforters","השורה","די שורה"),shuraSVG],"3-3":[R("Which mitzvos","אילו מצוות","וועלכע מצוות"),womSVG],"3-4":[R("Ezra's takanah","תקנת עזרא","עזרא׳ס תקנה"),ezraSVG],"3-5":[R("Shorten","יקצר","קירצער"),shortSVG],"3-6":[R("Immersion","טבילה","טבילה"),zavSVG]},"berachos");
+})();
