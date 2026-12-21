@@ -291,3 +291,66 @@ function secSVG(li){let h=TTL(R("The second payis – 13 kohanim","הפייס ה
  return SV(h,254)}
 REPL({"1-7":[R("Awake all night","ביקש להתנמנם","וואך די גאנצע נאכט"),awakeSVG],"1-8":[R("Clearing the ashes","תרומת הדשן","תרומת הדשן"),ashSVG],"2-1":[R("Who clears the ashes?","מי תורם","ווער נעמט תרומת הדשן?"),raceSVG],"2-2":[R("Why a lottery (payis)?","למה פייס","פארוואס א פיס?"),payisSVG],"2-3":[R("The second payis","הפייס השני","דער צווייטער פיס"),secSVG]},"yoma");
 })();
+
+// Dec 21 (c) – drawn replacements
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const MOON=(x,y,r=14)=>`<path d="M${x} ${y-r} A${r} ${r} 0 1 0 ${x} ${y+r} A${r*0.75} ${r} 0 1 1 ${x} ${y-r}Z" fill="#ffd54f" stroke="#f9a825"/>`;
+// 2:4 – the four payisos
+function fourSVG(li){let h=TTL(R("The four lotteries (payisos)","ארבע פייסות","די פיר פיסות"),li);
+ const it=[[R("1st","הראשון","ערשטער"),R("terumas hadeshen","תרומת הדשן","תרומת הדשן"),R("one kohen","כהן אחד","איין כהן"),BL],[R("2nd","השני","צווייטער"),R("13 jobs – slaughter to wine","שלשה עשר כהנים – שוחט עד יין","13 עבודות – שחיטה ביז וויין"),R("13 kohanim","שלשה עשר","13 כהנים"),GD],[R("3rd","השלישי","דריטער"),R("the ketores","הקטורת","די קטורת"),R("only new ones","חדשים","נאר נייע"),"#7e57c2"],[R("4th","הרביעי","פערטער"),R("limbs from ramp to mizbe'ach","מן הכבש למזבח","אברים פונעם כבש צום מזבח"),R("all","חדשים עם ישנים","אלע"),G]];
+ it.forEach((r,i)=>{const y=56+i*48;h+=BOX(18,y,484,40,r[3],.06,10)+`<rect x="${X(26,li,70)}" y="${y+6}" width="70" height="28" rx="14" fill="${r[3]}"/>`+T(X(61,li),y+25,L(r[0],li),{fs:13,c:"#fff",fw:900})+T(X(110,li),y+25,L(r[1],li),{fs:fs(L(r[1],li),13,32),c:"#37474f",fw:900,a:li?"end":"start"})+T(X(490,li),y+25,L(r[2],li),{fs:12,c:r[3],fw:900,a:li?"start":"end"})});
+ h+=T(260,262,L(R("The ketores payis: “whoever never offered ketores – come and draw”","חדשים לקטורת באו והפייסו","דער קטורת-פיס: ״ווער ס׳האט קיינמאל נישט מקטיר געווען – קומט״"),li),{fs:fs(L(R("The ketores payis: “whoever never offered ketores – come and draw”","חדשים לקטורת באו והפייסו","דער קטורת-פיס: ״ווער ס׳האט קיינמאל נישט מקטיר געווען – קומט״"),li),12,70),c:"#7e57c2",fw:800});
+ return SV(h,276)}
+// 2:5 – kohanim for the tamid
+function tamidSVG(li){let h=TTL(R("How many kohanim bring the tamid?","התמיד קרב בתשעה","וויפיל כהנים ברענגען דעם תמיד?"),li);
+ const rows=[[R("Every morning","בכל יום","יעדן אינדערפרי"),9,""],[R("Sukkos","בחג","סוכות"),10,R("+ the water","+ צלוחית מים","+ וואסער")],[R("Afternoon","בין הערבים","נאכמיטאג"),11,R("+ 2 logs","+ שני גזירי עצים","+ 2 שייטער")],[R("Shabbos","בשבת","שבת"),11,R("+ 2 levonah spoons","+ שני בזיכי לבונה","+ 2 בזיכי לבונה")],[R("Shabbos in Sukkos","ובשבת שבתוך החג","שבת סוכות"),12,R("+ the water","+ צלוחית מים","+ וואסער")]];
+ rows.forEach((r,i)=>{const y=56+i*42;h+=`<rect x="18" y="${y}" width="484" height="36" rx="8" fill="${GD}" fill-opacity=".05" stroke="#cfd8dc"/>`+T(X(28,li),y+23,L(r[0],li),{fs:13,c:"#37474f",fw:900,a:li?"end":"start"});for(let k=0;k<r[1];k++)h+=`<circle cx="${X(180+k*16,li)}" cy="${y+18}" r="6" fill="${k<9?BL:GD}"/>`;h+=T(X(380,li),y+23,String(r[1]),{fs:16,c:GD,fw:900})+(r[2]?T(X(492,li),y+23,L(r[2],li),{fs:fs(L(r[2],li),11,16),c:"#455a64",fw:800,a:li?"start":"end"}):"")});
+ return SV(h,274)}
+// 2:7 – the bull: 24 kohanim
+function bullSVG(li){let h=TTL(R("A bull is offered by 24 kohanim","פר קרב בעשרים וארבעה","א פר ווערט מקריב פון 24 כהנים"),li);
+ const parts=[[R("head","ראש","קאפ"),1],[R("leg","רגל","פוס"),2],[R("tail","עוקץ","עק"),2],[R("leg","רגל","פוס"),2],[R("chest","חזה","ברוסט"),1],[R("neck","גרה","האלדז"),3],[R("front legs","שתי ידים","ידים"),2],[R("sides","שתי דפנות","זייטן"),2]],more=[[R("innards","קרביים","קרביים"),3],[R("flour","סולת","סולת"),3],[R("wine","יין","וויין"),3]];
+ const tile=(t,n,x,y,c)=>`<rect x="${x}" y="${y}" width="56" height="52" rx="7" fill="${c}" fill-opacity=".08" stroke="${c}"/>`+T(x+28,y+20,L(t,li),{fs:fs(L(t,li),11,9),c:"#37474f",fw:800})+[...Array(n)].map((_,k)=>`<circle cx="${x+28-(n-1)*7+k*14}" cy="${y+38}" r="5.5" fill="${c}"/>`).join("");
+ parts.forEach((p,i)=>h+=tile(p[0],p[1],X(18+i*60,li,56),60,BR));
+ h+=T(260,134,L(R("15 for the animal's parts","חמשה עשר","15 פאר די חלקים"),li),{fs:13,c:BR,fw:900});
+ more.forEach((p,i)=>h+=tile(p[0],p[1],X(170+i*62,li,56),148,GD));
+ h+=T(260,222,L(R("+ 9 = 24 kohanim","ותשעה = עשרים וארבעה","+ 9 = 24 כהנים"),li),{fs:14,c:GD,fw:900});
+ h+=T(260,246,L(R("Korban tzibur – exactly this count · korban yachid – one may offer it all","קרבן ציבור – כך; קרבן יחיד – אם רצה להקריב מקריב","קרבן ציבור – פונקטליך אזוי · קרבן יחיד – מעג אליין"),li),{fs:fs(L(R("Korban tzibur – exactly this count · korban yachid – one may offer it all","קרבן ציבור – כך; קרבן יחיד – אם רצה להקריב מקריב","קרבן ציבור – פונקטליך אזוי · קרבן יחיד – מעג אליין"),li),12,70),c:"#37474f",fw:700});
+ return SV(h,260)}
+// 3:1 – is it day yet?
+function daySVG(li){let h=TTL(R("Is it time to slaughter yet?","צאו וראו אם הגיע זמן השחיטה","איז שוין די צייט צו שעכטן?"),li);
+ h+=`<defs><linearGradient id="dwn${li?1:0}" x1="${li?1:0}" y1="0" x2="${li?0:1}" y2="0"><stop offset="0" stop-color="#1a237e"/><stop offset="1" stop-color="#ffb74d"/></linearGradient></defs><rect x="18" y="56" width="484" height="110" rx="12" fill="url(#dwn${li?1:0})"/>`;
+ h+=P(X(80,li),120,"#fff")+T(X(80,li),156,L(R("the watcher","הממונה","דער קוקער"),li),{fs:12,c:"#fff",fw:800});
+ h+=`<rect x="${X(110,li,110)}" y="72" width="110" height="30" rx="14" fill="#fff8e1" stroke="${GD}"/>`+T(X(165,li),92,L(R("“Barkai!”","ברקאי!","״ברקאי!״"),li),{fs:15,c:GD,fw:900});
+ h+=T(X(420,li),110,L(R("Chevron","חברון","חברון"),li),{fs:13,c:"#3e2723",fw:900})+`<path d="M${X(380,li)} 150 L${X(420,li)} 124 L${X(460,li)} 150Z" fill="#8d6e63"/>`;
+ h+=BOX(18,178,484,36,GR,.05,10)+T(260,201,L(R("Tanna Kamma: when the watcher calls “Barkai!” (first light)","תנא קמא: אמר הממונה ברקאי","תנא קמא: ווען דער קוקער רופט ״ברקאי!״"),li),{fs:12,c:GR,fw:800});
+ h+=BOX(18,220,484,36,G,.07,10)+T(260,243,L(R("Matisya ben Shmuel ✓: when the east is lit up all the way to Chevron","מתיא בן שמואל ✓: האיר פני כל המזרח עד שבחברון","מתתיא בן שמואל ✓: ווען דער מזרח איז ליכטיג ביז חברון"),li),{fs:12,c:G,fw:800});
+ return SV(h,268)}
+// 3:2 – why check the light
+function moonSVG(li){let h=TTL(R("Why check the light so carefully?","ולמה הוצרכו לכל זה","פארוואס קוקט מען אזוי גוט?"),li);
+ h+=`<rect x="18" y="56" width="236" height="96" rx="10" fill="#283593"/>`.replace('x="18"',`x="${X(18,li,236)}"`)+MOON(X(80,li),96,18)+`<path d="M${X(140,li)} 130 Q${X(190,li)} 96 ${X(240,li)} 130" fill="#ffe082" fill-opacity=".5"/>`+T(X(136,li),144,L(R("moonlight – looked like dawn","שפעם אחת עלה מאור הלבנה","לבנה-ליכט – ווי פארטאגס"),li),{fs:fs(L(R("moonlight – looked like dawn","שפעם אחת עלה מאור הלבנה","לבנה-ליכט – ווי פארטאגס"),li),11,32),c:"#fff",fw:800});
+ h+=BOX(X(266,li,236),56,236,96,RD,.06,10)+T(X(384,li),88,L(R("the tamid was slaughtered","ושחטו את התמיד","מ׳האט געשאכטן דעם תמיד"),li),{fs:12,c:"#37474f",fw:800})+T(X(384,li),108,L(R("too early","ודימו שהאיר מזרח","צו פרי"),li),{fs:12,c:"#37474f",fw:800})+T(X(384,li),134,L(R("→ taken out to be burned","והוציאוהו לבית השריפה","מ׳האט עס ארויסגעטראגן צו פארברענען"),li),{fs:12,c:RD,fw:900});
+ h+=BOX(18,166,484,62,BL,.05,10)+T(260,188,L(R("Before entering the Azarah for avodah:","אין אדם נכנס לעזרה לעבודה...","פאר מ׳גייט אריין אין עזרה צו דער עבודה:"),li),{fs:12,c:BL,fw:900})+T(260,206,L(R("after a full need of the body → tevilah","הסך את רגליו – טעון טבילה","נאך א גרויסע באדערפעניש – טבילה"),li),{fs:12,c:"#37474f",fw:800})+T(260,222,L(R("after a small need → washes hands and feet","המטיל מים – טעון קידוש ידים ורגלים","נאך א קליינע – קידוש הענט און פיס"),li),{fs:12,c:"#37474f",fw:800});
+ return SV(h,240)}
+REPL({"2-4":[R("The four lotteries","ארבע פייסות","די פיר פיסות"),fourSVG],"2-5":[R("How many bring the tamid?","בכמה התמיד קרב","וויפיל ברענגען דעם תמיד?"),tamidSVG],"2-7":[R("The bull – 24 kohanim","פר בעשרים וארבעה","דער פר – 24 כהנים"),bullSVG],"3-1":[R("Is it day yet?","האיר המזרח?","איז שוין טאג?"),daySVG],"3-2":[R("Why check the light?","למה בודקין","פארוואס קוקט מען?"),moonSVG]},"yoma");
+})();
