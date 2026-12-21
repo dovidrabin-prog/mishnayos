@@ -819,3 +819,76 @@ function chagSVG(li){let h=TTL(R("When is a chagigah brought with the Pesach?","
  return SV(h,258)}
 REPL({"5-7":[R("Groups and Hallel","כתות והלל","גרופעס און הלל"),hallSVG],"5-8":[R("On Shabbos","בשבת","אום שבת"),shab8SVG],"5-9":[R("Hanging and skinning","תולין ומפשיטין","אויפהענגען און שינדן"),hookSVG],"6-2":[R("The debate","הויכוח","די וויכוח"),debSVG],"6-3":[R("Chagigah with the Pesach","חגיגה עם הפסח","חגיגה מיט׳ן פסח"),chagSVG]},"pesachim");
 })();
+
+// Dec 21 (i) – drawn replacements
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800});
+const SHEEP=(x,y,s)=>`<g transform="translate(${x},${y}) scale(${s||1})"><ellipse cx="0" cy="0" rx="18" ry="12" fill="#fafafa" stroke="#90a4ae" stroke-width="2"/><circle cx="18" cy="-7" r="7" fill="#eceff1" stroke="#90a4ae"/><path d="M-10 11 v8 M8 11 v8" stroke="#90a4ae" stroke-width="3"/></g>`;
+const COW=(x,y)=>`<g transform="translate(${x},${y})"><rect x="-24" y="-12" width="46" height="24" rx="10" fill="#bcaaa4" stroke="#5d4037" stroke-width="2"/><rect x="18" y="-20" width="13" height="15" rx="4" fill="#a1887f" stroke="#5d4037"/><path d="M-14 12 v11 M12 12 v11" stroke="#5d4037" stroke-width="4"/></g>`;
+const MOONS=(x,y,n)=>{let s="";for(let i=0;i<n;i++)s+=`<circle cx="${x+i*26}" cy="${y}" r="9" fill="#ffe082"/><circle cx="${x+i*26-4}" cy="${y-2}" r="8" fill="#1a237e" fill-opacity="0"/>`;return s};
+// 6:4 – chagigah vs Pesach
+function chg4SVG(li){let h=TTL(R("The chagigah compared with the Pesach","חגיגה היתה באה מן הצאן ומן הבקר","די חגיגה אנקעגן דעם פסח"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,54,236,200,G,.05,12)+TXT(a+118,78,R("Chagigah","חגיגה","חגיגה"),li,G,20,14)+COW(a+70,112)+SHEEP(a+160,114);
+ [R("cattle or sheep/goats","מן הבקר ומן הצאן","בהמות אדער שאף/ציגן"),R("male or female","מן הזכרים ומן הנקבות","זכר אדער נקבה"),R("eaten two days and a night","נאכלת לשני ימים ולילה אחד","געגעסן צוויי טעג און א נאכט")].forEach((t,i)=>h+=TXT(a+118,160+i*28,t,li,"#37474f",32));
+ h+=BOX(b,54,236,200,BL,.05,12)+TXT(b+118,78,R("Pesach","פסח","פסח"),li,BL,20,14)+SHEEP(b+118,114);
+ [R("only a lamb or kid","שה – כבש או עז","נאר א לעמל אדער ציגעלע"),R("male, in its first year","זכר בן שנה","א זכר, אין זיין ערשטן יאר"),R("eaten that night, until midnight","נאכל בלילה עד חצות","געגעסן די נאכט, ביז חצות")].forEach((t,i)=>h+=TXT(b+118,160+i*28,t,li,"#37474f",32));
+ return SV(h,264)}
+// 6:5 – changed name on Shabbos
+function nameSVG(li){let h=TTL(R("Slaughtered on Shabbos under the wrong name","הפסח ששחטו שלא לשמו בשבת","געשחט׳ן אום שבת מיט׳ן אומריכטיגן נאמען"),li);
+ h+=BOX(18,52,484,40,RD,.05,10)+TXT(260,77,R("A Pesach not for its sake on Shabbos → liable a chatas","הפסח ששחטו שלא לשמו בשבת – חייב חטאת","א פסח שלא לשמו אום שבת → חייב א חטאת"),li,RD,64);
+ h+=TXT(260,114,R("Another korban slaughtered as a Pesach:","שאר כל הזבחים ששחטן לשם פסח:","אן אנדער קרבן געשחט׳ן לשם פסח:"),li,"#37474f",64,13);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,124,236,70,RD,.05,12)+SHEEP(a+40,150,.8)+`<line x1="${a+22}" y1="136" x2="${a+58}" y2="166" stroke="${RD}" stroke-width="3"/>`+TXT(a+148,152,R("not fit for a Pesach","אם אינן ראויין","נישט פאסיג פאר א פסח"),li,"#37474f",22,11)+TXT(a+148,174,R("→ liable","חייב","→ חייב"),li,RD,14);
+ h+=BOX(b,124,236,70,GD,.05,12)+SHEEP(b+40,150,.8)+TXT(b+148,152,R("fit for a Pesach","אם ראויין הן","פאסיג פאר א פסח"),li,"#37474f",22,11)+TXT(b+148,174,R("→ machlokes","מחלוקת","→ מחלוקת"),li,GD,14);
+ h+=BOX(18,204,484,28,GR,.05,8)+TXT(260,223,R("Rabbi Eliezer: liable a chatas","רבי אליעזר מחייב חטאת","רבי אליעזר: חייב א חטאת"),li,GR,64);
+ h+=BOX(18,238,484,28,G,.06,8)+TXT(260,257,R("Rabbi Yehoshua ✓: exempt – he changed it to something allowed","רבי יהושע ✓ פוטר – ששינן לדבר המותר","רבי יהושע ✓: פטור – ער האט געטוישט אויף עפעס וואס מ׳מעג"),li,G,64);
+ h+=TXT(260,284,R("Rabbi Meir: even for the name of a public offering – exempt","רבי מאיר: אף השוחט לשם אמורי צבור – פטור","רבי מאיר: אפילו לשם א ציבור-קרבן – פטור"),li,"#607d8b",64,11);
+ return SV(h,294)}
+// 6:6 – liable or exempt
+function lexSVG(li){let h=TTL(R("Slaughtered the Pesach on Shabbos – liable or exempt?","שחטו... חייב, פטור","געשחט׳ן אום שבת – חייב אדער פטור?"),li);
+ const rows=[[R("only for those who can't eat it","שלא לאוכליו – לערלים ולטמאים","נאר פאר די וואס קענען נישט עסן"),1],[R("mixed – some can eat","לאוכליו ושלא לאוכליו","געמישט – טייל קענען עסן"),0],[R("found to have a blemish (visible)","ונמצא בעל מום","געפונען א מום (קענטיג)"),1],[R("found treifah inside (hidden)","ונמצא טרפה בסתר","געפונען טריפה אינעווייניג (באהאלטן)"),0],[R("owners withdrew, died, or became tamei","משכו הבעלים את ידם, או שמתו, או שנטמאו","די בעלים זענען צוריק, געשטארבן, אדער טמא"),0]];
+ rows.forEach((r,i)=>{const y=52+i*40;h+=BOX(18,y,484,34,r[1]?RD:G,.05,8)+TXT(X(220,li),y+22,r[0],li,"#37474f",56)+TXT(X(450,li),y+22,r[1]?R("liable","חייב","חייב"):R("exempt","פטור","פטור"),li,r[1]?RD:G,10)});
+ h+=TXT(260,264,R("Exempt where he slaughtered with permission – he couldn't have known","פטור – מפני ששחט ברשות","פטור – ווייל ער האט געשחט׳ן ברשות"),li,"#455a64",64,11);
+ return SV(h,276)}
+// 7:2 – how not to roast
+function roastSVG(li){let h=TTL(R("Roasting the Pesach – not on metal","אין צולין את הפסח על השפוד ועל האסכלא","בראטן דעם פסח – נישט אויף מעטאל"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,54,236,96,RD,.05,12)+`<line x1="${a+40}" y1="92" x2="${a+120}" y2="92" stroke="#607d8b" stroke-width="5"/>`+[0,1,2,3,4].map(k=>`<line x1="${a+136+k*14}" y1="80" x2="${a+136+k*14}" y2="104" stroke="#607d8b" stroke-width="3"/>`).join("")+`<line x1="${a+130}" y1="80" x2="${a+196}" y2="80" stroke="#607d8b" stroke-width="3"/><line x1="${a+130}" y1="104" x2="${a+196}" y2="104" stroke="#607d8b" stroke-width="3"/>`+TXT(a+118,134,R("not on a metal spit or a grill","לא על השפוד ולא על האסכלא","נישט אויף אן אייזערנעם שפיז אדער ראסט"),li,RD,32,11);
+ h+=BOX(b,54,236,96,GR,.05,12)+TXT(b+118,86,R("Rabbi Tzadok: Rabban Gamliel","רבי צדוק: מעשה ברבן גמליאל","רבי צדוק: רבן גמליאל"),li,GR,32)+TXT(b+118,108,R("told Tavi his servant:","שאמר לטבי עבדו","האט געזאגט טבי זיין קנעכט:"),li,GR,32,11)+TXT(b+118,130,R("“roast it on a grill”","צא וצלה לנו את הפסח על האסכלא","״בראט עס אויף א ראסט״"),li,GR,32,11);
+ h+=TXT(260,174,R("If the meat touched something:","נגע / נטף:","אויב דאס פלייש האט אנגערירט:"),li,"#37474f",40,13);
+ const it=[[R("touched the oven's clay","נגע בחרסו של תנור","אנגערירט דעם אויוון"),R("peel off that spot","יקלוף את מקומו","אפשיילן דעם ארט")],[R("dripped, then came back","נטף על החרס וחזר","זאפט געטריפט און צוריק"),R("cut away that spot","יטול את מקומו","אוועקנעמען דעם ארט")],[R("juice dripped on flour","נטף מרטבו על הסולת","זאפט געטריפט אויף מעל"),R("take a handful","יקמוץ את מקומו","ארויסנעמען א קומץ")]];
+ it.forEach((c,i)=>{const x=X(18+i*164,li,156);h+=BOX(x,186,156,70,GD,.05,10)+TXT(x+78,212,c[0],li,"#37474f",24,11)+TXT(x+78,236,c[1],li,GD,24,11)});
+ return SV(h,266)}
+// 7:3 – anointed with oil
+function oilSVG(li){let h=TTL(R("Pesach anointed with terumah or maaser sheni oil","סכו בשמן תרומה","א פסח געשמירט מיט תרומה אדער מעשר שני אויל"),li);
+ const JUG=(x,y,c)=>`<path d="M${x-10} ${y-20} h20 v6 q12 6 12 22 v14 h-44 v-14 q0 -16 12 -22Z" fill="${c}" stroke="#5d4037" stroke-width="2"/>`;
+ h+=BOX(18,52,484,124,GD,.05,12)+JUG(X(56,li),96,"#fff59d")+TXT(X(56,li),136,R("terumah oil","שמן תרומה","תרומה אויל"),li,GD,14,11);
+ const r=[[R("a group of kohanim","חבורת כהנים","א חבורה כהנים"),R("they eat it","יאכלו","מ׳עסט עס"),G],[R("Yisraelim – still raw","ישראל – אם חי הוא","ישראלים – נאך רוי"),R("rinse it off","ידיחנו","אפוואשן"),BL],[R("Yisraelim – already roasted","ישראל – אם צלי הוא","ישראלים – שוין געבראטן"),R("peel the outside","יקלוף את החיצון","אפשיילן דעם אויבערשטן"),BL]];
+ r.forEach((c,i)=>{const y=62+i*36;h+=`<rect x="${X(110,li,384)}" y="${y}" width="384" height="30" rx="6" fill="#fff" stroke="#e0e0e0"/>`+TXT(X(220,li),y+20,c[0],li,"#37474f",28)+TXT(X(410,li),y+20,c[1],li,c[2],22)});
+ h+=BOX(18,186,484,70,BL,.05,12)+JUG(X(56,li),212,"#c5e1a5")+TXT(X(56,li),250,R("maaser sheni","מעשר שני","מעשר שני"),li,BL,14,11);
+ h+=TXT(X(300,li),214,R("Don't charge the group for the oil","לא יעשנו דמים על בני חבורה","מ׳זאל נישט רעכענען געלט פאר׳ן אויל"),li,BL,44)+TXT(X(300,li),236,R("maaser sheni can't be redeemed in Yerushalayim","שאין פודין מעשר שני בירושלים","מ׳קען נישט אויסלייזן מעשר שני אין ירושלים"),li,"#607d8b",44,11);
+ return SV(h,272)}
+REPL({"6-4":[R("Chagigah and Pesach","חגיגה ופסח","חגיגה און פסח"),chg4SVG],"6-5":[R("Wrong name on Shabbos","שלא לשמו בשבת","שלא לשמו אום שבת"),nameSVG],"6-6":[R("Liable or exempt","חייב או פטור","חייב אדער פטור"),lexSVG],"7-2":[R("Roasting","צלייה","בראטן"),roastSVG],"7-3":[R("Anointed with oil","סכו בשמן","געשמירט מיט אויל"),oilSVG]},"pesachim");
+})();
