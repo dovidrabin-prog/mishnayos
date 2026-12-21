@@ -158,3 +158,72 @@ ADDFIGM({"1-2":[[R("Practicing the avodah","מתרגל בעבודה","זיך צ�
 
 // picture order follows the mishna (move "The path to the Aron" after the other picture)
 ;(window.PX.yoma||[]).forEach(x=>{if(x.c===5&&x.m===1)["en","he","yi"].forEach(L=>{const s=x[L]&&x[L].s;if(!s)return;const F=s.map((t,i)=>t&&t.fig?i:-1).filter(i=>i>=0);if(F.length===2&&s[F[0]].fig.t&&s[F[0]].fig.t[0]==='The path to the Aron'){const a=s[F[0]];s[F[0]]=s[F[1]];s[F[1]]=a}})});
+
+// Dec 21 – drawn replacements for emoji panels (a)
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const ANIM=(x,y,s=1,c=BR)=>`<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="0" rx="34" ry="16" fill="${c}" fill-opacity=".25" stroke="${c}" stroke-width="2.5"/><line x1="-22" y1="12" x2="-24" y2="38" stroke="${c}" stroke-width="4"/><line x1="-10" y1="14" x2="-10" y2="38" stroke="${c}" stroke-width="4"/><line x1="12" y1="14" x2="12" y2="38" stroke="${c}" stroke-width="4"/><line x1="24" y1="12" x2="26" y2="38" stroke="${c}" stroke-width="4"/><path d="M30 -6 L44 -26 L56 -20 L42 -2Z" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width="2.5"/><line x1="46" y1="-26" x2="44" y2="-38" stroke="${c}" stroke-width="3"/></g>`;
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const KG=(x,y)=>P(x,y,GD)+`<rect x="${x-9}" y="${y-22}" width="18" height="7" rx="3" fill="#fff" stroke="${GD}" stroke-width="1.5"/>`;
+const BOOK=(x,y,c=BL)=>`<path d="M${x-14} ${y-10} L${x} ${y-6} L${x+14} ${y-10} L${x+14} ${y+10} L${x} ${y+14} L${x-14} ${y+10}Z" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2"/><line x1="${x}" y1="${y-6}" x2="${x}" y2="${y+14}" stroke="${c}" stroke-width="1.5"/>`;
+const ICON={blood:(x,y)=>`<path d="M${x} ${y-12} Q${x+10} ${y+2} ${x} ${y+10} Q${x-10} ${y+2} ${x} ${y-12}Z" fill="#c62828"/>`,ket:(x,y)=>`<path d="M${x-10} ${y+6} L${x+10} ${y+6} L${x+6} ${y-2} L${x-6} ${y-2}Z" fill="#ffd54f" stroke="#ff8f00"/>`+[-4,2].map(d=>`<path d="M${x+d} ${y-4} q4 -6 0 -12" stroke="#90a4ae" stroke-width="2" fill="none"/>`).join(""),lamp:(x,y)=>`<path d="M${x-12} ${y+4} Q${x} ${y+12} ${x+12} ${y+4} L${x+8} ${y} L${x-8} ${y}Z" fill="#ffca28" stroke="#ff8f00"/><path d="M${x+10} ${y-2} q4 -8 0 -12 q-4 4 0 12" fill="#ff6f00"/>`,limb:(x,y)=>`<path d="M${x-14} ${y+4} Q${x-6} ${y-10} ${x+8} ${y-6} Q${x+16} ${y-2} ${x+12} ${y+6} Q${x} ${y+12} ${x-14} ${y+4}Z" fill="#e57373" stroke="#b71c1c"/>`};
+// 1:2 – practicing the avodah
+function pracSVG(li){let h=TTL(R("Seven days of practice before Yom Kippur","כל שבעת הימים הוא עובד","זיבן טעג איבן זיך פאר יום כיפור"),li);
+ h+=KG(X(70,li),110)+T(X(70,li),146,L(R("Kohen Gadol","כהן גדול","כהן גדול"),li),{fs:12,c:GD,fw:800});
+ const it=[["blood",R("sprinkles the blood","זורק את הדם","שפרענקלט דאס בלוט")],["ket",R("burns the ketores","מקטיר את הקטורת","מקטיר די קטורת")],["lamp",R("fixes the lamps","מטיב את הנרות","גרייט צו די ליכט")],["limb",R("offers head and leg","מקריב את הראש ואת הרגל","מקריב קאפ און פוס")]];
+ it.forEach((c,i)=>{const x=X(140+i*92,li,86);h+=BOX(x,62,86,90,GD,.05,10)+ICON[c[0]](x+43,92);const w=L(c[1],li).split(" "),m=Math.ceil(w.length/2);[w.slice(0,m).join(" "),w.slice(m).join(" ")].forEach((q,k)=>h+=T(x+43,124+k*15,q,{fs:11,c:"#37474f",fw:800}))});
+ h+=BOX(18,166,484,40,BL,.05,10)+T(260,191,L(R("The rest of the year – if he wishes; he offers first and takes first","ושאר כל הימים – אם רצה להקריב מקריב; מקריב חלק בראש ונוטל חלק בראש","דאס גאנצע יאר – אויב ער וויל; ער איז ערשטער צו מקריב זיין און צו נעמען"),li),{fs:fs(L(R("The rest of the year – if he wishes; he offers first and takes first","ושאר כל הימים – אם רצה להקריב מקריב; מקריב חלק בראש ונוטל חלק בראש","דאס גאנצע יאר – אויב ער וויל; ער איז ערשטער צו מקריב זיין און צו נעמען"),li),12,70),c:BL,fw:800});
+ return SV(h,218)}
+// 1:3 – learning the order
+function ordSVG(li){let h=TTL(R("Learning the order of the day","מוסרין לו זקנים","לערנען דעם סדר פון טאג"),li);
+ h+=KG(X(90,li),110)+[0,1,2].map(i=>P(X(190+i*40,li),112,BL)).join("")+BOOK(X(150,li),78);
+ h+=`<rect x="${X(300,li,200)}" y="74" width="200" height="50" rx="14" fill="#e3f2fd" stroke="${BL}"/>`+T(X(400,li),94,L(R("“Read it yourself –","קרא אתה בפיך","״לייען דו אליין –"),li),{fs:12,c:BL,fw:900})+T(X(400,li),112,L(R("perhaps you forgot or never learned”","שמא שכחת או שמא לא למדת","טאמער פארגעסן אדער נישט געלערנט״"),li),{fs:11,c:BL,fw:800});
+ h+=T(X(170,li),150,L(R("the elders of beis din read before him","זקנים מזקני בית דין קורין לפניו","די זקנים פון בית דין לייענען פאר אים"),li),{fs:12,c:"#37474f",fw:800});
+ h+=BOX(18,166,484,62,GD,.05,10)+T(260,186,L(R("Erev Yom Kippur morning, eastern gate: bulls, rams, sheep pass before him","ערב יום הכפורים שחרית – מעמידין אותו בשער המזרח ומעבירין לפניו פרים ואילים וכבשים","ערב יום כיפור אינדערפרי, מזרח-טויער: אקסן, ווידערס, שעפעלעך גייען פארביי"),li),{fs:11,c:GD,fw:900});
+ for(let i=0;i<6;i++)h+=`<g transform="translate(${X(150+i*44,li)},206)">${ANIM(0,0,.32,BR)}</g>`;
+
+ return SV(h,240)}
+// 1:4 – not too much food
+function foodSVG(li){let h=TTL(R("What does he eat?","לא היו מניחין אותו לאכול הרבה","וואס עסט ער?"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ const plate=(x,y,n)=>`<ellipse cx="${x}" cy="${y}" rx="38" ry="12" fill="#fff" stroke="#90a4ae" stroke-width="2"/>`+[...Array(n)].map((_,i)=>`<circle cx="${x-18+i*12}" cy="${y-6}" r="6" fill="#d7a86e" stroke="#8d6e63"/>`).join("");
+ h+=BOX(a,56,236,120,G,.05,12)+T(a+118,80,L(R("the 7 days","כל שבעת הימים","די 7 טעג"),li),{fs:14,c:G,fw:900})+plate(a+118,120,4)+T(a+118,156,L(R("eats and drinks as usual","לא היו מונעין ממנו מאכל ומשתה","עסט און טרינקט ווי געווענליך"),li),{fs:12,c:"#37474f",fw:800});
+ h+=BOX(b,56,236,120,GD,.05,12)+T(b+118,80,L(R("Erev Yom Kippur, toward dark","ערב יום הכפורים עם חשכה","ערב יום כיפור פאר נאכט"),li),{fs:13,c:GD,fw:900})+plate(b+118,120,1)+T(b+118,156,L(R("not much – food brings sleep","לא היו מניחין אותו לאכול הרבה – מפני שהמאכל מביא את השינה","נישט פיל – עסן ברענגט שלאף"),li),{fs:fs(L(R("not much – food brings sleep","לא היו מניחין אותו לאכול הרבה – מפני שהמאכל מביא את השינה","נישט פיל – עסן ברענגט שלאף"),li),12,34),c:"#37474f",fw:800});
+ return SV(h,188)}
+// 1:5 – the oath
+function oathSVG(li){let h=TTL(R("The oath","השבעה","די שבועה"),li);
+ const st=[[R("Beis din's elders hand him to the elders of the kehunah","מסרוהו זקני בית דין לזקני כהונה","די זקנים פון בית דין געבן אים איבער צו די זקני כהונה"),BL],[R("They take him up to the upper room of Beis Avtinas","והעלוהו לעליית בית אבטינס","מ׳ברענגט אים ארויף אין דער עליה פון בית אבטינס"),BL],[R("They make him swear: “change nothing we told you”","והשביעוהו: שלא תשנה דבר ממה שאמרנו לך","מ׳משביע׳ט אים: ״טויש גארנישט פון וואס מיר האבן דיר געזאגט״"),GD]];
+ st.forEach((s,i)=>{const y=54+i*44;h+=BOX(18,y,484,38,s[1],.05,8)+`<circle cx="${X(38,li)}" cy="${y+19}" r="11" fill="${s[1]}"/>`+T(X(38,li),y+24,String(i+1),{fs:12,c:"#fff",fw:900})+T(X(58,li),y+24,L(s[0],li),{fs:fs(L(s[0],li),12,62),c:"#37474f",fw:800,a:li?"end":"start"})});
+ h+=T(260,200,L(R("Why? Because of the Tzedukim (who burned the ketores outside)","מפני הצדוקים","פארוואס? צוליב די צדוקים"),li),{fs:12,c:RD,fw:800});
+ h+=T(260,224,L(R("He turns aside and weeps – they suspected him","הוא פורש ובוכה – שחשדוהו","ער גייט אוועק און וויינט – מ׳איז אים חושד געווען"),li),{fs:12,c:"#37474f",fw:700})+T(260,244,L(R("and they turn aside and weep – they suspected a man who may be innocent","והן פורשין ובוכין – שחשדוהו","און זיי וויינען – זיי זענען חושד א מענטש וואס איז אפשר כשר"),li),{fs:fs(L(R("and they turn aside and weep – they suspected a man who may be innocent","והן פורשין ובוכין – שחשדוהו","און זיי וויינען – זיי זענען חושד א מענטש וואס איז אפשר כשר"),li),12,70),c:"#37474f",fw:700});
+ return SV(h,256)}
+// 1:6 – the night of Yom Kippur
+function nightSVG(li){let h=TTL(R("The night of Yom Kippur – what is learned before him","ליל יום הכפורים","די נאכט פון יום כיפור – וואס מ׳לערנט פאר אים"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,56,236,104,G,.05,12)+KG(a+90,96)+BOOK(a+146,94,G)+T(a+118,132,L(R("a scholar – expounds himself","אם היה חכם – דורש","א חכם – דרש׳נט אליין"),li),{fs:12,c:G,fw:900});
+ h+=BOX(b,56,236,104,BL,.05,12)+KG(b+70,96)+P(b+130,100,BL)+P(b+168,100,BL)+T(b+118,132,L(R("if not – talmidim expound before him","ואם לאו – תלמידי חכמים דורשין לפניו","אויב נישט – תלמידי חכמים פאר אים"),li),{fs:fs(L(R("if not – talmidim expound before him","ואם לאו – תלמידי חכמים דורשין לפניו","אויב נישט – תלמידי חכמים פאר אים"),li),12,34),c:BL,fw:900});
+ h+=T(260,184,L(R("If used to reading – he reads; if not – they read before him:","אם רגיל לקרות – קורא; ואם לאו – קורין לפניו:","אויב ער איז געוואוינט – לייענט ער; אויב נישט – לייענט מען פאר אים:"),li),{fs:fs(L(R("If used to reading – he reads; if not – they read before him:","אם רגיל לקרות – קורא; ואם לאו – קורין לפניו:","אויב ער איז געוואוינט – לייענט ער; אויב נישט – לייענט מען פאר אים:"),li),12,70),c:"#37474f",fw:800});
+ [R("Iyov","איוב","איוב"),R("Ezra","עזרא","עזרא"),R("Divrei HaYamim","דברי הימים","דברי הימים"),R("Daniel*","דניאל*","דניאל*")].forEach((t,i)=>{const x=X(18+i*123,li,115);h+=`<rect x="${x}" y="196" width="115" height="34" rx="6" fill="${GD}" fill-opacity=".07" stroke="${GD}"/>`+BOOK(x+(li?96:19),213,GD)+T(x+(li?46:70),218,L(t,li),{fs:fs(L(t,li),12,10),c:GD,fw:900})});
+ h+=T(260,250,L(R("*Zecharyah ben Kevutal: also Daniel","*זכריה בן קבוטל: הרבה פעמים קריתי לפניו בדניאל","*זכריה בן קבוטל: אויך דניאל"),li),{fs:11,c:GR,fw:700});
+ return SV(h,256)}
+REPL({"1-2":[R("Practicing the avodah","כל שבעת הימים","איבן זיך די עבודה"),pracSVG],"1-3":[R("Learning the order of the day","סדר היום","לערנען דעם סדר"),ordSVG],"1-4":[R("Not too much food","אין מאכילין הרבה","נישט צופיל עסן"),foodSVG],"1-5":[R("The oath","השבועה","די שבועה"),oathSVG],"1-6":[R("The night of Yom Kippur","ליל יום הכפורים","די נאכט פון יום כיפור"),nightSVG]},"yoma");
+})();
