@@ -196,3 +196,64 @@ function giftSVG(li){let h=TTL(R("Gift or loan?","השוקל על ידי עני"
  return SV(h,258)}
 REPL({"1-4":[R("Kohanim and the half-shekel","הכהנים ומחצית השקל","כהנים און דער מחצית השקל"),kohSVG],"1-5":[R("Whose shekel is accepted?","ממי מקבלין","פון וועמען נעמט מען אן?"),accSVG],"1-6":[R("The kalbon","הקלבון","דער קלבון"),kalbSVG],"1-7":[R("Gift or loan","מתנה או הלואה","מתנה אדער הלוואה"),giftSVG]},"shekalim");
 })();
+
+// Dec 21 (b) – drawn replacements
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const HALF=(x,y,r=14)=>`<path d="M${x} ${y-r} A${r} ${r} 0 0 0 ${x} ${y+r}Z" fill="#cfd8dc" stroke="#78909c" stroke-width="2"/>`;
+const COIN=(x,y,r=8)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#cfd8dc" stroke="#78909c" stroke-width="2"/>`;
+const BASK=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-30 -14 L30 -14 L22 20 L-22 20Z" fill="${c}" fill-opacity=".2" stroke="${c}" stroke-width="2.5"/>${[-14,0,14].map(d=>`<line x1="${d}" y1="-14" x2="${d*0.8}" y2="20" stroke="${c}" stroke-width="1"/>`).join("")}</g>`;
+// 2:2 – paid with the wrong money
+function wrongSVG(li){let h=TTL(R("He paid his shekel with the wrong money","השוקל שקלו מדמי...","ער האט באצאלט מיט אומרעכט געלט"),li);
+ const rows=[[R("his friend's shekel – paid for himself","שקל חבירו – ושקל אותו לעצמו","דעם חבר׳ס שקל – פאר זיך"),R("once terumah is taken → me'ilah","משנתרמה התרומה – מעל","ווען מ׳האט שוין גענומען תרומה → מעילה"),RD],[R("hekdesh money","מעות הקדש","הקדש-געלט"),R("once terumah taken and the animal offered → me'ilah","משנתרמה התרומה וקרבה הבהמה – מעל","ווען תרומה גענומען און די בהמה מקריב → מעילה"),RD],[R("ma'aser sheni or Shemitah money","מדמי מעשר שני, מדמי שביעית","מעשר שני אדער שמיטה געלט"),R("he must eat food worth the same amount","יאכל כנגדן","ער מוז עסן פאר אזויפיל"),GD]];
+ rows.forEach((r,i)=>{const y=56+i*70;h+=BOX(18,y,484,60,r[2],.05,10)+HALF(X(48,li),y+30,14)+T(X(76,li),y+24,L(r[0],li),{fs:fs(L(r[0],li),13,50),c:"#37474f",fw:900,a:li?"end":"start"})+T(X(76,li),y+46,L(r[1],li),{fs:fs(L(r[1],li),12,54),c:r[2],fw:800,a:li?"end":"start"})});
+ return SV(h,272)}
+// 2:3 – leftover coins
+function leftSVG(li){let h=TTL(R("“These are for my shekel” – and some is left over","הרי אלו לשקלי – והותירו","״די זענען פאר מיין שקל״ – און עס בלייבט איבער"),li);
+ const bx=X(40,li,160);h+=BOX(bx,56,160,110,BL,.05,12)+[0,1,2,3,4].map(i=>COIN(bx+40+i*20,96+(i%2)*8)).join("")+`<rect x="${bx+30}" y="122" width="100" height="22" rx="6" fill="${GD}" fill-opacity=".2" stroke="${GD}" stroke-dasharray="4 3"/>`+T(bx+80,138,L(R("leftover","מותר","איבריגע"),li),{fs:12,c:GD,fw:900});
+ const tx=X(220,li,282);h+=BOX(tx,56,282,52,GR,.05,10)+T(tx+141,88,L(R("Beis Shammai: nedavah","בית שמאי: מותרן נדבה","בית שמאי: נדבה"),li),{fs:13,c:GR,fw:800});
+ h+=BOX(tx,114,282,52,G,.07,10)+T(tx+141,146,L(R("Beis Hillel ✓: chullin","בית הלל ✓: מותרן חולין","בית הלל ✓: חולין"),li),{fs:13,c:G,fw:800});
+ const rows=[[R("“from which I'll bring my shekel”","שאביא מהן לשקלי","״פון וועלכע איך וועל ברענגען מיין שקל״"),R("chullin","חולין","חולין")],[R("“these are for a chatas”","אלו לחטאתי","״די זענען פאר א חטאת״"),R("nedavah","נדבה","נדבה")],[R("“from which I'll bring a chatas”","שאביא מהן לחטאתי","״פון וועלכע איך וועל ברענגען א חטאת״"),R("chullin","חולין","חולין")]];
+ h+=T(260,192,L(R("All agree:","מודים:","אלע מודים:"),li),{fs:12,c:"#37474f",fw:900});
+ rows.forEach((r,i)=>{const y=204+i*24;h+=T(X(240,li),y+12,L(r[0],li),{fs:fs(L(r[0],li),12,34),c:"#37474f",fw:700,a:li?"start":"end"})+T(X(256,li),y+12,"→",{fs:12,c:GR,fw:900})+T(X(272,li),y+12,L(r[1],li),{fs:12,c:L(r[1],li)===L(R("nedavah","נדבה","נדבה"),li)?GD:BL,fw:900,a:li?"end":"start"})});
+ return SV(h,282)}
+// 3:1 – three times a year
+function threeSVG(li){let h=TTL(R("Terumas halishkah – three times a year","בשלשה פרקים בשנה תורמין את הלשכה","תרומת הלשכה – דריי מאל א יאר"),li);
+ h+=`<line x1="40" y1="110" x2="480" y2="110" stroke="#90a4ae" stroke-width="3"/>`;
+ [[R("Pesach","פסח","פסח"),110],[R("Shavuos","עצרת","שבועות"),260],[R("Sukkos","החג","סוכות"),410]].forEach(([n,x])=>{const xx=X(x,li);h+=`<rect x="${xx-34}" y="96" width="68" height="28" rx="6" fill="${BL}" fill-opacity=".15" stroke="${BL}"/>`+T(xx,115,L(n,li),{fs:13,c:BL,fw:900})+BASK(xx-56*(li?-1:1),80,.6)+T(xx-56*(li?-1:1),62,L(R("before","בפרוס","פאר"),li),{fs:11,c:GD,fw:800})});
+ h+=T(260,152,L(R("Same times = the goranos for ma'aser beheimah (Rabbi Akiva)","והן גרנות למעשר בהמה – דברי רבי עקיבא","די זעלבע צייטן = די גרנות פאר מעשר בהמה (רבי עקיבא)"),li),{fs:12,c:"#37474f",fw:800});
+ const rows=[[R("Rabbi Akiva","רבי עקיבא","רבי עקיבא"),R("before Pesach · before Shavuos · before Sukkos","פרוס הפסח, פרוס העצרת, פרוס החג","פאר פסח · פאר שבועות · פאר סוכות")],[R("Ben Azzai","בן עזאי","בן עזאי"),R("29 Adar · 1 Sivan · 29 Av","כ״ט באדר, באחד בסיון, כ״ט באב","כ״ט אדר · א׳ סיון · כ״ט אב")],[R("Rabbi Elazar & Rabbi Shimon","רבי אלעזר ורבי שמעון","רבי אלעזר און רבי שמעון"),R("1 Nisan · 1 Sivan · 29 Elul","באחד בניסן, באחד בסיון, כ״ט באלול","א׳ ניסן · א׳ סיון · כ״ט אלול")]];
+ rows.forEach((r,i)=>{const y=166+i*32;h+=BOX(18,y,484,28,GR,.04,8)+T(X(30,li),y+19,L(r[0],li),{fs:12,c:GR,fw:900,a:li?"end":"start"})+T(X(490,li),y+19,L(r[1],li),{fs:12,c:"#37474f",fw:800,a:li?"start":"end"})});
+ h+=T(260,276,L(R("Why 29 Elul? 1 Tishrei is Yom Tov – no tithing on Yom Tov","ולמה אמרו כ״ט באלול? מפני שהוא יום טוב, ואי אפשר לעשר ביום טוב","פארוואס כ״ט אלול? א׳ תשרי איז יום טוב – מ׳טאר נישט מעשר׳ן יום טוב"),li),{fs:fs(L(R("Why 29 Elul? 1 Tishrei is Yom Tov – no tithing on Yom Tov","ולמה אמרו כ״ט באלול? מפני שהוא יום טוב, ואי אפשר לעשר ביום טוב","פארוואס כ״ט אלול? א׳ תשרי איז יום טוב – מ׳טאר נישט מעשר׳ן יום טוב"),li),11,68),c:"#37474f",fw:700});
+ return SV(h,288)}
+// 3:3 – take, take, take
+function takeSVG(li){let h=TTL(R("“Take! Take! Take!”","תרום, תרום, תרום","״נעם! נעם! נעם!״"),li);
+ const cx=X(150,li);h+=P(cx,120,GD)+BASK(cx+(li?-66:66),128,.9)+T(cx,166,L(R("the one taking terumah","התורם","דער תורם"),li),{fs:12,c:GD,fw:800});
+ h+=`<rect x="${X(140,li,120)}" y="66" width="120" height="30" rx="14" fill="#fff8e1" stroke="${GD}"/>`+T(X(200,li),86,L(R("Shall I take?","אתרום?","זאל איך נעמען?"),li),{fs:13,c:GD,fw:900});
+ [330,380,430].forEach(x=>h+=P(X(x,li),138,BL));
+ h+=`<rect x="${X(300,li,170)}" y="78" width="170" height="30" rx="14" fill="#e3f2fd" stroke="${BL}"/>`+T(X(385,li),98,L(R("Take! Take! Take!","תרום! תרום! תרום!","נעם! נעם! נעם!"),li),{fs:13,c:BL,fw:900});
+ h+=T(260,192,L(R("He asks – they answer three times – then he takes","אומר להן אתרום? והן אומרים לו תרום תרום תרום – שלש פעמים","ער פרעגט – זיי ענטפערן דריי מאל – דאן נעמט ער"),li),{fs:12,c:"#37474f",fw:800});
+ h+=T(260,214,L(R("Rabban Gamliel's household threw their shekel in front of him – he pushed it into the basket","של בית רבן גמליאל – זורקו לפניו, והתורם מתכוין ודוחפו לקופה","רבן גמליאל׳ס הויז – ווארפט דעם שקל – דער תורם שטופט עס אריין"),li),{fs:fs(L(R("Rabban Gamliel's household threw their shekel in front of him – he pushed it into the basket","של בית רבן גמליאל – זורקו לפניו, והתורם מתכוין ודוחפו לקופה","רבן גמליאל׳ס הויז – ווארפט דעם שקל – דער תורם שטופט עס אריין"),li),11,72),c:GD,fw:700});
+ return SV(h,228)}
+REPL({"2-2":[R("Paid with the wrong money","שקל מדמי...","באצאלט מיט אומרעכט געלט"),wrongSVG],"2-3":[R("Leftover coins","מותר שקלים","איבריגע מטבעות"),leftSVG],"3-1":[R("Three times a year","שלשה פרקים","דריי מאל א יאר"),threeSVG],"3-3":[R("“Take! Take! Take!”","תרום תרום תרום","״נעם! נעם! נעם!״"),takeSVG]},"shekalim");
+})();
