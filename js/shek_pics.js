@@ -257,3 +257,64 @@ function takeSVG(li){let h=TTL(R("“Take! Take! Take!”","תרום, תרום, 
  return SV(h,228)}
 REPL({"2-2":[R("Paid with the wrong money","שקל מדמי...","באצאלט מיט אומרעכט געלט"),wrongSVG],"2-3":[R("Leftover coins","מותר שקלים","איבריגע מטבעות"),leftSVG],"3-1":[R("Three times a year","שלשה פרקים","דריי מאל א יאר"),threeSVG],"3-3":[R("“Take! Take! Take!”","תרום תרום תרום","״נעם! נעם! נעם!״"),takeSVG]},"shekalim");
 })();
+
+// Dec 21 (c) – drawn replacements
+(function(){
+const R=(en,he,yi)=>[en,he,yi];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||18}" font-weight="${o.fw||700}" fill="${o.c||"#1f2633"}" text-anchor="${o.a||"middle"}" font-family="Heebo,sans-serif">${/[֐-׿]/.test(s)?"⁧"+E(s)+"⁩":E(s)}</text>`;
+const L=(t,li)=>Array.isArray(t)?t[li]:t;
+const BOX=(x,y,w,h,c,o=.1,rx=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2.5"/>`;
+const SV=(h,H)=>`<svg viewBox="0 0 520 ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`;
+const TTL=(t,li)=>T(260,34,L(t,li),{fs:fs(L(t,li),21,36),c:"#1d3e7a",fw:800});
+const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",SEA="#1e88e5";
+const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
+const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
+const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
+const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
+const FIRE=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 18 C-14 14 -14 -2 -4 -10 C-4 -2 2 0 2 -6 C2 -14 8 -18 8 -22 C16 -12 16 12 0 18Z" fill="#ff7043" stroke="#e64a19" stroke-width="2"/><path d="M0 14 C-6 12 -6 4 -1 0 C0 6 6 4 4 12Z" fill="#ffd54f"/></g>`;
+const HOOF=(x,y,c=BR)=>`<g transform="translate(${x},${y})"><path d="M-12 -14 Q-16 6 -4 14 L-2 -14Z M12 -14 Q16 6 4 14 L2 -14Z" fill="${c}" fill-opacity=".8"/></g>`;
+const PIT=(x,y)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="-8" rx="26" ry="8" fill="#5d4037" stroke="#3e2723" stroke-width="2"/><path d="M-26 -8 L-20 16 L20 16 L26 -8" fill="#795548" fill-opacity=".5" stroke="#3e2723" stroke-width="2"/></g>`;
+const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4 Q-10 -2 -12 -12 M0 4 Q10 -2 12 -12 M0 -4 Q-6 -10 -4 -18 M0 -4 Q6 -10 4 -18" stroke="${G}" stroke-width="2.6" fill="none"/></g>`;
+
+const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
+const BASK=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-30 -14 L30 -14 L22 20 L-22 20Z" fill="${c}" fill-opacity=".2" stroke="${c}" stroke-width="2.5"/>${[-14,0,14].map(d=>`<line x1="${d}" y1="-14" x2="${d*0.8}" y2="20" stroke="${c}" stroke-width="1"/>`).join("")}</g>`;
+const COIN=(x,y,r=8)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#cfd8dc" stroke="#78909c" stroke-width="2"/>`;
+// 4:2 – paid from terumah or leftovers
+function fromSVG(li){let h=TTL(R("Paid from the new terumah or from the leftovers?","תרומת הלשכה / שירי הלשכה","פון דער נייער תרומה אדער פון די שיירים?"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,56,236,180,GD,.05,12)+BASK(a+118,92,.9)+[-14,0,14].map(d=>COIN(a+118+d,80,6)).join("")+T(a+118,132,L(R("Terumas halishkah","תרומת הלשכה","תרומת הלשכה"),li),{fs:14,c:GD,fw:900});
+ [R("parah adumah","פרה אדומה","פרה אדומה"),R("se'ir hamishtale'ach","שעיר המשתלח","שעיר המשתלח"),R("the red wool (lashon shel zehoris)","לשון של זהורית","דער רויטער שטרייף וואל")].forEach((t,i)=>h+=T(a+118,158+i*22,"• "+L(t,li),{fs:fs("• "+L(t,li),12,30),c:"#37474f",fw:800}));
+ h+=BOX(b,56,236,180,BL,.05,12)+`<rect x="${b+88}" y="72" width="60" height="38" rx="4" fill="${BL}" fill-opacity=".15" stroke="${BL}" stroke-width="2"/>`+[0,1].map(i=>COIN(b+106+i*22,92,6)).join("")+T(b+118,132,L(R("The leftovers (shirayim)","שירי הלשכה","די שיירים"),li),{fs:14,c:BL,fw:900});
+ [R("the ramps (kevesh)","כבש פרה וכבש שעיר","די בריקן (כבש)"),R("water channel, city wall and towers","אמת המים, חומת העיר ומגדלותיה","וואסער-קאנאל, שטאט-מויער און טורעמס"),R("all the city's needs","כל צרכי העיר","אלע שטאט-באדערפענישן")].forEach((t,i)=>h+=T(b+118,158+i*22,"• "+L(t,li),{fs:fs("• "+L(t,li),12,30),c:"#37474f",fw:800}));
+ h+=T(260,256,L(R("The ramp of the parah: Tanna Kamma ✓ – leftovers · Abba Shaul – the Kohanim Gedolim paid","כבש פרה: ת״ק ✓ – משירי הלשכה · אבא שאול – כהנים גדולים עושין אותו משלהן","דער בריק פון דער פרה: ת״ק ✓ – שיירים · אבא שאול – די כהנים גדולים פון זייערס"),li),{fs:fs(L(R("The ramp of the parah: Tanna Kamma ✓ – leftovers · Abba Shaul – the Kohanim Gedolim paid","כבש פרה: ת״ק ✓ – משירי הלשכה · אבא שאול – כהנים גדולים עושין אותו משלהן","דער בריק פון דער פרה: ת״ק ✓ – שיירים · אבא שאול – די כהנים גדולים פון זייערס"),li),11,74),c:"#37474f",fw:700});
+ return SV(h,270)}
+// 4:3 – business with hekdesh?
+function bizSVG(li){let h=TTL(R("Business with hekdesh money?","מותר התרומה – מה היו עושין בהן?","געשעפט מיט הקדש-געלט?"),li);
+ const jar=(x,y,c)=>`<path d="M${x-10} ${y-18} L${x+10} ${y-18} L${x+14} ${y} Q${x+14} ${y+18} ${x} ${y+18} Q${x-14} ${y+18} ${x-14} ${y} Z" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width="2"/>`;
+ h+=COIN(X(70,li),100,12)+`<path d="M${X(92,li)} 100 L${X(140,li)} 100" stroke="#78909c" stroke-width="2.5"/><path d="M${X(140,li)} 94 L${X(150,li)} 100 L${X(140,li)} 106Z" fill="#78909c"/>`+jar(X(180,li),100,"#7b1fa2")+jar(X(215,li),100,"#f9a825")+`<rect x="${X(236,li,30)}" y="86" width="30" height="32" rx="4" fill="#efebe9" stroke="#8d6e63" stroke-width="2"/>`+T(X(200,li),136,L(R("wine · oil · flour","יין שמן וסלתות","וויין · אויל · מעל"),li),{fs:11,c:"#37474f",fw:800});
+ h+=`<path d="M${X(282,li)} 100 L${X(330,li)} 100" stroke="#78909c" stroke-width="2.5"/>`+COIN(X(360,li),94,10)+COIN(X(376,li),106,10)+T(X(368,li),136,L(R("profit","והמותר","ריווח"),li),{fs:11,c:G,fw:800})+T(X(440,li),104,L(R("→ hekdesh","להקדש","→ הקדש"),li),{fs:13,c:GD,fw:900});
+ h+=BOX(18,156,484,40,GR,.05,10)+T(260,181,L(R("Rabbi Yishmael: yes – buy and sell, the profit goes to hekdesh","רבי ישמעאל: לוקחין בהן יין שמן וסלתות – והשכר להקדש","רבי ישמעאל: יא – קויפן און פארקויפן, דער ריווח פארן הקדש"),li),{fs:12,c:GR,fw:800});
+ h+=BOX(18,204,484,40,G,.07,10)+T(260,229,L(R("Rabbi Akiva ✓: no business with hekdesh or the poor's money","רבי עקיבא ✓: אין משתכרין בשל הקדש ולא בשל עניים","רבי עקיבא ✓: קיין געשעפט מיט הקדש און נישט מיט ארימע-געלט"),li),{fs:12,c:G,fw:800});
+ return SV(h,256)}
+// 4:5 – leftover ketores – four steps
+function ketSVG(li){let h=TTL(R("Leftover ketores – how it is used in the new year","מותר הקטורת","איבריגע קטורת – ווי מ׳נוצט עס דאס נייע יאר"),li);
+ const st=[R("set aside the craftsmen's wages","מפרישין שכר האומנין","אפלייגן די ארבעטער׳ס געהאלט"),R("redeem the ketores onto that money","ומחללין את הקטורת על המעות","מחלל זיין די קטורת אויפ׳ן געלט"),R("give the ketores to the craftsmen as wages","ונותנין אותה לאומנין בשכרן","געבן די קטורת פאר די ארבעטער"),R("buy it back with the new terumah","וחוזרין ולוקחין אותה מתרומה חדשה","צוריקקויפן מיט דער נייער תרומה")];
+ const pos=[[150,90],[370,90],[370,190],[150,190]];
+ st.forEach((t,i)=>{const [x0,y]=pos[i],x=X(x0,li);h+=`<rect x="${x-104}" y="${y-30}" width="208" height="60" rx="10" fill="${[GD,BL,BR,G][i]}" fill-opacity=".08" stroke="${[GD,BL,BR,G][i]}" stroke-width="2"/>`+`<circle cx="${x-(li?-84:84)}" cy="${y-12}" r="12" fill="${[GD,BL,BR,G][i]}"/>`+T(x-(li?-84:84),y-7,String(i+1),{fs:13,c:"#fff",fw:900});const w=L(t,li).split(" "),m=Math.ceil(w.length/2);[w.slice(0,m).join(" "),w.slice(m).join(" ")].forEach((q,k)=>h+=T(x+(li?-8:8),y-4+k*18,q,{fs:fs(q,12,22),c:"#37474f",fw:800}))});
+ const ar=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#78909c" stroke-width="2.5" marker-end="url(#ka)"/>`;
+ h+=`<defs><marker id="ka" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#78909c"/></marker></defs>`+ar(X(256,li),90,X(264,li),90)+ar(X(370,li),122,X(370,li),158)+ar(X(264,li),190,X(256,li),190);
+ h+=T(260,246,L(R("If the new shekalim came in time – from the new terumah; if not – from the old","אם הגיע זמן – מתרומה חדשה; ואם לאו – מן הישנה","נייע שקלים צו דער צייט – פון דער נייער; אויב נישט – פון דער אלטער"),li),{fs:fs(L(R("If the new shekalim came in time – from the new terumah; if not – from the old","אם הגיע זמן – מתרומה חדשה; ואם לאו – מן הישנה","נייע שקלים צו דער צייט – פון דער נייער; אויב נישט – פון דער אלטער"),li),11,72),c:"#37474f",fw:700});
+ return SV(h,260)}
+// 4:6 – hekdesh items fit for korbanos
+function itemsSVG(li){let h=TTL(R("Property made hekdesh with things fit for korbanos","המקדיש נכסיו והיו בהן דברים ראויין לקרבנות","פארמעגן הקדש – מיט זאכן פאר קרבנות"),li);
+ const jar=(x,y,c)=>`<path d="M${x-10} ${y-18} L${x+10} ${y-18} L${x+14} ${y} Q${x+14} ${y+18} ${x} ${y+18} Q${x-14} ${y+18} ${x-14} ${y} Z" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width="2"/>`;
+ h+=jar(X(200,li),96,"#7b1fa2")+jar(X(240,li),96,"#f9a825")+`<rect x="${X(266,li,32)}" y="80" width="32" height="34" rx="4" fill="#efebe9" stroke="#8d6e63" stroke-width="2"/>`+`<circle cx="${X(320,li)}" cy="96" r="12" fill="#fff8e1" stroke="#8d6e63" stroke-width="2"/>`+T(260,138,L(R("wine, oil, flour, salt","יינות שמנים וסלתות ומלח","וויין, אויל, מעל, זאלץ"),li),{fs:12,c:"#37474f",fw:800});
+ h+=BOX(18,152,484,40,GR,.05,10)+T(260,177,L(R("Rabbi Akiva: give them to the craftsmen as their wages","רבי עקיבא: ינתנו לאומנין בשכרן","רבי עקיבא: געבן פאר די ארבעטער אלס געהאלט"),li),{fs:12,c:GR,fw:800});
+ h+=BOX(18,200,484,56,G,.07,10)+T(260,222,L(R("Ben Azzai ✓: redeem onto the wages, give to the craftsmen,","בן עזאי ✓: מפרישין שכר האומנין ומחללין אותן על המעות,","בן עזאי ✓: מחלל זיין אויפ׳ן געהאלט, געבן די ארבעטער,"),li),{fs:12,c:G,fw:800})+T(260,242,L(R("then buy them back from the new terumah","וחוזרין ולוקחין אותן מתרומה חדשה","און צוריקקויפן פון דער נייער תרומה"),li),{fs:12,c:G,fw:800});
+ return SV(h,268)}
+REPL({"4-2":[R("Terumah or leftovers","תרומה או שירים","תרומה אדער שיירים"),fromSVG],"4-3":[R("Business with hekdesh?","משתכרין בהקדש?","געשעפט מיט הקדש?"),bizSVG],"4-5":[R("Leftover ketores","מותר הקטורת","איבריגע קטורת"),ketSVG],"4-6":[R("Hekdesh items for korbanos","דברים הראויין לקרבנות","הקדש-זאכן פאר קרבנות"),itemsSVG]},"shekalim");
+})();
