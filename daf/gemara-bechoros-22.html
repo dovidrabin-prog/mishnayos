@@ -46,4 +46,4 @@ var drag=false;bar.addEventListener('pointerdown',function(e){drag=true;bar.setP
 bar.addEventListener('pointermove',function(e){if(!drag)return;var H=window.innerHeight,h=Math.max(15,Math.min(85,(H-e.clientY)/H*100));b.style.setProperty('--bh',h+'%')});
 bar.addEventListener('pointerup',function(){drag=false;fr.style.pointerEvents='';ls('gsplitH',b.style.getPropertyValue('--bh'))});
 })()</script><!--/split-->
-<script>(function(){var t=location.hash.slice(1);if(!t)return;var e=document.getElementById(t);if(e){e.classList.add("hl");setTimeout(function(){e.scrollIntoView({block:"center"})},150)}})()</script><script src="feedback.js" defer></script></body></html>
+<script>(function(){var t=location.hash.slice(1);if(!t)return;var e=document.getElementById(t);if(e){e.classList.add("hl");setTimeout(function(){e.scrollIntoView({block:"center"})},150)}})()</script><script src="feedback.js" defer></script><script src="../js/tzh.js" defer></script></body></html>
