@@ -1,0 +1,23 @@
+/* MyMishna – "Learn without internet": download the site to this device. The list of files is offline.json. */
+(function(){
+const T={
+yi:{off:"לערנען אן אינטערנעט",offd:"לאדט אראפ די בלעטער אויף דעם מכשיר. נאכדעם עפנט זיך אלעס גיך, אויך אן אינטערנעט.",ofm:"משניות",ofg:"גמרא: דף און עמוד",ofc:"חומש רש״י",ofd:"תהלים און חק לישראל",dl:"אראפלאדן",upd:"אראפלאדן דאס נייע",okk:"געהיט אויפן מכשיר ✓",cn:"אפשטעלן",bad:n=>n+" בלעטער זענען נישט אראפגעקומען. פרובירט נאכאמאל מיט א גוטן אינטערנעט."},
+he:{off:"ללמוד בלי אינטרנט",offd:"מוריד את הדפים למכשיר. אחר כך הכל נפתח מהר, גם בלי אינטרנט.",ofm:"משניות",ofg:"גמרא: דף ועמוד",ofc:"חומש רש״י",ofd:"תהילים וחק לישראל",dl:"להוריד",upd:"להוריד את החדש",okk:"שמור במכשיר ✓",cn:"לעצור",bad:n=>n+" דפים לא ירדו. נסו שוב עם אינטרנט טוב."},
+en:{off:"Learn without internet",offd:"Downloads the pages to this device. After that everything opens fast, even with no internet.",ofm:"Mishnayos",ofg:"Gemara: daf and amud",ofc:"Chumash Rashi",ofd:"Tehillim and Chok LeYisrael",dl:"Download",upd:"Download what is new",okk:"Saved on this device ✓",cn:"Stop",bad:n=>n+" pages did not download. Try again with a good connection."}};
+const lg=()=>{try{if(typeof lang!=="undefined"&&T[lang])return lang}catch(e){}try{const l=localStorage.getItem("yev-lang");if(T[l])return l}catch(e){}return "yi"};
+const t=()=>T[lg()],E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LS={g:(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}};
+const st=document.createElement("style");st.textContent=".ofw{padding:2px 4px 8px;font:500 15px/1.4 Heebo,Arial,sans-serif;color:#1a2438}.ofw .os,.ofw .of small{display:block;color:#6a6250;font-size:13px}.ofw .of{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-top:1px solid #eee3c8;padding:9px 0;margin-top:7px}.ofw .of span{flex:1}.ofw .of button{border:1.5px solid #1d3e7a;background:#fff;color:#1d3e7a;border-radius:99px;min-height:40px;padding:0 14px;font:700 14px Heebo,sans-serif;cursor:pointer}.ofw .of button:disabled{opacity:.45}.ofw .bar{flex-basis:100%;height:7px;border-radius:9px;background:#ece6d6;overflow:hidden}.ofw .bar b{display:block;height:100%;background:#2e7d32}.ofw .ob{color:#b3261e;margin:0;font-weight:600}";document.head.appendChild(st);
+let OFF=null,run=null,BOX=null;const CN="mishnayos-v3",OURS=/MyMishna|feedback\.js|splitjs|window\.BUILD/;
+async function offBox(el){BOX=el;if(!el||!("caches" in window)||!/^https?:/.test(location.protocol))return;const x=t();if(!el.dataset.ok){el.dataset.ok=1}if(!OFF){try{OFF=await fetch("offline.json",{cache:"no-cache"}).then(r=>r.json())}catch(e){return}}
+ const st=LS.g("mm-offline",{}),one=(k,n)=>{const f=OFF[k].f,h=f.filter(([u,v])=>st[u]===v).length,all=h===f.length,R=run&&run.k===k;return '<div class="of"><span><b>'+E(n)+'</b><small>'+(R?Math.round(100*run.n/run.t)+"%":all?E(x.okk):'<bdi dir="ltr">'+OFF[k].mb+' MB</bdi>'+(h?" · "+Math.floor(100*h/f.length)+"%":""))+'</small></span>'+(R?'<button data-off="stop">'+E(x.cn)+'</button>':all?"":'<button data-off="'+k+'"'+(run?" disabled":"")+'>'+E(h?x.upd:x.dl)+'</button>')+(R?'<div class="bar"><b style="width:'+100*run.n/run.t+'%"></b></div>':"")+'</div>'};
+ el.innerHTML='<div class="ofw"><small class="os">'+E(x.offd)+'</small>'+one("mish",x.ofm)+one("gem",x.ofg)+(OFF.day?one("chum",x.ofc)+one("day",x.ofd):"")+'<p class="ob" role="status">'+(OFF.msg?E(x.bad(OFF.msg)):"")+'</p></div>';
+ el.onclick=e=>{const b=e.target.closest("[data-off]");if(!b)return;if(b.dataset.off==="stop"){if(run)run.stop=1}else offGet(b.dataset.off)}}
+async function offGet(k){if(run)return;const st=LS.g("mm-offline",{}),q=OFF[k].f.filter(([u,v])=>st[u]!==v),R=run={k,n:OFF[k].f.length-q.length,t:OFF[k].f.length};OFF.msg=0;const show=()=>offBox(BOX);show();
+ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+ const c=await caches.open(CN);let bad=0,last=0;const save=()=>{try{localStorage.setItem("mm-offline",JSON.stringify(st))}catch(e){}};
+ const work=async()=>{while(q.length&&!R.stop){const [u,v]=q.shift();let ok=false;for(let i=0;i<2&&!ok;i++){try{const r=await fetch(u,{cache:"no-cache"});if(r.ok&&!r.redirected){const y=r.headers.get("content-type")||"";if(!/html/.test(y)?!/\.html$/.test(u):OURS.test(await r.clone().text())){await c.put(new URL(u,location.href).href,r);ok=true}}}catch(e){}}
+  if(ok){st[u]=v;R.n++}else bad++;if(Date.now()-last>400){last=Date.now();save();show()}}};
+ await Promise.all([1,2,3,4,5,6].map(work));save();run=null;OFF.msg=bad;show()}
+window.MMOFF={box:offBox,title:()=>t().off};
+})();
