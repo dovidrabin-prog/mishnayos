@@ -139,3 +139,14 @@ var box=document.createElement("div");box.className="qwhy";var h=(ok?"<b>"+W.rig
 if(HW||(best&&bs>=3)){var t=HW||show(best);if(t.length>420)t=t.slice(0,400).replace(/\s\S*$/,"")+"…";h+="<br><b>"+W.why+"</b> "+t.replace(/</g,"&lt;");box.innerHTML=h;var a2=document.createElement("a");a2.href="#";a2.textContent=W.see;a2.onclick=function(ev){ev.preventDefault();var vf=best.closest(".v-f");if(vf&&getComputedStyle(vf).display=="none"){var fb=document.querySelector('.vtog [data-v="full"]');if(fb)fb.click()}best.scrollIntoView({behavior:"smooth",block:"center"});best.classList.add("tgt");setTimeout(function(){best.classList.remove("tgt")},2500)};if(best&&!HW||best&&HW){box.appendChild(document.createElement("br"));box.appendChild(a2)}}else box.innerHTML=h;
 d.appendChild(box)},0)},true);
 })();
+
+/* If a phone filter stops the lower half (Daf Bites), show a clear note instead of the filter's page. Nothing is bypassed. */
+(function(){var f=document.getElementById("splitFrame");if(!f)return;
+var T={yi:["דער פילטער אויפן טעלעפאן האט אפגעשטעלט די זייט","אויפן בלאט איז דא נאר תורה. בעט די פילטער-פירמע זיי זאלן ערלויבן די אדרעס:","פארמאך"],he:["הסינון בטלפון עצר את הדף הזה","בדף יש רק דברי תורה. בקשו מחברת הסינון לאשר את הכתובת:","סגור"],en:["The filter on this phone stopped this page","The page has only Torah. Ask the filter company to allow this address:","Close"]};
+var n;function off(){if(n){n.remove();n=null}f.style.visibility=""}
+f.addEventListener("load",function(){off();var s=f.getAttribute("src");if(!s||s=="about:blank")return;var ok=false;try{ok=!!f.contentDocument.querySelector('meta[content^="MyMishna"],script[src*="feedback.js"]')}catch(e){}
+if(ok)return;var L=T.yi,r=f.getBoundingClientRect();f.style.visibility="hidden";
+n=document.createElement("div");n.dir="rtl";n.style.cssText="position:fixed;left:0;right:0;bottom:0;top:"+Math.max(0,r.top)+"px;background:#fffdf6;color:#1d3e7a;padding:22px 18px;text-align:center;font:600 17px/1.6 Heebo,sans-serif;overflow:auto;z-index:50";
+[L[0],L[1],location.host].forEach(function(t,i){var p=document.createElement(i==0?"h3":"p");p.textContent=t;p.style.margin="0 0 10px";if(i==2){p.dir="ltr";p.style.userSelect="all";p.style.fontWeight=900}n.appendChild(p)});
+document.body.appendChild(n);
+var x=new MutationObserver(function(){if(!document.body.classList.contains("split")){off();x.disconnect()}});x.observe(document.body,{attributes:true,attributeFilter:["class"]})})})();
