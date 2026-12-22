@@ -1984,7 +1984,10 @@ try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude\.ai|
 window.onKidChange=()=>{const v=window.KIDS&&KIDS.viewForKid();if(v&&mode!=="daf")full=(v==="full");render()};
 render();
 if(window.lazyLoad)addEventListener("load",()=>setTimeout(()=>lazyLoad("sync"),1500));
-if(location.hash)setTimeout(()=>{const el=document.querySelector(location.hash);if(el)el.scrollIntoView()},50);
+// a link to one mishna: keep it at the top until the cards and pictures above it have their full height (stops when the reader touches the page)
+if(/^#m\d+-\d+$/.test(location.hash)){let ok=0,n=0,off=false;const H=location.hash,stop=()=>{off=true};["wheel","touchstart","keydown","mousedown"].forEach(k=>addEventListener(k,stop,{once:true,passive:true}));
+ const go=()=>{if(off||location.hash!==H||n++>50)return;const el=document.querySelector(H);if(el){const m=parseFloat(getComputedStyle(el).scrollMarginTop)||0,d=Math.abs(el.getBoundingClientRect().top-m);if(d>3){ok=0;el.scrollIntoView({behavior:"instant"})}else ok++}if(ok<12)setTimeout(go,120)};setTimeout(go,50)}
+else if(location.hash)setTimeout(()=>{const el=document.querySelector(location.hash);if(el)el.scrollIntoView()},50);
 </script>
 <script>
 // Hand-written quiz questions. l: 1 easy, 2 medium, 3 hard. a = right answer, w = wrong answers, y = why (shown after answering)
