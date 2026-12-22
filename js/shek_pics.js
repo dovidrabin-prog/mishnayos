@@ -255,7 +255,7 @@ function takeSVG(li){let h=TTL(R("“Take! Take! Take!”","תרום, תרום, 
  h+=T(260,192,L(R("He asks – they answer three times – then he takes","אומר להן אתרום? והן אומרים לו תרום תרום תרום – שלש פעמים","ער פרעגט – זיי ענטפערן דריי מאל – דאן נעמט ער"),li),{fs:12,c:"#37474f",fw:800});
  h+=T(260,214,L(R("Rabban Gamliel's household threw their shekel in front of him – he pushed it into the basket","של בית רבן גמליאל – זורקו לפניו, והתורם מתכוין ודוחפו לקופה","רבן גמליאל׳ס הויז – ווארפט דעם שקל – דער תורם שטופט עס אריין"),li),{fs:fs(L(R("Rabban Gamliel's household threw their shekel in front of him – he pushed it into the basket","של בית רבן גמליאל – זורקו לפניו, והתורם מתכוין ודוחפו לקופה","רבן גמליאל׳ס הויז – ווארפט דעם שקל – דער תורם שטופט עס אריין"),li),11,72),c:GD,fw:700});
  return SV(h,228)}
-REPL({"2-2":[R("Paid with the wrong money","שקל מדמי...","באצאלט מיט אומרעכט געלט"),wrongSVG],"2-3":[R("Leftover coins","מותר שקלים","איבריגע מטבעות"),leftSVG],"3-1":[R("Three times a year","שלשה פרקים","דריי מאל א יאר"),threeSVG],"3-3":[R("“Take! Take! Take!”","תרום תרום תרום","״נעם! נעם! נעם!״"),takeSVG]},"shekalim");
+REPL({"2-2":[R("Paid with the wrong money","שקל מדמי שביעית ומעשר","באצאלט מיט אומרעכט געלט"),wrongSVG],"2-3":[R("Leftover coins","מותר שקלים","איבריגע מטבעות"),leftSVG],"3-1":[R("Three times a year","שלשה פרקים","דריי מאל א יאר"),threeSVG],"3-3":[R("“Take! Take! Take!”","תרום תרום תרום","״נעם! נעם! נעם!״"),takeSVG]},"shekalim");
 })();
 
 // Dec 21 (c) – drawn replacements
@@ -427,7 +427,7 @@ function aronSVG(li){let h=TTL(R("Where the Aron is hidden","מעשה בכהן �
  h+=BOX(18,228,484,40,GD,.08,10)+T(260,253,L(R("So they knew for certain: the Aron is hidden there","וידעו ביחוד ששם הארון נגנז","אזוי האט מען זיכער געוואוסט: דארט איז דער ארון באהאלטן"),li),{fs:13,c:GD,fw:900});
  return SV(h,280)}
 // 6:6 – smallest gifts
-function giftSVG(li){let h=TTL(R("Promised without saying how much – the least to give","הרי עלי... – לא יפחות מ...","צוגעזאגט אן א סומע – דאס ווייניגסטע"),li);
+function giftSVG(li){let h=TTL(R("Promised without saying how much – the least to give","הרי עלי – כמה לא יפחות?","צוגעזאגט אן א סומע – דאס ווייניגסטע"),li);
  const it=[[`<rect x="-22" y="-6" width="44" height="10" rx="4" fill="#8d6e63"/><rect x="-22" y="6" width="44" height="10" rx="4" fill="#a1887f"/>`,R("“wood”","עצים","״האלץ״"),R("two logs","שני גזירין","צוויי שייטער")],[`<path d="M-14 6 Q0 -20 14 6Z" fill="#fff8e1" stroke="#bcaaa4" stroke-width="2"/>`,R("“frankincense”","לבונה","״לבונה״"),R("a handful (kometz)","קומץ","א קומץ")],[`<circle cx="0" cy="0" r="13" fill="#ffca28" stroke="#ff8f00" stroke-width="2"/>`,R("“gold”","זהב","״גאלד״"),R("a gold dinar","דינר זהב","א גאלדענער דינר")]];
  it.forEach((c,i)=>{const x=X(18+i*164,li,154);h+=BOX(x,56,154,120,GD,.05,12)+`<g transform="translate(${x+77},90)">${c[0]}</g>`+T(x+77,132,L(c[1],li),{fs:13,c:GD,fw:900})+T(x+77,156,L(c[2],li),{fs:12,c:"#37474f",fw:800})});
  h+=T(260,200,L(R("Six “nedavah” boxes → olos: the meat for Hashem, the hides for the kohanim","ששה לנדבה – לעולות: הבשר לשם והעורות לכהנים","זעקס נדבה-קאסעס → עולות: דאס פלייש פאר השם, די הייט פאר די כהנים"),li),{fs:fs(L(R("Six “nedavah” boxes → olos: the meat for Hashem, the hides for the kohanim","ששה לנדבה – לעולות: הבשר לשם והעורות לכהנים","זעקס נדבה-קאסעס → עולות: דאס פלייש פאר השם, די הייט פאר די כהנים"),li),12,72),c:"#37474f",fw:700});
@@ -439,7 +439,7 @@ function coinsSVG(li){let h=TTL(R("Coins found – ma'aser sheni or chullin?","�
  it.forEach((c,i)=>{const col=i%2,row=Math.floor(i/2),x=X(18+col*246,li,238),y=56+row*84;h+=BOX(x,y,238,74,c[2],.05,10)+COIN(x+(li?224:14),y+12,6)+COIN(x+(li?214:24),y+18,6)+T(x+119,y+38,L(c[0],li),{fs:fs(L(c[0],li),12,30),c:"#37474f",fw:800})+T(x+119,y+60,L(c[1],li),{fs:14,c:c[2],fw:900})});
  h+=T(260,240,L(R("Why at festival time? Then the market is full of ma'aser sheni money","בשעת הרגל – רוב מעות שבירושלים מעשר","פארוואס יום טוב? דאן איז רוב געלט אין ירושלים מעשר שני"),li),{fs:12,c:"#37474f",fw:700});
  return SV(h,254)}
-REPL({"6-1":[R("Thirteen in the Mikdash","שלשה עשר במקדש","דרייצן אינעם מקדש"),thirteenSVG],"6-2":[R("The hidden Aron","הארון הגנוז","דער באהאלטענער ארון"),aronSVG],"6-6":[R("Smallest gifts","לא יפחות מ...","דאס ווייניגסטע"),giftSVG],"7-2":[R("Coins found in Yerushalayim","מעות שנמצאו בירושלים","געלט געפונען אין ירושלים"),coinsSVG]},"shekalim");
+REPL({"6-1":[R("Thirteen in the Mikdash","שלשה עשר במקדש","דרייצן אינעם מקדש"),thirteenSVG],"6-2":[R("The hidden Aron","הארון הגנוז","דער באהאלטענער ארון"),aronSVG],"6-6":[R("Smallest gifts","כמה לא יפחות?","דאס ווייניגסטע"),giftSVG],"7-2":[R("Coins found in Yerushalayim","מעות שנמצאו בירושלים","געלט געפונען אין ירושלים"),coinsSVG]},"shekalim");
 })();
 
 // Dec 21 (f) – drawn replacements
@@ -725,7 +725,7 @@ REPLT(M,"2-1","Lost on the way",R("Lost on the way","אבדו בדרך","פאר�
  h+=PAIR(92,R("Terumah already taken","אם נתרמה התרומה","תרומה שוין גענומען"),R("messengers swear to the gizbarim","נשבעין לגזברין","שלוחים שווערן פאר די גזברים"),G,R("Not yet taken","ואם לאו","נאך נישט גענומען"),R("town gives again","ובני העיר שוקלין תחתיהן","די שטאט גיט נאכאמאל"),RD,li);
  h+=ROW(154,R("Found later → both count as shekalim, but not for next year","נמצאו – אלו ואלו שקלים, ואין עולין לשנה הבאה","שפעטער געפונען ← ביידע שקלים, נישט פאר קומענדיג יאר"),li,BL);
  return SV(h,196)});
-REPLT(M,"3-2","Not allowed to wear",R("Not allowed to wear","אסור להיכנס ב…","מ׳טאר נישט אנטאן"),li=>{let h=TTL(R("Taking the terumah from the chamber","התורם אינו נכנס","נעמען די תרומה פון דער לשכה"),li);
+REPLT(M,"3-2","Not allowed to wear",R("Not allowed to wear","במה אין נכנסין","מ׳טאר נישט אנטאן"),li=>{let h=TTL(R("Taking the terumah from the chamber","התורם אינו נכנס","נעמען די תרומה פון דער לשכה"),li);
  h+=PAIR(52,R("Tanna Kamma","תנא קמא","תנא קמא"),R("baskets marked alef, beis, gimmel","אל״ף בי״ת גימ״ל","קערב מיט א, ב, ג"),GR,R("Rabbi Yishmael","רבי ישמעאל","רבי ישמעאל"),R("in Greek – alpha, beta, gamma","יוונית – אלפא ביתא גמלא","אויף גריכיש – אלפא, בעטא, גאמא"),GR,li);
  h+=ROW(114,R("He may not wear a hemmed garment, shoes, tefillin or an amulet","לא בפרגוד חפות, ולא במנעל ולא בסנדל, ולא בתפילין ולא בקמיע","ער טאר נישט אנטאן א בגד מיט א זוים, שיך, תפילין, קמיע"),li,RD);
  h+=ROW(150,R("So no one can suspect him – clean before Hashem and people","והייתם נקיים מה׳ ומישראל","כדי קיינער זאל נישט חושד זיין – ״והייתם נקיים״"),li,BL);

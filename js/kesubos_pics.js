@@ -343,7 +343,7 @@ function prepSVG(li){let h=TTL(R("After the kiddushin – time to prepare for th
   h+=T(X(448,li),y+24,L(r[2],li),{fs:14,c:r[3],fw:800,a:li?"end":"start"});});
  h+=T(X(150,li),278-20,L(R("each box = a month","כל משבצת – חודש","יעדע קעסטל = א חודש"),li),{fs:12,c:GR,a:li?"end":"start"});
  return SV(h,276)}
-ADD({"2-3":[R("“Our signature, but…”","כתב ידינו הוא","אונזער חתימה, אבער…"),sigSVG],"13-9":[R("Two loan documents","שני שטרות","צוויי שטרות"),twoLoansSVG],"5-2":[R("Time to prepare","זמן להכין","צייט צו צוגרייטן"),prepSVG]},"kesubos");
+ADD({"2-3":[R("“It is our signature”","כתב ידינו הוא","ס׳איז אונזער חתימה"),sigSVG],"13-9":[R("Two loan documents","שני שטרות","צוויי שטרות"),twoLoansSVG],"5-2":[R("Time to prepare","זמן להכין","צייט צו צוגרייטן"),prepSVG]},"kesubos");
 })();
 
 // added Dec 21 (2)

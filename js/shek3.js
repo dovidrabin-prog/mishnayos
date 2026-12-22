@@ -28,7 +28,7 @@ function wearSVG(li){const W=520;let h="";
  h+=T(W/2,372,L(R("So no one can suspect him of hiding a coin","שלא יחשדוהו שהסתיר מטבע","מ׳זאל אים נישט חושד זיין"),li),{fs:18,c:"#c62828",fw:800});
  h+=T(W/2,402,L(R("“Clean before Hashem and before Yisrael”","״והייתם נקיים מה׳ ומישראל״","״והייתם נקיים מה׳ ומישראל״"),li),{fs:18,c:"#2e7d32",fw:800});
  return `<svg viewBox="0 0 ${W} 422" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${h}</svg>`}
-ADDFIG({"3-2":[R("Not allowed to wear","אסור להיכנס ב…","מ׳טאר נישט טראגן"),wearSVG],"3-4":[R("Three baskets","שלוש קופות","דריי קערב"),baskSVG]},"shekalim");
+ADDFIG({"3-2":[R("Not allowed to wear","במה אין נכנסין","מ׳טאר נישט טראגן"),wearSVG],"3-4":[R("Three baskets","שלוש קופות","דריי קערב"),baskSVG]},"shekalim");
 
 try{const MM=window.MAS&&MAS.shekalim;if(MM)(window.PX.shekalim||[]).forEach(e=>{const i=MM.D.findIndex(x=>x.c===e.c&&x.m===e.m);if(i>=0&&MM.D[i]!==e)MM.D[i]=e});}catch(e){}
 })();

@@ -94,7 +94,7 @@ function mgDawn(li){const W=460,H=170;let h="";
  return MW(W,H,h)}
 
 ADDFIG({"1-1":[R("Which days – who reads","באילו ימים – מי קורא","וועלכע טעג – ווער לייענט"),mgDays],
-"1-2":[R("When the 14th falls on… – the full week","חל להיות… – כל השבוע","ווען י״ד געפאלט… – די גאנצע וואך"),mgWeek],
+"1-2":[R("When the 14th falls – the full week","י״ד שחל להיות – כל השבוע","ווען געפאלט י״ד – די גאנצע וואך"),mgWeek],
 "1-3":[R("Earlier or later?","מקדימין או מאחרין?","פריער אדער שפעטער?"),mgEarly],
 "1-4":[R("Adar I ≈ Adar II","אדר ראשון ≈ אדר שני","אדר א׳ ≈ אדר ב׳"),einBein([[R("Adar I","אדר ראשון","אדר א׳"),R("Adar II","אדר שני","אדר ב׳"),R("Megillah · matanos la'evyonim","מגילה · מתנות לאביונים","מגילה · מתנות לאביונים")]])],
 "1-5":[R("Yom Tov · Shabbos · Yom Kippur","יו״ט · שבת · יוה״כ","יו״ט · שבת · יו״כ"),einBein([[R("Yom Tov","יום טוב","יום טוב"),R("Shabbos","שבת","שבת"),R("food preparation","אוכל נפש","אוכל נפש")],[R("Shabbos","שבת","שבת"),R("Yom Kippur","יום הכיפורים","יום כיפור"),R("punishment: beis din / kares","בידי אדם / בכרת","בית דין / כרת")]])],
