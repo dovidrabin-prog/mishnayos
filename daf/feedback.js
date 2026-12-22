@@ -154,3 +154,6 @@ var x=new MutationObserver(function(){if(!document.body.classList.contains("spli
 /* "see it in the Gemara" links open the split screen: daf on top, charts below */
 document.addEventListener("click",function(ev){if(window.top!==window||ev.defaultPrevented||ev.ctrlKey||ev.metaKey)return;var a=ev.target.closest&&ev.target.closest("a.dl");if(!a)return;var h=a.getAttribute("href")||"",m=h.match(/^(gemara-[\w-]+\.html)(#.*)?$/);if(!m)return;ev.preventDefault();location.href=m[1]+"?split=1"+(m[2]||"")});
 document.addEventListener("click",function(ev){if(window.top!==window||!ev.target.closest||ev.target.closest("a,button,select,summary,input,textarea"))return;var b=ev.target.closest("main [data-g]"),g=document.querySelector("a.gml");if(!b||!g)return;ev.stopPropagation();location.href=g.getAttribute("href").split("#")[0]+"?split=1#"+b.getAttribute("data-g")},true);
+
+/* the bottom menu, on every daf page */
+(function(){if(window.top!==window||/[?&]split=1/.test(location.search))return;var s=document.createElement("script");s.src="../js/menu.js";document.head.appendChild(s)})();
