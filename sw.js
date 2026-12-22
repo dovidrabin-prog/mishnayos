@@ -18,8 +18,10 @@ self.addEventListener("fetch",e=>{
   // Pages: newest from the network, but don't wait more than 1.2s if a saved copy exists
   e.respondWith(new Promise(res=>{let done=false;
     const net=fetch(req).then(r=>put(req,r));
-    const fall=()=>caches.match(req).then(h=>h||caches.match(req,{ignoreSearch:true})).then(h=>h||caches.match("index.html"));
-    const t=setTimeout(()=>fall().then(h=>{if(h&&!done){done=true;res(h)}}),1200);
+    const saved=()=>caches.match(req).then(h=>h||caches.match(req,{ignoreSearch:true}));
+    // the main page may stand in only for a page, and only when there is no internet – never for a script or a slow page
+    const fall=()=>saved().then(h=>h||(req.mode==="navigate"?caches.match("index.html"):undefined));
+    const t=setTimeout(()=>saved().then(h=>{if(h&&!done){done=true;res(h)}}),1200);
     net.then(r=>{if(!done){done=true;clearTimeout(t);res(r)}}).catch(()=>fall().then(h=>{if(!done){done=true;clearTimeout(t);res(h||Response.error())}}));
   }));
 });
