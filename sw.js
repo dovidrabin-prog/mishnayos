@@ -1,8 +1,13 @@
 const C="mishnayos-v3";
 const CORE=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).catch(()=>{}).then(()=>self.skipWaiting()))});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
-const put=(req,r)=>{if(r&&(r.ok||r.type==="opaque")){const cp=r.clone();caches.open(C).then(c=>c.put(req,cp))}return r};
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(sweep).catch(()=>{}).then(()=>self.clients.claim()))});
+// Save only our own pages and files – never a page that a phone filter or a Wi-Fi login put in their place
+const OURS=/MyMishna|feedback\.js|splitjs|window\.BUILD/;
+const mine=async r=>{const t=r.headers.get("content-type")||"";if(!/html/.test(t))return true;return OURS.test(await r.clone().text())};
+const put=(req,r)=>{if(r&&(r.ok||r.type==="opaque")&&!r.redirected){const cp=r.clone(),page=/(\.html|\/)$/.test(new URL(req.url).pathname);
+  mine(cp).then(ok=>{if(ok&&(page||!/html/.test(cp.headers.get("content-type")||"")))return caches.open(C).then(c=>c.put(req,cp))}).catch(()=>{})}return r};
+const sweep=async()=>{const c=await caches.open(C);for(const q of await c.keys()){const r=await c.match(q);if(r&&!(await mine(r)))await c.delete(q)}};
 self.addEventListener("fetch",e=>{
   const req=e.request;if(req.method!=="GET")return;
   const u=new URL(req.url);
