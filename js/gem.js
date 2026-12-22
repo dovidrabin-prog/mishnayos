@@ -14,7 +14,7 @@ const LEN=M.map(x=>x[3]-1),SUM=LEN.reduce((a,b)=>a+b,0),START=new Date(2020,0,5)
 const dafOf=d=>{let n=dd(START,d);if(n<0)return null;n%=SUM;for(let i=0;i<M.length;i++){if(n<LEN[i])return [i,n+2];n-=LEN[i]}};
 const amOf=d=>{const n=dd(AM[1],d);return n<0||n>=AM[2]?null:[M.findIndex(x=>x[0]===AM[0]),2+(n>>1),n%2?"b":"a"]};
 const H=n=>{let s="";if(n%100===15||n%100===16){s=n>=100?"ק":"";s+=n%100===15?"טו":"טז"}else for(const [v,l] of [[100,"ק"],[90,"צ"],[80,"פ"],[70,"ע"],[60,"ס"],[50,"נ"],[40,"מ"],[30,"ל"],[20,"כ"],[10,"י"],[9,"ט"],[8,"ח"],[7,"ז"],[6,"ו"],[5,"ה"],[4,"ד"],[3,"ג"],[2,"ב"],[1,"א"]])while(n>=v){s+=l;n-=v}return s},G=n=>{const s=H(n);return s.length>1?s.slice(0,-1)+"״"+s.slice(-1):s+"׳"};
-window.MMGEM={daf:dafOf,name:(i,d,he)=>nm(i,d,he)+" "+(he?G(d):d),key:i=>M[i][0],M};
+window.MMGEM={daf:dafOf,am:amOf,name:(i,d,he)=>nm(i,d,he)+" "+(he?G(d):d),key:i=>M[i][0],M};
 // Me'ilah is printed together with Kinnim, Tamid and Middos
 const nm=(i,d,he,a)=>{const k=M[i];if(k[0]==="meilah"){if(d>=34)return he?"מידות":"Middos";if(d>25||(d===25&&a==="b"))return he?"תמיד":"Tamid";if(d>22||(d===22&&a==="b"))return he?"קינים":"Kinnim"}return k[he?2:1]};
 const m=document.getElementById("gm");if(!m)return;

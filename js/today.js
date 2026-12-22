@@ -112,6 +112,6 @@ function settings(){const x=t(),p0=plan(),c=JSON.parse(JSON.stringify(cfg()||{re
  g.addEventListener("keydown",e=>{if(e.key==="Escape")done();if(e.key==="Tab"){const a=[...g.querySelectorAll("button,select,input")],i=a.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();a[a.length-1].focus()}else if(!e.shiftKey&&i===a.length-1){e.preventDefault();a[0].focus()}}})}
 window.TODAY={draw,settings};let DAY=ymd(now());
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){if(ymd(now())!==DAY){DAY=ymd(now());sel=now();week=plus(sel,-sel.getDay())}if(!document.getElementById("dlg"))draw()}});
-parsha();draw();
+parsha();draw();if(new URLSearchParams(location.search).get("set")){history.replaceState(null,"",location.pathname);settings()}
 try{if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="127.0.0.1"))navigator.serviceWorker.register("sw.js")}catch(e){}
 })();
