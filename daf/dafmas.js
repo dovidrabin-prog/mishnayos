@@ -1,1 +1,1 @@
-window.DAFMS=[["sukkah","list-sukkah","סוכה · עמוד היומי","Sukkah · Amud Yomi"],["temurah","list-temurah","תמורה","Temurah"],["arachin","list","ערכין","Arachin"],["bechoros","list-bechoros","בכורות","Bechoros"]];
+window.DAFMS=[["sukkah","list-sukkah","סוכה · עמוד היומי","Sukkah · Amud Yomi"],["megillah","list-megillah","מגילה","Megillah"],["temurah","list-temurah","תמורה","Temurah"],["arachin","list","ערכין","Arachin"],["bechoros","list-bechoros","בכורות","Bechoros"]];
