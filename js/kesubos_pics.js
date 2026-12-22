@@ -47,9 +47,9 @@ function bdSVG(li){let h=TTL(R("Kesubas benin dichrin","כתובת בנין דכ
  const node=(x,y,w,t,c,fs=18)=>BOX(x-w/2,y-22,w,44,c,.14)+T(x,y+7,t,{fs,c:"#14213a",fw:800});
  const ln=(x1,y1,x2,y2,c="#888")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="3"/>`;
  const A=X(130,li),B=X(390,li);
- h+=node(260,80,170,L(R("Father (passed away)","האב (נפטר)","דער טאטע (נפטר)"),li),"#666");
+ h+=node(260,80,170,L(R("Father (died)","האב (נפטר)","דער טאטע (נפטר)"),li),"#666");
  h+=ln(260,102,A,142)+ln(260,102,B,142);
- h+=node(A,164,200,L(R("1st wife (passed away) · 1000","אשה א׳ (נפטרה) · 1000","ערשטע ווייב (נפטר) · 1000"),li),G,17)+node(B,164,200,L(R("2nd wife (passed away) · 100","אשה ב׳ (נפטרה) · 100","צווייטע ווייב (נפטר) · 100"),li),BL,17);
+ h+=node(A,164,200,L(R("1st wife (died) · 1000","אשה א׳ (נפטרה) · 1000","פרוי א׳ (נפטרת) · 1000"),li),G,17)+node(B,164,200,L(R("2nd wife (died) · 100","אשה ב׳ (נפטרה) · 100","פרוי ב׳ (נפטרת) · 100"),li),BL,17);
  h+=ln(A,186,A,226,G)+ln(B,186,B,226,BL);
  h+=node(A,248,200,L(R("her sons","בניה","אירע זין"),li),G)+node(B,248,200,L(R("her sons","בניה","אירע זין"),li),BL);
  h+=T(A,302,L(R("take 1000 first","נוטלים 1000 תחילה","נעמען ערשט 1000"),li),{fs:18,c:G,fw:800})+T(B,302,L(R("take 100 first","נוטלים 100 תחילה","נעמען ערשט 100"),li),{fs:18,c:BL,fw:800});
@@ -179,7 +179,7 @@ function upSVG(li){let h=TTL(R("Going up – yes; leaving – no","הכל מעל
  return SV(h,410)}
 // 5:8 – what he must give her each week
 function foodSVG(li){let h=TTL(R("Food through a trustee – each week","המשרה את אשתו – לשבוע","שפייזן דורך א שליש – יעדע וואך"),li);
- const a=[["🌾",R("Wheat – 2 kav","חיטים – 2 קבין","ווייץ – 2 קב"),R("or barley – 4 kav","או שעורים – 4 קבין","אדער גערשטן – 4 קב")],["🫘",R("Legumes – ½ kav","קטנית – חצי קב","קטניות – ½ קב"),""],["🫒",R("Oil – ½ log","שמן – חצי לוג","אויל – ½ לוג"),""],["🍇",R("Dried figs – 1 kav","גרוגרות – קב","טרוקענע פייגן – 1 קב"),R("or a maneh of fig cake","או מנה דבילה","אדער א מנה דבילה")]];
+ const a=[["🌾",R("Wheat – 2 kav","חיטים – 2 קבין","ווייץ – 2 קב"),R("or barley – 4 kav","או שעורים – 4 קבין","אדער גערשטן – 4 קב")],["🫘",R("Legumes – ½ kav","קטנית – חצי קב","קטניות – ½ קב"),""],["🫒",R("Oil – ½ log","שמן – חצי לוג","בוימל – ½ לוג"),""],["🍇",R("Dried figs – 1 kav","גרוגרות – קב","טרוקענע פייגן – 1 קב"),R("or a maneh of fig cake","או מנה דבילה","אדער א מנה דבילה")]];
  a.forEach((b,i)=>{const col=i%2,row=Math.floor(i/2),x=X(20+col*250,li,230),y=58+row*118;h+=BOX(x,y,230,104,G,.07)+T(x+115,y+40,b[0],{fs:32})+T(x+115,y+72,L(b[1],li),{fs:17,c:"#14213a",fw:800})+(b[2]?T(x+115,y+94,L(b[2],li),{fs:14,c:GR}):"")});
  h+=BOX(20,302,480,94,BL,.06)+T(260,330,L(R("Also: a bed, mattress and mat 🛏️","ונותן לה מטה, מפץ ומחצלת 🛏️","אויך: א בעט, מאטראץ און מאטע 🛏️"),li),{fs:16,c:"#14213a",fw:700})+T(260,356,L(R("Head covering, belt, shoes every Yom Tov","כפה, חגור, מנעלים ממועד למועד","א קאפ־טוך, גארטל, שיך יעדן יום טוב"),li),{fs:16,c:"#14213a",fw:700})+T(260,382,L(R("Clothes worth 50 zuz each year","כלים של 50 זוז משנה לשנה","קליידער פון 50 זוז יעדעס יאר"),li),{fs:16,c:"#14213a",fw:700});
  return SV(h,412)}
@@ -265,7 +265,7 @@ function circleSVG(li){let h=TTL(R("Two wives and a sold field – a circle","ש
  return SV(h,388)}
 
 // 13:4
-function jugsSVG(li){let h=TTL(R("He claimed jugs of oil – the other admitted the jugs","טענו כדי שמן – והודה בקנקנים","ער האט געמאנט קריג מיט אויל – יענער האט מודה געווען אויף די קריג"),li);
+function jugsSVG(li){let h=TTL(R("Claimed oil – admitted only jugs","טענו כדי שמן – והודה בקנקנים","געמאנט בוימל – מודה נאר אויף די קריג"),li);
  const jug=(x,y,full)=>`<g transform="translate(${x},${y})"><path d="M-16 -30 L16 -30 L16 -22 Q30 -14 30 10 Q30 34 0 34 Q-30 34 -30 10 Q-30 -14 -16 -22Z" fill="#d7a86e" stroke="${BR}" stroke-width="2"/>${full?`<path d="M-27 4 Q0 -2 27 4 Q28 30 0 31 Q-28 30 -27 4Z" fill="#fbc02d" fill-opacity=".85"/>`:""}</g>`;
  const a=X(14,li,240),b=X(266,li,240);
  h+=BOX(a,56,240,150,BL,.06)+jug(a+80,126,1)+jug(a+160,126,1)+T(a+120,196,L(R("claimed: jugs full of oil","טוען: כדי שמן","געמאנט: קריג פול מיט אויל"),li),{fs:13,c:BL,fw:900});
@@ -286,7 +286,7 @@ function pathSVG(li){let h=TTL(R("The path to his field was lost","אבדה דר
  h+=BOX(X(266,li,240),262,240,58,G,.08)+T(X(266,li,240)+120,286,L(R("Chachamim ✓","חכמים ✓","חכמים ✓"),li),{fs:13.5,c:G,fw:900})+T(X(266,li,240)+120,308,L(R("buy a path – or fly through the air","יקנה דרך או יפרח באויר","קויף א וועג – אדער פלי אין דער לופט"),li),{fs:13,c:GR,fw:800});
  return SV(h,334)}
 
-const map={"2-7":[R("“I am a kohen”","כהן אני","״איך בין א כהן״"),kohenSVG],"6-3":[R("The dowry","הנדוניא","דער נדן"),dowrySVG],"7-4":[R("Visiting her father","לבית אביה","צו איר טאטן"),fatherHouseSVG],"8-3":[R("Attached or picked","מחוברין ותלושין","צוגעוואקסן אדער אפגעריסן"),produceSVG],"10-5":[R("Four wives","ארבע נשים","פיר ווייבער"),fourWivesSVG],"10-6":[R("Round and round","חוזרות חלילה","ארום און ארום"),circleSVG],"13-4":[R("Jugs of oil","כדי שמן","קריג מיט אויל"),jugsSVG],"13-7":[R("The lost path","אבדה דרך שדהו","דער פארלוירענער וועג"),pathSVG],"1-1":[R("Wedding days","ימי הנישואין","די חתונה טעג"),weekSVG],"1-2":[R("The kesubah amounts","סכום הכתובה","די כתובה סכום"),amtSVG],
+const map={"2-7":[R("“I am a kohen”","כהן אני","״איך בין א כהן״"),kohenSVG],"6-3":[R("The dowry","הנדוניא","דער נדן"),dowrySVG],"7-4":[R("Visiting her father","לבית אביה","צו איר טאטן"),fatherHouseSVG],"8-3":[R("Attached or picked","מחוברין ותלושין","צוגעוואקסן אדער אפגעריסן"),produceSVG],"10-5":[R("Four wives","ארבע נשים","פיר ווייבער"),fourWivesSVG],"10-6":[R("Round and round","חוזרות חלילה","ארום און ארום"),circleSVG],"13-4":[R("Jugs of oil","כדי שמן","קריג מיט בוימל"),jugsSVG],"13-7":[R("The lost path","אבדה דרך שדהו","דער פארלוירענער וועג"),pathSVG],"1-1":[R("Wedding days","ימי הנישואין","די חתונה טעג"),weekSVG],"1-2":[R("The kesubah amounts","סכום הכתובה","די כתובה סכום"),amtSVG],
  "2-2":[R("The mouth that forbade","הפה שאסר","דאס מויל וואס האט פארבאטן"),pehSVG],"3-8":[R("Sale or kenas","מכר או קנס","מכר אדער קנס"),ageSVG],
  "4-10":[R("Kesubas benin dichrin – family tree","כתובת בנין דכרין – אילן","כתובת בנין דכרין – משפחה בוים"),bdSVG],"5-5":[R("Maidservants and her tasks","השפחות והמלאכות","די דינסטן און די ארבעט"),maidSVG],
  "6-5":[R("The least dowry","נדוניא מינימלית","די קלענסטע נדוניא"),dowSVG],"7-10":[R("Forced to divorce","כופין להוציא","מ׳צווינגט צו געבן א גט"),forceSVG],
@@ -337,7 +337,7 @@ function twoLoansSVG(li){let h=TTL(R("Each has a loan document against the other
  return SV(h,364)}
 // 5:2 – time to prepare
 function prepSVG(li){let h=TTL(R("After the kiddushin – time to prepare for the wedding","זמן להכין עצמה לחופה","נאך קידושין – צייט זיך צו צוגרייטן צו דער חתונה"),li);
- const rows=[[R("a besulah","בתולה","א בתולה"),12,R("12 months","שנים עשר חודש","12 חדשים"),BL],[R("the man too","ואף לאיש","דער מאן אויך"),12,R("the same","כמותה","דאס זעלבע"),BL],[R("an almanah","אלמנה","אן אלמנה"),1,R("30 days","שלשים יום","30 טעג"),GD]];
+ const rows=[[R("a besulah","בתולה","א בתולה"),12,R("12 months","12 חודש","12 חדשים"),BL],[R("the man too","ואף לאיש","דער מאן אויך"),12,R("the same","כמותה","אויך אזוי"),BL],[R("an almanah","אלמנה","אן אלמנה"),1,R("30 days","שלשים יום","30 טעג"),GD]];
  rows.forEach((r,i)=>{const y=68+i*66;h+=T(X(30,li),y+22,L(r[0],li),{fs:15,c:r[3],fw:900,a:li?"end":"start"});
   for(let k=0;k<12;k++){const x=X(150+k*24,li,20);h+=`<rect x="${x}" y="${y+6}" width="20" height="24" rx="4" fill="${k<r[1]?r[3]:"#eceff1"}" fill-opacity="${k<r[1]?.35:1}" stroke="#b0bec5" stroke-width=".8"/>`}
   h+=T(X(448,li),y+24,L(r[2],li),{fs:14,c:r[3],fw:800,a:li?"end":"start"});});
@@ -480,11 +480,13 @@ const ICON=(ch,x,y,s)=>{const k=s/24;const g=b=>`<g transform="translate(${x},${
  "🧥":`<path d="M-10 -8 l6 -2 l4 4 l4 -4 l6 2 l2 18 h-24Z" fill="#7986cb" stroke="#303f9f"/>`,
  "📉":`<path d="M-10 -8 v18 h20" fill="none" stroke="#607d8b" stroke-width="1.5"/><path d="M-8 -5 l6 6 l4 -3 l7 8" fill="none" stroke="#c62828" stroke-width="2"/>`,
  "⚠":`<path d="M0 -10 l11 19 h-22Z" fill="#ffca28" stroke="#f57f17" stroke-width="1.5"/><path d="M0 -4 v7" stroke="#5d4037" stroke-width="2.2"/><circle cy="6" r="1.3" fill="#5d4037"/>`,
+ "⏳":`<path d="M-7 -10 H7 M-7 10 H7" stroke="#8d6e63" stroke-width="2.5"/><path d="M-5.5 -9 Q-5.5 -3 0 0 Q-5.5 3 -5.5 9 H5.5 Q5.5 3 0 0 Q5.5 -3 5.5 -9Z" fill="#fff8e1" stroke="#8d6e63" stroke-width="1.6"/><path d="M-4 9 Q0 3 4 9Z M-3 -5 H3 L0 -1Z" fill="#ffb300"/>`,
+ "⚪":`<path d="M-9 8 Q-6 -8 0 -8 Q6 -8 9 8Z" fill="#fffdf5" stroke="#bcaaa4" stroke-width="1.8"/>`,
  "💔":`<path d="M0 9 l-9 -9 a5 5 0 0 1 9 -6 a5 5 0 0 1 9 6Z" fill="#ef5350"/><path d="M0 -6 l-2 5 l3 3 l-2 6" stroke="#fff" stroke-width="1.5" fill="none"/>`,
  };
  const b=M[ch];return b?g(b):null};
 const EMO=/(\p{Extended_Pictographic}\uFE0F?)/gu;
-const KEEP=new Set(["🏛","🏺","✕","☾","☀","⚪","✓","✗","↔","→","←"]);
+const KEEP=new Set(["🏛","🏺","✕","☾","☀","✓","✗","↔","→","←"]);
 const fix=svg=>svg.replace(/<text([^>]*)>([^<]*)<\/text>/g,(m,at,inner)=>{
  const list=(inner.match(EMO)||[]).map(c=>c.replace("\uFE0F","")).filter(c=>!KEEP.has(c));if(!list.length)return m;
  const gx=n=>{const r=new RegExp(n+'="([^"]*)"').exec(at);return r?r[1]:null};

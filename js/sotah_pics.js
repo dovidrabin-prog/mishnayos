@@ -181,7 +181,7 @@ function linesSVG(li){let h=TTL(R("Guarding the battle lines","שמירת המע
              [R("the fighters","הלוחמים","די קעמפער"),"#455a64"],[R("guards behind – so no one runs away","שומרים מאחור – שלא ינוסו","שומרים הינטן – אז קיינער זאל נישט אנטלויפן"),GD],[R("captains – at the rear","שרים – בעקבו של עם","שרים – הינטן"),BL]];
  rows.forEach((r,i)=>{const y=58+i*52;h+=`<rect x="40" y="${y}" width="440" height="40" rx="10" fill="${r[1]}" fill-opacity="${i==2?.22:.12}" stroke="${r[1]}" stroke-width="2"/>`+T(260,y+27,L(r[0],li),{fs:fs(L(r[0],li),16,36),c:"#14213a",fw:800});});
  h+=AR(X(18,li),300,X(18,li),78,"#90a4ae");
- h+=T(X(18,li),68,L(R("front","פנים","פארנט"),li),{fs:12,c:GR,fw:600});
+ h+=T(X(20,li),68,L(R("front","פנים","פארנט"),li),{fs:11,c:GR,fw:600});
  h+=T(260,340,L(R("The start of a defeat is running away","תחלת נפילה ניסה","דער אנהייב פון א מפלה איז אנטלויפן"),li),{fs:15,c:RD,fw:800});
  return SV(h,356)}
 
@@ -450,11 +450,13 @@ const ICON=(ch,x,y,s)=>{const k=s/24;const g=b=>`<g transform="translate(${x},${
  "🧥":`<path d="M-10 -8 l6 -2 l4 4 l4 -4 l6 2 l2 18 h-24Z" fill="#7986cb" stroke="#303f9f"/>`,
  "📉":`<path d="M-10 -8 v18 h20" fill="none" stroke="#607d8b" stroke-width="1.5"/><path d="M-8 -5 l6 6 l4 -3 l7 8" fill="none" stroke="#c62828" stroke-width="2"/>`,
  "⚠":`<path d="M0 -10 l11 19 h-22Z" fill="#ffca28" stroke="#f57f17" stroke-width="1.5"/><path d="M0 -4 v7" stroke="#5d4037" stroke-width="2.2"/><circle cy="6" r="1.3" fill="#5d4037"/>`,
+ "⏳":`<path d="M-7 -10 H7 M-7 10 H7" stroke="#8d6e63" stroke-width="2.5"/><path d="M-5.5 -9 Q-5.5 -3 0 0 Q-5.5 3 -5.5 9 H5.5 Q5.5 3 0 0 Q5.5 -3 5.5 -9Z" fill="#fff8e1" stroke="#8d6e63" stroke-width="1.6"/><path d="M-4 9 Q0 3 4 9Z M-3 -5 H3 L0 -1Z" fill="#ffb300"/>`,
+ "⚪":`<path d="M-9 8 Q-6 -8 0 -8 Q6 -8 9 8Z" fill="#fffdf5" stroke="#bcaaa4" stroke-width="1.8"/>`,
  "💔":`<path d="M0 9 l-9 -9 a5 5 0 0 1 9 -6 a5 5 0 0 1 9 6Z" fill="#ef5350"/><path d="M0 -6 l-2 5 l3 3 l-2 6" stroke="#fff" stroke-width="1.5" fill="none"/>`,
  };
  const b=M[ch];return b?g(b):null};
 const EMO=/(\p{Extended_Pictographic}\uFE0F?)/gu;
-const KEEP=new Set(["🏛","🏺","✕","☾","☀","⚪","✓","✗","↔","→","←"]);
+const KEEP=new Set(["🏛","🏺","✕","☾","☀","✓","✗","↔","→","←"]);
 const fix=svg=>svg.replace(/<text([^>]*)>([^<]*)<\/text>/g,(m,at,inner)=>{
  const list=(inner.match(EMO)||[]).map(c=>c.replace("\uFE0F","")).filter(c=>!KEEP.has(c));if(!list.length)return m;
  const gx=n=>{const r=new RegExp(n+'="([^"]*)"').exec(at);return r?r[1]:null};

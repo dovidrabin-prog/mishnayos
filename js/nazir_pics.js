@@ -68,7 +68,7 @@ function twoNezSVG(li){let h=TTL(R("Two neziruyos – when does he shave?","שת
  h+=TLB(li,90,[[30,BL,"1"],[30,GD,"2"]],40,440,30);
  const m=(d,lab,c,y)=>{const x=X(40+440*d/60,li);h+=LN(x,y,x,124,c,2.5)+T(x,y-6,lab,{fs:13,c,fw:900})};
  m(30,L(R("day 30 – shaved","יום ל׳ – גילח","טאג 30 – געשוירן"),li),G,80);
- h+=T(X(40+440*59/60,li),150,L(R("day 59 – fulfilled","יום נ״ט – יצא","טאג 59 – יוצא"),li),{fs:13,c:G,fw:900});
+ h+=T(X(40+440*59/60,li),150,L(R("day 59 – done","יום נ״ט – יצא","טאג 59 – יוצא"),li),{fs:13,c:G,fw:900});
  h+=LN(X(40+440*59/60,li),124,X(40+440*59/60,li),136,G,2.5);
  h+=BOX(20,176,480,74,GD,.07,10)+T(260,204,L(R("Rabbi Papayas' testimony: day 30 counts for both","עדות רבי פפייס: יום שלשים עולה לכאן ולכאן","רבי פפייס׳ס עדות: טאג 30 ציילט פאר ביידע"),li),{fs:14.5,c:"#7a5a00",fw:900})+T(260,230,L(R("(part of a day counts as a whole day)","(מקצת היום ככולו)","(א טייל פונעם טאג איז ווי דער גאנצער טאג)"),li),{fs:13,c:GR});
  return SV(h,262)}
@@ -84,7 +84,7 @@ function heleniSVG(li){let h=TTL(R("Queen Heleni – 21 years of nezirus","הי�
 
 // 6:1
 function threeSVG(li){let h=TTL(R("Three things forbidden to a nazir","שלשה מינין אסורין בנזיר","דריי זאכן אסור פאר א נזיר"),li);
- const a=[[R("tumah of the dead","הטומאה","טומאת מת"),GRAVE,R("cancels all the days + a korban","סותר הכל + קרבן","מאכט בטל אלע טעג + קרבן")],[R("shaving","התגלחת","שערן"),RAZOR,R("cancels 30 days","סותר שלשים","מאכט בטל 30 טעג")],[R("anything from the vine","היוצא מן הגפן","יעדע זאך פון וויינשטאק"),GRAPE,R("cancels nothing – but no exception ever","אינו סותר – ולא הותר מכללו","מאכט נישט בטל – אבער קיינמאל נישט מותר")]];
+ const a=[[R("tumah of the dead","הטומאה","טומאת מת"),GRAVE,R("cancels all + a korban","סותר הכל + קרבן","מאכט בטל אלע טעג + קרבן")],[R("shaving","התגלחת","שערן"),RAZOR,R("cancels 30 days","סותר שלשים","מאכט בטל 30 טעג")],[R("anything from the vine","היוצא מן הגפן","יעדע זאך פון וויינשטאק"),GRAPE,R("cancels nothing – but no exception ever","אינו סותר – ולא הותר מכללו","מאכט נישט בטל – אבער קיינמאל נישט מותר")]];
  a.forEach((s,i)=>{const x=X(14+i*168,li,156);h+=BOX(x,56,156,190,[RD,BL,"#7b1fa2"][i],.07);
   h+=s[1](x+78,i===2?136:116)+T(x+78,176,L(s[0],li),{fs:fs(L(s[0],li),15,18),c:[RD,BL,"#7b1fa2"][i],fw:900});
   const t=L(s[2],li),k=t.indexOf(" – ");if(k>0){h+=T(x+78,204,t.slice(0,k),{fs:12,c:GR,fw:800})+T(x+78,222,t.slice(k+3),{fs:12,c:GR,fw:800})}else h+=T(x+78,212,t,{fs:fs(t,12,24),c:GR,fw:800})});
@@ -339,11 +339,13 @@ const ICON=(ch,x,y,s)=>{const k=s/24;const g=b=>`<g transform="translate(${x},${
  "🧥":`<path d="M-10 -8 l6 -2 l4 4 l4 -4 l6 2 l2 18 h-24Z" fill="#7986cb" stroke="#303f9f"/>`,
  "📉":`<path d="M-10 -8 v18 h20" fill="none" stroke="#607d8b" stroke-width="1.5"/><path d="M-8 -5 l6 6 l4 -3 l7 8" fill="none" stroke="#c62828" stroke-width="2"/>`,
  "⚠":`<path d="M0 -10 l11 19 h-22Z" fill="#ffca28" stroke="#f57f17" stroke-width="1.5"/><path d="M0 -4 v7" stroke="#5d4037" stroke-width="2.2"/><circle cy="6" r="1.3" fill="#5d4037"/>`,
+ "⏳":`<path d="M-7 -10 H7 M-7 10 H7" stroke="#8d6e63" stroke-width="2.5"/><path d="M-5.5 -9 Q-5.5 -3 0 0 Q-5.5 3 -5.5 9 H5.5 Q5.5 3 0 0 Q5.5 -3 5.5 -9Z" fill="#fff8e1" stroke="#8d6e63" stroke-width="1.6"/><path d="M-4 9 Q0 3 4 9Z M-3 -5 H3 L0 -1Z" fill="#ffb300"/>`,
+ "⚪":`<path d="M-9 8 Q-6 -8 0 -8 Q6 -8 9 8Z" fill="#fffdf5" stroke="#bcaaa4" stroke-width="1.8"/>`,
  "💔":`<path d="M0 9 l-9 -9 a5 5 0 0 1 9 -6 a5 5 0 0 1 9 6Z" fill="#ef5350"/><path d="M0 -6 l-2 5 l3 3 l-2 6" stroke="#fff" stroke-width="1.5" fill="none"/>`,
  };
  const b=M[ch];return b?g(b):null};
 const EMO=/(\p{Extended_Pictographic}\uFE0F?)/gu;
-const KEEP=new Set(["🏛","🏺","✕","☾","☀","⚪","✓","✗","↔","→","←"]);
+const KEEP=new Set(["🏛","🏺","✕","☾","☀","✓","✗","↔","→","←"]);
 const fix=svg=>svg.replace(/<text([^>]*)>([^<]*)<\/text>/g,(m,at,inner)=>{
  const list=(inner.match(EMO)||[]).map(c=>c.replace("\uFE0F","")).filter(c=>!KEEP.has(c));if(!list.length)return m;
  const gx=n=>{const r=new RegExp(n+'="([^"]*)"').exec(at);return r?r[1]:null};
