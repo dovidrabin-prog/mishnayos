@@ -35,7 +35,7 @@ const mName=(p,it)=>MAS[p.mas].n[LI()]+" · "+(it.pk?t().pk+" "+N(it.pk):it.l.ma
 const mHref=(p,it)=>"./?m="+p.mas+"#m"+it.l[0][0]+"-"+it.l[0][1];
 // ---- the daf and amud of a day ----
 const DAF=[["bechoros","2026-09-20",2,61,"בכורות","Bechoros",37],["arachin","2026-11-19",2,34,"ערכין","Arachin",34],["temurah","2026-12-22",2,34,"תמורה","Temurah",18]];
-const AMUD=["sukkah","2026-10-19",110,"סוכה","Sukkah"],HAVE={"sukkah": "32a 32b 33a 33b 34a 34b 35a 35b 36a 36b 37a 37b 38a 38b 39a 39b 40a 40b 41a 41b 42a 42b 43a 43b 44a 44b", "bechoros": "2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37", "arachin": "2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34", "temurah": "2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18"};
+const AMUD=["sukkah","2026-10-19",110,"סוכה","Sukkah"],HAVE={"sukkah": "32a 32b 33a 33b 34a 34b 35a 35b 36a 36b 37a 37b 38a 38b 39a 39b 40a 40b 41a 41b 42a 42b 43a 43b 44a 44b 45a 45b 46a 46b 47a 47b", "bechoros": "2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37", "arachin": "2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34", "temurah": "2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18"};
 const pg=(m,x)=>(HAVE[m]||"").split(" ").includes(String(x))?"daf/"+m+"-"+x+(L==="yi"?"":"."+L)+".html":null;
 function dafOf(d){for(const [m,s,a,z,he,en] of DAF){const n=dd(pd(s),d);if(n>=0&&n<=z-a){const q=a+n;return {t:(LI()?he:en)+" "+N(q),h:pg(m,q)}}}return null}
 function amudOf(d){const n=dd(pd(AMUD[1]),d);if(n<0||n>=AMUD[2])return null;const q=2+(n>>1),b=n%2;return {t:LI()?AMUD[3]+" "+H(q)+" ע״"+(b?"ב":"א"):AMUD[4]+" "+q+(b?"b":"a"),h:pg(AMUD[0],q+(b?"b":"a"))}}
