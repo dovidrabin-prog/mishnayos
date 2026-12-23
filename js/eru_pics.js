@@ -234,7 +234,7 @@ function e13(li){let h=TTL(R("How wide must the korah be?","הקורה שאמר�
  const cx=X(150,li);
  h+=`<rect x="${cx-100}" y="120" width="200" height="16" fill="#a1887f" stroke="#5d4037"/>`+BRICK(cx-20,110,60).replace('height="9"','height="10"')+`<rect x="${cx-50}" y="110" width="30" height="10" fill="#ef8a62" fill-opacity=".35" stroke="#b2452a" stroke-dasharray="3 2"/>`;
  h+=`<line x1="${cx-100}" y1="150" x2="${cx-100}" y2="144" stroke="#455a64"/>`+TXT(cx,160,R("the korah – one tefach wide","קורה רחבה טפח","די קורה – א טפח ברייט"),li,"#37474f",30,11);
- h+=TXT(X(390,li),92,R("an ariach = half a brick","אריח – חצי לבנה","אן אריח = א האלבע ציגל"),li,BR,30)+TXT(X(390,li),116,R("1½ × 3 tefachim","טפח ומחצה על שלשה טפחים","אנדערהאלב אויף דריי טפחים"),li,"#37474f",30,11);
+ h+=TXT(X(390,li),92,R("an ariach = half a brick","אריח – חצי לבנה","אן אריח = א האלבע ציגל"),li,BR,30)+TXT(X(390,li),116,R("⁦1½⁩ × 3 tefachim","טפח ומחצה על שלשה טפחים","אנדערהאלב אויף דריי טפחים"),li,"#37474f",30,11);
  h+=BOX(18,180,484,44,G,.06,10)+TXT(260,200,R("A korah one tefach wide is enough ✓","דיה לקורה שתהא רחבה טפח","א קורה א טפח ברייט איז גענוג ✓"),li,G,64)+TXT(260,216,R("the brick lies along it; the rest is filled with clay","כדי לקבל אריח לארכו","דער ציגל ליגט די לענג; די רעשט פארפילט מען מיט ליים"),li,"#607d8b",64,11);
  return SV(h,234)}
 // 1:4

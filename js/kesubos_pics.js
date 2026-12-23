@@ -37,7 +37,7 @@ function pehSVG(li){let h=TTL(R("“It was your father's – I bought it”","״
  return SV(h,346)}
 // 3:8 – sale or kenas by age
 function ageSVG(li){let h=TTL(R("Sale or kenas – by her age","מכר או קנס – לפי הגיל","מכר אדער קנס – לויט די עלטער"),li);
- const seg=[[R("Ketanah","קטנה","קטנה"),R("until 12","עד י״ב","ביז 12"),R("sale ✓ · kenas ✗","מכר ✓ · קנס ✗","מכר ✓ · קנס ✗"),BL,200],[R("Na'arah","נערה","נערה"),R("6 months","ששה חדשים","זעקס חדשים"),R("kenas ✓ · sale ✗","קנס ✓ · מכר ✗","קנס ✓ · מכר ✗"),G,130],[R("Bogeres","בוגרת","בוגרת"),R("12½ and up","מי״ב וחצי","פון 12½"),R("neither","לא זה ולא זה","קיינס נישט"),"#888",150]];
+ const seg=[[R("Ketanah","קטנה","קטנה"),R("until 12","עד י״ב","ביז 12"),R("sale ✓ · kenas ✗","מכר ✓ · קנס ✗","מכר ✓ · קנס ✗"),BL,200],[R("Na'arah","נערה","נערה"),R("6 months","ששה חדשים","זעקס חדשים"),R("kenas ✓ · sale ✗","קנס ✓ · מכר ✗","קנס ✓ · מכר ✗"),G,130],[R("Bogeres","בוגרת","בוגרת"),R("⁦12½⁩ and up","מי״ב וחצי","פון ⁦12½⁩"),R("neither","לא זה ולא זה","קיינס נישט"),"#888",150]];
  let x0=20;seg.forEach(s=>{const x=X(x0,li,s[4]);h+=BOX(x,70,s[4],70,s[3],.2)+T(x+s[4]/2,102,L(s[0],li),{fs:21,c:s[3],fw:800})+T(x+s[4]/2,128,L(s[1],li),{fs:15,c:"#14213a"});x0+=s[4]});
  x0=20;seg.forEach((s,i)=>{const x=X(x0,li,s[4]);h+=T(x+s[4]/2,176+(i%2)*30,L(s[2],li),{fs:16,c:s[3],fw:800});x0+=s[4]});
  h+=BOX(20,236,480,64,GD,.08)+T(260,276,L(R("Where there is sale – no kenas; where kenas – no sale","מקום שיש מכר אין קנס, ומקום שיש קנס אין מכר","וואו ס׳איז דא מכר – נישטא קנס, און פארקערט"),li),{fs:li?16:17,c:"#14213a",fw:800});

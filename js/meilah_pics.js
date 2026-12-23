@@ -1270,7 +1270,7 @@ function g5(li){const d=li?-1:1;let h=TTL(R("All foods join, and all drinks join
  h=PNL(h,li,46,64,[[c=>LOAF(c-150*d,96,.8)+PLS(c-114*d,92)+CHEESE(c-78*d,96,.8)+PLS(c-42*d,92)+GRP(c-8*d,100,.8)+PLS(c+26*d,92)+MEAT(c+62*d,96,.7)+EQL(c+98*d,92)+T(c+140*d,93,li?"שיעור":"✓",{fs:18,c:G,fw:900}),["","",""],G]]);
  h+=TT(li,R("How much? It depends for what","כמה? תלוי לעניין מה","וויפיל? עס ווענדט זיך פאר וואס"),134,15.5);
  const RW=(y,f,a,b,k)=>{const x0=X(18,li,484);h+=BOX(x0,y,484,56,k,.05,12)+f(X(62,li),y+46)+TX(X(200,li),y+34,L(a,li),180,{fs:14.5,c:k,fw:900})+AR(X(296,li),y+29,X(318,li),y+29,GR)+TX(X(410,li),y+34,L(b,li),170,{fs:14.5,c:"#37474f",fw:800})};
- RW(144,(x,y)=>LOAF(x,y,.95),R("half a pras: 1½ or 2 eggs","חצי פרס: 1½ או 2 ביצים","א האלבער פרס: 1½ אדער 2 אייער"),R("tamei food: no terumah","אוכל טמא: אסור בתרומה","טמא׳דיג עסן: קיין תרומה"),PU);
+ RW(144,(x,y)=>LOAF(x,y,.95),R("half a pras: ⁦1½⁩ or 2 eggs","חצי פרס: ⁦1½⁩ או 2 ביצים","א האלבער פרס: ⁦1½⁩ אדער 2 אייער"),R("tamei food: no terumah","אוכל טמא: אסור בתרומה","טמא׳דיג עסן: קיין תרומה"),PU);
  RW(206,(x,y)=>LOAF(x-15,y,.72)+LOAF(x+17,y,.72),R("food for two meals","מזון שתי סעודות","עסן פאר צוויי סעודות"),R("an eruv for Shabbos","עירוב תחומים","אן עירוב פאר שבת"),BL);
  RW(268,(x,y)=>EG9(x,y,.85),R("an egg","כביצה","ווי אן איי"),R("food makes tamei","טומאת אוכלים","עסן מאכט טמא"),OR);
  RW(330,(x,y)=>FGD(x,y,1.2),R("a dried fig","כגרוגרת","א געטריקנטע פייג"),R("carrying on Shabbos","הוצאה בשבת","ארויסטראגן אום שבת"),RD);
