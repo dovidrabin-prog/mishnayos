@@ -1,5 +1,7 @@
-# משניות לקינדער – Mishnayos flowcharts for kids
+# My Mishna – משניות
 
-Every mishna of Masechta Yevamos as a flowchart, with family trees, the mishna text (Vilna 1913, public domain, via Sefaria), a tzuras hadaf view with Bartenura, word translations, and read-aloud. Yiddish / עברית / English. Installable on a phone (Add to Home Screen).
+Every mishna, clear and simple: the mishna in parts with a biur after each part, a flowchart, a picture, a short summary and questions. Yiddish / עברית / English. Can be installed on a phone (Add to Home Screen) and works offline.
 
-Printable PDFs are in `pdf/`.
+Finished: Berachos, Seder Moed, Nashim, Nezikin and Kodshim. Next: the rest of Zeraim, then Taharos.
+
+Mishna text: Vilna 1913, public domain, via Sefaria.
