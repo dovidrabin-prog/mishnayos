@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.BUILD={v:"3.691",t:"2026-12-22T23:54:37Z"}</script><meta name="rating" content="general"><meta name="description" content="MyMishna – Torah learning for children and families: Mishnayos and Daf Yomi explained in Yiddish, Hebrew and English.">
+<head><script>window.BUILD={v:"3.693",t:"2026-12-23T00:13:42Z"}</script><meta name="rating" content="general"><meta name="description" content="MyMishna – Torah learning for children and families: Mishnayos and Daf Yomi explained in Yiddish, Hebrew and English.">
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1478,7 +1478,7 @@ function fillVsel(){const pop=document.getElementById("vpop"),btn=document.getEl
   const keys=LAYK.filter(k=>(k!=="bm"||TX())&&(k!=="sum"||hasF()));const on=k=>mode==="lay"&&LAY[k];
   if(btn)btn.textContent=(mode==="daf"?"📜":"👁")+" ▾";
   pop.innerHTML='<div class="vph">'+({en:"Show:",he:"להציג:",yi:"ווייזן:"})[lang]+'</div>'+keys.map(k=>'<label class="vpi"><input type="checkbox" data-vk="'+k+'"'+(on(k)?" checked":"")+'> '+CH[k][lang]+'</label>').join("")+
-   '<button class="vdy vpl" type="button" data-vplan="1">✅ '+({en:"My daily learning",he:"הלימוד היומי שלי",yi:"מיין טעגליכער לימוד"})[lang]+'</button><div class="vrem"><span>🔔 '+({en:"Daily reminder at",he:"תזכורת יומית ב",yi:"דערמאנונג יעדן טאג"})[lang]+'</span><input type="time" id="remT" value="07:30"><button type="button" data-vrem="1">'+({en:"Add to my calendar",he:"הוסף ליומן",yi:"צולייגן צום קאלענדאר"})[lang]+'</button></div>'+'<a class="vdy" href="daf/">📅 '+({en:"Daf Bites",he:"Daf Bites · דף היומי",yi:"Daf Bites · דף היומי"})[lang]+'</a>'+'<button class="vdy" type="button" data-vshare="1">📲 '+({en:"Share / install as an app",he:"שיתוף / התקנה כאפליקציה",yi:"שיקן / אינסטאלירן ווי אן אפּ"})[lang]+'</button><button class="vdy" type="button" data-vtour="1">❓ '+({en:"Short tour of the app",he:"סיור קצר באפליקציה",yi:"א קורצע רונדע אין דער אפּ"})[lang]+'</button>'+'<div class="vpb"><button data-vall="1">📖 '+({en:"All",he:"הכל",yi:"אלעס"})[lang]+'</button>'+(TX()?'<button data-vdaf="1"'+(mode==="daf"?' class="on"':'')+'>📜 '+({en:"Daf",he:"צורת הדף",yi:"צורת הדף"})[lang]+'</button>':'')+'</div>'}
+   '<button class="vdy vpl" type="button" data-vplan="1">✅ '+({en:"My daily learning",he:"הלימוד היומי שלי",yi:"מיין טעגליכער לימוד"})[lang]+'</button><div class="vrem"><span>🔔 '+({en:"Daily reminder at",he:"תזכורת יומית ב",yi:"דערמאנונג יעדן טאג"})[lang]+'</span><input type="time" id="remT" value="07:30"><button type="button" data-vrem="1">'+({en:"Add to my calendar",he:"הוסף ליומן",yi:"צולייגן צום קאלענדאר"})[lang]+'</button></div>'+'<a class="vdy" href="daf/">📅 '+({en:"Daf Bites",he:"Daf Bites · דף היומי",yi:"Daf Bites · דף היומי"})[lang]+'</a>'+'<button class="vdy" type="button" data-vshare="1">📲 '+({en:"Share / install as an app",he:"שיתוף / התקנה כאפליקציה",yi:"שיקן / אינסטאלירן ווי אן אפּ"})[lang]+'</button><button class="vdy" type="button" data-vtour="1">❓ '+({en:"Tour: see everything the site can do",he:"סיור: כל מה שיש באתר",yi:"א רונדע: אלעס וואס דער וועבזייטל קען"})[lang]+'</button>'+'<div class="vpb"><button data-vall="1">📖 '+({en:"All",he:"הכל",yi:"אלעס"})[lang]+'</button>'+(TX()?'<button data-vdaf="1"'+(mode==="daf"?' class="on"':'')+'>📜 '+({en:"Daf",he:"צורת הדף",yi:"צורת הדף"})[lang]+'</button>':'')+'</div>'}
 document.addEventListener("click",e=>{const pop=document.getElementById("vpop");if(!pop)return;
   if(e.target.closest("#vbtn")){fillVsel();pop.hidden=!pop.hidden;return}
   if(e.target.closest("#vpop [data-vall]")){keepPlace(()=>{window.CHONLY=false;mode="lay";full=true;LAY=Object.assign({},LAYALL);saveLay();saveView("all")});setTimeout(fillVsel,450);return}
@@ -3915,28 +3915,64 @@ let FIRST=0;/* first-time tour opens in English (user, Dec 17); step 1 lets you 
 const LG=()=>{if(FIRST)return "en";try{return lang}catch(e){return "yi"}};
 const tx=o=>o[LG()]||o.en;
 const APPURL=location.origin+location.pathname.replace(/[^/]*$/,"");
+/* chapters (c) and steps: s = what to light up, m = menu to open first (MMENU) */
+const CH=[{en:"Start",he:"התחלה",yi:"אנהייב"},{en:"Find a mishna",he:"למצוא משנה",yi:"געפינען א משנה"},{en:"Learn a mishna",he:"ללמוד משנה",yi:"לערנען א משנה"},{en:"Show it your way",he:"להציג איך שנוח לכם",yi:"ווייזן ווי איר ווילט"},{en:"Learn every day",he:"ללמוד בכל יום",yi:"לערנען יעדן טאג"},{en:"Settings and extras",he:"הגדרות ועוד",yi:"איינשטעלונגען און נאך"}];
 const S=[
- {lang:1,t:{en:"👋 Welcome to MyMishna!",he:"👋 ברוכים הבאים!",yi:"👋 ברוך הבא!"},
-  d:{en:"First choose your language. Then 5 short steps show you where everything is.",he:"תחילה בחרו שפה. אחר כך חמישה צעדים קצרים, ותדעו איפה הכול.",yi:"קלייבט אויס א שפראך. נאכדעם ווייזן פינף קורצע טריט וואו אלעס איז."}},
- {s:"#langbar",top:1,t:{en:"📚 Find a mishna",he:"📚 למצוא משנה",yi:"📚 געפינען א משנה"},
-  d:{en:"Tap the name of the masechta to change it. Then pick a perek and a mishna, and you are there.",he:"לחצו על שם המסכת כדי להחליף אותה. בחרו פרק ומשנה, והגעתם.",yi:"דריקט אויפ׳ן נאמען פון די מסכתא צו טוישן. קלייבט א פרק און א משנה, און איר זענט דארט."}},
- {s:".card .ctitle",t:{en:"📖 Every mishna",he:"📖 כל משנה",yi:"📖 יעדע משנה"},
-  d:{en:"The mishna is in thick letters, and after each part comes its explanation. Under it are a chart and a picture. Tap the picture to make it big. A ✓ shows the halacha.",he:"המשנה באותיות עבות, ואחרי כל חלק בא הביאור שלו. למטה תרשים ותמונה. לחצו על התמונה להגדלה. ✓ מסמן את ההלכה.",yi:"די משנה איז מיט דיקע אותיות, און נאך יעדן שטיקל קומט דער ביאור. אונטן איז א טשארט און א בילד. דריקט אויפ׳ן בילד עס צו פארגרעסערן. א ✓ ווייזט די הלכה."}},
- {s:".card .speak",t:{en:"🔊 Listen, and 🧠 quiz",he:"🔊 האזנה, ו🧠 מבחן",yi:"🔊 הערן, און 🧠 פארהער"},
-  d:{en:"This button reads the mishna to you. When you finish, tick that you learned it, or try the short quiz.",he:"הכפתור הזה מקריא לכם את המשנה. כשסיימתם, סמנו שלמדתם, או נסו את המבחן הקצר.",yi:"דער קנעפל לייענט אייך פאר די משנה. ווען איר ענדיגט, צייכנט אן אז איר האט געלערנט, אדער פרובירט דעם קורצן פארהער."}},
- {s:"#vbtn",t:{en:"👁 Show more or less",he:"👁 להציג יותר או פחות",yi:"👁 ווייזן מער אדער ווייניגער"},
-  d:{en:"Here you choose what you see: everything, a short review, only pictures, or tzuras hadaf. This tour is here too, if you want it again.",he:"כאן בוחרים מה לראות: הכול, חזרה קצרה, רק תמונות, או צורת הדף. גם הסיור הזה כאן, אם תרצו אותו שוב.",yi:"דא קלייבט איר וואס צו זען: אלעס, א קורצע חזרה, נאר בילדער, אדער צורת הדף. די רונדע איז אויך דא, אויב איר ווילט עס נאכאמאל זען."}},
- {s:"#mmb",share:1,t:{en:"⬇️ The menu on the bottom",he:"⬇️ התפריט שלמטה",yi:"⬇️ דער מעניו אונטן"},
-  d:{en:"Today: what to learn today. Mishnayos: all masechtos. Limudim: Gemara, Chumash, Tehillim and Chok. Settings: letters, print, and learning without internet. You can also put the site on your phone like an app:",he:"היום: מה לומדים היום. משניות: כל המסכתות. לימודים: גמרא, חומש, תהלים וחוק. הגדרות: אותיות, הדפסה ולימוד בלי אינטרנט. אפשר גם לשים את האתר בטלפון כמו אפליקציה:",yi:"היינט: וואס מ׳לערנט היינט. משניות: אלע מסכתות. לימודים: גמרא, חומש, תהילים און חוק. איינשטעלונגען: אותיות, דרוקן, און לערנען אן אינטערנעט. איר קענט אויך לייגן דעם וועבזייטל אויפ׳ן טעלעפאן ווי אן אפּ:"}}
+ {c:0,lang:1,t:{en:"👋 Welcome to MyMishna!",he:"👋 ברוכים הבאים!",yi:"👋 ברוך הבא!"},
+  d:{en:"First choose your language. Then we show you everything the site can do. You can jump over a part, or stop at any time with ✕.",he:"תחילה בחרו שפה. אחר כך נראה לכם כל מה שיש באתר. אפשר לדלג על חלק, או לעצור בכל רגע ב־✕.",yi:"קלייבט אויס א שפראך. נאכדעם ווייזן מיר אייך אלעס וואס דער וועבזייטל קען. איר קענט איבערהיפן א טייל, אדער אויפהערן ווען איר ווילט מיט ✕."}},
+ {c:1,s:"#langbar",top:1,t:{en:"📚 Masechta, perek, mishna",he:"📚 מסכת, פרק, משנה",yi:"📚 מסכתא, פרק, משנה"},
+  d:{en:"Tap the name of the masechta to change it. In the two small boxes pick a perek and a mishna, and you are there.",he:"לחצו על שם המסכת כדי להחליף אותה. בשתי התיבות הקטנות בחרו פרק ומשנה, והגעתם.",yi:"דריקט אויפ׳ן נאמען פון די מסכתא צו טוישן. אין די צוויי קליינע קעסטלעך קלייבט א פרק און א משנה, און איר זענט דארט."}},
+ {c:1,m:"pick",s:"#dirsec",t:{en:"📖 The full list",he:"📖 הרשימה המלאה",yi:"📖 די גאנצע ליסטע"},
+  d:{en:"Mishnayos on the bottom menu opens this list: every masechta, and what each mishna is about. Tap one to go there.",he:"הכפתור ״משניות״ בתפריט שלמטה פותח את הרשימה: כל המסכתות, ובמה עוסקת כל משנה. לחצו כדי להגיע.",yi:"דער קנעפל ״משניות״ אונטן עפנט די ליסטע: אלע מסכתות, און וועגן וואס יעדע משנה רעדט. דריקט אויף איינע צו גיין אהין."}},
+ {c:2,s:".card .biur",t:{en:"📖 The mishna with its biur",he:"📖 המשנה עם הביאור",yi:"📖 די משנה מיט׳ן ביאור"},
+  d:{en:"The mishna is in thick letters. After each part comes its explanation, so you learn it bit by bit. Small marks show each case.",he:"המשנה באותיות עבות. אחרי כל חלק בא הביאור שלו, וכך לומדים קטע אחר קטע. סימנים קטנים מראים כל מקרה.",yi:"די משנה איז מיט דיקע אותיות. נאך יעדן שטיקל קומט דער ביאור, אזוי לערנט מען שטיקל נאך שטיקל. קליינע צייכנס ווייזן יעדן פאל."}},
+ {c:2,s:".card .psk",t:{en:"✓ The halacha",he:"✓ ההלכה",yi:"✓ די הלכה"},
+  d:{en:"This box tells what the halacha is. In the charts, a ✓ stands next to the opinion that we follow.",he:"התיבה הזאת אומרת מה ההלכה. בתרשימים, ✓ מסמן את הדעה שהלכה כמותה.",yi:"דאס קעסטל זאגט וואס די הלכה איז. אין די טשארטס שטייט א ✓ נעבן די שיטה ווי מ׳פסק׳נט."}},
+ {c:2,s:".card .flow .box",t:{en:"🔀 The chart",he:"🔀 התרשים",yi:"🔀 דער טשארט"},
+  d:{en:"The same mishna step by step with arrows: the question, and what each one holds.",he:"אותה משנה צעד אחר צעד עם חצים: השאלה, ומה סובר כל אחד.",yi:"די זעלבע משנה טריט ביי טריט מיט פיילן: די שאלה, און ווי יעדער האלט."}},
+ {c:2,s:"main figure",t:{en:"🖼️ The picture",he:"🖼️ התמונה",yi:"🖼️ דאס בילד"},
+  d:{en:"A drawing that shows what the mishna says. Tap it to make it big.",he:"ציור שמראה את מה שאומרת המשנה. לחצו עליו כדי להגדיל.",yi:"א צייכענונג וואס ווייזט וואס די משנה זאגט. דריקט דערויף צו מאכן גרעסער."}},
+ {c:2,s:".card .speak",t:{en:"🔊 Listen",he:"🔊 האזנה",yi:"🔊 הערן"},
+  d:{en:"The mishna is read to you. A bar opens where you can stop, jump 10 seconds or change the speed. 'With breaks' stops after each part.",he:"המשנה נקראת לכם. נפתח סרגל: אפשר לעצור, לדלג 10 שניות או לשנות מהירות. ״עם הפסקות״ עוצר אחרי כל חלק.",yi:"מ׳לייענט אייך פאר די משנה. אונטן קענט איר אפשטעלן, שפרינגען 10 סעקונדן אדער טוישן די שנעלקייט. ״מיט הפסקות״ שטעלט זיך אפ נאך יעדן שטיקל."}},
+ {c:2,s:".card .recb",t:{en:"🎙 Record yourself",he:"🎙 להקליט את עצמכם",yi:"🎙 רעקארדירט זיך"},
+  d:{en:"Say the mishna by heart or explain it, and then hear yourself.",he:"אמרו את המשנה בעל פה או הסבירו אותה, ואז שמעו את עצמכם.",yi:"זאגט די משנה אויסנווייניג אדער טייטשט זי אויס, און הערט זיך נאכדעם אליין."}},
+ {c:2,s:".card .kbar",t:{en:"☑️ Learned it, and 🧠 quiz",he:"☑️ למדתי, ו🧠 מבחן",yi:"☑️ געלערנט, און 🧠 פארהער"},
+  d:{en:"Tick the box when you know the mishna. The quiz asks a few questions about it. Both are saved, so you see how far you are.",he:"סמנו כשאתם יודעים את המשנה. המבחן שואל עליה כמה שאלות. שניהם נשמרים, ותראו כמה כבר למדתם.",yi:"צייכנט אן ווען איר קענט די משנה. דער פארהער פרעגט עטליכע פראגעס. ביידע ווערן אפגעהיטן, און איר זעט וויפיל איר האט שוין געלערנט."}},
+ {c:2,s:".card .fbk",t:{en:"💬 Tell us",he:"💬 כתבו לנו",yi:"💬 שרייבט אונז"},
+  d:{en:"Something is not clear, or you found a mistake? Tap here on that mishna and write to us.",he:"משהו לא ברור, או שמצאתם טעות? לחצו כאן באותה משנה וכתבו לנו.",yi:"עפעס איז נישט קלאר, אדער איר האט געטראפן א טעות? דריקט דא ביי יענע משנה און שרייבט אונז."}},
+ {c:3,s:"#vbtn",t:{en:"👁 What to show",he:"👁 מה להציג",yi:"👁 וואס צו ווייזן"},
+  d:{en:"Tick what you want to see: the biur, the chart, pictures, or a short summary. This tour is here too, if you want it again.",he:"סמנו מה תרצו לראות: הביאור, התרשים, תמונות או סיכום קצר. גם הסיור הזה כאן, אם תרצו אותו שוב.",yi:"צייכנט אן וואס איר ווילט זען: דער ביאור, דער טשארט, בילדער, אדער א קורצער סיכום. די רונדע איז אויך דא, אויב איר ווילט עס זען נאכאמאל."}},
+ {c:3,s:".vpre",t:{en:"⚡ Four quick ways",he:"⚡ ארבע דרכים מהירות",yi:"⚡ פיר שנעלע וועגן"},
+  d:{en:"📖 Everything. ⚡ Review: only a short summary. 🖼️ Pictures only. 📜 Daf: the mishna with Bartenura around it, like a real page.",he:"📖 הכול. ⚡ חזרה: רק סיכום קצר. 🖼️ רק תמונות. 📜 דף: המשנה והברטנורא סביבה, כמו דף אמיתי.",yi:"📖 אלעס. ⚡ חזרה: נאר א קורצער סיכום. 🖼️ נאר בילדער. 📜 דף: די משנה מיט׳ן ברטנורא ארום, ווי אן אמת׳ער בלאט."}},
+ {c:4,s:'#mmb [data-k="d"]',t:{en:"📅 Today",he:"📅 היום",yi:"📅 היינט"},
+  d:{en:"This page shows what to learn today. You pick what you want on it, and you tick off what you finished.",he:"הדף הזה מראה מה ללמוד היום. אתם בוחרים מה יופיע בו, ומסמנים מה שסיימתם.",yi:"דער בלאט ווייזט וואס צו לערנען היינט. איר קלייבט וואס עס זאל שטיין, און צייכנט אן וואס איר האט געענדיגט."}},
+ {c:4,m:"settings",s:'#mms [data-r="ld"]',t:{en:"✅ My daily learning",he:"✅ הלימוד היומי שלי",yi:"✅ מיין טעגליכער לימוד"},
+  d:{en:"Here you choose: how many mishnayos a day, Chumash, Tehillim, Chok, Daf Yomi or Amud Yomi. Under 👁 you can also add a reminder to your calendar.",he:"כאן בוחרים: כמה משניות ביום, חומש, תהלים, חוק, דף יומי או עמוד יומי. תחת 👁 אפשר גם להוסיף תזכורת ליומן.",yi:"דא קלייבט איר: וויפיל משניות א טאג, חומש, תהילים, חוק, דף יומי אדער עמוד יומי. אונטער 👁 קענט איר אויך צולייגן א דערמאנונג אין אייער קאלענדאר."}},
+ {c:4,m:"limudim",s:"#mms .mg2",t:{en:"📚 Limudim: much more to learn",he:"📚 לימודים: עוד הרבה ללמוד",yi:"📚 לימודים: נאך אסאך צו לערנען"},
+  d:{en:"Chumash with Rashi, Tehillim and Chok LeYisrael, each open at today's part. Daf Yomi and Amud Yomi: the page itself with charts next to it. And every Gemara you want.",he:"חומש עם רש״י, תהלים וחוק לישראל, כל אחד פתוח בחלק של היום. דף יומי ועמוד יומי: הדף עצמו ולידו תרשימים. וכל גמרא שתרצו.",yi:"חומש מיט רש״י, תהילים און חוק לישראל, יעדעס אפן ביי דעם היינטיגן שטיקל. דף יומי און עמוד יומי: דער דף אליין מיט טשארטס דערנעבן. און יעדע גמרא וואס איר ווילט."}},
+ {c:4,s:"#kidbar",top:1,t:{en:"👤 Who is learning today?",he:"👤 מי לומד היום?",yi:"👤 ווער לערנט היינט?"},
+  d:{en:"A few people use one phone? Add a name for each one. Everyone has his own ticks and quizzes, and a level that fits.",he:"כמה לומדים בטלפון אחד? הוסיפו שם לכל אחד. לכל אחד סימונים ומבחנים משלו, ורמה שמתאימה לו.",yi:"עטליכע מענטשן נוצן איין טעלעפאן? לייגט צו א נאמען פאר יעדן. יעדער האט זיינע אייגענע צייכנס און פארהערן, און א מדריגה וואס פאסט פאר אים."}},
+ {c:5,m:"look",s:"#sitesec",t:{en:"🔎 Bigger letters and more",he:"🔎 אותיות גדולות ועוד",yi:"🔎 גרעסערע אותיות און נאך"},
+  d:{en:"Settings, 'How it looks': larger text, the thin line on top with the date and parsha, and colors that show how hard a mishna is.",he:"הגדרות, ״איך זה נראה״: אותיות גדולות, השורה הדקה למעלה עם התאריך והפרשה, וצבעים שמראים כמה המשנה קשה.",yi:"איינשטעלונגען, ״ווי עס זעט אויס״: גרעסערע אותיות, די דינע שורה אויבן מיט די דאטום און די פרשה, און קאלירן וואס ווייזן ווי שווער א משנה איז."}},
+ {c:5,m:"hear",s:"#hearRow",t:{en:"🔊 Hear another language",he:"🔊 לשמוע בשפה אחרת",yi:"🔊 הערן אין אן אנדערע שפראך"},
+  d:{en:"You can read in one language and listen in another one.",he:"אפשר לקרוא בשפה אחת ולשמוע בשפה אחרת.",yi:"איר קענט לייענען אין איין שפראך און הערן אין אן אנדערע."}},
+ {c:5,m:"settings",s:'#mms [data-r="off"]',t:{en:"📥 Without internet",he:"📥 בלי אינטרנט",yi:"📥 אן אינטערנעט"},
+  d:{en:"Download what you want once, and learn it anywhere, even with no internet.",he:"הורידו פעם אחת את מה שתרצו, ולמדו בכל מקום, גם בלי אינטרנט.",yi:"לאדט אראפ איין מאל וואס איר ווילט, און לערנט עס איבעראל, אפילו אן אינטערנעט."}},
+ {c:5,m:"more",s:"#setp .sp-tools",t:{en:"🖨️ Search, print, voice",he:"🖨️ חיפוש, הדפסה, קול",yi:"🖨️ זוכן, דרוקן, קול"},
+  d:{en:"Under 'More': search for a word, print a perek or a whole booklet, and choose the voice and its speed.",he:"תחת ״עוד״: חפשו מילה, הדפיסו פרק או חוברת שלמה, ובחרו קול ומהירות.",yi:"אונטער ״נאך״: זוכט א ווארט, דרוקט א פרק אדער א גאנץ ביכל, און קלייבט די קול און די שנעלקייט."}},
+ {c:5,m:"more",s:"#askBtn",t:{en:"💬 Ask Reb Mishna",he:"💬 שאלו את רבי משנה",yi:"💬 פרעגט רבי משנה"},
+  d:{en:"You have a question on the mishna? Write it here. In 'More' you can also hear a whole perek, use the same settings on all your devices, and get the newest version.",he:"יש לכם שאלה על המשנה? כתבו אותה כאן. תחת ״עוד״ אפשר גם לשמוע פרק שלם, להשתמש באותן הגדרות בכל המכשירים, ולקבל את הגרסה החדשה.",yi:"איר האט א שאלה אויף די משנה? שרייבט עס דא. אונטער ״נאך״ קענט איר אויך הערן א גאנצן פרק, האבן די זעלבע איינשטעלונגען אויף אלע מכשירים, און באקומען די נייעסטע ווערסיע."}},
+ {c:5,share:1,t:{en:"📲 Put it on your phone",he:"📲 לשים בטלפון",yi:"📲 לייגט עס אויפ׳ן טעלעפאן"},
+  d:{en:"That is everything! You can keep the site on your phone like an app, or send it to a friend.",he:"זה הכול! אפשר לשמור את האתר בטלפון כמו אפליקציה, או לשלוח אותו לחבר.",yi:"דאס איז אלעס! איר קענט האלטן דעם וועבזייטל אויפ׳ן טעלעפאן ווי אן אפּ, אדער עס שיקן פאר א חבר."}}
 ];
-const B={next:{en:"Next ›",he:"הבא ›",yi:"ווייטער ›"},prev:{en:"‹ Back",he:"‹ חזרה",yi:"‹ צוריק"},skip:{en:"Skip",he:"דלג",yi:"איבערשפרינגען"},done:{en:"Done ✓",he:"סיום ✓",yi:"פארטיק ✓"}};
+const B={next:{en:"Next ›",he:"הבא ›",yi:"ווייטער ›"},prev:{en:"‹ Back",he:"‹ חזרה",yi:"‹ צוריק"},skip:{en:"Next part ⏭",he:"לדלג ⏭",yi:"איבערהיפן ⏭"},done:{en:"Done ✓",he:"סיום ✓",yi:"פארטיק ✓"}};
 let i=0,box,hole;
 function css(){if(document.getElementById("tourCss"))return;const c=document.createElement("style");c.id="tourCss";c.textContent=
 '#tHole{position:fixed;z-index:9000;border-radius:12px;box-shadow:0 0 0 9999px rgba(10,20,40,.62);border:3px solid #ffd54f;pointer-events:none;transition:all .2s}'+
 '#tHole.none{width:0;height:0;left:50%;top:40%;border:0}'+
 '#tBox{position:fixed;z-index:9001;width:min(340px,calc(100vw - 24px));background:#fff;border-radius:16px;padding:16px 16px 12px;box-shadow:0 10px 40px rgba(0,0,0,.35);font-size:16px;line-height:1.5;color:#14213a}'+
 '#tBox .tx{position:absolute;top:8px;inset-inline-end:8px;width:34px;height:34px;padding:0!important;border-radius:50%!important;background:#eef2f8!important;color:#1d3e7a!important;font-size:17px!important;font-weight:800;line-height:34px}#tBox h3{margin:0 0 6px;font-size:19px;color:#1d3e7a}#tBox p{margin:0 0 12px}'+
-'#tBox .tr{display:flex;gap:8px;align-items:center}#tBox .tr .sp{flex:1}'+
+'#tBox .tr button{white-space:nowrap}#tBox .tr{display:flex;gap:6px;align-items:center}#tBox .tr .sp{flex:1}'+
 '#tBox button{font:inherit;border-radius:10px;padding:9px 14px;border:0;cursor:pointer}'+
 '#tBox .tn{background:#1d3e7a;color:#fff;font-weight:800}#tBox .tp{background:#eef2f8;color:#1d3e7a}#tBox .ts{background:none;color:#777;text-decoration:underline;padding:9px 4px}'+
 '#tBox .dots{font-size:12px;color:#888;margin-bottom:8px}'+
@@ -3950,31 +3986,39 @@ function css(){if(document.getElementById("tourCss"))return;const c=document.cre
 function vis(el){if(!el)return false;const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(el).visibility!=="hidden"}
 function shareBtns(){return '<div class="tsh"><button type="button" data-sh="app">📲 '+tx({en:"Install on my phone / computer",he:"התקנה בטלפון / במחשב",yi:"אינסטאלירן אויף מיין טעלעפאן / קאמפיוטער"})+'</button><button type="button" data-sh="sendapp">📤 '+tx({en:"Send to a friend as an app",he:"שליחה לחבר כאפליקציה",yi:"שיקן פאר א חבר ווי אן אפּ"})+'</button><button type="button" data-sh="link">🔗 '+tx({en:"Send the website link",he:"שליחת קישור לאתר",yi:"שיקן דעם וועבזייטל לינק"})+'</button></div>'}
 function langBtns(){return '<div class="tlg">'+[['yi','אידיש'],['he','עברית'],['en','English']].map(z=>'<button type="button" data-tl="'+z[0]+'"'+(LG()===z[0]?' class="on"':'')+'>'+z[1]+'</button>').join('')+'</div>'}
-function show(){css();const st=S[i];let el=st.s?document.querySelector(st.s):null;if(el&&!vis(el))el=null;
+let TK=0;
+const MN=m=>{const M=window.MMENU;if(!M)return;if(m==="settings"||m==="limudim")M[m]();else M.part(m)};
+function show(){css();const st=S[i],k=++TK;
+ if(window.MMENU&&(st.m||document.getElementById("mms")||document.body.classList.contains("set-open"))){MMENU.shut();if(st.m)MN(st.m);setTimeout(()=>{if(k===TK){draw(st);later(st,k)}},st.m&&st.m!=="settings"&&st.m!=="limudim"?450:120);return}
+ draw(st);later(st,k)}
+/* the page can still move after a menu closes or a picture loads: look again */
+function later(st,k){[250,700,1300].forEach(ms=>setTimeout(()=>{if(k!==TK||!box||!hole||hole.className==="none")return;const e=document.querySelector(st.s),r=e&&e.getBoundingClientRect(),h=hole.getBoundingClientRect();if(r&&(Math.abs(r.top-6-h.top)>3||Math.abs(r.left-6-h.left)>3||(!st.m&&!st.top&&e.closest(".card")&&(r.top<60||r.top>innerHeight*.5))))draw(st)},ms))}
+function draw(st){let el=st.s?document.querySelector(st.s):null;if(el&&!vis(el))el=null;
  if(st.top)window.scrollTo({top:0,behavior:"instant"});
- if(el&&!st.top){const r=el.getBoundingClientRect();if(el.closest(".card")||r.top<70||r.bottom>innerHeight-10){const y=r.top+scrollY-window.innerHeight*0.33;window.scrollTo({top:Math.max(0,y),behavior:"instant"})}}
+ if(el&&st.m)el.scrollIntoView({block:"nearest",behavior:"instant"});
+ if(el&&!st.top&&!st.m&&!el.closest("#mmb")){const r=el.getBoundingClientRect();if(el.closest(".card")||r.top<70||r.bottom>innerHeight-10){const y=r.top+scrollY-window.innerHeight*(r.height>260?.16:.33);window.scrollTo({top:Math.max(0,y),behavior:"instant"})}}
  if(el&&!vis(el))el=null;
  if(!hole){hole=document.createElement("div");hole.id="tHole";document.body.appendChild(hole)}
  if(!box){box=document.createElement("div");box.id="tBox";document.body.appendChild(box)}
  box.dir=LG()==="en"?"ltr":"rtl";
  const last=i===S.length-1;
- box.innerHTML='<button class="tx" data-t="x" aria-label="Close">✕</button><div class="dots"><bdi dir="ltr">'+(i+1)+' / '+S.length+'</bdi></div><h3>'+tx(st.t)+'</h3><p>'+tx(st.d)+'</p>'+(st.lang?langBtns():'')+(st.share?shareBtns():'')+
-  '<div class="tr">'+(i>0?'<button class="tp" data-t="p">'+tx(B.prev)+'</button>':'')+'<span class="sp"></span>'+(last?'':'<button class="ts" data-t="x">'+tx(B.skip)+'</button>')+'<button class="tn" data-t="n">'+tx(last?B.done:B.next)+'</button></div>';
+ box.innerHTML='<button class="tx" data-t="x" aria-label="Close">✕</button><div class="dots"><bdi dir="ltr">'+(i+1)+' / '+S.length+'</bdi> · '+tx(CH[st.c])+'</div><h3>'+tx(st.t)+'</h3><p>'+tx(st.d)+'</p>'+(st.lang?langBtns():'')+(st.share?shareBtns():'')+
+  '<div class="tr">'+(i>0?'<button class="tp" data-t="p">'+tx(B.prev)+'</button>':'')+'<span class="sp"></span>'+(st.c<CH.length-1&&st.c?'<button class="ts" data-t="c">'+tx(B.skip)+'</button>':'')+'<button class="tn" data-t="n">'+tx(last?B.done:B.next)+'</button></div>';
  place(el)}
 function place(el){const W=innerWidth,H=innerHeight,bw=box.offsetWidth,bh=box.offsetHeight;
  if(!el){hole.className="none";hole.removeAttribute("style");box.style.left=Math.round((W-bw)/2)+"px";box.style.top=Math.round((H-bh)/2)+"px";return}
- hole.className="";const r=el.getBoundingClientRect(),p=6;
- Object.assign(hole.style,{left:(r.left-p)+"px",top:(r.top-p)+"px",width:(r.width+2*p)+"px",height:(r.height+2*p)+"px"});
+ hole.className="";const R=el.getBoundingClientRect(),p=6,hh=Math.min(R.height,H*.38),r={left:R.left,top:R.top,width:R.width,bottom:R.top+hh};
+ Object.assign(hole.style,{left:(r.left-p)+"px",top:(r.top-p)+"px",width:(r.width+2*p)+"px",height:(hh+2*p)+"px"});
  let top=r.bottom+14;if(top+bh>H-8)top=r.top-bh-14;if(top<8)top=Math.max(8,H-bh-8);
  let left=r.left+r.width/2-bw/2;left=Math.max(12,Math.min(W-bw-12,left));
  box.style.left=Math.round(left)+"px";box.style.top=Math.round(top)+"px"}
-function end(){FIRST=0;try{localStorage.setItem("mish-tour","1")}catch(e){}if(box)box.remove();if(hole)hole.remove();box=hole=null}
+function end(){FIRST=0;TK++;if(window.MMENU)MMENU.shut();try{localStorage.setItem("mish-tour","1")}catch(e){}if(box)box.remove();if(hole)hole.remove();box=hole=null}
 function start(){try{const p=document.getElementById("vpop");if(p)p.hidden=true}catch(e){}i=0;show()}
 window.startTour=start;
-addEventListener("resize",()=>{if(box)show()});
+addEventListener("resize",()=>{if(box)draw(S[i])});
 document.addEventListener("click",e=>{
  const g=e.target.closest("#tBox [data-tl]");if(g){FIRST=0;const l=document.querySelector('#langbar button[data-lang="'+g.dataset.tl+'"]');if(l)l.click();setTimeout(()=>{if(box){i=1;show()}},350);return}
- const t=e.target.closest("#tBox [data-t]");if(t){const a=t.dataset.t;if(a==="x"){end();return}if(a==="p"){i=Math.max(0,i-1);show();return}if(i>=S.length-1){end();return}i++;show();return}
+ const t=e.target.closest("#tBox [data-t]");if(t){const a=t.dataset.t;if(a==="x"){end();return}if(a==="c"){const c=S[i].c;while(i<S.length-1&&S[i].c===c)i++;show();return}if(a==="p"){i=Math.max(0,i-1);show();return}if(i>=S.length-1){end();return}i++;show();return}
  const s=e.target.closest("[data-sh]");if(s){doShare(s.dataset.sh,s);return}
  if(e.target.closest("[data-vtour]")){start();return}
  if(e.target.closest("[data-vshare]")){const p=document.getElementById("vpop");if(p)p.hidden=true;openShare();return}
