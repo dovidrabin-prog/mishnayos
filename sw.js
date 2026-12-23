@@ -14,7 +14,7 @@ self.addEventListener("fetch",e=>{
   if(u.origin!==location.origin||u.pathname.includes("/audio/")||u.pathname.includes("/api/"))return; // leave these alone
   // Versioned files (…?v=hash) never change: saved copy first
   if(u.searchParams.has("v")&&/\.js$/.test(u.pathname)){
-    e.respondWith(caches.match(req).then(h=>h||fetch(req).then(r=>put(req,r))));return}
+    e.respondWith(caches.match(req).then(h=>h||fetch(req).then(r=>r.ok?r:fetch(req.url,{cache:"reload"})).then(r=>put(req,r))));return}
   // Pages: newest from the network, but don't wait more than 1.2s if a saved copy exists
   e.respondWith(new Promise(res=>{let done=false;
     const net=fetch(req).then(r=>put(req,r));
