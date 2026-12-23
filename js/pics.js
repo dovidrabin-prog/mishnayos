@@ -361,7 +361,7 @@ S.tool=(o,li)=>{let s="";if(o.k==="sickle")s=`<rect x="52" y="62" width="70" hei
  return s+labels(o,li);};
 S.amah=(o,li)=>{let s="";const bar=(y,n,w,c)=>{let r=`<rect x="40" y="${y}" width="${w}" height="20" fill="${c}" stroke="#4a2a6a"/>`;for(let i=0;i<=n;i++)r+=`<line x1="${40+i*w/n}" y1="${y-4}" x2="${40+i*w/n}" y2="${y+24}" stroke="#4a2a6a"/><text x="${40+i*w/n}" y="${y-6}" font-size="9" text-anchor="middle">${i}</text>`;return r;};
  const a=o.from||5,b=a===5?6:5;s+=bar(40,a,200,"#9b7ad0")+bar(100,b,200,"#b79ae0")+bar(160,3,200*3/b+(a===6?200*(3/5-3/6)*0:0),"#7e5cb8");
- s+=tagT(140,30,LB(a===5?["amah of 5 tefachim","אמה בת חמשה טפחים","אמה פון 5 טפחים"]:["amah of 6 tefachim","אמה בת ששה טפחים","אמה פון 6 טפחים"],li),"#4a2a6a",11)+tagT(140,92,LB(a===5?["divided into 6","עשה אותה ששה","צעטיילט אויף 6"]:["divided into 5","עשה אותה חמשה","צעטיילט אויף 5"],li),"#4a2a6a",11)+tagT(140,196,LB(a===5?["3 for hadas → 2½ real tefachim","3 להדס → תרי ופלגא","3 פארן הדס → 2½ טפחים"]:["3 for hadas → 3⅗ real tefachim","3 להדס → תלתא ותלתא חומשי","3 פארן הדס → 3⅗ טפחים"],li),"#4a2a6a",11);
+ s+=tagT(140,30,LB(a===5?["amah of 5 tefachim","אמה בת חמשה טפחים","אמה פון 5 טפחים"]:["amah of 6 tefachim","אמה בת ששה טפחים","אמה פון 6 טפחים"],li),"#4a2a6a",11)+tagT(140,92,LB(a===5?["divided into 6","עשה אותה ששה","צעטיילט אויף 6"]:["divided into 5","עשה אותה חמשה","צעטיילט אויף 5"],li),"#4a2a6a",11)+tagT(140,196,LB(a===5?["3 for hadas → ⁦2½⁩ real tefachim","3 להדס → תרי ופלגא","3 פארן הדס → ⁦2½⁩ טפחים"]:["3 for hadas → 3⅗ real tefachim","3 להדס → תלתא ותלתא חומשי","3 פארן הדס → 3⅗ טפחים"],li),"#4a2a6a",11);
  return s;};
 // make the plain S.minim use the realistic drawings
 const _oldMinim=S.minim;S.minim=(o,li)=>{
