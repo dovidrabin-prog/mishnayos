@@ -24,22 +24,36 @@ const ANIM=(x,y,s=1,c=BR)=>`<g transform="translate(${x},${y}) scale(${s})"><ell
 const SACK=(x,y,c="#a1887f")=>`<g transform="translate(${x},${y})"><path d="M-18 14 L-20 -6 Q-20 -14 -10 -14 L10 -14 Q20 -14 20 -6 L18 14Z" fill="${c}" stroke="#5d4037" stroke-width="2"/><line x1="-8" y1="-14" x2="-4" y2="-20" stroke="#5d4037" stroke-width="2"/><line x1="8" y1="-14" x2="4" y2="-20" stroke="#5d4037" stroke-width="2"/></g>`;
 const COIN=(x,y,c,lab,r=30)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" fill-opacity=".25" stroke="${c}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${r-6}" fill="none" stroke="${c}" stroke-width="1.5"/>`+T(x,y+5,lab,{fs:lab.length>6?Math.max(11,Math.round(14*6/lab.length)):14,c:"#1f2633",fw:800});
 
-// 1:1 – two holding a tallis
-function tallisSVG(li){let h=TTL(R("Two holding a tallis – how do they divide?","שנים אוחזין בטלית – כיצד חולקין?","צוויי האלטן א טלית – ווי טיילן זיי?"),li);
- const rows=[[R("'It's all mine'","״כולה שלי״","׳אלעס מיינס׳"),R("'It's all mine'","״כולה שלי״","׳אלעס מיינס׳"),.5,"½","½"],
-            [R("'It's all mine'","״כולה שלי״","׳אלעס מיינס׳"),R("'Half is mine'","״חציה שלי״","׳האלב מיינס׳"),.75,"¾","¼"]];
- rows.forEach((r,i)=>{const y=96+i*138,W=340,wA=W*r[2],wB=W-wA;
-  const pa=X(48,li),pb=X(472,li);
-  h+=P(pa,y+24,BL,null,li)+P(pb,y+24,GD,null,li);
-  h+=T(pa,y-18,L(r[0],li),{fs:14,c:BL,fw:800})+T(pb,y-18,L(r[1],li),{fs:14,c:"#5d4300",fw:800});
-  const xa=X(90,li,wA),xb=X(90+wA,li,wB);
-  h+=`<rect x="${xa}" y="${y}" width="${wA}" height="50" fill="${BL}" fill-opacity=".14" stroke="${BL}" stroke-width="2"/>`;
-  h+=`<rect x="${xb}" y="${y}" width="${wB}" height="50" fill="${GD}" fill-opacity=".16" stroke="${GD}" stroke-width="2"/>`;
-  [0,1,2,3].forEach(k=>h+=LN(X(100+k*8,li),y+50,X(100+k*8,li),y+62,"#90a4ae",2)+LN(X(420-k*8,li),y+50,X(420-k*8,li),y+62,"#90a4ae",2));
-  h+=T(xa+wA/2,y+34,r[3],{fs:24,c:BL,fw:900})+T(xb+wB/2,y+34,r[4],{fs:24,c:"#5d4300",fw:900});});
- h+=BOX(18,330,484,50,G,.08,10)+T(260,352,L(R("Each first swears he has no less than what he takes","כל אחד נשבע שאין לו בה פחות ממה שנוטל","יעדער שווערט פריער אז ער האט נישט ווייניגער ווי וואס ער נעמט"),li),{fs:14,c:G,fw:800});
- h+=T(260,372,L(R("(so no one grabs his friend's tallis and says 'it's mine')","(שלא יהא כל אחד הולך ותוקף בטליתו של חבירו)","(אז קיינער זאל נישט כאפן יענעמ׳ס טלית און זאגן ׳ס׳איז מיינס׳)"),li),{fs:12,c:GR,fw:500});
- return SV(h,392)}
+// 1:1 – two people pull one tallis: who gets how much
+const PULL=(x,y,d,hs)=>{ // a man leaning back; x,y = his shoes, d=1 looks right; hs = where his hands hold
+ const c="#26324a",sk="#f3cfa8",sx=x-10*d,sy=y-86;
+ let h=`<g transform="rotate(${-9*d} ${x} ${y})"><path d="M${x-13} ${y-44} L${x-15} ${y-3} M${x+13} ${y-44} L${x+15} ${y-3}" stroke="#1b2436" stroke-width="10" stroke-linecap="round"/><ellipse cx="${x-15+4*d}" cy="${y-1}" rx="10" ry="4.500" fill="#111827"/><ellipse cx="${x+15+4*d}" cy="${y-1}" rx="10" ry="4.500" fill="#111827"/>`
+ +`<path d="M${x-17} ${y-90} Q${x} ${y-100} ${x+17} ${y-90} L${x+22} ${y-28} Q${x} ${y-22} ${x-22} ${y-28}Z" fill="${c}"/><path d="M${x+3*d} ${y-93} L${x+5*d} ${y-27}" stroke="#4a5875" stroke-width="2"/>`
+ +`<circle cx="${x}" cy="${y-110}" r="15" fill="${sk}"/><path d="M${x-13} ${y-108} Q${x-11} ${y-84} ${x+3*d} ${y-85} Q${x+12} ${y-86} ${x+13} ${y-108} Q${x} ${y-99} ${x-13} ${y-108}Z" fill="#6b4a2f"/><circle cx="${x+6*d}" cy="${y-113}" r="1.900" fill="#1f2633"/><path d="M${x+2*d} ${y-119} L${x+10*d} ${y-116}" stroke="#4e342e" stroke-width="2.200"/>`
+ +`<rect x="${x-23}" y="${y-125}" width="46" height="5" rx="2.500" fill="#111827"/><path d="M${x-15} ${y-124} L${x-13} ${y-141} Q${x} ${y-145} ${x+13} ${y-141} L${x+15} ${y-124}Z" fill="#111827"/></g>`;
+ return{b:h,a:hs.map(([hx,hy],i)=>`<path d="M${sx+6*d} ${sy+i*8} L${hx} ${hy}" stroke="${i?"#34425f":c}" stroke-width="11" stroke-linecap="round"/><circle cx="${hx+3*d}" cy="${hy}" r="7.500" fill="${sk}" stroke="#a9764a" stroke-width="1.500"/>`).join("")}};
+const SAY=(x,y,w,t,c,d)=>`<path d="M${x+(d>0?16:w-16)} ${y+25} l${-12*d} 13 l${24*d} -13Z" fill="#fff" stroke="${c}" stroke-width="2"/><rect x="${x}" y="${y}" width="${w}" height="27" rx="13" fill="#fff" stroke="${c}" stroke-width="2"/><rect x="${x+(d>0?5:w-29)}" y="${y+22}" width="24" height="4" fill="#fff"/>`+T(x+w/2,y+19,t,{fs:14,c,fw:800});
+function tallisSVG(li){let h=TTL(R("Who gets how much?","מי נוטל כמה?","ווער באקומט וויפיל?"),li);
+ const ALL=R("It's all mine!","כולה שלי!","אלעס איז מיינס!"),HALF=R("Half is mine!","חציה שלי!","א העלפט איז מיינס!"),DK="#7a5600";
+ const C=[{t:R("Both say: it is all mine","שניהם אומרים: כולה שלי","ביידע זאגן: אלעס איז מיינס"),a:ALL,b:ALL,f:[[0,.5,"½",0],[.5,1,"½",1]],i:0},
+  {t:R("One says all, and one says half","זה אומר כולה, וזה אומר חציה","איינער זאגט אלעס, און איינער זאגט א העלפט"),a:ALL,b:HALF,f:[[0,.75,"¾",0],[.75,1,"¼",1]],i:0},
+  {t:R("When they hold the cloth itself","כשאוחזים בבגד עצמו","ווען זיי האלטן דעם בגד אליין"),t2:R("Each gets up to where his hand reaches, and they divide the rest","כל אחד נוטל עד מקום שידו מגעת, וחולקים את השאר","יעדער נעמט ביז וואו זיין האנט גרייכט, און דאס איבעריגע טיילן זיי"),a:ALL,b:ALL,f:[[0,.25,R("his","שלו","זיינס"),0],[.25,.5,"½",0],[.5,.75,"½",1],[.75,1,R("his","שלו","זיינס"),1]],i:1}];
+ C.forEach((c,n)=>{const e2=c.t2?24:0,Y=52+n*214,y=Y+e2,W=250,x0=135,ty=y+98,H=58;
+  h+=`<rect x="10" y="${Y}" width="500" height="${204+e2}" rx="14" fill="#f7f9fc" stroke="#c9d3e3" stroke-width="2"/>`+T(260,Y+24,L(c.t,li),{fs:18,c:BL,fw:800})+(c.t2?T(260,Y+47,L(c.t2,li),{fs:fs(L(c.t2,li),16,58),c:"#3d4657",fw:700}):"");
+  const m=k=>X(k,li),D=li===0?1:-1,xa=m(66),xb=m(454),hA=c.i?m(x0+W*.25-4):m(x0+2),hB=c.i?m(x0+W*.75+4):m(x0+W-2);
+  const A=PULL(xa,y+192,D,[[hA,ty+13],[hA,ty+40]]),B=PULL(xb,y+192,-D,[[hB,ty+13],[hB,ty+40]]);
+  h+=A.b+B.b;
+  h+=`<path d="M${x0} ${ty} Q${x0+W/2} ${ty+7} ${x0+W} ${ty} L${x0+W} ${ty+H} Q${x0+W/2} ${ty+H-7} ${x0} ${ty+H}Z" fill="#fffef8" stroke="#8a93a3" stroke-width="2"/>`;
+  c.f.forEach(([p,q,t,w])=>{const u=X(x0+W*p,li,W*(q-p)),k=W*(q-p),col=w?GD:BL,st=typeof t!=="string";h+=`<rect x="${u+1}" y="${ty+5}" width="${k-2}" height="${H-10}" fill="${col}" fill-opacity="${st?.42:.2}"/>`});
+  [10,17,24,W-24,W-17,W-10].forEach(k=>h+=LN(x0+k,ty+4,x0+k,ty+H-4,"#26324a",3));
+  [0,1].forEach(e=>[0,1,2].forEach(k=>h+=LN(x0+e*(W-8)+k*4,ty+H,x0+e*(W-8)+k*4,ty+H+15,"#8a93a3",1.8)));
+  const cut=c.i?.5:c.f[0][1];h+=LN(m(x0+W*cut),ty-9,m(x0+W*cut),ty+H+9,RD,3,"6 4");
+  c.f.forEach(([p,q,t,w])=>{const st=typeof t!=="string",cx=m(x0+W*(p+q)/2+(q-p<.3&&!st&&!c.i?(p>.5?-15:15):0)),col=w?DK:BL;h+=st?T(cx,ty+H+30,L(t,li),{fs:16,c:col,fw:900}):T(cx,ty+38,t,{fs:26,c:col,fw:900})});
+  h+=A.a+B.a;const wA=li===0?112:li===1?92:122,wB=c.b===HALF?(li===0?112:li===1?92:140):wA;
+  h+=SAY(X(100,li,wA),y+38,wA,L(c.a,li),BL,D)+SAY(X(420-wB,li,wB),y+38,wB,L(c.b,li),DK,-D);
+ });
+ const y=52+3*214+24;h+=BOX(10,y,500,58,G,.08,10)+T(260,y+24,L(R("First each swears that he has no less than what he takes","כל אחד נשבע תחילה שאין לו בה פחות ממה שנוטל","יעדער שווערט פריער אז ער האט נישט ווייניגער ווי וואס ער נעמט"),li),{fs:15,c:G,fw:800})+T(260,y+45,L(R("so that nobody grabs another's tallis and says: it is mine","כדי שלא יתקוף אדם טלית חברו ויאמר: שלי היא","כדי קיינער זאל נישט כאפן יענעמס טלית און זאגן אז עס איז זיינס"),li),{fs:14,c:"#3d4657",fw:600});
+ return SV(h,y+68)}
 
 // 2:10 – unloading and loading
 function loadSVG(li){let h=TTL(R("Helping a friend's donkey with its load","פריקה וטעינה","העלפן מיט א חבר׳ס אייזל"),li);
