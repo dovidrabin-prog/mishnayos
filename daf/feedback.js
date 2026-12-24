@@ -156,5 +156,5 @@ document.addEventListener("click",function(ev){if(window.top!==window||ev.defaul
 document.addEventListener("click",function(ev){if(window.top!==window||!ev.target.closest||ev.target.closest("a,button,select,summary,input,textarea"))return;var b=ev.target.closest("main [data-g]"),g=document.querySelector("a.gml");if(!b||!g)return;ev.stopPropagation();location.href=g.getAttribute("href").split("#")[0]+"?split=1#"+b.getAttribute("data-g")},true);
 
 /* the bottom menu, on every daf page */
-(function(){if(window.top!==window)return;var s=document.createElement("script");s.src="../js/menu.js?v=6a507fa5";document.head.appendChild(s)})();
-/* the bar of the daf pages */(function(){var s=document.createElement("script");s.src="../js/more.js?v=6614279c";document.head.appendChild(s)})();
+(function(){if(window.top!==window)return;var s=document.createElement("script");s.src="../js/menu.js?v=163d8ff8";document.head.appendChild(s)})();
+/* the bar of the daf pages */(function(){var s=document.createElement("script");s.src="../js/more.js?v=9936f341";document.head.appendChild(s)})();
