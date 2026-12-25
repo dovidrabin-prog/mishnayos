@@ -89,5 +89,9 @@ function start(){document.body.appendChild(nav);document.body.classList.add("mmp
  const s=new URLSearchParams(location.search).get("set");if(MAIN&&PART[s]){const u=new URL(location.href);u.searchParams.delete("set");history.replaceState(null,"",u);let n=0;const w=setInterval(()=>{if(document.getElementById("combo")||++n>20){clearInterval(w);part(s)}},300)}}
 window.MMMORE=()=>load("more",()=>window.MMORE);if(MAIN)setTimeout(MMMORE,1500);
 window.MMENU={shut,settings,limudim,part,share,shareOf};
+// the saved copy opened at once; a newer page is ready now
+if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",e=>{if(!e.data||e.data.t!=="new-page"||document.getElementById("mmnew"))return;const l=lg(),b=document.createElement("button");b.type="button";b.id="mmnew";b.dir=l==="en"?"ltr":"rtl";b.textContent=l==="en"?"New version. Tap to open":l==="he"?"יש גרסה חדשה. להצגה":"עס איז דא א נייע ווערסיע. עפענען";
+ b.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom));z-index:9000;min-height:44px;padding:8px 18px;border:0;border-radius:22px;background:#1d3e7a;color:#fff;font:700 16px/1.2 Heebo,Arial,sans-serif;box-shadow:0 3px 14px #0005;white-space:nowrap";
+ b.onclick=()=>location.reload();document.body.appendChild(b);setTimeout(()=>b.remove(),12000)});
 if(document.body)start();else document.addEventListener("DOMContentLoaded",start);
 })();
