@@ -15,13 +15,19 @@ self.addEventListener("fetch",e=>{
   // Versioned files (…?v=hash) never change: saved copy first
   if(u.searchParams.has("v")&&/\.js$/.test(u.pathname)){
     e.respondWith(caches.match(req).then(h=>h||fetch(req).then(r=>r.ok?r:fetch(req.url,{cache:"reload"})).then(r=>put(req,r))));return}
-  // Pages: newest from the network, but don't wait more than 1.2s if a saved copy exists
+  // Pages: a saved copy opens at once, and the newest is fetched behind it (it is there at the next opening; the page shows a button when it changed).
+  // Only a page asked for with "refresh" (reload, or ?r=) and files that are not pages go to the network first, with 1.2s at most when a saved copy exists.
+  const page=req.mode==="navigate"&&req.cache!=="reload"&&req.cache!=="no-cache"&&!u.searchParams.has("r");
+  const net=fetch(req).then(r=>{if(r.ok&&!r.redirected&&page)news(req,r.clone(),e.resultingClientId||e.clientId);return put(req,r)});
+  e.waitUntil(net.catch(()=>{}));
   e.respondWith(new Promise(res=>{let done=false;
-    const net=fetch(req).then(r=>put(req,r));
     const saved=()=>caches.match(req).then(h=>h||caches.match(req,{ignoreSearch:true}));
     // the main page may stand in only for a page, and only when there is no internet – never for a script or a slow page
     const fall=()=>saved().then(h=>h||(req.mode==="navigate"?caches.match("index.html"):undefined));
-    const t=setTimeout(()=>saved().then(h=>{if(h&&!done){done=true;res(h)}}),1200);
+    const t=setTimeout(()=>saved().then(h=>{if(h&&!done){done=true;res(h)}}),page?0:1200);
     net.then(r=>{if(!done){done=true;clearTimeout(t);res(r)}}).catch(()=>fall().then(h=>{if(!done){done=true;clearTimeout(t);res(h||Response.error())}}));
   }));
 });
+// did the page change since the saved copy? Tell the open page
+const news=async(req,r,id)=>{try{const h=await caches.match(req);if(!h)return;const a=h.text(),b=r.text(),x=await a,y=await b;if(x===y||!OURS.test(y))return;
+  for(let i=0;i<12;i++){const c=id&&await self.clients.get(id);if(c){c.postMessage({t:"new-page"});return}await new Promise(z=>setTimeout(z,500))}}catch(e){}};
