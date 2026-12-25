@@ -364,13 +364,29 @@ const PIPE=(c,y,cut,k)=>{const w=74;let s="";
  s+=`<rect x="${c-w/2}" y="${y+25}" width="${w}" height="30" rx="7" fill="#fff3d6" stroke="${BL}" stroke-width="2.8"/>`;
  [0,1,2].forEach(i=>s+=`<rect x="${c-w/2+6}" y="${y+60+i*15}" width="${w-12}" height="11" rx="5" fill="#eceff1" stroke="#78909c" stroke-width="1.8"/>`);
  return s+(cut?`<path d="${cut}" fill="none" stroke="${k}" stroke-width="4" stroke-linecap="round"/>`:"")};
-function g3(li){const d=li?-1:1;let h=TTL(R("Where does one cut the windpipe?","היכן שוחטים בקנה?","וואו שניידט מען דעם קנה?"),li);
- h+=BOX(18,46,484,132,BL,.04,12)+PIPE(X(110,li),64,0)+TX(X(336,li),72,L(R("the head is on this side","לצד הראש","די זייט פון קאפ"),li),300,{fs:14,c:GR,fw:900})+AR(X(222,li),66,X(164,li),66,GR)+AR(X(222,li),98,X(154,li),98,BL)+TX(X(350,li),103,L(R("the big ring, all around","הטבעת הגדולה, מקיפה","דער גרויסער רינג, ארום און ארום"),li),250,{fs:15.5,c:BL,fw:900})+AR(X(222,li),140,X(150,li),140,GR)+TX(X(350,li),145,L(R("the small rings of the windpipe","הטבעות הקטנות של הקנה","די קליינע רינגען פון קנה"),li),250,{fs:14.5,c:GR,fw:900});
- const a=(c,y)=>`M${c-34} ${y+44}h68`,b=(c,y)=>`M${c-34*d} ${y+44}h${44*d}l${12*d} -26`;
- h=PANS(h,li,188,142,[[c=>PIPE(c-46*d,202,a(c-46*d,202),G)+VV(c+56*d,234,30),R("the whole cut is in the ring","כל החתך בתוך הטבעת","דער גאנצער שניט איז אין רינג"),G],[c=>PIPE(c-46*d,202,b(c-46*d,202),OR)+T(c+56*d,240,"?",{fs:30,c:OR,fw:900}),R("in the end he went out","בסוף יצא ממנה","ביים סוף איז ער ארויס"),OR]]);
- h+=TT(li,R("He went out at the end. Is it kosher?","יצא בסוף. האם כשרה?","ער איז ארויס ביים סוף. איז עס כשר?"),356,15.5);
- h=MP(h,li,366,84,[[TK,0,R("no: a hair must be left|along the whole cut","לא: צריך לשייר כחוט|על פני כולה","ניין: א האר דארף בלייבן|איבער׳ן גאנצן שניט"),0],[R("Rabbi Yose bar Yehuda","רבי יוסי בר יהודה","רבי יוסי בר יהודה"),0,R("yes: most of it was cut|inside, that is enough","כן: רובה נחתך בפנים,|ודי בכך","יא: דער רוב איז געשניטן|אינעווייניג, גענוג"),0]]);
- return SV(NOTE(h,li,458,R("In practice: also the two pieces of flesh above the ring are kosher","למעשה: גם שתי החיטים שמעל לטבעת הן מקום שחיטה","למעשה: אויך די צוויי שטיקלעך פלייש העכער דעם רינג"),BL),506)}
+function g3(li){let h=TTL(R("Where does one cut the windpipe?","היכן שוחטים בקנה?","וואו שניידט מען דעם קנה?"),li);
+ const FL=o=>li?`<g transform="translate(520,0) scale(-1,1)">${o}</g>`:o;   // the head stands at the start side in every language
+ const ring=(x,y,w,hh,big)=>`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="${big?6:5}" fill="${big?"#ffe08a":"#eceff1"}" stroke="${big?BL:"#78909c"}" stroke-width="${big?3:2}"/>`;
+ h+=BOX(18,46,484,186,BL,.04,12);
+ let a=`<path d="M500 72C420 62 330 66 238 70L232 172C320 182 420 196 500 200Z" fill="#c08a5e" stroke="#5d3a22" stroke-width="2.6"/>`;
+ a+=`<path d="M196 66q10 -22 34 -12q-6 20 -28 24Z" fill="#a8744b" stroke="#5d3a22" stroke-width="2.4"/><path d="M184 62q-10 -10 -2 -16" stroke="#5d3a22" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M184 62q-10 -10 -2 -16" stroke="#f5e6c8" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+ a+=`<path d="M244 70C216 58 188 58 166 72L78 128q-20 14 -12 32q8 16 30 14l66 -8q40 14 78 6Z" fill="#c08a5e" stroke="#5d3a22" stroke-width="2.6"/><path d="M242 74L238 168" stroke="#c08a5e" stroke-width="9"/><path d="M78 128q-20 14 -12 32q8 16 30 14l12 -2q6 -28 -14 -54Z" fill="#e8c9a8" stroke="#5d3a22" stroke-width="2"/><circle cx="160" cy="98" r="6" fill="#1f2633"/><circle cx="162" cy="96" r="2" fill="#fff"/><ellipse cx="80" cy="142" rx="4" ry="6" fill="#5d3a22"/><path d="M76 164q18 4 36 -4" stroke="#5d3a22" stroke-width="2.4" fill="none"/>`;
+ a+=`<path d="M250 122H500V176Q370 172 250 160Z" fill="#fde7dc" stroke="#a1644a" stroke-width="2"/>`+ring(256,126,30,32,1);
+ for(let k=0;k<11;k++)a+=ring(292+k*18.5,128+k*.6,14,30+k*.5,0);
+ h+=FL(`<g transform="translate(0,5)">${a}</g>`);
+ h+=AR(X(271,li),204,X(271,li),167,BL)+TX(X(235,li),221,L(R("the big ring","הטבעת הגדולה","דער גרויסער רינג"),li),190,{fs:16,c:BL,fw:900});
+ h+=AR(X(410,li),204,X(410,li),174,GR)+TX(X(412,li),221,L(R("windpipe","הקנה","דער קנה"),li),140,{fs:16,c:GR,fw:900});
+ h+=TX(X(118,li),200,L(R("head","הראש","דער קאפ"),li),110,{fs:16,c:"#5d3a22",fw:900});
+ const zoom=(x0,cut,k,left)=>{let z=`<rect x="${x0+12}" y="284" width="46" height="76" rx="9" fill="#ffccbc" stroke="#a1644a" stroke-width="2.4"/>`+ring(x0+60,284,70,76,1)+(left?`<rect x="${x0+63}" y="287" width="26" height="70" rx="4" fill="${G}" fill-opacity=".28"/>`:"");
+  for(let q=0;q<4;q++)z+=ring(x0+136+q*23,286,18,72,0);return z+`<path d="${cut}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="${cut}" fill="none" stroke="${k}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`};
+ [[18,G,R("He cut inside the ring","חתך בתוך הטבעת","ער שניידט אינעם רינג"),1,R("a bit of the ring is left|toward the head: kosher","נשאר מעט מן הטבעת|לצד הראש: כשרה","אביסל פון רינג בלייבט|צום קאפ צו: כשר")],
+  [264,OR,R("At the end the knife slid out","בסוף יצאה הסכין","צום סוף איז דאס מעסער ארויס"),0,R("the end of the cut is|outside the ring","סוף החתך הוא|מחוץ לטבעת","דער סוף פון שניט איז|אינדרויסן פון רינג")]].forEach(b=>{const x0=b[0],bx=X(x0,li,238),c=bx+119;
+  h+=BOX(bx,240,238,190,b[1],.05,12)+TX(c,264,L(b[2],li),226,{fs:15.5,c:b[1],fw:900});
+  h+=FL(zoom(x0,b[3]?`M${x0+91} 368V278`:`M${x0+91} 368V314L${x0+44} 277`,b[1],b[3]));
+  h+=TX(X(x0+35,li),327,L(R("head","ראש","קאפ"),li),44,{fs:14,c:"#8d4a30",fw:900});
+  h+=TX(c,396,L(b[4],li),226,{fs:15,c:b[1],fw:900})});
+ h+=TT(li,R("The knife slid out at the end. Is it kosher?","יצאה הסכין בסוף. האם כשרה?","דאס מעסער איז ארויס צום סוף. איז עס כשר?"),456,16);
+ return SV(MP(h,li,466,84,[[TK,0,R("no: the whole cut|must be in the ring","לא: כל החתך צריך|להיות בתוך הטבעת","ניין: דער גאנצער שניט|דארף זיין אינעם רינג"),0],[R("Rabbi Yose bar Yehuda","רבי יוסי בר יהודה","רבי יוסי בר יהודה"),0,R("yes: most of the cut|was in the ring","כן: רוב החתך|היה בתוך הטבעת","יא: דער רוב שניט|איז געווען אינעם רינג"),0]]),560)}
 function g4(li){const d=li?-1:1;let h=TTL(R("Shechitah and melikah: which side?","שחיטה ומליקה: מאיזה צד?","שחיטה און מליקה: וועלכע זייט?"),li);
  const pan=(i,t,sub,top,f,s,b)=>{const w=238,x=X(18+i*246,li,w),c=x+w/2,y=236;
   h+=BOX(x,46,w,278,BL,.03,12)+TX(c,68,L(t,li),w-10,{fs:17,c:BL,fw:900})+TX(c,87,L(sub,li),w-10,{fs:13.5,c:GR,fw:900})+top(c);
