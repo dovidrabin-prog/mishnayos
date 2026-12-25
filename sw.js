@@ -3,7 +3,7 @@ const CORE=["./","index.html","today.html","manifest.webmanifest","icon-192.png"
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).catch(()=>{}).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(sweep).catch(()=>{}).then(()=>self.clients.claim()))});
 // Save only our own pages and files – never a page that a phone filter or a Wi-Fi login put in their place
-const OURS=/MyMishna|feedback\.js|splitjs|splitFrame|window\.BUILD/;
+const OURS=/My ?Mishna|משנה שלי|feedback\.js|splitjs|splitFrame|window\.BUILD/;
 const mine=async r=>{const t=r.headers.get("content-type")||"";if(!/html/.test(t))return true;return OURS.test(await r.clone().text())};
 const put=(req,r)=>{if(r&&(r.ok||r.type==="opaque")&&!r.redirected){const cp=r.clone(),page=/(\.html|\/)$/.test(new URL(req.url).pathname);
   mine(cp).then(ok=>{if(ok&&(page||!/html/.test(cp.headers.get("content-type")||"")))return caches.open(C).then(c=>c.put(req,cp))}).catch(()=>{})}return r};
