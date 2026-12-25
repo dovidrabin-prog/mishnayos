@@ -69,8 +69,8 @@ const tick='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><
 function row(d,it,sm){const on=isD(d,it.k);if(it.note)return '<div class="it nt">'+E(it.title)+'</div>';
  return '<div class="it'+(on?" on":"")+'"><button class="ck" data-d="'+ymd(d)+'" data-k="'+E(it.k)+'" role="checkbox" aria-checked="'+on+'" aria-label="'+E(t().tick+": "+it.title)+'">'+(on?tick:"")+'</button><div class="tx"><small>'+E(it.kind)+(sm?" · "+E(DN[L][d.getDay()]):"")+'</small><b>'+E(it.title)+'</b></div>'+(it.own?"":it.href?'<a class="go" href="'+E(it.href)+'">'+E(t().learn)+'</a>':'<span class="sn">'+E(t().soon)+'</span>')+'</div>'}
 function draw(){const x=t(),c=cfg(),n=now(),isT=ymd(sel)===ymd(n),I=items(sel),R=I.filter(i=>!i.note),D=R.filter(i=>isD(sel,i.k)).length,h=new Date().getHours(),w=who();
- document.documentElement.lang=L;document.documentElement.dir=L==="en"?"ltr":"rtl";document.title=x.ttl+" · MyMishna";
- document.querySelectorAll("[data-l]").forEach(b=>b.classList.toggle("on",b.dataset.l===L));document.getElementById("home").textContent=x.home;document.getElementById("setb").setAttribute("aria-label",x.set);
+ document.documentElement.lang=L;document.documentElement.dir=L==="en"?"ltr":"rtl";document.title=x.ttl+" · "+(L==="en"?"My Mishna":"משנה שלי");
+ document.querySelectorAll("[data-l]").forEach(b=>b.classList.toggle("on",b.dataset.l===L));document.getElementById("home").textContent=L==="en"?"My Mishna":"משנה שלי";document.getElementById("setb").setAttribute("aria-label",x.set);
  let o='<div class="hi"><span>'+E(h<12?x.gm:h<17?x.ga:x.ge)+(w.name?", "+E(w.name):"")+'</span>'+((kids().kids||[]).length>1?'<select id="who" aria-label="'+E(x.who)+'">'+kids().kids.map(k=>'<option value="'+E(k.id)+'"'+(k.id===w.id?" selected":"")+'>'+E(k.name)+'</option>').join("")+'</select>':"")+'</div>';
  o+='<h1>'+E(PAR&&PAR.he?(L==="en"?PAR.en.replace(/^Parashat /,x.par+" "):PAR.he):x.ttl)+'</h1><p class="dt">'+E(DN[L][n.getDay()])+' · '+E(jd(n,1))+' · '+E(gd(n,{day:"numeric",month:"long"}))+'</p>';
  if(!c){o+='<div class="cd ct"><p>'+E(x.sets)+'</p><button class="pri" id="first">'+E(x.pick)+'</button></div>'}

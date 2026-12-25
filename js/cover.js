@@ -80,13 +80,13 @@ const BKIC={
    two:'<path d="M6 12 H30 V30 H18 L11 37 V30 H6Z M58 24 H34 V42 H46 L53 49 V42 H58Z" fill="none" stroke="#ffd770" stroke-width="3" stroke-linejoin="round"/><path d="M12 19 h12 M12 24 h8 M40 31 h12 M44 36 h8" stroke="#ffd770" stroke-width="2.4" stroke-linecap="round"/>',
    list:'<rect x="12" y="10" width="40" height="44" rx="4" fill="none" stroke="#ffd770" stroke-width="3.2"/><path d="M20 22 h24 M20 31 h24 M20 40 h16" stroke="#ffd770" stroke-width="3" stroke-linecap="round"/>',
    globe:'<circle cx="32" cy="32" r="21" fill="none" stroke="#ffd770" stroke-width="3.2"/><path d="M11 32 H53 M32 11 q-12 21 0 42 M32 11 q12 21 0 42" fill="none" stroke="#ffd770" stroke-width="2.6"/>'};
-const BRAND=`<span class="cv-brand"><span class="cv-logo">${LOGO}</span><span class="cv-word" dir="ltr">MyMishna</span></span>`;
+const BN=h=>h?"משנה שלי":"My Mishna",BRAND=h=>`<span class="cv-brand"><span class="cv-logo">${LOGO}</span><span class="cv-word" dir="${h?"rtl":"ltr"}">${BN(h)}</span></span>`;
 window.coverHTML=function(mas,lang){
  const L=lang||"he",heb=L!=="en",X=TX[L];
  const title=heb?`<div class="cv-mas">מסכת ${NAME[mas]}</div>`
    :`<div class="cv-mas">Masechta ${ENAME[mas]}</div><div class="cv-heb">מסכת ${NAME[mas]}</div>`;
  return `<section class="cover cv2" dir="${heb?"rtl":"ltr"}" data-mas="${mas}" data-lang="${L}"><div class="cv-frame">
- <div class="cv-band"><div class="cv-top">${BRAND}</div>${title}
+ <div class="cv-band"><div class="cv-top">${BRAND(heb)}</div>${title}
   <div class="cv-seder">${heb?SEDER[mas]:ESEDER[mas]}</div>
   <div class="cv-rng"></div>
   <div class="cv-pill"><div>${X.tag[0]}</div><small dir="${heb?"ltr":"rtl"}">${X.tag[1]}</small></div>
@@ -94,7 +94,7 @@ window.coverHTML=function(mas,lang){
   <div class="cv-for">${FOR[L]}</div>
   <svg class="cv-orn" viewBox="0 0 600 600" preserveAspectRatio="none" aria-hidden="true">${corner("translate(14 14)")}${corner("translate(586 14) scale(-1 1)")}${corner("translate(14 586) scale(1 -1)")}${corner("translate(586 586) scale(-1 -1)")}</svg></div>
  <div class="cv-body"><div class="cv-look"><span>${X.look}</span></div><div class="cv-grid"></div><div class="cv-hal">✓ ${X.hal}</div></div>
- <div class="cv-foot"><div class="cv-by"><span class="cv-logo">${LOGO}</span><span>${X.by} <b dir="ltr">MyMishna</b></span></div><div class="cv-muga">${MUGA[L]}</div></div>
+ <div class="cv-foot"><div class="cv-by"><span class="cv-logo">${LOGO}</span><span>${X.by} <b dir="${heb?"rtl":"ltr"}">${BN(heb)}</b></span></div><div class="cv-muga">${MUGA[L]}</div></div>
  </div></section>`;
 };
 /* fill range + real samples from what is actually being printed */
@@ -137,7 +137,7 @@ window.backHTML=function(lang){
   he:["ביאור משולב – המשנה בניקוד, קטע אחר קטע","סיכום ותרשים לכל משנה","ציורים הממחישים את המשנה","פסקי הלכות – מה ההלכה","ההלכה – לפי הברטנורא","אידיש · עברית · English"],
   en:["Biur Meshulav – the mishna with nikud, phrase by phrase","A summary and a chart for every mishna","Pictures that show the mishna","Psak halacha – what the halacha is","The halacha – per Bartenura","Yiddish · Hebrew · English"]}[L];
  return `<section class="cover cv2 bkback" dir="${heb?"rtl":"ltr"}"><div class="cv-frame cv-back">
-  <div class="cv-bk-logo">${LOGO}</div><div class="cv-bk-word" dir="ltr">MyMishna</div>
+  <div class="cv-bk-logo">${LOGO}</div><div class="cv-bk-word" dir="${heb?"rtl":"ltr"}">${BN(heb)}</div>
   <div class="cv-pill"><div>${X.tag[0]}</div><small dir="${heb?"ltr":"rtl"}">${X.tag[1]}</small></div>
   <div class="cv-bk-list cv-bk-ic">${F.map((f,i)=>`<div><span class="bi"><svg viewBox="0 0 64 64">${BKIC[["book","chart","list","seal","q","globe"][i]||"list"]}</svg></span><span>${f}</span></div>`).join("")}</div>
   <div class="cv-for">${FOR[L]}</div>
