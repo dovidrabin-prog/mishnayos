@@ -2,7 +2,7 @@
 (function(){
 const m=location.pathname.match(/gemara-(?:([a-z]+)-)?(\d+)([ab])?\.html/);if(!m)return;const mas=m[1]||"arachin",d=+m[2],am=m[3],main=document.querySelector("main"),head=document.querySelector("header");if(!main||!head)return;
 const ME=document.currentScript.src,ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
-const LAST={sukkah:"56b",megillah:"32a",bechoros:"61a",arachin:"34a",temurah:"34a"};
+const LAST={sukkah:"56b",megillah:"32a",bechoros:"61a",arachin:"34a",temurah:"34a",taanis:"31a"};
 const l=ls("yev-lang")||"yi",X={yi:["📜 צורת הדף","📖 טעקסט"],he:["📜 צורת הדף","📖 טקסט"],en:["📜 Tzuras hadaf","📖 Text"]}[l]||["📜 צורת הדף","📖 טעקסט"];
 const st=document.createElement("style");st.textContent="#tzBtn,.tzz{font:700 14px Heebo,sans-serif;color:#1d3e7a;background:#fff6dc;border:1.5px solid #b8860b;border-radius:999px;padding:4px 12px;cursor:pointer;min-height:34px}#tz{display:none;padding-top:10px}main.tz>*:not(#tz){display:none!important}main.tz>#tz{display:block}#tz .zb{display:flex;gap:8px;justify-content:center;margin:0 0 8px}#tz .zb button{font-size:18px;min-width:52px;min-height:40px}@media print{#tzBtn,#tz .zb{display:none}}";document.head.appendChild(st);
 const b=document.createElement("button");b.id="tzBtn";b.type="button";const sp=document.getElementById("splitBtn");sp?sp.insertAdjacentElement("beforebegin",b):head.appendChild(b);
