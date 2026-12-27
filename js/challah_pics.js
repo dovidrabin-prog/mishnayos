@@ -818,7 +818,7 @@ QJTP11=(x,y,s,d,k)=>_g(x,y,s,`<g transform="rotate(${100*d})">`+QJR5(0,18,1,k)+`
 QLOG11=(x,y,s=1)=>_g(x,y,s,`<rect x="-28" y="-56" width="56" height="56" fill="#e3f2fd" stroke="#0d47a1" stroke-width="2.2"/>`+[1,2,3,4,5,6,7].map(i=>`<path d="M${-28+i*7} -56v56M-28 ${-56+i*7}h56" stroke="#90caf9" stroke-width="1"/>`).join("")+`<rect x="-28" y="-7" width="7" height="7" fill="#c62828"/>`),
 QKRS11=(x,y,s=1)=>QBKT4(x,y,s)+QTRI(x,y-26*s,0,1.1*s),
 QCOW11=(x,y,s,d,own,li)=>BULL(x,y,s,d),
-Q7L11=[["water","מים","וואסער","#4fc3f7"],["dew","טל","טוי","#b3e5fc"],["wine","יין","וויין","#8e4a5c"],["oil","שמן","בוימל","#fdd835"],["bee honey","דבש דבורים","בינען האניג","#ffa000"],["milk","חלב","מילך","#ffffff"],["blood","דם","בלוט","#c62828"]];
+Q7L11=[["water","מים","וואסער","#4fc3f7"],["dew","טל","טוי","#b3e5fc"],["wine","יין","וויין","#8e4a5c"],["oil","שמן","אויל","#fdd835"],["bee honey","דבש דבורים","בינען האניג","#ffa000"],["milk","חלב","מילך","#ffffff"],["blood","דם","בלוט","#c62828"]];
 
 const QMSH1=(x,y,s=1)=>_g(x,y,s,`<path d="M-6 0q-2 -12 -1 -18h14q1 6 -1 18Z" fill="#fff8e1" stroke="#6d4c41" stroke-width="2"/><path d="M-22 -16q2 -20 22 -20t22 20Z" fill="#a1743f" stroke="#5d3a1a" stroke-width="2.2"/>`),
 QLF1=(x,y,s=1,k="#3f51b5")=>_g(x,y,s,`<path d="M0 0v-34M0 -12q-14 -2 -16 -14q14 0 16 14M0 -18q14 -2 16 -14q-14 0 -16 14" stroke="#33691e" stroke-width="2" fill="#7cb342"/><circle cy="-38" r="5" fill="${k}"/>`),
@@ -1637,7 +1637,7 @@ QJTP11=(x,y,s,d,k)=>_g(x,y,s,`<g transform="rotate(${100*d})">`+QJR5(0,18,1,k)+`
 QLOG11=(x,y,s=1)=>_g(x,y,s,`<rect x="-28" y="-56" width="56" height="56" fill="#e3f2fd" stroke="#0d47a1" stroke-width="2.2"/>`+[1,2,3,4,5,6,7].map(i=>`<path d="M${-28+i*7} -56v56M-28 ${-56+i*7}h56" stroke="#90caf9" stroke-width="1"/>`).join("")+`<rect x="-28" y="-7" width="7" height="7" fill="#c62828"/>`),
 QKRS11=(x,y,s=1)=>QBKT4(x,y,s)+QTRI(x,y-26*s,0,1.1*s),
 QCOW11=(x,y,s,d,own,li)=>BULL(x,y,s,d),
-Q7L11=[["water","מים","וואסער","#4fc3f7"],["dew","טל","טוי","#b3e5fc"],["wine","יין","וויין","#8e4a5c"],["oil","שמן","בוימל","#fdd835"],["bee honey","דבש דבורים","בינען האניג","#ffa000"],["milk","חלב","מילך","#ffffff"],["blood","דם","בלוט","#c62828"]];
+Q7L11=[["water","מים","וואסער","#4fc3f7"],["dew","טל","טוי","#b3e5fc"],["wine","יין","וויין","#8e4a5c"],["oil","שמן","אויל","#fdd835"],["bee honey","דבש דבורים","בינען האניג","#ffa000"],["milk","חלב","מילך","#ffffff"],["blood","דם","בלוט","#c62828"]];
 
 const QMSH1=(x,y,s=1)=>_g(x,y,s,`<path d="M-6 0q-2 -12 -1 -18h14q1 6 -1 18Z" fill="#fff8e1" stroke="#6d4c41" stroke-width="2"/><path d="M-22 -16q2 -20 22 -20t22 20Z" fill="#a1743f" stroke="#5d3a1a" stroke-width="2.2"/>`),
 QLF1=(x,y,s=1,k="#3f51b5")=>_g(x,y,s,`<path d="M0 0v-34M0 -12q-14 -2 -16 -14q14 0 16 14M0 -18q14 -2 16 -14q-14 0 -16 14" stroke="#33691e" stroke-width="2" fill="#7cb342"/><circle cy="-38" r="5" fill="${k}"/>`),
@@ -2449,7 +2449,7 @@ QJTP11=(x,y,s,d,k)=>_g(x,y,s,`<g transform="rotate(${100*d})">`+QJR5(0,18,1,k)+`
 QLOG11=(x,y,s=1)=>_g(x,y,s,`<rect x="-28" y="-56" width="56" height="56" fill="#e3f2fd" stroke="#0d47a1" stroke-width="2.2"/>`+[1,2,3,4,5,6,7].map(i=>`<path d="M${-28+i*7} -56v56M-28 ${-56+i*7}h56" stroke="#90caf9" stroke-width="1"/>`).join("")+`<rect x="-28" y="-7" width="7" height="7" fill="#c62828"/>`),
 QKRS11=(x,y,s=1)=>QBKT4(x,y,s)+QTRI(x,y-26*s,0,1.1*s),
 QCOW11=(x,y,s,d,own,li)=>BULL(x,y,s,d),
-Q7L11=[["water","מים","וואסער","#4fc3f7"],["dew","טל","טוי","#b3e5fc"],["wine","יין","וויין","#8e4a5c"],["oil","שמן","בוימל","#fdd835"],["bee honey","דבש דבורים","בינען האניג","#ffa000"],["milk","חלב","מילך","#ffffff"],["blood","דם","בלוט","#c62828"]];
+Q7L11=[["water","מים","וואסער","#4fc3f7"],["dew","טל","טוי","#b3e5fc"],["wine","יין","וויין","#8e4a5c"],["oil","שמן","אויל","#fdd835"],["bee honey","דבש דבורים","בינען האניג","#ffa000"],["milk","חלב","מילך","#ffffff"],["blood","דם","בלוט","#c62828"]];
 
 const QMSH1=(x,y,s=1)=>_g(x,y,s,`<path d="M-6 0q-2 -12 -1 -18h14q1 6 -1 18Z" fill="#fff8e1" stroke="#6d4c41" stroke-width="2"/><path d="M-22 -16q2 -20 22 -20t22 20Z" fill="#a1743f" stroke="#5d3a1a" stroke-width="2.2"/>`),
 QLF1=(x,y,s=1,k="#3f51b5")=>_g(x,y,s,`<path d="M0 0v-34M0 -12q-14 -2 -16 -14q14 0 16 14M0 -18q14 -2 16 -14q-14 0 -16 14" stroke="#33691e" stroke-width="2" fill="#7cb342"/><circle cy="-38" r="5" fill="${k}"/>`),
@@ -3284,7 +3284,7 @@ QJTP11=(x,y,s,d,k)=>_g(x,y,s,`<g transform="rotate(${100*d})">`+QJR5(0,18,1,k)+`
 QLOG11=(x,y,s=1)=>_g(x,y,s,`<rect x="-28" y="-56" width="56" height="56" fill="#e3f2fd" stroke="#0d47a1" stroke-width="2.2"/>`+[1,2,3,4,5,6,7].map(i=>`<path d="M${-28+i*7} -56v56M-28 ${-56+i*7}h56" stroke="#90caf9" stroke-width="1"/>`).join("")+`<rect x="-28" y="-7" width="7" height="7" fill="#c62828"/>`),
 QKRS11=(x,y,s=1)=>QBKT4(x,y,s)+QTRI(x,y-26*s,0,1.1*s),
 QCOW11=(x,y,s,d,own,li)=>BULL(x,y,s,d),
-Q7L11=[["water","מים","וואסער","#4fc3f7"],["dew","טל","טוי","#b3e5fc"],["wine","יין","וויין","#8e4a5c"],["oil","שמן","בוימל","#fdd835"],["bee honey","דבש דבורים","בינען האניג","#ffa000"],["milk","חלב","מילך","#ffffff"],["blood","דם","בלוט","#c62828"]];
+Q7L11=[["water","מים","וואסער","#4fc3f7"],["dew","טל","טוי","#b3e5fc"],["wine","יין","וויין","#8e4a5c"],["oil","שמן","אויל","#fdd835"],["bee honey","דבש דבורים","בינען האניג","#ffa000"],["milk","חלב","מילך","#ffffff"],["blood","דם","בלוט","#c62828"]];
 
 const QMSH1=(x,y,s=1)=>_g(x,y,s,`<path d="M-6 0q-2 -12 -1 -18h14q1 6 -1 18Z" fill="#fff8e1" stroke="#6d4c41" stroke-width="2"/><path d="M-22 -16q2 -20 22 -20t22 20Z" fill="#a1743f" stroke="#5d3a1a" stroke-width="2.2"/>`),
 QLF1=(x,y,s=1,k="#3f51b5")=>_g(x,y,s,`<path d="M0 0v-34M0 -12q-14 -2 -16 -14q14 0 16 14M0 -18q14 -2 16 -14q-14 0 -16 14" stroke="#33691e" stroke-width="2" fill="#7cb342"/><circle cy="-38" r="5" fill="${k}"/>`),
@@ -3469,7 +3469,7 @@ function g8(li){const d=li?-1:1;let h=TTL(R("Three lands for challah","שלוש 
  return SV(h,420)}
 function g9(li){const d=li?-1:1;let h=TTL(R("What may be given to any kohen?","מה ניתן לכל כהן?","וואס גיט מען פאר יעדן כהן?"),li);
  h=PNL(h,li,46,108,[[c=>BULL(c,104,.6,d),["bechor,|cherem","בכורות,|חרמים","בכור,|חרמים"],G],[c=>[0,1,2,3,4].map(i=>QCON(c-26+i*13,96)).join(""),["firstborn son|and donkey","פדיון הבן|ופטר חמור","פדיון הבן,|פטר חמור"],G],[c=>MEAT(c,106,.8),["foreleg, jaws,|stomach","זרוע, לחיים|וקיבה","זרוע, לחיים,|קיבה"],G],[c=>`<path d="M${c-26} 104q-6 -16 8 -20q6 -14 20 -8q16 -4 18 10q14 8 2 18Z" fill="#fff" stroke="#90a4ae" stroke-width="2.400"/>`,["the first|wool","ראשית|הגז","די ערשטע|וואל"],G]]);
- h=PNL(h,li,162,96,[[c=>QOIL6(c-16*d,224,.75)+FIR(c+24*d,224,.65),["tamei terumah oil, to burn","שמן שרפה","טמא׳נע תרומה בוימל"],G],[c=>QTMP11(c-4*d,224,.7)+MEAT(c+58*d,222,.6),["what is eaten in the Beis Hamikdash","קודשי המקדש","וואס מ׳עסט אין בית המקדש"],G]]);
+ h=PNL(h,li,162,96,[[c=>QOIL6(c-16*d,224,.75)+FIR(c+24*d,224,.65),["tamei terumah oil, to burn","שמן שרפה","טמא׳נע תרומה אויל"],G],[c=>QTMP11(c-4*d,224,.7)+MEAT(c+58*d,222,.6),["what is eaten in the Beis Hamikdash","קודשי המקדש","וואס מ׳עסט אין בית המקדש"],G]]);
  h+=TT(li,R("Bikkurim","ביכורים","ביכורים"),284,15.5);
  h=MP(h,li,294,100,[[TKN1,c=>QMSB1(c-40*d,358,.75)+QARR0(c-10*d,346,20,d)+QKOH(c+38*d,362,.68)+VV(c+82*d,344,20),R("any kohen","לכל כהן","יעדער כהן"),0,1],[QRYH,c=>QMSB1(c-40*d,358,.75)+QARR0(c-10*d,346,20,d)+QKOH(c+38*d,362,.68)+CX(c+82*d,344,20),R("he may not be careful","שמא לא ייזהר","ער וועט זיך אפשר נישט היטן"),0]]);
  h+=TT(li,R("Vetch of terumah","כרשיני תרומה","כרשינים פון תרומה"),420,15.5);
@@ -3481,7 +3481,7 @@ function g10(li){const d=li?-1:1;let h=TTL(R("They brought it, but it wasn't acc
  h=PNL(h,li,268,100,[[c=>QMSB1(c-110*d,330,.8)+QARR0(c-80*d,316,26,d)+QTMP11(c-14*d,332,.7)+CX(c+42*d,314,22)+QLOF8(c+104*d,330,.75,"#e0b06a")+QLOF8(c+146*d,330,.75,"#e0b06a")+QTX3(c+126*d,298,R("Shavuos","עצרת","שבועות"),li,G,15,90),["bikkurim before Shavuos: no, the two loaves come first","ביכורים קודם עצרת: לא, שתי הלחם קודמות","ביכורים פאר שבועות: ניין, קודם די שתי הלחם"],RD]]);
  return SV(h,378)}
 function g11(li){const d=li?-1:1;let h=TTL(R("Accepted, or not?","קיבלו, או לא קיבלו?","אנגענומען, אדער נישט?"),li);
- h=PNL(h,li,46,116,[[c=>BULL(c-60*d,110,.62,d)+QARR0(c-26*d,98,24,d)+QTMP11(c+34*d,112,.6)+CX(c+92*d,94,22),["Ben Antinus: bechoros from Bavel.|No maaser comes from there","בן אנטינוס: בכורות מבבל.|אין מביאים משם מעשר","בן אנטינוס: בכורות פון בבל.|פון דארט קומט נישט מעשר"],RD],[c=>QWNJ(c-76*d,110,.7)+QOIL6(c-44*d,110,.7)+QARR0(c-20*d,98,20,d)+QTMP11(c+36*d,112,.6)+CX(c+92*d,94,22),["Yosef HaKohen: wine and oil,|not picked for that","יוסף הכהן: יין ושמן,|שלא נבצרו לכך","יוסף הכהן: וויין און בוימל,|מ׳האט נישט דערפאר געקליבן"],RD]]);
+ h=PNL(h,li,46,116,[[c=>BULL(c-60*d,110,.62,d)+QARR0(c-26*d,98,24,d)+QTMP11(c+34*d,112,.6)+CX(c+92*d,94,22),["Ben Antinus: bechoros from Bavel.|No maaser comes from there","בן אנטינוס: בכורות מבבל.|אין מביאים משם מעשר","בן אנטינוס: בכורות פון בבל.|פון דארט קומט נישט מעשר"],RD],[c=>QWNJ(c-76*d,110,.7)+QOIL6(c-44*d,110,.7)+QARR0(c-20*d,98,20,d)+QTMP11(c+36*d,112,.6)+CX(c+92*d,94,22),["Yosef HaKohen: wine and oil,|not picked for that","יוסף הכהן: יין ושמן,|שלא נבצרו לכך","יוסף הכהן: וויין און אויל,|מ׳האט נישט דערפאר געקליבן"],RD]]);
  h=PNL(h,li,170,116,[[c=>MANF(c-86*d,234,"#4a148c",.9)+QKD2(c-58*d,234,.85,"#26a69a")+QKD2(c-36*d,234,.8,"#42a5f5")+QARR0(c-20*d,220,16,d)+QYER1(c+38*d,234,.65)+CX(c+94*d,216,20),["his children for Pesach Sheni:|it shouldn't become a must","בניו לפסח שני:|שלא ייקבע הדבר חובה","קינדער פאר פסח שני:|עס זאל נישט ווערן א חיוב"],RD],[c=>QMSB1(c-64*d,232,.75)+QARR0(c-34*d,218,22,d)+QTMP11(c+30*d,234,.6)+VV(c+90*d,216,24),["Ariston: bikkurim from Suria.|It is like near Yerushalayim","אריסטון: ביכורים מסוריא.|כפרוור שבירושלים","אריסטון: ביכורים פון סוריא.|ווי נעבן ירושלים"],G]]);
  return SV(h,296)}
 ADDB({"4-1":[R("Two women","שתי נשים","צוויי פרויען"),g1],"4-2":[R("One kind","מין במינו","איין מין"),g2],"4-3":[R("In the middle","באמצע","אינצווישן"),g3],"4-4":[R("New and old","חדש וישן","ניי און אלט"),g4],"4-5":[R("Made into one","עיסה אחת","איין טייג"),g5],"4-6":[R("Demai","דמאי","דמאי"),g6],"4-7":[R("Suria","סוריא","סוריא"),g7],"4-8":[R("Three lands","שלוש ארצות","דריי לענדער"),g8],"4-9":[R("Any kohen","כל כהן","יעדער כהן"),g9],"4-10":[R("Not accepted","לא קיבלו","נישט אנגענומען"),g10],"4-11":[R("Four stories","ארבעה מעשים","פיר מעשיות"),g11]},"challah");
