@@ -16,7 +16,7 @@ const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect
 const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
 
 // 1:2 – where the border is (a map; north up, sea on the west – not mirrored)
-function borderSVG(li){let h=TTL(R("Border towns – inside or outside?","עיירות הספר – בפנים או בחוץ?","גרענעץ-שטעט – אינעווייניג אדער אינדרויסן?"),li);
+function borderSVG(li){let h=TTL(R("Border towns – inside or outside?","עיירות הספר – בפנים או בחוץ?","גרעניץ-שטעט – אינעווייניג אדער אינדרויסן?"),li);
  h+=`<rect x="20" y="60" width="70" height="250" rx="10" fill="${SEA}" fill-opacity=".14" stroke="${SEA}" stroke-width="2"/>`+T(55,190,L(R("Sea","ים","ים"),li),{fs:16,c:SEA});
  h+=`<path d="M120 72 L330 66 L400 120 L410 260 L300 300 L140 300 L112 200 Z" fill="${G}" fill-opacity=".10" stroke="${G}" stroke-width="2.5"/>`;
  h+=T(255,185,L(R("Eretz Yisroel","ארץ ישראל","ארץ ישראל"),li),{fs:19,c:G,fw:800});
@@ -38,13 +38,13 @@ function dateSVG(li){let h=TTL(R("A date begins at night","הלילה הולך �
  const cx=i=>X(30+i*115,li,110)+55;
  h+=`<path d="M${cx(0)} 196 Q ${(cx(0)+cx(1))/2} 176 ${cx(1)} 196" fill="none" stroke="${G}" stroke-width="3"/>`+OK((cx(0)+cx(1))/2,214);
  h+=`<path d="M${cx(1)} 196 Q ${(cx(1)+cx(2))/2} 176 ${cx(2)} 196" fill="none" stroke="${RD}" stroke-width="3"/>`+NO((cx(1)+cx(2))/2,214);
- h+=BOX(30,232,460,44,G,.07,10)+T(260,260,L(R("✓ Written ☾ at night, signed ☀ the next day – one date – kosher","✓ נכתב ☾ בלילה ונחתם ☀ ביום – יום אחד – כשר","✓ געשריבן ☾ ביי נאכט, געחתמ׳ט ☀ דעם טאג – איין דאטום – כשר"),li),{fs:fs(L(R("✓ Written ☾ at night, signed ☀ the next day – one date – kosher","✓ נכתב ☾ בלילה ונחתם ☀ ביום – יום אחד – כשר","✓ געשריבן ☾ ביי נאכט, געחתמ׳ט ☀ דעם טאג – איין דאטום – כשר"),li),15,60),c:G});
- h+=BOX(30,286,460,44,RD,.07,10)+T(260,314,L(R("✗ Written ☀ by day, signed ☾ that night – date too early – invalid","✗ נכתב ☀ ביום ונחתם ☾ בלילה – מוקדם – פסול","✗ געשריבן ☀ ביי טאג, געחתמ׳ט ☾ די נאכט – צו פרי – פסול"),li),{fs:fs(L(R("✗ Written ☀ by day, signed ☾ that night – date too early – invalid","✗ נכתב ☀ ביום ונחתם ☾ בלילה – מוקדם – פסול","✗ געשריבן ☀ ביי טאג, געחתמ׳ט ☾ די נאכט – צו פרי – פסול"),li),15,60),c:RD});
+ h+=BOX(30,232,460,44,G,.07,10)+T(260,260,L(R("✓ Written ☾ at night, signed ☀ the next day – one date – kosher","✓ נכתב ☾ בלילה ונחתם ☀ ביום – יום אחד – כשר","✓ געשריבן ☾ ביי נאכט, געחתמ׳עט ☀ דעם טאג – איין דאטום – כשר"),li),{fs:fs(L(R("✓ Written ☾ at night, signed ☀ the next day – one date – kosher","✓ נכתב ☾ בלילה ונחתם ☀ ביום – יום אחד – כשר","✓ געשריבן ☾ ביי נאכט, געחתמ׳עט ☀ דעם טאג – איין דאטום – כשר"),li),15,60),c:G});
+ h+=BOX(30,286,460,44,RD,.07,10)+T(260,314,L(R("✗ Written ☀ by day, signed ☾ that night – date too early – invalid","✗ נכתב ☀ ביום ונחתם ☾ בלילה – מוקדם – פסול","✗ געשריבן ☀ ביי טאג, געחתמ׳עט ☾ די נאכט – צו פרי – פסול"),li),{fs:fs(L(R("✗ Written ☀ by day, signed ☾ that night – date too early – invalid","✗ נכתב ☀ ביום ונחתם ☾ בלילה – מוקדם – פסול","✗ געשריבן ☀ ביי טאג, געחתמ׳עט ☾ די נאכט – צו פרי – פסול"),li),15,60),c:RD});
  return SV(h,344)}
 
 // 4:1 – until it reaches her hand
 function cancelSVG(li){let h=TTL(R("Until when can he cancel?","עד מתי יכול לבטל?","ביז ווען קען ער בטל מאכן?"),li);
- const st=[[R("Husband","הבעל","דער מאן"),BL],[R("Shliach on the way","השליח בדרך","דער שליח אויפ׳ן וועג"),GD],[R("In her hand","בידה","אין איר האנט"),G]];
+ const st=[[R("Husband","הבעל","דער מאן"),BL],[R("Shliach on the way","השליח בדרך","דער שליח אויפן וועג"),GD],[R("In her hand","בידה","אין איר האנט"),G]];
  st.forEach((s,i)=>{const x=X(16+i*170,li,150);h+=BOX(x,64,150,86,s[1],.12)+T(x+75,100,L(s[0],li),{fs:fs(L(s[0],li),17,15),c:s[1],fw:800})+(i?DOC(x+75,128,.8):"");
   if(i<2){const a=li?x-4:x+154,b=li?x-16:x+166;h+=AR(a,107,b,107)}});
  const a=X(16,li,320);h+=`<rect x="${a}" y="170" width="320" height="64" rx="12" fill="${G}" fill-opacity=".08" stroke="${G}" stroke-width="2" stroke-dasharray="6 4"/>`;
@@ -181,7 +181,7 @@ function writeSVG(li){let h=TTL(R("With what, and on what?","במה כותבין
  return SV(h,380)}
 
 // 7:5 – "on condition that you give me…"
-function condSVG(li){let h=TTL(R("“On condition that you give me…”","״על מנת שתתני לי…״","״אויף א תנאי אז דו גיבסט מיר…״"),li);
+function condSVG(li){let h=TTL(R("“On condition that you give me…”","״על מנת שתתני לי…״","״אויף א תנאי אז דו גיסט מיר…״"),li);
  const row=(y,ic,lab,res,c)=>{let s=BOX(20,y,480,72,c,.06);const xi=X(56,li,0);s+=T(xi,y+48,ic,{fs:30});
   s+=T(X(100,li,0),y+30,L(lab,li),{fs:15,c:BL,a:li?"end":"start"});s+=T(X(100,li,0),y+56,L(res,li),{fs:14,c:c,a:li?"end":"start"});return s};
  h+=row(56,"🪙",R("“…200 zuz”","״…מאתים זוז״","״…צווייהונדערט זוז״"),R("She is divorced now – and must pay","מגורשת מיד – ותיתן","זי איז גלייך געגט – און מוז באצאלן"),G);
@@ -192,7 +192,7 @@ function condSVG(li){let h=TTL(R("“On condition that you give me…”","״ע�
  h+=T(260,352,L(R("Rabban Shimon ben Gamliel: she gives its value","רבן שמעון בן גמליאל: תתן לו את דמיה","רבן שמעון בן גמליאל: זי גיט דעם ווערט"),li),{fs:14,c:GR});
  return SV(h,378)}
 const map={
- "1-2":[R("Border towns","עיירות הספר","גרענעץ-שטעט"),borderSVG],
+ "1-2":[R("Border towns","עיירות הספר","גרעניץ-שטעט"),borderSVG],
  "2-2":[R("A date begins at night","תאריך מתחיל בלילה","א דאטום הייבט זיך אן ביי נאכט"),dateSVG],
  "1-1":[R("From overseas","ממדינת הים","פון מדינת הים"),overseasSVG],
  "2-3":[R("Ink and a cow's horn","דיו וקרן של פרה","טינט און א קו׳ס הארן"),writeSVG],

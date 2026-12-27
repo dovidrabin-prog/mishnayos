@@ -22,7 +22,7 @@ function treeSVG(li){const W=760;let h="";const rtl=li>0,X=v=>rtl?W-v:v,y=120;
  const tx=X(380);h+=`<rect x="${tx-5}" y="${y-30}" width="10" height="30" fill="#795548"/><circle cx="${tx}" cy="${y-48}" r="26" fill="#43a047"/>`+T(tx,y+36,L(R("The tree","האילן","דער בוים"),li),{fs:13});
  const hx=X(680);h+=`<path d="M${hx-26} ${y} v-30 l26 -22 l26 22 v30 z" fill="#ffb74d" stroke="#e65100" stroke-width="2"/>`+T(hx,y+36,L(R("His home","ביתו","זיין הויז"),li),{fs:13});
  [[80,380],[380,680]].forEach(([a,b])=>{const x1=X(a)+(rtl?-10:10),x2=X(b)+(rtl?10:-10);h+=`<line x1="${x1}" y1="${y+60}" x2="${x2}" y2="${y+60}" stroke="#1d3e7a" stroke-width="2.5" marker-start="url(#ar)" marker-end="url(#ar)"/>`+T((X(a)+X(b))/2,y+54,L(R("2,000 amos","אלפיים אמה","אלפיים אמה"),li),{fs:14,c:"#1d3e7a"})});
- h+=`<rect x="${W/2-150}" y="${y+80}" width="300" height="36" rx="18" fill="#1d3e7a"/>`+T(W/2,y+104,L(R("= 4,000 amos after dark","= ארבעת אלפים אמה משחשכה","= 4,000 אמה נאכ׳ן פינצטער"),li),{fs:16,c:"#fff",fw:800});
+ h+=`<rect x="${W/2-150}" y="${y+80}" width="300" height="36" rx="18" fill="#1d3e7a"/>`+T(W/2,y+104,L(R("= 4,000 amos after dark","= ארבעת אלפים אמה משחשכה","= 4,000 אמה נאכן פינסטער"),li),{fs:16,c:"#fff",fw:800});
  return `<svg viewBox="0 0 ${W} 250" xmlns="http://www.w3.org/2000/svg" style="direction:ltr"><defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d3e7a"/></marker></defs>${h}</svg>`}
 // 4:8 – round vs square
 function sqSVG(li){const W=760;let h="";const cx1=220,cx2=540,cy=170,r=110;

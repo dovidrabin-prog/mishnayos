@@ -68,8 +68,8 @@ const corner=(t)=>`<g transform="${t}"><path d="M0 0 h44 M0 0 v44" stroke="${gol
 
 const LOGO=`<svg viewBox="0 0 512 512" aria-hidden="true"><path d="M96 150 L256 190 L256 400 L96 360z" fill="#faf6ee"/><path d="M416 150 L256 190 L256 400 L416 360z" fill="#fff3d8"/><rect x="252" y="188" width="8" height="212" fill="#9a7a2a"/>${[0,1,2,3,4].map(i=>`<line x1="120" y1="${185+i*30}" x2="236" y2="${215+i*30}" stroke="#1d3e7a" stroke-width="7"/><line x1="276" y1="${215+i*30}" x2="392" y2="${185+i*30}" stroke="#e8731f" stroke-width="7"/>`).join("")}<path d="M226 420 h60 l-30 50z" fill="#2e9e57"/></svg>`;
 const TX={
- yi:{tag:["די שווערסטע משניות – פשוט געמאכט","The hardest Mishnayos – made simple"],look:"וואס איז אינעווייניג",biur:"ביאור משולב",sum:"סיכום",pic:"בילדער און טשארטס",q:"שאלות צו חזר׳ן",ans:"ענטפער",psk:"פסקי הלכות",sp:"פרקים",sm:"משניות",sc:"טשארטס און בילדער",sq:"שאלות",per:"פרקים",one:"פרק",mis:"משניות",by:"על ידי",hal:"די הלכה – לויט ברטנורא"},
- he:{tag:["המשניות הקשות ביותר – בפשטות","The hardest Mishnayos – made simple"],look:"מה בפנים",biur:"ביאור משולב",sum:"סיכום",pic:"ציורים ותרשימים",q:"שאלות לחזרה",ans:"תשובה",psk:"פסקי הלכות",sp:"פרקים",sm:"משניות",sc:"ציורים ותרשימים",sq:"שאלות",per:"פרקים",one:"פרק",mis:"משניות",by:"על ידי",hal:"ההלכה – לפי הברטנורא"},
+ yi:{tag:["די שווערסטע משניות – פשוט געמאכט",""],look:"וואס איז אינעווייניג",biur:"ביאור משולב",sum:"סיכום",pic:"בילדער און טשארטס",q:"שאלות צו חזר׳ן",ans:"ענטפער",psk:"פסקי הלכות",sp:"פרקים",sm:"משניות",sc:"טשארטס און בילדער",sq:"שאלות",per:"פרקים",one:"פרק",mis:"משניות",by:"על ידי",hal:"די הלכה – לויט ברטנורא"},
+ he:{tag:["המשניות הקשות ביותר – בפשטות",""],look:"מה בפנים",biur:"ביאור משולב",sum:"סיכום",pic:"ציורים ותרשימים",q:"שאלות לחזרה",ans:"תשובה",psk:"פסקי הלכות",sp:"פרקים",sm:"משניות",sc:"ציורים ותרשימים",sq:"שאלות",per:"פרקים",one:"פרק",mis:"משניות",by:"על ידי",hal:"ההלכה – לפי הברטנורא"},
  en:{tag:["The hardest Mishnayos – made simple","די שווערסטע משניות – פשוט געמאכט"],look:"What's inside",biur:"Biur Meshulav",sum:"Summary",pic:"Pictures & charts",q:"Review questions",ans:"Answer",psk:"The halacha",sp:"Perakim",sm:"Mishnayos",sc:"Charts & pictures",sq:"Questions",per:"Perakim",one:"Perek",mis:"mishnayos",by:"by",hal:"The halacha – per Bartenura"}};
 const HN=n=>({15:"ט״ו",16:"ט״ז"})[n]||((["","י","כ"][Math.floor(n/10)]||"")+["","א","ב","ג","ד","ה","ו","ז","ח","ט"][n%10]);
 const BKIC={
@@ -90,7 +90,7 @@ window.coverHTML=function(mas,lang){
  <div class="cv-band"><div class="cv-top">${BRAND(heb)}</div>${title}
   <div class="cv-seder">${heb?SEDER[mas]:ESEDER[mas]}</div>
   <div class="cv-rng"></div>
-  <div class="cv-pill"><div>${X.tag[0]}</div><small dir="${heb?"ltr":"rtl"}">${X.tag[1]}</small></div>
+  <div class="cv-pill"><div>${X.tag[0]}</div>${X.tag[1]?`<small dir="${heb?"ltr":"rtl"}">${X.tag[1]}</small>`:""}</div>
   <div class="cv-stats"></div>
   <div class="cv-for">${FOR[L]}</div>
   <svg class="cv-orn" viewBox="0 0 600 600" preserveAspectRatio="none" aria-hidden="true">${corner("translate(14 14)")}${corner("translate(586 14) scale(-1 1)")}${corner("translate(14 586) scale(1 -1)")}${corner("translate(586 586) scale(-1 -1)")}</svg></div>
@@ -139,7 +139,7 @@ window.backHTML=function(lang){
   en:["Biur Meshulav – the mishna with nikud, phrase by phrase","A summary and a chart for every mishna","Pictures that show the mishna","Psak halacha – what the halacha is","The halacha – per Bartenura","Yiddish · Hebrew · English"]}[L];
  return `<section class="cover cv2 bkback" dir="${heb?"rtl":"ltr"}"><div class="cv-frame cv-back">
   <div class="cv-bk-logo">${LOGO}</div><div class="cv-bk-word" dir="${heb?"rtl":"ltr"}">${BN(heb)}</div>
-  <div class="cv-pill"><div>${X.tag[0]}</div><small dir="${heb?"ltr":"rtl"}">${X.tag[1]}</small></div>
+  <div class="cv-pill"><div>${X.tag[0]}</div>${X.tag[1]?`<small dir="${heb?"ltr":"rtl"}">${X.tag[1]}</small>`:""}</div>
   <div class="cv-bk-list cv-bk-ic">${F.map((f,i)=>`<div><span class="bi"><svg viewBox="0 0 64 64">${BKIC[["book","chart","list","seal","q","globe"][i]||"list"]}</svg></span><span>${f}</span></div>`).join("")}</div>
   <div class="cv-for">${FOR[L]}</div>
  </div></section>`;
