@@ -6,18 +6,18 @@ const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||15}" font-weig
 const L=(t,li)=>Array.isArray(t)?t[li]:t;
 // ---- shofar blasts: one dot per blast, coloured by reason
 const COL={g:"#8d6e63",t:"#1e88e5",m:"#43a047",s:"#fb8c00",w:"#8e24aa"};
-const KEY=[["g",R("Opening the gates (+ upper & lower gate)","פתיחת שערים (ושער עליון ותחתון)","עפענען די טויערן")],["t",R("Tamid – morning & afternoon","תמיד של שחר ובין הערבים","תמיד – פרי און נאכמיטאג")],["m",R("Musaf","מוספין","מוסף")],["w",R("Water drawing & on the mizbeach","מילוי המים ועל המזבח","וואסער שעפן און אויפן מזבח")],["s",R("Erev Shabbos – stop work, separate","ערב שבת – להבטיל ולהבדיל","ערב שבת – אויפהערן ארבעטן, הבדלה")]];
+const KEY=[["g",R("Opening the gates (+ upper & lower gate)","פתיחת שערים (ושער עליון ותחתון)","עפענען די טויערן")],["t",R("Tamid – morning & afternoon","תמיד של שחר ובין הערבים","די צוויי תמידין")],["m",R("Musaf","מוספין","מוסף")],["w",R("Water drawing & on the mizbeach","מילוי המים ועל המזבח","דאס וואסער און דער מזבח")],["s",R("Erev Shabbos – stop work, separate","ערב שבת – להבטיל ולהבדיל","פאר שבת")]];
 const ROWS=[[R("Every day","בכל יום","יעדן טאג"),[["g",3],["t",18]]],
  [R("Day with Musaf","יום שיש בו מוסף","א טאג מיט מוסף"),[["g",3],["t",18],["m",9]]],
  [R("Erev Shabbos","ערב שבת","ערב שבת"),[["g",3],["t",18],["s",6]]],
- [R("Erev Shabbos in the chag – the most","ערב שבת שבתוך החג – המרבה","ערב שבת אין חול המועד – די מערסטע"),[["g",9],["w",6],["t",18],["m",9],["s",6]]]];
+ [R("Erev Shabbos in the chag – the most","ערב שבת שבתוך החג – המרבה","ערב שבת סוכות"),[["g",9],["w",6],["t",18],["m",9],["s",6]]]];
 function shofarSVG(li){const W=760,rh=58,top=34;let h="",y=top;const rtl=li>0;
  ROWS.forEach(([lab,segs])=>{const n=segs.reduce((a,b)=>a+b[1],0);h+=T(rtl?W-10:10,y+4,L(lab,li),{a:rtl?"end":"start",fs:15});
   let k=0;segs.forEach(([c,cnt])=>{for(let i=0;i<cnt;i++,k++){const col=k%24,row=Math.floor(k/24),x=rtl?W-30-col*18-Math.floor(col/3)*4:30+col*18+Math.floor(col/3)*4;h+=`<circle cx="${x}" cy="${y+22+row*17}" r="7" fill="${COL[c]}"/>`;}});
   h+=`<rect x="${rtl?14:W-70}" y="${y+12}" width="56" height="28" rx="14" fill="#1d3e7a"/>`+T(rtl?42:W-42,y+31,String(n),{c:"#fff",fs:17,fw:800});
   y+=rh+(n>24?17:0)+(n>48?17:0);});
  let kx=rtl?W-14:14;h+=`<g>`;KEY.forEach(([c,t],i)=>{const yy=y+8+Math.floor(i/2)*24,xx=rtl?W-14-(i%2)*370:14+(i%2)*370;h+=`<circle cx="${rtl?xx-8:xx+8}" cy="${yy}" r="7" fill="${COL[c]}"/>`+T(rtl?xx-22:xx+22,yy+5,L(t,li),{a:rtl?"end":"start",fs:13,fw:600,c:"#333"});});h+="</g>";
- const H=y+8+3*24;return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr">${T(W/2,20,L(R("Shofar/trumpet blasts in the Mikdash – one dot = one blast","תקיעות במקדש – כל נקודה תקיעה אחת","תקיעות אין בית המקדש – יעדער פינטל איז איין תקיעה"),li),{fs:16,c:"#1d3e7a",fw:800})}${h}</svg>`;}
+ const H=y+8+3*24;return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr">${T(W/2,20,L(R("Shofar/trumpet blasts in the Mikdash – one dot = one blast","תקיעות במקדש – כל נקודה תקיעה אחת","וויפיל תקיעות בלאזט מען אין בית המקדש? (א פינטל איז א תקיעה)"),li),{fs:16,c:"#1d3e7a",fw:800})}${h}</svg>`;}
 // ---- korbanos of Sukkos day by day
 const DAYS=[13,12,11,10,9,8,7];
 function korbanSVG(li){const W=760,rh=44,top=56,rtl=li>0;let h="";const ix=i=>rtl?W-150-i*24:150+i*24;
@@ -37,27 +37,27 @@ function mishSVG(li){const W=760,rtl=li>0;let h=T(W/2,22,L(R("Day 1: 24 mishmaro
  h+=T(W/2,206,L(R("13 bulls + 2 rams + 1 goat = 16 · 14 lambs: 6 bring two, 2 bring one = 8 → 24","13 פרים + 2 אילים + 1 שעיר = 16 · 14 כבשים: ששה שנים שנים ושנים אחד אחד = 8 ← 24","13 פרים + 2 ווידערס + 1 ציג = 16 · 14 שעפסן: 6 ברענגען צוויי, 2 איינס = 8 ← 24"),li),{fs:14,fw:700,c:"#333"});
  return `<svg viewBox="0 0 ${W} 222" xmlns="http://www.w3.org/2000/svg" style="direction:ltr">${h}</svg>`;}
 // ---- Lechem HaPanim split
-function breadSVG(li){const W=760,rtl=li>0;let h=T(W/2,22,L(R("The 12 loaves of Lechem HaPanim – who takes how many","שתים עשרה חלות לחם הפנים – מי נוטל כמה","די 12 חלות פון לחם הפנים – ווער נעמט וויפיל"),li),{fs:16,c:"#1d3e7a",fw:800});
- const rows=[[R("Regular week","בשאר ימות השנה","א געווענליכע וואך"),6,R("incoming 6 · outgoing 6","הנכנס שש · היוצא שש","די נייע 6 · די אלטע 6")],[R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),7,R("incoming 7 · outgoing 5","הנכנס שבע · היוצא חמש","די נייע 7 · די אלטע 5")],[R("Yom Tov next to Shabbos","יו״ט סמוך לשבת","יו״ט נעבן שבת"),10,R("fixed mishmar 10 · the one delayed 2","משמר שזמנו קבוע עשר · המתעכב שתים","די קבוע׳דיגע 10 · די פארהאלטענע 2")]];
+function breadSVG(li){const W=760,rtl=li>0;let h=T(W/2,22,L(R("The 12 loaves of Lechem HaPanim – who takes how many","שתים עשרה חלות לחם הפנים – מי נוטל כמה","וויפיל פון די צוועלף חלות נעמט יעדע משמר?"),li),{fs:16,c:"#1d3e7a",fw:800});
+ const rows=[[R("Regular week","בשאר ימות השנה","א גאנץ יאר ✓"),6,R("incoming 6 · outgoing 6","הנכנס שש · היוצא שש","די וואס קומט אריין 6 · די וואס גייט ארויס 6")],[R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),7,R("incoming 7 · outgoing 5","הנכנס שבע · היוצא חמש","די וואס קומט אריין 7 · די וואס גייט ארויס 5")],[R("Yom Tov next to Shabbos","יו״ט סמוך לשבת","א טאג צווישן יו״ט און שבת"),10,R("fixed mishmar 10 · the one delayed 2","משמר שזמנו קבוע עשר · המתעכב שתים","די משמר פון די וואך 10 · די וואס בלייבן 2")]];
  rows.forEach(([lab,a,note],r)=>{const y=50+r*64;h+=T(rtl?W-10:10,y+24,L(lab,li),{a:rtl?"end":"start",fs:14});for(let i=0;i<12;i++){const x=rtl?W-250-i*30:250+i*30;h+=`<ellipse cx="${x}" cy="${y+18}" rx="12" ry="9" fill="${i<a?"#e0a050":"#9fc5e8"}" stroke="${i<a?"#8a5a10":"#3d6e99"}"/>`;}
   h+=T(rtl?W-250-165:250+165,y+46,L(note,li),{fs:13,fw:600,c:"#333"});});
  return `<svg viewBox="0 0 ${W} 250" xmlns="http://www.w3.org/2000/svg" style="direction:ltr">${h}</svg>`;}
-const ADD={5:[{fig:{t:R("Counting the blasts","חשבון התקיעות","די תקיעות געציילט"),svg:shofarSVG}}],
- 6:[{fig:{t:R("Day 1 – 24 mishmaros","יום ראשון – כ״ד משמרות","טאג 1 – 24 משמרות"),svg:mishSVG}},{fig:{t:R("The bulls of Sukkos, day by day","פרי החג יום אחר יום","די פרים פון סוכות, טאג נאך טאג"),svg:korbanSVG}}],
+const ADD={5:[{fig:{t:R("Counting the blasts","חשבון התקיעות","וויפיל תקיעות א טאג"),svg:shofarSVG}}],
+ 6:[{fig:{t:R("Day 1 – 24 mishmaros","יום ראשון – כ״ד משמרות","טאג 1 – 24 משמרות"),svg:mishSVG}},{fig:{t:R("The bulls of Sukkos, day by day","פרי החג יום אחר יום","יעדן טאג סוכות ברענגט מען איין אקס ווייניגער"),svg:korbanSVG}}],
  8:[{fig:{t:R("Dividing the Lechem HaPanim","חלוקת לחם הפנים","טיילן דאס לחם הפנים"),svg:breadSVG}}]};
 (window.PX.sukkah||[]).forEach(x=>{if(x.c!==5||!ADD[x.m])return;["en","he","yi"].forEach(Lg=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig))x[Lg].s.push(...ADD[x.m]);});});
 // ---- 4:1 how many days for each mitzva (calendar grid)
-function daysSVG(li){const W=760,rtl=li>0;const rows=[[R("Lulav","לולב","לולב"),[6,7],R("7 when day 1 is not Shabbos, else 6","שבעה – ואם חל ראשון בשבת ששה","7 – אויב דער ערשטער טאג איז שבת 6")],[R("Aravah","ערבה","ערבה"),[6,7],R("7 when day 7 is not Shabbos, else 6","שבעה – ואם חל שביעי בשבת ששה","7 – אויב הושענא רבה איז שבת 6")],[R("Hallel & simcha","הלל ושמחה","הלל און שמחה"),[8],R("all 8 days","כל שמונה","אלע 8 טעג")],[R("Sukkah","סוכה","סוכה"),[7],R("7 days","שבעה","7 טעג")],[R("Water libation","ניסוך המים","ניסוך המים"),[7],R("7 days","שבעה","7 טעג")],[R("Flute","חליל","חליל"),[5,6],R("5 or 6 – not on Shabbos / Yom Tov","חמשה או ששה – לא בשבת ויו״ט","5 אדער 6 – נישט שבת/יו״ט")]];
- let h=T(W/2,22,L(R("How many days for each mitzva of Sukkos","כמה ימים לכל מצוה","וויפיל טעג פאר יעדע מצוה"),li),{fs:16,c:"#1d3e7a",fw:800});
+function daysSVG(li){const W=760,rtl=li>0;const rows=[[R("Lulav","לולב","לולב"),[6,7],R("6 or 7 days","שבעה – ואם חל ראשון בשבת ששה","זעקס אדער זיבן טעג")],[R("Aravah","ערבה","ערבה"),[6,7],R("6 or 7 days","שבעה – ואם חל שביעי בשבת ששה","זעקס אדער זיבן טעג")],[R("Hallel & simcha","הלל ושמחה","הלל און שמחה"),[8],R("all 8 days","כל שמונה","אכט טעג")],[R("Sukkah","סוכה","סוכה"),[7],R("7 days","שבעה","זיבן טעג")],[R("Water libation","ניסוך המים","ניסוך המים"),[7],R("7 days","שבעה","זיבן טעג")],[R("Flute","חליל","חליל"),[5,6],R("5 or 6 – not on Shabbos / Yom Tov","חמשה או ששה – לא בשבת ויו״ט","פינף אדער זעקס טעג")]];
+ let h=T(W/2,22,L(R("How many days for each mitzva of Sukkos","כמה ימים לכל מצוה","וויפיל טעג איז יעדע מצוה פון סוכות?"),li),{fs:16,c:"#1d3e7a",fw:800});
  const cx=d=>rtl?W-200-d*46:200+d*46;for(let d=0;d<8;d++)h+=T(cx(d),48,String(d+1),{fs:13,c:"#555"});
  rows.forEach(([lab,n,note],r)=>{const y=58+r*40;h+=T(rtl?W-12:12,y+22,L(lab,li),{a:rtl?"end":"start",fs:15});const lo=Math.min(...n),hi=Math.max(...n);
   for(let d=0;d<8;d++){const f=d<lo?"#43a047":d<hi?"#fbc02d":"#eceff1";h+=`<rect x="${cx(d)-19}" y="${y+4}" width="38" height="26" rx="6" fill="${f}"/>`;}
   h+=T(rtl?cx(8)+4:cx(8)-4,y+22,L(note,li),{a:rtl?"end":"start",fs:12,fw:600,c:"#333"});});
- const y=58+rows.length*40+10;h+=`<rect x="${W/2-180}" y="${y}" width="16" height="14" fill="#43a047"/>`+T(W/2-158,y+12,L(R("always","תמיד","שטענדיג"),li),{a:"start",fs:12})+`<rect x="${W/2-40}" y="${y}" width="16" height="14" fill="#fbc02d"/>`+T(W/2-18,y+12,L(R("depends on Shabbos","תלוי בשבת","הענגט אפ אין שבת"),li),{a:"start",fs:12});
+ const y=58+rows.length*40+10;h+=`<rect x="${W/2-180}" y="${y}" width="16" height="14" fill="#43a047"/>`+T(W/2-158,y+12,L(R("always","תמיד","אלעמאל"),li),{a:"start",fs:12})+`<rect x="${W/2-40}" y="${y}" width="16" height="14" fill="#fbc02d"/>`+T(W/2-18,y+12,L(R("depends on Shabbos","תלוי בשבת","עס ווענדט זיך ווען שבת איז"),li),{a:"start",fs:12});
  return `<svg viewBox="0 0 ${W} ${y+24}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr">${h}</svg>`;}
 // ---- 3:4 how many of each min
 function minimSVG(li){const W=760,rtl=li>0;let h=T(W/2,22,L(R("How many of each min?","כמה מכל מין?","וויפיל פון יעדן מין?"),li),{fs:16,c:"#1d3e7a",fw:800});
- const cols=[[R("Rabbi Yishmael","רבי ישמעאל","רבי ישמעאל"),[1,1,3,2],R("2 hadassim may be cut","אפילו שנים קטומים","אפילו 2 אפגעשניטן")],[R("Rabbi Tarfon","רבי טרפון","רבי טרפון"),[1,1,3,2],R("even all 3 cut","אפילו שלשתן קטומים","אפילו אלע 3")],[R("Rabbi Akiva (halacha: 3 & 2)","רבי עקיבא","רבי עקיבא"),[1,1,1,1],R("one of each","אחד מכל מין","איינס פון יעדן")]];
+ const cols=[[R("Rabbi Yishmael","רבי ישמעאל","רבי ישמעאל"),[1,1,3,2],R("2 hadassim may be cut","אפילו שנים קטומים","אפילו 2 אפגעשניטן")],[R("Rabbi Tarfon","רבי טרפון","רבי טרפון"),[1,1,3,2],R("even all 3 cut","אפילו שלשתן קטומים","אפילו אלע 3")],[R("Rabbi Akiva (halacha: 3 & 2)","רבי עקיבא","רבי עקיבא"),[1,1,1,1],R("one of each","אחד מכל מין","איינס פון יעדן מין")]];
  const ic=["🌴","🍋","🌿","🍃"],nm=[R("lulav","לולב","לולב"),R("esrog","אתרוג","אתרוג"),R("hadas","הדס","הדס"),R("aravah","ערבה","ערבה")];
  nm.forEach((n,i)=>h+=T(rtl?W-14:14,82+i*34,L(n,li),{a:rtl?"end":"start",fs:14}));
  cols.forEach(([t,c,note],k)=>{const x0=rtl?W-180-k*200:180+k*200;h+=T(x0,50,L(t,li),{fs:14,c:"#1d3e7a"});c.forEach((cnt,i)=>{for(let j=0;j<cnt;j++)h+=`<text x="${x0-30+j*28}" y="${88+i*34}" font-size="22" text-anchor="middle">${ic[i]}</text>`;h+=T(x0+62,86+i*34,String(cnt),{fs:15,fw:800,c:"#8a5a10"})});h+=T(x0,214,L(note,li),{fs:12,fw:600,c:"#555"});});

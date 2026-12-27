@@ -53,7 +53,7 @@ function waterSVG(li){let h=TTL(R("Preparing the water","הכנת המים","צ�
 function chainSVG(li){let h=TTL(R("Does a sheini make a shlishi?","שני עושה שלישי?","מאכט א שני א שלישי?"),li);
  const st=[[R("dead sheretz","שרץ מת","טויטער שרץ"),R("av hatumah","אב הטומאה","אב הטומאה"),"#6a1b9a"],
            [R("clay oven","תנור חרס","ערדענער אויוון"),R("rishon","ראשון","ראשון"),RD],
-           [R("loaf inside","ככר בתוכו","לאבן ברויט"),R("sheini","שני","שני"),"#e65100"],
+           [R("loaf inside","ככר בתוכו","ברויט"),R("sheini","שני","שני"),"#e65100"],
            [R("food it touches","אוכל שנגע","עסן וואס ער רירט"),R("shlishi?","שלישי?","שלישי?"),BL]];
  st.forEach((s,i)=>{const x=X(10+i*128,li,112);h+=BOX(x,64,112,96,s[2],.12)+T(x+56,100,L(s[0],li),{fs:fs(L(s[0],li),15,14),c:"#14213a"})+T(x+56,138,L(s[1],li),{fs:17,c:s[2],fw:800});
   if(i<3){const a=li?x-2:x+114,b=li?x-14:x+126;h+=AR(a,112,b,112)}});
