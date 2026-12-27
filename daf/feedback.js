@@ -1,3 +1,4 @@
+/*ttpad*/(function(){var y=document.createElement("style");y.textContent="@media screen{.tw[data-g]>.tt,.mk[data-g]>.mkh{padding-inline:36px}}";document.head.appendChild(y)})();
 // Feedback: ⚙️ panel button + a small 💬 on every mishna card. Sends to Supabase (rabinogames, table mm_feedback, insert-only).
 (function(){
 const URL="https://seqohlwitbiiiowpjfyp.supabase.co/rest/v1/mm_feedback",KEY="sb_publishable_hXKXd6bx1PA6JqhQCxT5_g_WWvCUEic";
@@ -156,5 +157,5 @@ document.addEventListener("click",function(ev){if(window.top!==window||ev.defaul
 document.addEventListener("click",function(ev){if(window.top!==window||!ev.target.closest||ev.target.closest("a,button,select,summary,input,textarea"))return;var b=ev.target.closest("main [data-g]"),g=document.querySelector("a.gml");if(!b||!g)return;ev.stopPropagation();location.href=g.getAttribute("href").split("#")[0]+"?split=1#"+b.getAttribute("data-g")},true);
 
 /* the bottom menu, on every daf page */
-(function(){if(window.top!==window)return;var s=document.createElement("script");s.src="../js/menu.js?v=e8503704";document.head.appendChild(s)})();
-/* the bar of the daf pages */(function(){var s=document.createElement("script");s.src="../js/more.js?v=010df2fc";document.head.appendChild(s)})();
+(function(){if(window.top!==window)return;var s=document.createElement("script");s.src="../js/menu.js?v=76651d5d";document.head.appendChild(s)})();
+/* the bar of the daf pages */(function(){var s=document.createElement("script");s.src="../js/more.js?v=73efd8f5";document.head.appendChild(s)})();
