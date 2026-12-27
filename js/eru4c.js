@@ -32,7 +32,7 @@ function sqSVG(li){const W=760;let h="";const cx1=220,cx2=540,cy=170,r=110;
  h+=`<path d="M${cx2+r} ${cy-r} L${cx2+r*0.71} ${cy-r} A${r} ${r} 0 0 1 ${cx2+r} ${cy-r*0.71} Z" fill="#fbc02d" fill-opacity=".9"/>`;
  h+=`<circle cx="${cx2}" cy="${cy}" r="${r}" fill="none" stroke="#1e88e5" stroke-width="1.5" stroke-dasharray="5 5"/>`;
  h+=`<line x1="${cx2}" y1="${cy}" x2="${cx2+r}" y2="${cy-r}" stroke="#e65100" stroke-width="2"/>`+T(cx2+r+8,cy-r-8,L(R("corner: more than 2,000","בזווית: יותר מאלפיים","אין ווינקל: מער ווי אלפיים"),li),{fs:13,c:"#e65100",a:"start"});
- h+=T(cx1,cy+r+28,L(R("R' Chanina ben Antignos: round","ר׳ חנינא בן אנטיגנוס: עגולות","ר׳ חנינא בן אנטיגנוס: רונד"),li),{fs:14});
+ h+=T(cx1,cy+r+28,L(R("Rabbi Chanina ben Antignos: round","רבי חנינא בן אנטיגנוס: עגולות","רבי חנינא בן אנטיגנוס: רונד"),li),{fs:14});
  h+=T(cx2,cy+r+28,L(R("Chachamim: square ✓ – he gains the corners","חכמים: מרובעות ✓ – נשכר לזוויות","חכמים: פירעקיג ✓ – ער פארדינט די עקן"),li),{fs:14,c:"#2e7d32"});
  return `<svg viewBox="0 0 ${W} 330" xmlns="http://www.w3.org/2000/svg" style="direction:ltr">${h}</svg>`}
 const ADD={"4-6":[{fig:{t:R("Who may share with whom","מי מותר עם מי","ווער מעג מיט וועמען"),svg:overlapSVG}}],
