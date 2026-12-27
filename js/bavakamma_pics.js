@@ -83,7 +83,7 @@ function diffSVG(li){let h=TTL(R("Two tam oxen gored each other","שני תמי�
  return SV(h,268)}
 
 // 5:5 – pit depth
-function depthSVG(li){let h=TTL(R("How deep is a pit that kills?","בור שיש בו כדי להמית","ווי טיף איז א גרוב וואס קען הרגענען?"),li);
+function depthSVG(li){let h=TTL(R("How deep is a pit that kills?","בור שיש בו כדי להמית","ווי טיף איז א גרוב וואס קען הרג׳ענען?"),li);
  const pit=(x,d,n,res,c)=>{h+=BOX(x,56,220,290,c,.06);const cx=x+110;
   h+=`<rect x="${cx-80}" y="96" width="160" height="12" fill="#a1887f"/><rect x="${cx-35}" y="96" width="70" height="${d}" fill="#4e342e" stroke="#3e2723" stroke-width="2"/>`;
   h+=LN(cx+50,96,cx+50,96+d,BL,2)+LN(cx+44,96,cx+56,96,BL,2)+LN(cx+44,96+d,cx+56,96+d,BL,2);
@@ -143,7 +143,7 @@ function penSVG(li){let h=TTL(R("Sheep got out of the pen","הכניס צאן ל
  return SV(h,360)}
 
 // 2:3 – the dog, the burning cake and the stack
-function dogSVG(li){let h=TTL(R("The dog and the burning cake","הכלב שנטל חררה","דער הונט מיט׳ן ברענענדיגן קוכן"),li);
+function dogSVG(li){let h=TTL(R("The dog and the burning cake","הכלב שנטל חררה","דער הונט מיטן ברענענדיגן קוכן"),li);
  const xa=X(70,li,0),xb=X(260,li,0),xc=X(450,li,0);
  h+=T(xa,130,"🐕",{fs:46})+T(xa,166,L(R("takes a burning cake","נוטל חררה","נעמט א הייסן קוכן"),li),{fs:13,c:BL});
  h+=AR(li?xa-45:xa+45,118,li?xb+45:xb-45,118,GR);
@@ -174,7 +174,7 @@ const map={
  "3-1":[R("The jug in the street","הכד ברשות הרבים","דער קרוג אין גאס"),jugSVG],
  "3-5":[R("The barrel and the beam","החבית והקורה","די פאס און דער באלקן"),beamSVG],
  "3-8":[R("Paying on the difference","משלמים במותר","באצאלן אויפן אונטערשייד"),diffSVG],
- "5-5":[R("A pit that kills","בור שיש בו כדי להמית","א גרוב וואס הרגעט"),depthSVG],
+ "5-5":[R("A pit that kills","בור שיש בו כדי להמית","א גרוב וואס הרג׳עט"),depthSVG],
  "5-6":[R("The pit","הבור","די גרוב"),pitSVG],
  "6-1":[R("The pen","הדיר","די שטאל"),penSVG],
  "6-4":[R("Where the fire stops","עברה הדליקה","וואו דאס פייער שטעלט זיך אפ"),crossSVG],
@@ -230,7 +230,7 @@ function streetSVG(li){let h=TTL(R("Things left in the public street","המני�
  return SV(h,306)}
 // 9:1 – the robber pays as at the time of the robbery
 function robberSVG(li){let h=TTL(R("A robber pays as it was at the time of the robbery","כל הגזלנין משלמין כשעת הגזלה","א גזלן באצאלט ווי עס איז געווען ביים גזל"),li);
- const rows=[[R("stole wood","גזל עצים","גע׳גזל׳ט האלץ"),R("made vessels","ועשאן כלים","געמאכט כלים"),R("pays for the wood","משלם עצים","באצאלט פארן האלץ")],[R("stole wool","גזל צמר","גע׳גזל׳ט וואל"),R("made clothing","ועשאו בגדים","געמאכט קליידער"),R("pays for the wool","משלם צמר","באצאלט פאר דער וואל")],[R("stole a cow","גזל פרה","גע׳גזל׳ט א קו"),R("it gave birth","וילדה","זי האט געבוירן"),R("pays for the cow|the calf is his","משלם פרה|הולד שלו","באצאלט פאר דער קו|דאס קעלבל איז זיינס")]];
+ const rows=[[R("stole wood","גזל עצים","געגזל׳ט האלץ"),R("made vessels","ועשאן כלים","געמאכט כלים"),R("pays for the wood","משלם עצים","באצאלט פארן האלץ")],[R("stole wool","גזל צמר","געגזל׳ט וואל"),R("made clothing","ועשאו בגדים","געמאכט קליידער"),R("pays for the wool","משלם צמר","באצאלט פאר דער וואל")],[R("stole a cow","גזל פרה","געגזל׳ט א קו"),R("it gave birth","וילדה","זי האט געבוירן"),R("pays for the cow|the calf is his","משלם פרה|הולד שלו","באצאלט פאר דער קו|דאס קעלבל איז זיינס")]];
  rows.forEach((r,i)=>{const y=56+i*80;h+=BOX(18,y,484,70,BL,.04,10);
   h+=`<rect x="${X(28,li,130)}" y="${y+14}" width="130" height="42" rx="8" fill="#fff" stroke="${GD}" stroke-width="2"/>`+T(X(93,li),y+41,L(r[0],li),{fs:13,c:"#5d4300",fw:800})+AR(X(162,li),y+35,X(190,li),y+35,GR);
   h+=`<rect x="${X(194,li,120)}" y="${y+14}" width="120" height="42" rx="8" fill="#fff" stroke="${BL}" stroke-width="2"/>`+T(X(254,li),y+41,L(r[1],li),{fs:13,c:BL,fw:800})+AR(X(318,li),y+35,X(340,li),y+35,GR);
