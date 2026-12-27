@@ -46,27 +46,23 @@ async function vilna(d){await vload();const box=document.createElement("div"),o=
  try{for(const s of sides(d)){await MMDAF.show(box,S.m,parseInt(d),[s],1);const c=box.querySelector("canvas");if(!c)throw new Error("vilna "+d+s);const u=await new Promise(z=>c.toBlob(z,"image/jpeg",.88)),im=new Image();im.src=URL.createObjectURL(u);urls.push(im.src);await im.decode();im.alt=amn(d,s);o.push([s,im]);c.width=c.height=0}}finally{box.remove()}return o}
 let urls=[];
 function vpages(D){for(const [s,im] of D.v){cur=amn(D.d,s);newPage();pg.classList.add("vp");inn.appendChild(im);pg.querySelector(".ft").innerHTML+=' · <span dir="ltr">shas.org · HebrewBooks.org · Moznaim</span>';y=HT}}
-// one piece of Gemara with its biur, and the Rashi beside it. What does not fit goes on, on the next page
-function gpages(D){const fresh=()=>{const g=document.createElement("div");g.className="gs";g.innerHTML='<div class="gg" lang="he" dir="rtl"></div><div class="gr" lang="he" dir="rtl"></div>';return g};
- const put=g=>{for(;;){const h=hOf(g,W);if(y+h<=HT){inn.appendChild(g);y+=h;return}
-  if(HT-y<150&&y>0){newPage();continue}
-  const c=fresh(),room=HT-y;let cut=0;mz().style.width=W+"px";mz().replaceChildren(g);const top=g.getBoundingClientRect().top;
-  [0,1].forEach(i=>{const a=g.children[i],z=[...a.children];let k=z.length;while(k>0&&z[k-1].getBoundingClientRect().bottom-top>room-10)k--;while(k>0&&k<z.length&&z[k].className==="rb"&&z[k-1].className!=="rb")k--;if(k<z.length){cut=1;z.slice(k).forEach(e=>c.children[i].appendChild(e))}});
-  if(!g.children[0].children.length&&!g.children[1].children.length){if([...inn.children].some(e=>!isH(e)&&e.className!=="band")){newPage();g=c;continue}
-   // one single piece longer than a page: cut it between words
-   [0,1].forEach(i=>{const e=c.children[i].firstChild;if(!e)return;const q=e.cloneNode(false),w=[...e.childNodes].flatMap(n=>n.nodeType===3?n.textContent.split(/(?<= )/).map(x=>document.createTextNode(x)):[n]);e.replaceChildren();g.children[i].appendChild(q);mz().replaceChildren(g);let j=0;while(j<w.length){q.appendChild(w[j]);if(g.getBoundingClientRect().height>room-10&&j){e.prepend(w[j]);j++;break}j++}w.slice(j).forEach(x=>e.appendChild(x));if(!e.childNodes.length)e.remove()});
-   if(!g.textContent)throw new Error("gemara cut")}
-  if(!cut){newPage();inn.appendChild(g);y+=h;return}
-  inn.appendChild(g);y=HT;newPage();if(!c.textContent)return;g=c}};
- let n=0;for(const e of D.g.querySelector("main").children){if(e.tagName==="H2"){const h=document.createElement("div");h.className=n++?"h ab":"h";h.textContent=e.textContent.trim();cur=h.textContent.split(" · ")[0];const nx=e.nextElementSibling;head(h,nx?120:0);pg.querySelector(".hr").textContent=t.df+" "+lab(D.d);cur=t.df+" "+lab(D.d);continue}
-  if(!e.classList.contains("sg"))continue;const g=fresh(),bm=e.querySelector(".bm"),G=g.children[0],R=g.children[1];const no=(e.querySelector(".n")||{}).textContent;
-  if(bm&&bm.querySelector(".ln"))bm.querySelectorAll(".ln").forEach(l=>{const d=document.createElement("div");d.className="gl";const b=l.querySelector("b");if(b)d.appendChild(b.cloneNode(true));const x=[...l.children].find(c=>c.lang===S.l);if(x){const y=x.cloneNode(true);y.dir=S.l==="en"?"ltr":"rtl";d.appendChild(y)}G.appendChild(d)});
-  else{const d=document.createElement("div");d.className="gl";const b=document.createElement("b");b.innerHTML=(e.querySelector(".g")||{innerHTML:""}).innerHTML;b.querySelectorAll(".n").forEach(x=>x.remove());d.appendChild(b);G.appendChild(d)}
-  if(no&&G.firstChild){const s=document.createElement("span");s.className="no";s.textContent=no;G.firstChild.prepend(s)}
-  const rr=e.querySelector(".r");if(rr)[...rr.children].forEach(c=>{if(c.lang&&c.lang!==S.l)return;const q=c.cloneNode(true);if(q.lang)q.dir=S.l==="en"?"ltr":"rtl";if(q.textContent.trim())R.appendChild(q)});
-  if(!R.children.length)g.classList.add("nr");put(g)}}
+// the Gemara like a sefer: the biur runs on right after the words, and Rashi has its own column beside it. The two columns are made as wide
+// as each needs, so both end together. A block is {no, rtl, w:[[class, word, run]…]}
+const words=(o,c,x,run)=>{const go=(n,k)=>{for(const z of n.childNodes)if(z.nodeType===3)(z.textContent.match(/\S+\s*|\s+/g)||[]).forEach(v=>o.push([k,v.replace(/\s+/g," "),run]));else if(z.nodeType===1&&!z.classList.contains("n"))go(z,c==="rt"&&z.tagName==="B"?"rd":k)};go(x,c);const l=o[o.length-1];if(l&&!/ $/.test(l[1]))l[1]+=" "};
+function gdraw(b,a,z){const d=document.createElement("div");d.className="gp";d.dir=b.rtl?"rtl":"ltr";if(b.no&&!a){const s=document.createElement("span");s.className="no";s.textContent=b.no;d.appendChild(s)}let e=null,k="";for(let i=a;i<z;i++){const [c,v,r]=b.w[i];if(c+r!==k){k=c+r;e=document.createElement("span");e.className=c;e.dir=c==="gb"||(c!=="gx"&&c!=="rx")||S.l!=="en"?"rtl":"ltr";e.textContent="";d.appendChild(e)}e.textContent+=v}[...d.children].forEach(x=>{if(/ $/.test(x.textContent)){x.textContent=x.textContent.replace(/ +$/,"");x.after(" ")}});return d}
+function gcol(cls,L,w,room){const c=document.createElement("div");c.className=cls;c.style.width=w+"px";mz().style.width=W+"px";mz().replaceChildren(c);const H=()=>c.getBoundingClientRect().height;let i=0;for(;i<L.length;i++){const b=L[i],a=b.a||0,e=gdraw(b,a,b.w.length);c.appendChild(e);if(H()<=room)continue;e.remove();let lo=a,hi=b.w.length;while(hi-lo>1){const m=(lo+hi)>>1,q=gdraw(b,a,m);c.appendChild(q);if(H()<=room)lo=m;else hi=m;q.remove()}
+  if(lo-a>=(c.children.length?10:1)){c.appendChild(gdraw(b,a,lo));return {c,rest:[{...b,a:lo},...L.slice(i+1)],h:H()}}return {c,rest:L.slice(i),h:H()}}return {c,rest:[],h:H()}}
+function gamud(G,R){const GP=30;let w=W;if(R.length&&G.length){let lo=W*.36,hi=W*.76;for(let k=0;k<7;k++){w=(lo+hi)/2;if(gcol("gg",G,w,1e6).h>gcol("gr",R,W-GP-w,1e6).h)lo=w;else hi=w}w=Math.round(w)}else if(!G.length)w=0;
+ while(G.length||R.length){if(HT-y<90&&y>0){newPage();continue}const room=HT-y-14,a=gcol("gg",G,w||1,room),b=R.length||w<W?gcol("gr",R,W-GP-w,room):{c:null,rest:[],h:0};if(!a.h&&!b.h||(a.rest===G&&b.rest===R)){if(y>0){newPage();if(y>HT/2)throw new Error("gemara");continue}throw new Error("gemara")}
+  const r=document.createElement("div");r.className="gs";r.appendChild(a.c);if(b.c)r.appendChild(b.c);inn.appendChild(r);if(b.c&&a.h&&b.h)squig(r,a.c,b.c);y+=Math.max(a.h,b.h)+6;sync();G=a.rest;R=b.rest;if(G.length||R.length)newPage()}}
+function gpages(D){let n=0,G=[],R=[],h=null;const end=()=>{if(h)head(h,G.length?110:0);h=null;pg.querySelector(".hr").textContent=cur;if(G.length||R.length)gamud(G,R);G=[];R=[]};
+ for(const e of D.g.querySelector("main").children){if(e.tagName==="H2"){end();h=document.createElement("div");h.className=n++?"h ab":"h";h.textContent=e.textContent.trim();continue}
+  if(!e.classList.contains("sg"))continue;const no=(e.querySelector(".n")||{}).textContent||"",g={no,rtl:S.l!=="en",w:[]},L=e.querySelectorAll(".bm .ln");
+  if(L.length)L.forEach((l,i)=>{const b=l.querySelector("b"),x=[...l.children].find(c=>c.lang===S.l);if(b)words(g.w,"gb",b,i);if(x)words(g.w,"gx",x,i)});else{const q=e.querySelector(".g");if(q)words(g.w,"gb",q,0)}
+  if(g.w.length)G.push(g);let first=no,r=null;const rr=e.querySelector(".r");if(rr)[...rr.children].forEach((c,i)=>{if(c.lang&&c.lang!==S.l)return;const bi=c.classList.contains("rb");if(!r||!bi||S.l==="en"){r={no:first,rtl:!(bi&&S.l==="en"),w:[]};first="";R.push(r)}words(r.w,bi?"rx":"rt",c,i)});R=R.filter(z=>z.w.length)}
+ end()}
 // ---- pages
-let B,pg,inn,y,pageNo,HT,cur;const W=744,GAP=12;
+let B,pg,inn,y,pageNo,HT,cur;const W=744,GAP=30;
 function newPage(){const carry=[];if(inn)while(inn.lastChild&&/^(h|band|qh)( |$)/.test(inn.lastChild.className)){carry.unshift(inn.lastChild);inn.lastChild.remove()}pageNo++;pg=document.createElement("div");pg.className="pg";pg.innerHTML='<div class="hd"><span>'+t.ms+" "+name()+'</span><span class="hr"></span></div><div class="in"></div><div class="ft"><b>'+PN(pageNo)+'</b><br>'+t.by+'</div>';pg.querySelector(".hr").textContent=cur||"";B.appendChild(pg);inn=pg.querySelector(".in");y=0;HT=954;carry.forEach(e=>{const h=hOf(e,W);inn.appendChild(e);y+=h})}
 const SITE="https://mymishna.com",LK='<a class="site" dir="ltr" href="'+SITE+'">Mymishna.com</a>';
 // ---- the cover
@@ -88,34 +84,42 @@ function split(w,room,wd){const tb=w.querySelector("table");if(!tb||tb.rows.leng
  while(k>2){back.unshift(rows[k]);const par=rows[k].parentNode;rows[k].remove();back[0].__p=par;k--;if(hOf(w,wd)<=room)break}
  if(hOf(w,wd)>room||k<2){back.forEach(r=>r.__p.appendChild(r));return null}
  for(let i=1;i<=k;i++)cr[i].remove();const tt=c.querySelector(".tt");if(tt)tt.append(S.l==="en"?" (continued)":S.l==="he"?" (המשך)":" (המשך)");return [w,c]}
-// a run of blocks in two columns, first column down and then the second; as even as can be
-// more(): the next section, asked for when one column would stay much shorter than the other
 const isH=e=>/^(h|qh)( |$)/.test(e.className),AMUD=/^(עמוד|Amud)\s/,AB=/^(עמוד ב|Amud Beis)/;
-function flow(items,more){while(items.length){const hs=items.map(e=>hOf(e,366)),first=isH(items[0])&&hs[1]?hs[0]+hs[1]:hs[0];let room=HT-y;if(hs[0]>room&&room>190){const z=split(items[0],room,366);if(z){items=[...z,...items.slice(1)];continue}}if(first>room||(room<110&&hs.reduce((a,b)=>a+b,0)/2>room)){if(y>0){newPage();room=HT-y}}
-  const fit=n=>{let best=null,tot=0,a=0;for(let i=0;i<n;i++)tot+=hs[i];for(let k=0;k<=n;k++){if(k)a+=hs[k-1];if(k&&k<n&&isH(items[k-1]))continue;const m=Math.max(a,tot-a);if(!best||m<best[0]-.5)best=[m,k,Math.abs(tot-2*a)]}return best};
-  let n=items.length,f;while(n>1&&((f=fit(n))[0]>room||isH(items[n-1])))n--;if(n===1&&isH(items[0])&&items.length>1)n=2;f=fit(n);if(n===1)f=[hs[0],1,hs[0]];
-  if(n===items.length&&more&&f[2]>150){const z=more();if(z){items=items.concat(z);continue}}
-  let ord=null;if(n===items.length&&n>2&&f[2]>150&&!items.some(isH)){const tot=hs.reduce((a,b)=>a+b,0);let a=0,b=[f[0]-60];for(let k=0;k<=n;k++){if(k)a+=hs[k-1];for(let j=0;j<n;j++){if(!items[j].querySelector("svg,table"))continue;const x=j<k?a-hs[j]:a+hs[j],m=Math.max(x,tot-x);if(m<b[0])b=[m,k,j]}}
-   if(b.length>1){const k=b[1],j=b[2],A1=[],A2=[];items.forEach((e,i)=>((i<k)!==(i===j)?A1:A2).push(e));ord=[...A1,...A2];f=[b[0],A1.length]}}
-  if(ord)items=ord;
-  const r=document.createElement("div");r.className="row";const c1=document.createElement("div"),c2=document.createElement("div");c1.className=c2.className="col";items.slice(0,f[1]).forEach(e=>c1.appendChild(e));items.slice(f[1],n).forEach(e=>c2.appendChild(e));r.append(c1,c2);inn.appendChild(r);y+=Math.min(f[0],HT-y)+0;sync();items=items.slice(n);
-  if(items.length){const left=room-Math.max(...[c1,c2].map(c=>c.getBoundingClientRect().height));const a=c1.getBoundingClientRect().height,b=c2.getBoundingClientRect().height;const rm=(b<a?room-b:0);if(rm>210&&left>=0){const z=split(items[0],rm,366);if(z){c2.appendChild(z[0]);items=[z[1],...items.slice(1)]}}newPage()}}}
+// A run of blocks in two columns, first column down and then the second. The columns are not always the same width: of all the ways to cut the run
+// and to share the width, the one that needs the least height is taken, so both columns end together. What is still short is filled by the boxes themselves.
+// more(): the next section, asked for when one column would stay much shorter than the other
+const WD=[.5,.46,.54,.42,.58,.38,.62,.34,.66],CW=W-GAP;
+// the gold squiggle between two columns
+function squig(r,c1,c2){const o=r.getBoundingClientRect(),a=c1.getBoundingClientRect(),b=c2.getBoundingClientRect(),h=Math.round(Math.max(a.height,b.height)-7);if(h<30)return;const x=(Math.max(a.left,b.left)+Math.min(a.right,b.right))/2-o.left-6,n=Math.max(1,Math.round(h/22)),k=(h-2)/n/2;let d="M6 1";for(let i=0;i<n;i++)d+="q5 "+(k/2).toFixed(2)+" 0 "+k.toFixed(2)+"q-5 "+(k/2).toFixed(2)+" 0 "+k.toFixed(2);const s=document.createElement("div");s.className="sq";s.style.left=x.toFixed(1)+"px";s.innerHTML='<svg width="12" height="'+h+'" viewBox="0 0 12 '+h+'" fill="none" stroke="#c9971c" stroke-width="2" stroke-linecap="round" style="display:block"><path d="'+d+'"/></svg>';r.appendChild(s)}
+function sizes(items){const z=mz(),c=document.createElement("div"),o={};z.style.width=W+"px";z.replaceChildren(c);items.forEach(e=>c.appendChild(e));for(const f of [...WD,1]){const w=f===1?W:Math.round(CW*f);c.style.width=w+"px";o[f]=items.map(e=>{const t=e.querySelector("table,.mkc"),p=e.querySelector("svg"),q=e.getBoundingClientRect().height+(parseFloat(getComputedStyle(e).marginBottom)||0)+(parseFloat(getComputedStyle(e).marginTop)||0);return (t&&(t.scrollWidth>t.clientWidth+1||t.getBoundingClientRect().width>w+1||w<270))||(p&&w<300)?1e5:q})}items.forEach(e=>e.remove());return o}
+function plan(items,hs,n){if(n===1)return {h:hs[1][0],gap:0,k:1,f:1};let best=null;for(const f of WD){const A=hs[f],B2=hs[WD.find(x=>Math.abs(x-(1-f))<.001)];let a=0,b=0;for(let i=0;i<n;i++)b+=B2[i];for(let k=1;k<n;k++){a+=A[k-1];b-=B2[k-1];if(isH(items[k-1]))continue;const h=Math.max(a,b),c=h+Math.abs(f-.5)*60;if(h<9e4&&(!best||c<best.c-.5))best={c,h,gap:Math.abs(a-b),k,f,a,b}}}
+ const one=hs[1].slice(0,n).reduce((x,y)=>x+y,0);if(!best||(n<4&&one<best.h))best={h:one,gap:0,k:n,f:1};return best}
+function flow(items,more){let hs=sizes(items);while(items.length){let room=HT-y,n=items.length,p=null;
+  for(;n>0;n--){if(n<items.length&&isH(items[n-1]))continue;const q=plan(items,hs,n);if(q.h<=room){p=q;break}}
+  if(!p){const z=room>150&&split(items[0],room,W);if(z){items=[...z,...items.slice(1)];hs=sizes(items);continue}if(y>0&&[...inn.children].some(e=>!isH(e)&&e.className!=="band")){newPage();continue}n=isH(items[0])&&items[1]?2:1;p={h:room,gap:0,k:n,f:1}}
+  if(n===items.length&&more&&p.gap>90){const z=more();if(z){items=items.concat(z);hs=sizes(items);continue}}
+  const r=document.createElement("div");r.className="row";const now=items.slice(0,n);items=items.slice(n);Object.keys(hs).forEach(f=>{hs[f]=hs[f].slice(n)});
+  if(p.f===1){r.className="row one";now.forEach(e=>r.appendChild(e))}else{const c=[now.slice(0,p.k),now.slice(p.k)].map((L,i)=>{const d=document.createElement("div");d.className="col";d.style.width=Math.round(CW*(i?1-p.f:p.f))+"px";L.forEach(e=>d.appendChild(e));r.appendChild(d);return [d,L,i?p.b:p.a]});const sh=c[0][2]<c[1][2]?c[0]:c[1],G=sh[1].filter(e=>!isH(e)&&!e.classList.contains("qq"));
+   // the shorter column: its boxes become a little taller, so both end on one line
+   if(G.length&&p.gap>3){const add=Math.min(p.gap/G.length,42);G.forEach(e=>{const x=[...e.children].find(q=>/(^| )(box|mk|tw|pic)( |$)/.test(q.getAttribute("class")||""));if(!x)return;const h=x.getBoundingClientRect().height;e.classList.add("gw");e.dataset.add=add})}}
+  inn.appendChild(r);r.querySelectorAll(".gw").forEach(e=>{const x=[...e.children].find(q=>/(^| )(box|mk|tw|pic)( |$)/.test(q.getAttribute("class")||"")),h=x.getBoundingClientRect().height+ +e.dataset.add,t=x.classList.contains("tw")&&x.querySelector("table");if(t)t.style.height=(t.getBoundingClientRect().height+ +e.dataset.add)+"px";else x.style.minHeight=h+"px"});
+  if(p.f!==1)squig(r,r.children[0],r.children[1]);y+=Math.min(p.h,HT-y);sync()}}
 function head(el,next){next=Math.min(next,HT*.6);const h=hOf(el,W);if(y+h+next>HT&&y>0)newPage();const e=el;inn.appendChild(e);y+=h;sync()}
-function daf(D,one){const fresh=()=>{if(y>0)newPage()};let at=0;cur=t.df+" "+lab(D.d);
+function daf(D,one){let at=0;cur=t.df+" "+lab(D.d);
  if(/v/.test(S.g)){if(inn&&!inn.children.length){pg.remove();pageNo--}inn=null;vpages(D);at=pageNo-D.v.length+1;if(S.g==="vo")return at;cur=t.df+" "+lab(D.d);inn=null;newPage()}
- if(/r/.test(S.g)){fresh();at=pageNo;const b=document.createElement("div");b.className="band";b.dataset.d=D.d;b.dataset.g=b.dataset.ab=1;b.innerHTML='<b>'+(one||S.g==="ro"?t.ms+" "+esc(name())+" · ":"")+t.df+" "+lab(D.d)+'</b><p>'+t.gro.replace(/^\S+ /,"")+'</p>';head(b,120);pg.querySelector(".hr").textContent=cur;gpages(D);if(S.g==="ro")return at;newPage()}
+ if(/r/.test(S.g)){const b=document.createElement("div");b.className="band";b.dataset.d=D.d;b.dataset.g=b.dataset.ab=1;b.innerHTML='<b>'+(one||S.g==="ro"?t.ms+" "+esc(name())+" · ":"")+t.df+" "+lab(D.d)+'</b><p>'+t.gro.replace(/^\S+ /,"")+'</p>';head(b,150);at=pageNo;pg.querySelector(".hr").textContent=cur;gpages(D);if(S.g==="ro")return at}
 const bd=document.createElement("div");bd.className="band";bd.dataset.d=D.d;if(D.sec.some(x=>AB.test(x.h)))bd.dataset.ab=1;bd.innerHTML='<b>'+(one?t.ms+" "+esc(name())+" · ":"")+t.df+" "+lab(D.d)+'</b>'+(D.p?'<p>'+esc(D.p)+'</p>':'');
- const need=x=>{const w=wrap(x.cloneNode(true),1),h=hOf(w,wide(x)?W:366),tb=x.querySelector&&x.querySelector('table');return tb&&tb.rows.length>4?Math.min(h,200):h};head(bd,40+(D.sec[0]?need(D.sec[0].b[0]):0));const start=pageNo;pg.querySelector(".hr").textContent=cur;let n=0;
+ const need=x=>{const w=wrap(x.cloneNode(true),1),h=hOf(w,wide(x)?W:357),tb=x.querySelector&&x.querySelector('table');return tb&&tb.rows.length>4?Math.min(h,200):h};head(bd,40+(D.sec[0]?need(D.sec[0].b[0]):0));const start=pageNo;pg.querySelector(".hr").textContent=cur;let n=0;
  const U=[],mkh=(c,x)=>{const h=document.createElement("div");h.className=c;h.textContent=x;U.push({k:"h",e:h})};
  D.sec.forEach((s,k)=>{if(s.h)mkh(k&&AB.test(s.h)?"h ab":"h",s.h);s.b.forEach(x=>{n++;const w=wide(x);U.push({k:w?"w":"n",e:wrap(x,n)})})});
- let ans=null;if(S.q&&D.Q.length){const ABC=S.l==="en"?["a","b","c","d","e"]:["א","ב","ג","ד","ה"],key=[];mkh("qh",t.qh);
-  D.Q.forEach((q,i)=>{const o=q[1].slice(1),k=(i*3+D.di*5+1)%q[1].length;o.splice(k,0,q[1][0]);key.push((i+1)+"–"+ABC[k]);const e=document.createElement("div");e.className="b qq";e.innerHTML='<b>'+(i+1)+". "+q[0]+'</b>'+o.map((z,j)=>'<span>☐ '+ABC[j]+") "+z+'</span>').join("");U.push({k:"n",e})});
+ let ans=null;if(S.q&&D.Q.length){const ABC=S.l==="en"?["a","b","c","d","e"]:["א","ב","ג","ד","ה"],key=[];mkh("qh",t.qh);const q3=document.createElement("div");q3.className="b q3 q"+(D.Q.length===4?2:Math.min(3,D.Q.length));
+  D.Q.forEach((q,i)=>{const o=q[1].slice(1),k=(i*3+D.di*5+1)%q[1].length;o.splice(k,0,q[1][0]);key.push((i+1)+"–"+ABC[k]);const e=document.createElement("div");e.className="qq";e.innerHTML='<b>'+(i+1)+". "+q[0]+'</b>'+o.map((z,j)=>'<span>☐ '+ABC[j]+") "+z+'</span>').join("");q3.appendChild(e)});U.push({k:"w",e:q3});
   ans=document.createElement("div");ans.className="an";ans.textContent=t.an+": "+key.join(" · ")}
  let i=0;const take=()=>{const r=[];while(i<U.length&&U[i].k==="n")r.push(U[i++].e);return r},more=()=>U[i]&&U[i].k==="h"&&!AMUD.test(U[i].e.textContent)&&U[i+1]&&U[i+1].k==="n"?[U[i++].e,...take()]:null;
- while(i<U.length){const u=U[i];if(u.k==="n")flow(take(),more);else{i++;if(u.k==="w")full(u.e);else{const x=U[i];let h=0;if(x){h=hOf(x.e,x.k==="w"?W:366);const tb=x.e.querySelector("table");if(tb&&tb.rows.length>4)h=Math.min(h,200)}head(u.e,h+4)}}}
+ while(i<U.length){const u=U[i];if(u.k==="n")flow(take(),more);else{i++;if(u.k==="w")full(u.e);else{const x=U[i];let h=0;if(x){h=hOf(x.e,x.k==="w"?W:357);const tb=x.e.querySelector("table");if(tb&&tb.rows.length>4)h=Math.min(h,200);if(x.e.classList.contains("q3"))h+=30}head(u.e,h+4)}}}
  if(ans){if(y+30<=HT+6){inn.appendChild(ans);y+=30}else full(ans)}
  return at||[...B.children].indexOf(bd.closest(".pg"))+1}
-async function start(){const me=++run;PDF=null;bar();msg(t.ld);B=$("#book");B.replaceChildren();document.title=t.ms+" "+name()+(S.d==="all"?"":" "+t.df+" "+lab(S.d))+" · משנה שלי";
+async function start(){const me=++run;PDF=null;bar();msg(t.ld);B=$("#book");B.replaceChildren();B.style.transform="none";B.style.height="";B.style.width="816px";document.title=t.ms+" "+name()+(S.d==="all"?"":" "+t.df+" "+lab(S.d))+" · משנה שלי";
  try{history.replaceState(null,"","?m="+S.m+"&d="+S.d+"&l="+S.l+"&v="+S.v+(S.q?"":"&q=0")+(S.g?"&g="+S.g:"")+(S.a?"&a="+S.a:"")+(S.b?"&b="+S.b:""))}catch(e){}
  try{let L=A[S.m].d;const all=S.d==="all";if(all){let a=Math.max(0,L.indexOf(S.a)),b=L.indexOf(S.b);if(b<0)b=L.length-1;if(b<a)b=a;L=L.slice(a,b+1)}else L=[S.d];
   const R=[],bad=[];for(let i=0;i<L.length;i+=6){const z=await Promise.all(L.slice(i,i+6).map((d,j)=>Promise.all([get(d),/r/.test(S.g)?get(d,1):0]).then(([x,g])=>{const o=read(x,d,i+j);o.g=g;return o}).catch(e=>{console.error(e);bad.push(d);return null})));if(me!==run)return;R.push(...z.filter(Boolean));if(all)msg(t.ld+" "+R.length+" / "+L.length)}
