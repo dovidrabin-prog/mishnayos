@@ -121,8 +121,10 @@ async function start(){const me=++run;PDF=null;bar();msg(t.ld);B=$("#book");B.re
    newPage();const ip=document.createElement("div");ip.className="ip";ip.innerHTML='<span class="lg">'+LOGO+'</span><span class="t">'+(S.l==="en"?"My Mishna":"משנה שלי")+'</span><div class="u">'+LK+'</div><div class="qh">'+t.toc+'</div><div class="toc"></div>';inn.appendChild(ip);const toc=ip.querySelector(".toc");if(L.length>80)toc.classList.add("k");cur="";newPage();
    for(const D of R){const s=daf(D,false);const e=document.createElement("div");e.innerHTML='<b>'+t.df+" "+lab(D.d)+'</b><span>'+PN(s)+'</span>';toc.appendChild(e);if(R.indexOf(D)%8===7)await new Promise(z=>setTimeout(z))}}
   else{newPage();daf(R[0],true);const f=B.lastChild.querySelector(".ft");f.innerHTML+=' · '+LK}
-  mz().replaceChildren();scale();$("#sh").disabled=$("#pr").disabled=false;msg(B.children.length+" "+(B.children.length===1?t.pg1:t.pg)+(bad.length?". ⚠️ "+t.mis+": "+bad.map(lab).join(", "):"")+(all&&B.children.length>12?". "+t.nt:""));window.READY=B.children.length
+  mz().replaceChildren();fitAll();scale();$("#sh").disabled=$("#pr").disabled=false;msg(B.children.length+" "+(B.children.length===1?t.pg1:t.pg)+(bad.length?". ⚠️ "+t.mis+": "+bad.map(lab).join(", "):"")+(all&&B.children.length>12?". "+t.nt:""));window.READY=B.children.length
  }catch(e){if(me===run){msg(t.er);window.READY=-1;console.error(e)}}}
+// last check: a page that is still too long (another phone, another font) is made a little smaller, so nothing runs into the page number
+function fitAll(){const b=$("#book"),k=b.style.transform;b.style.transform="none";document.querySelectorAll(".pg:not(.vp) .in").forEach(n=>{const o=n.getBoundingClientRect();let m=0;[...n.children].forEach(e=>{m=Math.max(m,e.getBoundingClientRect().bottom)});const h=m-o.top;if(h>o.height){n.style.transformOrigin="top center";n.style.transform="scale("+(o.height/h).toFixed(4)+")"}});b.style.transform=k}
 function scale(){const v=$("#view"),b=$("#book"),k=Math.min(1,(v.clientWidth-24)/816);b.style.width="816px";b.style.transform=k<1?"scale("+k+")":"";b.style.transformOrigin=document.documentElement.dir==="rtl"?"top right":"top left";b.style.height=k<1?(b.children.length*1070*k)+"px":"";b.style.marginInline=k<1?"0":"auto"}
 addEventListener("resize",scale);
 // ---- PDF file: every page as a sharp picture
