@@ -222,7 +222,7 @@ const ROBE=(x,y,s=1,k="#5c6bc0")=>_g(x,y,s,`<path d="M-10 -44h20l16 14l-8 8l-6 -
 const SEAY=(x,y,w,li)=>`<rect x="${x-w/2}" y="${y-22}" width="${w}" height="22" rx="7" fill="#4fc3f7" stroke="#0277bd" stroke-width="2"/><path d="M${x-w/2+8} ${y-11}q6 -6 12 0t12 0t12 0t12 0" stroke="#fff" stroke-width="2.4" fill="none"/>`;
 const ASH=(x,y,s=1)=>TREE(x,y,s)+`<circle cx="${x}" cy="${y-37*s}" r="${9*s}" fill="#ffd54f" stroke="#b28704" stroke-width="1.800"/>`;
 const PENC=(x,y,s=1)=>_g(x,y,s,`<path d="M-20 -30h40v30h-40Z" fill="#fff" stroke="#455a64" stroke-width="2.2"/>`);
-const RYE=R("Rabbi Eliezer","רבי אליעזר","רבי אליעזר"),RYO=R("Rabbi Yose","רבי יוסי","רבי יוסי"),RAK=R("Rabbi Akiva","רבי עקיבא","רבי עקיבא"),RSG=R("Rabban Shimon ben Gamliel","רבן שמעון בן גמליאל","רבן שמעון בן גמליאל"),RSGV=R("Rabban Shimon ben Gamliel ✓","רבן שמעון בן גמליאל ✓","רבן שמעון בן גמליאל ✓");
+const RYE=R("Rabbi Eliezer","רבי אליעזר","רבי אליעזר"),RYO=R("Rabbi Yosi","רבי יוסי","רבי יוסי"),RAK=R("Rabbi Akiva","רבי עקיבא","רבי עקיבא"),RSG=R("Rabban Shimon ben Gamliel","רבן שמעון בן גמליאל","רבן שמעון בן גמליאל"),RSGV=R("Rabban Shimon ben Gamliel ✓","רבן שמעון בן גמליאל ✓","רבן שמעון בן גמליאל ✓");
 const MRK=(x,y,s=1)=>_g(x,y,s,`<rect x="-24" y="-16" width="21" height="16" rx="5" fill="#90a4ae" stroke="#37474f" stroke-width="2.2"/><rect x="3" y="-16" width="21" height="16" rx="5" fill="#90a4ae" stroke="#37474f" stroke-width="2.2"/><rect x="-14" y="-33" width="28" height="17" rx="5" fill="#b0bec5" stroke="#37474f" stroke-width="2.2"/>`);
 const STO=(x,y,k="#bcaaa4")=>`<ellipse cx="${x}" cy="${y-7}" rx="11" ry="7.500" fill="${k}" stroke="#5d4037" stroke-width="2"/>`;
 const BRL=(x,y,s=1,f="#8e24aa")=>_g(x,y,s,`<path d="M-15 -42h30q9 21 0 42h-30q-9 -21 0 -42Z" fill="#c69c6d" stroke="#5d4037" stroke-width="2.4"/><path d="M-19 -30h38M-19 -12h38" stroke="#5d4037" stroke-width="2.4"/><ellipse cy="-42" rx="15" ry="4" fill="${f}" stroke="#5d4037" stroke-width="2"/>`);
@@ -307,7 +307,7 @@ const TIME=R("wrong time","חוץ לזמנו","פאלטשע צייט"),PLC=R("wr
 const PIG=R("piggul","פיגול","פיגול"),PSL=R("pasul","פסול","פסול"),KSH=R("kosher","כשר","כשר"),MRO=R("tomorrow","למחר","מארגן");
 // small round thought: "tomorrow" near a thing
 const TMR=(c,y,li,w=80)=>`<rect x="${c-w/2}" y="${y}" width="${w}" height="25" rx="11" fill="#fff" stroke="${RD}" stroke-width="2" stroke-dasharray="5 3"/>`+TX(c,y+17.5,L(MRO,li),w-8,{fs:13.5,c:RD,fw:900});
-const RYSE=R("Rabbi Yose","רבי יוסי","רבי יוסי"),RYHU=R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),RMEI=R("Rabbi Meir","רבי מאיר","רבי מאיר");
+const RYSE=R("Rabbi Yosi","רבי יוסי","רבי יוסי"),RYHU=R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),RMEI=R("Rabbi Meir","רבי מאיר","רבי מאיר");
 // menorah; miss = index 0-6 of a missing branch (-1 none)
 const MENR=(x,y,s=1,miss=-1,lit=1)=>_g(x,y,s,`<path d="M-14 0h28M-9 -4h18M0 0v-62" stroke="#b28704" stroke-width="5" fill="none"/>`+[0,1,2,3,4,5,6].map(i=>{const a=(i-3)*13;if(i==miss)return `<path d="M${a} -72v14" stroke="#c62828" stroke-width="2" stroke-dasharray="3 3"/>`;return (i==3?"":`<path d="M0 ${-14-(3-Math.abs(i-3))*9}Q${a} ${-14-(3-Math.abs(i-3))*9} ${a} -60" stroke="#e0a800" stroke-width="4" fill="none"/>`)+`<path d="M${a-5} -62h10l-2 5h-6Z" fill="#ffca28" stroke="#8d6e00" stroke-width="1.2"/>`+(lit?`<path d="M${a} -74q5 7 0 11q-5 -4 0 -11Z" fill="#ff7043"/>`:"")}).join(""));
 const MEZZ=(x,y,s=1)=>_g(x,y,s,`<rect x="-9" y="-50" width="18" height="50" rx="6" fill="#d7ccc8" stroke="#5d4037" stroke-width="2.2"/><path d="M-4 -40h8M-4 -34h8M-4 -28h8" stroke="#5d4037" stroke-width="1.4"/>`+T(0,-12,"ש",{fs:13,c:"#5d4037",fw:900}));
@@ -735,7 +735,7 @@ QHON2=(x,y,s=1)=>_g(x,y,s,`<path d="M-17 0q0 -26 17 -30q17 4 17 30Z" fill="#fff8
 const QWM3=(x,y,s=1,bad=0)=>QWML(x,y,s)+(bad?_g(x,y,s,`<path d="M-12 -32a22 15 0 0 0 0 26q14 4 24 0a22 15 0 0 0 0 -26q-12 -4 -24 0Z" fill="#a1887f" stroke="#4e342e" stroke-width="1.8"/><circle cx="-6" cy="-20" r="4" fill="#4e342e"/><circle cx="6" cy="-14" r="5" fill="#4e342e"/><circle cx="7" cy="-26" r="3" fill="#4e342e"/>`):""),
 QBRL3=(x,y,s,k)=>_g(x,y,s,`<path d="M-17 0q-7 -22 0 -44h34q7 22 0 44Z" fill="${k}" stroke="#3e2723" stroke-width="2.2"/><path d="M-20 -13h40M-20 -31h40" stroke="#3e2723" stroke-width="2.6"/>`),
 WN3="#8e4a5c",VG3="#c5a84a",QWI3=R("wine","יין","וויין"),QVI3=R("vinegar","חומץ","עסיג"),
-QRA3=R("Rabbi Akiva","רבי עקיבא","רבי עקיבא"),QRO3=R("Rabbi Yose","רבי יוסי","רבי יוסי"),QRS3=R("Rabbi Shimon","רבי שמעון","רבי שמעון"),QCH3=R("Chachamim","חכמים","די חכמים"),
+QRA3=R("Rabbi Akiva","רבי עקיבא","רבי עקיבא"),QRO3=R("Rabbi Yosi","רבי יוסי","רבי יוסי"),QRS3=R("Rabbi Shimon","רבי שמעון","רבי שמעון"),QCH3=R("Chachamim","חכמים","די חכמים"),
 QTX3=(c,y,t,li,k=BL,fs=15,w=230)=>TX(c,y,L(t,li),w,{fs,c:k,fw:900}),
 QB3=R("bikkurim","ביכורים","ביכורים"),QT3=R("terumah","תרומה","תרומה"),QM3=R("maaser rishon","מעשר ראשון","מעשר ראשון"),QS3=R("maaser sheni","מעשר שני","מעשר שני");
 
@@ -818,7 +818,7 @@ QJTP11=(x,y,s,d,k)=>_g(x,y,s,`<g transform="rotate(${100*d})">`+QJR5(0,18,1,k)+`
 QLOG11=(x,y,s=1)=>_g(x,y,s,`<rect x="-28" y="-56" width="56" height="56" fill="#e3f2fd" stroke="#0d47a1" stroke-width="2.2"/>`+[1,2,3,4,5,6,7].map(i=>`<path d="M${-28+i*7} -56v56M-28 ${-56+i*7}h56" stroke="#90caf9" stroke-width="1"/>`).join("")+`<rect x="-28" y="-7" width="7" height="7" fill="#c62828"/>`),
 QKRS11=(x,y,s=1)=>QBKT4(x,y,s)+QTRI(x,y-26*s,0,1.1*s),
 QCOW11=(x,y,s,d,own,li)=>BULL(x,y,s,d),
-Q7L11=[["water","מים","וואסער","#4fc3f7"],["dew","טל","טוי","#b3e5fc"],["wine","יין","וויין","#8e4a5c"],["oil","שמן","אייל","#fdd835"],["bee honey","דבש דבורים","בינען האניג","#ffa000"],["milk","חלב","מילך","#ffffff"],["blood","דם","בלוט","#c62828"]];
+Q7L11=[["water","מים","וואסער","#4fc3f7"],["dew","טל","טוי","#b3e5fc"],["wine","יין","וויין","#8e4a5c"],["oil","שמן","בוימל","#fdd835"],["bee honey","דבש דבורים","בינען האניג","#ffa000"],["milk","חלב","מילך","#ffffff"],["blood","דם","בלוט","#c62828"]];
 
 const QMSH1=(x,y,s=1)=>_g(x,y,s,`<path d="M-6 0q-2 -12 -1 -18h14q1 6 -1 18Z" fill="#fff8e1" stroke="#6d4c41" stroke-width="2"/><path d="M-22 -16q2 -20 22 -20t22 20Z" fill="#a1743f" stroke="#5d3a1a" stroke-width="2.2"/>`),
 QLF1=(x,y,s=1,k="#3f51b5")=>_g(x,y,s,`<path d="M0 0v-34M0 -12q-14 -2 -16 -14q14 0 16 14M0 -18q14 -2 16 -14q-14 0 -16 14" stroke="#33691e" stroke-width="2" fill="#7cb342"/><circle cy="-38" r="5" fill="${k}"/>`),
@@ -912,7 +912,7 @@ QGET4=(x,y,s)=>_g(x,y,s,`<path d="M-18 -46h36v46h-36Z" fill="#fffde7" stroke="#6
 QRNG4=(x,y,s)=>_g(x,y,s,`<circle cx="0" cy="0" r="12" fill="none" stroke="#d4a017" stroke-width="5"/>`),
 QPIE4=(x,y,r,f,k="#ce93d8")=>{const a=2*Math.PI*f-Math.PI/2;return `<circle cx="${x}" cy="${y}" r="${r}" fill="#eceff1" stroke="#6a1b9a" stroke-width="2.600"/>`+(f>=1?`<circle cx="${x}" cy="${y}" r="${r}" fill="${k}" stroke="#6a1b9a" stroke-width="2.600"/>`:`<path d="M${x} ${y}V${y-r}A${r} ${r} 0 ${f>.5?1:0} 1 ${x+r*Math.cos(a)} ${y+r*Math.sin(a)}Z" fill="${k}" stroke="#6a1b9a" stroke-width="1.800"/>`)},
 QCOR4=(x,y,s,d)=>_g(x,y,s,`<g transform="scale(${d},1)"><path d="M-34 0v-52M-34 0h60" stroke="#6d4c1d" stroke-width="5" fill="none"/></g>`),
-QYO4=R("Rabbi Yose","רבי יוסי","רבי יוסי");
+QYO4=R("Rabbi Yosi","רבי יוסי","רבי יוסי");
 
 const QLMP5=(x,y,k,b)=>`<path d="M${x-26} ${y}q-2 -14 10 -14q2 -12 14 -11q12 -2 14 10q14 0 14 15Z" fill="${k}" stroke="${b}" stroke-width="2.200"/><path d="M${x-12} ${y-14}q6 4 12 1M${x+2} ${y-4}q8 -2 12 -8" stroke="${b}" stroke-width="1.600" fill="none"/>`,
 QGRV5=(x,y,s,w)=>_g(x,y,s,`<path d="M-34 0v-10q0 -12 34 -12t34 12v10Z" fill="${w?"#fafafa":"#bdbdbd"}" stroke="#616161" stroke-width="2.400"/>`+(w?`<path d="M-22 -14v8M-6 -18v9M10 -17v8M24 -12v7" stroke="#b0bec5" stroke-width="2.600"/>`:"")),
@@ -1041,7 +1041,7 @@ const ROBE=(x,y,s=1,k="#5c6bc0")=>_g(x,y,s,`<path d="M-10 -44h20l16 14l-8 8l-6 -
 const SEAY=(x,y,w,li)=>`<rect x="${x-w/2}" y="${y-22}" width="${w}" height="22" rx="7" fill="#4fc3f7" stroke="#0277bd" stroke-width="2"/><path d="M${x-w/2+8} ${y-11}q6 -6 12 0t12 0t12 0t12 0" stroke="#fff" stroke-width="2.4" fill="none"/>`;
 const ASH=(x,y,s=1)=>TREE(x,y,s)+`<circle cx="${x}" cy="${y-37*s}" r="${9*s}" fill="#ffd54f" stroke="#b28704" stroke-width="1.800"/>`;
 const PENC=(x,y,s=1)=>_g(x,y,s,`<path d="M-20 -30h40v30h-40Z" fill="#fff" stroke="#455a64" stroke-width="2.2"/>`);
-const RYE=R("Rabbi Eliezer","רבי אליעזר","רבי אליעזר"),RYO=R("Rabbi Yose","רבי יוסי","רבי יוסי"),RAK=R("Rabbi Akiva","רבי עקיבא","רבי עקיבא"),RSG=R("Rabban Shimon ben Gamliel","רבן שמעון בן גמליאל","רבן שמעון בן גמליאל"),RSGV=R("Rabban Shimon ben Gamliel ✓","רבן שמעון בן גמליאל ✓","רבן שמעון בן גמליאל ✓");
+const RYE=R("Rabbi Eliezer","רבי אליעזר","רבי אליעזר"),RYO=R("Rabbi Yosi","רבי יוסי","רבי יוסי"),RAK=R("Rabbi Akiva","רבי עקיבא","רבי עקיבא"),RSG=R("Rabban Shimon ben Gamliel","רבן שמעון בן גמליאל","רבן שמעון בן גמליאל"),RSGV=R("Rabban Shimon ben Gamliel ✓","רבן שמעון בן גמליאל ✓","רבן שמעון בן גמליאל ✓");
 const MRK=(x,y,s=1)=>_g(x,y,s,`<rect x="-24" y="-16" width="21" height="16" rx="5" fill="#90a4ae" stroke="#37474f" stroke-width="2.2"/><rect x="3" y="-16" width="21" height="16" rx="5" fill="#90a4ae" stroke="#37474f" stroke-width="2.2"/><rect x="-14" y="-33" width="28" height="17" rx="5" fill="#b0bec5" stroke="#37474f" stroke-width="2.2"/>`);
 const STO=(x,y,k="#bcaaa4")=>`<ellipse cx="${x}" cy="${y-7}" rx="11" ry="7.500" fill="${k}" stroke="#5d4037" stroke-width="2"/>`;
 const BRL=(x,y,s=1,f="#8e24aa")=>_g(x,y,s,`<path d="M-15 -42h30q9 21 0 42h-30q-9 -21 0 -42Z" fill="#c69c6d" stroke="#5d4037" stroke-width="2.4"/><path d="M-19 -30h38M-19 -12h38" stroke="#5d4037" stroke-width="2.4"/><ellipse cy="-42" rx="15" ry="4" fill="${f}" stroke="#5d4037" stroke-width="2"/>`);
@@ -1126,7 +1126,7 @@ const TIME=R("wrong time","חוץ לזמנו","פאלטשע צייט"),PLC=R("wr
 const PIG=R("piggul","פיגול","פיגול"),PSL=R("pasul","פסול","פסול"),KSH=R("kosher","כשר","כשר"),MRO=R("tomorrow","למחר","מארגן");
 // small round thought: "tomorrow" near a thing
 const TMR=(c,y,li,w=80)=>`<rect x="${c-w/2}" y="${y}" width="${w}" height="25" rx="11" fill="#fff" stroke="${RD}" stroke-width="2" stroke-dasharray="5 3"/>`+TX(c,y+17.5,L(MRO,li),w-8,{fs:13.5,c:RD,fw:900});
-const RYSE=R("Rabbi Yose","רבי יוסי","רבי יוסי"),RYHU=R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),RMEI=R("Rabbi Meir","רבי מאיר","רבי מאיר");
+const RYSE=R("Rabbi Yosi","רבי יוסי","רבי יוסי"),RYHU=R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),RMEI=R("Rabbi Meir","רבי מאיר","רבי מאיר");
 // menorah; miss = index 0-6 of a missing branch (-1 none)
 const MENR=(x,y,s=1,miss=-1,lit=1)=>_g(x,y,s,`<path d="M-14 0h28M-9 -4h18M0 0v-62" stroke="#b28704" stroke-width="5" fill="none"/>`+[0,1,2,3,4,5,6].map(i=>{const a=(i-3)*13;if(i==miss)return `<path d="M${a} -72v14" stroke="#c62828" stroke-width="2" stroke-dasharray="3 3"/>`;return (i==3?"":`<path d="M0 ${-14-(3-Math.abs(i-3))*9}Q${a} ${-14-(3-Math.abs(i-3))*9} ${a} -60" stroke="#e0a800" stroke-width="4" fill="none"/>`)+`<path d="M${a-5} -62h10l-2 5h-6Z" fill="#ffca28" stroke="#8d6e00" stroke-width="1.2"/>`+(lit?`<path d="M${a} -74q5 7 0 11q-5 -4 0 -11Z" fill="#ff7043"/>`:"")}).join(""));
 const MEZZ=(x,y,s=1)=>_g(x,y,s,`<rect x="-9" y="-50" width="18" height="50" rx="6" fill="#d7ccc8" stroke="#5d4037" stroke-width="2.2"/><path d="M-4 -40h8M-4 -34h8M-4 -28h8" stroke="#5d4037" stroke-width="1.4"/>`+T(0,-12,"ש",{fs:13,c:"#5d4037",fw:900}));
@@ -1554,7 +1554,7 @@ QHON2=(x,y,s=1)=>_g(x,y,s,`<path d="M-17 0q0 -26 17 -30q17 4 17 30Z" fill="#fff8
 const QWM3=(x,y,s=1,bad=0)=>QWML(x,y,s)+(bad?_g(x,y,s,`<path d="M-12 -32a22 15 0 0 0 0 26q14 4 24 0a22 15 0 0 0 0 -26q-12 -4 -24 0Z" fill="#a1887f" stroke="#4e342e" stroke-width="1.8"/><circle cx="-6" cy="-20" r="4" fill="#4e342e"/><circle cx="6" cy="-14" r="5" fill="#4e342e"/><circle cx="7" cy="-26" r="3" fill="#4e342e"/>`):""),
 QBRL3=(x,y,s,k)=>_g(x,y,s,`<path d="M-17 0q-7 -22 0 -44h34q7 22 0 44Z" fill="${k}" stroke="#3e2723" stroke-width="2.2"/><path d="M-20 -13h40M-20 -31h40" stroke="#3e2723" stroke-width="2.6"/>`),
 WN3="#8e4a5c",VG3="#c5a84a",QWI3=R("wine","יין","וויין"),QVI3=R("vinegar","חומץ","עסיג"),
-QRA3=R("Rabbi Akiva","רבי עקיבא","רבי עקיבא"),QRO3=R("Rabbi Yose","רבי יוסי","רבי יוסי"),QRS3=R("Rabbi Shimon","רבי שמעון","רבי שמעון"),QCH3=R("Chachamim","חכמים","די חכמים"),
+QRA3=R("Rabbi Akiva","רבי עקיבא","רבי עקיבא"),QRO3=R("Rabbi Yosi","רבי יוסי","רבי יוסי"),QRS3=R("Rabbi Shimon","רבי שמעון","רבי שמעון"),QCH3=R("Chachamim","חכמים","די חכמים"),
 QTX3=(c,y,t,li,k=BL,fs=15,w=230)=>TX(c,y,L(t,li),w,{fs,c:k,fw:900}),
 QB3=R("bikkurim","ביכורים","ביכורים"),QT3=R("terumah","תרומה","תרומה"),QM3=R("maaser rishon","מעשר ראשון","מעשר ראשון"),QS3=R("maaser sheni","מעשר שני","מעשר שני");
 
@@ -1637,7 +1637,7 @@ QJTP11=(x,y,s,d,k)=>_g(x,y,s,`<g transform="rotate(${100*d})">`+QJR5(0,18,1,k)+`
 QLOG11=(x,y,s=1)=>_g(x,y,s,`<rect x="-28" y="-56" width="56" height="56" fill="#e3f2fd" stroke="#0d47a1" stroke-width="2.2"/>`+[1,2,3,4,5,6,7].map(i=>`<path d="M${-28+i*7} -56v56M-28 ${-56+i*7}h56" stroke="#90caf9" stroke-width="1"/>`).join("")+`<rect x="-28" y="-7" width="7" height="7" fill="#c62828"/>`),
 QKRS11=(x,y,s=1)=>QBKT4(x,y,s)+QTRI(x,y-26*s,0,1.1*s),
 QCOW11=(x,y,s,d,own,li)=>BULL(x,y,s,d),
-Q7L11=[["water","מים","וואסער","#4fc3f7"],["dew","טל","טוי","#b3e5fc"],["wine","יין","וויין","#8e4a5c"],["oil","שמן","אייל","#fdd835"],["bee honey","דבש דבורים","בינען האניג","#ffa000"],["milk","חלב","מילך","#ffffff"],["blood","דם","בלוט","#c62828"]];
+Q7L11=[["water","מים","וואסער","#4fc3f7"],["dew","טל","טוי","#b3e5fc"],["wine","יין","וויין","#8e4a5c"],["oil","שמן","בוימל","#fdd835"],["bee honey","דבש דבורים","בינען האניג","#ffa000"],["milk","חלב","מילך","#ffffff"],["blood","דם","בלוט","#c62828"]];
 
 const QMSH1=(x,y,s=1)=>_g(x,y,s,`<path d="M-6 0q-2 -12 -1 -18h14q1 6 -1 18Z" fill="#fff8e1" stroke="#6d4c41" stroke-width="2"/><path d="M-22 -16q2 -20 22 -20t22 20Z" fill="#a1743f" stroke="#5d3a1a" stroke-width="2.2"/>`),
 QLF1=(x,y,s=1,k="#3f51b5")=>_g(x,y,s,`<path d="M0 0v-34M0 -12q-14 -2 -16 -14q14 0 16 14M0 -18q14 -2 16 -14q-14 0 -16 14" stroke="#33691e" stroke-width="2" fill="#7cb342"/><circle cy="-38" r="5" fill="${k}"/>`),
@@ -1731,7 +1731,7 @@ QGET4=(x,y,s)=>_g(x,y,s,`<path d="M-18 -46h36v46h-36Z" fill="#fffde7" stroke="#6
 QRNG4=(x,y,s)=>_g(x,y,s,`<circle cx="0" cy="0" r="12" fill="none" stroke="#d4a017" stroke-width="5"/>`),
 QPIE4=(x,y,r,f,k="#ce93d8")=>{const a=2*Math.PI*f-Math.PI/2;return `<circle cx="${x}" cy="${y}" r="${r}" fill="#eceff1" stroke="#6a1b9a" stroke-width="2.600"/>`+(f>=1?`<circle cx="${x}" cy="${y}" r="${r}" fill="${k}" stroke="#6a1b9a" stroke-width="2.600"/>`:`<path d="M${x} ${y}V${y-r}A${r} ${r} 0 ${f>.5?1:0} 1 ${x+r*Math.cos(a)} ${y+r*Math.sin(a)}Z" fill="${k}" stroke="#6a1b9a" stroke-width="1.800"/>`)},
 QCOR4=(x,y,s,d)=>_g(x,y,s,`<g transform="scale(${d},1)"><path d="M-34 0v-52M-34 0h60" stroke="#6d4c1d" stroke-width="5" fill="none"/></g>`),
-QYO4=R("Rabbi Yose","רבי יוסי","רבי יוסי");
+QYO4=R("Rabbi Yosi","רבי יוסי","רבי יוסי");
 
 const QLMP5=(x,y,k,b)=>`<path d="M${x-26} ${y}q-2 -14 10 -14q2 -12 14 -11q12 -2 14 10q14 0 14 15Z" fill="${k}" stroke="${b}" stroke-width="2.200"/><path d="M${x-12} ${y-14}q6 4 12 1M${x+2} ${y-4}q8 -2 12 -8" stroke="${b}" stroke-width="1.600" fill="none"/>`,
 QGRV5=(x,y,s,w)=>_g(x,y,s,`<path d="M-34 0v-10q0 -12 34 -12t34 12v10Z" fill="${w?"#fafafa":"#bdbdbd"}" stroke="#616161" stroke-width="2.400"/>`+(w?`<path d="M-22 -14v8M-6 -18v9M10 -17v8M24 -12v7" stroke="#b0bec5" stroke-width="2.600"/>`:"")),
@@ -1853,7 +1853,7 @@ const ROBE=(x,y,s=1,k="#5c6bc0")=>_g(x,y,s,`<path d="M-10 -44h20l16 14l-8 8l-6 -
 const SEAY=(x,y,w,li)=>`<rect x="${x-w/2}" y="${y-22}" width="${w}" height="22" rx="7" fill="#4fc3f7" stroke="#0277bd" stroke-width="2"/><path d="M${x-w/2+8} ${y-11}q6 -6 12 0t12 0t12 0t12 0" stroke="#fff" stroke-width="2.4" fill="none"/>`;
 const ASH=(x,y,s=1)=>TREE(x,y,s)+`<circle cx="${x}" cy="${y-37*s}" r="${9*s}" fill="#ffd54f" stroke="#b28704" stroke-width="1.800"/>`;
 const PENC=(x,y,s=1)=>_g(x,y,s,`<path d="M-20 -30h40v30h-40Z" fill="#fff" stroke="#455a64" stroke-width="2.2"/>`);
-const RYE=R("Rabbi Eliezer","רבי אליעזר","רבי אליעזר"),RYO=R("Rabbi Yose","רבי יוסי","רבי יוסי"),RAK=R("Rabbi Akiva","רבי עקיבא","רבי עקיבא"),RSG=R("Rabban Shimon ben Gamliel","רבן שמעון בן גמליאל","רבן שמעון בן גמליאל"),RSGV=R("Rabban Shimon ben Gamliel ✓","רבן שמעון בן גמליאל ✓","רבן שמעון בן גמליאל ✓");
+const RYE=R("Rabbi Eliezer","רבי אליעזר","רבי אליעזר"),RYO=R("Rabbi Yosi","רבי יוסי","רבי יוסי"),RAK=R("Rabbi Akiva","רבי עקיבא","רבי עקיבא"),RSG=R("Rabban Shimon ben Gamliel","רבן שמעון בן גמליאל","רבן שמעון בן גמליאל"),RSGV=R("Rabban Shimon ben Gamliel ✓","רבן שמעון בן גמליאל ✓","רבן שמעון בן גמליאל ✓");
 const MRK=(x,y,s=1)=>_g(x,y,s,`<rect x="-24" y="-16" width="21" height="16" rx="5" fill="#90a4ae" stroke="#37474f" stroke-width="2.2"/><rect x="3" y="-16" width="21" height="16" rx="5" fill="#90a4ae" stroke="#37474f" stroke-width="2.2"/><rect x="-14" y="-33" width="28" height="17" rx="5" fill="#b0bec5" stroke="#37474f" stroke-width="2.2"/>`);
 const STO=(x,y,k="#bcaaa4")=>`<ellipse cx="${x}" cy="${y-7}" rx="11" ry="7.500" fill="${k}" stroke="#5d4037" stroke-width="2"/>`;
 const BRL=(x,y,s=1,f="#8e24aa")=>_g(x,y,s,`<path d="M-15 -42h30q9 21 0 42h-30q-9 -21 0 -42Z" fill="#c69c6d" stroke="#5d4037" stroke-width="2.4"/><path d="M-19 -30h38M-19 -12h38" stroke="#5d4037" stroke-width="2.4"/><ellipse cy="-42" rx="15" ry="4" fill="${f}" stroke="#5d4037" stroke-width="2"/>`);
@@ -1938,7 +1938,7 @@ const TIME=R("wrong time","חוץ לזמנו","פאלטשע צייט"),PLC=R("wr
 const PIG=R("piggul","פיגול","פיגול"),PSL=R("pasul","פסול","פסול"),KSH=R("kosher","כשר","כשר"),MRO=R("tomorrow","למחר","מארגן");
 // small round thought: "tomorrow" near a thing
 const TMR=(c,y,li,w=80)=>`<rect x="${c-w/2}" y="${y}" width="${w}" height="25" rx="11" fill="#fff" stroke="${RD}" stroke-width="2" stroke-dasharray="5 3"/>`+TX(c,y+17.5,L(MRO,li),w-8,{fs:13.5,c:RD,fw:900});
-const RYSE=R("Rabbi Yose","רבי יוסי","רבי יוסי"),RYHU=R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),RMEI=R("Rabbi Meir","רבי מאיר","רבי מאיר");
+const RYSE=R("Rabbi Yosi","רבי יוסי","רבי יוסי"),RYHU=R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),RMEI=R("Rabbi Meir","רבי מאיר","רבי מאיר");
 // menorah; miss = index 0-6 of a missing branch (-1 none)
 const MENR=(x,y,s=1,miss=-1,lit=1)=>_g(x,y,s,`<path d="M-14 0h28M-9 -4h18M0 0v-62" stroke="#b28704" stroke-width="5" fill="none"/>`+[0,1,2,3,4,5,6].map(i=>{const a=(i-3)*13;if(i==miss)return `<path d="M${a} -72v14" stroke="#c62828" stroke-width="2" stroke-dasharray="3 3"/>`;return (i==3?"":`<path d="M0 ${-14-(3-Math.abs(i-3))*9}Q${a} ${-14-(3-Math.abs(i-3))*9} ${a} -60" stroke="#e0a800" stroke-width="4" fill="none"/>`)+`<path d="M${a-5} -62h10l-2 5h-6Z" fill="#ffca28" stroke="#8d6e00" stroke-width="1.2"/>`+(lit?`<path d="M${a} -74q5 7 0 11q-5 -4 0 -11Z" fill="#ff7043"/>`:"")}).join(""));
 const MEZZ=(x,y,s=1)=>_g(x,y,s,`<rect x="-9" y="-50" width="18" height="50" rx="6" fill="#d7ccc8" stroke="#5d4037" stroke-width="2.2"/><path d="M-4 -40h8M-4 -34h8M-4 -28h8" stroke="#5d4037" stroke-width="1.4"/>`+T(0,-12,"ש",{fs:13,c:"#5d4037",fw:900}));
@@ -2366,7 +2366,7 @@ QHON2=(x,y,s=1)=>_g(x,y,s,`<path d="M-17 0q0 -26 17 -30q17 4 17 30Z" fill="#fff8
 const QWM3=(x,y,s=1,bad=0)=>QWML(x,y,s)+(bad?_g(x,y,s,`<path d="M-12 -32a22 15 0 0 0 0 26q14 4 24 0a22 15 0 0 0 0 -26q-12 -4 -24 0Z" fill="#a1887f" stroke="#4e342e" stroke-width="1.8"/><circle cx="-6" cy="-20" r="4" fill="#4e342e"/><circle cx="6" cy="-14" r="5" fill="#4e342e"/><circle cx="7" cy="-26" r="3" fill="#4e342e"/>`):""),
 QBRL3=(x,y,s,k)=>_g(x,y,s,`<path d="M-17 0q-7 -22 0 -44h34q7 22 0 44Z" fill="${k}" stroke="#3e2723" stroke-width="2.2"/><path d="M-20 -13h40M-20 -31h40" stroke="#3e2723" stroke-width="2.6"/>`),
 WN3="#8e4a5c",VG3="#c5a84a",QWI3=R("wine","יין","וויין"),QVI3=R("vinegar","חומץ","עסיג"),
-QRA3=R("Rabbi Akiva","רבי עקיבא","רבי עקיבא"),QRO3=R("Rabbi Yose","רבי יוסי","רבי יוסי"),QRS3=R("Rabbi Shimon","רבי שמעון","רבי שמעון"),QCH3=R("Chachamim","חכמים","די חכמים"),
+QRA3=R("Rabbi Akiva","רבי עקיבא","רבי עקיבא"),QRO3=R("Rabbi Yosi","רבי יוסי","רבי יוסי"),QRS3=R("Rabbi Shimon","רבי שמעון","רבי שמעון"),QCH3=R("Chachamim","חכמים","די חכמים"),
 QTX3=(c,y,t,li,k=BL,fs=15,w=230)=>TX(c,y,L(t,li),w,{fs,c:k,fw:900}),
 QB3=R("bikkurim","ביכורים","ביכורים"),QT3=R("terumah","תרומה","תרומה"),QM3=R("maaser rishon","מעשר ראשון","מעשר ראשון"),QS3=R("maaser sheni","מעשר שני","מעשר שני");
 
@@ -2449,7 +2449,7 @@ QJTP11=(x,y,s,d,k)=>_g(x,y,s,`<g transform="rotate(${100*d})">`+QJR5(0,18,1,k)+`
 QLOG11=(x,y,s=1)=>_g(x,y,s,`<rect x="-28" y="-56" width="56" height="56" fill="#e3f2fd" stroke="#0d47a1" stroke-width="2.2"/>`+[1,2,3,4,5,6,7].map(i=>`<path d="M${-28+i*7} -56v56M-28 ${-56+i*7}h56" stroke="#90caf9" stroke-width="1"/>`).join("")+`<rect x="-28" y="-7" width="7" height="7" fill="#c62828"/>`),
 QKRS11=(x,y,s=1)=>QBKT4(x,y,s)+QTRI(x,y-26*s,0,1.1*s),
 QCOW11=(x,y,s,d,own,li)=>BULL(x,y,s,d),
-Q7L11=[["water","מים","וואסער","#4fc3f7"],["dew","טל","טוי","#b3e5fc"],["wine","יין","וויין","#8e4a5c"],["oil","שמן","אייל","#fdd835"],["bee honey","דבש דבורים","בינען האניג","#ffa000"],["milk","חלב","מילך","#ffffff"],["blood","דם","בלוט","#c62828"]];
+Q7L11=[["water","מים","וואסער","#4fc3f7"],["dew","טל","טוי","#b3e5fc"],["wine","יין","וויין","#8e4a5c"],["oil","שמן","בוימל","#fdd835"],["bee honey","דבש דבורים","בינען האניג","#ffa000"],["milk","חלב","מילך","#ffffff"],["blood","דם","בלוט","#c62828"]];
 
 const QMSH1=(x,y,s=1)=>_g(x,y,s,`<path d="M-6 0q-2 -12 -1 -18h14q1 6 -1 18Z" fill="#fff8e1" stroke="#6d4c41" stroke-width="2"/><path d="M-22 -16q2 -20 22 -20t22 20Z" fill="#a1743f" stroke="#5d3a1a" stroke-width="2.2"/>`),
 QLF1=(x,y,s=1,k="#3f51b5")=>_g(x,y,s,`<path d="M0 0v-34M0 -12q-14 -2 -16 -14q14 0 16 14M0 -18q14 -2 16 -14q-14 0 -16 14" stroke="#33691e" stroke-width="2" fill="#7cb342"/><circle cy="-38" r="5" fill="${k}"/>`),
@@ -2543,7 +2543,7 @@ QGET4=(x,y,s)=>_g(x,y,s,`<path d="M-18 -46h36v46h-36Z" fill="#fffde7" stroke="#6
 QRNG4=(x,y,s)=>_g(x,y,s,`<circle cx="0" cy="0" r="12" fill="none" stroke="#d4a017" stroke-width="5"/>`),
 QPIE4=(x,y,r,f,k="#ce93d8")=>{const a=2*Math.PI*f-Math.PI/2;return `<circle cx="${x}" cy="${y}" r="${r}" fill="#eceff1" stroke="#6a1b9a" stroke-width="2.600"/>`+(f>=1?`<circle cx="${x}" cy="${y}" r="${r}" fill="${k}" stroke="#6a1b9a" stroke-width="2.600"/>`:`<path d="M${x} ${y}V${y-r}A${r} ${r} 0 ${f>.5?1:0} 1 ${x+r*Math.cos(a)} ${y+r*Math.sin(a)}Z" fill="${k}" stroke="#6a1b9a" stroke-width="1.800"/>`)},
 QCOR4=(x,y,s,d)=>_g(x,y,s,`<g transform="scale(${d},1)"><path d="M-34 0v-52M-34 0h60" stroke="#6d4c1d" stroke-width="5" fill="none"/></g>`),
-QYO4=R("Rabbi Yose","רבי יוסי","רבי יוסי");
+QYO4=R("Rabbi Yosi","רבי יוסי","רבי יוסי");
 
 const QLMP5=(x,y,k,b)=>`<path d="M${x-26} ${y}q-2 -14 10 -14q2 -12 14 -11q12 -2 14 10q14 0 14 15Z" fill="${k}" stroke="${b}" stroke-width="2.200"/><path d="M${x-12} ${y-14}q6 4 12 1M${x+2} ${y-4}q8 -2 12 -8" stroke="${b}" stroke-width="1.600" fill="none"/>`,
 QGRV5=(x,y,s,w)=>_g(x,y,s,`<path d="M-34 0v-10q0 -12 34 -12t34 12v10Z" fill="${w?"#fafafa":"#bdbdbd"}" stroke="#616161" stroke-width="2.400"/>`+(w?`<path d="M-22 -14v8M-6 -18v9M10 -17v8M24 -12v7" stroke="#b0bec5" stroke-width="2.600"/>`:"")),
@@ -2599,19 +2599,19 @@ function g4(li){const d=li?-1:1;let h=TTL(R("Whose was it when maaser was due?",
  RW(46,[[GV,GR],[RM_,GR],[RDY,G,"#c8e6c9"]],1);RW(112,[[RDY,G,"#c8e6c9"],[GV,GR],[RM_,GR]],1);RW(178,[[GV,GR],[TS,RD,"#ffcdd2"],[RM_,GR]],0);
  h=NOTE(h,li,244,R("'Your grain': not the grain of hekdesh","״דגנך״: ולא דגן הקדש","״דגנך״: און נישט פון הקדש"),BL);
  return SV(h,286)}
-function g5(li){const d=li?-1:1;let h=TTL(R("Dough of a non-Jew","עיסת נוכרי","א טייג פון א גוי"),li);
- const JW=R("Jew","ישראל","איד"),NJ=R("non-Jew","נוכרי","גוי");
- h=PNL(h,li,46,106,[[c=>MANF(c-170*d,120,"#6d4c41",1)+QTX3(c-170*d,66,NJ,li,"#6d4c41",13,70)+SACK(c-126*d,118,.7,"#fff8e1")+QARR0(c-96*d,102,34,d)+MANF(c-30*d,120,BL,1)+QTX3(c-30*d,66,JW,li,BL,13,60)+QDGH5(c+22*d,118,.95)+QARR0(c+56*d,102,34,d)+MANF(c+118*d,120,"#6d4c41",1)+CX(c+176*d,100,26),["a Jew kneads a non-Jew's flour for him: free","נוכרי נתן לישראל לעשות לו: פטורה","א איד קנעט פאר א גוי: פטור"],RD]]);
- h+=TT(li,R("The non-Jew gave it to him as a gift","נתנה לו במתנה","דער גוי האט עס אים געגעבן אלס מתנה"),178,15.5);
+function g5(li){const d=li?-1:1;let h=TTL(R("Dough of a goy","עיסת נוכרי","א טייג פון א גוי"),li);
+ const JW=R("Yid","ישראל","איד"),NJ=R("goy","נוכרי","גוי");
+ h=PNL(h,li,46,106,[[c=>MANF(c-170*d,120,"#6d4c41",1)+QTX3(c-170*d,66,NJ,li,"#6d4c41",13,70)+SACK(c-126*d,118,.7,"#fff8e1")+QARR0(c-96*d,102,34,d)+MANF(c-30*d,120,BL,1)+QTX3(c-30*d,66,JW,li,BL,13,60)+QDGH5(c+22*d,118,.95)+QARR0(c+56*d,102,34,d)+MANF(c+118*d,120,"#6d4c41",1)+CX(c+176*d,100,26),["a Yid kneads a goy's flour for him: free","נוכרי נתן לישראל לעשות לו: פטורה","א איד קנעט פאר א גוי: פטור"],RD]]);
+ h+=TT(li,R("The goy gave it to him as a gift","נתנה לו במתנה","דער גוי האט עס אים געגעבן אלס מתנה"),178,15.5);
  h=PNL(h,li,188,90,[[c=>SACK(c-56*d,248,.65,"#fff8e1")+QARR0(c-30*d,234,18,d)+MANF(c+8*d,248,BL,.9)+QDGH5(c+44*d,248,.65)+VV(c+90*d,232,20),["before the kneading: challah","עד שלא גלגל: חייב","פארן קנעטן: חייב"],G],[c=>QDGH5(c-56*d,248,.9)+QARR0(c-22*d,234,22,d)+MANF(c+24*d,248,BL,.9)+CX(c+78*d,232,20),["after the kneading: free","משגלגל: פטור","נאכן קנעטן: פטור"],RD]]);
- h=PNL(h,li,286,104,[[c=>MANF(c-120*d,344,BL,.95)+MANF(c+20*d,344,"#6d4c41",.95)+`<path d="M${c-50*d-44} 342q-3 -40 44 -40t44 40Z" fill="#f3e0b5" stroke="#8d6e00" stroke-width="2.400"/><path d="M${c-50*d} 302v40" stroke="#8d6e00" stroke-width="2.200" stroke-dasharray="4 3"/>`+QTX3(c+124*d,326,R("the Jew's part: enough?","בשל ישראל: כשיעור?","דעם איד׳ס חלק: גענוג?"),li,OR,14.5,170),["a dough together: challah only if the Jew's|own part is enough for it","עיסה בשותפות: חייבת רק אם|בשל ישראל כשיעור חלה","א טייג צוזאמען: חלה נאר אויב דעם איד׳ס|אייגענער חלק איז גענוג"],OR]]);
+ h=PNL(h,li,286,104,[[c=>MANF(c-120*d,344,BL,.95)+MANF(c+20*d,344,"#6d4c41",.95)+`<path d="M${c-50*d-44} 342q-3 -40 44 -40t44 40Z" fill="#f3e0b5" stroke="#8d6e00" stroke-width="2.400"/><path d="M${c-50*d} 302v40" stroke="#8d6e00" stroke-width="2.200" stroke-dasharray="4 3"/>`+QTX3(c+124*d,326,R("the Yid's part: enough?","בשל ישראל: כשיעור?","דעם איד׳ס חלק: גענוג?"),li,OR,14.5,170),["a dough together: challah only if the Yid's|own part is enough for it","עיסה בשותפות: חייבת רק אם|בשל ישראל כשיעור חלה","א טייג צוזאמען: חלה נאר אויב דעם איד׳ס|אייגענער חלק איז גענוג"],OR]]);
  return SV(h,400)}
 function g6(li){const d=li?-1:1;let h=TTL(R("He became a ger, and he has dough","גר שנתגייר והייתה לו עיסה","ער איז געווארן א גר, און האט א טייג"),li,18.5);
  const GER=R("became a ger","נתגייר","געווארן א גר");
  const RW=(c,a,b,ka,kb)=>QSTP3(c-62*d,86,96,a,li,ka)+QARR0(c-11*d,85,14,d)+QSTP3(c+58*d,86,96,b,li,kb);
  h=PNL(h,li,46,84,[[c=>RW(c,QKND3,GER,OR,BL),["kneaded before: free","נעשתה עד שלא נתגייר: פטור","געקנעטן פריער: פטור"],RD],[c=>RW(c,GER,QKND3,BL,OR),["kneaded after: challah","משנתגייר: חייב","געקנעטן דערנאך: חייב"],G]]);
  h=PNL(h,li,138,96,[[c=>QDGH5(c-130*d,198,.9)+T(c-90*d,192,"?",{fs:28,c:RD,fw:900})+QARR0(c-70*d,182,26,d)+QTRI(c-12*d,196,li,.9)+QARR0(c+18*d,182,26,d)+QKOH(c+76*d,198,.9)+QARR0(c+130*d,182,24,-d)+QCON(c+146*d,182)+QCON(c+160*d,182),["a doubt: he takes challah, and sells it to the kohen","ספק: חייב, ומוכרה לכהן","א ספק: ער נעמט חלה, און פארקויפט עס דעם כהן"],OR]]);
- h+=TT(li,R("Which moment counts?","איזה רגע קובע?","וועלכע צייט איז וויכטיג?"),260,15.5);
+ h+=TT(li,R("Which moment counts?","איזה רגע קובע?","אין וועלכע צייט ווענדט עס זיך?"),260,15.5);
  h=MP(h,li,270,106,[[TKN1,c=>QKNE3(c-10*d,340,.95,d),R("when the dough is kneaded","משעת הגלגול","ווען מ׳קנעט דעם טייג"),0,1],[QRA3,c=>OVN(c-30*d,342,.8)+QLOF8(c+34*d,340,.9,"#c98a4a"),R("when it gets a crust in the oven","הקרימה בתנור","ווען עס באקומט א סקארינקע"),0]]);
  return SV(h,386)}
 function g7(li){const d=li?-1:1;let h=TTL(R("Dough of wheat and rice","עיסה מחיטים ומאורז","א טייג פון ווייץ און רייז"),li);
@@ -2619,8 +2619,8 @@ function g7(li){const d=li?-1:1;let h=TTL(R("Dough of wheat and rice","עיסה 
  const MZ=(x,y,s)=>_g(x,y,s,`<circle cx="0" cy="-18" r="19" fill="#f6e3b4" stroke="#8d6e00" stroke-width="2.200"/>`+[[-8,-24],[0,-24],[8,-24],[-8,-16],[0,-16],[8,-16],[0,-8]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="1.700" fill="#8d6e00"/>`).join(""));
  h=PNL(h,li,140,116,[[c=>QMTH8(c-84*d,192,.6)+QEAR1(c-50*d,206,.6)+QARR0(c-32*d,192,16,d)+QTX3(c+20*d,197,QCHA1,li,G,15,60)+MZ(c+78*d,208,.85),["one tastes the wheat:|challah, and matzah on Pesach","יש בה טעם דגן: חלה,|ויוצאים בה בפסח","מ׳שפירט דעם ווייץ: חלה,|און מצה פסח"],G],[c=>QMTH8(c-84*d,192,.6)+QRIC3(c-46*d,204,.8)+QARR0(c-24*d,192,16,d)+QTX3(c+24*d,197,QCHA1,li,GR,15,60)+MZ(c+80*d,208,.85)+`<path d="M${c+80*d-20} 206l40 -34" stroke="#c62828" stroke-width="4"/>`+CX(c+24*d,172,15),["one doesn't taste it:|no challah, no matzah","אין בה טעם דגן:|לא חלה ולא מצה","מ׳שפירט נישט:|נישט חלה, נישט מצה"],RD]]);
  return SV(h,266)}
-function g8(li){const d=li?-1:1;let h=TTL(R("Tevel sourdough in a finished dough","שאור של טבל בעיסה מתוקנת","טבל זויערטייג אין א געמאכטן טייג"),li,18.5);
- const TV=R("tevel","טבל","טבל"),DN=R("done","מתוקנת","געמאכט");
+function g8(li){const d=li?-1:1;let h=TTL(R("Tevel sourdough in a finished dough","שאור של טבל בעיסה מתוקנת","טבל זויערטייג אין א פארטיגן טייג"),li,18.5);
+ const TV=R("tevel","טבל","טבל"),DN=R("done","מתוקנת","פארטיג");
  h=PNL(h,li,46,94,[[c=>QDGH5(c-110*d,106,.6,"#e6a35c")+QTX3(c-164*d,102,TV,li,RD,15,54)+QARR0(c-84*d,94,40,d)+QDGH5(c+0*d,106,1.15)+QTX3(c+78*d,102,DN,li,G,15,80),["challah wasn't taken from the sourdough","לא הורמה חלה מן השאור","פון דעם זויערטייג האט מען נישט גענומען חלה"],GR]]);
  h+=TT(li,R("Has he other flour?","יש לו פרנסה ממקום אחר?","האט ער נאך מעל?"),166,15.5);
  h=PNL(h,li,176,124,[[c=>SACK(c-88*d,236,.6,"#fff8e1")+T(c-62*d,228,"+",{fs:18,c:GR,fw:900})+QDGH5(c-36*d,236,.5,"#e6a35c")+T(c-8*d,229,"=",{fs:18,c:GR,fw:900})+QTX3(c+28*d,229,NM4("5/4"),li,G,18,40)+QARR0(c+52*d,222,14,d)+_g(c+88*d,236,.65,QTRI(0,0,li,1)),["yes: he makes up five|quarters, challah only for them","כן: משלים לחמשת רבעים,|ומוציא לפי חשבון","יא: ער מאכט פינף פערטל,|חלה נאר דערפאר"],G],[c=>QDGH5(c-44*d,238,1.15,"#e6a35c")+QARR0(c-6*d,222,20,d)+QTRI(c+48*d,236,li,.9),["no: all of it is tevel,|one challah for all","לא: הכול טבל,|חלה אחת על הכול","ניין: אלעס איז טבל,|איין חלה פאר אלעם"],RD]]);
@@ -2636,7 +2636,7 @@ function g10(li){const d=li?-1:1;let h=TTL(R("Its own kind, or another kind","מ
  h+=TT(li,R("How much tevel forbids?","בכמה הטבל אוסר?","מיט וויפיל אסר׳ט טבל?"),182,15.5);
  h=PNL(h,li,192,112,[[c=>`<ellipse cx="${c-60*d}" cy="244" rx="6" ry="4" fill="#c0901e" stroke="#5d4a1a" stroke-width="1.500"/>`+QARR0(c-44*d,244,20,d)+QPL1(c+22*d,258,.8)+CX(c+88*d,240,22),["wheat in wheat:|even one grain","חיטים בחיטים:|בכל שהוא","ווייץ אין ווייץ:|אפילו איין קערל"],RD],[c=>`<ellipse cx="${c-60*d}" cy="244" rx="6" ry="4" fill="#c0901e" stroke="#5d4a1a" stroke-width="1.500"/>`+QARR0(c-44*d,244,20,d)+QRIC3(c+12*d,258,1.3)+QMTH8(c+64*d,244,.65),["wheat in rice:|only if one tastes it","חיטים באורז:|בנותן טעם","ווייץ אין רייז:|נאר אויב מ׳שפירט"],OR]]);
  return SV(h,314)}
-ADDB({"3-1":[R("Kneading","הגלגול","דאס קנעטן"),g1],"3-2":[R("Before and after","לפני ואחרי","פריער און דערנאך"),g2],"3-3":[R("Hekdesh","הקדש","הקדש"),g3],"3-4":[R("Fruit","פירות","פירות"),g4],"3-5":[R("A non-Jew","נוכרי","א גוי"),g5],"3-6":[R("The ger","הגר","דער גר"),g6],"3-7":[R("Rice","אורז","רייז"),g7],"3-8":[R("Sourdough","שאור","זויערטייג"),g8],"3-9":[R("Mixed","נתערבו","אויסגעמישט"),g9],"3-10":[R("Kinds","מינים","מינים"),g10]},"challah");
+ADDB({"3-1":[R("Kneading","הגלגול","דאס קנעטן"),g1],"3-2":[R("Before and after","לפני ואחרי","פריער און דערנאך"),g2],"3-3":[R("Hekdesh","הקדש","הקדש"),g3],"3-4":[R("Fruit","פירות","פירות"),g4],"3-5":[R("A goy","נוכרי","א גוי"),g5],"3-6":[R("The ger","הגר","דער גר"),g6],"3-7":[R("Rice","אורז","רייז"),g7],"3-8":[R("Sourdough","שאור","זויערטייג"),g8],"3-9":[R("Mixed","נתערבו","אויסגעמישט"),g9],"3-10":[R("Kinds","מינים","מינים"),g10]},"challah");
 })();
 (function(){
 const OR="#b26a00",PU="#6a1b9a";
@@ -2688,7 +2688,7 @@ const ROBE=(x,y,s=1,k="#5c6bc0")=>_g(x,y,s,`<path d="M-10 -44h20l16 14l-8 8l-6 -
 const SEAY=(x,y,w,li)=>`<rect x="${x-w/2}" y="${y-22}" width="${w}" height="22" rx="7" fill="#4fc3f7" stroke="#0277bd" stroke-width="2"/><path d="M${x-w/2+8} ${y-11}q6 -6 12 0t12 0t12 0t12 0" stroke="#fff" stroke-width="2.4" fill="none"/>`;
 const ASH=(x,y,s=1)=>TREE(x,y,s)+`<circle cx="${x}" cy="${y-37*s}" r="${9*s}" fill="#ffd54f" stroke="#b28704" stroke-width="1.800"/>`;
 const PENC=(x,y,s=1)=>_g(x,y,s,`<path d="M-20 -30h40v30h-40Z" fill="#fff" stroke="#455a64" stroke-width="2.2"/>`);
-const RYE=R("Rabbi Eliezer","רבי אליעזר","רבי אליעזר"),RYO=R("Rabbi Yose","רבי יוסי","רבי יוסי"),RAK=R("Rabbi Akiva","רבי עקיבא","רבי עקיבא"),RSG=R("Rabban Shimon ben Gamliel","רבן שמעון בן גמליאל","רבן שמעון בן גמליאל"),RSGV=R("Rabban Shimon ben Gamliel ✓","רבן שמעון בן גמליאל ✓","רבן שמעון בן גמליאל ✓");
+const RYE=R("Rabbi Eliezer","רבי אליעזר","רבי אליעזר"),RYO=R("Rabbi Yosi","רבי יוסי","רבי יוסי"),RAK=R("Rabbi Akiva","רבי עקיבא","רבי עקיבא"),RSG=R("Rabban Shimon ben Gamliel","רבן שמעון בן גמליאל","רבן שמעון בן גמליאל"),RSGV=R("Rabban Shimon ben Gamliel ✓","רבן שמעון בן גמליאל ✓","רבן שמעון בן גמליאל ✓");
 const MRK=(x,y,s=1)=>_g(x,y,s,`<rect x="-24" y="-16" width="21" height="16" rx="5" fill="#90a4ae" stroke="#37474f" stroke-width="2.2"/><rect x="3" y="-16" width="21" height="16" rx="5" fill="#90a4ae" stroke="#37474f" stroke-width="2.2"/><rect x="-14" y="-33" width="28" height="17" rx="5" fill="#b0bec5" stroke="#37474f" stroke-width="2.2"/>`);
 const STO=(x,y,k="#bcaaa4")=>`<ellipse cx="${x}" cy="${y-7}" rx="11" ry="7.500" fill="${k}" stroke="#5d4037" stroke-width="2"/>`;
 const BRL=(x,y,s=1,f="#8e24aa")=>_g(x,y,s,`<path d="M-15 -42h30q9 21 0 42h-30q-9 -21 0 -42Z" fill="#c69c6d" stroke="#5d4037" stroke-width="2.4"/><path d="M-19 -30h38M-19 -12h38" stroke="#5d4037" stroke-width="2.4"/><ellipse cy="-42" rx="15" ry="4" fill="${f}" stroke="#5d4037" stroke-width="2"/>`);
@@ -2773,7 +2773,7 @@ const TIME=R("wrong time","חוץ לזמנו","פאלטשע צייט"),PLC=R("wr
 const PIG=R("piggul","פיגול","פיגול"),PSL=R("pasul","פסול","פסול"),KSH=R("kosher","כשר","כשר"),MRO=R("tomorrow","למחר","מארגן");
 // small round thought: "tomorrow" near a thing
 const TMR=(c,y,li,w=80)=>`<rect x="${c-w/2}" y="${y}" width="${w}" height="25" rx="11" fill="#fff" stroke="${RD}" stroke-width="2" stroke-dasharray="5 3"/>`+TX(c,y+17.5,L(MRO,li),w-8,{fs:13.5,c:RD,fw:900});
-const RYSE=R("Rabbi Yose","רבי יוסי","רבי יוסי"),RYHU=R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),RMEI=R("Rabbi Meir","רבי מאיר","רבי מאיר");
+const RYSE=R("Rabbi Yosi","רבי יוסי","רבי יוסי"),RYHU=R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),RMEI=R("Rabbi Meir","רבי מאיר","רבי מאיר");
 // menorah; miss = index 0-6 of a missing branch (-1 none)
 const MENR=(x,y,s=1,miss=-1,lit=1)=>_g(x,y,s,`<path d="M-14 0h28M-9 -4h18M0 0v-62" stroke="#b28704" stroke-width="5" fill="none"/>`+[0,1,2,3,4,5,6].map(i=>{const a=(i-3)*13;if(i==miss)return `<path d="M${a} -72v14" stroke="#c62828" stroke-width="2" stroke-dasharray="3 3"/>`;return (i==3?"":`<path d="M0 ${-14-(3-Math.abs(i-3))*9}Q${a} ${-14-(3-Math.abs(i-3))*9} ${a} -60" stroke="#e0a800" stroke-width="4" fill="none"/>`)+`<path d="M${a-5} -62h10l-2 5h-6Z" fill="#ffca28" stroke="#8d6e00" stroke-width="1.2"/>`+(lit?`<path d="M${a} -74q5 7 0 11q-5 -4 0 -11Z" fill="#ff7043"/>`:"")}).join(""));
 const MEZZ=(x,y,s=1)=>_g(x,y,s,`<rect x="-9" y="-50" width="18" height="50" rx="6" fill="#d7ccc8" stroke="#5d4037" stroke-width="2.2"/><path d="M-4 -40h8M-4 -34h8M-4 -28h8" stroke="#5d4037" stroke-width="1.4"/>`+T(0,-12,"ש",{fs:13,c:"#5d4037",fw:900}));
@@ -3201,7 +3201,7 @@ QHON2=(x,y,s=1)=>_g(x,y,s,`<path d="M-17 0q0 -26 17 -30q17 4 17 30Z" fill="#fff8
 const QWM3=(x,y,s=1,bad=0)=>QWML(x,y,s)+(bad?_g(x,y,s,`<path d="M-12 -32a22 15 0 0 0 0 26q14 4 24 0a22 15 0 0 0 0 -26q-12 -4 -24 0Z" fill="#a1887f" stroke="#4e342e" stroke-width="1.8"/><circle cx="-6" cy="-20" r="4" fill="#4e342e"/><circle cx="6" cy="-14" r="5" fill="#4e342e"/><circle cx="7" cy="-26" r="3" fill="#4e342e"/>`):""),
 QBRL3=(x,y,s,k)=>_g(x,y,s,`<path d="M-17 0q-7 -22 0 -44h34q7 22 0 44Z" fill="${k}" stroke="#3e2723" stroke-width="2.2"/><path d="M-20 -13h40M-20 -31h40" stroke="#3e2723" stroke-width="2.6"/>`),
 WN3="#8e4a5c",VG3="#c5a84a",QWI3=R("wine","יין","וויין"),QVI3=R("vinegar","חומץ","עסיג"),
-QRA3=R("Rabbi Akiva","רבי עקיבא","רבי עקיבא"),QRO3=R("Rabbi Yose","רבי יוסי","רבי יוסי"),QRS3=R("Rabbi Shimon","רבי שמעון","רבי שמעון"),QCH3=R("Chachamim","חכמים","די חכמים"),
+QRA3=R("Rabbi Akiva","רבי עקיבא","רבי עקיבא"),QRO3=R("Rabbi Yosi","רבי יוסי","רבי יוסי"),QRS3=R("Rabbi Shimon","רבי שמעון","רבי שמעון"),QCH3=R("Chachamim","חכמים","די חכמים"),
 QTX3=(c,y,t,li,k=BL,fs=15,w=230)=>TX(c,y,L(t,li),w,{fs,c:k,fw:900}),
 QB3=R("bikkurim","ביכורים","ביכורים"),QT3=R("terumah","תרומה","תרומה"),QM3=R("maaser rishon","מעשר ראשון","מעשר ראשון"),QS3=R("maaser sheni","מעשר שני","מעשר שני");
 
@@ -3284,7 +3284,7 @@ QJTP11=(x,y,s,d,k)=>_g(x,y,s,`<g transform="rotate(${100*d})">`+QJR5(0,18,1,k)+`
 QLOG11=(x,y,s=1)=>_g(x,y,s,`<rect x="-28" y="-56" width="56" height="56" fill="#e3f2fd" stroke="#0d47a1" stroke-width="2.2"/>`+[1,2,3,4,5,6,7].map(i=>`<path d="M${-28+i*7} -56v56M-28 ${-56+i*7}h56" stroke="#90caf9" stroke-width="1"/>`).join("")+`<rect x="-28" y="-7" width="7" height="7" fill="#c62828"/>`),
 QKRS11=(x,y,s=1)=>QBKT4(x,y,s)+QTRI(x,y-26*s,0,1.1*s),
 QCOW11=(x,y,s,d,own,li)=>BULL(x,y,s,d),
-Q7L11=[["water","מים","וואסער","#4fc3f7"],["dew","טל","טוי","#b3e5fc"],["wine","יין","וויין","#8e4a5c"],["oil","שמן","אייל","#fdd835"],["bee honey","דבש דבורים","בינען האניג","#ffa000"],["milk","חלב","מילך","#ffffff"],["blood","דם","בלוט","#c62828"]];
+Q7L11=[["water","מים","וואסער","#4fc3f7"],["dew","טל","טוי","#b3e5fc"],["wine","יין","וויין","#8e4a5c"],["oil","שמן","בוימל","#fdd835"],["bee honey","דבש דבורים","בינען האניג","#ffa000"],["milk","חלב","מילך","#ffffff"],["blood","דם","בלוט","#c62828"]];
 
 const QMSH1=(x,y,s=1)=>_g(x,y,s,`<path d="M-6 0q-2 -12 -1 -18h14q1 6 -1 18Z" fill="#fff8e1" stroke="#6d4c41" stroke-width="2"/><path d="M-22 -16q2 -20 22 -20t22 20Z" fill="#a1743f" stroke="#5d3a1a" stroke-width="2.2"/>`),
 QLF1=(x,y,s=1,k="#3f51b5")=>_g(x,y,s,`<path d="M0 0v-34M0 -12q-14 -2 -16 -14q14 0 16 14M0 -18q14 -2 16 -14q-14 0 -16 14" stroke="#33691e" stroke-width="2" fill="#7cb342"/><circle cy="-38" r="5" fill="${k}"/>`),
@@ -3378,7 +3378,7 @@ QGET4=(x,y,s)=>_g(x,y,s,`<path d="M-18 -46h36v46h-36Z" fill="#fffde7" stroke="#6
 QRNG4=(x,y,s)=>_g(x,y,s,`<circle cx="0" cy="0" r="12" fill="none" stroke="#d4a017" stroke-width="5"/>`),
 QPIE4=(x,y,r,f,k="#ce93d8")=>{const a=2*Math.PI*f-Math.PI/2;return `<circle cx="${x}" cy="${y}" r="${r}" fill="#eceff1" stroke="#6a1b9a" stroke-width="2.600"/>`+(f>=1?`<circle cx="${x}" cy="${y}" r="${r}" fill="${k}" stroke="#6a1b9a" stroke-width="2.600"/>`:`<path d="M${x} ${y}V${y-r}A${r} ${r} 0 ${f>.5?1:0} 1 ${x+r*Math.cos(a)} ${y+r*Math.sin(a)}Z" fill="${k}" stroke="#6a1b9a" stroke-width="1.800"/>`)},
 QCOR4=(x,y,s,d)=>_g(x,y,s,`<g transform="scale(${d},1)"><path d="M-34 0v-52M-34 0h60" stroke="#6d4c1d" stroke-width="5" fill="none"/></g>`),
-QYO4=R("Rabbi Yose","רבי יוסי","רבי יוסי");
+QYO4=R("Rabbi Yosi","רבי יוסי","רבי יוסי");
 
 const QLMP5=(x,y,k,b)=>`<path d="M${x-26} ${y}q-2 -14 10 -14q2 -12 14 -11q12 -2 14 10q14 0 14 15Z" fill="${k}" stroke="${b}" stroke-width="2.200"/><path d="M${x-12} ${y-14}q6 4 12 1M${x+2} ${y-4}q8 -2 12 -8" stroke="${b}" stroke-width="1.600" fill="none"/>`,
 QGRV5=(x,y,s,w)=>_g(x,y,s,`<path d="M-34 0v-10q0 -12 34 -12t34 12v10Z" fill="${w?"#fafafa":"#bdbdbd"}" stroke="#616161" stroke-width="2.400"/>`+(w?`<path d="M-22 -14v8M-6 -18v9M10 -17v8M24 -12v7" stroke="#b0bec5" stroke-width="2.600"/>`:"")),
@@ -3451,9 +3451,9 @@ function g6(li){const d=li?-1:1;let h=TTL(R("Challah for doughs of demai","חל�
  h=PNL(h,li,176,98,[[c=>QDGH5(c-60*d,222,.8)+QARR0(c-34*d,210,40,d)+QTDG2(c+38*d,222,.8)+VV(c+92*d,206,20),["tahor for tamei, and from far:|demai is a doubt","מטהור על טמא, ושלא מן|המוקף: דמאי הוא ספק","טהור פאר טמא, פון ווייט:|דמאי איז א ספק"],G],[c=>QDGH5(c-34*d,222,.85,"#9e9d6a")+[0,1,2].map(i=>`<path d="M${c+(-50+i*16)*d} 200q5 -5 0 -10t0 -6" stroke="#7d8a3a" stroke-width="2.400" fill="none"/>`).join("")+CX(c+42*d,206,24),["until it spoils and|nobody can eat it","עד שתסרח,|ואינה ראויה לאדם","ביז עס ווערט פארדארבן|און מ׳קען עס נישט עסן"],RD]]);
  return SV(h,284)}
 function g7(li){const d=li?-1:1;let h=TTL(R("Suria: like Eretz Yisrael, or like outside?","סוריא: כארץ ישראל, או כחוץ לארץ?","סוריא: ווי ארץ ישראל, אדער ווי חוץ לארץ?"),li,18);
- h+=TT(li,R("A Jew works a non-Jew's field for a part of the crop","ישראל אריס לנוכרי: מעשר ושביעית?","א איד ארבעט אויף א גוי׳ס פעלד: מעשר און שמיטה?"),58,15);
+ h+=TT(li,R("A Yid works a goy's field for a part of the crop","ישראל אריס לנוכרי: מעשר ושביעית?","א איד ארבעט אויף א גוי׳ס פעלד: מעשר און שמיטה?"),58,15);
  const FD=(c,y)=>MANF(c-60*d,y,BL,.85)+QEAR1(c-24*d,y,.6)+QEAR1(c-4*d,y,.6)+QEAR1(c+16*d,y,.6);
- h=MP(h,li,68,106,[[QRE,c=>FD(c,136)+VV(c+66*d,118,24),R("maaser and shemittah","מחייב","מעשר און שמיטה"),0],[QRGM4,c=>FD(c,136)+CX(c+66*d,118,24),R("free: the field isn't all a Jew's","פוטר: אין הקרקע של ישראל","פטור: די ערד איז נישט א איד׳ס"),0,1]]);
+ h=MP(h,li,68,106,[[QRE,c=>FD(c,136)+VV(c+66*d,118,24),R("maaser and shemittah","מחייב","מעשר און שמיטה"),0],[QRGM4,c=>FD(c,136)+CX(c+66*d,118,24),R("free: the field isn't all a Yid's","פוטר: אין הקרקע של ישראל","פטור: די ערד איז נישט א איד׳ס"),0,1]]);
  h+=TT(li,R("How many challos?","כמה חלות?","וויפיל חלות?"),198,15.5);
  h=MP(h,li,208,108,[[QRE,c=>QDGH5(c-54*d,278,.9)+QARR0(c-24*d,264,20,d)+QPC4(c+18*d,276,1)+QKOH(c+58*d,280,.8),R("one, as in Eretz Yisrael","חלה אחת, כארץ ישראל","איינע, ווי אין ארץ ישראל"),0],[QRGM4,c=>QDGH5(c-92*d,278,.7)+QARR0(c-64*d,264,14,d)+QPC4(c-34*d,276,.75)+FIR(c-4*d,280,.5)+QPC4(c+38*d,276,.85)+QKOH(c+72*d,280,.8),R("two, as outside","שתי חלות, כחוץ לארץ","צוויי, ווי אין חוץ לארץ"),0,1]]);
  h=NOTE(h,li,324,R("Not the easy side of both: like Rabban Gamliel in both","לא קולו של זה וקולו של זה: כרבן גמליאל בשתיהן","נישט ביידע קולות: ווי רבן גמליאל אין ביידע"),RD);
@@ -3469,7 +3469,7 @@ function g8(li){const d=li?-1:1;let h=TTL(R("Three lands for challah","שלוש 
  return SV(h,420)}
 function g9(li){const d=li?-1:1;let h=TTL(R("What may be given to any kohen?","מה ניתן לכל כהן?","וואס גיט מען פאר יעדן כהן?"),li);
  h=PNL(h,li,46,108,[[c=>BULL(c,104,.6,d),["bechor,|cherem","בכורות,|חרמים","בכור,|חרמים"],G],[c=>[0,1,2,3,4].map(i=>QCON(c-26+i*13,96)).join(""),["firstborn son|and donkey","פדיון הבן|ופטר חמור","פדיון הבן,|פטר חמור"],G],[c=>MEAT(c,106,.8),["foreleg, jaws,|stomach","זרוע, לחיים|וקיבה","זרוע, לחיים,|קיבה"],G],[c=>`<path d="M${c-26} 104q-6 -16 8 -20q6 -14 20 -8q16 -4 18 10q14 8 2 18Z" fill="#fff" stroke="#90a4ae" stroke-width="2.400"/>`,["the first|wool","ראשית|הגז","די ערשטע|וואל"],G]]);
- h=PNL(h,li,162,96,[[c=>QOIL6(c-16*d,224,.75)+FIR(c+24*d,224,.65),["tamei terumah oil, to burn","שמן שרפה","טמא׳דיגע תרומה אייל"],G],[c=>QTMP11(c-4*d,224,.7)+MEAT(c+58*d,222,.6),["what is eaten in the Beis Hamikdash","קודשי המקדש","וואס מ׳עסט אין בית המקדש"],G]]);
+ h=PNL(h,li,162,96,[[c=>QOIL6(c-16*d,224,.75)+FIR(c+24*d,224,.65),["tamei terumah oil, to burn","שמן שרפה","טמא׳דיגע תרומה בוימל"],G],[c=>QTMP11(c-4*d,224,.7)+MEAT(c+58*d,222,.6),["what is eaten in the Beis Hamikdash","קודשי המקדש","וואס מ׳עסט אין בית המקדש"],G]]);
  h+=TT(li,R("Bikkurim","ביכורים","ביכורים"),284,15.5);
  h=MP(h,li,294,100,[[TKN1,c=>QMSB1(c-40*d,358,.75)+QARR0(c-10*d,346,20,d)+QKOH(c+38*d,362,.68)+VV(c+82*d,344,20),R("any kohen","לכל כהן","יעדער כהן"),0,1],[QRYH,c=>QMSB1(c-40*d,358,.75)+QARR0(c-10*d,346,20,d)+QKOH(c+38*d,362,.68)+CX(c+82*d,344,20),R("he may not be careful","שמא לא ייזהר","ער וועט זיך אפשר נישט היטן"),0]]);
  h+=TT(li,R("Vetch of terumah","כרשיני תרומה","כרשינים פון תרומה"),420,15.5);
@@ -3481,7 +3481,7 @@ function g10(li){const d=li?-1:1;let h=TTL(R("They brought it, but it wasn't acc
  h=PNL(h,li,268,100,[[c=>QMSB1(c-110*d,330,.8)+QARR0(c-80*d,316,26,d)+QTMP11(c-14*d,332,.7)+CX(c+42*d,314,22)+QLOF8(c+104*d,330,.75,"#e0b06a")+QLOF8(c+146*d,330,.75,"#e0b06a")+QTX3(c+126*d,298,R("Shavuos","עצרת","שבועות"),li,G,15,90),["bikkurim before Shavuos: no, the two loaves come first","ביכורים קודם עצרת: לא, שתי הלחם קודמות","ביכורים פאר שבועות: ניין, קודם די שתי הלחם"],RD]]);
  return SV(h,378)}
 function g11(li){const d=li?-1:1;let h=TTL(R("Accepted, or not?","קיבלו, או לא קיבלו?","אנגענומען, אדער נישט?"),li);
- h=PNL(h,li,46,116,[[c=>BULL(c-60*d,110,.62,d)+QARR0(c-26*d,98,24,d)+QTMP11(c+34*d,112,.6)+CX(c+92*d,94,22),["Ben Antinos: bechoros from Bavel.|No maaser comes from there","בן אנטינוס: בכורות מבבל.|אין מביאים משם מעשר","בן אנטינוס: בכורות פון בבל.|פון דארט קומט נישט מעשר"],RD],[c=>QWNJ(c-76*d,110,.7)+QOIL6(c-44*d,110,.7)+QARR0(c-20*d,98,20,d)+QTMP11(c+36*d,112,.6)+CX(c+92*d,94,22),["Yosef HaKohen: wine and oil,|not picked for that","יוסף הכהן: יין ושמן,|שלא נבצרו לכך","יוסף הכהן: וויין און אייל,|מ׳האט נישט דערפאר געקליבן"],RD]]);
+ h=PNL(h,li,46,116,[[c=>BULL(c-60*d,110,.62,d)+QARR0(c-26*d,98,24,d)+QTMP11(c+34*d,112,.6)+CX(c+92*d,94,22),["Ben Antinus: bechoros from Bavel.|No maaser comes from there","בן אנטינוס: בכורות מבבל.|אין מביאים משם מעשר","בן אנטינוס: בכורות פון בבל.|פון דארט קומט נישט מעשר"],RD],[c=>QWNJ(c-76*d,110,.7)+QOIL6(c-44*d,110,.7)+QARR0(c-20*d,98,20,d)+QTMP11(c+36*d,112,.6)+CX(c+92*d,94,22),["Yosef HaKohen: wine and oil,|not picked for that","יוסף הכהן: יין ושמן,|שלא נבצרו לכך","יוסף הכהן: וויין און בוימל,|מ׳האט נישט דערפאר געקליבן"],RD]]);
  h=PNL(h,li,170,116,[[c=>MANF(c-86*d,234,"#4a148c",.9)+QKD2(c-58*d,234,.85,"#26a69a")+QKD2(c-36*d,234,.8,"#42a5f5")+QARR0(c-20*d,220,16,d)+QYER1(c+38*d,234,.65)+CX(c+94*d,216,20),["his children for Pesach Sheni:|it shouldn't become a must","בניו לפסח שני:|שלא ייקבע הדבר חובה","קינדער פאר פסח שני:|עס זאל נישט ווערן א חיוב"],RD],[c=>QMSB1(c-64*d,232,.75)+QARR0(c-34*d,218,22,d)+QTMP11(c+30*d,234,.6)+VV(c+90*d,216,24),["Ariston: bikkurim from Suria.|It is like near Yerushalayim","אריסטון: ביכורים מסוריא.|כפרוור שבירושלים","אריסטון: ביכורים פון סוריא.|ווי נעבן ירושלים"],G]]);
  return SV(h,296)}
 ADDB({"4-1":[R("Two women","שתי נשים","צוויי פרויען"),g1],"4-2":[R("One kind","מין במינו","איין מין"),g2],"4-3":[R("In the middle","באמצע","אינצווישן"),g3],"4-4":[R("New and old","חדש וישן","ניי און אלט"),g4],"4-5":[R("Made into one","עיסה אחת","איין טייג"),g5],"4-6":[R("Demai","דמאי","דמאי"),g6],"4-7":[R("Suria","סוריא","סוריא"),g7],"4-8":[R("Three lands","שלוש ארצות","דריי לענדער"),g8],"4-9":[R("Any kohen","כל כהן","יעדער כהן"),g9],"4-10":[R("Not accepted","לא קיבלו","נישט אנגענומען"),g10],"4-11":[R("Four stories","ארבעה מעשים","פיר מעשיות"),g11]},"challah");

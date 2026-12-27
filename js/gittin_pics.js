@@ -149,9 +149,9 @@ function joinSVG(li){let h=TTL(R("Witnesses between two gittin","העדים בא
 
 
 // 1:1 – a get from overseas: the shliach says "written and signed before me"
-function overseasSVG(li){let h=TTL(R("A get brought from overseas","המביא גט ממדינת הים","א גט פון איבערן ים"),li);
+function overseasSVG(li){let h=TTL(R("A get brought from overseas","המביא גט ממדינת הים","א גט פון מדינת הים"),li);
  const xa=X(30,li,150),xb=X(340,li,150);
- h+=BOX(xa,62,150,120,GR,.05)+T(xa+75,90,L(R("Overseas","מדינת הים","איבערן ים"),li),{fs:17,c:GR});
+ h+=BOX(xa,62,150,120,GR,.05)+T(xa+75,90,L(R("Overseas","מדינת הים","מדינת הים"),li),{fs:17,c:GR});
  h+=DOC(xa+75,135,1.4)+T(xa+75,172,L(R("get written","נכתב הגט","דער גט געשריבן"),li),{fs:14,c:GD});
  h+=BOX(xb,62,150,120,G,.07)+T(xb+75,90,L(R("Eretz Yisroel","ארץ ישראל","ארץ ישראל"),li),{fs:17,c:G});
  h+=T(xb+75,145,"🏠",{fs:34})+T(xb+75,174,L(R("to the wife","לאשה","צו דער ווייב"),li),{fs:14,c:G});
@@ -168,7 +168,7 @@ function writeSVG(li){let h=TTL(R("With what, and on what?","במה כותבין
  h+=BOX(xa,58,235,120,G,.07)+OK(xa+30,88)+T(xa+125,88,L(R("Lasts – kosher","מתקיים – כשר","בלייבט – כשר"),li),{fs:16,c:G});
  h+=T(xa+118,140,"🖋️",{fs:34})+T(xa+118,168,L(R("ink, paint, dye…","דיו, סם, סקרא…","טינט, פארב…"),li),{fs:14,c:G});
  h+=BOX(xb,58,235,120,RD,.06)+NO(xb+30,88)+T(xb+125,88,L(R("Doesn't last – no","אינו מתקיים – לא","בלייבט נישט – ניין"),li),{fs:16,c:RD});
- h+=T(xb+118,140,"🧃",{fs:34})+T(xb+118,168,L(R("drinks, fruit juice","משקים, מי פירות","געטראנקען, פרוכט-זאפט"),li),{fs:14,c:RD});
+ h+=T(xb+118,140,"🧃",{fs:34})+T(xb+118,168,L(R("drinks, fruit juice","משקים, מי פירות","משקין, פרוכט-זאפט"),li),{fs:14,c:RD});
  h+=BOX(20,192,480,104,BL,.05)+T(260,218,L(R("On anything – even a cow's horn","על הכל – אפילו על קרן של פרה","אויף אלעס – אפילו אויף א קו׳ס הארן"),li),{fs:16,c:BL});
  const xc=X(110,li,0);h+=T(xc,268,"🐄",{fs:38});h+=AR(li?xc-35:xc+35,262,li?xc-95:xc+95,262,BL);
  h+=T(X(345,li,0),270,L(R("he gives her the whole cow","נותן לה את הפרה","ער גיט איר די גאנצע קו"),li),{fs:15,c:BL,a:"middle"});
@@ -190,7 +190,7 @@ function condSVG(li){let h=TTL(R("“On condition that you give me…”","״ע�
 const map={
  "1-2":[R("Border towns","עיירות הספר","גרענעץ-שטעט"),borderSVG],
  "2-2":[R("A date begins at night","תאריך מתחיל בלילה","א דאטום הייבט זיך אן ביי נאכט"),dateSVG],
- "1-1":[R("From overseas","ממדינת הים","פון איבערן ים"),overseasSVG],
+ "1-1":[R("From overseas","ממדינת הים","פון מדינת הים"),overseasSVG],
  "2-3":[R("Ink and a cow's horn","דיו וקרן של פרה","טינט און א קו׳ס הארן"),writeSVG],
  "4-1":[R("Until it reaches her hand","עד שיגיע לידה","ביז עס קומט אן אין איר האנט"),cancelSVG],
  "5-1":[R("Best, middle, poorest","עידית, בינונית, זיבורית","בעסטע, מיטלמעסיג, ערגסטע"),landSVG],
@@ -243,7 +243,7 @@ function freeSVG(li){let h=TTL(R("Collecting a debt – from which land?","מא�
  h+=F(X(130,li),120,G,L(R("poor land","זיבורית","שלעכטע ערד"),li))+F(X(390,li),120,RD,L(R("good land","עידית","גוטע ערד"),li));
  h+=T(X(130,li),172,"① "+L(R("taken first ✓","גובה קודם ✓","ערשט ✓"),li),{fs:14,c:G,fw:900})+T(X(390,li),172,"② "+L(R("only if nothing free","רק אם אין בני חורין","נאר אויב נישטא פריי"),li),{fs:13,c:RD,fw:800});
  h+=BOX(18,194,484,54,GD,.07,10)+T(260,226,L(R("Free property first – even poor land – before sold property","בני חורין – אפילו זיבורית – קודם למשועבדים","פרייע ערד ערשט – אפילו שלעכטע – פאר פארקויפטע ערד"),li),{fs:fs(L(R("Free property first – even poor land – before sold property","בני חורין – אפילו זיבורית – קודם למשועבדים","פרייע ערד ערשט – אפילו שלעכטע – פאר פארקויפטע ערד"),li),13,62),c:"#5d4300",fw:800});
- h+=T(260,272,L(R("From orphans – only the poorest land","מנכסי יתומים – אין נפרעין אלא מן הזיבורית","פון יתומים – נאר פון דער שלעכטסטער ערד"),li),{fs:13,c:BL,fw:800});
+ h+=T(260,272,L(R("From orphans – only the poorest land","מנכסי יתומים – אין נפרעין אלא מן הזיבורית","פון יתומים – נאר פון די ערגסטע ערד"),li),{fs:13,c:BL,fw:800});
  return SV(h,286)}
 ADD({"1-6":[R("Taking it back","חוזר","צוריקנעמען"),backSVG],"5-2":[R("Free property first","בני חורין תחילה","פרייע ערד ערשט"),freeSVG]},"gittin");
 })();

@@ -49,11 +49,11 @@ function landSVG(li){let h=TTL(R("How is property acquired?","במה נקנים 
  h+=BOX(a,58,230,214,G,.08)+T(a+115,88,L(R("Land (a field, a house)","קרקע (שדה, בית)","קרקע (א פעלד, א הויז)"),li),{fs:fs(L(R("Land (a field, a house)","קרקע (שדה, בית)","קרקע (א פעלד, א הויז)"),li),17,22),c:G,fw:800});
  h+=`<path d="M${a+85} 140 L${a+115} 112 L${a+145} 140 Z" fill="${BR}" fill-opacity=".3" stroke="${BR}" stroke-width="2.5"/><rect x="${a+92}" y="140" width="46" height="30" fill="#fff" stroke="${BR}" stroke-width="2.5"/>`;
  [R("money ✓","כסף ✓","געלט ✓"),R("a document ✓","שטר ✓","א שטר ✓"),R("chazaka (using it) ✓","חזקה ✓","חזקה (באנוצן) ✓")].forEach((t,i)=>h+=T(a+115,200+i*26,L(t,li),{fs:15,c:G}));
- h+=BOX(b,58,230,214,BL,.08)+T(b+115,88,L(R("Movables","מטלטלין","באוועגלעכע זאכן"),li),{fs:17,c:BL,fw:800});
+ h+=BOX(b,58,230,214,BL,.08)+T(b+115,88,L(R("Movables","מטלטלין","מטלטלין"),li),{fs:17,c:BL,fw:800});
  h+=`<rect x="${b+92}" y="116" width="46" height="40" rx="4" fill="#ffe0b2" stroke="${BR}" stroke-width="2.5"/>`+AR(li?b+86:b+144,136,li?b+50:b+180,136,BL);
  h+=T(b+115,200,L(R("pulling it to himself ✓","משיכה ✓","משיכה – צוציען ✓"),li),{fs:15,c:BL});
  h+=T(b+115,226,L(R("money alone – ✗","כסף לבד – ✗","נאר געלט – ✗"),li),{fs:15,c:RD});
- h+=BOX(20,288,480,52,GD,.07,10)+T(260,320,L(R("Movables together with land – acquired with the land","מטלטלין אגב קרקע – נקנים עמה","באוועגלעכע זאכן צוזאמען מיט קרקע – ווערן געקויפט מיט איר"),li),{fs:fs(L(R("Movables together with land – acquired with the land","מטלטלין אגב קרקע – נקנים עמה","באוועגלעכע זאכן צוזאמען מיט קרקע – ווערן געקויפט מיט איר"),li),15,52),c:"#5d4300"});
+ h+=BOX(20,288,480,52,GD,.07,10)+T(260,320,L(R("Movables together with land – acquired with the land","מטלטלין אגב קרקע – נקנים עמה","מטלטלין צוזאמען מיט קרקע – ווערן נקנה מיט איר"),li),{fs:fs(L(R("Movables together with land – acquired with the land","מטלטלין אגב קרקע – נקנים עמה","מטלטלין צוזאמען מיט קרקע – ווערן נקנה מיט איר"),li),15,52),c:"#5d4300"});
  return SV(h,354)}
 
 // 3:1 – 'after thirty days'
@@ -133,8 +133,8 @@ function datesSVG(li){let h=TTL(R("Kiddushin with dates","התקדשי לי בת
   if(kind==2){const a=Math.min(...xs)-18,b=Math.max(...xs)+18;s+=`<path d="M${a} ${cy+22} L${a} ${cy+28} L${b} ${cy+28} L${b} ${cy+22}" fill="none" stroke="${GD}" stroke-width="3"/>`+T((a+b)/2,cy+38,P,{fs:12,c:GD})}
   if(kind==3){s+=ring(xs[2],cy)+T(xs[2],cy+36,P+"?",{fs:12,c:GD})}
   s+=T(X(370,li,0),y+66,L(sub,li),{fs:14,c:ok?G:RD});return s};
- h+=row(58,R("“with this”, “with this” – each one alone","״בזו״, ״בזו״ – כל אחת לבד","״מיט דעם״, ״מיט דעם״ – יעדע באזונדער"),1,R("one is worth a peruta ✓","אחת שווה פרוטה ✓","איינע איז ווערט א פרוטה ✓"),1);
- h+=row(162,R("“with this, this and this” – together","״בזו ובזו ובזו״ – ביחד","״מיט דעם, דעם און דעם״ – צוזאמען"),1,R("all together a peruta ✓","כולן יחד פרוטה ✓","אלע צוזאמען א פרוטה ✓"),2);
+ h+=row(58,R("“with this”, “with this” – each one alone","״בזו״, ״בזו״ – כל אחת לבד","״מיט דער״, ״מיט דער״ – יעדע באזונדער"),1,R("one is worth a peruta ✓","אחת שווה פרוטה ✓","איינע איז ווערט א פרוטה ✓"),1);
+ h+=row(162,R("“with this, this and this” – together","״בזו ובזו ובזו״ – ביחד","״מיט דער, דער און דער״ – צוזאמען"),1,R("all together a peruta ✓","כולן יחד פרוטה ✓","אלע צוזאמען א פרוטה ✓"),2);
  h+=row(266,R("she ate them one by one","היתה אוכלת ראשונה ראשונה","זי האט זיי געגעסן איינס נאכן אנדערן"),0,R("only if the last is a peruta","רק אם האחרונה שווה פרוטה","נאר אויב די לעצטע איז א פרוטה"),3);
  h+=T(260,392,L(R("Kiddushin needs something worth at least a peruta","קידושין צריך שווה פרוטה","קידושין דארף זיין ווערט כאטש א פרוטה"),li),{fs:15,c:BL,fw:800});
  return SV(h,408)}
@@ -158,7 +158,7 @@ const map={
  "1-1":[R("A dinar or a peruta","דינר או פרוטה","א דינר אדער א פרוטה"),coinSVG],
  "1-2":[R("When he goes free","מתי יוצא","ווען ער גייט ארויס"),evedSVG],
  "1-3":[R("Money or a document","כסף או שטר","געלט אדער א שטר"),freeSVG],
- "1-5":[R("Land and movables","קרקע ומטלטלין","קרקע און באוועגלעכע זאכן"),landSVG],
+ "1-5":[R("Land and movables","קרקע ומטלטלין","קרקע און מטלטלין"),landSVG],
  "2-1":[R("Dates – a peruta","תמרים – שווה פרוטה","טייטלען – א פרוטה"),datesSVG],
  "3-1":[R("After thirty days","לאחר שלשים יום","נאך דרייסיג טעג"),thirtySVG],
  "4-1":[R("Three groups","שלש קבוצות","דריי גרופעס"),yuchsinSVG],
@@ -197,10 +197,10 @@ const ANIM=(x,y,s=1,c=BR)=>`<g transform="translate(${x},${y}) scale(${s})"><ell
 function animalSVG(li){let h=TTL(R("How is an animal acquired?","בהמה – במה נקנית?","מיט וואס קויפט מען א בהמה?"),li);
  const a=X(18,li,236),b=X(266,li,236);
  h+=BOX(a,56,236,200,BL,.05)+ANIM(a+100,142,1.0,BR)+T(a+118,92,L(R("large animal (cow, donkey)","בהמה גסה","גרויסע בהמה (קו, אייזל)"),li),{fs:13,c:BL,fw:900});
- h+=T(a+118,206,L(R("R. Meir, R. Eliezer: by handing over","ר״מ ור״א: במסירה","ר׳ מאיר, ר׳ אליעזר: דורך איבערגעבן"),li),{fs:12,c:GR,fw:700});
+ h+=T(a+118,206,L(R("R. Meir, R. Eliezer: by handing over","רבי מאיר ורבי אליעזר: במסירה","רבי מאיר, רבי אליעזר: דורך איבערגעבן"),li),{fs:12,c:GR,fw:700});
  h+=BOX(b,56,236,200,GD,.05)+ANIM(b+104,148,.7,BR)+T(b+118,92,L(R("small animal (sheep, goat)","בהמה דקה","קליינע בהמה (שעפעלע, ציג)"),li),{fs:13,c:"#5d4300",fw:900});
- h+=T(b+118,206,L(R("R. Meir, R. Eliezer: by lifting","ר״מ ור״א: בהגבהה","ר׳ מאיר, ר׳ אליעזר: דורך אויפהייבן"),li),{fs:12,c:GR,fw:700})+T(b+118,228,L(R("Chachamim: also by pulling","חכמים: אף במשיכה","חכמים: אויך דורך ציען"),li),{fs:12,c:GR,fw:700});
- h+=BOX(18,268,484,52,G,.08,10)+T(260,300,L(R("The halacha: both are acquired by pulling (and surely by lifting) ✓","הלכה: שתיהן נקנות במשיכה ✓","די הלכה: ביידע קויפט מען מיט ציען (און זיכער מיט אויפהייבן) ✓"),li),{fs:fs(L(R("The halacha: both are acquired by pulling (and surely by lifting) ✓","הלכה: שתיהן נקנות במשיכה ✓","די הלכה: ביידע קויפט מען מיט ציען (און זיכער מיט אויפהייבן) ✓"),li),14,60),c:G,fw:900});
+ h+=T(b+118,206,L(R("R. Meir, R. Eliezer: by lifting","רבי מאיר ורבי אליעזר: בהגבהה","רבי מאיר, רבי אליעזר: דורך אויפהייבן"),li),{fs:12,c:GR,fw:700})+T(b+118,228,L(R("Chachamim: also by pulling","חכמים: אף במשיכה","חכמים: אויך דורך ציען"),li),{fs:12,c:GR,fw:700});
+ h+=BOX(18,268,484,52,G,.08,10)+T(260,300,L(R("The halacha: both are acquired by pulling (and surely by lifting) ✓","הלכה: שתיהן נקנות במשיכה ✓","די הלכה: ביידע קויפט מען מיט ציען (און אוודאי מיט אויפהייבן) ✓"),li),{fs:fs(L(R("The halacha: both are acquired by pulling (and surely by lifting) ✓","הלכה: שתיהן נקנות במשיכה ✓","די הלכה: ביידע קויפט מען מיט ציען (און אוודאי מיט אויפהייבן) ✓"),li),14,60),c:G,fw:900});
  return SV(h,334)}
 // 1:7 – men and women
 function mitzvosSVG(li){let h=TTL(R("Which mitzvos – men, women?","מצוות – אנשים ונשים","וועלכע מצוות – מענער, פרויען?"),li);
@@ -209,14 +209,14 @@ function mitzvosSVG(li){let h=TTL(R("Which mitzvos – men, women?","מצוות 
  rows.forEach((r,i)=>{const y=78+i*54;h+=BOX(18,y,484,46,GR,.03,8)+T(X(28,li),y+29,L(r[0],li),{fs:fs(L(r[0],li),13,44),c:"#37474f",fw:800,a:li?"end":"start"})+(r[1]?OK(X(372,li),y+32):NO(X(372,li),y+32))+(r[2]?OK(X(450,li),y+32):NO(X(450,li),y+32))});
  return SV(h,358)}
 // 1:9 – mitzvos of the land
-function landSVG(li){let h=TTL(R("Mitzvos tied to the land – where do they apply?","מצוה התלויה בארץ","מצוות וואס זענען תלוי אין לאנד – וואו גילט עס?"),li);
+function landSVG(li){let h=TTL(R("Mitzvos tied to the land – where do they apply?","מצוה התלויה בארץ","מצוות וואס זענען תלוי אין די ערד – וואו גילט עס?"),li);
  const a=X(18,li,236),b=X(266,li,236);
  h+=BOX(a,56,236,190,G,.07)+T(a+118,84,L(R("Eretz Yisroel","ארץ ישראל","ארץ ישראל"),li),{fs:16,c:G,fw:900});
  [R("terumah, maaser","תרומות ומעשרות","תרומה, מעשר"),R("orlah, kilayim","ערלה וכלאים","ערלה, כלאים"),R("chadash","חדש","חדש"),R("mitzvos of the body","חובת הגוף","חובת הגוף")].forEach((t,i)=>h+=T(a+118,116+i*30,"✓ "+L(t,li),{fs:13,c:G,fw:800}));
  h+=BOX(b,56,236,190,BL,.06)+T(b+118,84,L(R("outside the Land","חוץ לארץ","חוץ לארץ"),li),{fs:16,c:BL,fw:900});
  [[R("terumah, maaser","תרומות ומעשרות","תרומה, מעשר"),0],[R("orlah, kilayim","ערלה וכלאים","ערלה, כלאים"),1],[R("chadash (Rabbi Eliezer)","חדש (רבי אליעזר)","חדש (רבי אליעזר)"),1],[R("mitzvos of the body","חובת הגוף","חובת הגוף"),1]].forEach(([t,ok],i)=>h+=T(b+118,116+i*30,(ok?"✓ ":"✗ ")+L(t,li),{fs:13,c:ok?G:RD,fw:800}));
  return SV(h,262)}
-ADD({"1-4":[R("Acquiring an animal","קניין בהמה","קויפן א בהמה"),animalSVG],"1-7":[R("Men and women","אנשים ונשים","מענער און פרויען"),mitzvosSVG],"1-9":[R("In the Land or outside","בארץ ובחוץ לארץ","אין לאנד אדער אויסן"),landSVG]},"kiddushin");
+ADD({"1-4":[R("Acquiring an animal","קניין בהמה","קויפן א בהמה"),animalSVG],"1-7":[R("Men and women","אנשים ונשים","מענער און פרויען"),mitzvosSVG],"1-9":[R("In the Land or outside","בארץ ובחוץ לארץ","ארץ ישראל אדער חוץ לארץ"),landSVG]},"kiddushin");
 })();
 
 // Dec 21 (x) – drawn replacements for emoji panels
@@ -250,7 +250,7 @@ const CELLS=(y,items,li,c,per)=>{let h="";const w=(484-(per-1)*6)/per;items.forE
 const Q=(y,t,li)=>TXT(260,y,t,li,BL,60);
 const GRID=(y,W,rows,li)=>{let h="";rows.forEach((r,i)=>{let x=18;r.forEach((c,j)=>{const xx=li?520-x-W[j]:x;const isS=typeof c==="string";const col=isS?(c.indexOf("✓")>=0?G:c.indexOf("✗")>=0?RD:"#37474f"):(i==0?BL:j==0?GD:"#37474f");h+=`<rect x="${xx}" y="${y+i*30}" width="${W[j]}" height="30" fill="${i==0?"#e8eaf6":"#fff"}" stroke="#90a4ae"/>`+(isS?T(xx+W[j]/2,y+i*30+20,c,{fs:13,c:col,fw:800}):TXT(xx+W[j]/2,y+i*30+20,c,li,col,W[j]/6.8,11));x+=W[j]});});return h};
 const M="kiddushin";
-REPLT(M,"1-3","Money or a document",R("Money or a document","כסף או שטר","געלט אדער א שטר"),li=>{let h=TTL(R("A Canaanite slave – how he goes free","עבד כנעני – במה קונה עצמו","אן עבד כנעני – ווי ער ווערט פריי"),li);
+REPLT(M,"1-3","Money or a document",R("Money or a document","כסף או שטר","געלט אדער א שטר"),li=>{let h=TTL(R("An eved kenaani – how he goes free","עבד כנעני – במה קונה עצמו","אן עבד כנעני – ווי ער ווערט פריי"),li);
  h+=ROW(52,R("Acquired with money, a document or chazaka","נקנה בכסף ובשטר ובחזקה","געקויפט מיט געלט, א שטר אדער חזקה"),li,BL);
  h+=PAIR(92,R("Rabbi Meir","רבי מאיר","רבי מאיר"),R("money – through others; document – himself","בכסף על ידי אחרים, ובשטר על ידי עצמו","געלט – דורך אנדערע; שטר – אליין"),GR,R("Chachamim ✓","חכמים ✓","חכמים ✓"),R("money – himself; document – through others","בכסף על ידי עצמו, ובשטר על ידי אחרים","געלט – אליין; שטר – דורך אנדערע"),G,li);
  return SV(h,154)});
