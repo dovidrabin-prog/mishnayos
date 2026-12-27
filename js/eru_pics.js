@@ -723,14 +723,15 @@ const BREAD=(x,y)=>`<path d="M${x-10} ${y+5} q0 -12 10 -12 q10 0 10 12Z" fill="#
 const HOME=(x,y)=>`<path d="M${x-12} ${y+10} v-12 l12 -9 l12 9 v12Z" fill="#bbdefb" stroke="#1565c0" stroke-width="2"/>`;
 const ROW=(y,txt,li,c)=>BOX(18,y,484,30,c,.05,8)+TXT(260,y+20,txt,li,c,66,11);
 // 5:7
-function e57(li){let h=TTL(R("Home on one side, eruv on the other","ערב לי במערב","די היים אויף איין זייט, דער עירוב אויף דער אנדערער"),li);
- const tx=x=>li?520-x:x;h+=HOME(tx(60),92)+TOWN(tx(200),90,90)+BREAD(tx(360),94)+PER(tx(460),78);
- h+=`<line x1="${tx(76)}" y1="114" x2="${tx(444)}" y2="114" stroke="#90a4ae" stroke-width="2"/>`+TXT(tx(60),130,R("home","ביתו","היים"),li,BL,10,11)+TXT(tx(200),130,R("city","העיר","שטאט"),li,"#5d4037",10,11)+TXT(tx(360),130,R("eruv","ערובו","עירוב"),li,GD,10,11)+TXT(tx(460),130,R("he is here","הוא","ער"),li,"#37474f",12,11);
- h+=ROW(146,R("Home within 2,000 amos, eruv further → he goes home; the eruv is useless","לביתו אלפים, ולערובו יותר – מותר לביתו ואסור לערובו","היים אין 2000, עירוב ווייטער → גייט אהיים; דער עירוב העלפט נישט"),li,BL);
- h+=ROW(180,R("Eruv within 2,000 amos, home further → he goes to the eruv, not home","לערובו אלפים, ולביתו יותר – אסור לביתו ומותר לערובו","עירוב אין 2000, היים ווייטער → צום עירוב, נישט אהיים"),li,GD);
- h+=ROW(214,R("Eruv inside the city's karpef → nothing changes","הנותן ערובו בעיבורה של עיר – לא עשה כלום","עירוב אין שטאט׳ס קרפף → גארנישט געטוישט"),li,GR);
- h+=ROW(248,R("Eruv even 1 amah outside → what he gains on one side he loses on the other","חוץ לתחום אפילו אמה – מה שנשכר הוא מפסיד","עירוב 1 אמה דרויסן → וואס ער געווינט, פארלירט ער"),li,RD);
- return SV(h,288)}
+function e57(li){let h=TTL(R("What is within 2,000 amos – home or eruv?","ביתו או עירובו – מה בתוך אלפים אמה?","וואס איז אין די 2000 אמות – די היים אדער דער עירוב?"),li);
+ const tx=x=>li?520-x:x,LAB=(x,y,t,c)=>TXT(tx(x),y,t,li,c,12,11);
+ const line=(y,near,far,nl,fl,nc,fc)=>{h+=PER(tx(440),y-34)+`<line x1="${tx(50)}" y1="${y}" x2="${tx(456)}" y2="${y}" stroke="#90a4ae" stroke-width="2"/>`+near(tx(240),y-12)+far(tx(80),y-12)+`<path d="M${tx(430)} ${y+10} H${tx(196)}" stroke="${G}" stroke-width="3"/><path d="M${tx(430)} ${y+5} v10 M${tx(196)} ${y+5} v10" stroke="${G}" stroke-width="3"/>`+TXT(tx(313),y+27,R("2,000 amos","אלפים אמה","אלפיים אמות"),li,G,16,11)+LAB(240,y-36,nl,nc)+LAB(80,y-36,fl,fc)+LAB(478,y-20,R("he","הוא","ער"),"#37474f")};
+ const hm=R("home","ביתו","היים"),er=R("eruv","ערובו","עירוב");
+ line(100,HOME,BREAD,hm,er,BL,GD);h+=ROW(136,R("Home within 2,000 amos, eruv further → he goes home; the eruv is useless","לביתו אלפים, ולערובו יותר – מותר לביתו ואסור לערובו","היים אין 2000, עירוב ווייטער → גייט אהיים; דער עירוב העלפט נישט"),li,BL);
+ line(222,BREAD,HOME,er,hm,GD,BL);h+=ROW(258,R("Eruv within 2,000 amos, home further → he goes to the eruv, not home","לערובו אלפים, ולביתו יותר – אסור לביתו ומותר לערובו","עירוב אין 2000, היים ווייטער → צום עירוב, נישט אהיים"),li,GD);
+ h+=ROW(296,R("Eruv inside the city's karpef → nothing changes","הנותן ערובו בעיבורה של עיר – לא עשה כלום","עירוב אין שטאט׳ס קרפף → גארנישט געטוישט"),li,GR);
+ h+=ROW(330,R("Eruv even 1 amah outside → what he gains on one side he loses on the other","חוץ לתחום אפילו אמה – מה שנשכר הוא מפסיד","עירוב 1 אמה דרויסן → וואס ער געווינט, פארלירט ער"),li,RD);
+ return SV(h,370)}
 // 5:8
 function e58(li){let h=TTL(R("An eruv inside a city – the whole city like 4 amos?","מהלך את כולה","אן עירוב אין א שטאט – די גאנצע שטאט ווי 4 אמות?"),li);
  const tx=x=>li?520-x:x;h+=`<rect x="${li?520-400:120}" y="60" width="280" height="70" fill="#e3f2fd" fill-opacity=".5" stroke="${BL}" stroke-dasharray="5 4"/>`+TOWN(tx(260),95,100,50)+BREAD(tx(240),98);
@@ -764,7 +765,7 @@ function e62(li){let h=TTL(R("The Tzeduki in the mavoi in Yerushalayim","מעש�
  h+=ROW(124,R("Rabban Gamliel's father: “Hurry – carry out before he does and forbids you!”","מהרו והוציאו... עד שלא יוציא ויאסר עליכם","רבן גמליאל׳ס טאטע: ״איילט זיך – טראגט ארויס פאר ער טוט עס!״"),li,BL);
  const a=X(18,li,236),b=X(266,li,236);
  h+=BOX(a,162,236,50,GR,.05,8)+TXT(a+118,182,R("Rabban Gamliel's version","רבן גמליאל","רבן גמליאל׳ס לשון"),li,GR,30,11)+TXT(a+118,200,R("“take all the utensils out to the mavoi”","הוציאו את כל הכלים למבוי","״טראגט ארויס אלע כלים״"),li,"#37474f",32,11);
- h+=BOX(b,162,236,50,GR,.05,8)+TXT(b+118,182,R("Rabbi Yehuda's version","רבי יהודה בלשון אחר","רבי יהודה׳ס לשון"),li,GR,30,11)+TXT(b+118,200,R("“do your needs before Shabbos”","עשו צרכיכם במבוי","״ענדיגט אייערע זאכן פאר שבת״"),li,"#37474f",32,11);
+ h+=BOX(b,162,236,50,G,.06,8)+TXT(b+118,182,R("Rabbi Yehuda's version ✓","רבי יהודה בלשון אחר ✓","רבי יהודה׳ס לשון ✓"),li,G,30,11)+TXT(b+118,200,R("“do your needs before Shabbos”","עשו צרכיכם במבוי","״ענדיגט אייערע זאכן פאר שבת״"),li,"#37474f",32,11);
  h+=TXT(260,234,R("Once they used it first, his carrying could no longer forbid them","כיון שקדמו והוציאו – שוב אינו אוסר","ווען זיי האבן ערשט גענוצט, קען ער שוין נישט אסור מאכן"),li,G,64,11);
  return SV(h,246)}
 REPL({"5-7":[R("Home and eruv","בית וערוב","היים און עירוב"),e57],"5-8":[R("Inside a city","בתוך עיר","אין א שטאט"),e58],"5-9":[R("In a cave","במערה","אין א הייל"),e59],"6-1":[R("With a goy","עם הנכרי","מיט א גוי"),e61],"6-2":[R("The Tzeduki","הצדוקי","דער צדוקי"),e62]},"eruvin");
@@ -1128,7 +1129,7 @@ function e92(li){let h=TTL(R("A big courtyard broken open into a small one","ח�
  return SV(h,248)}
 // 9:3
 function e93(li){let h=TTL(R("Walls fell on Shabbos itself","נפרצה בשבת","די ווענט זענען אראפגעפאלן אום שבת"),li);
- const cx=X(110,li);h+=`<path d="M${cx-70} 60 H${cx+70} V140 H${cx-70}Z" fill="#f5f5f5" stroke="#8d6e63" stroke-width="3" stroke-dasharray="40 26"/>`+TXT(cx,104,R("broken at a corner","נפרצה בקרן זוית","אפגעבראכן א ווינקל"),li,RD,18,11);
+ const cx=X(110,li);const mx=li?-1:1;h+=`<rect x="${cx-70}" y="60" width="140" height="80" fill="#f5f5f5"/><path d="M${cx+mx*28} 60 H${cx-mx*70} V140 H${cx+mx*70} V96" fill="none" stroke="#8d6e63" stroke-width="5"/><path d="M${cx+mx*34} 60 H${cx+mx*70} V92" fill="none" stroke="${RD}" stroke-width="2.5" stroke-dasharray="4 5"/>`+[[46,72],[58,66],[62,80]].map(q=>`<rect x="${cx+mx*q[0]-4}" y="${q[1]-3}" width="8" height="6" fill="#bcaaa4" stroke="#8d6e63"/>`).join("")+TXT(cx-mx*8,118,R("broken at a corner","נפרצה בקרן זוית","אפגעבראכן א ווינקל"),li,RD,18,11);
  const a=X(220,li,282);h+=BOX(a,56,282,84,BL,.04,10)+TXT(a+141,80,R("also: a mavoi that lost its lechi or korah","וכן מבוי שניטלו קורותיו או לחייו","אויך: א מבוי וואס האט פארלוירן לחי אדער קורה"),li,BL,38,11)+TXT(a+141,104,R("from next Shabbos on – forbidden","לעתיד לבא – אסורין","פון קומענדיגן שבת – אסור"),li,RD,38,11)+TXT(a+141,126,R("and for this Shabbos?","ולאותה שבת?","און פאר דעם שבת?"),li,"#37474f",38,11);
  h+=PAIR(156,R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),R("this Shabbos still permitted","מותרין באותה שבת","דעם שבת נאך מותר"),GR,R("Rabbi Yosi ✓","רבי יוסי ✓","רבי יוסי ✓"),R("forbidden later → forbidden now","אסורין לעתיד – אסורין לאותה שבת","אסור שפעטער → אסור יעצט"),G,li);
  return SV(h,218)}
@@ -1193,10 +1194,14 @@ function e105(li){let h=TTL(R("What leaves his body counts as carrying","כהו�
  return SV(h,228)}
 // 10:6
 function e106(li){let h=TTL(R("Drinking across domains","ישתה ברשות הרבים","טרינקען פון אן אנדערער רשות"),li);
- h+=DOM(li);const b=X(290,li,200);h+=`<rect x="${b+120}" y="96" width="40" height="30" fill="#90caf9" stroke="#1e88e5"/>`+PER(X(250,li),92,"#bbdefb")+TXT(X(130,li),116,R("standing here","עומד כאן","שטייט דא"),li,"#37474f",14,11);
- h+=ROW(150,R("Forbidden – unless his head and most of his body are where he drinks ✓","אלא אם כן הכניס ראשו ורובו למקום שהוא שותה ✓","אסור – חוץ ווען זיין קאפ און רוב גוף איז דארט ✓"),li,G);
- h+=PAIR(190,R("Roof-gutter","מזחלה","דאך־רינע"),R("catch only below 10 tefachim","למטה מעשרה טפחים","נאר אונטער 10 טפחים"),GD,R("Spout","צינור","רער"),R("drink any way","מכל מקום שותה","מ׳מעג טרינקען אויף יעדן אופן"),G,li);
- return SV(h,252)}
+ [[18,0],[266,1]].forEach(([x0,ok])=>{const x=X(x0,li,236),f=u=>x+(li?236-u:u),c=ok?G:RD;
+  h+=`<rect x="${li?x+118:x}" y="56" width="118" height="92" fill="#e3f2fd" stroke="${BL}" stroke-width="1.5"/><rect x="${li?x:x+118}" y="56" width="118" height="92" fill="#fff3e0" stroke="${GD}" stroke-width="1.5"/>`+TXT(f(59),72,R("private","רשות היחיד","רשות היחיד"),li,BL,14,11)+TXT(f(177),72,R("public","רשות הרבים","רשות הרבים"),li,GD,14,11);
+  h+=`<path d="M${f(192)} 118 h${li?-26:26} l${li?4:-4} 24 h${li?18:-18}Z" fill="#90caf9" stroke="#1e88e5" stroke-width="2"/>`;
+  if(ok)h+=`<line x1="${f(98)}" y1="142" x2="${f(122)}" y2="120" stroke="#5d4037" stroke-width="7" stroke-linecap="round"/><line x1="${f(122)}" y1="120" x2="${f(160)}" y2="102" stroke="#42a5f5" stroke-width="14" stroke-linecap="round"/><circle cx="${f(176)}" cy="100" r="10" fill="#ffe0b2" stroke="#8d6e63" stroke-width="2"/>`;
+  else h+=`<line x1="${f(62)}" y1="118" x2="${f(62)}" y2="142" stroke="#5d4037" stroke-width="7" stroke-linecap="round"/><line x1="${f(62)}" y1="100" x2="${f(62)}" y2="118" stroke="#42a5f5" stroke-width="14" stroke-linecap="round"/><circle cx="${f(62)}" cy="86" r="9" fill="#ffe0b2" stroke="#8d6e63" stroke-width="2"/><path d="M${f(74)} 92 Q${f(140)} 74 ${f(200)} 112" fill="none" stroke="${RD}" stroke-width="2.5" stroke-dasharray="6 5"/>`;
+  h+=TXT(x+118,164,ok?R("head and most of his body are there ✓","ראשו ורובו שם ✓","קאפ און רוב גוף זענען דארט ✓"):R("he stands here and drinks there ✗","עומד כאן ושותה שם ✗","ער שטייט דא און טרינקט דארט ✗"),li,c,36,12)});
+ h+=PAIR(178,R("Roof-gutter","מזחלה","דאך־רינע"),R("catch only below 10 tefachim","למטה מעשרה טפחים","נאר אונטער 10 טפחים"),GD,R("Spout","צינור","רער"),R("drink any way","מכל מקום שותה","מ׳מעג טרינקען אויף יעדן אופן"),G,li);
+ return SV(h,240)}
 // 10:7
 function e107(li){let h=TTL(R("A 10-tefach pit or heap in the street","בור ואשפה ברשות הרבים","א גרוב אדער הויפן פון 10 אין גאס"),li);
  h+=`<rect x="20" y="150" width="480" height="10" fill="#bcaaa4"/>`;

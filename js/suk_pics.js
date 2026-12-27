@@ -188,10 +188,10 @@ const ESROG=(x,y,s=1,c="#fdd835")=>`<g transform="translate(${x},${y}) scale(${s
 const LULAV=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-4" y="-46" width="8" height="70" rx="3" fill="#7cb342" stroke="#558b2f" stroke-width="1.5"/><path d="M0 -40 l-10 -10 M0 -30 l10 -10 M0 -20 l-10 -10 M0 -10 l10 -10" stroke="#558b2f" stroke-width="2"/></g>`;
 // 3:5 – which esrog is pasul (by source)
 function esrogSrcSVG(li){let h=TTL(R("Which esrog is kosher – by where it came from","אתרוג – פסול מצד מקורו","וועלכער אתרוג איז כשר – לויט פון וואו ער שטאמט"),li);
- const bad=[R("stolen","גזול","געגנבעט"),R("dried out","יבש","אויסגעטריקנט"),R("orlah","ערלה","ערלה"),R("tamei terumah","תרומה טמאה","טמאע תרומה"),R("asheira","אשירה","אשירה")];
+ const bad=[R("stolen","גזול","גע׳גנב׳ט"),R("dried out","יבש","אויסגעטריקנט"),R("orlah","ערלה","ערלה"),R("tamei terumah","תרומה טמאה","טמא׳נע תרומה"),R("asheira","אשירה","אשירה")];
  h+=BOX(18,54,484,128,RD,.05,12)+T(260,78,L(R("pasul ✗","פסול ✗","פסול ✗"),li),{fs:16,c:RD,fw:900});
  bad.forEach((b,i)=>{const x=X(66+i*97,li);h+=ESROG(x,116,.9,"#e0e0a0")+NO(x+18,108)+T(x,158,L(b,li),{fs:12,c:RD,fw:800})});
- h+=BOX(18,194,484,74,GD,.06,12)+ESROG(X(66,li),232,.9)+T(X(110,li),224,L(R("tahor terumah or maaser sheni:","תרומה טהורה או מעשר שני:","טהורע תרומה אדער מעשר שני:"),li),{fs:13,c:"#5d4300",fw:900,a:li?"end":"start"})+T(X(110,li),248,L(R("don't take it – but if he did, kosher","לא יטול – ואם נטל כשר","נישט נעמען – אבער אויב יא, כשר"),li),{fs:13,c:"#5d4300",fw:700,a:li?"end":"start"});
+ h+=BOX(18,194,484,74,GD,.06,12)+ESROG(X(66,li),232,.9)+T(X(110,li),224,L(R("tahor terumah or maaser sheni:","תרומה טהורה או מעשר שני:","טהור׳ע תרומה אדער מעשר שני:"),li),{fs:13,c:"#5d4300",fw:900,a:li?"end":"start"})+T(X(110,li),248,L(R("don't take it – but if he did, kosher","לא יטול – ואם נטל כשר","נישט נעמען – אבער אויב יא, כשר"),li),{fs:13,c:"#5d4300",fw:700,a:li?"end":"start"});
  h+=BOX(18,280,484,74,BL,.06,12)+ESROG(X(66,li),318,.9)+T(X(110,li),308,L(R("demai (unsure if maaser was taken):","דמאי:","דמאי (ספק צי מ׳האט אפגעשיידט מעשר):"),li),{fs:13,c:BL,fw:900,a:li?"end":"start"})+T(X(110,li),334,L(R("Beis Hillel: kosher ✓ · Beis Shammai: pasul","בית הלל: כשר ✓ · בית שמאי: פסול","בית הלל: כשר ✓ · בית שמאי: פסול"),li),{fs:13,c:BL,fw:700,a:li?"end":"start"});
  return SV(h,368)}
 // 3:11 – lulav in Shmita
@@ -304,10 +304,10 @@ REPLT(M,"3-10","Hallel read for him",R("Hallel read for him","המקרא את ה
  h+=PAIR(52,R("A slave, woman or child reads","עבד, אשה או קטן","אן עבד, א פרוי אדער א קינד"),R("he repeats every word","עונה אחריהן מה שהן אומרין","ער זאגט נאך יעדעס ווארט"),GD,R("An adult man reads","גדול מקרא אותו","א גרויסער מאן זאגט"),R("he answers “Halleluka”","עונה אחריו הללויה","ער ענטפערט ״הללויה״"),G,li);
  h+=ROW(114,R("And a curse on him – for not having learned","ותהי לו מארה","און א קללה אויף אים – ווייל ער האט נישט געלערנט"),li,RD);
  return SV(h,156)});
-REPLT(M,"5-2","Oil for the menoros",R("Oil for the menoros","שמן למנורות","אויל פאר די מנורות"),li=>{let h=TTL(R("Simchas Beis HaShoeivah – the gold menoros","מנורות של זהב","שמחת בית השואבה – די גאלדענע מנורות"),li);
+REPLT(M,"5-2","Oil for the menoros",R("Oil for the menoros","שמן למנורות","בוימל פאר די מנורות"),li=>{let h=TTL(R("Simchas Beis HaShoeivah – the gold menoros","מנורות של זהב","שמחת בית השואבה – די גאלדענע מנורות"),li);
  const MN=(x)=>`<rect x="${x-4}" y="66" width="8" height="70" fill="#ffca28" stroke="#f57f17"/>`+[-24,-8,8,24].map(d=>`<path d="M${x+d-7} 66 h14 l-3 8 h-8Z" fill="#ffca28" stroke="#f57f17"/>`+FIRE(x+d,58)).join("");
  h+=MN(X(90,li));const a=X(170,li,332);
- h+=BOX(a,56,332,84,BL,.05,10)+TXT(a+166,80,R("tall gold menoros, 4 bowls on each","מנורות של זהב וארבעה ספלים","הויכע גאלדענע מנורות, 4 שיסלען"),li,BL,44,11)+TXT(a+166,104,R("4 young kohanim climb with oil","וארבעה ילדים מפרחי כהונה","4 יונגע כהנים קריכן מיט אויל"),li,"#37474f",44,11)+TXT(a+166,126,R("a great tikkun – a balcony in Ezras Nashim","תיקון גדול – גזוזטרא בעזרת נשים","א גרויסער תיקון – א באלקאן"),li,GD,44,11);
+ h+=BOX(a,56,332,84,BL,.05,10)+TXT(a+166,80,R("tall gold menoros, 4 bowls on each","מנורות של זהב וארבעה ספלים","הויכע גאלדענע מנורות, 4 שיסלען"),li,BL,44,11)+TXT(a+166,104,R("4 young kohanim climb with oil","וארבעה ילדים מפרחי כהונה","4 יונגע כהנים קריכן מיט בוימל"),li,"#37474f",44,11)+TXT(a+166,126,R("a great tikkun – a balcony in Ezras Nashim","תיקון גדול – גזוזטרא בעזרת נשים","א גרויסער תיקון – א באלקאן"),li,GD,44,11);
  return SV(h,152)});
 REPLT(M,"5-6","Day 1 – 24 mishmaros",R("Day 1 – 24 mishmaros","יום ראשון – כ״ד משמרות","ערשטער טאג – 24 משמרות"),li=>{let h=TTL(R("First day of Sukkos – all 24 mishmaros","ביום טוב הראשון של חג","ערשטער טאג סוכות – אלע 24 משמרות"),li);
  h+=CELLS(52,[R("13 bulls","שלשה עשר פרים","13 פרים"),R("2 rams","שני אילים","2 אילים"),R("1 goat","שעיר אחד","1 שעיר"),R("14 lambs","ארבעה עשר כבשים","14 כבשים")],li,BL,4);

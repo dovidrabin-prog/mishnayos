@@ -270,8 +270,8 @@ function bedSVG(li){let h=TTL(R("Bedikas chametz – the night of the 14th","א�
  const a=X(200,li,146),b=X(356,li,146);
  h+=BOX(a,56,146,110,G,.05,10)+BREAD(a+73,92)+T(a+73,126,L(R("chametz brought in","מכניסין בו חמץ","מ׳ברענגט חמץ"),li),{fs:12,c:"#37474f",fw:800})+T(a+73,150,L(R("must check ✓","צריך בדיקה ✓","בודק זיין ✓"),li),{fs:12,c:G,fw:900});
  h+=BOX(b,56,146,110,GR,.05,10)+`<rect x="${b+55}" y="80" width="36" height="26" rx="4" fill="none" stroke="#b0bec5" stroke-dasharray="4 3"/>`+T(b+73,126,L(R("never brought in","אין מכניסין","מ׳ברענגט נישט"),li),{fs:12,c:"#37474f",fw:800})+T(b+73,150,L(R("no check ✗","אין צריך ✗","דארף מען נישט ✗"),li),{fs:12,c:RD,fw:900});
- h+=T(X(70,li),192,L(R("green: Beis Hillel","ירוק: בית הלל","גרין: בית הלל"),li),{fs:10,c:G,fw:800})+T(260,188,L(R("A wine cellar – which rows?","שתי שורות במרתף – באיזה","א וויין-קעלער – וועלכע רייען?"),li),{fs:12,c:"#37474f",fw:900});
- const cx=X(90,li);for(let r=0;r<3;r++)for(let c=0;c<5;c++){const top=r===0,outer=c===0;h+=BOTTLE(X(30+c*18,li),212+r*28-0,(top||outer)?"#2e7d32":"#7b1fa2")}
+ h+=T(X(66,li),184,L(R("green: Beis Hillel","ירוק: בית הלל","גרין: בית הלל"),li),{fs:10,c:G,fw:800})+T(260,188,L(R("A wine cellar – which rows?","שתי שורות במרתף – באיזה","א וויין-קעלער – וועלכע רייען?"),li),{fs:12,c:"#37474f",fw:900});
+ const cx=X(90,li);for(let r=0;r<3;r++)for(let c=0;c<5;c++){const top=r===0,outer=c===0;h+=BOTTLE(X(30+c*18,li),212+r*28-0,r<2?"#2e7d32":"#7b1fa2")}
  h+=BOX(X(140,li,362),196,362,30,GR,.05,8)+T(X(321,li),216,L(R("Beis Shammai: the whole front row and the whole top row","בית שמאי: שתי שורות על פני כל המרתף","בית שמאי: די גאנצע פארדערשטע רייע און די גאנצע אויבערשטע"),li),{fs:fs(L(R("Beis Shammai: the whole front row and the whole top row","בית שמאי: שתי שורות על פני כל המרתף","בית שמאי: די גאנצע פארדערשטע רייע און די גאנצע אויבערשטע"),li),12,50),c:GR,fw:800});
  h+=BOX(X(140,li,362),232,362,30,G,.07,8)+T(X(321,li),252,L(R("Beis Hillel ✓: only the two top rows in front","בית הלל ✓: שתי שורות החיצונות שהן העליונות","בית הלל ✓: די צוויי אויבערשטע רייען פון פארנט"),li),{fs:fs(L(R("Beis Hillel ✓: only the two top rows in front","בית הלל ✓: שתי שורות החיצונות שהן העליונות","בית הלל ✓: די צוויי אויבערשטע רייען פון פארנט"),li),12,50),c:G,fw:800});
  return SV(h,284)}
@@ -558,7 +558,7 @@ function shvSVG(li){let h=TTL(R("Shemitta fruits taken from place to place","ה�
  h+=`<path d="M190 86 L330 86 M190 86 l10 -6 M190 86 l10 6 M330 86 l-10 -6 M330 86 l-10 6" stroke="#455a64" stroke-width="2" fill="none"/>`;
  h+=TXT(260,136,R("either way → must remove (the stricter place)","ממקום שכלו למקום שלא כלו או להפך – חייב לבער","סיי אהין סיי צוריק → מוז ער מבער זיין"),li,RD,64);
  h+=TXT(260,164,R("Three kinds pickled in one barrel – two are gone:","כבש שלשה מינים בחבית אחת – שנים כלו:","דריי מינים אין איין פאס – צוויי זענען אויסגעגאנגען:"),li,"#37474f",64);
- [0,1,2].forEach(i=>h+=JAR(X(208+i*52,li),200,i<2?"#d7ccc8":"#c8e6c9"));
+h+=`<path d="M214 174 h92 q12 24 0 48 h-92 q-12 -24 0 -48Z" fill="#efdcc3" stroke="#6d4c41" stroke-width="3"/><path d="M211 184 h98 M211 212 h98" stroke="#8d6e63" stroke-width="3"/>`+[0,1,2].map(i=>[0,1].map(j=>`<ellipse cx="${X(232+i*28,li)+(j?7:-6)}" cy="${193+j*9}" rx="7" ry="5" fill="${["#a1887f","#ce93d8","#43a047"][i]}" stroke="#5d4037"/>`).join("")).join("");
  h+=BOX(18,228,484,28,GR,.05,8)+TXT(260,247,R("Tanna Kamma: eats all, relying on the one not gone","תנא קמא: אוכל מכולם על סמך המין שלא כלה","תנא קמא: עסט פון אלע, אויפן סמך פונעם דריטן"),li,GR,64);
  h+=BOX(18,262,484,28,G,.06,8)+TXT(260,281,R("Rabbi Yehuda ✓: “go bring some yourself!” – remove the two","רבי יהודה ✓: צא והבא לך אף אתה – חייב לבער","רבי יהודה ✓: ״גיי ברענג דיר אויך!״ – מבער זיין די צוויי"),li,G,64);
  return SV(h,298)}
@@ -1412,7 +1412,7 @@ const CELLS=(y,items,li,c,per)=>{let h="";const w=(484-(per-1)*6)/per;items.forE
 const Q=(y,t,li)=>TXT(260,y,t,li,BL,60);
 const GRID=(y,W,rows,li)=>{let h="";rows.forEach((r,i)=>{let x=18;r.forEach((c,j)=>{const xx=li?520-x-W[j]:x;const isS=typeof c==="string";const col=isS?(c.indexOf("✓")>=0?G:c.indexOf("✗")>=0?RD:"#37474f"):(i==0?BL:j==0?GD:"#37474f");h+=`<rect x="${xx}" y="${y+i*30}" width="${W[j]}" height="30" fill="${i==0?"#e8eaf6":"#fff"}" stroke="#90a4ae"/>`+(isS?T(xx+W[j]/2,y+i*30+20,c,{fs:13,c:col,fw:800}):TXT(xx+W[j]/2,y+i*30+20,c,li,col,W[j]/6.8,11));x+=W[j]});});return h};
 const M="pesachim";
-const CELLAR=(x,y)=>{let h=`<rect x="${x-70}" y="${y-36}" width="140" height="72" fill="#efebe9" stroke="#6d4c41" stroke-width="2"/>`;for(let r=0;r<3;r++)for(let c=0;c<5;c++)h+=`<circle cx="${x-56+c*28}" cy="${y-22+r*22}" r="9" fill="${r==0?"#ffcc80":"#bcaaa4"}" stroke="#6d4c41"/>`;return h};
+const CELLAR=(x,y)=>{let h=`<rect x="${x-70}" y="${y-36}" width="140" height="72" fill="#efebe9" stroke="#6d4c41" stroke-width="2"/>`;for(let r=0;r<3;r++)for(let c=0;c<5;c++)h+=`<circle cx="${x-56+c*28}" cy="${y-22+r*22}" r="9" fill="${r<2?"#66bb6a":"#bcaaa4"}" stroke="#6d4c41"/>`;return h};
 REPLT(M,"1-1","The wine cellar",R("The wine cellar","שתי שורות במרתף","דער וויין־קעלער"),li=>{let h=TTL(R("Which rows of the wine cellar are checked?","שתי שורות במרתף","וועלכע רייען אינעם קעלער איז מען בודק?"),li);
  h+=CELLAR(260,160)+TXT(260,214,R("the top rows in front – where he takes wine from","העליונות החיצונות – שמשם נוטל","די אויבערשטע רייען פון פארנט – פון דארט נעמט מען"),li,GD,60,11);
  h+=PAIR(56,R("Beis Shammai","בית שמאי","בית שמאי"),R("front row + whole top row","שתי שורות על פני כל המרתף","פארדערשטע רייע + גאנצע אויבערשטע"),GR,R("Beis Hillel ✓","בית הלל ✓","בית הלל ✓"),R("the two top rows in front","שתי שורות החיצונות העליונות","די צוויי אויבערשטע פון פארנט"),G,li).replace(/x="18"|x="266"/g,m=>m);

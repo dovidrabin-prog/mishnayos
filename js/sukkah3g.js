@@ -45,7 +45,7 @@ const G={
   ["gh_ok",R("Meshulash – 3 leaves at every level, covering the stem","משולש – ג׳ עלים בכן אחד","משולש – 3 בלעטער אויף יעדן ארט"),K],
   ["gh_shote",R("Hadas shoteh – 2 opposite, the 3rd above","הדס שוטה – תרי וחד","הדס שוטה – 2 קעגנאיבער, דער 3טער העכער"),P],
   ["gh_dry",R("Dry – leaves white, crumbling","יבש – שלבינו פניו","טרוקן – ווייסע בלעטער"),P],
-  ["gh_cut",R("Top cut off","נקטם ראשו","די שפיץ אפגעשניטן"),P],
+  ["gh_cut",R("Top cut off – halacha: kosher","נקטם ראשו – הלכה: כשר","די שפיץ אפגעשניטן – די הלכה: כשר"),M],
   ["gh_tmara",R("Cut, but a new bud grew – kosher","נקטם ועלתה בו תמרה – כשר","אפגעשניטן, נאר ס׳וואקסט ארויס א ניי צווייגעלע – כשר"),K],
   ["gh_bare",R("Most leaves fell off","נשרו רוב עליו","רוב בלעטער אראפגעפאלן"),P],
   ["gh_bk",R("More black berries than leaves","ענביו מרובין מעליו – שחורות","מער שווארצע טרויבן ווי בלעטער"),P],
@@ -53,11 +53,11 @@ const G={
   ["gh_bg",R("Green berries – part of the hadas","ענבים ירוקות – מין הדס הוא","גרינע טרויבן – טייל פונעם הדס"),K],
   ["gh_bfew",R("Only a few berries","ואם מיעטן – כשר","נאר א פאר טרויבן"),K]]],
  3:[R("📖 From the Gemara (33b–34a): the aravah","📖 מן הגמרא (לג: – לד.): הערבה","📖 פון דער גמרא (לג: – לד.): די ערבה"),[
-  ["ga_ok",R("Real aravah – red stem, long smooth leaf","ערבה – קנה אדום, עלה משוך, פיה חלק","א ערבה – רויטער שטיל, לאנגער גלאטער בלאט"),K],
+  ["ga_ok",R("Real aravah – red stem, long smooth leaf","ערבה – קנה אדום, עלה משוך, פיה חלק","אן ערבה – רויטער שטיל, לאנגער גלאטער בלאט"),K],
   ["ga_tz",R("Tzaftzafa – white stem, round saw-edged leaf","צפצפה – קנה לבן, עלה עגול, פיה כמסר","צפצפה – ווייסער שטיל, קיילעכדיגער בלאט"),P],
   ["ga_leaves",R("Compare the two leaves","השוואת העלים","פארגלייך די צוויי בלעטער"),""],
   ["ga_chilfa",R("Chilfa gila – tiny teeth but long leaf: kosher","חילפא גילא – פגימות דקות, כשרה","חילפא גילא – קליינע ציינדלעך, כשר"),K],
-  ["ga_cut",R("Top cut off","נקטם ראשה","די שפיץ אפגעשניטן"),P],
+  ["ga_cut",R("Top cut off – halacha: kosher","נקטם ראשה – הלכה: כשרה","די שפיץ אפגעשניטן – די הלכה: כשר"),M],
   ["ga_bare",R("Most leaves fell off","נפרצו / נשרו רוב עליה","רוב בלעטער אראפגעפאלן"),P],
   ["ga_wilt",R("Wilted (kemusha) – still kosher","כמושה – כשרה","פארוועלקט – נאך אלץ כשר"),K],
   ["ga_dry",R("Dried out","יבשה","אויסגעטריקנט"),P]]],
@@ -70,20 +70,20 @@ const G={
  6:[R("📖 From the Gemara (34b–36b): how the esrog looks","📖 מן הגמרא (לד: – לו:): מראה האתרוג","📖 פון דער גמרא (לד: – לו:): ווי דער אתרוג קוקט אויס"),[
   ["ge_ok",R("Kosher esrog – pitom on top, stem (oketz) below","אתרוג כשר – פטמא למעלה ועוקץ למטה","א כשר׳ער אתרוג – פיטום אויבן, עוקץ אונטן"),K],
   ["ge_kushi",R("Kushi – black","כושי – שחור","כושי – שווארץ"),P],
-  ["ge_karsi",R("Dark green like a leek","ירוק ככרתי","טונקל גרין ווי א פאָר"),P],
+  ["ge_karsi",R("Dark green like a leek","ירוק ככרתי","טונקל גרין ווי כרתי"),P],
   ["ge_ripe",R("Turning yellow – kosher","מתחיל להצהיב – כשר","הייבט אן ווערן געל – כשר"),K],
   ["ge_white",R("White","לבן","ווייס"),P],
   ["ge_peel",R("Peeled (nikluf) – Raavad: pasul","נקלף – לראב״ד פסול","אפגעשיילט – לויט׳ן ראב״ד פסול"),M],
-  ["ge_chot1",R("Spot on the chotem – even tiny","חזזית על חוטמו – אפילו במשהו","א פלעקל אויפ׳ן חוטם – אפילו קליין"),P],
-  ["ge_body1",R("One spot on the body","חזזית במקום אחד – כשר","איין פלעקל אויפ׳ן גוף"),K],
-  ["ge_body3",R("Spots in 2–3 places","בשנים ושלשה מקומות – פסול","פלעקלעך אויף 2–3 ערטער"),P],
-  ["ge_rov",R("Spots covering most of it","עלתה חזזית על רובו","פלעקלעך אויפ׳ן רוב"),P],
+  ["ge_chot1",R("Spot on the chotem – even tiny","חזזית על חוטמו – אפילו במשהו","א בלאטערל אויפ׳ן חוטם – אפילו קליין"),P],
+  ["ge_body1",R("One spot on the body","חזזית במקום אחד – כשר","בלאטערלעך אויף איין ארט אינעם גוף"),K],
+  ["ge_body3",R("Spots in 2–3 places","בשנים ושלשה מקומות – פסול","בלאטערלעך אויף 2–3 ערטער"),P],
+  ["ge_rov",R("Spots covering most of it","עלתה חזזית על רובו","בלאטערלעך אויף רוב"),P],
   ["ge_hole",R("Hole with something missing","ניקב וחסר כל שהוא","א לאך מיט א שטיקל וואס פעלט"),P],
   ["ge_holek",R("Pricked, nothing missing (e.g. thorn on the tree)","ניקב ולא חסר – כשר","א שטעכל, גארנישט פעלט – כשר"),K],
   ["ge_cut",R("Inside an esrog","מבנה האתרוג","אינעווייניג אין אתרוג"),""],
   ["ge_cutp",R("Hole reaching the seed chambers","ניקב עד חדרי הזרע","א לאך ביז די קערנדלעך"),P],
   ["ge_crack",R("Split open (nisdak)","נסדק","אויפגעפלאצט"),P],
-  ["ge_nopit",R("Pitom removed","ניטלה פטמתו","דער פיטום אראפגענומען"),P],
+  ["ge_nopit",R("Pitom removed","ניטלה פטמתו","די פיטום אראפגענומען"),P],
   ["ge_nodad",R("Only the little ‘rose’ on the pitom fell off – some are strict","ניטל הדד (השושנתא) – יש מחמירין","נאר דאס רויזל אראפ – טייל זענען מחמיר"),M],
   ["ge_never",R("Grew without a pitom at all","לא היה לו פיטום מעולם – כשר","געוואקסן אן א פיטום – כשר"),K],
   ["ge_nooketz",R("Stem (oketz) removed","ניטל עוקצו","דער עוקץ אראפגענומען"),K],
@@ -94,7 +94,7 @@ const G={
   ["ge_nut",R("Rabbi Meir: smallest – like a walnut","רבי מאיר: כאגוז","רבי מאיר: ווי א נוס"),M],
   ["ge_egg",R("Rabbi Yehuda: smallest – like an egg (halacha)","רבי יהודה: כביצה (וכן הלכה)","רבי יהודה: ווי אן איי (אזוי איז די הלכה)"),K],
   ["ge_two1",R("Rabbi Yehuda: biggest – two fit in one hand","רבי יהודה: כדי שיאחז שנים בידו אחת","רבי יהודה: צוויי אין איין האנט"),M],
-  ["ge_big2",R("Rabbi Yosi: even one held in both hands","רבי יוסי: אפילו אחד בשתי ידיו","רבי יוסי: אפילו איינער אין ביידע הענט"),K]]]
+  ["ge_big2",R("Rabbi Yosi: even one held in both hands","רבי יוסי: אפילו אחד בשתי ידיו","רבי יוסי: אפילו איינס אין ביידע הענט"),K]]]
 };
 const LI={en:0,he:1,yi:2};
 (window.PX.sukkah||[]).forEach(x=>{if(x.c!==3||!G[x.m])return;const[h,pics]=G[x.m];

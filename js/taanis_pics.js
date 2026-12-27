@@ -16,15 +16,15 @@ const PERSON=(x,y,s=1,c="#263238",hat="#222")=>`<circle cx="${x}" cy="${y}" r="$
 
 // 1:1 – when we mention rain
 function tRainSeason(li){const W=460,H=250;let h="",g="";const X=x=>li?W-x:x;
- h+=T(W/2,20,L(R("“Mashiv haruach” – the rainy season","משיב הרוח ומוריד הגשם","„משיב הרוח“ – די רעגן-צייט"),li),{fs:14,c:NAVY,fw:800});
+ h+=T(W/2,20,L(R("“Mashiv haruach” – the rainy season","משיב הרוח ומוריד הגשם","״משיב הרוח״ – די רעגן-צייט"),li),{fs:14,c:NAVY,fw:800});
  g+=`<rect x="20" y="96" width="420" height="34" rx="8" fill="#eceff1" stroke="#90a4ae"/><rect x="40" y="96" width="320" height="34" rx="8" fill="#bbdefb" stroke="#1565c0"/>`;
  for(let q=0;q<14;q++)g+=`<line x1="${60+q*22}" y1="${52+(q%2)*8}" x2="${56+q*22}" y2="${66+(q%2)*8}" stroke="#1e88e5" stroke-width="2.5"/>`;
  g+=`<ellipse cx="200" cy="48" rx="150" ry="14" fill="#90a4ae"/><circle cx="410" cy="62" r="14" fill="#ffb300"/>`;
  g+=`<line x1="40" y1="88" x2="40" y2="140" stroke="${NAVY}" stroke-width="3"/><line x1="360" y1="88" x2="360" y2="140" stroke="${NAVY}" stroke-width="3"/>`;
  h+=MIR(li,W,g);
- h+=T(X(40),160,L(R("Shemini Atzeres","שמיני עצרת","שמיני עצרת"),li),{fs:12,c:NAVY,fw:800})+T(X(40),176,L(R("Mussaf – start (R' Yehoshua ✓)","מוסף – ר׳ יהושע ✓","מוסף – אנהייבן (ר׳ יהושע ✓)"),li),{fs:10.5,c:GRN,fw:800});
+ h+=T(X(40),160,L(R("Shemini Atzeres","שמיני עצרת","שמיני עצרת"),li),{fs:12,c:NAVY,fw:800})+T(X(40),176,L(R("Mussaf – start (Rabbi Yehoshua ✓)","מוסף – ר׳ יהושע ✓","מוסף – אנהייבן (רבי יהושע ✓)"),li),{fs:10.5,c:GRN,fw:800});
  h+=T(X(360),160,L(R("first day of Pesach","יום טוב ראשון של פסח","ערשטן טאג פסח"),li),{fs:12,c:NAVY,fw:800})+T(X(360),176,L(R("Mussaf – stop","מוסף – מפסיקין","מוסף – אויפהערן"),li),{fs:10.5,c:RED,fw:800});
- h+=T(X(200),118,L(R("we say “mashiv haruach umorid hageshem”","מזכירין גבורות גשמים","מ׳זאגט „משיב הרוח ומוריד הגשם“"),li),{fs:11,c:"#0d47a1",fw:800});
+ h+=T(X(200),118,L(R("we say “mashiv haruach umorid hageshem”","מזכירין גבורות גשמים","מ׳זאגט ״משיב הרוח ומוריד הגשם״"),li),{fs:11,c:"#0d47a1",fw:800});
  h+=T(W/2,212,L(R("we mention Hashem's power to bring rain – in the summer, no","גבורות גשמים – בימות החמה לא","מ׳דערמאנט ווי השם ברענגט רעגן – זומער נישט"),li),{fs:11,c:"#555",fw:700});
  return SV(W,H,h)}
 
@@ -38,7 +38,7 @@ function tPeras(li){const W=460,H=250;let h="",g="";const X=x=>li?W-x:x;
  h+=MIR(li,W,g);
  h+=T(X(69),176,L(R("Yerushalayim","ירושלים","ירושלים"),li),{fs:12,c:NAVY,fw:800})+T(X(395),176,L(R("the Peras river","נהר פרת","דער טייך פרת"),li),{fs:12,c:"#1565c0",fw:800});
  h+=T(X(230),176,L(R("15 days of walking home","ט״ו יום","15 טעג צו גיין אהיים"),li),{fs:11.5,c:INK,fw:800});
- h+=T(W/2,206,L(R("the last pilgrims must reach home before the rain","כדי שיגיע אחרון שבישראל לנהר פרת","די לעצטע עולי רגלים זאלן אנקומען אהיים פארן רעגן"),li),{fs:11,c:"#555",fw:700});
+ h+=T(W/2,206,L(R("the last pilgrims must reach the Euphrates before the rain","כדי שיגיע אחרון שבישראל לנהר פרת","די לעצטע עולי רגלים זאלן אנקומען צום פרת פארן רעגן"),li),{fs:11,c:"#555",fw:700});
  h+=T(W/2,226,L(R("Tanna Kamma: 3 Cheshvan · Rabban Gamliel: 7 Cheshvan","ת״ק: בג׳ במרחשון · רבן גמליאל: בז׳ בו","תנא קמא: ג׳ חשון · רבן גמליאל: ז׳ חשון"),li),{fs:11.5,c:NAVY,fw:800});
  return SV(W,H,h)}
 
@@ -99,7 +99,7 @@ function tFour(li){const W=460,H=230;let h="",g="";const X=x=>li?W-x:x;
 // 2:9 – the fasts are Monday, Thursday, Monday – never starting on Thursday
 function tWeek(li){const W=460,H=230;let h="",g="";const X=x=>li?W-x:x;
  h+=T(W/2,20,L(R("Public fasts: Monday · Thursday · Monday – never starting on Thursday","שני וחמישי ושני – אין גוזרין להתחיל בחמישי","תעניות: מאנטאג · דאנערשטאג · מאנטאג – נישט אנהייבן דאנערשטאג"),li),{fs:12,c:NAVY,fw:800});
- const days=[R("Sunday","יום א׳","זונטאג"),R("Monday","יום ב׳","מאנטאג"),R("Tuesday","יום ג׳","דינסטאג"),R("Wednesday","יום ד׳","מיטוואך"),R("Thursday","יום ה׳","דאנערשטאג"),R("Friday","יום ו׳","פרייטאג"),R("Shabbos","שבת","שבת")];
+ const days=[R("Sunday","יום א׳","זונטיג"),R("Monday","יום ב׳","מאנטיג"),R("Tuesday","יום ג׳","דינסטיג"),R("Wednesday","יום ד׳","מיטוואך"),R("Thursday","יום ה׳","דאנערשטיג"),R("Friday","יום ו׳","פרייטאג"),R("Shabbos","שבת","שבת")];
  const fast=[0,1,0,0,1,0,0, 0,1,0,0,0,0,0];
  for(let wk=0;wk<2;wk++)for(let d=0;d<7;d++){const x=24+d*60,y=44+wk*62;const f=(wk==0&&(d==1||d==4))||(wk==1&&d==1);g+=`<rect x="${x}" y="${y}" width="52" height="52" rx="8" fill="${f?"#fdecea":d==6?"#e8eaf6":"#fff"}" stroke="${f?RED:"#b0bec5"}" stroke-width="${f?2.5:1.5}"/>`}
  h+=MIR(li,W,g);
@@ -117,7 +117,7 @@ function tRainCame(li){const W=460,H=230;let h="",g="";const X=x=>li?W-x:x;
  h+=T(X(230),166,L(R("midday","חצות","חצות"),li),{fs:11.5,c:NAVY,fw:800});
  h+=T(X(125),134,L(R("before midday: stop the fast ✓","קודם חצות – לא ישלימו","פאר חצות: אויפהערן ✓"),li),{fs:11,c:"#1b5e20",fw:800});
  h+=T(X(335),134,L(R("after midday: finish the fast","אחר חצות – ישלימו","נאך חצות: ענדיגן"),li),{fs:11,c:"#b71c1c",fw:800});
- h+=T(W/2,194,L(R("R' Eliezer ✓ · in Lud R' Tarfon said: go eat, drink and make a Yom Tov","ר׳ אליעזר ✓ · בלוד אמר ר׳ טרפון: צאו ואכלו ושתו ועשו יום טוב","ר׳ אליעזר ✓ · אין לוד האט ר׳ טרפון געזאגט: גייט עסן, טרינקען און מאכט א יום טוב"),li),{fs:10.5,c:INK,fw:800});
+ h+=T(W/2,194,L(R("Rabbi Eliezer ✓ · in Lud Rabbi Tarfon said: go eat, drink and make a Yom Tov","ר׳ אליעזר ✓ · בלוד אמר ר׳ טרפון: צאו ואכלו ושתו ועשו יום טוב","רבי אליעזר ✓ · אין לוד האט רבי טרפון געזאגט: גייט עסן, טרינקען און מאכט א יום טוב"),li),{fs:10.5,c:INK,fw:800});
  return SV(W,H,h)}
 
 // 3:7 – cry out even on Shabbos
@@ -133,7 +133,7 @@ function tShabbosAlarm(li){const W=460,H=260;let h="",g="";const X=x=>li?W-x:x;
  h+=MIR(li,W,g);
  h+=T(X(118),222,L(R("a town surrounded by an army or a flooding river","עיר שהקיפוה גויים או נהר","א שטאט ארומגערינגלט מיט שונאים אדער א טייך"),li),{fs:10,c:INK,fw:800});
  h+=T(X(342),222,L(R("a ship being tossed at sea","ספינה המיטרפת בים","א שיף וואס ווארפט זיך אויפ׳ן ים"),li),{fs:10.5,c:INK,fw:800});
- h+=T(W/2,248,L(R("R' Yose: on Shabbos only to call for help, not to cry out in prayer","רבי יוסי: לעזרה ולא לצעקה","רבי יוסי: אום שבת נאר צו רופן הילף, נישט צו שרייען אין תפילה"),li),{fs:10.5,c:"#555",fw:700});
+ h+=T(W/2,248,L(R("Rabbi Yose: on Shabbos only to call for help, not to cry out in prayer","רבי יוסי: לעזרה ולא לצעקה","רבי יוסי: אום שבת נאר צו רופן הילף, נישט צו שרייען אין תפילה"),li),{fs:10.5,c:"#555",fw:700});
  return SV(W,H,h)}
 // 4:2 – the maamados
 function tMaamad(li){const W=460,H=260;let h="",g="";const X=x=>li?W-x:x;
@@ -167,7 +167,7 @@ function tLadder(cur){return function(li){const W=460,H=330;let h="";const X=x=>
   h+=T(cx,y+16,L(s[0],li)+"  –  "+L(s[1],li),{fs:on?11.5:10.5,c:on?NAVY:INK,fw:800});
   h+=T(cx,y+32,L(s[2],li),{fs:9.5,c:"#555",fw:700})});
  h+=`<path d="M${X(446)} 300 L${X(446)} 50" stroke="${RED}" stroke-width="3" marker-end="url(#ar)"/><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="${RED}"/></marker></defs>`;
- h+=T(W/2,322,L(R("Fasts are on Monday and Thursday","התעניות – שני וחמישי","די תעניתים זענען מאנטאג און דאנערשטאג"),li),{fs:10.5,c:"#555",fw:700});
+ h+=T(W/2,322,L(R("Fasts are on Monday and Thursday","התעניות – שני וחמישי","די תעניתים זענען מאנטיג און דאנערשטיג"),li),{fs:10.5,c:"#555",fw:700});
  return SV(W,H,h)}}
 
 // 3:1 – crops that changed / rain stopped 40 days – cry out at once
@@ -209,8 +209,8 @@ function tNoFast(li){const W=460,H=250;let h="",g="";const X=x=>li?W-x:x;
  h+=MIR(li,W,g);
  h+=T(X(82),152,L(R("Rosh Chodesh","ראש חודש","ראש חודש"),li),{fs:12,c:NAVY,fw:800})+T(X(230),152,L(R("Chanukah","חנוכה","חנוכה"),li),{fs:12,c:NAVY,fw:800})+T(X(378),152,L(R("Purim","פורים","פורים"),li),{fs:12,c:NAVY,fw:800});
  h+=T(W/2,192,L(R("But if the fasts already began – they don't stop (Rabban Gamliel)","ואם התחילו – אין מפסיקין (רבן גמליאל)","אויב מ׳האט שוין אנגעהויבן – הערט מען נישט אויף (רבן גמליאל)"),li),{fs:10.5,c:INK,fw:800});
- h+=T(W/2,214,L(R("R' Meir: they fast, but don't complete the day","ר׳ מאיר: מתענין ואין משלימין","ר׳ מאיר: מ׳פאסט, נאר מ׳ענדיגט נישט דעם טאג"),li),{fs:10,c:"#555",fw:700});
- h+=T(W/2,236,L(R("(the halacha is not like R' Meir – they complete it)","(ואין הלכה כרבי מאיר – משלימין)","(די הלכה איז נישט ווי רבי מאיר – מ׳ענדיגט)"),li),{fs:10,c:"#1b5e20",fw:800});
+ h+=T(W/2,214,L(R("Rabbi Meir: they fast, but don't complete the day","ר׳ מאיר: מתענין ואין משלימין","רבי מאיר: מ׳פאסט, נאר מ׳ענדיגט נישט דעם טאג"),li),{fs:10,c:"#555",fw:700});
+ h+=T(W/2,236,L(R("(the halacha is not like Rabbi Meir – they complete it)","(ואין הלכה כרבי מאיר – משלימין)","(די הלכה איז נישט ווי רבי מאיר – מ׳ענדיגט)"),li),{fs:10,c:"#1b5e20",fw:800});
  return SV(W,H,h)}
 
 ADDFIG({"1-4":[R("Step 1 of the fasts","שלב א׳","דער ערשטער שטאפל"),tLadder(0)],"1-5":[R("Step 2 of the fasts","שלב ב׳","דער צווייטער שטאפל"),tLadder(1)],"1-7":[R("The last step","השלב האחרון","דער לעצטער שטאפל"),tLadder(4)],"1-1":[R("The rainy season","גבורות גשמים","די רעגן-צייט"),tRainSeason],"1-3":[R("Waiting for the last pilgrims","עד שיגיע אחרון שבישראל","ווארטן אויף די לעצטע"),tPeras],"2-1":[R("The order of a fast","סדר תעניות","דער סדר פון א תענית"),tFastOrder],"3-4":[R("What is a plague?","איזהו דבר","וואס איז א מגפה?"),tPlague],"4-1":[R("Four times","ארבע פעמים","פיר מאל"),tFour],"4-7":[R("The last meal before Tisha B'Av","סעודה המפסקת","די סעודה המפסקת"),tMafsekes],"2-9":[R("Which days?","באיזה ימים","וועלכע טעג?"),tWeek],"3-9":[R("Rain during the fast","ירדו גשמים בתענית","רעגן אין מיטן תענית"),tRainCame],"3-7":[R("Even on Shabbos","מתריעין בשבת","אפילו אום שבת"),tShabbosAlarm],"4-2":[R("The maamados","המעמדות","די מעמדות"),tMaamad]},"taanis");
@@ -224,7 +224,7 @@ function tMishmar(li){const W=460,H=300;let h="";const X=x=>li?W-x:x;
    if(v==1)s+=`<path d="M${x} ${y-9} A9 9 0 0 1 ${x} ${y+9} Z" transform="${li?`translate(${2*x},0) scale(-1,1)`:""}" fill="${NAVY}"/>`;return s};
  const LG=[R("no fast","לא מתענין","פאסטן נישט"),R("fast, not to the end","מתענין ולא משלימין","פאסטן, נישט ביזן סוף"),R("fast to the end","מתענין ומשלימין","פאסטן ביזן סוף")];
  LG.forEach((t2,i)=>{const x=[70,220,375][i];h+=dot(X(x-52),44,i)+T(X(x+6),48,L(t2,li),{fs:9.5,c:INK,fw:700})});
- const cols=[[R("R' Yehoshua","רבי יהושע","רבי יהושע"),[[1,0],[2,1],[2,2]]],[R("Chachamim","חכמים","חכמים"),[[0,0],[1,0],[2,1]]]];
+ const cols=[[R("Rabbi Yehoshua","רבי יהושע","רבי יהושע"),[[1,0],[2,1],[2,2]]],[R("Chachamim","חכמים","חכמים"),[[0,0],[1,0],[2,1]]]];
  const rows=[R("first 3 fasts","שלש ראשונות","ערשטע 3"),R("second 3","שלש שניות","צווייטע 3"),R("last 7","שבע אחרונות","לעצטע 7")];
  const sub=[R("mishmar","משמר","משמר"),R("beis av","בית אב","בית אב")];
  cols.forEach(([nm,v],c)=>{const cx=c?350:205;h+=`<rect x="${X(cx)-65}" y="64" width="130" height="200" rx="10" fill="${c?"#eef2fa":"#fff8e1"}" stroke="${c?NAVY:GOLD}" stroke-width="1.8"/>`;
@@ -277,7 +277,7 @@ function tSix(li){const W=460,H=280;let h="";const X=x=>li?W-x:x;
  S.forEach((s,i)=>{const c=i%2,r=(i/2|0);const x=X(c?340:120),y=38+r*44;
   h+=`<rect x="${x-100}" y="${y}" width="200" height="36" rx="9" fill="#eef2fa" stroke="${NAVY}" stroke-width="1.5"/>`+T(x,y+23,(i+1)+". "+L(s,li),{fs:11,c:NAVY,fw:800});});
  h+=`<rect x="20" y="176" width="420" height="92" rx="12" fill="#fff8e1" stroke="${GOLD}" stroke-width="1.6"/>`;
- h+=T(W/2,198,L(R("R' Yehuda: not Zichronos and Shofaros – instead:","רבי יהודה: לא זכרונות ושופרות, אלא:","רבי יהודה: נישט זכרונות און שופרות, נאר:"),li),{fs:10.5,c:"#8a6d00",fw:800});
+ h+=T(W/2,198,L(R("Rabbi Yehuda: not Zichronos and Shofaros – instead:","רבי יהודה: לא זכרונות ושופרות, אלא:","רבי יהודה: נישט זכרונות און שופרות, נאר:"),li),{fs:10.5,c:"#8a6d00",fw:800});
  h+=T(W/2,222,L(R("Ra'av ki yihyeh · Dever ki yihyeh","רעב כי יהיה · דבר כי יהיה","רעב כי יהיה · דבר כי יהיה"),li),{fs:10.5,c:INK,fw:700});
  h+=T(W/2,244,L(R("Asher hayah dvar Hashem el Yirmiyahu (the droughts)","אשר היה דבר ה׳ אל ירמיהו על דברי הבצרות","אשר היה דבר ה׳ אל ירמיהו (וועגן די טריקעניש)"),li),{fs:10,c:INK,fw:700});
  return SV(W,H,h)}
@@ -292,7 +292,7 @@ function tMiSheana(li){const W=460,H=330;let h="";const X=x=>li?W-x:x;
   [R("Eliyahu – Har HaCarmel","אליהו – בהר הכרמל","אליהו – הר הכרמל"),R("Shomea tefillah","שומע תפלה","שומע תפלה")],
   [R("Yonah – inside the fish","יונה – ממעי הדגה","יונה – אין פיש׳ס בויך"),R("Ha'oneh b'es tzarah","העונה בעת צרה","העונה בעת צרה")],
   [R("David and Shlomo – Yerushalayim","דוד ושלמה – בירושלים","דוד און שלמה – ירושלים"),R("Hamerachem al ha'aretz","המרחם על הארץ","המרחם על הארץ")]];
- h+=T(X(130),46,L(R("He Who answered…","מי שענה את…","דער וואס האט נענה געווען…"),li),{fs:10,c:"#555",fw:800})+T(X(350),46,L(R("Baruch Atah Hashem…","ברוך אתה ה׳…","ברוך אתה ה׳…"),li),{fs:10,c:"#555",fw:800});
+ h+=T(X(130),46,L(R("He Who answered…","מי שענה את…","דער וואס האט געענטפערט…"),li),{fs:10,c:"#555",fw:800})+T(X(350),46,L(R("Baruch Atah Hashem…","ברוך אתה ה׳…","ברוך אתה ה׳…"),li),{fs:10,c:"#555",fw:800});
  Rw.forEach((r,i)=>{const y=54+i*38;
   h+=`<rect x="${X(130)-112}" y="${y}" width="224" height="30" rx="8" fill="#eef2fa" stroke="${NAVY}" stroke-width="1.4"/><rect x="${X(350)-92}" y="${y}" width="184" height="30" rx="8" fill="#fff8e1" stroke="${GOLD}" stroke-width="1.4"/>`;
   h+=T(X(130),y+20,(i+1)+". "+L(r[0],li),{fs:10.5,c:NAVY,fw:800})+T(X(350),y+20,L(r[1],li),{fs:10.5,c:"#8a6d00",fw:800})+T(X(242),y+20,li?"←":"→",{fs:13,c:"#777",fw:800});});
@@ -311,18 +311,18 @@ function tOneTown(li){const W=460,H=280;let h="",g="";const X=x=>li?W-x:x;
  h+=`<rect x="20" y="196" width="420" height="76" rx="12" fill="#f4f8fc" stroke="${NAVY}" stroke-width="1.4"/>`;
  h+=T(W/2,216,L(R("That town: fasts ✓ and sounds the alarm (cries out, blows the shofar) ✓","אותה העיר: מתענה ✓ ומתרעת ✓","יענע שטאט: פאסט ✓ און איז מתריע (מ׳שרייט און מ׳בלאזט שופר) ✓"),li),{fs:10.5,c:INK,fw:800});
  h+=T(W/2,238,L(R("The towns around: fast ✓ but no alarm ✗","סביבותיה: מתענות ✓ ולא מתריעות ✗","די שטעט ארום: פאסטן ✓ אבער זענען נישט מתריע ✗"),li),{fs:10.5,c:INK,fw:800});
- h+=T(W/2,260,L(R("R' Akiva: they sound the alarm but don't fast","רבי עקיבא: מתריעות ולא מתענות","רבי עקיבא: זיי זענען מתריע אבער פאסטן נישט"),li),{fs:9.5,c:"#555",fw:700});
+ h+=T(W/2,260,L(R("Rabbi Akiva: they sound the alarm but don't fast","רבי עקיבא: מתריעות ולא מתענות","רבי עקיבא: זיי זענען מתריע אבער פאסטן נישט"),li),{fs:9.5,c:"#555",fw:700});
  return SV(W,H,h)}
 
 // 4:3 – the men of the maamad: which days they fasted
 function tWeek(li){const W=460,H=250;let h="";const X=x=>li?W-x:x;
  h+=T(W/2,20,L(R("The men of the maamad – which days did they fast?","אנשי מעמד – באיזה ימים מתענים?","די אנשי מעמד – וועלכע טעג האבן זיי געפאסט?"),li),{fs:11.5,c:NAVY,fw:800});
- const D=[R("Sun","א׳","זונטיק"),R("Mon","ב׳","מאנטיק"),R("Tue","ג׳","דינסטיק"),R("Wed","ד׳","מיטוואך"),R("Thu","ה׳","דאנערשטיק"),R("Fri","ו׳","פרייטיק"),R("Shabbos","שבת","שבת")];
+ const D=[R("Sun","א׳","זונטיג"),R("Mon","ב׳","מאנטיג"),R("Tue","ג׳","דינסטיג"),R("Wed","ד׳","מיטוואך"),R("Thu","ה׳","דאנערשטיג"),R("Fri","ו׳","פרייטאג"),R("Shabbos","שבת","שבת")];
  const F=[0,1,1,1,1,0,0];
  D.forEach((d,i)=>{const x=X(42+i*62);h+=`<rect x="${x-28}" y="40" width="56" height="86" rx="9" fill="${F[i]?"#e8f5e9":"#fdecea"}" stroke="${F[i]?GRN:RED}" stroke-width="1.6"/>`+T(x,62,L(d,li),{fs:9.5,c:NAVY,fw:800})+T(x,100,F[i]?"✓":"✗",{fs:22,c:F[i]?GRN:RED,fw:900});});
- h+=T(W/2,152,L(R("Fasted Monday to Thursday","מתענין שני עד חמישי","געפאסט מאנטיק ביז דאנערשטיק"),li),{fs:11,c:GRN,fw:800});
- h+=T(W/2,178,L(R("Not Friday – in honor of Shabbos","לא בערב שבת – מפני כבוד השבת","נישט פרייטיק – צוליב כבוד שבת"),li),{fs:10,c:INK,fw:700});
- h+=T(W/2,200,L(R("Not Sunday – not to go straight from rest and delight to fasting","לא באחד בשבת – שלא יצאו ממנוחה ועונג לתענית","נישט זונטיק – נישט גלייך פון רו און עונג צו פאסטן"),li),{fs:9.5,c:INK,fw:700});
+ h+=T(W/2,152,L(R("Fasted Monday to Thursday","מתענין שני עד חמישי","געפאסט מאנטיג ביז דאנערשטיג"),li),{fs:11,c:GRN,fw:800});
+ h+=T(W/2,178,L(R("Not Friday – in honor of Shabbos","לא בערב שבת – מפני כבוד השבת","נישט פרייטאג – צוליב כבוד שבת"),li),{fs:10,c:INK,fw:700});
+ h+=T(W/2,200,L(R("Not Sunday – not to go straight from rest and delight to fasting","לא באחד בשבת – שלא יצאו ממנוחה ועונג לתענית","נישט זונטיג – נישט גלייך פון רו און עונג צו פאסטן"),li),{fs:9.5,c:INK,fw:700});
  h+=T(W/2,226,L(R("Each day they read from the story of Creation","בכל יום קורין במעשה בראשית","יעדן טאג לייענט מען פון מעשה בראשית"),li),{fs:9.5,c:"#555",fw:700});
  return SV(W,H,h)}
 
@@ -344,17 +344,17 @@ function tMaamad(li){const W=460,H=270;let h="",g="";const X=x=>li?W-x:x;
  for(let i=0;i<3;i++)g+=`<rect x="20" y="${64+i*44}" width="420" height="40" rx="6" fill="${i%2?"#f4f8fc":"#fff"}" stroke="#cfd8dc"/>`;
  h+=MIR(li,W,g);
  const cx=[90,240,370];
- h+=T(X(cx[0]),52,L(R("The day has…","יום ש…","דער טאג האט…"),li),{fs:10,c:"#fff",fw:800})+T(X(cx[1]),52,L(R("R' Akiva (first)","רבי עקיבא","רבי עקיבא (פריער)"),li),{fs:10,c:"#fff",fw:800})+T(X(cx[2]),52,L(R("Ben Azzai","בן עזאי","בן עזאי"),li),{fs:10,c:"#fff",fw:800});
+ h+=T(X(cx[0]),52,L(R("The day has…","יום ש…","דער טאג האט…"),li),{fs:10,c:"#fff",fw:800})+T(X(cx[1]),52,L(R("Rabbi Akiva (first)","רבי עקיבא","רבי עקיבא (פריער)"),li),{fs:10,c:"#fff",fw:800})+T(X(cx[2]),52,L(R("Ben Azzai","בן עזאי","בן עזאי"),li),{fs:10,c:"#fff",fw:800});
  const rows=[[R("Hallel (Chanukah)","הלל","הלל (חנוכה)"),R("no Shacharis","אין בשחרית","נישט שחרית"),R("no Shacharis","אין בשחרית","נישט שחרית")],
   [R("Mussaf (Rosh Chodesh)","קרבן מוסף","מוסף (ראש חודש)"),R("not even Ne'ilah","אף לא בנעילה","אפילו נישט נעילה"),R("no Minchah","אין במנחה","נישט מנחה")],
   [R("Wood offering","קרבן עצים","האלץ-קרבן"),R("no Minchah","אין במנחה","נישט מנחה"),R("not even Ne'ilah","אף לא בנעילה","אפילו נישט נעילה")]];
  rows.forEach((r,i)=>{const y=64+i*44+25;r.forEach((c,k)=>h+=T(X(cx[k]),y,L(c,li),{fs:10,c:k?INK:NAVY,fw:800}))});
  h+=`<rect x="20" y="202" width="420" height="58" rx="12" fill="#fff8e1" stroke="${GOLD}" stroke-width="1.4"/>`;
- h+=T(W/2,224,L(R("R' Akiva went back and taught like Ben Azzai","חזר רבי עקיבא להיות שונה כבן עזאי","רבי עקיבא האט זיך צוריקגעצויגן און געלערנט ווי בן עזאי"),li),{fs:10,c:INK,fw:800});
+ h+=T(W/2,224,L(R("Rabbi Akiva went back and taught like Ben Azzai","חזר רבי עקיבא להיות שונה כבן עזאי","רבי עקיבא האט חרטה געהאט און געלערנט ווי בן עזאי"),li),{fs:10,c:INK,fw:800});
  h+=T(W/2,246,L(R("The wood offering is from the Sofrim – it needed extra strength","קרבן עצים מדברי סופרים – צריך חיזוק","דער האלץ-קרבן איז מדברי סופרים – ער האט געדארפט א חיזוק"),li),{fs:9,c:"#555",fw:700});
  return SV(W,H,h)}
 
-ADDMORE({"4-4":[R("Skipping the maamad","אין בו מעמד","דער מעמד לייענט נישט"),tMaamad,"tn44"],"4-5":[R("The wood offering","זמן עצי כהנים","דער האלץ-קרבן"),tWood,"tn45"],"4-3":[R("The maamad's week","אנשי מעמד","די וואך פון מעמד"),tWeek,"tn43"],"3-3":[R("One town without rain","עיר אחת","איין שטאט אן רעגן"),tOneTown,"tn33"],"2-4":[R("He Who answered","מי שענה","דער וואס האט נענה געווען"),tMiSheana,"tn24"],"2-2":[R("24 brachos","עשרים וארבע ברכות","24 ברכות"),tTwentyFour,"tn22"],"2-3":[R("The six brachos","שש הברכות","די זעקס ברכות"),tSix,"tn23"],"3-2":[R("Rain, but not for all","גשמים שלא לכל","רעגן, נישט פאר אלעס"),tWhichRain,"tn32"],"2-6":[R("Kohanim on duty","אנשי משמר","די כהנים אויף דינסט"),tMishmar,"tn26"],"2-10":[R("No community fast","אין גוזרין תענית","קיין תענית פאר׳ן ציבור"),tNoFast,"tn210"],"3-1":[R("Sound the alarm at once","מתריעין מיד","גלייך מתריע זיין"),tChanged,"tn31"],"1-2":[R("When rain is mentioned","הזכרת גשמים","ווען מ׳דערמאנט רעגן"),tRainSeason,"tn12"],"1-6":[R("Steps 3 and 4","שלב ג׳ וד׳","דריטער און פערטער שטאפל"),tLadder([2,3]),"tn16"]},"taanis");
+ADDMORE({"4-4":[R("Skipping the maamad","אין בו מעמד","דער מעמד לייענט נישט"),tMaamad,"tn44"],"4-5":[R("The wood offering","זמן עצי כהנים","דער האלץ-קרבן"),tWood,"tn45"],"4-3":[R("The maamad's week","אנשי מעמד","די וואך פון מעמד"),tWeek,"tn43"],"3-3":[R("One town without rain","עיר אחת","איין שטאט אן רעגן"),tOneTown,"tn33"],"2-4":[R("He Who answered","מי שענה","דער וואס האט געענטפערט"),tMiSheana,"tn24"],"2-2":[R("24 brachos","עשרים וארבע ברכות","24 ברכות"),tTwentyFour,"tn22"],"2-3":[R("The six brachos","שש הברכות","די זעקס ברכות"),tSix,"tn23"],"3-2":[R("Rain, but not for all","גשמים שלא לכל","רעגן, נישט פאר אלעס"),tWhichRain,"tn32"],"2-6":[R("Kohanim on duty","אנשי משמר","די כהנים אויף דינסט"),tMishmar,"tn26"],"2-10":[R("No community fast","אין גוזרין תענית","קיין תענית פאר׳ן ציבור"),tNoFast,"tn210"],"3-1":[R("Sound the alarm at once","מתריעין מיד","גלייך מתריע זיין"),tChanged,"tn31"],"1-2":[R("When rain is mentioned","הזכרת גשמים","ווען מ׳דערמאנט רעגן"),tRainSeason,"tn12"],"1-6":[R("Steps 3 and 4","שלב ג׳ וד׳","דריטער און פערטער שטאפל"),tLadder([2,3]),"tn16"]},"taanis");
 
 
 })();
@@ -387,7 +387,7 @@ function mtSVG(li){let h=TTL(R("A day in Megillas Taanis – the day before and 
  const cols=[R("day before","לפניו","טאג פריער"),R("the day","היום","דער טאג"),R("day after","לאחריו","טאג נאכדעם")];
  cols.forEach((c,i)=>{const x=X(200+i*100,li,92);h+=`<rect x="${x}" y="58" width="92" height="34" rx="8" fill="${i==1?GD:"#eceff1"}" fill-opacity="${i==1?.3:1}" stroke="${i==1?GD:"#90a4ae"}" stroke-width="2"/>`+T(x+46,80,L(c,li),{fs:13,c:i==1?"#5d4300":BL,fw:800})});
  const F=[RD,R("forbidden","אסור","אסור")],A=[G,R("permitted","מותר","מותר")];
- const rows=[[R("'No eulogy'","״דלא למספד״","׳נישט ספד׳"),[[R("Tanna Kamma","תנא קמא","תנא קמא"),[F,F,A]],[R("Rabbi Yosi","רבי יוסי","רבי יוסי"),[F,F,F]]]],
+ const rows=[[R("'No eulogy'","״דלא למספד״","׳נישט מספיד זיין׳"),[[R("Tanna Kamma","תנא קמא","תנא קמא"),[F,F,A]],[R("Rabbi Yosi","רבי יוסי","רבי יוסי"),[F,F,F]]]],
              [R("'No fasting'","״דלא להתענאה״","׳נישט פאסטן׳"),[[R("Tanna Kamma","תנא קמא","תנא קמא"),[A,F,A]],[R("Rabbi Yosi","רבי יוסי","רבי יוסי"),[F,F,A]]]]];
  rows.forEach((r,i)=>{const y0=104+i*126;h+=BOX(18,y0,484,116,i?BL:GD,.04,12)+T(X(28,li),y0+22,L(r[0],li),{fs:15,c:BL,fw:900,a:li?"end":"start"});
   r[1].forEach((o,j)=>{const y=y0+40+j*36;h+=T(X(30,li),y+20,L(o[0],li),{fs:13,c:GR,fw:800,a:li?"end":"start"});

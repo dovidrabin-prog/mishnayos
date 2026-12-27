@@ -31,7 +31,7 @@ const conv=(s,li)=>s.map(x=>x.pics?x:x.b?{b:x.b.map(a=>a[li])}:x.li?{h:x.h?x.h[l
 /* ============ SUKKAH PEREK 1 ============ */
 add("sukkah",1,1,1,["How a sukkah must look","איך צריכה להיראות סוכה","ווי א סוכה דארף אויסזען"],[
  ["Let's look at sukkos and see which are kosher!","בואו נסתכל על סוכות ונראה אילו כשרות!","לאמיר קוקן אויף סוכות און זען וועלכע זענען כשר!"],
- {pics:[["sk_tall",["Taller than 20 amos (R' Yehuda: kosher)","גבוהה יותר מעשרים אמה (רבי יהודה: כשרה)","העכער פון צוואנציג אמות (רבי יהודה: כשר)"],"p"],
+ {pics:[["sk_tall",["Taller than 20 amos (Rabbi Yehuda: kosher)","גבוהה יותר מעשרים אמה (רבי יהודה: כשרה)","העכער פון צוואנציג אמות (רבי יהודה: כשר)"],"p"],
         ["sk_low",["Lower than 10 tefachim","נמוכה מעשרה טפחים","נידעריגער פון צען טפחים"],"p"],
         ["sk_2w",["Only 2 walls","רק שתי דפנות","נאר צוויי ווענט"],"p"],
         ["sk_sun",["More sun than shade","חמתה מרובה מצלתה","מער זון ווי שאטן"],"p"],
@@ -42,7 +42,7 @@ add("sukkah",1,1,1,["How a sukkah must look","איך צריכה להיראות �
  {b:[["Beis Shammai: pasul","בית שמאי: פסולה","בית שמאי: פסול"],["Beis Hillel: kosher ✓","בית הלל: כשרה ✓","בית הלל: כשר ✓"]]},
  {pics:[["sk_old",["Built 30+ days before, not for Sukkos","נבנתה 30 יום לפני, לא לשם החג","געבויט 30 טעג פריער, נישט פאר סוכות"],"m"],
         ["sk_chag",["Built for Sukkos – even at the start of the year","נבנתה לשם החג – אפילו מתחילת השנה","געבויט פאר סוכות – אפילו פון אנהייב יאר"],"k"]]},
- ["Result: a sukkah made for the chag is always kosher","תוצאה: סוכה שנעשתה לשם החג – תמיד כשרה","רעזולטאט: א סוכה וואס מ׳האט געמאכט פאר יום טוב איז אלעמאל כשר"]]);
+ ["Result: a sukkah made for the chag is always kosher","תוצאה: סוכה שנעשתה לשם החג – תמיד כשרה","קומט אויס: א סוכה וואס מ׳האט געמאכט פאר יום טוב איז אלעמאל כשר"]]);
 
 add("sukkah",1,2,1,["Under a tree, and a sukkah on a sukkah","תחת האילן, וסוכה על גבי סוכה","אונטער א בוים, און א סוכה אויף א סוכה"],[
  ["The sechach must be the only thing above you","הסכך צריך להיות הדבר היחיד מעליך","דער סכך דארף זיין דאס איינציגע איבער דיר"],
@@ -55,15 +55,15 @@ add("sukkah",1,3,1,["A sheet over or under the sechach","סדין מעל או מ
  ["A sheet is not sechach – it blocks the real sechach","סדין אינו סכך – הוא מפריע לסכך האמיתי","א ליילעך איז נישט קיין סכך – עס שטערט דעם אמת׳ן סכך"],
  {pics:[["sk_sheet_over",["Sheet on top because of the sun","סדין מעליה מפני החמה","א ליילעך אויבן צוליב דער זון"],"p"],
         ["sk_sheet_under",["Sheet underneath so leaves won't fall","סדין תחתיה מפני הנשר","א ליילעך אונטן אז די בלעטער זאלן נישט פאלן"],"p"],
-        ["sk_bed_flat",["Sheet on a bed frame with a flat roof (kinof)","על גבי הקינוף – גג שטוח","אויף א בעט־ראם מיט א גלייכן דאך (קינוף)"],"p"],
-        ["sk_bed_slope",["Sheet sloping down from bed poles (niklitin)","על גבי נקליטי המטה – משופע","א שיפּועדיגע ליילעך אויף די בעט־שטאנגען (נקליטין)"],"k"]]},
- ["A sloping sheet has no roof, so it's not a 'tent' inside the sukkah","סדין משופע אין לו גג – ולכן אינו אוהל בתוך הסוכה","א שיפּועדיגע ליילעך האט נישט קיין דאך – דעריבער איז עס נישט קיין אוהל"]]);
+        ["sk_bed_flat",["Sheet on four bed poles – a flat roof (kinof)","על גבי הקינוף – ארבעה עמודים, גג שטוח","אויף פיר שטאנגען איבער׳ן בעט – א גלייכער דאך (קינוף)"],"p"],
+        ["sk_bed_slope",["Sheet over two bed poles with a stick – sloping (niklitin)","על גבי נקליטי המטה – שני עמודים, משופע","אויף צוויי שטאנגען מיט א שטעקן – משופע (נקליטין)"],"k"]]},
+ ["A sloping sheet has no roof, so it's not a 'tent' inside the sukkah","סדין משופע אין לו גג – ולכן אינו אוהל בתוך הסוכה","א שיפוע׳דיגע ליילעך האט נישט קיין דאך – דעריבער איז עס נישט קיין אוהל"]]);
 
 add("sukkah",1,4,2,["What can be used for sechach?","במה מסככין?","מיט וואס מעג מען סככ'ן?"],[
- {pics:[["sk_vine",["A vine still growing, with sechach on top","גפן מחוברת וסכך על גבה","א וואקסנדיגער ווינשטאק מיט סכך אויף אים"],"p"],
-        ["sk_leaves",["More sechach than vine – or the vine was cut","הסכך מרובה מהגפן – או שקצצה","מער סכך ווי ווינשטאק – אדער מ׳האט אים אפגעשניטן"],"k"]]},
+ {pics:[["sk_vine",["A vine still growing, with sechach on top","גפן מחוברת וסכך על גבה","א וואקסנדיגער וויינשטאק מיט סכך אויף אים"],"p"],
+        ["sk_leaves",["More sechach than vine – or the vine was cut","הסכך מרובה מהגפן – או שקצצה","מער סכך ווי וויינשטאק – אדער מ׳האט אים אפגעשניטן"],"k"]]},
  {h:["The rule – good sechach must be:","הכלל – סכך כשר צריך להיות:","דער כלל – כשר'ער סכך דארף זיין:"],li:[["🌱 grown from the ground","🌱 גידולו מן הארץ","🌱 געוואקסן פון דער ערד"],["✂️ no longer attached","✂️ תלוש","✂️ שוין אפגעריסן"],["🚫 not able to become tamei (not a keili or food)","🚫 אינו מקבל טומאה (לא כלי ולא אוכל)","🚫 נישט מקבל טומאה (נישט קיין כלי און נישט קיין עסן)"]]},
- ["Result: branches, reeds and leaves are kosher sechach","תוצאה: ענפים, קנים ועלים – סכך כשר","רעזולטאט: צווייגן, קנים און בלעטער זענען כשר׳ער סכך"]]);
+ ["Result: branches, reeds and leaves are kosher sechach","תוצאה: ענפים, קנים ועלים – סכך כשר","קומט אויס: צווייגן, קנים און בלעטער זענען כשר׳ער סכך"]]);
 
 add("sukkah",1,5,1,["Bundles of straw or wood","חבילות של קש ועצים","בינטלעך שטרוי אדער האלץ"],[
  {pics:[["sk_bundle",["Sechach of tied bundles","סיכך בחבילות קשורות","סכך פון געבונדענע בינטלעך"],"p"],
@@ -79,18 +79,18 @@ add("sukkah",1,6,2,["Boards for sechach","סיכוך בנסרים","ברעטער
 add("sukkah",1,7,3,["A ceiling of boards with no plaster","תקרה שאין עליה מעזיבה","א סטעליע פון ברעטער אן טינק"],[
  ["A ceiling of nailed boards is like a house roof. How do you fix it?","תקרה של נסרים מסומרים היא כמו גג של בית. איך מתקנים?","א סטעליע פון צוגענאגלטע ברעטער איז ווי א דאך פון א הויז. ווי פארריכט מען עס?"],
  {pics:[["sk_ceiling",["Closed ceiling of boards","תקרה סגורה של נסרים","א פארמאכטע סטעליע פון ברעטער"],"p"],
-        ["sk_loosened",["Loosen them (shake them loose)","מפקפק – מזיז אותם","מפקפק – אויפלאזן זיי"],"m"],
-        ["sk_removed",["Take out every other board","נוטל אחת מבינתיים","ארויסנעמען יעדן צווייטן ברעט"],"m"]]},
+        ["sk_loosened",["Loosen them (shake them loose)","מפקפק – מזיז אותם","מפקפק – אויפרירן זיי"],"m"],
+        ["sk_removed",["Take out every other board","נוטל אחת מבינתיים","ארויסנעמען יעדע צווייטע ברעט"],"m"]]},
  ["How is such a ceiling fixed?","כיצד מתקנים תקרה כזו?","ווי פארריכט מען אזא סטעליע?"],
- {b:[["Rabbi Yehuda says Beis Shammai: loosen AND remove; Beis Hillel: loosen OR remove ✓","רבי יהודה אומר: בית שמאי – מפקפק ונוטל; בית הלל – מפקפק או נוטל ✓","רבי יהודה זאגט: בית שמאי – אויפלאזן און ארויסנעמען; בית הלל – אויפלאזן אדער ארויסנעמען ✓"],["Rabbi Meir: only removing helps, not loosening","רבי מאיר: נוטל אחת מבינתיים ואינו מפקפק","רבי מאיר: נאר ארויסנעמען, נישט אויפלאזן"]]}]);
+ {b:[["Rabbi Yehuda says Beis Shammai: loosen AND remove; Beis Hillel: loosen OR remove ✓","רבי יהודה אומר: בית שמאי – מפקפק ונוטל; בית הלל – מפקפק או נוטל ✓","רבי יהודה זאגט: בית שמאי – אויפרירן און ארויסנעמען; בית הלל – אויפרירן אדער ארויסנעמען ✓"],["Rabbi Meir: only removing helps, not loosening","רבי מאיר: נוטל אחת מבינתיים ואינו מפקפק","רבי מאיר: נאר ארויסנעמען, נישט אויפרירן"]]}]);
 
-add("sukkah",1,8,2,["Metal spits, bed boards, and a haystack","שפודים, ארוכות המטה, וגדיש","שפּיזן, בעט־ברעטער, און א הויפן היי"],[
- {pics:[["sk_spits",["Spits or bed boards with as much space as there are sticks","שפודין עם רווח כמותן","שפּיזן מיט אזוי פיל ליידיג ווי די שפּיזן"],"k"],
-        ["sk_hay",["Digging a hole in a haystack","חוטט בגדיש","א לאך אויסגראבן אין א הויפן היי"],"p"]]},
- ["The space is filled with kosher sechach, so it works","את הרווח ממלאים בסכך כשר – וכך היא כשרה","דעם ליידיגן פלאץ פילט מען מיט כשר׳ן סכך – און עס איז כשר"],
- ["A haystack wasn't built to be a sukkah – it's just a hole","גדיש לא נעשה לשם סוכה – זה רק חור","א הויפן היי איז נישט געמאכט געווארן פאר א סוכה – ס׳איז נאר א לאך"]]);
+add("sukkah",1,8,2,["Metal spits, bed boards, and a haystack","שפודים, ארוכות המטה, וגדיש","שפיזן, בעט־ברעטער, און א הויפן תבואה"],[
+ {pics:[["sk_spits",["Spits or bed boards with a bit more space than their width","שפודין עם רווח קצת יותר מהם","שפיזן מיט א ביסל מער פלאץ ווי זיי זענען ברייט"],"k"],
+        ["sk_hay",["Digging a hole in a haystack","חוטט בגדיש","א לאך אויסגראבן אין א הויפן תבואה"],"p"]]},
+ ["The space is filled with kosher sechach, so it works","את הרווח ממלאים בסכך כשר – וכך היא כשרה","דעם ליידיגן פלאץ פילט מען מיט כשר׳ע סכך – און עס איז כשר"],
+ ["A haystack wasn't built to be a sukkah – it's just a hole","גדיש לא נעשה לשם סוכה – זה רק חור","א הויפן תבואה איז נישט געמאכט געווארן פאר א סוכה – ס׳איז נאר א לאך"]]);
 
-add("sukkah",1,9,2,["Hanging walls and a gap in the sechach","דפנות תלויות והרחקת הסכך","הענגענדע ווענט און א שפּאַלט אין סכך"],[
+add("sukkah",1,9,2,["Hanging walls and a gap in the sechach","דפנות תלויות והרחקת הסכך","הענגענדע ווענט און א שפאלט אין סכך"],[
  {pics:[["sk_hang",["Wall hangs down but stops 3 tefachim above the ground","דופן תלויה – גבוהה 3 טפחים מן הארץ","א וואנט הענגט אראפ, 3 טפחים איבער דער ערד"],"p"],
         ["sk_good",["Wall built up from the ground 10 tefachim – kosher","דופן מלמטה למעלה – 10 טפחים – כשרה","א וואנט פון אונטן ארויף 10 טפחים – כשר"],"k"],
         ["sk_gaptop",["Sechach 3 tefachim away from the wall","הרחיק את הסכך 3 טפחים מן הדופן","דער סכך איז 3 טפחים אוועק פון וואנט"],"p"]]},
@@ -104,10 +104,10 @@ add("sukkah",1,10,3,["A house with a hole in the roof","בית שנפחת","א �
         ["sk_house3",["Less than 4 amos","פחות מ־4 אמות","ווייניגער ווי 4 אמות"],"k"]]},
  ["The same for a courtyard with a covered porch, and for a big sukkah with pasul sechach all around","וכן חצר המוקפת אכסדרה, וסוכה גדולה שהקיפוה בסכך פסול","די זעלבע איז ביי א הויף מיט א גאניק, און א גרויסע סוכה מיט פסול׳ן סכך ארום"]]);
 
-add("sukkah",1,11,2,["A pointed sukkah, and a reed mat","סוכה כמין צריף, ומחצלת","א שפּיציגע סוכה, און א מאטע"],[
+add("sukkah",1,11,2,["A pointed sukkah, and a reed mat","סוכה כמין צריף, ומחצלת","א שפיציגע סוכה, און א מאטע"],[
  {pics:[["sk_cone",["Shaped like a tent (no flat roof)","כמין צריף – בלי גג","ווי א געצעלט – אן א דאך"],"m"],
         ["sk_lean",["Sechach leaning against a wall","סמכה לכותל","סכך אנגעלענט אויף א וואנט"],"m"]]},
- ["A sukkah shaped like a tent, or leaning on a wall – kosher?","סוכה כמין צריף או שסמכה לכותל – כשרה?","א סוכה ווי א געצעלט – כשר?"],
+ ["A sukkah shaped like a tent, or leaning on a wall – kosher?","סוכה כמין צריף או שסמכה לכותל – כשרה?","א סוכה ווי א געצעלט, אדער אנגעלענט אן א וואנט – כשר?"],
  {b:[["Rabbi Eliezer: pasul – it has no roof ✓","רבי אליעזר: פסולה – אין לה גג ✓","רבי אליעזר: פסול – ס׳האט נישט קיין דאך ✓"],["Chachamim: kosher","חכמים: כשרה","חכמים: כשר"]]},
  {pics:[["sk_mat",["A big reed mat – depends what it was made for","מחצלת קנים גדולה – תלוי לשם מה נעשתה","א גרויסע מאטע פון קנים – ס׳ווענדט זיך פאר וואס מ׳האט זי געמאכט"],""]]},
  ["A reed mat – when may it be used as sechach?","מחצלת קנים – מתי מסככין בה?","א מאטע פון קנים – ווען מעג מען סככ׳ן דערמיט?"],
