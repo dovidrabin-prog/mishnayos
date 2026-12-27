@@ -270,11 +270,7 @@ function bedSVG(li){let h=TTL(R("Bedikas chametz – the night of the 14th","א�
  const a=X(200,li,146),b=X(356,li,146);
  h+=BOX(a,56,146,110,G,.05,10)+BREAD(a+73,92)+T(a+73,126,L(R("chametz brought in","מכניסין בו חמץ","דא ברענגט מען חמץ"),li),{fs:12,c:"#37474f",fw:800})+T(a+73,150,L(R("must check ✓","צריך בדיקה ✓","דארט זוכט מען ✓"),li),{fs:12,c:G,fw:900});
  h+=BOX(b,56,146,110,GR,.05,10)+`<rect x="${b+55}" y="80" width="36" height="26" rx="4" fill="none" stroke="#b0bec5" stroke-dasharray="4 3"/>`+T(b+73,126,L(R("never brought in","אין מכניסין","דא ברענגט מען נישט"),li),{fs:12,c:"#37474f",fw:800})+T(b+73,150,L(R("no check ✗","אין צריך ✗","מ׳דארף נישט זוכן ✗"),li),{fs:12,c:RD,fw:900});
- h+=T(X(66,li),184,L(R("green: Beis Hillel","ירוק: בית הלל","גרין: בית הלל"),li),{fs:10,c:G,fw:800})+T(260,188,L(R("A wine cellar – which rows?","שתי שורות במרתף – באיזה","א וויין קעלער – וועלכע רייען?"),li),{fs:12,c:"#37474f",fw:900});
- const cx=X(90,li);for(let r=0;r<3;r++)for(let c=0;c<5;c++){const top=r===0,outer=c===0;h+=BOTTLE(X(30+c*18,li),212+r*28-0,r<2?"#2e7d32":"#7b1fa2")}
- h+=BOX(X(140,li,362),196,362,30,GR,.05,8)+T(X(321,li),216,L(R("Beis Shammai: the whole front row and the whole top row","בית שמאי: שתי שורות על פני כל המרתף","בית שמאי: די גאנצע פארדערשטע רייע און די גאנצע אויבערשטע"),li),{fs:fs(L(R("Beis Shammai: the whole front row and the whole top row","בית שמאי: שתי שורות על פני כל המרתף","בית שמאי: די גאנצע פארדערשטע רייע און די גאנצע אויבערשטע"),li),12,50),c:GR,fw:800});
- h+=BOX(X(140,li,362),232,362,30,G,.07,8)+T(X(321,li),252,L(R("Beis Hillel ✓: only the two top rows in front","בית הלל ✓: שתי שורות החיצונות שהן העליונות","בית הלל ✓: די צוויי אויבערשטע רייען פון פארנט"),li),{fs:fs(L(R("Beis Hillel ✓: only the two top rows in front","בית הלל ✓: שתי שורות החיצונות שהן העליונות","בית הלל ✓: די צוויי אויבערשטע רייען פון פארנט"),li),12,50),c:G,fw:800});
- return SV(h,284)}
+ return SV(h,180)}
 // 1:2 – a weasel
 function weaselSVG(li){let h=TTL(R("A checked room – maybe a weasel brought chametz back?","אין חוששין שמא גררה חולדה","מ׳זארגט זיך נישט אז א ראץ האט געברענגט חמץ"),li);
  h+=`<rect x="${X(40,li,200)}" y="64" width="200" height="110" rx="6" fill="#e8f5e9" stroke="${G}" stroke-width="2"/>`+T(X(140,li),88,L(R("checked ✓","נבדק ✓","דא האט מען געזוכט ✓"),li),{fs:13,c:G,fw:900});
