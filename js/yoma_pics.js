@@ -660,7 +660,7 @@ function twoSVG(li){let h=TTL(R("The two goats","שני שעירי יום הכפ
  const tx=X(340,li,162);h+=BOX(tx,64,162,48,BL,.05,10)+T(tx+81,84,L(R("one died before the lottery","מת אחד מהן קודם הגורל","איינער געשטארבן פארן גורל"),li),{fs:fs(L(R("one died before the lottery","מת אחד מהן קודם הגורל","איינער געשטארבן פארן גורל"),li),11,24),c:BL,fw:900})+T(tx+81,102,L(R("buy a partner for the other","יקח זוג לשני","נעמט א צווייטן צו אים"),li),{fs:11,c:"#37474f",fw:800});
  h+=BOX(tx,118,162,48,GD,.05,10)+T(tx+81,138,L(R("died after the lottery","אחר הגורל","נאכן גורל"),li),{fs:11,c:GD,fw:900})+T(tx+81,156,L(R("a new pair, a new lottery","יביא זוג אחר ויגריל","א נייע פאר, א נייער גורל"),li),{fs:11,c:"#37474f",fw:800});
  h+=T(260,192,L(R("The extra goat:","והשני:","דער איבעריגער שעיר:"),li),{fs:12,c:"#37474f",fw:900});
- h+=BOX(18,202,484,30,GR,.05,8)+T(260,222,L(R("Chachamim: grazes until blemished → sold → money to nedavah","חכמים: ירעה עד שיסתאב וימכר ויפלו דמיו לנדבה","חכמים: פאשעט ביז א מום → פארקויפט → נדבה"),li),{fs:12,c:GR,fw:800});
+ h+=BOX(18,202,484,30,GR,.05,8)+T(260,222,L(R("Chachamim: grazes until blemished → sold → money to nedavah","חכמים: ירעה עד שיסתאב וימכר ויפלו דמיו לנדבה","חכמים: פאשעט ביז א מום → פארקויפט → נדבה ✓"),li),{fs:12,c:GR,fw:800});
  h+=BOX(18,238,484,30,GR,.05,8)+T(260,258,L(R("Rabbi Yehuda: left to die","רבי יהודה: ימות","רבי יהודה: מ׳לאזט אים שטארבן"),li),{fs:12,c:GR,fw:800});
  return SV(h,280)}
 // 6:2 – the three viduyim
