@@ -1237,7 +1237,7 @@ function g1(li){const d=li?-1:1;let h=TTL(R("A little of this and a little of th
 const OIL=(x,y,s=1)=>FLASK(x,y,s,"#fbc02d").replaceAll("#a1887f","#fffde7");
 function g2(li){const d=li?-1:1;let h=TTL(R("Parts that join together","חלקים שמצטרפים זה עם זה","טיילן וואס קומען צוזאם"),li);
  h+=TT(li,R("An olah: five things. Also for me'ilah","עולה: חמישה דברים. גם למעילה","אן עולה: פינף זאכן. אויך פאר מעילה"),64,15.5,OR);
- const F5=[[c=>MEAT(c,122,.85),["meat","בשר","פלייש"]],[c=>FATP(c-2,120),["fat","חלב","חלב"]],[c=>FLR(c,122,1),["flour","סולת","מעל"]],[c=>CUPW(c,122,.95,"#8e24aa"),["wine","יין","וויין"]],[c=>OIL(c,122,.72),["oil","שמן","בוימל"]]];
+ const F5=[[c=>MEAT(c,122,.85),["meat","בשר","פלייש"]],[c=>FATP(c-2,120),["fat","חלב","חלב"]],[c=>FLR(c,122,1),["flour","סולת","מעל"]],[c=>CUPW(c,122,.95,"#8e24aa"),["wine","יין","וויין"]],[c=>OIL(c,122,.72),["oil","שמן","אויל"]]];
  h=PNL(h,li,74,80,F5.map(p=>[p[0],p[1],OR]));
  h+=TT(li,R("A todah: six things. Not for me'ilah","תודה: שישה דברים. לא למעילה","א תודה: זעקס זאכן. נישט פאר מעילה"),180,15.5,BL);
  h=PNL(h,li,190,80,[...F5,[c=>LOAF(c,122,.85),["bread","לחם","ברויט"]]].map(p=>[c=>`<g transform="translate(0,116)">${p[0](c)}</g>`,p[1],BL]));
