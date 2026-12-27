@@ -9,7 +9,7 @@ function mgDays(li){const W=460,H=268;let h="";
  const days=[["11","י״א"],["12","י״ב"],["13","י״ג"],["14","י״ד"],["15","ט״ו"]];
  const rows=[[R("Villages","כפרים","דערפער"),"#2e7d32",[0,1,2,3],3],[R("Large towns","עיירות גדולות","גרויסע שטעט"),"#1d4e89",[1,3],3],[R("Walled cities","מוקפין חומה","מויער-שטעט"),"#6a1b9a",[3,4],4]];
  const x0=li?20:140,cw=58,lx=li?W-12:12,la=li?"end":"start";
- h+=T(W/2,24,L(R("Days the Megillah may be read – Adar","הימים שקורין בהם את המגילה – אדר","די טעג וואס מ׳לייענט די מגילה – אדר"),li),{fs:16,c:NAVY,fw:800});
+ h+=T(W/2,24,L(R("Days the Megillah may be read – Adar","הימים שקורין בהם את המגילה – אדר","די טעג וואס מ׳ליינט די מגילה – אדר"),li),{fs:16,c:NAVY,fw:800});
  days.forEach((d,i)=>{const cx=li?x0+(4-i)*cw+cw/2+120-120:x0+i*cw+cw/2;const X=li?20+ (4-i)*cw+cw/2:140+i*cw+cw/2;h+=BOX(X-24,38,48,28,NAVY,NAVY,6)+T(X,58,li?d[1]:d[0],{fs:15,c:GOLD,fw:800});});
  rows.forEach((r,j)=>{const y=96+j*50;h+=T(lx,y+20,L(r[0],li),{fs:14,c:INK,fw:800,a:la});
   days.forEach((d,i)=>{const X=li?20+(4-i)*cw+cw/2:140+i*cw+cw/2;const on=r[2].includes(i),main=i===r[3];
@@ -29,7 +29,7 @@ function mgWeek(li){const W=480,H=360;let h="";
  rows.forEach((r,j)=>{const y=42+j*44;
   h+=BOX(X(0)+2,y,cw-4,38,"#eef2fa",NAVY,7)+T(X(0)+cw/2,y+25,DN[r[0]][li],{fs:13.5,c:NAVY,fw:800});
   [r[1],r[2],r[3]].forEach((c,i)=>{const e=c[2];h+=BOX(X(i+1)+2,y,cw-4,38,e?"#fff7e0":"#fff",C[i],7)+T(X(i+1)+cw/2,y+25,DN[c[0]][li]+" "+DT[c[1]][li],{fs:12.5,c:C[i],fw:800});});});
- h+=T(W/2,H+10,L(R("yellow = read earlier (day of gathering / Shabbos)","צהוב = מקדימין","געל = פריער געלייענט"),li),{fs:12,c:"#8a6d00",fw:800});
+ h+=T(W/2,H+10,L(R("yellow = read earlier (day of gathering / Shabbos)","צהוב = מקדימין","געל = פריער געליינט"),li),{fs:12,c:"#8a6d00",fw:800});
   return MW(W,H+20,h,480)}
 /* 1:3 – earlier / later */
 function mgEarly(li){const W=460,H=200;let h="";
@@ -65,7 +65,7 @@ function mgParshiyos(li){const W=480,H=200;let h="";
  return MW(W,H,h,480)}
 /* 4:1-2 number of olim */
 function mgOlim(li){const W=480,H=270;let h="";
- const s=[[3,R("Monday · Thursday · Shabbos Minchah","שני · חמישי · שבת מנחה","מאנטיק · דאנערשטיק · שבת מנחה")],[4,R("Rosh Chodesh · Chol HaMoed","ר״ח · חוה״מ","ר״ח · חוה״מ")],[5,R("Yom Tov","יום טוב","יום טוב")],[6,R("Yom Kippur","יום הכיפורים","יום כיפור")],[7,R("Shabbos","שבת","שבת")]];
+ const s=[[3,R("Monday · Thursday · Shabbos Minchah","שני · חמישי · שבת מנחה","מאנטיק · דאנערשטאג · שבת מנחה")],[4,R("Rosh Chodesh · Chol HaMoed","ר״ח · חוה״מ","ר״ח · חוה״מ")],[5,R("Yom Tov","יום טוב","יום טוב")],[6,R("Yom Kippur","יום הכיפורים","יום כיפור")],[7,R("Shabbos","שבת","שבת")]];
  s.forEach((x,i)=>{const bw=84,x0=li?W-10-(i+1)*bw-i*6:10+i*(bw+6),hh=40+x[0]*22,y=220-hh;
   h+=BOX(x0,y,bw,hh,i===4?"#6a1b9a":NAVY,i===4?"#6a1b9a":NAVY,8)+T(x0+bw/2,y+34,String(x[0]),{fs:26,c:GOLD,fw:800});
   const parts=L(x[1],li).split(" · ");parts.forEach((p,k)=>h+=T(x0+bw/2,236+k*16,p,{fs:11.5,c:INK,fw:800}));});
@@ -98,9 +98,9 @@ if(!window.shPanels){window.shPanels=function(li,title,items,cols){cols=cols||Ma
   if(v)h+=T(cx,y+ch-16,v==="ok"?"✓":"✗",{fs:15,c:st,fw:800});});
  return MW(W,H,h)}}
 
-ADDFIGM({"3-5":[[R("Which esrog is kosher?","אתרוג – כשר ופסול","וועלכער אתרוג איז כשר?"),li=>shPanels(li,R("Belongs to him, permitted","שלו ומותר","זיינס, מותר"),[["🚫",R("stolen or dried out – pasul","גזול ויבש – פסול","גע׳גנב׳ט אדער טרוקן – פסול"),"no"],["🌳",R("orlah – pasul","של ערלה – פסול","ערלה – פסול"),"no"],["🍋",R("tahor terumah – don't, but if he did, kosher","תרומה טהורה – לא יטול, ואם נטל כשר","תרומה – נישט, אבער בדיעבד כשר"),null],["✅",R("demai – kosher ✓ (Beis Hillel)","דמאי – כשר ✓ (בית הלל)","דמאי – כשר ✓ (בית הלל)"),"ok"]],4),"pp3_5_0"]],
-"3-10":[[R("Hallel read for him","המקרא את ההלל","הלל פאר אים"),li=>shPanels(li,R("Who may read it for him?","מי מקרא אותו","ווער מעג לייענען פאר אים?"),[["🧒",R("a child read for him – he repeats every word","קטן מקרא – עונה אחריו מה שהוא אומר","א קינד – ער חזר׳ט יעדעס ווארט"),null],["👨",R("an adult read for him – he answers “Halleluka”","גדול מקרא – עונה הללויה","א גדול – ער ענטפערט ״הללויה״"),"ok"]],2),"pp3_10_0"]],
-"3-11":[[R("Each place's custom","כמנהג המדינה","דער מנהג פון ארט"),li=>shPanels(li,R("Hallel · shemitah","הלל · שביעית","הלל · שמיטה"),[["🔁",R("repeat verses – where that is the custom","לכפול – במקום שנהגו","איבערחזרן – וואו מ׳פירט זיך"),"ok"],["📖",R("a bracha after – where that is the custom","לברך אחריו – במקום שנהגו","א ברכה נאכדעם – לויט׳ן מנהג"),"ok"],["🤲",R("in shemitah – the esrog is given as a gift","בשביעית – נותן לו אתרוג במתנה","שמיטה – דער אתרוג אלס מתנה"),"ok"]],3),"pp3_11_0"]],
+ADDFIGM({"3-5":[[R("Which esrog is kosher?","אתרוג – כשר ופסול","וועלכער אתרוג איז כשר?"),li=>shPanels(li,R("Belongs to him, permitted","שלו ומותר","זיינס, מותר"),[["🚫",R("stolen or dried out – pasul","גזול ויבש – פסול","געגנב׳עט אדער טרוקן – פסול"),"no"],["🌳",R("orlah – pasul","של ערלה – פסול","ערלה – פסול"),"no"],["🍋",R("tahor terumah – don't, but if he did, kosher","תרומה טהורה – לא יטול, ואם נטל כשר","תרומה – נישט, אבער בדיעבד כשר"),null],["✅",R("demai – kosher ✓ (Beis Hillel)","דמאי – כשר ✓ (בית הלל)","דמאי – כשר ✓ (בית הלל)"),"ok"]],4),"pp3_5_0"]],
+"3-10":[[R("Hallel read for him","המקרא את ההלל","הלל פאר אים"),li=>shPanels(li,R("Who may read it for him?","מי מקרא אותו","ווער מעג ליינען פאר אים?"),[["🧒",R("a child read for him – he repeats every word","קטן מקרא – עונה אחריו מה שהוא אומר","א קינד – ער חזר׳ט יעדעס ווארט"),null],["👨",R("an adult read for him – he answers “Halleluka”","גדול מקרא – עונה הללויה","א גדול – ער ענטפערט ״הללויה״"),"ok"]],2),"pp3_10_0"]],
+"3-11":[[R("Each place's custom","כמנהג המדינה","דער מנהג פון ארט"),li=>shPanels(li,R("Hallel · shemitah","הלל · שביעית","הלל · שמיטה"),[["🔁",R("repeat verses – where that is the custom","לכפול – במקום שנהגו","איבערחזרן – וואו מ׳פירט זיך"),"ok"],["📖",R("a bracha after – where that is the custom","לברך אחריו – במקום שנהגו","א ברכה נאכדעם – לויטן מנהג"),"ok"],["🤲",R("in shemitah – the esrog is given as a gift","בשביעית – נותן לו אתרוג במתנה","שמיטה – דער אתרוג אלס מתנה"),"ok"]],3),"pp3_11_0"]],
 "3-14":[[R("Carried the lulav on Shabbos","הוציא את הלולב בשבת","דעם לולב ארויסגעטראגן שבת"),li=>shPanels(li,R("First day on Shabbos","יום טוב ראשון בשבת","ערשטער טאג שבת"),[["🌿",R("forgot and carried it out","שכח והוציא","פארגעסן און ארויסגעטראגן"),null],["✅",R("R' Yose: patur – busy with a mitzva ✓","רבי יוסי: פטור – הוציאו ברשות ✓","רבי יוסי: פטור ✓"),"ok"]],2),"pp3_14_0"]],
 "4-2":[[R("Lulav – 6 or 7 days","לולב שבעה","לולב – 6 אדער 7"),li=>shPanels(li,R("Depends on Shabbos","תלוי בשבת","ווענדט זיך אין שבת"),[["⏳",R("first day on Shabbos → all 7 days","יו״ט ראשון בשבת → שבעה","ערשטער טאג שבת → 7"),null],["6️⃣",R("otherwise → 6 days","שאר כל הימים → ששה","אנדערש → 6"),null],["🚫",R("not on Shabbos of Chol HaMoed","לא בשבת של חול המועד","נישט שבת חול המועד"),"no"]],3),"pp4_2_0"]],
 "4-3":[[R("Aravah – 6 or 7 days","ערבה שבעה","ערבה – 6 אדער 7"),li=>shPanels(li,R("In the Mikdash","במקדש","אינעם מקדש"),[["⏳",R("7th day on Shabbos → all 7 days","שביעי בשבת → שבעה","דער 7טער טאג שבת → 7"),null],["6️⃣",R("otherwise → 6 days","שאר כל הימים → ששה","אנדערש → 6"),null],["📜",R("to show the aravah is from the Torah","לפרסם שהיא מן התורה","צו ווייזן אז ס׳איז פון דער תורה"),"ok"]],3),"pp4_3_0"]],
@@ -188,7 +188,7 @@ const ESROG=(x,y,s=1,c="#fdd835")=>`<g transform="translate(${x},${y}) scale(${s
 const LULAV=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-4" y="-46" width="8" height="70" rx="3" fill="#7cb342" stroke="#558b2f" stroke-width="1.5"/><path d="M0 -40 l-10 -10 M0 -30 l10 -10 M0 -20 l-10 -10 M0 -10 l10 -10" stroke="#558b2f" stroke-width="2"/></g>`;
 // 3:5 – which esrog is pasul (by source)
 function esrogSrcSVG(li){let h=TTL(R("Which esrog is kosher – by where it came from","אתרוג – פסול מצד מקורו","וועלכער אתרוג איז כשר – לויט פון וואו ער שטאמט"),li);
- const bad=[R("stolen","גזול","גע׳גנב׳ט"),R("dried out","יבש","אויסגעטריקנט"),R("orlah","ערלה","ערלה"),R("tamei terumah","תרומה טמאה","טמא׳נע תרומה"),R("asheira","אשירה","אשירה")];
+ const bad=[R("stolen","גזול","געגנב׳עט"),R("dried out","יבש","אויסגעטריקנט"),R("orlah","ערלה","ערלה"),R("tamei terumah","תרומה טמאה","טמא׳נע תרומה"),R("asheira","אשירה","אשירה")];
  h+=BOX(18,54,484,128,RD,.05,12)+T(260,78,L(R("pasul ✗","פסול ✗","פסול ✗"),li),{fs:16,c:RD,fw:900});
  bad.forEach((b,i)=>{const x=X(66+i*97,li);h+=ESROG(x,116,.9,"#e0e0a0")+NO(x+18,108)+T(x,158,L(b,li),{fs:12,c:RD,fw:800})});
  h+=BOX(18,194,484,74,GD,.06,12)+ESROG(X(66,li),232,.9)+T(X(110,li),224,L(R("tahor terumah or maaser sheni:","תרומה טהורה או מעשר שני:","טהור׳ע תרומה אדער מעשר שני:"),li),{fs:13,c:"#5d4300",fw:900,a:li?"end":"start"})+T(X(110,li),248,L(R("don't take it – but if he did, kosher","לא יטול – ואם נטל כשר","נישט נעמען – אבער אויב יא, כשר"),li),{fs:13,c:"#5d4300",fw:700,a:li?"end":"start"});

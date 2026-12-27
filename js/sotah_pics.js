@@ -194,8 +194,8 @@ function mapSVG(li){let h=TTL(R("Which town brings the calf?","איזו עיר �
   h+=T(t[0],t[1]+38,L(t[2],li),{fs:15,c,fw:800})+T(t[0],t[1]+58,L(t[3],li),{fs:13,c:"#14213a",fw:600})});
  h+=`<circle cx="${S[0]}" cy="${S[1]}" r="11" fill="${RD}"/>`+T(S[0],S[1]-20,L(R("found here","נמצא כאן","מ׳האט געפונען דא"),li),{fs:14,c:RD,fw:800});
  h+=BOX(20,404,480,86,G,.1);
- h+=T(260,432,L(R("Town A is nearest – but has no beis din","עיר א׳ הקרובה – אין בה בית דין","שטאט א׳ איז די נאענטסטע – קיין בית דין"),li),{fs:14,c:"#14213a",fw:600});
- h+=T(260,462,L(R("→ town B (nearest with a beis din) brings it ✓","← עיר ב׳ (הקרובה שיש בה בית דין) מביאה ✓","← שטאט ב׳ (די נאענטסטע מיט א בית דין) ברענגט ✓"),li),{fs:14,c:G,fw:800});
+ h+=T(260,432,L(R("Town A is nearest – but has no beis din","עיר א׳ הקרובה – אין בה בית דין","שטאט א׳ איז די נענטסטע – קיין בית דין"),li),{fs:14,c:"#14213a",fw:600});
+ h+=T(260,462,L(R("→ town B (nearest with a beis din) brings it ✓","← עיר ב׳ (הקרובה שיש בה בית דין) מביאה ✓","← שטאט ב׳ (די נענטסטע מיט א בית דין) ברענגט ✓"),li),{fs:14,c:G,fw:800});
  return SV(h,504)}
 
 // 9:4 – measuring from where on the body
@@ -205,7 +205,7 @@ function bodySVG(li){let h=TTL(R("From where do they measure?","מאין מוד�
  h+=`<path d="M${cx-46} 150 Q${cx} 134 ${cx+46} 150 L${cx+50} 320 L${cx-50} 320Z" fill="#eceff1" stroke="#90a4ae" stroke-width="2.5"/>`;
  h+=`<rect x="${cx-10}" y="126" width="20" height="16" fill="#ffe0b2" stroke="#6d4c41" stroke-width="2"/>`;
  const pts=[[100,88,R("Rabbi Akiva – the nose ✓","רבי עקיבא – החוטם ✓","רבי עקיבא – די נאז ✓"),G,R("'breath of life in his nostrils'","״נשמת רוח חיים באפיו״","״דער אטעם פון לעבן אין די נאזלעכער״")],
-            [134,160,R("Rabbi Eliezer ben Yaakov – the neck","רבי אליעזר בן יעקב – הצואר","רבי אליעזר בן יעקב – דער האלדז"),GD,R("where he was made 'slain'","מקום שנעשה חלל","וואו ער איז געהרגעט געווארן")],
+            [134,160,R("Rabbi Eliezer ben Yaakov – the neck","רבי אליעזר בן יעקב – הצואר","רבי אליעזר בן יעקב – דער האלדז"),GD,R("where he was made 'slain'","מקום שנעשה חלל","וואו ער איז געהרג׳עט געווארן")],
             [236,236,R("Rabbi Eliezer – the navel","רבי אליעזר – הטבור","רבי אליעזר – דער פופיק"),BL,R("life is mainly there","עיקר חיותא","דארט איז דאס לעבן")]];
  pts.forEach(p=>{const y=p[0],ly=p[1],tx=X(240,li),a=li?"end":"start";h+=`<circle cx="${cx}" cy="${y}" r="7" fill="${p[3]}"/>`+`<polyline points="${cx+(li?-8:8)},${y} ${X(212,li)},${ly-5} ${tx+(li?6:-6)},${ly-5}" fill="none" stroke="${p[3]}" stroke-width="2" stroke-dasharray="4 4"/>`;
   h+=T(tx,ly,L(p[2],li),{fs:fs(L(p[2],li),15,26),c:p[3],a,fw:800})+T(tx,ly+22,L(p[4],li),{fs:fs(L(p[4],li),13,32),c:"#14213a",a,fw:600})});
@@ -269,7 +269,7 @@ function causeSVG(li){let h=TTL(R("Who caused it? – the kesubah","מי גרם?
  h+=BOX(A,60,230,236,RD,.08)+BOX(B,60,230,236,G,.12);
  h+=T(A+115,90,L(R("She caused it","היא גרמה","זי איז גורם"),li),{fs:18,c:RD,fw:800})+T(B+115,90,L(R("He caused it","הוא גרם","ער איז גורם"),li),{fs:18,c:G,fw:800});
  const la=[R("she says 'I am tamei'","אומרת ״טמאה אני״","זי זאגט ״איך בין טמא״"),R("witnesses came","באו עדים","עדים זענען געקומען"),R("she says 'I won't drink'","אומרת ״איני שותה״","זי זאגט ״איך טרינק נישט״")];
- const lb=[R("he says 'I won't have her drink'","אמר ״איני משקה״","ער זאגט ״איך לאז נישט טרינקען״"),R("he was with her on the way","בא עליה בדרך","ער איז געווען מיט איר אויפ׳ן וועג")];
+ const lb=[R("he says 'I won't have her drink'","אמר ״איני משקה״","ער זאגט ״איך לאז נישט טרינקען״"),R("he was with her on the way","בא עליה בדרך","ער איז געווען מיט איר אויפן וועג")];
  la.forEach((t,i)=>h+=T(A+115,134+i*36,L(t,li),{fs:fs(L(t,li),14,26),c:"#14213a",fw:600}));
  lb.forEach((t,i)=>h+=T(B+115,134+i*36,L(t,li),{fs:fs(L(t,li),14,26),c:"#14213a",fw:600}));
  h+=T(A+115,262,L(R("✗ no kesubah","✗ אין כתובה","✗ קיין כתובה"),li),{fs:18,c:RD,fw:800})+T(B+115,262,L(R("✓ gets the kesubah","✓ נוטלת כתובה","✓ באקומט די כתובה"),li),{fs:18,c:G,fw:800});
@@ -387,22 +387,22 @@ function warSVG(li){let h=TTL(R("Which war – who goes out?","איזו מלחמ
  h+=T(260,298,L(R("Tanna Kamma: reshus – the listed ones go back ✓","תנא קמא: רשות ✓","תנא קמא: רשות – די אויסגערעכנטע גייען צוריק ✓"),li),{fs:13,c:G,fw:800})+T(260,324,L(R("Rabbi Yehuda: a mitzvah – they are free, busy with a mitzvah","רבי יהודה: מצוה – העוסק במצוה פטור","רבי יהודה: א מצוה – ווער עס איז עוסק אין א מצוה איז פטור"),li),{fs:13,c:GR,fw:700});
  return SV(h,358)}
 // 9:1 – measuring to the nearest town
-function measureSVG(li){let h=TTL(R("Eglah arufah – which town is closest?","עגלה ערופה – איזו עיר קרובה?","עגלה ערופה – וועלכע שטאט איז די נאענטסטע?"),li);
+function measureSVG(li){let h=TTL(R("Eglah arufah – which town is closest?","עגלה ערופה – איזו עיר קרובה?","עגלה ערופה – וועלכע שטאט איז די נענטסטע?"),li);
  const c={x:X(250,li),y:200};
  h+=`<rect x="20" y="52" width="480" height="300" rx="14" fill="#f1f8e9" stroke="#c5e1a5" stroke-width="2"/>`;
  h+=T(c.x,c.y+6,"✕",{fs:26,c:RD,fw:900})+T(c.x+(li?-48:48),c.y+26,L(R("found here","מקום המציאה","דא געפונען"),li),{fs:12,c:RD,fw:800});
- const towns=[[X(90,li),110,R("town A","עיר א","שטאט א"),0],[X(420,li),120,R("town B","עיר ב","שטאט ב"),0],[X(150,li),300,R("town C – closest","עיר ג – הקרובה","שטאט ג – די נאענטסטע"),1]];
+ const towns=[[X(90,li),110,R("town A","עיר א","שטאט א"),0],[X(420,li),120,R("town B","עיר ב","שטאט ב"),0],[X(150,li),300,R("town C – closest","עיר ג – הקרובה","שטאט ג – די נענטסטע"),1]];
  towns.forEach(t=>{h+=LN(c.x,c.y,t[0],t[1],t[3]?G:"#90a4ae",t[3]?3.5:2,"7 5")+HOUSE(t[0],t[1]-6,t[3]?G:BL,.8)+T(t[0],t[1]+34,L(t[2],li),{fs:13,c:t[3]?G:BL,fw:900})});
  h+=BOX(18,362,484,66,BL,.06,10)+T(260,386,L(R("Judges of the Great Beis Din go out and measure","זקני בית דין הגדול יוצאין ומודדין","ריכטער פון בית דין הגדול גייען ארויס און מעסטן"),li),{fs:13,c:BL,fw:800})+T(260,412,L(R("how many? Tanna Kamma: three · Rabbi Yehuda: five","כמה? תנא קמא: שלשה · רבי יהודה: חמשה","וויפיל? תנא קמא: דריי · רבי יהודה: פינף"),li),{fs:13,c:GR,fw:700});
  return SV(h,442)}
 // 9:7 – the killer is found
-function foundSVG(li){let h=TTL(R("The killer was found – what about the calf?","נמצא ההורג – מה דין העגלה?","מ׳האט געפונען דעם רוצח – וואס מיט׳ן קעלבל?"),li);
+function foundSVG(li){let h=TTL(R("The killer was found – what about the calf?","נמצא ההורג – מה דין העגלה?","מ׳האט געפונען דעם רוצח – וואס מיטן קעלבל?"),li);
  const a=X(18,li,236),b=X(266,li,236);
  h+=BOX(a,56,236,240,G,.06)+T(a+118,84,L(R("before the neck was broken","קודם שתיערף","פאר מ׳ברעכט דעם נאקן"),li),{fs:14,c:G,fw:900})+ANIM(a+108,160,.9,BR)+T(a+118,236,L(R("the calf goes back","תצא","דאס קעלבל גייט צוריק"),li),{fs:14,c:G,fw:800})+T(a+118,260,L(R("to the herd","ותרעה בעדר","צו דער סטאדע"),li),{fs:14,c:G,fw:800});
  h+=BOX(b,56,236,240,GD,.06)+T(b+118,84,L(R("after the neck was broken","משנערפה","נאכדעם"),li),{fs:14,c:"#5d4300",fw:900})+`<path d="M${b+70} 190 Q${b+118} 150 ${b+166} 190Z" fill="#a1887f" stroke="#5d4037" stroke-width="2"/>`+T(b+118,236,L(R("buried in its place","תקבר במקומה","באגראבן אויף זיין ארט"),li),{fs:14,c:"#5d4300",fw:800})+T(b+118,260,L(R("it atoned for the doubt","על ספק באה","עס האט מכפר געווען אויפן ספק"),li),{fs:13,c:GR,fw:700});
- h+=BOX(18,308,484,44,RD,.06,10)+T(260,335,L(R("Either way the killer is judged – 'remove the innocent blood'","וההורג – ״ואתה תבער הדם הנקי״","סיי ווי ווערט דער רוצח גע׳משפט – ׳ואתה תבער הדם הנקי׳"),li),{fs:13,c:RD,fw:800});
+ h+=BOX(18,308,484,44,RD,.06,10)+T(260,335,L(R("Either way the killer is judged – 'remove the innocent blood'","וההורג – ״ואתה תבער הדם הנקי״","סיי ווי ווערט דער רוצח געמשפט – ׳ואתה תבער הדם הנקי׳"),li),{fs:13,c:RD,fw:800});
  return SV(h,366)}
-ADD({"8-3":[R("Who does not go back","אלו שאינן חוזרין","ווער גייט נישט צוריק"),noBackSVG],"8-7":[R("Kinds of war","מלחמת מצוה ורשות","סארטן מלחמות"),warSVG],"9-1":[R("The closest town","העיר הקרובה","די נאענטסטע שטאט"),measureSVG],"9-7":[R("The killer is found","נמצא ההורג","דער רוצח איז געפונען"),foundSVG]},"sotah");
+ADD({"8-3":[R("Who does not go back","אלו שאינן חוזרין","ווער גייט נישט צוריק"),noBackSVG],"8-7":[R("Kinds of war","מלחמת מצוה ורשות","סארטן מלחמות"),warSVG],"9-1":[R("The closest town","העיר הקרובה","די נענטסטע שטאט"),measureSVG],"9-7":[R("The killer is found","נמצא ההורג","דער רוצח איז געפונען"),foundSVG]},"sotah");
 })();
 
 // Dec 21 – swap small emoji icons inside drawings for drawn icons

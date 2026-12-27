@@ -6,7 +6,7 @@ const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||15}" font-weig
 const L=(t,li)=>Array.isArray(t)?t[li]:t;
 // ---- shofar blasts: one dot per blast, coloured by reason
 const COL={g:"#8d6e63",t:"#1e88e5",m:"#43a047",s:"#fb8c00",w:"#8e24aa"};
-const KEY=[["g",R("Opening the gates (+ upper & lower gate)","פתיחת שערים (ושער עליון ותחתון)","עפענען די טויערן")],["t",R("Tamid – morning & afternoon","תמיד של שחר ובין הערבים","תמיד – פרי און נאכמיטאג")],["m",R("Musaf","מוספין","מוסף")],["w",R("Water drawing & on the mizbeach","מילוי המים ועל המזבח","וואסער שעפן און אויפ׳ן מזבח")],["s",R("Erev Shabbos – stop work, separate","ערב שבת – להבטיל ולהבדיל","ערב שבת – אויפהערן ארבעטן, הבדלה")]];
+const KEY=[["g",R("Opening the gates (+ upper & lower gate)","פתיחת שערים (ושער עליון ותחתון)","עפענען די טויערן")],["t",R("Tamid – morning & afternoon","תמיד של שחר ובין הערבים","תמיד – פרי און נאכמיטאג")],["m",R("Musaf","מוספין","מוסף")],["w",R("Water drawing & on the mizbeach","מילוי המים ועל המזבח","וואסער שעפן און אויפן מזבח")],["s",R("Erev Shabbos – stop work, separate","ערב שבת – להבטיל ולהבדיל","ערב שבת – אויפהערן ארבעטן, הבדלה")]];
 const ROWS=[[R("Every day","בכל יום","יעדן טאג"),[["g",3],["t",18]]],
  [R("Day with Musaf","יום שיש בו מוסף","א טאג מיט מוסף"),[["g",3],["t",18],["m",9]]],
  [R("Erev Shabbos","ערב שבת","ערב שבת"),[["g",3],["t",18],["s",6]]],
