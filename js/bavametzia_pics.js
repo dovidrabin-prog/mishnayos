@@ -71,7 +71,7 @@ function loadSVG(li){let h=TTL(R("Helping a friend's donkey with its load","פר
 
 // 4:1 – what acquires what
 function coinsSVG(li){let h=TTL(R("Pulling the 'goods' side closes the deal","המטבע – הגרוע קונה את היפה","ציען די ׳סחורה׳ שליסט אפ דעם האנדל"),li);
- h+=T(260,64,L(R("The more 'money' side is the price; whoever pulls the other side acquires it","היפה הוא המעות; משך את הגרוע – קנה את היפה","די מער ׳געלט׳ זייט איז דער פרייז; ווער עס ציט די אנדערע זייט – קויפט עס"),li),{fs:fs(L(R("The more 'money' side is the price; whoever pulls the other side acquires it","היפה הוא המעות; משך את הגרוע – קנה את היפה","די מער ׳געלט׳ זייט איז דער פרייז; ווער עס ציט די אנדערע זייט – קויפט עס"),li),13,64),c:GR,fw:600});
+ h+=T(260,64,L(R("The more 'money' side is the price; whoever pulls the other side acquires it","היפה הוא המעות; משך את הגרוע – קנה את היפה","די מער ׳געלט׳ זייט איז דער פרייז; ווער עס ציט די אנדערע זייט איז עס קונה"),li),{fs:fs(L(R("The more 'money' side is the price; whoever pulls the other side acquires it","היפה הוא המעות; משך את הגרוע – קנה את היפה","די מער ׳געלט׳ זייט איז דער פרייז; ווער עס ציט די אנדערע זייט איז עס קונה"),li),13,64),c:GR,fw:600});
  const rows=[[["#c9a227",R("gold","זהב","גאלד")],["#9e9e9e",R("silver","כסף","זילבער")]],
              [["#b87333",R("copper","נחושת","קופער")],["#9e9e9e",R("silver","כסף","זילבער")]],
              [["#757575",R("bad coin","רעה","שלעכטע")],["#43a047",R("good coin","יפה","גוטע")]],
@@ -80,12 +80,12 @@ function coinsSVG(li){let h=TTL(R("Pulling the 'goods' side closes the deal","ה
   h+=`<rect x="20" y="${y-27}" width="480" height="54" rx="10" fill="${i%2?"#f7f7f7":"#fff"}" stroke="#e0e0e0"/>`;
   h+=(i==3?`<rect x="${xa-26}" y="${y-18}" width="52" height="36" rx="5" fill="${BR}" fill-opacity=".25" stroke="${BR}" stroke-width="2.5"/>`+T(xa,y+6,L(r[0][1],li),{fs:14,fw:800}):COIN(xa,y,r[0][0],L(r[0][1],li)));
   h+=COIN(xb,y,r[1][0],L(r[1][1],li));
-  h+=AR(X(150,li),y,X(370,li),y,BL)+T(260,y-8,L(R("pull this → acquires that","משך זה – קנה זה","ציען דאס → קויפט יענץ"),li),{fs:13,c:BL,fw:700});});
- h+=BOX(18,352,484,44,G,.08,10)+T(260,380,L(R("Goods for goods – pulling either side acquires the other","כל המטלטלין קונין זה את זה","סחורה פאר סחורה – ציען יעדע זייט קויפט די אנדערע"),li),{fs:14,c:G,fw:800});
+  h+=AR(X(150,li),y,X(370,li),y,BL)+T(260,y-8,L(R("pull this → acquires that","משך זה – קנה זה","ציען דאס → קונה יענץ"),li),{fs:13,c:BL,fw:700});});
+ h+=BOX(18,352,484,44,G,.08,10)+T(260,380,L(R("Goods for goods – pulling either side acquires the other","כל המטלטלין קונין זה את זה","סחורה פאר סחורה – ציען איין זייט איז קונה די אנדערע"),li),{fs:14,c:G,fw:800});
  return SV(h,410)}
 
 // 6:3 – mountain and valley
-function routeSVG(li){let h=TTL(R("Rented for the mountain, took it to the valley","שכרה להר והוליכה לבקעה","געדינגען פארן בארג, אוועקגעפירט אין טאל"),li);
+function routeSVG(li){let h=TTL(R("Rented for the mountain, took it to the valley","שכרה להר והוליכה לבקעה","געדונגען פארן בארג, אוועקגעפירט אין טאל"),li);
  const MT=(x,y)=>`<path d="M${x-50} ${y+30} L${x} ${y-30} L${x+50} ${y+30}Z" fill="#8d6e63" fill-opacity=".3" stroke="#5d4037" stroke-width="2.5"/><path d="M${x-12} ${y-16} L${x} ${y-30} L${x+12} ${y-16}" fill="#fff" stroke="#5d4037" stroke-width="1.5"/>`;
  const VL=(x,y)=>`<path d="M${x-55} ${y-10} Q${x} ${y+40} ${x+55} ${y-10}" fill="#aed581" fill-opacity=".4" stroke="#558b2f" stroke-width="2.5"/><circle cx="${x+34}" cy="${y-26}" r="11" fill="#ffca28" stroke="#f57f17" stroke-width="2"/>`;
  const rows=[[MT,VL,R("from the mountain to the valley","מן ההר לבקעה","פון בארג אין טאל")],[VL,MT,R("from the valley to the mountain","מן הבקעה להר","פון טאל אויפן בארג")]];
@@ -96,7 +96,7 @@ function routeSVG(li){let h=TTL(R("Rented for the mountain, took it to the valle
   h+=T(X(154,li),y+46,L(r[2],li),{fs:13,c:GR,fw:700});
   const ok=(f,x)=>f===OK?T(x,y+8,L(R("liable","חייב","חייב"),li),{fs:17,c:RD,fw:900}):T(x,y+8,L(R("exempt","פטור","פטור"),li),{fs:17,c:G,fw:900});
   h+=ok(res[i][0],X(330,li))+ok(res[i][1],X(440,li));});
- h+=T(260,330,L(R("Mountains are slippery; valleys are hot – he pays only if it came from his change","הרים מחליקים, בקעות מחממות – חייב רק כשבא מחמת השינוי","בערג זענען גליטשיג, טאלן זענען הייס – ער באצאלט נאר ווען עס איז געקומען פון זיין טויש"),li),{fs:fs(L(R("Mountains are slippery; valleys are hot – he pays only if it came from his change","הרים מחליקים, בקעות מחממות – חייב רק כשבא מחמת השינוי","בערג זענען גליטשיג, טאלן זענען הייס – ער באצאלט נאר ווען עס איז געקומען פון זיין טויש"),li),13,62),c:GR,fw:600});
+ h+=T(260,330,L(R("Mountains are slippery; valleys are hot – he pays only if it came from his change","הרים מחליקים, בקעות מחממות – חייב רק כשבא מחמת השינוי","בערג זענען גליטשיג, טאלן זענען הייס – ער באצאלט נאר ווען עס איז געקומען פון זיין שינוי"),li),{fs:fs(L(R("Mountains are slippery; valleys are hot – he pays only if it came from his change","הרים מחליקים, בקעות מחממות – חייב רק כשבא מחמת השינוי","בערג זענען גליטשיג, טאלן זענען הייס – ער באצאלט נאר ווען עס איז געקומען פון זיין שינוי"),li),13,62),c:GR,fw:600});
  return SV(h,346)}
 
 // 8:1 – borrowed with its owner
@@ -132,17 +132,17 @@ function houseSVG(li){let h=TTL(R("House and upper story fell – whose stones b
  return SV(h,378)}
 
 // 10:2 – the upper story broke through
-function holeSVG(li){let h=TTL(R("The rented upper story broke through","נפחתה העלייה","דער געדינגענער אויבערשטער שטאק איז דורכגעבראכן"),li);
+function holeSVG(li){let h=TTL(R("The rented upper story broke through","נפחתה העלייה","דער געדונגענער אויבערשטער שטאק איז דורכגעבראכן"),li);
  const x=X(40,li,220);
  h+=`<path d="M${x-10} 96 L${x+110} 56 L${x+230} 96Z" fill="#bcaaa4" stroke="#5d4037" stroke-width="2.5"/>`;
  h+=`<rect x="${x}" y="96" width="220" height="90" fill="${GD}" fill-opacity=".15" stroke="${GD}" stroke-width="2.5"/><rect x="${x}" y="186" width="220" height="96" fill="${BL}" fill-opacity=".12" stroke="${BL}" stroke-width="2.5"/>`;
  h+=`<rect x="${x+120}" y="181" width="54" height="10" fill="#fff" stroke="${RD}" stroke-width="2.5" stroke-dasharray="4 3"/>`;
- h+=T(x+110,120,L(R("rented upper story","העלייה המושכרת","דער געדינגענער שטאק"),li),{fs:13,c:"#5d4300",fw:700})+T(x+110,274,L(R("the owner's house","בית של בעל הבית","דעם בעל הבית׳ס הויז"),li),{fs:13,c:BL,fw:700});
+ h+=T(x+110,120,L(R("rented upper story","העלייה המושכרת","דער געדונגענער שטאק"),li),{fs:13,c:"#5d4300",fw:700})+T(x+110,274,L(R("the owner's house","בית של בעל הבית","דעם בעל הבית׳ס הויז"),li),{fs:13,c:BL,fw:700});
  h+=P(x+60,150,GD,null,li)+AR(x+60,172,x+60,222,GD)+P(x+60,240,GD,null,li);
  h+=T(x+147,207,L(R("hole","פחת","לאך"),li),{fs:12,c:RD,fw:800});
  const bx=X(286,li,214);
- h+=BOX(bx,70,214,104,GD,.07,12)+T(bx+107,96,L(R("The owner won't fix it","אין בעל הבית רוצה לתקן","דער בעל הבית וויל נישט פאררעכטן"),li),{fs:13,c:"#5d4300",fw:800})+T(bx+107,126,L(R("→ the tenant lives below","יורד ודר למטה","דער דינגער וואוינט אונטן"),li),{fs:14,c:G,fw:800})+T(bx+107,152,L(R("until it is fixed","עד שיתקן לו","ביז מ׳פאררעכט"),li),{fs:13,c:GR});
- h+=BOX(bx,186,214,96,BL,.07,12)+T(bx+107,210,L(R("Who gives the plaster?","מי נותן את המעזיבה?","ווער גיט דעם לעם-שמיר?"),li),{fs:13,c:BL,fw:800})+T(bx+107,238,L(R("Chachamim: the lower one ✓","חכמים: התחתון ✓","חכמים: דער אונטערשטער ✓"),li),{fs:13,c:G,fw:800})+T(bx+107,264,L(R("Rabbi Yosi: the upper one","רבי יוסי: העליון","רבי יוסי: דער אויבערשטער"),li),{fs:13,c:GR});
+ h+=BOX(bx,70,214,104,GD,.07,12)+T(bx+107,96,L(R("The owner won't fix it","אין בעל הבית רוצה לתקן","דער בעל הבית וויל נישט פאררעכטן"),li),{fs:13,c:"#5d4300",fw:800})+T(bx+107,126,L(R("→ the tenant lives below","יורד ודר למטה","דער שוכר וואוינט אונטן"),li),{fs:14,c:G,fw:800})+T(bx+107,152,L(R("until it is fixed","עד שיתקן לו","ביז מ׳פאררעכט"),li),{fs:13,c:GR});
+ h+=BOX(bx,186,214,96,BL,.07,12)+T(bx+107,210,L(R("Who gives the plaster?","מי נותן את המעזיבה?","ווער גיט דעם לעם?"),li),{fs:13,c:BL,fw:800})+T(bx+107,238,L(R("Chachamim: the lower one ✓","חכמים: התחתון ✓","חכמים: דער אונטערשטער ✓"),li),{fs:13,c:G,fw:800})+T(bx+107,264,L(R("Rabbi Yosi: the upper one","רבי יוסי: העליון","רבי יוסי: דער אויבערשטער"),li),{fs:13,c:GR});
  return SV(h,298)}
 
 // 10:6 – vegetables between two gardens
@@ -163,7 +163,7 @@ function gardenSVG(li){let h=TTL(R("Vegetables on the step between two gardens",
 const map={
  "1-1":[R("Two holding a tallis","שנים אוחזין בטלית","צוויי האלטן א טלית"),tallisSVG],
  "2-10":[R("Unloading and loading","פריקה וטעינה","אראפנעמען און ארויפלייגן"),loadSVG],
- "4-1":[R("What acquires what","מה קונה מה","וואס קויפט וואס"),coinsSVG],
+ "4-1":[R("What acquires what","מה קונה מה","וואס איז קונה וואס"),coinsSVG],
  "6-3":[R("Mountain or valley","הר או בקעה","בארג אדער טאל"),routeSVG],
  "8-1":[R("With its owner","בעליו עמו","בעליו עמו"),ownerSVG],
  "10-1":[R("Whose stones broke","אלו אבנים נשברו","וועמענס שטיינער זענען צעבראכן"),houseSVG],
@@ -210,8 +210,8 @@ function interestSVG(li){let h=TTL(R("Neshech – interest from the Torah","נש
  const a=X(90,li),b=X(430,li);
  const row=(y,give,back,lab)=>{h+=BOX(18,y,484,110,RD,.04,12)+T(260,y+22,L(lab,li),{fs:14,c:BL,fw:900})+P(a,y+66,BL,null,li)+P(b,y+66,GD,null,li);
   h+=AR(a+(li?-28:28),y+50,b+(li?28:-28),y+50,BL)+T(260,y+44,give,{fs:15,c:BL,fw:900})+AR(b+(li?28:-28),y+84,a+(li?-28:28),y+84,RD)+T(260,y+104,back,{fs:15,c:RD,fw:900})};
- row(56,L(R("lends 1 sela (4 dinarim)","מלוה סלע (ד׳ דינרים)","לייגט 1 סלע (4 דינרים)"),li),L(R("gets back 5 dinarim ✗","מחזיר ה׳ דינרים ✗","באקומט צוריק 5 דינרים ✗"),li),R("Money","בכסף","געלט"));
- row(178,L(R("lends 2 se'ah of wheat","מלוה סאתיים חטים","לייגט 2 סאה ווייץ"),li),L(R("gets back 3 se'ah ✗","מחזיר שלש ✗","באקומט צוריק 3 סאה ✗"),li),R("Produce","בפירות","פירות"));
+ row(56,L(R("lends 1 sela (4 dinarim)","מלוה סלע (ד׳ דינרים)","לייט 1 סלע (4 דינרים)"),li),L(R("gets back 5 dinarim ✗","מחזיר ה׳ דינרים ✗","באקומט צוריק 5 דינרים ✗"),li),R("Money","בכסף","געלט"));
+ row(178,L(R("lends 2 se'ah of wheat","מלוה סאתיים חטים","לייט 2 סאה ווייץ"),li),L(R("gets back 3 se'ah ✗","מחזיר שלש ✗","באקומט צוריק 3 סאה ✗"),li),R("Produce","בפירות","פירות"));
  h+=T(260,316,L(R("He 'bites' (noshech) the borrower – he gets back more than he gave","נושך – שמקבל יותר ממה שנתן","ער ׳בייסט׳ דעם לוה – ער באקומט צוריק מער ווי ער האט געגעבן"),li),{fs:fs(L(R("He 'bites' (noshech) the borrower – he gets back more than he gave","נושך – שמקבל יותר ממה שנתן","ער ׳בייסט׳ דעם לוה – ער באקומט צוריק מער ווי ער האט געגעבן"),li),13,62),c:RD,fw:800});
  return SV(h,332)}
 ADD({"2-11":[R("Whose comes first","של מי קודמת","וועמענס ערשט"),firstSVG],"5-1":[R("Neshech","נשך","נשך"),interestSVG]},"bavametzia");
@@ -241,7 +241,7 @@ const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4
 
 const ADD=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach((Lg,li)=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig))x[Lg].s.push({fig:{t:a[0],svg:a[1]}})})});
 // 9:11 – until when to pay a worker
-function payTimeSVG(li){let h=TTL(R("Paying a worker – until when?","זמן תשלום השכר","באצאלן א ארבעטער – ביז ווען?"),li);
+function payTimeSVG(li){let h=TTL(R("Paying a worker – until when?","זמן תשלום השכר","באצאלן אן ארבעטער – ביז ווען?"),li);
  const segs=[[R("day","יום","טאג"),"#fff8e1",GD],[R("night","לילה","נאכט"),"#e8eaf6",BL],[R("day","יום","טאג"),"#fff8e1",GD]];
  segs.forEach((s,i)=>{const x=X(40+i*150,li,150);h+=`<rect x="${x}" y="62" width="150" height="40" fill="${s[1]}" stroke="${s[2]}" stroke-width="1.5"/>`+T(x+75,88,L(s[0],li),{fs:14,c:s[2],fw:900})});
  h+=`<circle cx="${X(68,li)}" cy="54" r="9" fill="#ffca28" stroke="#f57f17"/><path d="M${X(258,li)} 46 a9 9 0 1 0 8 14 a7 7 0 1 1 -8 -14Z" fill="#5c6bc0"/>`;
@@ -296,7 +296,7 @@ function docsSVG(li){let h=TTL(R("Found documents – not returned","מצא שט
  return SV(h,256)}
 // 2:2
 function annSVG(li){let h=TTL(R("These must be announced","ואלו חייב להכריז","די דארף מען מכריז זיין"),li);
- const it=[R("fruit in a vessel","פירות בכלי","פירות אין א כלי"),R("coins in a purse","מעות בכיס","געלט אין א בייטל"),R("piles of fruit or coins","צבורי פירות, צבורי מעות","הויפנס פירות אדער געלט"),R("three coins one on another","שלשה מטבעות זה על גב זה","דריי מטבעות איינס אויפן אנדערן"),R("sheaves in a private place","כריכות ברשות היחיד","געבונדענע תבואה אין א רשות היחיד"),R("a householder's loaves","ככרות של בעל הבית","א בעל הבית׳ס ברויטן"),R("wool from the craftsman","גיזי צמר מבית האומן","וואל פון בײַם בעל מלאכה"),R("jugs of wine or oil","כדי יין וכדי שמן","קריגן וויין אדער בוימל")];
+ const it=[R("fruit in a vessel","פירות בכלי","פירות אין א כלי"),R("coins in a purse","מעות בכיס","געלט אין א בייטל"),R("piles of fruit or coins","צבורי פירות, צבורי מעות","הויפנס פירות אדער געלט"),R("three coins one on another","שלשה מטבעות זה על גב זה","דריי מטבעות איינס אויפן אנדערן"),R("sheaves in a private place","כריכות ברשות היחיד","געבונדענע תבואה אין א רשות היחיד"),R("a householder's loaves","ככרות של בעל הבית","א בעל הבית׳ס ברויטן"),R("wool from the craftsman","גיזי צמר מבית האומן","וואל פון א בעל מלאכה"),R("jugs of wine or oil","כדי יין וכדי שמן","קרוגן וויין אדער בוימל")];
  it.forEach((t,i)=>{const c=i%2,r=Math.floor(i/2),x=X(18+c*246,li,238),y=50+r*50;h+=BOX(x,y,238,42,BL,.04,10)+T(x+119,y+26,L(t,li),{fs:fs(L(t,li),13,30),c:"#263238",fw:800})});
  h+=BOX(18,256,484,42,G,.07,10)+T(260,283,L(R("Each has a siman (the vessel, the number, the place) → announce","יש בהם סימן – הכלי, המנין, המקום – חייב להכריז","ס׳איז דא א סימן (די כלי, די צאל, דער ארט) – מ׳דארף מכריז זיין"),li),{fs:13,c:G,fw:800});
  return SV(h,308)}
@@ -342,17 +342,17 @@ function s53(li){let h=TTL(R("A field with a 'take it back' condition","מכר �
  h+=T(260,206,L(R("So did Baisos ben Zonin, on the advice of the Chachamim","וכך היה ביתוס בן זונין עושה על פי חכמים","אזוי האט ביתוס בן זונין געטון, לויט די חכמים"),li),{fs:13,c:GD,fw:800});
  return SV(h,220)}
 function s56(li){let h=TTL(R("Tzon barzel – and a non-Jew's money","צאן ברזל – ומעות של נכרי","צאן ברזל – און א גוי׳ס געלט"),li);
- h=ROWS(h,li,50,[[R("Tzon barzel from a Jew","צאן ברזל מישראל","צאן ברזל פון א איד"),0,R("Interest – he carries all the risk and still shares the profit","רבית – כל האחריות עליו והריוח לשניהם","רבית – ער טראגט די גאנצע אחריות און טיילט דאך דעם פארדינסט")],[R("Tzon barzel from a non-Jew or a ger toshav","מן הנכרים ומגר תושב","פון א גוי אדער א גר תושב"),1,R("Also borrowing from them and lending them with interest","ולווין מהן ומלוין אותן ברבית","אויך לייען פון זיי און זיי לייען מיט רבית")],[R("Lending a non-Jew's money – the non-Jew is the lender","מלוה מעות נכרי מדעת הנכרי","לייען א גוי׳ס געלט – דער גוי איז דער מלוה"),1],[R("…but the Jew is the lender","…אבל לא מדעת ישראל","…אבער נישט אז דער איד איז דער מלוה"),0]],50);
+ h=ROWS(h,li,50,[[R("Tzon barzel from a Yid","צאן ברזל מישראל","צאן ברזל פון א איד"),0,R("Interest – he carries all the risk and still shares the profit","רבית – כל האחריות עליו והריוח לשניהם","רבית – ער טראגט די גאנצע אחריות און טיילט דאך דעם פארדינסט")],[R("Tzon barzel from a goy or a ger toshav","מן הנכרים ומגר תושב","פון א גוי אדער א גר תושב"),1,R("Also borrowing from them and lending them with interest","ולווין מהן ומלוין אותן ברבית","אויך לייען פון זיי און זיי לייען מיט רבית")],[R("Lending a non-Jew's money – the non-Jew is the lender","מלוה מעות נכרי מדעת הנכרי","לייען א גוי׳ס געלט – דער גוי איז דער מלוה"),1],[R("…but the Jew is the lender","…אבל לא מדעת ישראל","…אבער נישט אז דער איד איז דער מלוה"),0]],50);
  return SV(h,282)}
 function s58(li){let h=TTL(R("Wheat for wheat to his sharecroppers","מלוה לאריסיו חטים בחטים","ווייץ פאר ווייץ צו זיינע אריסים"),li);
- h=ROWS(h,li,52,[[R("To sow","לזרע","צום זייען"),1,R("Part of their deal – not a real loan","מעין שותפות – אינו כהלוואה","א טייל פון זייער שותפות – נישט קיין הלוואה")],[R("To eat","לאכול","צום עסן"),0,R("A loan – he may get back more than he gave","הלוואה – שמא יוקירו","א הלוואה – מעגליך באקומט ער צוריק מער")]],56);
- h+=BOX(18,186,484,50,GD,.06,10)+T(260,207,L(R("Rabban Gamliel took back at the cheaper price,","רבן גמליאל נטל כשער הזול,","רבן גמליאל האט צוריקגענומען לויטן ביליגערן פרייז,"),li),{fs:13,c:GD,fw:800})+T(260,226,L(R("not the law – he was strict with himself","ולא מפני שהלכה כן, אלא החמיר על עצמו","נישט ווייל אזוי איז די הלכה, נאר ער האט זיך מחמיר געווען"),li),{fs:13,c:GD,fw:800});
+ h=ROWS(h,li,52,[[R("To sow","לזרע","צום זייען"),1,R("Part of their deal – not a real loan","מעין שותפות – אינו כהלוואה","א טייל פון זייער שותפות – נישט קיין הלוואה")],[R("To eat","לאכול","צום עסן"),0,R("A loan – he may get back more than he gave","הלוואה – שמא יוקירו","א הלוואה – אפשר באקומט ער צוריק מער")]],56);
+ h+=BOX(18,186,484,50,GD,.06,10)+T(260,207,L(R("Rabban Gamliel took back at the cheaper price,","רבן גמליאל נטל כשער הזול,","רבן גמליאל האט צוריקגענומען לויטן ביליגערן פרייז,"),li),{fs:13,c:GD,fw:800})+T(260,226,L(R("not the law – he was strict with himself","ולא מפני שהלכה כן, אלא החמיר על עצמו","נישט ווייל אזוי איז די הלכה, נאר ער איז געווען מחמיר אויף זיך"),li),{fs:13,c:GD,fw:800});
  return SV(h,246)}
-function s74(li){let h=TTL(R("What and when a worker eats","הפועל – ממה ומתי אוכל","א ארבעטער – וואס און ווען ער עסט"),li);
+function s74(li){let h=TTL(R("What and when a worker eats","הפועל – ממה ומתי אוכל","אן ארבעטער – וואס און ווען ער עסט"),li);
  h=ROWS(h,li,50,[[R("From the fruit he is working on","ממה שהוא עושה בו","פון די פירות וואס ער ארבעט מיט זיי"),1],[R("Working with figs – eating grapes","עושה בתאנים – אוכל בענבים","ארבעט מיט פייגן – עסט ווינטרויבן"),0],[R("Waiting until he reaches the good ones","מונע עצמו עד מקום היפות","ווארטן ביז ער קומט צו די שענערע"),1],[R("Walking between rows, coming back from the winepress","בהליכתן מאומן לאומן ובחזירתן מן הגת","גייענדיג צווישן די רייען, צוריק פון דער וויינפרעס"),1]],40);
  h+=T(260,252,L(R("(so the owner loses no work time)","(משום השב אבדה לבעלים)","(כדי דער בעל הבית זאל נישט פארלירן ארבעט-צייט)"),li),{fs:13,c:G,fw:800});
  return SV(h,264)}
-ADDB({"5-3":[R("A field with a condition","מכר שדה בתנאי","א פעלד מיט א תנאי"),s53],"5-6":[R("Tzon barzel","צאן ברזל","צאן ברזל"),s56],"5-8":[R("Wheat for wheat","חטים בחטים","ווייץ פאר ווייץ"),s58],"7-4":[R("What a worker eats","מה הפועל אוכל","וואס א ארבעטער עסט"),s74]},"bavametzia");
+ADDB({"5-3":[R("A field with a condition","מכר שדה בתנאי","א פעלד מיט א תנאי"),s53],"5-6":[R("Tzon barzel","צאן ברזל","צאן ברזל"),s56],"5-8":[R("Wheat for wheat","חטים בחטים","ווייץ פאר ווייץ"),s58],"7-4":[R("What a worker eats","מה הפועל אוכל","וואס אן ארבעטער עסט"),s74]},"bavametzia");
 })();
 
 // Dec 21 – new pictures 2:6 2:7 3:2 3:4
@@ -386,7 +386,7 @@ const MACH=(h,li,y,a,b,okA,hh=62)=>{[[a,okA],[b,!okA]].forEach((p,i)=>{const x=X
  const nm=L(p[0][0],li)+(p[1]?" ✓":"");h+=T(x+119,y+22,nm,{fs:fs(nm,14,28),c,fw:900});const v=L(p[0][1],li);h+=T(x+119,y+46,v,{fs:fs(v,13,34),c:"#37474f",fw:700})});return h};
 const COW=(x,y,s=1,c="#8d6e63")=>`<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="0" rx="30" ry="15" fill="#fff" stroke="${c}" stroke-width="2.5"/><circle cx="-8" cy="-3" r="5" fill="${c}"/><circle cx="12" cy="4" r="4" fill="${c}"/><path d="M28 -6 L44 -14 L48 -2 L32 6Z" fill="#fff" stroke="${c}" stroke-width="2.5"/>${[-20,-8,10,22].map(a=>`<line x1="${a}" y1="12" x2="${a}" y2="30" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`).join("")}</g>`;
 function s26(li){let h=TTL(R("Until when must he announce?","עד מתי חייב להכריז","ביז ווען דארף מען מכריז זיין?"),li);
- h=MACH(h,li,50,[R("Rabbi Meir","רבי מאיר","רבי מאיר"),R("until his neighbors know","עד שידעו בו שכניו","ביז די שכנים ווייסן")],[R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),R("three festivals + 7 days","שלש רגלים ושבעה ימים אחריהם","דריי רגלים און 7 טעג")],false);
+ h=MACH(h,li,50,[R("Rabbi Meir","רבי מאיר","רבי מאיר"),R("until the neighbors there know","עד שידעו בו שכניו","ביז די שכנים ווייסן")],[R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),R("three festivals + 7 days","שלש רגלים ושבעה ימים אחריהם","דריי רגלים און 7 טעג")],false);
  const seg=[[3,R("go home, check","לילך לביתו","אהיים גיין, נאכקוקן"),BL],[3,R("come back","לחזור","צוריקקומען"),GD],[1,R("announce","להכריז","מכריז זיין"),G]];let x0=40;
  h+=T(260,140,L(R("Why seven days?","למה שבעה ימים?","פארוואס זיבן טעג?"),li),{fs:14,c:BL,fw:900});
  seg.forEach(s=>{const w=s[0]*62,x=X(x0,li,w);h+=`<rect x="${x}" y="152" width="${w}" height="40" rx="6" fill="${s[2]}" fill-opacity=".15" stroke="${s[2]}" stroke-width="2"/>`+T(x+w/2,170,"\u2066"+s[0]+"\u2069",{fs:15,c:s[2],fw:900})+T(x+w/2,186,L(s[1],li),{fs:11,c:s[2],fw:800});x0+=w+4});
@@ -411,7 +411,7 @@ function s34(li){let h=TTL(R("A maneh and two hundred – each says 'the 200 is 
  h=MACH(h,li,128,[R("Tanna Kamma","תנא קמא","תנא קמא"),R("a maneh each, the rest waits","לזה מנה ולזה מנה","יעדער א מנה, דאס איבריגע ווארט")],[R("Rabbi Yosi","רבי יוסי","רבי יוסי"),R("what did the cheat lose? – all waits","מה הפסיד הרמאי? הכל מונח","וואס פארלירט דער רמאי? אלעס ווארט")],true);
  h+=T(260,214,L(R("Why didn't the guard check? They didn't watch each other either","למה לא בדק? הם לא נזהרו זה בזה","פארוואס נישט נאכגעקוקט? זיי האבן נישט אכטונג געגעבן"),li),{fs:12,c:GR,fw:800});
  return SV(h,226)}
-ADDB({"2-6":[R("Until when to announce","עד מתי מכריז","ביז ווען מכריז זיין"),s26],"2-7":[R("Keeping it meanwhile","שמירה בינתיים","היטן דערווייל"),s27],"3-2":[R("Rented and lent","שוכר והשאיל","געדינגען און געבארגט"),s32],"3-4":[R("100 and 200","מנה ומאתים","100 און 200"),s34]},"bavametzia");
+ADDB({"2-6":[R("Until when to announce","עד מתי מכריז","ביז ווען מכריז זיין"),s26],"2-7":[R("Keeping it meanwhile","שמירה בינתיים","היטן דערווייל"),s27],"3-2":[R("Rented and lent","שוכר והשאיל","געדונגען און געבארגט"),s32],"3-4":[R("100 and 200","מנה ומאתים","100 און 200"),s34]},"bavametzia");
 })();
 
 // Dec 21 – new pictures 3:5 4:3 4:5 5:9
@@ -449,12 +449,12 @@ function s35(li){let h=TTL(R("Two vessels – each says 'the good one is mine'",
  st.forEach((t,i)=>{h+=T(X(290,li),66+i*28,L(t,li),{fs:fs(L(t,li),13,34),c:i==2?GD:G,fw:800,a:li?"end":"start"})});
  h=MACH(h,li,164,[R("Tanna Kamma","תנא קמא","תנא קמא"),R("as above","כמו למעלה","ווי אויבן")],[R("Rabbi Yosi","רבי יוסי","רבי יוסי"),R("what did the cheat lose? – all waits","מה הפסיד הרמאי? הכל מונח","וואס פארלירט דער רמאי? אלעס ווארט")],true);
  return SV(h,238)}
-function s43(li){let h=TTL(R("Ona'ah – how much, and until when?","אונאה – כמה, ועד מתי","אונאה – וויפל, און ביז ווען?"),li);
+function s43(li){let h=TTL(R("Ona'ah – how much, and until when?","אונאה – כמה, ועד מתי","אונאה – וויפיל, און ביז ווען?"),li);
  h+=BOX(18,48,484,54,BL,.05,10)+T(260,70,L(R("Overcharged by a sixth → he returns the overcharge","אונאה שתות – מחזיר האונאה","מער געצאלט מיט א זעקסטל – גיט מען צוריק די אונאה"),li),{fs:14,c:BL,fw:800})+T(260,92,L(R("The buyer may complain until he can show it to a merchant or relative","עד כדי שיראה לתגר או לקרובו","ביז ער קען עס ווייזן א סוחר אדער א קרוב"),li),{fs:12,c:GR,fw:700});
  h=MACH(h,li,114,[R("Chachamim","חכמים","חכמים"),R("a sixth; until he can show it","שתות; כדי שיראה","א זעקסטל; ביז ער קען ווייזן")],[R("Rabbi Tarfon","רבי טרפון","רבי טרפון"),R("a third; all day long","שליש; כל היום","א דריטל; דעם גאנצן טאג")],true);
  h+=T(260,204,L(R("The merchants of Lud chose to go back to the Chachamim","חזרו תגרי לוד לדברי חכמים","די סוחרים פון לוד האבן זיך אומגעקערט צו די חכמים"),li),{fs:12,c:GD,fw:800});
  return SV(h,216)}
-function s45(li){let h=TTL(R("A worn sela – how much may it lack?","סלע שחסרה – כמה תחסר","א אפגעריבענער סלע – וויפל מעג פעלן?"),li);
+function s45(li){let h=TTL(R("A worn sela – how much may it lack?","סלע שחסרה – כמה תחסר","אן אפגעריבענע סלע – וויפיל מעג פעלן?"),li);
  const op=[[R("Rabbi Meir","רבי מאיר","רבי מאיר"),"1/24",1/24,0],[R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),"1/12",1/12,0],[R("Rabbi Shimon","רבי שמעון","רבי שמעון"),"1/6",1/6,1]];
  op.forEach((o,i)=>{const x=X(18+i*164,li,156),c=o[3]?G:GR;h+=BOX(x,50,156,150,c,o[3]?.08:.04,10)+T(x+78,72,L(o[0],li)+(o[3]?" ✓":""),{fs:14,c,fw:900});
   const cx=x+78,cy=126,r=36,a=2*Math.PI*o[2];h+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#ffe082" stroke="${GD}" stroke-width="2.5"/><path d="M${cx} ${cy} L${cx} ${cy-r} A${r} ${r} 0 0 1 ${cx+r*Math.sin(a)} ${cy-r*Math.cos(a)}Z" fill="#fff" stroke="${RD}" stroke-width="2" stroke-dasharray="3 2"/>`;
@@ -466,7 +466,7 @@ function s59(li){let h=TTL(R("Lending wheat to be returned as wheat","הלוני
  h+=T(260,174,L(R("A woman lends her friend a loaf – without setting a price?","השאלת אשה ככר לחברתה","א פרוי לייט א ברויט צו איר שכנה – אן א פרייז?"),li),{fs:14,c:BL,fw:900});
  h=MACH(h,li,184,[R("Hillel","הלל","הלל"),R("no – the wheat may go up","אסור – שמא יוקירו","ניין – די ווייץ קען טייערער ווערן")],[R("Chachamim","חכמים","חכמים"),R("yes – plain loan, plain return","לוין סתם ופורעין סתם","יא – לייען סתם, צוריקגעבן סתם")],false);
  return SV(h,256)}
-ADDB({"3-5":[R("Two vessels","שני כלים","צוויי כלים"),s35],"4-3":[R("Ona'ah","אונאה","אונאה"),s43],"4-5":[R("A worn sela","סלע שחסרה","א אפגעריבענער סלע"),s45],"5-9":[R("Wheat for wheat","סאה בסאה","ווייץ פאר ווייץ"),s59]},"bavametzia");
+ADDB({"3-5":[R("Two vessels","שני כלים","צוויי כלים"),s35],"4-3":[R("Ona'ah","אונאה","אונאה"),s43],"4-5":[R("A worn sela","סלע שחסרה","אן אפגעריבענע סלע"),s45],"5-9":[R("Wheat for wheat","סאה בסאה","ווייץ פאר ווייץ"),s59]},"bavametzia");
 })();
 
 // Dec 21 – new pictures 4:9 4:12 5:5 5:7
@@ -516,17 +516,17 @@ function s412(li){let h=TTL(R("Honest business","משא ומתן באמונה","
   [R("Lowering his price?","לפחות את השער?","אראפלאזן דעם פרייז?"),[[R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),R("no – takes others' living","לא יפחות","ניין – נעמט אוועק פרנסה")],[R("Chachamim","חכמים","חכמים"),R("remembered for good","זכור לטוב","מ׳געדענקט אים צום גוטן")]],1],
   [R("Sifting waste from beans (and charging more)?","לבור את הגריסין?","אויסקלייבן אפפאל פון באבעס?"),[[R("Abba Shaul","אבא שאול","אבא שאול"),R("no","לא יבור","ניין")],[R("Chachamim","חכמים","חכמים"),R("allowed – the buyer sees","מתירין – רואה הוא","ערלויבט – דער קונה זעט")]],1]];
  let y=92;qs.forEach(q=>{h=Q(h,li,y+10,q[0]);h=MN(h,li,y+18,q[1],q[2],50);y+=80});
- h+=T(260,y+10,L(R("All agree: no dressing up a slave, animal or vessel to fool a buyer","מודים: אין מפרכסין לא אדם ולא בהמה ולא כלים","אלע מודים: מ׳פוצט נישט אויס א קנעכט, בהמה אדער כלי צו נארן"),li),{fs:12,c:RD,fw:800});
+ h+=T(260,y+10,L(R("All agree: no dressing up a slave, animal or vessel to fool a buyer","מודים: אין מפרכסין לא אדם ולא בהמה ולא כלים","אלע זענען מודה: מ׳פוצט נישט אויס אן עבד, בהמה אדער כלי צו נארן"),li),{fs:12,c:RD,fw:800});
  return SV(h,y+22)}
 function s55(li){let h=TTL(R("Raising an animal for half","שמין פרה וחמור למחצה","א בהמה אויפציען אויף האלב"),li);
- h=ROWS(h,li,48,[[R("A cow or donkey that works and eats – assessed for half","שמין פרה וחמור וכל דבר שעושה ואוכל למחצה","א קו אדער אייזל וואס ארבעט און עסט – אפגעשאצט אויף האלב"),1,R("its work pays the one raising it","עבודתה שכר המגדל","איר ארבעט באצאלט דעם וואס ציט עס אויף")],[R("A tenant pays more rent for a loan to improve the field","מוסיפין על השדה ואין חוששין משום רבית","א אריס צאלט מער פאר א הלוואה צו פארבעסערן דאס פעלד"),1,R("a better field – not interest","שבח השדה – אין כאן רבית","א בעסער פעלד – נישט קיין רבית")]],50);
- h=Q(h,li,176,R("A calf with its mother – pay only for the mother?","שמין עגל עם אמו?","א קעלבל מיט דער מוטער – באצאלן נאר פאר דער מוטער?"));
+ h=ROWS(h,li,48,[[R("A cow or donkey that works and eats – assessed for half","שמין פרה וחמור וכל דבר שעושה ואוכל למחצה","א קו אדער אייזל וואס ארבעט און עסט – אפגעשאצט אויף האלב"),1,R("its work pays the one raising it","עבודתה שכר המגדל","איר ארבעט באצאלט דעם וואס ציט עס אויף")],[R("A tenant pays more rent for a loan to improve the field","מוסיפין על השדה ואין חוששין משום רבית","א חוכר צאלט מער פאר א הלוואה צו פארבעסערן דאס פעלד"),1,R("a better field – not interest","שבח השדה – אין כאן רבית","א בעסער פעלד – נישט קיין רבית")]],50);
+ h=Q(h,li,176,R("A calf with its mother – pay only for the mother?","שמין עגל עם אמו?","א קעלבל מיט זיין מאמע – באצאלן נאר פאר די מאמע?"));
  h=MN(h,li,186,[[R("Tanna Kamma","תנא קמא","תנא קמא"),R("no","אין שמין","ניין")],[R("Rabban Shimon ben Gamliel","רבן שמעון בן גמליאל","רבן שמעון בן גמליאל"),R("yes","שמין","יא")]],0,52);
  return SV(h,246)}
 function s57(li){let h=TTL(R("Paying now for produce later","פסיקה על הפירות","באצאלן יעצט פאר פירות שפעטער"),li);
  h=ROWS(h,li,48,[[R("Market price is set – others have it","יצא השער – אף שאין לזה יש לזה","דער פרייז איז באשטימט – אנדערע האבן"),1],[R("Before the price – only if he has it already","קודם השער – רק כשיש לו","פארן פרייז – נאר ווען ער האט שוין"),1,R("a stack, grapes, olives, potter's clay, lime","גדיש, עביט, מעטן, ביצים של יוצר, סיד","א גדיש, ווינטרויבן, איילבירטן, ליים, קאלך")]],46);
  h=Q(h,li,168,R("Manure – may one set a price when he has none?","זבל – פוסקין אף שאין לו?","מיסט – מעג מען אפמאכן א פרייז ווען ער האט נישט?"));
- h=MN(h,li,178,[[R("Tanna Kamma","תנא קמא","תנא קמא"),R("all year","כל ימות השנה","דעם גאנצן יאר")],[R("Rabbi Yosi","רבי יוסי","רבי יוסי"),R("only if in his heap","אם יש לו באשפה","נאר אויב ער האט")],[R("Chachamim","חכמים","חכמים"),R("allow in summer","מתירין בימות החמה","ערלויבן זומער")]],2,48);
+ h=MN(h,li,178,[[R("Tanna Kamma","תנא קמא","תנא קמא"),R("all year","כל ימות השנה","דעם גאנצן יאר")],[R("Rabbi Yosi","רבי יוסי","רבי יוסי"),R("only if in his heap","אם יש לו באשפה","נאר אויב ער האט")],[R("Chachamim","חכמים","חכמים"),R("allow in summer","מתירין בימות החמה","דערלויבן זומער")]],2,48);
  h=Q(h,li,250,R("The price dropped – no 'cheapest price' agreed?","הוזל השער ולא פסק כשער הזול?","דער פרייז איז געפאלן – נישט אפגעמאכט דעם ביליגסטן?"));
  h=MN(h,li,260,[[R("Tanna Kamma","תנא קמא","תנא קמא"),R("as agreed","כפי שפסק","ווי אפגעמאכט")],[R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),R("'give me like now, or my money'","תן לי כזה או תן לי מעותי","גיב ווי יעצט, אדער מיין געלט")]],0,48);
  return SV(h,318)}
@@ -578,7 +578,7 @@ function s71(li){let h=TTL(R("Hiring workers – the local custom","השוכר �
  h+=T(260,108,L(R("all by the custom of the place","הכל כמנהג המדינה","אלעס לויטן מנהג פונעם ארט"),li),{fs:14,c:G,fw:900});
  h+=BOX(18,120,484,56,GR,.05,10)+T(260,142,L(R("His son promised them food – Rabbi Yochanan ben Masya: even Shlomo's feast","בנו פסק להם מזונות – אפילו כסעודת שלמה","זיין זון האט צוגעזאגט עסן – אפילו א סעודה ווי שלמה׳ס"),li),{fs:12,c:GR,fw:800})+T(260,162,L(R("is not enough for children of the Avos – say 'bread and legumes'","לא יצאת ידי חובתך – ״על מנת שאין לכם עלי אלא פת וקטנית״","איז נישט גענוג פאר די קינדער פון די אבות – זאג ׳ברויט און קטניות׳"),li),{fs:12,c:GR,fw:800});
  h=Q(h,li,196,R("Did he need to say it?","היה צריך לומר?","האט ער געדארפט זאגן?"));
- h=MN(h,li,206,[[R("Rabbi Yochanan ben Masya","רבי יוחנן בן מתיא","רבי יוחנן בן מתיא"),R("yes – before they start","כן – קודם שיתחילו","יא – פאר זיי הייבן אן")],[R("Rabban Shimon ben Gamliel","רבן שמעון בן גמליאל","רבן שמעון בן גמליאל"),R("no – all by the custom","לא – הכל כמנהג המדינה","ניין – אלעס לויטן מנהג")]],1,52);
+ h=MN(h,li,206,[[R("Rabbi Yochanan ben Masya","רבי יוחנן בן מתיא","רבי יוחנן בן מתיא"),R("yes – before they start","כן – קודם שיתחילו","יא – איידער זיי הייבן אן")],[R("Rabban Shimon ben Gamliel","רבן שמעון בן גמליאל","רבן שמעון בן גמליאל"),R("no – all by the custom","לא – הכל כמנהג המדינה","ניין – אלעס לויטן מנהג")]],1,52);
  return SV(h,268)}
 function s73(li){let h=TTL(R("Working with only one part of the body","עושה בידיו ולא ברגליו","ארבעטן נאר מיט איין טייל פונעם גוף"),li);
  const p=[R("only hands","בידיו","נאר הענט"),R("only feet","ברגליו","נאר פיס"),R("only shoulder","בכתפו","נאר אקסל")];
@@ -587,16 +587,16 @@ function s73(li){let h=TTL(R("Working with only one part of the body","עושה 
  h=Q(h,li,140,R("May he eat?","האם אוכל?","מעג ער עסן?"));
  h=MN(h,li,150,[[R("Tanna Kamma","תנא קמא","תנא קמא"),R("yes, he eats","הרי זה אוכל","יא, ער עסט")],[R("Rabbi Yosi bar Yehuda","רבי יוסי בר יהודה","רבי יוסי בר יהודה"),R("only hands and feet – like the ox","עד שיעשה בידיו וברגליו – כשור","נאר הענט און פיס – ווי דער אקס")]],0,54);
  return SV(h,214)}
-function s75(li){let h=TTL(R("How much may a worker eat?","כמה הפועל אוכל","וויפל מעג א ארבעטער עסן?"),li);
+function s75(li){let h=TTL(R("How much may a worker eat?","כמה הפועל אוכל","וויפיל מעג אן ארבעטער עסן?"),li);
  h=MN(h,li,52,[[R("Tanna Kamma","תנא קמא","תנא קמא"),R("even a dinar's worth","אפילו בדינר","אפילו פאר א דינר")],[R("Rabbi Elazar Chisma","רבי אלעזר חסמא","רבי אלעזר חסמא"),R("not more than his wage","לא יותר על שכרו","נישט מער ווי זיין שכר")],[R("Chachamim","חכמים","חכמים"),R("allowed – but teach him","מתירין – אבל מלמדין","יא – נאר מ׳לערנט אים")]],2,60);
  h+=BOX(18,126,484,48,G,.06,10)+T(260,155,L(R("…not to be a glutton and close the door on himself","שלא יהא רעבתן ויהא סותם את הפתח בפניו","…נישט צו זיין א פרעסער און זיך פארמאכן די טיר"),li),{fs:13,c:G,fw:800});
  return SV(h,184)}
-function s89(li){let h=TTL(R("The rented house fell","השוכר בית – ונפל","דאס געדינגענע הויז איז איינגעפאלן"),li);
+function s89(li){let h=TTL(R("The rented house fell","השוכר בית – ונפל","דאס געדונגענע הויז איז איינגעפאלן"),li);
  const c=[[R("'a house'","״בית״","׳א הויז׳"),1,R("he must give another","חייב להעמיד לו בית","ער מוז געבן אן אנדערע")],[R("'this house'","״בית זה״","׳דאס הויז׳"),0,R("he need not rebuild","אינו חייב","ער דארף נישט בויען")]];
  c.forEach((p,i)=>{const x=X(18+i*246,li,238),col=p[1]?G:RD;h+=BOX(x,50,238,130,col,.05,10)+T(x+119,74,L(p[0],li),{fs:16,c:col,fw:900})+FELL(x+70,110,1)+T(x+119,116,"→",{fs:20,c:GR})+(p[1]?HOUSE(x+168,108,1,G):T(x+168,120,"✗",{fs:28,c:RD,fw:900}))+T(x+119,166,L(p[2],li),{fs:13,c:col,fw:800})});
  h+=T(260,204,L(R("Same size, same rooms, same windows – changes only if both agree","לא יעשנו גדול ולא קטן – אלא מדעת שניהם","די זעלבע גרייס, צימערן, פענצטער – טוישן נאר ווען ביידע זענען מסכים"),li),{fs:12,c:GR,fw:800});
  return SV(h,216)}
-ADDB({"6-7":[R("A pledge","משכון","א משכון"),s67],"7-1":[R("Local custom","מנהג המדינה","מנהג פונעם ארט"),s71],"7-3":[R("Hands and feet","ידיו ורגליו","הענט און פיס"),s73],"7-5":[R("How much he eats","כמה אוכל","וויפל ער עסט"),s75],"8-9":[R("The house fell","בית שנפל","דאס הויז איז געפאלן"),s89]},"bavametzia");
+ADDB({"6-7":[R("A pledge","משכון","א משכון"),s67],"7-1":[R("Local custom","מנהג המדינה","מנהג פונעם ארט"),s71],"7-3":[R("Hands and feet","ידיו ורגליו","הענט און פיס"),s73],"7-5":[R("How much he eats","כמה אוכל","וויפיל ער עסט"),s75],"8-9":[R("The house fell","בית שנפל","דאס הויז איז געפאלן"),s89]},"bavametzia");
 })();
 
 // Dec 21 – corrections after Bartenura re-read: 1:2 2:7 3:2 4:9 5:3 5:6 5:9 6:7 7:4 8:9
@@ -648,24 +648,24 @@ function f49(li){let h=TTL(R("Four things without ona'ah","דברים שאין �
  h+=TX(260,142,L(R("Also: no double payment, no four-five payment, no guard's oath, no paid guard's payment","אין להן כפל ולא ארבעה וחמשה; שומר חנם אינו נשבע, נושא שכר אינו משלם","אויך נישט קיין כפל, נישט קיין ארבעה וחמשה, און א שומר שווערט נישט און צאלט נישט"),li),484,{fs:13,c:GR,fw:800});
  h+=QQ(166,R("Is that the whole list?","האם רק אלו?","איז דאס די גאנצע ליסטע?"),li);
  h=MB(h,li,176,[[R("Tanna Kamma","תנא קמא","תנא קמא"),R("yes – only|these four","לא אמרו|אלא את אלו","יא – נאר|די פיר")],[R("Rabbi Shimon","רבי שמעון","רבי שמעון"),R("hekdesh he must replace|does have ona'ah","קדשים שחייב באחריותן|יש להן אונאה","הקדש וואס ער איז אחראי|האט יא אונאה")],[R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),R("also a Sefer Torah,|an animal, a pearl","אף ספר תורה,|בהמה ומרגלית","אויך א ספר תורה,|א בהמה, א פערל")]],0,66);return SV(h,252)}
-function f56(li){let h=TTL(R("Interest – from a Jew and from a non-Jew","צאן ברזל ורבית","רבית – ביי א איד און ביי א גוי"),li),y;
+function f56(li){let h=TTL(R("Interest – from a Yid and from a goy","צאן ברזל ורבית","רבית – ביי א איד און ביי א גוי"),li),y;
  h+=TX(260,56,L(R("Tzon barzel: he takes animals, carries every loss, and shares the profit","צאן ברזל: כל האחריות על המקבל, וחולקים השכר","צאן ברזל: ער נעמט בהמות, טראגט יעדן היזק, און טיילט דעם ריוח"),li),484,{fs:13,c:GR,fw:800});
- [h,y]=RW(h,li,68,[[R("Tzon barzel from a Jew","אין מקבלין מישראל","צאן ברזל פון א איד"),0,R("it is interest","מפני שהוא רבית","ס׳איז רבית")],[R("Tzon barzel from a non-Jew or a ger toshav","מקבלין מן הנכרים ומגר תושב","צאן ברזל פון א גוי אדער א גר תושב"),1,R("also borrowing from them and lending to them with interest","ולווין מהן ומלוין אותן ברבית","אויך בארגן פון זיי און לייען צו זיי מיט רבית")]]);
- h+=QQ(y+16,R("A Jew owes a non-Jew with interest; another Jew takes over the loan","ישראל שלוה מן הנכרי, וישראל אחר נוטל ממנו","א איד איז שולדיג א גוי מיט רבית; אן אנדער איד נעמט איבער די הלוואה"),li);
- [h,y]=RW(h,li,y+26,[[R("He brought him before the non-Jew – the non-Jew is the lender","העמידו אצל הנכרי – מדעת הנכרי","ער האט אים געשטעלט פארן גוי – דער גוי איז דער מלוה"),1],[R("He did not – then the Jew himself lends with interest","לא העמידו – מדעת ישראל","ער האט נישט – דעמאלט לייעט דער איד אליין מיט רבית"),0]]);return SV(h,y+4)}
+ [h,y]=RW(h,li,68,[[R("Tzon barzel from a Yid","אין מקבלין מישראל","צאן ברזל פון א איד"),0,R("it is interest","מפני שהוא רבית","ס׳איז רבית")],[R("Tzon barzel from a goy or a ger toshav","מקבלין מן הנכרים ומגר תושב","צאן ברזל פון א גוי אדער א גר תושב"),1,R("also borrowing from them and lending to them with interest","ולווין מהן ומלוין אותן ברבית","אויך בארגן פון זיי און לייען צו זיי מיט רבית")]]);
+ h+=QQ(y+16,R("A Yid owes a goy with interest; another Yid takes over the loan","ישראל שלוה מן הנכרי, וישראל אחר נוטל ממנו","א איד איז שולדיג א גוי מיט רבית; אן אנדער איד נעמט איבער די הלוואה"),li);
+ [h,y]=RW(h,li,y+26,[[R("He brought him before the goy – the goy is the lender","העמידו אצל הנכרי – מדעת הנכרי","ער האט אים געשטעלט פארן גוי – דער גוי איז דער מלוה"),1],[R("He did not – then the Yid himself lends with interest","לא העמידו – מדעת ישראל","ער האט נישט – דעמאלט לייעט דער איד אליין מיט רבית"),0]]);return SV(h,y+4)}
 function f59(li){let h=TTL(R("Borrowing wheat, returning wheat","הלויני כור חטים","בארגן ווייץ, צוריקגעבן ווייץ"),li),y;
  [h,y]=RW(h,li,48,[[R("'Lend me a kor – I will return it at harvest time'","״הלויני כור חטים ואני אתן לך לגורן״","׳בארג מיר א כור – איך גיב צוריק אין שניט-צייט׳"),0,R("the price may go up, and he returns more than he took","שמא יוקירו חטים","דער פרייז קען ארויפגיין, און ער גיט צוריק מער")],[R("'…until my son comes' / 'until I find the key'","״עד שיבא בני״, ״עד שאמצא מפתח״","׳…ביז מיין זון קומט׳ / ׳ביז איך טרעף דעם שליסל׳"),1,R("he has wheat of his own now – but Hillel forbids this too","דכיון שיש לו – מותר; והלל אוסר","ער האט יעצט אייגענע ווייץ – אבער הלל אסר׳ט דאס אויך")]]);
  h+=QQ(y+16,R("May a woman lend a loaf without setting its value in money?","ככר לחברתה – בלי לעשותו דמים?","מעג א פרוי בארגן א ברויט פאר א צווייטער אן מאכן א פרייז?"),li);
  h=MB(h,li,y+26,[[R("Hillel","הלל","הלל"),R("no – wheat may go up","לא – שמא יוקירו חטים","ניין – ווייץ קען ווערן טייערער")],[R("Chachamim","חכמים","חכמים"),R("yes – borrow plainly, repay plainly","לווין סתם ופורעין סתם","יא – מ׳בארגט סתם און מ׳צאלט סתם")]],1,50);return SV(h,y+84)}
-function f74(li){let h=TTL(R("What and when does a worker eat?","ממה ומתי הפועל אוכל","וואס און ווען עסט א ארבעטער?"),li),y;
+function f74(li){let h=TTL(R("What and when does a worker eat?","ממה ומתי הפועל אוכל","וואס און ווען עסט אן ארבעטער?"),li),y;
  [h,y]=RW(h,li,48,[[R("Working with figs – he eats figs","עושה בתאנים – אוכל תאנים","ער ארבעט מיט פייגן – ער עסט פייגן"),1],[R("Working with figs – he eats grapes","עושה בתאנים – אוכל ענבים","ער ארבעט מיט פייגן – ער עסט ווינטרויבן"),0],[R("He holds back until he reaches the best ones, then eats","מונע עצמו עד מקום היפות ואוכל","ער ווארט ביז ער קומט צו די שענסטע, און עסט"),1]]);
  h+=TX(260,y+16,L(R("By law only while working. To save the owner's time, they also eat:","מן הדין רק בשעת מלאכה. משום השב אבידה לבעלים:","על פי דין נאר ביי דער ארבעט. כדי צו שפארן צייט פארן בעל הבית, אויך:"),li),484,{fs:13,c:BL,fw:900});
  [h,y]=RW(h,li,y+26,[[R("walking from one row to the next","בהליכתן מאומן לאומן","ווען מ׳גייט פון איין שורה צו דער צווייטער"),1],[R("coming back from the winepress","בחזירתן מן הגת","ווען מ׳קומט צוריק פון דער וויינפרעס"),1],[R("a donkey – from its load, until it is unloaded","ובחמור – כשהיא פורקת","אן אייזל – פון זיין משא, ביז מ׳לאדט אפ"),1]]);return SV(h,y+2)}
-function f89(li){let h=TTL(R("The rented house fell – what did he say?","המשכיר בית ונפל – מה אמר לו?","דאס פארדינגענע הויז איז איינגעפאלן – וואס האט ער געזאגט?"),li);
+function f89(li){let h=TTL(R("The rented house fell – what did he say?","המשכיר בית ונפל – מה אמר לו?","דאס פארדונגענע הויז איז איינגעפאלן – וואס האט ער געזאגט?"),li);
  [[R("'a house like this'","״בית כזה״","׳א הויז ווי דאס׳"),1,R("gives another:|same size, same rooms,|same windows","מעמיד לו בית:|אותו גודל, אותם חדרים,|אותם חלונות","ער גיט אן אנדערס:|די זעלבע גרייס, צימערן|און פענצטער")],[R("'a house'","״בית״ סתם","׳א הויז׳ סתם"),1,R("gives any place|called a house,|big or small","כל שנקרא בית,|בין גדול|בין קטן","ער גיט סיי וואס|הייסט א הויז,|גרויס אדער קליין")],[R("'this house'","״בית זה״","׳דאס הויז׳"),0,R("he need not|build it again","אינו חייב|לבנותו","ער דארף עס נישט|בויען נאכאמאל")]].forEach((p,i)=>{const x=X(18+i*164,li,156),c=p[1]?G:RD,a=x+(li?112:44),b=x+(li?44:112);
   h+=BOX(x,48,156,166,c,.05,10)+TX(x+78,72,L(p[0],li),146,{fs:15,c,fw:900})+RU(a,98)+AR(x+(li?88:70),114,x+(li?68:88),114)+(p[1]?(i?HS(b-10,104,.7,G)+HS(b+19,113,.4,G):HS(b,102,1,G)):T(b,124,"✗",{fs:28,c:RD,fw:900}))+TX(x+78,156,L(p[2],li),146,{fs:13,c})});
  h+=TX(260,234,L(R("Changing the size, rooms or windows – only if both agree","אלא מדעת שניהם","טוישן די גרייס, צימערן אדער פענצטער – נאר ווען ביידע זענען מסכים"),li),484,{fs:13,c:GR,fw:800});return SV(h,244)}
-function f32(li){let h=TTL(R("He rented a cow and lent it – it died naturally","השוכר פרה והשאילה – ומתה כדרכה","געדינגען א קו און ווייטער געבארגט – זי איז געשטארבן"),li);
+function f32(li){let h=TTL(R("He rented a cow and lent it – it died naturally","השוכר פרה והשאילה – ומתה כדרכה","געדונגען א קו און זי אויסגעבארגט – זי איז געשטארבן"),li);
  [[60,R("owner","בעלים","בעל הבית"),BL],[260,R("renter","שוכר","שוכר"),GD],[460,R("borrower","שואל","שואל"),RD]].forEach(p=>{const x=X(p[0],li);h+=P(x,84,p[2],"",li)+T(x,120,L(p[1],li),{fs:14,c:p[2],fw:900})});
  const d=li?-1:1;h+=AR(X(84,li),84,X(234,li),84)+AR(X(284,li),84,X(434,li),84)+TX(X(160,li),74,L(R("rented","השכיר","פארדינגען"),li),130,{fs:12,c:GR})+TX(X(360,li),74,L(R("lent, with permission","השאיל ברשות","געבארגט, מיט רשות"),li),140,{fs:12,c:GR});
  h+=BOX(18,130,484,34,GD,.06,10)+TX(260,152,L(R("The renter swears it died naturally – a renter is exempt from accidents","השוכר נשבע שמתה כדרכה – פטור מן האונסין","דער שוכר שווערט אז זי איז אליין געשטארבן – א שוכר איז פטור פון אונסין"),li),472,{fs:13,c:GD,fw:800});
@@ -679,7 +679,7 @@ function f53(li){let h=TTL(R("Buying a field, or a loan on a field","מכר שד
  h+=TX(260,y+14,L(R("So did Baisos ben Zonin, by the word of the Chachamim","וכך היה ביתוס בן זונין עושה על פי חכמים","אזוי האט ביתוס בן זונין געטון, על פי די חכמים"),li),484,{fs:12,c:GD,fw:800});return SV(h,y+24)}
 function f67(li){let h=TTL(R("A lender holding a pledge","הלוהו על המשכון","א מלוה וואס האלט א משכון"),li);
  h+=QQ(60,R("What kind of guard is he on the pledge?","איזה שומר הוא על המשכון?","וואס פאר א שומר איז ער אויפן משכון?"),li);
- h=MB(h,li,70,[[R("Tanna Kamma","תנא קמא","תנא קמא"),R("a paid guard|(the mitzva is his pay)","שומר שכר|(שכר מצוה)","א שומר שכר|(די מצוה איז זיין שכר)")],[R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),R("lent money – unpaid guard|lent produce – paid guard","הלוהו מעות – שומר חנם|הלוהו פירות – שומר שכר","געליגן געלט – שומר חנם|געליגן פירות – שומר שכר")]],0,66);
+ h=MB(h,li,70,[[R("Tanna Kamma","תנא קמא","תנא קמא"),R("a paid guard|(the mitzva is his pay)","שומר שכר|(שכר מצוה)","א שומר שכר|(די מצוה איז זיין שכר)")],[R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),R("lent money – unpaid guard|lent produce – paid guard","הלוהו מעות – שומר חנם|הלוהו פירות – שומר שכר","געליען געלט – שומר חנם|געליען פירות – שומר שכר")]],0,66);
  h+=BOX(18,148,484,64,G,.06,10)+TX(260,170,L(R("Abba Shaul ✓: he may rent out a poor man's pledge|(a hoe, an axe) and take the rent off the debt","אבא שאול ✓: מותר להשכיר משכונו של עני|(מרא וקרדום) ולפחות מן החוב","אבא שאול ✓: מ׳מעג פארדינגען אן ארעמאנ׳ס משכון|(ארבעט-געצייג) און אראפרעכענען פונעם חוב"),li),470,{fs:14,c:G,fw:800});return SV(h,220)}
 REPLF({"1-2":f12,"2-7":f27,"3-2":f32,"4-9":f49,"5-3":f53,"5-6":f56,"5-9":f59,"6-7":f67,"7-4":f74,"8-9":f89},"bavametzia");
 })();

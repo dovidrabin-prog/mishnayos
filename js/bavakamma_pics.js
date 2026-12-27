@@ -22,14 +22,14 @@ const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4
 
 // 1:1 – four avos
 function avosSVG(li){let h=TTL(R("The four main kinds of damage","ארבעה אבות נזיקין","די פיר אבות נזיקין"),li);
- const a=[[R("Ox – the foot","שור – רגל","אקס – פוס"),R("breaks as it walks","שובר בהליכתו","צוברעכט ביים גיין"),HOOF],[R("Pit","בור","גרוב"),R("one falls into it","נופלים לתוכו","מ׳פאלט אריין"),PIT],[R("Mav'eh – the tooth","מבעה – שן","מבעה – צאן"),R("eats in another's field","אוכל בשדה אחר","עסט אין א צווייטנס פעלד"),LEAF],[R("Fire","הבער","פייער"),R("spreads and burns","יוצא ושורף","גייט ווייטער און ברענט"),FIRE]];
+ const a=[[R("Ox – the foot","שור – רגל","אקס – פוס"),R("breaks as it walks","שובר בהליכתו","צעברעכט ביים גיין"),HOOF],[R("Pit","בור","גרוב"),R("one falls into it","נופלים לתוכו","מ׳פאלט אריין"),PIT],[R("Mav'eh – the tooth","מבעה – שן","מבעה – צאן"),R("eats in another's field","אוכל בשדה אחר","עסט אין א צווייטנס פעלד"),LEAF],[R("Fire","הבער","פייער"),R("spreads and burns","יוצא ושורף","גייט ווייטער און ברענט"),FIRE]];
  a.forEach((s,i)=>{const x=X(18+(i%2)*246,li,238),y=58+Math.floor(i/2)*132;h+=BOX(x,y,238,118,i%2?GD:BL,.08);
   h+=s[2](x+48,y+62)+T(x+150,y+46,L(s[0],li),{fs:fs(L(s[0],li),17,17),c:i%2?"#5d4300":BL,fw:800})+T(x+150,y+78,L(s[1],li),{fs:fs(L(s[1],li),14,22),c:GR})});
- h+=BOX(18,330,484,46,G,.08,10)+T(260,359,L(R("All: they tend to damage, and guarding them is on you","הצד השוה: דרכן להזיק ושמירתן עליך","אלע: זיי שעדיגן, און דו מוזט זיי היטן"),li),{fs:15,c:G,fw:800});
+ h+=BOX(18,330,484,46,G,.08,10)+T(260,359,L(R("All: they tend to damage, and guarding them is on you","הצד השוה: דרכן להזיק ושמירתן עליך","אלע: זייער דרך איז צו טון היזק, און דו מוזט זיי היטן"),li),{fs:15,c:G,fw:800});
  return SV(h,392)}
 
 // 1:4 – tam and mu'ad
-function tamSVG(li){let h=TTL(R("Tam or mu'ad – an ox worth 100 did 400 damage","תם או מועד – שור שוה 100 הזיק 400","תם אדער מועד – אן אקס ווערט 100 האט געשעדיגט 400"),li);
+function tamSVG(li){let h=TTL(R("Tam or mu'ad – an ox worth 100 did 400 damage","תם או מועד – שור שוה 100 הזיק 400","תם אדער מועד – אן אקס ווערט 100 האט געשאדט 400"),li);
  const a=X(18,li,236),b=X(266,li,236);
  h+=BOX(a,62,236,240,GD,.08)+T(a+118,92,L(R("Tam","תם","תם"),li),{fs:20,c:"#5d4300",fw:800});
  h+=T(a+118,124,L(R("half damage = 200","חצי נזק = 200","האלבער שאדן = 200"),li),{fs:15,c:GR});
@@ -49,14 +49,14 @@ function squareSVG(li){let h=TTL(R("The animal ate in the market – what does h
  h+=`<rect x="30" y="60" width="460" height="34" fill="#ffe0b2" stroke="#ef6c00" stroke-width="2"/>`+`<rect x="30" y="226" width="460" height="34" fill="#ffe0b2" stroke="#ef6c00" stroke-width="2"/>`;
  h+=T(260,83,L(R("sides of the square – pays the damage","צידי הרחבה – מה שהזיקה","זייטן פונעם פלאץ – באצאלט דעם שאדן"),li),{fs:14,c:"#e65100",fw:800});
  h+=T(260,249,L(R("sides of the square – pays the damage","צידי הרחבה – מה שהזיקה","זייטן פונעם פלאץ – באצאלט דעם שאדן"),li),{fs:14,c:"#e65100",fw:800});
- h+=T(260,150,L(R("middle of the square","מתוך הרחבה","מיטן פלאץ"),li),{fs:17,c:BL,fw:800})+T(260,176,L(R("pays only its benefit","משלם מה שנהנית","באצאלט נאר די הנאה"),li),{fs:15,c:BL});
+ h+=T(260,150,L(R("middle of the square","מתוך הרחבה","אינמיטן פלאץ"),li),{fs:17,c:BL,fw:800})+T(260,176,L(R("pays only its benefit","משלם מה שנהנית","באצאלט נאר די הנאה"),li),{fs:15,c:BL});
  const s=X(60,li,190),d=X(270,li,190);
  h+=BOX(s,282,190,72,BL,.08,10)+T(s+95,310,L(R("shop doorway","פתח החנות","טיר פון געשעפט"),li),{fs:15,c:BL,fw:800})+T(s+95,334,L(R("its benefit","מה שנהנית","די הנאה"),li),{fs:14,c:BL});
  h+=BOX(d,282,190,72,RD,.08,10)+T(d+95,310,L(R("inside the shop","תוך החנות","אינעווייניג אין געשעפט"),li),{fs:15,c:RD,fw:800})+T(d+95,334,L(R("the damage","מה שהזיקה","דעם שאדן"),li),{fs:14,c:RD});
  return SV(h,370)}
 
 // 3:5 – barrel and beam
-function beamSVG(li){let h=TTL(R("The barrel broke on the beam – who pays?","נשברה חבית בקורה – מי משלם?","די פאס איז צובראכן אויפן באלקן – ווער באצאלט?"),li);
+function beamSVG(li){let h=TTL(R("The barrel broke on the beam – who pays?","נשברה חבית בקורה – מי משלם?","די פאס איז צעבראכן אויפן באלקן – ווער באצאלט?"),li);
  const BEAM=(x,y)=>`<rect x="${x-46}" y="${y-7}" width="92" height="14" rx="3" fill="#8d6e63" stroke="#5d4037" stroke-width="1.5"/>`;
  const BAR=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="17" ry="21" fill="#ffcc80" stroke="#ef6c00" stroke-width="2"/><line x1="${x-16}" y1="${y-7}" x2="${x+16}" y2="${y-7}" stroke="#ef6c00" stroke-width="1.5"/><line x1="${x-16}" y1="${y+7}" x2="${x+16}" y2="${y+7}" stroke="#ef6c00" stroke-width="1.5"/>`;
  const row=(y,beamFirst,head,res,c,n1,n2)=>{h+=BOX(18,y,484,172,c,.06);
@@ -83,7 +83,7 @@ function diffSVG(li){let h=TTL(R("Two tam oxen gored each other","שני תמי�
  return SV(h,268)}
 
 // 5:5 – pit depth
-function depthSVG(li){let h=TTL(R("How deep is a pit that kills?","בור שיש בו כדי להמית","ווי טיף איז א גרוב וואס קען הרג׳ענען?"),li);
+function depthSVG(li){let h=TTL(R("How deep is a pit that kills?","בור שיש בו כדי להמית","ווי טיף איז א גרוב וואס קען הרגענען?"),li);
  const pit=(x,d,n,res,c)=>{h+=BOX(x,56,220,290,c,.06);const cx=x+110;
   h+=`<rect x="${cx-80}" y="96" width="160" height="12" fill="#a1887f"/><rect x="${cx-35}" y="96" width="70" height="${d}" fill="#4e342e" stroke="#3e2723" stroke-width="2"/>`;
   h+=LN(cx+50,96,cx+50,96+d,BL,2)+LN(cx+44,96,cx+56,96,BL,2)+LN(cx+44,96+d,cx+56,96+d,BL,2);
@@ -91,12 +91,12 @@ function depthSVG(li){let h=TTL(R("How deep is a pit that kills?","בור שיש
   h+=T(cx,82,L(R(n+" tefachim",n+" טפחים",n+" טפחים"),li),{fs:17,c:BL,fw:800});
   res.forEach((r,i)=>h+=T(cx,270+i*28,L(r[0],li),{fs:16,c:r[1],fw:800}))};
  pit(X(30,li,220),150,"10",[[R("an animal died – liable","מת – חייב","א בהמה געשטארבן – חייב"),RD]],RD);
- pit(X(270,li,220),110,"9",[[R("an animal died – exempt","מת – פטור","א בהמה געשטארבן – פטור"),G],[R("got hurt – liable","הוזק – חייב","געשעדיגט – חייב"),RD]],G);
+ pit(X(270,li,220),110,"9",[[R("an animal died – exempt","מת – פטור","א בהמה געשטארבן – פטור"),G],[R("got hurt – liable","הוזק – חייב","ניזוק געווארן – חייב"),RD]],G);
  return SV(h,360)}
 
 // 6:4 – fire crossing
 function crossSVG(li){let h=TTL(R("The fire crossed – exempt","עברה הדליקה – פטור","דאס פייער איז אריבער – פטור"),li);
- const it=[[R("a fence 4 amos high","גדר ד׳ אמות","א פלויט 4 אמות הויך"),`<rect x="-8" y="-30" width="16" height="60" fill="#8d6e63"/>`],[R("a public road (16 amos)","דרך הרבים (ט״ז אמות)","א עפנטלעכער וועג (16 אמות)"),`<rect x="-30" y="-14" width="60" height="28" fill="#cfd8dc" stroke="#90a4ae" stroke-width="2"/><line x1="-26" y1="0" x2="26" y2="0" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/>`],[R("a river","נהר","א טייך"),`<path d="M-30 -10 Q-15 -20 0 -10 T30 -10 M-30 6 Q-15 -4 0 6 T30 6" stroke="${SEA}" stroke-width="5" fill="none"/>`]];
+ const it=[[R("a fence 4 amos high","גדר ד׳ אמות","א פלויט 4 אמות הויך"),`<rect x="-8" y="-30" width="16" height="60" fill="#8d6e63"/>`],[R("a public road (16 amos)","דרך הרבים (ט״ז אמות)","רשות הרבים (16 אמות)"),`<rect x="-30" y="-14" width="60" height="28" fill="#cfd8dc" stroke="#90a4ae" stroke-width="2"/><line x1="-26" y1="0" x2="26" y2="0" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/>`],[R("a river","נהר","א טייך"),`<path d="M-30 -10 Q-15 -20 0 -10 T30 -10 M-30 6 Q-15 -4 0 6 T30 6" stroke="${SEA}" stroke-width="5" fill="none"/>`]];
  it.forEach((s,i)=>{const y=86+i*78,fx=X(70,li),ox=X(260,li),gx=X(440,li);
   h+=FIRE(fx,y,1.1)+`<g transform="translate(${ox},${y})">${s[1]}</g>`+T(ox,y+44,L(s[0],li),{fs:14,c:GR})+LEAF(gx,y)+NO(li?gx+40:gx-40,y+8)});
  h+=BOX(40,318,440,44,G,.08,10)+T(260,346,L(R("Otherwise – all according to the size of the fire","ושאר – הכל לפי הדליקה","אנדערש – אלעס לויט ווי גרויס דאס פייער איז"),li),{fs:15,c:G,fw:800});
@@ -113,7 +113,7 @@ function payTheftSVG(li){let h=TTL(R("What does a thief pay?","מה משלם ה�
  return SV(h,330)}
 
 // 8:1 – five payments
-function fiveSVG(li){let h=TTL(R("One who wounds his friend pays five","החובל בחבירו – חמשה דברים","ווער עס שעדיגט א חבר באצאלט פינף"),li);
+function fiveSVG(li){let h=TTL(R("One who wounds his friend pays five","החובל בחבירו – חמשה דברים","ווער עס פארוואונדעט א חבר באצאלט פינף"),li);
  const a=[[R("damage","נזק","שאדן"),"💔"],[R("pain","צער","צער"),"😣"],[R("healing","ריפוי","היילונג"),"🩹"],[R("lost work","שבת","ארבעטס-צייט"),"⏳"],[R("shame","בושת","בושה"),"😳"]];
  a.forEach((s,i)=>{const x=X(14+i*100,li,92);h+=BOX(x,70,92,120,BL,.08,12)+T(x+46,124,s[1],{fs:30})+T(x+46,168,L(s[0],li),{fs:fs(L(s[0],li),15,9),c:BL,fw:800})});
  h+=T(260,226,L(R("An ox pays only damage","שור – נזק בלבד","אן אקס באצאלט נאר שאדן"),li),{fs:16,c:RD,fw:800});
@@ -124,11 +124,11 @@ function fiveSVG(li){let h=TTL(R("One who wounds his friend pays five","החוב
 function jugSVG(li){let h=TTL(R("A jug left in the street","המניח את הכד ברשות הרבים","א קרוג איבערגעלאזט אין גאס"),li);
  h+=`<rect x="20" y="52" width="480" height="96" rx="12" fill="#9e9e9e" fill-opacity=".12" stroke="#9e9e9e" stroke-width="2"/>`+T(X(40,li,0),74,L(R("public street","רשות הרבים","גאס"),li),{fs:13,c:GR,a:li?"end":"start"});
  h+=T(X(150,li,0),126,"🏺",{fs:34})+T(X(220,li,0),126,"🚶",{fs:34});
- h+=T(X(370,li,0),108,L(R("someone tripped on it","נתקל בה","איינער האט זיך אנגעשטויסן"),li),{fs:14,c:BL});
+ h+=T(X(370,li,0),108,L(R("someone tripped on it","נתקל בה","איינער האט זיך געשטרויכלט"),li),{fs:14,c:BL});
  const row=(y,a,b,c)=>BOX(20,y,480,52,c,.06)+T(X(40,li,0),y+32,L(a,li),{fs:14,c:BL,a:li?"end":"start"})+T(X(480,li,0),y+32,L(b,li),{fs:14,c:c,a:li?"start":"end"});
- h+=row(160,R("the jug broke","נשברה הכד","דער קרוג איז צובראכן"),R("he is exempt ✓","פטור ✓","ער איז פטור ✓"),G);
- h+=row(222,R("he was hurt by the jug","הוזק בה","ער האט זיך געשעדיגט"),R("the jug's owner pays","בעל החבית חייב","דער בעל-הקרוג צאלט"),RD);
- h+=BOX(20,286,480,88,GD,.06)+T(260,310,L(R("He slipped on the water or the pieces – is the owner liable?","הוחלק במים או לקה בחרסית – חייב?","ער איז אויסגעגליטשט אויף די וואסער אדער שערבלעך – איז דער בעל חייב?"),li),{fs:fs(L(R("He slipped on the water or the pieces – is the owner liable?","הוחלק במים או לקה בחרסית – חייב?","ער איז אויסגעגליטשט אויף די וואסער אדער שערבלעך – איז דער בעל חייב?"),li),14,58),c:GD});
+ h+=row(160,R("the jug broke","נשברה הכד","דער קרוג איז צעבראכן"),R("he is exempt ✓","פטור ✓","ער איז פטור ✓"),G);
+ h+=row(222,R("he was hurt by the jug","הוזק בה","ער איז ניזוק געווארן"),R("the jug's owner pays","בעל החבית חייב","דער בעל הבית פונעם קרוג צאלט"),RD);
+ h+=BOX(20,286,480,88,GD,.06)+T(260,310,L(R("He slipped on the water or the pieces – is the owner liable?","הוחלק במים או לקה בחרסית – חייב?","ער האט זיך אויסגעגליטשט אויפן וואסער אדער די שערבלעך – איז דער בעל הבית חייב?"),li),{fs:fs(L(R("He slipped on the water or the pieces – is the owner liable?","הוחלק במים או לקה בחרסית – חייב?","ער האט זיך אויסגעגליטשט אויפן וואסער אדער די שערבלעך – איז דער בעל הבית חייב?"),li),14,58),c:GD});
  h+=T(260,336,L(R("Tanna Kamma: liable","תנא קמא: חייב","תנא קמא: חייב"),li),{fs:14,c:GR});
  h+=T(260,360,L(R("Rabbi Yehuda: only if he meant to keep them ✓","רבי יהודה: במתכוון – חייב, שלא במתכוון – פטור ✓","רבי יהודה: נאר אויב ער האט זיי געוואלט האלטן ✓"),li),{fs:14,c:G});
  return SV(h,388)}
@@ -151,9 +151,9 @@ function dogSVG(li){let h=TTL(R("The dog and the burning cake","הכלב שנט�
  h+=AR(li?xb-45:xb+45,118,li?xc+40:xc-40,118,GR);
  h+=T(xc,130,"🌾",{fs:42})+T(xc,166,L(R("the stack burns","הדליק הגדיש","דער הויפן ברענט"),li),{fs:13,c:BL});
  const xl=X(20,li,230),xr=X(270,li,230);
- h+=BOX(xl,190,230,84,G,.07)+T(xl+115,220,L(R("The cake","על החררה","דער קוכן"),li),{fs:16,c:G})+T(xl+115,252,L(R("full damage (tooth)","נזק שלם – שן","גאנצע שאדן (שן)"),li),{fs:15,c:G});
- h+=BOX(xr,190,230,84,GD,.07)+T(xr+115,220,L(R("The stack","על הגדיש","דער הויפן"),li),{fs:16,c:GD})+T(xr+115,252,L(R("half damage (like pebbles)","חצי נזק – כצרורות","האלבע שאדן (ווי צרורות)"),li),{fs:15,c:GD});
- h+=BOX(20,288,480,56,BL,.05)+T(260,322,L(R("A dog or goat jumped from a roof and broke vessels – full","הכלב והגדי שקפצו מראש הגג – נזק שלם","א הונט אדער ציג געשפרונגען פון דאך – גאנצע שאדן"),li),{fs:14,c:BL});
+ h+=BOX(xl,190,230,84,G,.07)+T(xl+115,220,L(R("The cake","על החררה","דער קוכן"),li),{fs:16,c:G})+T(xl+115,252,L(R("full damage (tooth)","נזק שלם – שן","גאנצער שאדן (שן)"),li),{fs:15,c:G});
+ h+=BOX(xr,190,230,84,GD,.07)+T(xr+115,220,L(R("The stack","על הגדיש","דער הויפן"),li),{fs:16,c:GD})+T(xr+115,252,L(R("half damage (like pebbles)","חצי נזק – כצרורות","האלבער שאדן (ווי צרורות)"),li),{fs:15,c:GD});
+ h+=BOX(20,288,480,56,BL,.05)+T(260,322,L(R("A dog or goat jumped from a roof and broke vessels – full","הכלב והגדי שקפצו מראש הגג – נזק שלם","א הונט אדער ציג געשפרונגען פון דאך – גאנצער שאדן"),li),{fs:14,c:BL});
  return SV(h,358)}
 
 // 5:6 – a pit: covered or not
@@ -161,10 +161,10 @@ function pitSVG(li){let h=TTL(R("Who pays for the pit?","בור של שני שו
  const pit=(x,y,cov,ok)=>`<rect x="${x-34}" y="${y}" width="68" height="44" fill="#5d4037" fill-opacity=".75" rx="4"/>`+(cov?`<rect x="${x-40}" y="${y-8}" width="${cov==2?80:56}" height="9" fill="${BR}" rx="2"${cov==1?` transform="rotate(-12 ${x} ${y})"`:""}/>`:"");
  const rows=[[2,R("covered properly","כיסהו כראוי","גוט צוגעדעקט"),R("exempt","פטור","פטור"),G],
   [1,R("not covered properly","לא כיסהו כראוי","נישט גוט צוגעדעקט"),R("liable","חייב","חייב"),RD],
-  [0,R("partner #2 found it open, left it","השני מצאו מגולה ולא כיסהו","שותף #2 האט עס געלאזט אפן"),R("the 2nd pays","השני חייב","דער 2טער צאלט"),RD]];
+  [0,R("partner #2 found it open, left it","השני מצאו מגולה ולא כיסהו","שותף #2 האט עס געלאזט אפן"),R("the 2nd pays","השני חייב","דער צווייטער צאלט"),RD]];
  rows.forEach((r,i)=>{const y=56+i*76;h+=BOX(20,y,480,64,r[3],.06)+pit(X(70,li,0),y+12,r[0])+T(X(124,li,0),y+38,L(r[1],li),{fs:fs(L(r[1],li),14,34),c:BL,a:li?"end":"start"})+T(X(482,li,0),y+38,L(r[2],li),{fs:15,c:r[3],a:li?"start":"end"})});
  h+=BOX(20,288,480,56,GR,.05)+T(260,312,L(R("A pit pays for animals – not for people or vessels","בור – חייב על הבהמה, פטור על האדם ועל הכלים","א גרוב צאלט פאר בהמות – נישט פאר מענטשן אדער כלים"),li),{fs:14,c:GR});
- h+=T(260,334,L(R("Scared by the digging: fell in – liable; fell outside – exempt","מקול הכרייה: נפל לפניו – חייב; לאחריו – פטור","דערשראקן פון גראבן: אריינגעפאלן – חייב; ארויס – פטור"),li),{fs:13,c:GR});
+ h+=T(260,334,L(R("Scared by the digging: fell in – liable; fell outside – exempt","מקול הכרייה: נפל לפניו – חייב; לאחריו – פטור","דערשראקן פון גראבן: אריינגעפאלן – חייב; אינדרויסן – פטור"),li),{fs:13,c:GR});
  return SV(h,358)}
 const map={
  "1-1":[R("Four main kinds of damage","ארבעה אבות נזיקין","פיר הויפט-שאדנס"),avosSVG],
@@ -211,7 +211,7 @@ const ANIM=(x,y,s=1,c=BR)=>`<g transform="translate(${x},${y}) scale(${s})"><ell
 const POT=(x,y,c="#d7a86e",broken=0)=>broken?`<path d="M${x-14} ${y+12} L${x-6} ${y-2} L${x-2} ${y+12}Z M${x+2} ${y+12} L${x+8} ${y-6} L${x+14} ${y+12}Z" fill="${c}" stroke="#8d6e63" stroke-width="1.8"/>`:`<path d="M${x-10} ${y-14} L${x+10} ${y-14} Q${x+18} ${y} ${x+12} ${y+12} L${x-12} ${y+12} Q${x-18} ${y} ${x-10} ${y-14}Z" fill="${c}" stroke="#8d6e63" stroke-width="2"/>`;
 // 2:1 – foot damage: full or half
 function footSVG(li){let h=TTL(R("Foot damage – full or half?","רגל – נזק שלם או חצי נזק?","פוס-שאדן – גאנץ אדער האלב?"),li);
- const rows=[[R("stepped on a vessel and broke it – its normal way","דרסה על הכלי ושברתו – כדרכה","געטרעטן אויף א כלי און צעבראכן – זיין וועג"),R("full","נזק שלם","גאנץ"),G,0],[R("kicked it – not its normal way","בעטה","געשטויסן מיטן פוס – נישט זיין וועג"),R("half","חצי נזק","האלב"),GD,1],[R("pebbles flew from under its feet","צרורות שנתזו מתחת רגליה","שטיינדלעך זענען ארויסגעשפרונגען פון אונטער די פיס"),R("half","חצי נזק","האלב"),GD,2]];
+ const rows=[[R("stepped on a vessel and broke it – its normal way","דרסה על הכלי ושברתו – כדרכה","געטרעטן אויף א כלי און צעבראכן – געווענליך"),R("full","נזק שלם","גאנץ"),G,0],[R("kicked it – not its normal way","בעטה","געבריקעט – נישט געווענליך"),R("half","חצי נזק","האלב"),GD,1],[R("pebbles flew from under its feet","צרורות שנתזו מתחת רגליה","שטיינדלעך זענען ארויסגעשפרונגען פון אונטער די פיס"),R("half","חצי נזק","האלב"),GD,2]];
  rows.forEach((r,i)=>{const y=56+i*90;h+=BOX(18,y,484,80,r[2],.05,12);const x=X(70,li);
   h+=ANIM(x-10,y+30,.6,BR);
   if(r[3]==0)h+=POT(x+26,y+52,"#d7a86e",1);
@@ -225,7 +225,7 @@ function streetSVG(li){let h=TTL(R("Things left in the public street","המני�
  h+=`<rect x="18" y="56" width="484" height="150" rx="10" fill="#cfd8dc" fill-opacity=".5" stroke="#90a4ae" stroke-width="2"/>`+T(X(30,li),76,L(R("the public street","רשות הרבים","רשות הרבים"),li),{fs:13,c:GR,fw:800,a:li?"end":"start"});
  const items=[[X(90,li),`<ellipse cx="0" cy="0" rx="34" ry="10" fill="${SEA}" fill-opacity=".45"/>`,R("poured water","שופך מים","אויסגעגאסן וואסער")],[X(210,li),`<path d="M-24 6 L-12 -10 L0 6 L12 -12 L24 6" fill="none" stroke="#5d4037" stroke-width="3"/>`,R("thorns","קוצים","דערנער")],[X(320,li),`<path d="M-18 8 L-8 -8 L0 6Z M4 8 L14 -10 L20 8Z" fill="#b3e5fc" stroke="#0277bd" stroke-width="1.8"/>`,R("broken glass","זכוכית","צעבראכן גלאז")],[X(430,li),`<rect x="-30" y="-6" width="60" height="14" fill="#bcaaa4" stroke="#5d4037" stroke-width="2"/>`,R("a fallen fence","גדר שנפלה","א געפאלענער פלויט")]];
  items.forEach(it=>h+=`<g transform="translate(${it[0]},140)">${it[1]}</g>`+T(it[0],180,L(it[2],li),{fs:13,c:"#37474f",fw:800}));
- h+=BOX(18,218,236,74,RD,.07,10)+T(136,248,L(R("someone was hurt","והוזק בהן אחר","עמיצער איז געשעדיגט געווארן"),li),{fs:13,c:RD,fw:800})+T(136,274,L(R("liable","חייב","חייב"),li),{fs:15,c:RD,fw:900});
+ h+=BOX(18,218,236,74,RD,.07,10)+T(136,248,L(R("someone was hurt","והוזק בהן אחר","עמיצער איז ניזוק געווארן"),li),{fs:13,c:RD,fw:800})+T(136,274,L(R("liable","חייב","חייב"),li),{fs:15,c:RD,fw:900});
  h+=BOX(266,218,236,74,G,.07,10)+T(384,248,L(R("kept inside his own place","הצניע ברשותו","געהאלטן אין זיין אייגענעם ארט"),li),{fs:13,c:G,fw:800})+T(384,274,L(R("exempt","פטור","פטור"),li),{fs:15,c:G,fw:900});
  return SV(h,306)}
 // 9:1 – the robber pays as at the time of the robbery
@@ -235,7 +235,7 @@ function robberSVG(li){let h=TTL(R("A robber pays as it was at the time of the r
   h+=`<rect x="${X(28,li,130)}" y="${y+14}" width="130" height="42" rx="8" fill="#fff" stroke="${GD}" stroke-width="2"/>`+T(X(93,li),y+41,L(r[0],li),{fs:13,c:"#5d4300",fw:800})+AR(X(162,li),y+35,X(190,li),y+35,GR);
   h+=`<rect x="${X(194,li,120)}" y="${y+14}" width="120" height="42" rx="8" fill="#fff" stroke="${BL}" stroke-width="2"/>`+T(X(254,li),y+41,L(r[1],li),{fs:13,c:BL,fw:800})+AR(X(318,li),y+35,X(340,li),y+35,GR);
   const t=L(r[2],li).split("|");t.forEach((u,k)=>h+=T(X(420,li),y+41+(k-(t.length-1)/2)*18,u,{fs:fs(u,13,22),c:G,fw:900}));});
- h+=T(260,312,L(R("The change he made acquired it for him – he pays its value","שינוי קונה – ומשלם דמי הגזלה","די ענדערונג האט עס פאר אים געקויפט – ער באצאלט דעם ווערט"),li),{fs:13,c:BL,fw:800});
+ h+=T(260,312,L(R("The change he made acquired it for him – he pays its value","שינוי קונה – ומשלם דמי הגזלה","ער האט עס קונה געווען דורך דעם שינוי – ער באצאלט דעם ווערט"),li),{fs:13,c:BL,fw:800});
  return SV(h,326)}
 ADD({"2-1":[R("Foot damage","נזקי רגל","פוס-שאדן"),footSVG],"3-2":[R("In the street","ברשות הרבים","אין גאס"),streetSVG],"9-1":[R("As at the time of the robbery","כשעת הגזלה","ווי ביים גזל"),robberSVG]},"bavakamma");
 })();
@@ -268,7 +268,7 @@ const ANIM=(x,y,s=1,c=BR)=>`<g transform="translate(${x},${y}) scale(${s})"><ell
 function yardSVG(li){let h=TTL(R("He brought his pots into another's yard","הכניס קדרותיו לחצר בעל הבית","ער האט אריינגעברענגט זיינע טעפ אין יענעמ׳ס הויף"),li);
  const POT=(x,y)=>`<path d="M${x-10} ${y-14} L${x+10} ${y-14} Q${x+18} ${y} ${x+12} ${y+12} L${x-12} ${y+12} Q${x-18} ${y} ${x-10} ${y-14}Z" fill="#d7a86e" stroke="#8d6e63" stroke-width="2"/>`;
  const a=X(18,li,236),b=X(266,li,236);
- [[a,R("without permission","שלא ברשות","אן רשות"),R("the yard owner's animal broke them → exempt","שברתן בהמתו – פטור","דעם בעל הבית׳ס בהמה האט זיי צעבראכן → פטור"),R("his animal got hurt by them → the pot owner pays","הוזקה בהן – בעל הקדרות חייב","די בהמה האט זיך געשעדיגט → דער בעל הטעפ צאלט"),RD],
+ [[a,R("without permission","שלא ברשות","אן רשות"),R("the yard owner's animal broke them → exempt","שברתן בהמתו – פטור","דעם בעל הבית׳ס בהמה האט זיי צעבראכן → פטור"),R("his animal got hurt by them → the pot owner pays","הוזקה בהן – בעל הקדרות חייב","די בהמה איז ניזוק געווארן → דער טעפער צאלט"),RD],
   [b,R("with permission","ברשות","מיט רשות"),R("the yard owner's animal broke them → yard owner liable","שברתן בהמתו – בעל החצר חייב","דעם בעל הבית׳ס בהמה האט זיי צעבראכן → בעל החצר חייב"),R("(he took on guarding them)","(קיבל עליו שמירה)","(ער האט אויף זיך גענומען צו היטן)"),G]].forEach(([x,t,l1,l2,c])=>{
   h+=BOX(x,56,236,248,c,.05)+T(x+118,82,L(t,li),{fs:15,c,fw:900})+POT(x+80,132)+POT(x+104,138)+ANIM(x+150,122,.55,BR);
   const w1=L(l1,li).split("→"),w2=L(l2,li);h+=T(x+118,196,w1[0].trim(),{fs:12,c:"#37474f",fw:800})+(w1[1]?T(x+118,216,w1[1].trim(),{fs:13,c:x==a?G:RD,fw:900}):"");
