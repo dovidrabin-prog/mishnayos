@@ -48,7 +48,7 @@ function landSVG(li){let h=TTL(R("How is property acquired?","במה נקנים 
  const a=X(20,li,230),b=X(270,li,230);
  h+=BOX(a,58,230,214,G,.08)+T(a+115,88,L(R("Land (a field, a house)","קרקע (שדה, בית)","קרקע (א פעלד, א הויז)"),li),{fs:fs(L(R("Land (a field, a house)","קרקע (שדה, בית)","קרקע (א פעלד, א הויז)"),li),17,22),c:G,fw:800});
  h+=`<path d="M${a+85} 140 L${a+115} 112 L${a+145} 140 Z" fill="${BR}" fill-opacity=".3" stroke="${BR}" stroke-width="2.5"/><rect x="${a+92}" y="140" width="46" height="30" fill="#fff" stroke="${BR}" stroke-width="2.5"/>`;
- [R("money ✓","כסף ✓","געלט ✓"),R("a document ✓","שטר ✓","א שטר ✓"),R("chazaka (using it) ✓","חזקה ✓","חזקה (באנוצן) ✓")].forEach((t,i)=>h+=T(a+115,200+i*26,L(t,li),{fs:15,c:G}));
+ [R("money ✓","כסף ✓","געלט ✓"),R("a document ✓","שטר ✓","א שטר ✓"),R("chazaka (using it) ✓","חזקה ✓","חזקה (באניצן) ✓")].forEach((t,i)=>h+=T(a+115,200+i*26,L(t,li),{fs:15,c:G}));
  h+=BOX(b,58,230,214,BL,.08)+T(b+115,88,L(R("Movables","מטלטלין","מטלטלין"),li),{fs:17,c:BL,fw:800});
  h+=`<rect x="${b+92}" y="116" width="46" height="40" rx="4" fill="#ffe0b2" stroke="${BR}" stroke-width="2.5"/>`+AR(li?b+86:b+144,136,li?b+50:b+180,136,BL);
  h+=T(b+115,200,L(R("pulling it to himself ✓","משיכה ✓","משיכה – צוציען ✓"),li),{fs:15,c:BL});
@@ -103,7 +103,7 @@ function chalalSVG(li){let h=TTL(R("Is the daughter fit to marry a kohen?","הב
   h+=T(x+115,278,ok?L(R("✓ fit for kehuna","✓ כשרה לכהונה","✓ כשר פאר כהונה"),li):L(R("✗ unfit for kehuna","✗ פסולה לכהונה","✗ פסול פאר כהונה"),li),{fs:16,c:ok?G:RD,fw:800})};
  fam(X(20,li,230),R("chalal","חלל","חלל"),RD,R("Yisroel","ישראלית","ישראל"),BL,0);
  fam(X(270,li,230),R("Yisroel","ישראל","ישראל"),BL,R("chalala","חללה","חללה"),RD,1);
- h+=T(260,318,L(R("It goes after the father","הולך אחר האב","עס גייט נאכ׳ן טאטן"),li),{fs:17,c:BL,fw:800});
+ h+=T(260,318,L(R("It goes after the father","הולך אחר האב","עס גייט נאכן טאטן"),li),{fs:17,c:BL,fw:800});
  return SV(h,336)}
 
 // 4:9 – whose kiddushin came first
@@ -163,7 +163,7 @@ const map={
  "3-1":[R("After thirty days","לאחר שלשים יום","נאך דרייסיג טעג"),thirtySVG],
  "4-1":[R("Three groups","שלש קבוצות","דריי גרופעס"),yuchsinSVG],
  "4-4":[R("Four mothers – eight","ארבע אמהות – שמונה","פיר מאמעס – אכט"),mothersSVG],
- "4-6":[R("Goes after the father","הולך אחר האב","גייט נאכ׳ן טאטן"),chalalSVG],
+ "4-6":[R("Goes after the father","הולך אחר האב","גייט נאכן טאטן"),chalalSVG],
  "4-9":[R("Who was first","מי קדם","ווער איז געווען פריער"),firstSVG]};
 (window.PX.kiddushin||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach((Lg,li)=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig))x[Lg].s.push({fig:{t:a[0],svg:a[1]}})})});
 window.KIDPIC=map;

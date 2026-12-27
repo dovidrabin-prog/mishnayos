@@ -14,7 +14,7 @@ const SV=(W,H,h)=>`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/sv
 const MIR=(li,W,g)=>li?`<g transform="translate(${W},0) scale(-1,1)">${g}</g>`:g;
 const ADDMORE=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig&&s.fig.k===a[2]))x[Lg].s.push({fig:{t:a[0],svg:a[1],k:a[2]}})})});
 function gCities(li){const W=460,H=260;let h="",g="";const X=x=>li?W-x:x;
- h+=T(W/2,20,L(R("When is the Megillah read? It depends on where you live","מתי קורין את המגילה – לפי המקום","ווען לייענט מען די מגילה? לויט וואו מ׳וואוינט"),li),{fs:12.5,c:NAVY,fw:800});
+ h+=T(W/2,20,L(R("When is the Megillah read? It depends on where you live","מתי קורין את המגילה – לפי המקום","ווען ליינט מען די מגילה? לויט וואו מ׳וואוינט"),li),{fs:12.5,c:NAVY,fw:800});
  const house=(x,y,s=1)=>`<rect x="${x}" y="${y}" width="${22*s}" height="${18*s}" fill="#f3e5c0" stroke="#8d6e63"/><path d="M${x-2} ${y+1} L${x+11*s} ${y-10*s} L${x+22*s+2} ${y+1}z" fill="#c0603a"/>`;
  const cols=[[80,"#eef2fa",NAVY],[230,"#fff8e1",GOLD],[380,"#e8f5e9",GRN]];
  cols.forEach(c=>g+=`<rect x="${c[0]-70}" y="34" width="140" height="180" rx="12" fill="${c[1]}" stroke="${c[2]}" stroke-width="2.5"/>`);
@@ -29,11 +29,11 @@ function gCities(li){const W=460,H=260;let h="",g="";const X=x=>li?W-x:x;
  const lb=(x,a,b2,c2,col)=>T(X(x),170,L(a,li),{fs:11,c:INK,fw:800})+T(X(x),188,L(b2,li),{fs:10,c:"#555",fw:700})+T(X(x),206,L(c2,li),{fs:12,c:col,fw:800});
  h+=lb(80,R("a city walled","כרך המוקף חומה","א שטאט מיט א מויער"),R("since Yehoshua","מימות יהושע","פון יהושע׳ס צייטן"),R("15 Adar","ט״ו באדר","ט״ו אדר"),NAVY);
  h+=lb(230,R("a big town","עיר גדולה","א גרויסע שטאט"),R("no ancient wall","שאינה מוקפת","אן אן אלטן מויער"),R("14 Adar","י״ד באדר","י״ד אדר"),"#8a6d00");
- h+=lb(380,R("a village","כפר","א דארף"),R("may read early, on market day","מקדימין ליום הכניסה","מעג פריער – אויפ׳ן מארק-טאג"),R("11–14 Adar","י״א–י״ד","י״א–י״ד אדר"),GRN);
- h+=T(W/2,240,L(R("today everyone reads on the 14th, except walled cities like Yerushalayim – the 15th","היום – י״ד, וכרכים כירושלים – ט״ו","היינט לייענט מען אומעטום י״ד, חוץ שטעט מיט א מויער ווי ירושלים – ט״ו"),li),{fs:10.5,c:"#555",fw:700});
+ h+=lb(380,R("a village","כפר","א דארף"),R("may read early, on market day","מקדימין ליום הכניסה","מעג פריער – אויפן מארק-טאג"),R("11–14 Adar","י״א–י״ד","י״א–י״ד אדר"),GRN);
+ h+=T(W/2,240,L(R("today everyone reads on the 14th, except walled cities like Yerushalayim – the 15th","היום – י״ד, וכרכים כירושלים – ט״ו","היינט ליינט מען אומעטום י״ד, חוץ שטעט מיט א מויער ווי ירושלים – ט״ו"),li),{fs:10.5,c:"#555",fw:700});
  return SV(W,H,h)}
 function gRead(li){const W=460,H=300;let h="",g="";const X=x=>li?W-x:x;
- h+=T(W/2,20,L(R("How must the Megillah be read?","כיצד קוראים את המגילה","ווי אזוי דארף מען לייענען די מגילה?"),li),{fs:13,c:NAVY,fw:800});
+ h+=T(W/2,20,L(R("How must the Megillah be read?","כיצד קוראים את המגילה","ווי אזוי דארף מען ליינען די מגילה?"),li),{fs:13,c:NAVY,fw:800});
  const bx=(x,y,ok)=>`<rect x="${x}" y="${y}" width="214" height="108" rx="10" fill="${ok?"#e8f5e9":"#fdecea"}" stroke="${ok?GRN:RED}" stroke-width="2.2"/>`;
  g+=bx(12,34,1)+bx(234,34,0)+bx(12,152,0)+bx(234,152,1);
  const scroll=(x,y,lines)=>{let s=`<rect x="${x}" y="${y}" width="60" height="44" fill="#fff8e1" stroke="#8d6e63"/><rect x="${x-6}" y="${y-4}" width="6" height="52" rx="3" fill="#8d6e63"/><rect x="${x+60}" y="${y-4}" width="6" height="52" rx="3" fill="#8d6e63"/>`;for(let q=0;q<lines;q++)s+=`<line x1="${x+6}" y1="${y+8+q*8}" x2="${x+54}" y2="${y+8+q*8}" stroke="#5d4037" stroke-width="1.5"/>`;return s};
@@ -50,7 +50,7 @@ function gRead(li){const W=460,H=300;let h="",g="";const X=x=>li?W-x:x;
  h+=T(X(193),74,li?"א׳←ב׳←ג׳":"1 → 2 → 3",{fs:11.5,c:GRN,fw:800})+T(X(193),192,li?"ג׳←א׳←ב׳":"3 → 1 → 2",{fs:11.5,c:RED,fw:800});
  const lb=(x,y,a,b2,c)=>T(X(x),y,L(a,li),{fs:11,c,fw:800})+T(X(x),y+16,L(b2,li),{fs:9.5,c:"#555",fw:700});
  h+=lb(119,118,R("✓ from a scroll, in order","✓ מתוך מגילה, כסדרה","✓ פון א מגילה, על הסדר"),R("as it is written","כפי שכתובה","ווי ס׳שטייט געשריבן"),GRN);
- h+=lb(341,118,R("✗ by heart","✗ על פה","✗ אויסנווייניג"),R("must read from a written scroll","צריך לקרוא מן הכתב","מ׳מוז לייענען פון א געשריבענער מגילה"),RED);
+ h+=lb(341,118,R("✗ by heart","✗ על פה","✗ אויסנווייניג"),R("must read from a written scroll","צריך לקרוא מן הכתב","מ׳מוז ליינען פון א געשריבענער מגילה"),RED);
  h+=lb(119,236,R("✗ out of order","✗ למפרע","✗ נישט על הסדר"),R("like the days – in their order","כמו הימים – כסדרם","ווי די טעג – על הסדר"),RED);
  h+=lb(341,236,R("✓ in a language they understand","✓ ללועזות בלעז","✓ אין זייער שפראך"),R("written in that language","כשכתובה באותה שפה","געשריבן אין יענער שפראך"),GRN);
  h+=T(W/2,288,L(R("A translation one doesn't understand – not yotzei","בלשון אחרת שאינו מבין – לא יצא","אין אן אנדער שפראך וואס ער פארשטייט נישט – נישט יוצא"),li),{fs:10.5,c:"#555",fw:700});
@@ -63,7 +63,7 @@ function gTen(li){const W=460,H=310;let h="",g="";const X=x=>li?W-x:x;
  g+=`<rect x="14" y="40" width="432" height="56" rx="10" fill="none" stroke="${GRN}" stroke-width="2.5"/>`;
  h+=MIR(li,W,g);
  h+=T(W/2,114,L(R("10 men","עשרה","צען מענער"),li),{fs:12,c:GRN,fw:800});
- const items=[R("Kaddish, Barchu (poreis al Shema)","פורסין על שמע (קדיש וברכו)","קדיש, ברכו (פורס על שמע)"),R("a shliach tzibbur for the davening","עוברים לפני התיבה","א שליח ציבור פאר׳ן דאווענען"),R("Birkas Kohanim","נושאין את כפיהם","ברכת כהנים"),R("reading the Torah","קורין בתורה","קריאת התורה"),R("the haftarah","מפטירין בנביא","די הפטרה"),R("standing and sitting (for the niftar)","מעמד ומושב","מעמד ומושב (פאר׳ן נפטר)"),R("comforting the mourners in a row","ברכת אבלים ותנחומי אבלים","מנחם אבל זיין אין א שורה"),R("sheva brachos","ברכת חתנים","שבע ברכות"),R("the zimun with Hashem's name","מזמנין בשם","זימון מיט השם")];
+ const items=[R("Kaddish, Barchu (poreis al Shema)","פורסין על שמע (קדיש וברכו)","קדיש, ברכו (פורס על שמע)"),R("a shliach tzibbur for the davening","עוברים לפני התיבה","א שליח ציבור פארן דאווענען"),R("Birkas Kohanim","נושאין את כפיהם","ברכת כהנים"),R("reading the Torah","קורין בתורה","קריאת התורה"),R("the haftarah","מפטירין בנביא","די הפטרה"),R("standing and sitting (for the niftar)","מעמד ומושב","מעמד ומושב (פארן נפטר)"),R("comforting the mourners in a row","ברכת אבלים ותנחומי אבלים","מנחם אבל זיין אין א שורה"),R("sheva brachos","ברכת חתנים","שבע ברכות"),R("the zimun with Hashem's name","מזמנין בשם","זימון מיט השם")];
  items.forEach((a,i)=>{const c=i%2,r=Math.floor(i/2),x=(i==8)?230:(c?345:115),y=138+r*30;h+=`<rect x="${X(x)-108}" y="${y-16}" width="216" height="26" rx="7" fill="#eef2fa" stroke="#9aa8c4"/>`+T(X(x),y+2,L(a,li),{fs:10,c:INK,fw:700})});
  h+=T(W/2,300,L(R("“I shall be sanctified among Bnei Yisroel” – holiness needs ten","״ונקדשתי בתוך בני ישראל״ – אין דבר שבקדושה פחות מעשרה","״ונקדשתי בתוך בני ישראל״ – א דבר שבקדושה דארף צען"),li),{fs:10,c:"#555",fw:700});
  return SV(W,H,h)}
@@ -79,13 +79,13 @@ function gRuin(li){const W=460,H=290;let h="",g="";const X=x=>li?W-x:x;
  g=`<g transform="translate(230,96) scale(1.25) translate(-210,-122)">${g}</g>`;
  h+=MIR(li,W,g);
  h+=T(W/2,176,L(R("✓ grass that grew there – leave it, so people feel the loss","✓ עלו בו עשבים – לא יתלוש, מפני עגמת נפש","✓ גראז וואס איז געוואקסן – מ׳רייסט נישט אויס, מ׳זאל פילן דעם צער"),li),{fs:10.5,c:GRN,fw:800});
- const no=[R("no private eulogies","אין מספידין בתוכו","קיין הספדים"),R("no twisting ropes","אין מפשילין בתוכו חבלים","נישט דרייען שטריק"),R("no spreading nets","אין פורשין בתוכו מצודות","נישט אויסשפרייטן נעצן"),R("no drying fruit on the roof","אין שוטחין על גגו פירות","נישט טרוקענען פרוכט אויפ׳ן דאך"),R("no shortcut through it","אין עושין אותו קפנדריא","נישט דורכגיין ווי א קורצער וועג")];
+ const no=[R("no private eulogies","אין מספידין בתוכו","קיין הספדים"),R("no twisting ropes","אין מפשילין בתוכו חבלים","נישט דרייען שטריק"),R("no spreading nets","אין פורשין בתוכו מצודות","נישט אויסשפרייטן נעצן"),R("no drying fruit on the roof","אין שוטחין על גגו פירות","נישט טרוקענען פרוכט אויפן דאך"),R("no shortcut through it","אין עושין אותו קפנדריא","נישט דורכגיין ווי א קורצער וועג")];
  no.forEach((a,i)=>{const c=i%2,r=Math.floor(i/2),x=(i==4)?230:(c?345:115),y=206+r*28;h+=`<rect x="${X(x)-108}" y="${y-15}" width="216" height="24" rx="7" fill="#fdecea" stroke="${RED}" stroke-width="1.4"/>`+T(X(x),y+2,"✗ "+L(a,li),{fs:10,c:RED,fw:700})});
  h+=T(W/2,286,L(R("“I will make your Mikdashos desolate” – still holy when desolate","״והשמותי את מקדשיכם״ – קדושתן אף כשהן שוממין","״והשמותי את מקדשיכם״ – הייליג אפילו ווען חרוב"),li),{fs:9.5,c:"#555",fw:700});
  return SV(W,H,h)}
 
 function gTurgum(li){const W=460,H=260;let h="",g="";const X=x=>li?W-x:x;
- h+=T(W/2,20,L(R("Reading with a translator (meturgeman)","הקורא בתורה והמתרגם","לייענען מיט א מתורגמן"),li),{fs:12.5,c:NAVY,fw:800});
+ h+=T(W/2,20,L(R("Reading with a translator (meturgeman)","הקורא בתורה והמתרגם","ליינען מיט א מתורגמן"),li),{fs:12.5,c:NAVY,fw:800});
  g+=`<rect x="12" y="34" width="210" height="150" rx="12" fill="#eef2fa" stroke="${NAVY}" stroke-width="2.2"/><rect x="238" y="34" width="210" height="150" rx="12" fill="#fff8e1" stroke="${GOLD}" stroke-width="2.2"/>`;
  const scroll=(x,y,col,n)=>{let s=`<rect x="${x}" y="${y}" width="70" height="54" fill="#fff8e1" stroke="#8d6e63"/><rect x="${x-8}" y="${y-6}" width="8" height="66" rx="4" fill="${col}"/><rect x="${x+70}" y="${y-6}" width="8" height="66" rx="4" fill="${col}"/>`;for(let q=0;q<5;q++)s+=`<line x1="${x+6}" y1="${y+8+q*9}" x2="${x+64}" y2="${y+8+q*9}" stroke="${q<n?"#c62828":"#bdbdbd"}" stroke-width="${q<n?2.5:1.5}"/>`;return s};
  const man=(x,y)=>`<circle cx="${x}" cy="${y}" r="9" fill="#f1c9a5"/><rect x="${x-10}" y="${y+10}" width="20" height="32" rx="6" fill="#263238"/>`;
@@ -94,24 +94,24 @@ function gTurgum(li){const W=460,H=260;let h="",g="";const X=x=>li?W-x:x;
  h+=MIR(li,W,g);
  h+=T(X(117),150,L(R("Torah: 1 pasuk at a time","בתורה: פסוק אחד","תורה: איין פסוק אויפאמאל"),li),{fs:11,c:NAVY,fw:800})+T(X(117),168,L(R("so the translator won't err","שלא יטעה המתרגם","דער מתורגמן זאל זיך נישט טועה זיין"),li),{fs:9,c:"#555",fw:700});
  h+=T(X(343),150,L(R("Navi: up to 3 pesukim","בנביא: שלשה","נביא: ביז דריי פסוקים"),li),{fs:11,c:"#8a6d00",fw:800})+T(X(343),168,L(R("(halacha isn't learned from it)","(אין הלכה נלמדת ממנו)","(מ׳לערנט נישט פון דארט הלכות)"),li),{fs:9,c:"#555",fw:700});
- h+=T(W/2,212,L(R("Each one called up reads at least 3 pesukim","הקורא בתורה – לא יפחות משלשה פסוקים","יעדער וואס ווערט אויפגערופן לייענט ווייניגסטנס 3 פסוקים"),li),{fs:10.5,c:INK,fw:800});
+ h+=T(W/2,212,L(R("Each one called up reads at least 3 pesukim","הקורא בתורה – לא יפחות משלשה פסוקים","יעדער וואס ווערט אויפגערופן ליינט ווייניגסטנס 3 פסוקים"),li),{fs:10.5,c:INK,fw:800});
  h+=T(W/2,236,L(R("One may skip in Navi; in the Torah only within one topic","מדלגין בנביא ואין מדלגין בתורה","אין נביא מעג מען איבערשפרינגען, אין די תורה נאר אין איין ענין"),li),{fs:10,c:"#555",fw:700});
  return SV(W,H,h)}
 
 // 2:3 – a traveler between a town (14th) and a walled city (15th)
 function gTravel(li){const W=460,H=280;let h="",g="";const X=x=>li?W-x:x;
- h+=T(W/2,20,L(R("Went from a town to a walled city – when does he read?","בן עיר שהלך לכרך – מתי קורא?","פון א שטאט צו א כרך – ווען לייענט ער?"),li),{fs:11.5,c:NAVY,fw:800});
+ h+=T(W/2,20,L(R("Went from a town to a walled city – when does he read?","בן עיר שהלך לכרך – מתי קורא?","פון א שטאט צו א כרך – ווען ליינט ער?"),li),{fs:11.5,c:NAVY,fw:800});
  const hs=(x,y)=>`<rect x="${x}" y="${y}" width="26" height="22" fill="#fff3e0" stroke="#8d6e63" stroke-width="1.4"/><path d="M${x-3} ${y} L${x+13} ${y-12} L${x+29} ${y}Z" fill="#a1887f"/>`;
  g+=`<rect x="14" y="40" width="150" height="100" rx="12" fill="#f4f8fc" stroke="${NAVY}" stroke-width="1.6"/>`+hs(40,90)+hs(80,96)+hs(118,88);
  g+=`<rect x="296" y="40" width="150" height="100" rx="12" fill="#fff8e1" stroke="${GOLD}" stroke-width="1.6"/><rect x="306" y="68" width="130" height="62" fill="none" stroke="#795548" stroke-width="6"/>`+hs(330,96)+hs(380,92);
  g+=`<path d="M170 90 L288 90" stroke="#555" stroke-width="3"/><path d="M288 84 L298 90 L288 96Z" fill="#555"/>`;
  h+=MIR(li,W,g);
- h+=T(X(89),56,L(R("town – reads on the 14th","עיר – קורא בי״ד","שטאט – לייענט י״ד"),li),{fs:10,c:NAVY,fw:800});
+ h+=T(X(89),56,L(R("town – reads on the 14th","עיר – קורא בי״ד","שטאט – ליינט י״ד"),li),{fs:10,c:NAVY,fw:800});
  h+=T(X(371),56,L(R("walled city – the 15th","כרך – קורא בט״ו","כרך מיט א מויער – ט״ו"),li),{fs:10,c:"#8a6d00",fw:800});
  h+=`<rect x="${X(120)-100}" y="152" width="200" height="56" rx="10" fill="#e8f5e9" stroke="${GRN}" stroke-width="1.4"/><rect x="${X(340)-100}" y="152" width="200" height="56" rx="10" fill="#fff8e1" stroke="${GOLD}" stroke-width="1.4"/>`;const AR=li?"←":"→";
- h+=T(X(120),174,L(R("will be back home by dawn","עתיד לחזור למקומו","וועט צוריק זיין פאר׳ן טאג"),li),{fs:10,c:INK,fw:800})+T(X(120),196,L(R("→ reads like his home","← קורא כמקומו","← לייענט ווי ביי זיך"),li),{fs:10.5,c:GRN,fw:800});
- h+=T(X(340),174,L(R("still there at dawn","ואם לאו","נאך דארט ביים טאג"),li),{fs:10,c:INK,fw:800})+T(X(340),196,L(R("→ reads with them","← קורא עמהן","← לייענט מיט זיי"),li),{fs:10.5,c:"#8a6d00",fw:800});
- h+=T(W/2,232,L(R("From where must he read? Rabbi Meir: all of it ✓","מהיכן קורא? רבי מאיר: כולה ✓","פון וואו מוז מען לייענען? רבי מאיר: די גאנצע ✓"),li),{fs:10.5,c:NAVY,fw:800});
+ h+=T(X(120),174,L(R("will be back home by dawn","עתיד לחזור למקומו","וועט צוריק זיין פארן טאג"),li),{fs:10,c:INK,fw:800})+T(X(120),196,L(R("→ reads like his home","← קורא כמקומו","← ליינט ווי ביי זיך"),li),{fs:10.5,c:GRN,fw:800});
+ h+=T(X(340),174,L(R("still there at dawn","ואם לאו","נאך דארט ביים טאג"),li),{fs:10,c:INK,fw:800})+T(X(340),196,L(R("→ reads with them","← קורא עמהן","← ליינט מיט זיי"),li),{fs:10.5,c:"#8a6d00",fw:800});
+ h+=T(W/2,232,L(R("From where must he read? Rabbi Meir: all of it ✓","מהיכן קורא? רבי מאיר: כולה ✓","פון וואו מוז מען ליינען? רבי מאיר: די גאנצע ✓"),li),{fs:10.5,c:NAVY,fw:800});
  h+=T(W/2,254,L(R("Rabbi Yehuda: from 'Ish Yehudi' · Rabbi Yose: from 'Achar hadevarim'","ר׳ יהודה: מאיש יהודי · ר׳ יוסי: מאחר הדברים","רבי יהודה: פון ״איש יהודי״ · רבי יוסי: פון ״אחר הדברים״"),li),{fs:9.5,c:"#555",fw:700});
  return SV(W,H,h)}
 
@@ -134,7 +134,7 @@ function gSell(li){const W=460,H=290;let h="",g="";const X=x=>li?W-x:x;
 
 // 3:6 – what is read on special days
 function gReadings(li){const W=460,H=270;let h="";const X=x=>li?W-x:x;
- h+=T(W/2,20,L(R("What do we read in the Torah on these days?","מה קורין?","וואס לייענט מען אין דער תורה?"),li),{fs:12,c:NAVY,fw:800});
+ h+=T(W/2,20,L(R("What do we read in the Torah on these days?","מה קורין?","וואס ליינט מען אין דער תורה?"),li),{fs:12,c:NAVY,fw:800});
  const C=[[R("Chanukah","חנוכה","חנוכה"),R("the Nesi'im","בנשיאים","די נשיאים"),"#fff3c4"],
   [R("Purim","פורים","פורים"),R("Vayavo Amalek","ויבא עמלק","ויבא עמלק"),"#fce4ec"],
   [R("Rosh Chodesh","ראשי חדשים","ראש חודש"),R("Uv'rashei chodsheichem","ובראשי חדשיכם","ובראשי חדשיכם"),"#e3f2fd"],
@@ -143,7 +143,7 @@ function gReadings(li){const W=460,H=270;let h="";const X=x=>li?W-x:x;
  C.forEach((c,i)=>{const col=i%3,row=(i/3|0);const x=X(80+col*150+(row?75:0)),y=40+row*96;
   h+=`<rect x="${x-68}" y="${y}" width="136" height="86" rx="12" fill="${c[2]}" stroke="${NAVY}" stroke-width="1.4"/>`;
   h+=T(x,y+28,L(c[0],li),{fs:12,c:NAVY,fw:800})+`<line x1="${x-40}" y1="${y+40}" x2="${x+40}" y2="${y+40}" stroke="#90a4ae"/>`+T(x,y+64,L(c[1],li),{fs:10.5,c:INK,fw:800});});
- h+=T(W/2,252,L(R("The curses are not split – one person reads them all","אין מפסיקין בקללות – אחד קורא את כולן","די קללות טיילט מען נישט – איינער לייענט אלע"),li),{fs:10,c:"#555",fw:700});
+ h+=T(W/2,252,L(R("The curses are not split – one person reads them all","אין מפסיקין בקללות – אחד קורא את כולן","די קללות טיילט מען נישט – איינער ליינט אלע"),li),{fs:10,c:"#555",fw:700});
  return SV(W,H,h)}
 
 // 4:8 – tefillin the right way
@@ -157,15 +157,15 @@ function gTefillin(li){const W=460,H=280;let h="",g="";const X=x=>li?W-x:x;
  h+=MIR(li,W,g);
  h+=T(X(117),154,L(R("✓ square (halacha l'Moshe miSinai)","✓ מרובעות – הלכה למשה מסיני","✓ פירעקיג – הלכה למשה מסיני"),li),{fs:10,c:GRN,fw:800});
  h+=T(X(343),154,L(R("✗ round – danger, no mitzvah","✗ עגולה – סכנה ואין בה מצוה","✗ קיילעכדיג – א סכנה, קיין מצוה"),li),{fs:10,c:RED,fw:800});
- const Rw=[[R("Head: where the hair grows · Hand: upper arm, toward the heart","ראש: במקום שמוחו של תינוק רופס · יד: בזרוע כנגד הלב","קאפ: וואו די האר וואקסן · האנט: אויבן אויפ׳ן ארעם, אנטקעגן הארץ"),"✓"],
-  [R("On the forehead or the palm – the way of heretics","על מצחו או על פס ידו – דרך המינות","אויפ׳ן שטערן אדער אויף דער פלאכער האנט – דרך המינות"),"✗"],
-  [R("Plated with gold, or on the sleeve – the way of outsiders","ציפן זהב, או על בית אונקלי – דרך החיצונים","באדעקט מיט גאלד, אדער אויפ׳ן ארבל – דרך החיצונים"),"✗"]];
+ const Rw=[[R("Head: where the hair grows · Hand: upper arm, toward the heart","ראש: במקום שמוחו של תינוק רופס · יד: בזרוע כנגד הלב","קאפ: וואו די האר וואקסן · האנט: אויבן אויפן ארעם, אנטקעגן הארץ"),"✓"],
+  [R("On the forehead or the palm – the way of heretics","על מצחו או על פס ידו – דרך המינות","אויפן שטערן אדער אויף דער פלאכער האנט – דרך המינות"),"✗"],
+  [R("Plated with gold, or on the sleeve – the way of outsiders","ציפן זהב, או על בית אונקלי – דרך החיצונים","באדעקט מיט גאלד, אדער אויפן ארבל – דרך החיצונים"),"✗"]];
  Rw.forEach((r,i)=>{const y=180+i*32;const ok=r[1]=="✓";h+=`<rect x="20" y="${y}" width="420" height="26" rx="7" fill="${ok?"#e8f5e9":"#fdecea"}" stroke="${ok?GRN:RED}" stroke-width="1.2"/>`+T(X(215),y+18,L(r[0],li),{fs:9.3,c:INK,fw:800})+T(X(424),y+19,r[1],{fs:14,c:ok?GRN:RED,fw:900});});
  return SV(W,H,h)}
 
 // 4:1 – reading the Megillah standing or sitting; three olim on weekdays
 function gStand(li){const W=460,H=280;let h="",g="";const X=x=>li?W-x:x;
- h+=T(W/2,20,L(R("Reading the Megillah – any way is good","הקורא את המגילה – עומד ויושב","לייענען די מגילה – סיי ווי ס׳איז גוט"),li),{fs:12,c:NAVY,fw:800});
+ h+=T(W/2,20,L(R("Reading the Megillah – any way is good","הקורא את המגילה – עומד ויושב","ליינען די מגילה – סיי ווי ס׳איז גוט"),li),{fs:12,c:NAVY,fw:800});
  g+=`<rect x="12" y="32" width="140" height="130" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2"/><rect x="160" y="32" width="140" height="130" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2"/><rect x="308" y="32" width="140" height="130" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2"/>`;
  const scroll=(x,y)=>`<rect x="${x-14}" y="${y}" width="28" height="20" fill="#fff8e1" stroke="#a1887f"/><rect x="${x-18}" y="${y-2}" width="5" height="24" rx="2" fill="#8d6e63"/><rect x="${x+13}" y="${y-2}" width="5" height="24" rx="2" fill="#8d6e63"/>`;
  const man=(x,y,sit)=>`<circle cx="${x}" cy="${y}" r="10" fill="#37474f"/><rect x="${x-13}" y="${y-14}" width="26" height="6" rx="2" fill="#212121"/><rect x="${x-12}" y="${y+11}" width="24" height="${sit?26:40}" rx="6" fill="#263238"/>`+(sit?`<rect x="${x-22}" y="${y+4}" width="6" height="66" fill="#8d6e63"/><rect x="${x-22}" y="${y+36}" width="46" height="6" fill="#8d6e63"/><rect x="${x-20}" y="${y+42}" width="5" height="28" fill="#8d6e63"/><rect x="${x+18}" y="${y+42}" width="5" height="28" fill="#8d6e63"/><rect x="${x-8}" y="${y+30}" width="36" height="8" rx="3" fill="#263238"/><rect x="${x+22}" y="${y+30}" width="8" height="38" rx="3" fill="#263238"/>`:`<rect x="${x-10}" y="${y+51}" width="8" height="18" fill="#263238"/><rect x="${x+2}" y="${y+51}" width="8" height="18" fill="#263238"/>`);
@@ -177,19 +177,19 @@ function gStand(li){const W=460,H=280;let h="",g="";const X=x=>li?W-x:x;
  h+=T(X(230),152,L(R("✓ sitting","✓ יושב","✓ זיצנדיג"),li),{fs:10.5,c:GRN,fw:800});
  h+=T(X(378),152,L(R("✓ even two together","✓ קראה אחד, קראוה שנים","✓ אפילו צוויי צוזאמען"),li),{fs:10,c:GRN,fw:800});
  h+=`<rect x="20" y="174" width="420" height="94" rx="12" fill="#fff8e1" stroke="${GOLD}" stroke-width="1.4"/>`;
- h+=T(W/2,196,L(R("Torah reading – Monday, Thursday and Shabbos Minchah","בשני ובחמישי ובשבת במנחה","קריאת התורה – מאנטיג, דאנערשטיג און שבת מנחה"),li),{fs:10,c:NAVY,fw:800});
+ h+=T(W/2,196,L(R("Torah reading – Monday, Thursday and Shabbos Minchah","בשני ובחמישי ובשבת במנחה","קריאת התורה – מאנטאג, דאנערשטאג און שבת מנחה"),li),{fs:10,c:NAVY,fw:800});
  h+=T(W/2,222,L(R("3 olim – no fewer and no more","קורין שלשה – אין פוחתין ואין מוסיפין","3 עולים – נישט ווייניגער און נישט מער"),li),{fs:12,c:INK,fw:900});
  h+=T(W/2,250,L(R("and no haftarah","ואין מפטירין בנביא","און קיין הפטרה"),li),{fs:10,c:"#555",fw:700});
  return SV(W,H,h)}
 
 // 3:5 – the Torah reading of each Yom Tov (as in the mishna)
 function gYTRead(li){const W=460,H=280;let h="",g="";const X=x=>li?W-x:x;
- h+=T(W/2,20,L(R("What is read on each Yom Tov (in the mishna's time)","מה קורין ביום טוב","וואס לייענט מען יעדן יום טוב (אין דער משנה)"),li),{fs:11,c:NAVY,fw:800});
+ h+=T(W/2,20,L(R("What is read on each Yom Tov (in the mishna's time)","מה קורין ביום טוב","וואס ליינט מען יעדן יום טוב (אין דער משנה)"),li),{fs:11,c:NAVY,fw:800});
  const rows=[[R("Pesach","בפסח","פסח"),"פרשת מועדות (שור או כשב)"],[R("Shavuos","בעצרת","שבועות"),"שבעה שבועות"],[R("Rosh Hashanah","בראש השנה","ראש השנה"),"בחודש השביעי באחד לחודש"],[R("Yom Kippur","ביום הכפורים","יום כיפור"),"אחרי מות"],[R("Sukkos – 1st day","יום טוב הראשון של חג","סוכות – ערשטער טאג"),"פרשת מועדות"],[R("Sukkos – other days","ובשאר כל ימות החג","סוכות – די אנדערע טעג"),"קרבנות החג"]];
  rows.forEach((r,i)=>{const y=34+i*36;g+=`<rect x="20" y="${y}" width="420" height="32" rx="6" fill="${i%2?"#f4f8fc":"#fff"}" stroke="#cfd8dc"/><rect x="20" y="${y}" width="150" height="32" rx="6" fill="${NAVY}"/>`;});
  h+=MIR(li,W,g);
  rows.forEach((r,i)=>{const y=34+i*36+21;h+=T(X(95),y,L(r[0],li),{fs:10,c:"#fff",fw:800});h+=T(X(305),y,r[1],{fs:11,c:INK,fw:800});});
- h+=T(W/2,262,L(R("Today, with two days of Yom Tov, the minhag adds other readings","והאידנא דאיכא תרי יומי – מנהג","היינט, מיט צוויי טעג יום טוב, לייענט מען לויט׳ן מנהג"),li),{fs:9,c:"#555",fw:700});
+ h+=T(W/2,262,L(R("Today, with two days of Yom Tov, the minhag adds other readings","והאידנא דאיכא תרי יומי – מנהג","היינט, מיט צוויי טעג יום טוב, ליינט מען לויטן מנהג"),li),{fs:9,c:"#555",fw:700});
  return SV(W,H,h)}
 
 // 2:5 – the whole day is valid
@@ -209,7 +209,7 @@ function gAllDay(li){const W=460,H=290;let h="",g="";const X=x=>li?W-x:x;
 // 4:6 – a minor, a pochei'ach, a blind man: what may each do?
 function gWho(li){const W=460,H=280;let h="",g="";const X=x=>li?W-x:x;
  h+=T(W/2,20,L(R("Who may do what in shul?","קטן, פוחח וסומא","ווער מעג וואס טון אין שול?"),li),{fs:12,c:NAVY,fw:800});
- const cols=[R("Reads Torah","קורא בתורה","לייענט אין תורה"),R("Translates","מתרגם","מתרגם"),R("Poreis al Shema","פורס על שמע","פורס על שמע"),R("Leads davening","עובר לפני התיבה","עובר לפני התיבה"),R("Birkas Kohanim","נושא כפיו","נשיאת כפים")];
+ const cols=[R("Reads Torah","קורא בתורה","ליינט אין תורה"),R("Translates","מתרגם","מתרגם"),R("Poreis al Shema","פורס על שמע","פורס על שמע"),R("Leads davening","עובר לפני התיבה","עובר לפני התיבה"),R("Birkas Kohanim","נושא כפיו","נשיאת כפים")];
  const rows=[[R("A minor","קטן","א קטן"),[1,1,0,0,0]],[R("Pochei'ach","פוחח","א פוחח"),[0,1,1,0,0]],[R("Blind","סומא","א בלינדער"),[2,1,1,2,2]]];
  const cx=k=>150+k*62;
  g+=`<rect x="20" y="34" width="420" height="42" rx="6" fill="${NAVY}"/>`;
@@ -222,7 +222,7 @@ function gWho(li){const W=460,H=280;let h="",g="";const X=x=>li?W-x:x;
  h+=T(W/2,252,L(R("The halacha is not like Rabbi Yehuda","אין הלכה כרבי יהודה","די הלכה איז נישט ווי רבי יהודה"),li),{fs:9.5,c:GRN,fw:800});
  return SV(W,H,h)}
 
-ADDMORE({"4-6":[R("Minor, pochei'ach, blind","קטן פוחח וסומא","קטן, פוחח, בלינדער"),gWho,"mg46"],"2-5":[R("The whole day","כל היום כשר","דער גאנצער טאג"),gAllDay,"mg25"],"3-5":[R("Yom Tov readings","קריאת המועדים","קריאה פון יום טוב"),gYTRead,"mg35"],"4-1":[R("Standing or sitting","עומד ויושב","שטייענדיג אדער זיצנדיג"),gStand,"mg41"],"4-8":[R("Tefillin","תפילין","תפילין"),gTefillin,"mg48"],"3-6":[R("Special readings","מה קורין","וואס לייענט מען"),gReadings,"mg36"],"3-2":[R("Selling a shul","מוכרין בית הכנסת","פארקויפן א שול"),gSell,"mg32"],"2-3":[R("A traveler on Purim","בן עיר שהלך לכרך","א גאסט אום פורים"),gTravel,"mg23"],"1-1":[R("Walled city, town or village","כרך, עיר או כפר","כרך, שטאט אדער דארף"),gCities,"mg11"],"2-1":[R("Reading the Megillah","קריאת המגילה","לייענען די מגילה"),gRead,"mg21"],"4-3":[R("Ten are needed","צריך עשרה","מ׳דארף צען"),gTen,"mg43"],"3-3":[R("A destroyed shul","בית הכנסת שחרב","א חרוב׳ע שול"),gRuin,"mg33"],"4-4":[R("Torah reading and translator","קריאה ותרגום","לייענען און מתרגם זיין"),gTurgum,"mg44"]},"megillah");
+ADDMORE({"4-6":[R("Minor, pochei'ach, blind","קטן פוחח וסומא","קטן, פוחח, בלינדער"),gWho,"mg46"],"2-5":[R("The whole day","כל היום כשר","דער גאנצער טאג"),gAllDay,"mg25"],"3-5":[R("Yom Tov readings","קריאת המועדים","קריאה פון יום טוב"),gYTRead,"mg35"],"4-1":[R("Standing or sitting","עומד ויושב","שטייענדיג אדער זיצנדיג"),gStand,"mg41"],"4-8":[R("Tefillin","תפילין","תפילין"),gTefillin,"mg48"],"3-6":[R("Special readings","מה קורין","וואס ליינט מען"),gReadings,"mg36"],"3-2":[R("Selling a shul","מוכרין בית הכנסת","פארקויפן א שול"),gSell,"mg32"],"2-3":[R("A traveler on Purim","בן עיר שהלך לכרך","א גאסט אום פורים"),gTravel,"mg23"],"1-1":[R("Walled city, town or village","כרך, עיר או כפר","כרך, שטאט אדער דארף"),gCities,"mg11"],"2-1":[R("Reading the Megillah","קריאת המגילה","ליינען די מגילה"),gRead,"mg21"],"4-3":[R("Ten are needed","צריך עשרה","מ׳דארף צען"),gTen,"mg43"],"3-3":[R("A destroyed shul","בית הכנסת שחרב","א חרוב׳ע שול"),gRuin,"mg33"],"4-4":[R("Torah reading and translator","קריאה ותרגום","ליינען און מתרגם זיין"),gTurgum,"mg44"]},"megillah");
 
 })();
 

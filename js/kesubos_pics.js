@@ -76,7 +76,7 @@ function forceSVG(li){let h=TTL(R("When beis din forces him to divorce","אלו 
  h+=BOX(20,320,480,96,GD,.08)+T(260,352,L(R("Chachamim: if he made a condition – she must accept,","חכמים: אם התנה – מקבלת על כרחה,","חכמים: האט ער געמאכט א תנאי – מוז זי מקבל זיין,"),li),{fs:16,c:"#14213a",fw:700})+T(260,384,L(R("except boils ✗","חוץ ממוכה שחין ✗","אחוץ א מוכה שחין ✗"),li),{fs:18,c:RD,fw:800});
  return SV(h,432)}
 // 8:1 – selling property she inherited
-function sellSVG(li){let h=TTL(R("She inherited a field – may she sell it?","נפלו לה נכסים – יכולה למכור?","זי האט גע׳ירשנט א פעלד – מעג זי פארקויפן?"),li);
+function sellSVG(li){let h=TTL(R("She inherited a field – may she sell it?","נפלו לה נכסים – יכולה למכור?","זי האט געירש׳נט א פעלד – מעג זי פארקויפן?"),li);
  const a=[[R("Before erusin","קודם שנתארסה","פאר די אירוסין"),R("sells ✓","מוכרת ✓","פארקויפט ✓"),G],[R("After erusin","משנתארסה","נאך די אירוסין"),R("Beis Shammai: sells · Beis Hillel: not at first|if she did sell – it stands","בית שמאי: מוכרת · בית הלל: לא תמכור|ואם מכרה – קיים","בית שמאי: פארקויפט · בית הלל: נישט לכתחילה|האט זי פארקויפט – איז עס גילטיג"),GD],[R("After nisuin","משנשאת","נאך די נישואין"),R("the husband takes it back from the buyer","הבעל מוציא מיד הלקוחות","דער מאן נעמט עס צוריק פונעם קונה"),RD]];
  h+=`<line x1="40" y1="96" x2="480" y2="96" stroke="#999" stroke-width="4"/>`;
  a.forEach((b,i)=>{const cx=X(90+i*170,li);h+=`<circle cx="${cx}" cy="96" r="12" fill="${b[2]}"/>`+T(cx,74,L(b[0],li),{fs:17,c:b[2],fw:800})});
@@ -106,7 +106,7 @@ function houseSVG(li){let h=TTL(R("A widow – how long can she claim?","אלמ�
  return SV(h,348)}
 // 13:3 – large and small estate
 function estSVG(li){let h=TTL(R("Sons and daughters – big or small estate","בנים ובנות – נכסים מרובים או מועטים","זין און טעכטער – א גרויסע אדער קליינע ירושה"),li).replace('font-size="22"','font-size="18"');
- const a=[[R("Large estate 🪙🪙🪙","נכסים מרובים 🪙🪙🪙","א גרויסע ירושה 🪙🪙🪙"),R("sons inherit","הבנים יורשים","די זין ירשנען"),R("daughters are fed","הבנות ניזונות","די טעכטער ווערן געשפייזט"),G],[R("Small estate 🪙","נכסים מועטים 🪙","א קליינע ירושה 🪙"),R("daughters are fed","הבנות ניזונות","די טעכטער ווערן געשפייזט"),R("sons go begging","הבנים ישאלו על הפתחים","די זין גייען בעטלען"),RD]];
+ const a=[[R("Large estate 🪙🪙🪙","נכסים מרובים 🪙🪙🪙","א גרויסע ירושה 🪙🪙🪙"),R("sons inherit","הבנים יורשים","די זין ירש׳ענען"),R("daughters are fed","הבנות ניזונות","די טעכטער ווערן געשפייזט"),G],[R("Small estate 🪙","נכסים מועטים 🪙","א קליינע ירושה 🪙"),R("daughters are fed","הבנות ניזונות","די טעכטער ווערן געשפייזט"),R("sons go begging","הבנים ישאלו על הפתחים","די זין גייען בעטלען"),RD]];
  a.forEach((b,i)=>{const x=X(20+i*250,li,230);h+=BOX(x,60,230,190,b[3])+T(x+115,96,L(b[0],li),{fs:18,c:b[3],fw:800})+T(x+115,150,L(b[1],li),{fs:18,c:"#14213a"})+T(x+115,200,L(b[2],li),{fs:18,c:"#14213a"})});
  h+=T(260,290,L(R("Admon: “Because I am a male, I lose?!”","אדמון: ״בשביל שאני זכר הפסדתי?!״","אדמון: ״ווייל איך בין א זכר, פארליר איך?!״"),li),{fs:17,c:BL,fw:800});
  return SV(h,310)}
@@ -142,7 +142,7 @@ function fhSVG(li){let h=TTL(R("Her father – and then her husband","האב –
  return SV(h,424)}
 // 6:1 – whose is it
 function whoseSVG(li){let h=TTL(R("What she gets – whose is it?","מה שבא לה – של מי?","וואס זי באקומט – וועמענס איז עס?"),li);
- const a=[["💎🧶",R("What she finds · her earnings","מציאתה ומעשה ידיה","וואס זי געפינט · איר פארדינסט"),R("the husband's","לבעלה","דעם מאנ׳ס"),BL],["🏡",R("What she inherits","ירושתה","וואס זי ירשנט"),R("hers – he eats the produce","שלה – הוא אוכל פירות","אירס – ער עסט די פירות"),GD],["🩹",R("Payment for shame or harm","בושתה ופגמה","באצאלט פאר בושת און פגם"),R("hers","שלה","אירס"),G]];
+ const a=[["💎🧶",R("What she finds · her earnings","מציאתה ומעשה ידיה","וואס זי געפינט · איר פארדינסט"),R("the husband's","לבעלה","דעם מאנ׳ס"),BL],["🏡",R("What she inherits","ירושתה","וואס זי ירש׳נט"),R("hers – he eats the produce","שלה – הוא אוכל פירות","אירס – ער עסט די פירות"),GD],["🩹",R("Payment for shame or harm","בושתה ופגמה","באצאלט פאר בושת און פגם"),R("hers","שלה","אירס"),G]];
  a.forEach((b,i)=>{const y=58+i*94;h+=BOX(20,y,480,80,b[3],.08)+T(X(66,li),y+50,b[0],{fs:28})+T(X(300,li),y+34,L(b[1],li),{fs:18,c:"#14213a",fw:800})+T(X(300,li),y+62,L(b[2],li),{fs:18,c:b[3],fw:800})});
  return SV(h,350)}
 // 7:1 – a vow that she may not benefit from him
