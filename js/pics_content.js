@@ -76,7 +76,7 @@ add("sukkah",1,6,2,["Boards for sechach","סיכוך בנסרים","ברעטער
  {pics:[["sk_boards",["Sechach of thin boards","סכך של נסרים","סכך פון ברעטער"],"m"],
         ["sk_oneboard",["One board 4 tefachim wide – kosher, but don't sleep under it","נסר רחב 4 טפחים – כשרה, ובלבד שלא יישן תחתיו","איין ברעט 4 טפחים ברייט – כשר, נאר מ׳זאל נישט שלאפן דערונטער"],"k"]]}]);
 
-add("sukkah",1,7,3,["A ceiling of boards with no plaster","תקרה שאין עליה מעזיבה","א סטעליע פון ברעטער אן טינק"],[
+add("sukkah",1,7,3,["A ceiling of boards with no plaster","תקרה שאין עליה מעזיבה","א דאך פון ברעטער אן ליים דערויף"],[
  ["A ceiling of nailed boards is like a house roof. How do you fix it?","תקרה של נסרים מסומרים היא כמו גג של בית. איך מתקנים?","א סטעליע פון צוגענאגלטע ברעטער איז ווי א דאך פון א הויז. ווי פאררעכט מען עס?"],
  {pics:[["sk_ceiling",["Closed ceiling of boards","תקרה סגורה של נסרים","א פארמאכטע סטעליע פון ברעטער"],"p"],
         ["sk_loosened",["Loosen them (shake them loose)","מפקפק – מזיז אותם","מפקפק – אויפרירן זיי"],"m"],
@@ -90,7 +90,7 @@ add("sukkah",1,8,2,["Metal spits, bed boards, and a haystack","שפודים, א�
  ["The space is filled with kosher sechach, so it works","את הרווח ממלאים בסכך כשר – וכך היא כשרה","דעם ליידיגן פלאץ פילט מען מיט כשר׳ע סכך – און עס איז כשר"],
  ["A haystack wasn't built to be a sukkah – it's just a hole","גדיש לא נעשה לשם סוכה – זה רק חור","א הויפן תבואה איז נישט געמאכט געווארן פאר א סוכה – ס׳איז נאר א לאך"]]);
 
-add("sukkah",1,9,2,["Hanging walls and a gap in the sechach","דפנות תלויות והרחקת הסכך","הענגענדע ווענט און א שפאלט אין סכך"],[
+add("sukkah",1,9,2,["Hanging walls and a gap in the sechach","דפנות תלויות והרחקת הסכך","הענגענדיגע ווענט און א שפאלט אין סכך"],[
  {pics:[["sk_hang",["Wall hangs down but stops 3 tefachim above the ground","דופן תלויה – גבוהה 3 טפחים מן הארץ","א וואנט הענגט אראפ, 3 טפחים איבער דער ערד"],"p"],
         ["sk_good",["Wall built up from the ground 10 tefachim – kosher","דופן מלמטה למעלה – 10 טפחים – כשרה","א וואנט פון אונטן ארויף 10 טפחים – כשר"],"k"],
         ["sk_gaptop",["Sechach 3 tefachim away from the wall","הרחיק את הסכך 3 טפחים מן הדופן","דער סכך איז 3 טפחים אוועק פון וואנט"],"p"]]},
@@ -104,45 +104,45 @@ add("sukkah",1,10,3,["A house with a hole in the roof","בית שנפחת","א �
         ["sk_house3",["Less than 4 amos","פחות מ־4 אמות","ווייניגער ווי 4 אמות"],"k"]]},
  ["The same for a courtyard with a covered porch, and for a big sukkah with pasul sechach all around","וכן חצר המוקפת אכסדרה, וסוכה גדולה שהקיפוה בסכך פסול","די זעלבע איז ביי א הויף מיט א גאניק, און א גרויסע סוכה מיט פסול׳ן סכך ארום"]]);
 
-add("sukkah",1,11,2,["A pointed sukkah, and a reed mat","סוכה כמין צריף, ומחצלת","א שפיציגע סוכה, און א מאטע"],[
+add("sukkah",1,11,2,["A pointed sukkah, and a reed mat","סוכה כמין צריף, ומחצלת","א שפיציגע סוכה, און א מחצלת"],[
  {pics:[["sk_cone",["Shaped like a tent (no flat roof)","כמין צריף – בלי גג","ווי א געצעלט – אן א דאך"],"m"],
         ["sk_lean",["Sechach leaning against a wall","סמכה לכותל","סכך אנגעלענט אויף א וואנט"],"m"]]},
  ["A sukkah shaped like a tent, or leaning on a wall – kosher?","סוכה כמין צריף או שסמכה לכותל – כשרה?","א סוכה ווי א געצעלט, אדער אנגעלענט אן א וואנט – כשר?"],
  {b:[["Rabbi Eliezer: pasul – it has no roof ✓","רבי אליעזר: פסולה – אין לה גג ✓","רבי אליעזר: פסול – ס׳האט נישט קיין דאך ✓"],["Chachamim: kosher","חכמים: כשרה","חכמים: כשר"]]},
- {pics:[["sk_mat",["A big reed mat – depends what it was made for","מחצלת קנים גדולה – תלוי לשם מה נעשתה","א גרויסע מאטע פון קנים – ס׳ווענדט זיך פאר וואס מ׳האט זי געמאכט"],""]]},
- ["A reed mat – when may it be used as sechach?","מחצלת קנים – מתי מסככין בה?","א מאטע פון קנים – ווען מעג מען סככ׳ן דערמיט?"],
+ {pics:[["sk_mat",["A big reed mat – depends what it was made for","מחצלת קנים גדולה – תלוי לשם מה נעשתה","א גרויסע מחצלת פון קנים – ס׳ווענדט זיך פאר וואס מ׳האט זי געמאכט"],""]]},
+ ["A reed mat – when may it be used as sechach?","מחצלת קנים – מתי מסככין בה?","א מחצלת פון קנים – ווען מעג מען סככ׳ן דערמיט?"],
  {b:[["Tanna Kamma: a big mat – depends what it was made for (for lying → tamei, not sechach; for sechach → kosher); a small one is for lying ✓","תנא קמא: גדולה – תלוי לשם מה עשאה (לשכיבה – מקבלת טומאה ואין מסככין; לסכוך – מסככין) ✓","תנא קמא: א גרויסע – ווענדט זיך פאר וואס מ׳האט זי געמאכט ✓"],["Rabbi Eliezer: small or big – the same (plain mats are for lying)","רבי אליעזר: אחת קטנה ואחת גדולה","רבי אליעזר: סיי קליין סיי גרויס – די זעלבע"]]}]);
 
 /* ============ SHABBOS 1:1 ============ */
 add("shabbos",1,1,3,["Passing things in and out on Shabbos","יציאות השבת – הוצאה מרשות לרשות","טראגן אריין און ארויס שבת"],[
  ["A home owner is inside, a poor man is outside, with a window between them","בעל הבית בפנים, העני בחוץ, וחלון ביניהם","דער בעל הבית איז אינעווייניג, דער ארעמאן איז אינדרויסן, מיט א פענסטער צווישן זיי"],
  ["The rule: one person must BOTH pick up (akirah) AND put down (hanachah) to be chayav","הכלל: חייב רק מי שעשה גם עקירה וגם הנחה","דער כלל: מ׳איז נאר חייב ווען דער זעלבער מענטש טוט סיי עקירה (אויפהייבן) סיי הנחה (אוועקלייגן)"],
- {pics:[["sh_ani_in_give",["Poor man reaches in and puts it in the owner's hand → poor man chayav","העני פשט ידו לפנים ונתן לבעל הבית → העני חייב","דער ארעמאן שטרעקט אריין און גיט עס אין בעל הבית׳ס האנט → דער ארעמאן חייב"],"chiyuv"],
-        ["sh_ani_in_take",["Poor man reaches in, takes it from the owner's hand, brings it out → poor man chayav","העני נטל מיד בעל הבית והוציא → העני חייב","דער ארעמאן נעמט פון בעל הבית׳ס האנט און ברענגט ארויס → דער ארעמאן חייב"],"chiyuv"],
-        ["sh_bh_out_give",["Owner reaches out and puts it in the poor man's hand → owner chayav","בעל הבית פשט ידו לחוץ ונתן לעני → בעל הבית חייב","דער בעל הבית שטרעקט ארויס און גיט עס דעם ארעמאן → בעל הבית חייב"],"chiyuv"],
-        ["sh_bh_out_take",["Owner reaches out, takes from the poor man, brings it in → owner chayav","בעל הבית נטל מיד העני והכניס → בעל הבית חייב","דער בעל הבית נעמט פון ארעמאן און ברענגט אריין → בעל הבית חייב"],"chiyuv"]]},
+ {pics:[["sh_ani_in_give",["Poor man reaches in and puts it in the owner's hand → poor man chayav","העני פשט ידו לפנים ונתן לבעל הבית → העני חייב","דער ארעמאן לייגט עס אריין אין בעל הבית׳ס האנט: ער איז חייב"],"chiyuv"],
+        ["sh_ani_in_take",["Poor man reaches in, takes it from the owner's hand, brings it out → poor man chayav","העני נטל מיד בעל הבית והוציא → העני חייב","דער ארעמאן נעמט פון בעל הבית׳ס האנט און טראגט ארויס: ער איז חייב"],"chiyuv"],
+        ["sh_bh_out_give",["Owner reaches out and puts it in the poor man's hand → owner chayav","בעל הבית פשט ידו לחוץ ונתן לעני → בעל הבית חייב","דער בעל הבית גיט עס ארויס פאר דעם ארעמאן: ער איז חייב"],"chiyuv"],
+        ["sh_bh_out_take",["Owner reaches out, takes from the poor man, brings it in → owner chayav","בעל הבית נטל מיד העני והכניס → בעל הבית חייב","דער בעל הבית נעמט פון ארעמאן און טראגט אריין: ער איז חייב"],"chiyuv"]]},
  ["Now: each one did only half the job","ועכשיו: כל אחד עשה רק חצי מלאכה","יעצט: יעדער האט געטון נאר א האלבע מלאכה"],
  {pics:[["sh_ani_meet_in",["Poor man's hand is inside – the owner takes it from his hand","יד העני בפנים – ובעל הבית נטל מתוכה","דעם ארעמאנ׳ס האנט איז אינעווייניג – דער בעל הבית נעמט עס פון זיין האנט"],"patur"],
-        ["sh_ani_meet_out",["Owner puts it into the poor man's hand – the poor man brings it out","בעל הבית נתן לתוכה – והעני הוציא","דער בעל הבית לייגט עס אין זיין האנט – דער ארעמאן ברענגט ארויס"],"patur"],
+        ["sh_ani_meet_out",["Owner puts it into the poor man's hand – the poor man brings it out","בעל הבית נתן לתוכה – והעני הוציא","דער בעל הבית לייגט עס אים אין האנט – דער ארעמאן טראגט עס ארויס"],"patur"],
         ["sh_bh_meet_out",["Owner's hand is outside – the poor man takes it","יד בעל הבית בחוץ – והעני נטל מתוכה","דעם בעל הבית׳ס האנט איז אינדרויסן – דער ארעמאן נעמט עס"],"patur"],
-        ["sh_bh_meet_in",["Poor man puts it into the owner's hand – the owner brings it in","העני נתן לתוכה – ובעל הבית הכניס","דער ארעמאן לייגט עס אין בעל הבית׳ס האנט – דער בעל הבית ברענגט אריין"],"patur"]]},
+        ["sh_bh_meet_in",["Poor man puts it into the owner's hand – the owner brings it in","העני נתן לתוכה – ובעל הבית הכניס","דער ארעמאן לייגט עס אים אין האנט – דער בעל הבית טראגט עס אריין"],"patur"]]},
  ["Result: 2 inside + 2 outside = chayav; 2 + 2 more = patur, but still not allowed","תוצאה: ב׳ שהן ד׳ בפנים, וב׳ שהן ד׳ בחוץ; ובמקום שפטורים – עדיין אסור","רעזולטאט: 2 וואס זענען 4 אינעווייניג און 2 וואס זענען 4 אינדרויסן; וואו מ׳איז פטור – איז פונדעסטוועגן אסור"]]);
 
 /* ============ ERUVIN 1:1–1:2 ============ */
 add("eruvin",1,1,2,["How tall and how wide may an alley be?","מבוי – גובה ורוחב","ווי הויך און ווי ברייט מעג א געסל זיין?"],[
  ["An alley (mavoi) gets a beam (korah) on top so you may carry in it on Shabbos","למבוי שמים קורה כדי שיהיה מותר לטלטל בו בשבת","אויף א געסל (מבוי) לייגט מען א קורה אז מ׳זאל מעגן טראגן שבת"],
- {pics:[["ev_high",["Beam higher than 20 amos → must lower it","קורה גבוהה מעשרים אמה → ימעט","א קורה העכער פון 20 אמות → מען דארף אראפלאזן"],"fix"],
-        ["ev_ok",["Beam between 10 tefachim and 20 amos","קורה בין 10 טפחים ל־20 אמה","א קורה צווישן 10 טפחים און 20 אמות"],"good"],
-        ["ev_wide",["Alley wider than 10 amos → must make it narrower","רחב מעשר אמות → ימעט","א געסל ברייטער ווי 10 אמות → מען דארף פארשמעלערן"],"fix"],
-        ["ev_tp",["Wide alley with a door-frame (tzuras hapesach) → fine","רחב, אבל יש לו צורת הפתח → אין צריך למעט","א ברייט געסל מיט א צורת הפתח → גוט"],"good"]]},
+ {pics:[["ev_high",["Beam higher than 20 amos → must lower it","קורה גבוהה מעשרים אמה → ימעט","א קורה העכער פון 20 אמות דארף מען מאכן נידעריגער"],"fix"],
+        ["ev_ok",["Beam between 10 tefachim and 20 amos","קורה בין 10 טפחים ל־20 אמה","א קורה פון 10 טפחים ביז 20 אמות"],"good"],
+        ["ev_wide",["Alley wider than 10 amos → must make it narrower","רחב מעשר אמות → ימעט","א געסל ברייטער ווי 10 אמות דארף מען מאכן שמעלער"],"fix"],
+        ["ev_tp",["Wide alley with a door-frame (tzuras hapesach) → fine","רחב, אבל יש לו צורת הפתח → אין צריך למעט","א ברייט געסל מיט א צורת הפתח איז כשר"],"good"]]},
  ["Rabbi Yehuda: a high beam doesn't need lowering","רבי יהודה: גבוה – אינו צריך למעט","רבי יהודה: א הויכע קורה דארף מען נישט אראפלאזן"]]);
 
 add("eruvin",1,2,2,["Lechi or korah?","לחי או קורה?","לחי אדער קורה?"],[
  ["What makes an alley ready for carrying?","מה מכשיר מבוי לטלטל בו?","מיט וואס ווערט א געסל כשר צו טראגן?"],
- {pics:[["ev_lechi",["Only a side post (lechi)","לחי בלבד","נאר א לחי (זייט־שטאנג)"],"m"],
-        ["ev_korah",["Only a beam (korah)","קורה בלבד","נאר א קורה"],"m"],
-        ["ev_both",["Both lechi and korah","לחי וקורה","סיי לחי סיי קורה"],"good"]]},
- {b:[["Beis Shammai: lechi AND korah","בית שמאי: לחי וקורה","בית שמאי: לחי און קורה"],["Beis Hillel: lechi OR korah","בית הלל: לחי או קורה","בית הלל: לחי אדער קורה"]]},
- ["Rabbi Eliezer: two lechis","רבי אליעזר: לחיין","רבי אליעזר: צוויי לחיים"],
+ {pics:[["ev_lechi",["Only a side post (lechi)","לחי בלבד","נאר א לחי (א שטאנג פון דער זייט)"],"m"],
+        ["ev_korah",["Only a beam (korah)","קורה בלבד","נאר א קורה (א באלקן אויבן)"],"m"],
+        ["ev_both",["Both lechi and korah","לחי וקורה","מ׳האט ביידע, א לחי און א קורה"],"good"]]},
+ {b:[["Beis Shammai: lechi AND korah","בית שמאי: לחי וקורה","בית שמאי: מ׳דארף א לחי און א קורה"],["Beis Hillel: lechi OR korah","בית הלל: לחי או קורה","בית הלל: איינס איז גענוג"]]},
+ ["Rabbi Eliezer: two lechis","רבי אליעזר: לחיין","רבי אליעזר: מ׳דארף צוויי לחיים"],
  ["A student said for Rabbi Yishmael: they only argue on an alley 4–10 amos wide. Rabbi Akiva: they argue on both","תלמיד אמר משום רבי ישמעאל: נחלקו רק ברחב מ־4 עד 10 אמות. רבי עקיבא: על זה ועל זה נחלקו","א תלמיד האט געזאגט אין נאמען פון רבי ישמעאל: זיי קריגן זיך נאר ביי 4 ביז 10 אמות. רבי עקיבא: אויף ביידע"]]);
 })();

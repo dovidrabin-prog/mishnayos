@@ -12,12 +12,12 @@ const DEF=`<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWid
 const ADDFIG=(map,mas="eruvin")=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig))x[Lg].s.push({fig:{t:a[0],svg:a[1]}});});});
 
 function dochSVG(li){const W=760;let h="";
- h+=T(W/2,26,L(R("Pesach on Shabbos – what may be done?","פסח בשבת – מה מותר?","פסח שבת – וואס מעג מען?"),li),{fs:16,c:"#1d3e7a",fw:800});
+ h+=T(W/2,26,L(R("Pesach on Shabbos – what may be done?","פסח בשבת – מה מותר?","וואס מעג מען טון שבת פארן קרבן פסח?"),li),{fs:16,c:"#1d3e7a",fw:800});
  const box=(x,y,w,c,bg,t)=>`<rect x="${x}" y="${y}" width="${w}" height="40" rx="9" fill="${bg}" stroke="${c}" stroke-width="2"/>`+T(x+w/2,y+26,L(t,li),{fs:14,c:"#263238"});
- const xa=li?420:60,xb=li?60:420;h+=T(xa+140,64,L(R("✓ Pushes aside Shabbos","✓ דוחה שבת","✓ דוחה שבת"),li),{fs:15,c:"#2e7d32"});
- h+=T(xb+140,64,L(R("✗ Waits until night","✗ ממתין ללילה","✗ ווארט ביז ביינאכט"),li),{fs:15,c:"#c62828"});
- [R("Slaughtering","שחיטה","שעכטן"),R("Sprinkling the blood","זריקת הדם","שפריצן דאס בלוט"),R("Cleaning the innards","מיחוי קרביים","רייניגן די קישקעס"),R("Burning the fats","הקטר חלבים","מקטיר די חלבים")].forEach((t,i)=>h+=box(xa,80+i*50,280,"#43a047","#e8f5e9",t));
- [R("Roasting","צלייה","בראטן"),R("Rinsing the innards","הדחת קרביים","אפשווענקען"),R("Carrying it on shoulders","הרכבתו","טראגן אויף די פלייצעס"),R("Bringing it from outside techum","הבאתו מחוץ לתחום","ברענגען פון אויסערן תחום")].forEach((t,i)=>h+=box(xb,80+i*50,280,"#e53935","#ffebee",t));
+ const xa=li?420:60,xb=li?60:420;h+=T(xa+140,64,L(R("✓ Pushes aside Shabbos","✓ מ׳מעג שבת","✓ מ׳מעג שבת"),li),{fs:15,c:"#2e7d32"});
+ h+=T(xb+140,64,L(R("✗ Waits until night","✗ ממתין ללילה","✗ מ׳טאר נישט שבת"),li),{fs:15,c:"#c62828"});
+ [R("Slaughtering","שחיטה","שעכטן"),R("Sprinkling the blood","זריקת הדם","שפריצן דאס בלוט"),R("Cleaning the innards","מיחוי קרביים","אויסרייניגן די געדערים"),R("Burning the fats","הקטר חלבים","פארברענען די חלבים")].forEach((t,i)=>h+=box(xa,80+i*50,280,"#43a047","#e8f5e9",t));
+ [R("Roasting","צלייה","בראטן"),R("Rinsing the innards","הדחת קרביים","אפשווענקען די געדערים"),R("Carrying it on shoulders","הרכבתו","טראגן אים אויפן אקסל"),R("Bringing it from outside techum","הבאתו מחוץ לתחום","ברענגען פון חוץ לתחום")].forEach((t,i)=>h+=box(xb,80+i*50,280,"#e53935","#ffebee",t));
  return `<svg viewBox="0 0 ${W} 290" xmlns="http://www.w3.org/2000/svg" style="direction:ltr">${h}</svg>`}
 ADDFIG({"6-1":[R("Shabbos and the Pesach","פסח ושבת","פסח און שבת"),dochSVG]},"pesachim");
 
