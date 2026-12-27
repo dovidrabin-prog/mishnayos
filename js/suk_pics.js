@@ -304,10 +304,10 @@ REPLT(M,"3-10","Hallel read for him",R("Hallel read for him","המקרא את ה
  h+=PAIR(52,R("A slave, woman or child reads","עבד, אשה או קטן","אן עבד, א פרוי אדער א קינד"),R("he repeats every word","עונה אחריהן מה שהן אומרין","ער זאגט נאך יעדעס ווארט"),GD,R("An adult man reads","גדול מקרא אותו","א גדול זאגט פאר אים"),R("he answers “Halleluka”","עונה אחריו הללויה","ער ענטפערט נאר ״הללויה״"),G,li);
  h+=ROW(114,R("And a curse on him – for not having learned","ותהי לו מארה","א קללה קומט אויף אים, ווייל ער האט נישט געלערנט"),li,RD);
  return SV(h,156)});
-REPLT(M,"5-2","Oil for the menoros",R("Oil for the menoros","שמן למנורות","בוימל פאר די מנורות"),li=>{let h=TTL(R("Simchas Beis HaShoeivah – the gold menoros","מנורות של זהב","שמחת בית השואבה – די גאלדענע מנורות"),li);
+REPLT(M,"5-2","Oil for the menoros",R("Oil for the menoros","שמן למנורות","אויל פאר די מנורות"),li=>{let h=TTL(R("Simchas Beis HaShoeivah – the gold menoros","מנורות של זהב","שמחת בית השואבה – די גאלדענע מנורות"),li);
  const MN=(x)=>`<rect x="${x-4}" y="66" width="8" height="70" fill="#ffca28" stroke="#f57f17"/>`+[-24,-8,8,24].map(d=>`<path d="M${x+d-7} 66 h14 l-3 8 h-8Z" fill="#ffca28" stroke="#f57f17"/>`+FIRE(x+d,58)).join("");
  h+=MN(X(90,li));const a=X(170,li,332);
- h+=BOX(a,56,332,84,BL,.05,10)+TXT(a+166,80,R("tall gold menoros, 4 bowls on each","מנורות של זהב וארבעה ספלים","הויכע גאלדענע מנורות, 4 שיסלען"),li,BL,44,11)+TXT(a+166,104,R("4 young kohanim climb with oil","וארבעה ילדים מפרחי כהונה","4 יונגע כהנים קריכן מיט בוימל"),li,"#37474f",44,11)+TXT(a+166,126,R("a great tikkun – a balcony in Ezras Nashim","תיקון גדול – גזוזטרא בעזרת נשים","א גרויסער תיקון – א באלקאן"),li,GD,44,11);
+ h+=BOX(a,56,332,84,BL,.05,10)+TXT(a+166,80,R("tall gold menoros, 4 bowls on each","מנורות של זהב וארבעה ספלים","הויכע גאלדענע מנורות, 4 שיסלען"),li,BL,44,11)+TXT(a+166,104,R("4 young kohanim climb with oil","וארבעה ילדים מפרחי כהונה","4 יונגע כהנים קריכן מיט אויל"),li,"#37474f",44,11)+TXT(a+166,126,R("a great tikkun – a balcony in Ezras Nashim","תיקון גדול – גזוזטרא בעזרת נשים","א גרויסער תיקון – א באלקאן"),li,GD,44,11);
  return SV(h,152)});
 REPLT(M,"5-6","Day 1 – 24 mishmaros",R("Day 1 – 24 mishmaros","יום ראשון – כ״ד משמרות","דער ערשטער טאג סוכות"),li=>{let h=TTL(R("First day of Sukkos – all 24 mishmaros","ביום טוב הראשון של חג","דעם ערשטן טאג ברענגען אלע 24 משמרות קרבנות"),li);
  h+=CELLS(52,[R("13 bulls","שלשה עשר פרים","13 אקסן"),R("2 rams","שני אילים","2 ווידער"),R("1 goat","שעיר אחד","1 שעיר"),R("14 lambs","ארבעה עשר כבשים","14 שעפסן")],li,BL,4);

@@ -295,7 +295,7 @@ function rewardSVG(li){let h=TTL(R("Reward is measure for measure – and even g
 function minchaSVG(li){let h=TTL(R("Every other mincha – and hers","כל המנחות – ומנחת סוטה","יעדע אנדערע מנחה – און אירע"),li);
  const c1=X(250,li),c2=X(410,li);
  h+=T(c1,72,L(R("every mincha","כל המנחות","יעדע מנחה"),li),{fs:15,c:G,fw:900})+T(c2,72,L(R("hers","מנחתה","אירע"),li),{fs:15,c:RD,fw:900});
- const rows=[[R("brought in","בכלי","געברענגט אין"),R("a fine vessel","כלי שרת","א שיינע כלי"),R("a plain palm basket","כפיפה מצרית","א פשוט׳ער קארב"),"🧺"],[R("oil & frankincense","שמן ולבונה","בוימל און לבונה"),R("yes","יש","יא"),R("neither","אין","ניין"),"🫒"],[R("grain","מין","תבואה"),R("wheat","חטים","ווייץ"),R("barley – animal food","שעורים – מאכל בהמה","גערשטן – עסן פאר א בהמה"),"🌾"],[R("flour","קמח","מעל"),R("fine, sifted","סולת","פיין, אויסגעזיפט"),R("plain, unsifted","קמח","פשוט, נישט געזיפט"),"⚪"]];
+ const rows=[[R("brought in","בכלי","געברענגט אין"),R("a fine vessel","כלי שרת","א שיינע כלי"),R("a plain palm basket","כפיפה מצרית","א פשוט׳ער קארב"),"🧺"],[R("oil & frankincense","שמן ולבונה","אויל און לבונה"),R("yes","יש","יא"),R("neither","אין","ניין"),"🫒"],[R("grain","מין","תבואה"),R("wheat","חטים","ווייץ"),R("barley – animal food","שעורים – מאכל בהמה","גערשטן – עסן פאר א בהמה"),"🌾"],[R("flour","קמח","מעל"),R("fine, sifted","סולת","פיין, אויסגעזיפט"),R("plain, unsifted","קמח","פשוט, נישט געזיפט"),"⚪"]];
  rows.forEach((r,i)=>{const y=88+i*62;h+=BOX(14,y,492,52,i%2?GD:BL,.05,10);
   h+=T(X(30,li),y+34,r[3],{fs:20,a:li?"end":"start"})+T(X(62,li),y+32,L(r[0],li),{fs:fs(L(r[0],li),13.5,16),c:"#37474f",fw:900,a:li?"end":"start"});
   h+=T(c1,y+32,L(r[1],li),{fs:13.5,c:G,fw:800})+T(c2,y+32,L(r[2],li),{fs:fs(L(r[2],li),13.5,18),c:RD,fw:800})});
