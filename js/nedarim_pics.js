@@ -48,12 +48,12 @@ function galilSVG(li){let h=TTL(R("Plain “terumah” or “cherem” – Rabbi
   h+=T(260,y+112,L(why,li),{fs:fs(L(why,li),12.5,62),c:GR})};
  const TR=R("plain “terumah”","סתם תרומה","סתם ״תרומה״"),CH=R("plain “cherem”","סתם חרם","סתם ״חרם״"),F=R("forbidden","אסור","אסור"),P=R("permitted","מותר","מותר");
  reg(56,R("Galil (north)","גליל","גליל (צפון)"),G,[TR,P,G],[CH,F,RD],R("far from Yerushalayim: terumah = of grain; their cherem = for the Mikdash","רחוקים מירושלים: לא מכירים תרומת הלשכה וחרמי כהנים","ווייט פון ירושלים: תרומה = פון תבואה; זייער חרם = פארן בית המקדש"));
- reg(192,R("Yehuda (south)","יהודה","יהודה (דרום)"),BL,[TR,F,RD],[CH,P,G],R("near the Mikdash: terumah = of the Lishkah; cherem = of the kohanim","קרובים למקדש: תרומה = של הלשכה; חרם = של כהנים","נאנט צום מקדש: תרומה = פון דער לשכה; חרם = פון די כהנים"));
+ reg(192,R("Yehuda (south)","יהודה","יהודה (דרום)"),BL,[TR,F,RD],[CH,P,G],R("near the Mikdash: terumah = of the Lishkah; cherem = of the kohanim","קרובים למקדש: תרומה = של הלשכה; חרם = של כהנים","נאענט צום מקדש: תרומה = פון דער לשכה; חרם = פון די כהנים"));
   return SV(h,330)}
 
 // 3:1
 function fourVowsSVG(li){let h=TTL(R("Four vows the Chachamim permitted","ארבעה נדרים התירו חכמים","פיר נדרים וואס די חכמים האבן מתיר געווען"),li);
- const a=[[R("Urging","נדרי זירוזין","נדרי זירוזין"),R("seller: “not below a sela!” buyer: “not above a shekel!”","מוכר: לא פחות מסלע; לוקח: לא יותר משקל","פארקויפער: ״נישט ווייניגער ווי א סלע!״ קונה: ״נישט מער ווי א שקל!״"),R("both really want 3 dinar","שניהם רוצים בשלשה דינרים","ביידע ווילן באמת 3 דינר"),"💰"],
+ const a=[[R("Urging","נדרי זירוזין","נדרי זירוזין"),R("seller: “not below a sela!” buyer: “not above a shekel!”","מוכר: לא פחות מסלע; לוקח: לא יותר משקל","מוכר: ״נישט ווייניגער ווי א סלע!״ קונה: ״נישט מער ווי א שקל!״"),R("both really want 3 dinar","שניהם רוצים בשלשה דינרים","ביידע ווילן באמת 3 דינר"),"💰"],
   [R("Exaggeration","נדרי הבאי","גוזמא"),R("“if I didn't see a snake as big as a beam!”","אם לא ראיתי נחש כקורת בית הבד","״אויב איך האב נישט געזען א שלאנג ווי א באלקן!״"),R("everyone knows he exaggerates","כולם יודעים שהוא גוזמא","יעדער ווייסט אז ס׳איז א גוזמא"),"🐍"],
   [R("Mistake","נדרי שגגות","טעות"),R("“konam if I ate” – he forgot he ate","קונם אם אכלתי – ושכח שאכל","״קונם אויב איך האב געגעסן״ – ער האט פארגעסן"),R("the vow was made in error","הנדר בטעות","דער נדר איז געווען א טעות"),"💭"],
   [R("Duress","נדרי אונסין","אונס"),R("“come eat with me!” – he fell ill / a river blocked him","הדירו שיאכל אצלו – וחלה או עיכבו נהר","״קום עסן ביי מיר!״ – ער איז קראנק געווארן / א טייך האט אפגעהאלטן"),R("he never meant it in such a case","לא היה בדעתו לכך","אזוי האט ער קיינמאל נישט געמיינט"),"🌊"]];
@@ -66,7 +66,7 @@ function fourVowsSVG(li){let h=TTL(R("Four vows the Chachamim permitted","ארב
  return SV(h,410)}
 
 // 3:6
-function seaSVG(li){let h=TTL(R("Seafarers are included in land-dwellers","יורדי הים בכלל יושבי היבשה","ים-פארער זענען אריין אין לאנד-וואוינער"),li);
+function seaSVG(li){let h=TTL(R("Seafarers are included in land-dwellers","יורדי הים בכלל יושבי היבשה","ים-פארער זענען אריינגערעכנט אין לאנד-וואוינער"),li);
  h+=`<ellipse cx="260" cy="170" rx="220" ry="110" fill="#8d6e63" fill-opacity=".12" stroke="${BR}" stroke-width="2.5"/>`;
  h+=T(X(150,li),120,L(R("land-dwellers","יושבי היבשה","לאנד-וואוינער"),li),{fs:18,c:"#5d4037",fw:900});
  h+=`<circle cx="${X(330,li)}" cy="180" r="64" fill="${SEA}" fill-opacity=".15" stroke="${SEA}" stroke-width="2.5"/>`+T(X(330,li),170,"⛵",{fs:28})+T(X(330,li),202,L(R("seafarers","יורדי הים","ים-פארער"),li),{fs:16,c:SEA,fw:900});
@@ -77,7 +77,7 @@ function seaSVG(li){let h=TTL(R("Seafarers are included in land-dwellers","יו�
  return SV(h,410)}
 
 // 3:8
-function blackHairSVG(li){let h=TTL(R("Vowed from “the black-haired” – who is included?","הנודר משחורי הראש – מי בכלל?","א נדר פון ״די שווארץ-הארישע״ – ווער איז אריין?"),li);
+function blackHairSVG(li){let h=TTL(R("Vowed from “the black-haired” – who is included?","הנודר משחורי הראש – מי בכלל?","א נדר פון ״די שווארץ-הארישע״ – ווער איז אריינגערעכנט?"),li);
  const p=[[R("a man","איש","א מאן"),{hair:"black"},1],[R("bald","קרח","אן האר"),{},1],[R("gray-haired","בעל שיבה","גרוי-הארישער"),{hair:"gray"},1],[R("a woman","אשה","א פרוי"),{cover:1},0],[R("a child","קטן","א קינד"),{small:1,hair:"black"},0]];
  p.forEach((q,i)=>{const x=X(58+i*101,li);h+=PER(x,118,q[2]?RD:G,q[1])+T(x,170,L(q[0],li),{fs:14,c:GR,fw:800})+T(x,198,L(q[2]?R("forbidden","אסור","אסור"):R("permitted","מותר","מותר"),li),{fs:16,c:q[2]?RD:G,fw:900})});
  h+=LN(X(310,li),80,X(310,li),206,"#bbb",2,"5 4");
@@ -85,13 +85,13 @@ function blackHairSVG(li){let h=TTL(R("Vowed from “the black-haired” – who
  return SV(h,316)}
 
 // 4:1
-function benefitFoodSVG(li){let h=TTL(R("Forbidden all benefit vs. forbidden only food","מודר הנאה ומודר מאכל","אסור אלע הנאה, אדער נאר עסן"),li);
+function benefitFoodSVG(li){let h=TTL(R("Forbidden all benefit vs. forbidden only food","מודר הנאה ומודר מאכל","אסור אין יעדע הנאה, אדער נאר אין עסן"),li);
  const c1=X(250,li),c2=X(400,li);
- h+=T(c1,72,L(R("all benefit","מודר הנאה","אלע הנאה"),li),{fs:15,c:RD,fw:900})+T(c2,72,L(R("only food","מודר מאכל","נאר עסן"),li),{fs:15,c:BL,fw:900});
+ h+=T(c1,72,L(R("all benefit","מודר הנאה","יעדע הנאה"),li),{fs:15,c:RD,fw:900})+T(c2,72,L(R("only food","מודר מאכל","נאר עסן"),li),{fs:15,c:BL,fw:900});
  const rows=[["🚶",R("walk through his field","דריסת הרגל","גיין דורך זיין פעלד"),0,1],["🧥",R("borrow a coat or ring","להשאיל טלית וטבעת","בארגן א מאנטל אדער רינג"),0,1],["🍞",R("borrow a sifter, mill, oven","נפה, ריחיים, תנור","בארגן א זיפ, מיל, אויוון"),0,0]];
  rows.forEach((r,i)=>{const y=96+i*70;h+=BOX(14,y,492,58,i%2?GD:BL,.05,10)+T(X(40,li),y+38,r[0],{fs:24})+T(X(66,li),y+36,L(r[1],li),{fs:fs(L(r[1],li),14,20),c:"#37474f",fw:800,a:li?"end":"start"});
   h+=(r[2]?OK(c1,y+38):NO(c1,y+38))+(r[3]?OK(c2,y+38):NO(c2,y+38))});
- h+=T(260,326,L(R("The only difference: walking through, and lending things not used for food","אין בין המודר הנאה למודר מאכל אלא דריסת הרגל וכלים שאין עושין בהן אוכל נפש","דער איינציגער חילוק: אריבערגיין, און באָרגן זאכן וואס מ׳מאכט נישט מיט זיי עסן"),li),{fs:12.5,c:G,fw:800});
+ h+=T(260,326,L(R("The only difference: walking through, and lending things not used for food","אין בין המודר הנאה למודר מאכל אלא דריסת הרגל וכלים שאין עושין בהן אוכל נפש","דער איינציגער חילוק: אריבערגיין, און בארגן זאכן וואס מ׳מאכט נישט מיט זיי עסן"),li),{fs:12.5,c:G,fw:800});
  return SV(h,342)}
 
 // 4:7
@@ -108,7 +108,7 @@ function storeSVG(li){let h=TTL(R("He has nothing to eat – how can the other h
 
 
 // 5:1
-function courtSVG(li){let h=TTL(R("A small shared courtyard – may they enter?","שותפין שנדרו – חצר שאין בה דין חלוקה","א קליינער געמיינזאמער הויף – מעגן זיי אריינגיין?"),li);
+function courtSVG(li){let h=TTL(R("A small shared courtyard – may they enter?","שותפין שנדרו – חצר שאין בה דין חלוקה","א קליינער שותפות׳דיגער הויף – מעגן זיי אריינגיין?"),li);
  h+=`<rect x="40" y="60" width="440" height="40" rx="6" fill="#d7ccc8" stroke="${BR}" stroke-width="2"/>`;
  h+=`<rect x="60" y="66" width="140" height="30" fill="#fff" stroke="${BR}"/><rect x="320" y="66" width="140" height="30" fill="#fff" stroke="${BR}"/>`;
  h+=T(130,87,"🏠 "+L(R("A","א","א"),li),{fs:15,c:"#5d4037",fw:800})+T(390,87,"🏠 "+L(R("B","ב","ב"),li),{fs:15,c:"#5d4037",fw:800});
@@ -158,7 +158,7 @@ function thisSVG(li){let h=TTL(R("“Konam wine – this …” – until when?"
 
 // 9:7
 function chainSVG(li){let h=TTL(R("“This one, and this one …” – one was released","לזה ולזה – הותר אחד מהן","״דעם, און דעם …״ – איינער איז מותר געווארן"),li);
- const rows=[[R("the first released","הותר הראשון","דער ערשטער"),0,[1,1,1,1]],[R("the middle released","הותר האמצעי","דער מיטעלסטער"),1,[0,1,1,1]],[R("the last released","הותר האחרון","דער לעצטער"),3,[0,0,0,1]]];
+ const rows=[[R("the first released","הותר הראשון","דער ערשטער"),0,[1,1,1,1]],[R("the middle released","הותר האמצעי","דער מיטלסטער"),1,[0,1,1,1]],[R("the last released","הותר האחרון","דער לעצטער"),3,[0,0,0,1]]];
  rows.forEach((r,i)=>{const y=74+i*92;h+=T(X(70,li),y+40,L(r[0],li),{fs:13.5,c:BL,fw:900});
   for(let k=0;k<4;k++){const x=X(170+k*90,li);const free=r[2][k];if(k<3)h+=LN(x+(li?-16:16),y+38,X(170+(k+1)*90,li)+(li?16:-16),y+38,"#999",3,"4 3");
    h+=PER(x,y+30,free?G:RD)+(k===r[1]?T(x,y+4,"⬇",{fs:16,c:GD}):"")+T(x,y+70,L(free?R("permitted","מותר","מותר"):R("forbidden","אסור","אסור"),li),{fs:12,c:free?G:RD,fw:800})}
@@ -173,7 +173,7 @@ function annulDaySVG(li){let h=TTL(R("A father or husband annuls only on the day
  const row=(y,from,lab,res,c)=>{h+=`<rect x="${xs}" y="${y}" width="${w}" height="24" rx="5" fill="#eceff1" stroke="#b0bec5"/>`;
   const fx=X(40+from*440,li);h+=`<rect x="${Math.min(fx,x1)}" y="${y}" width="${Math.abs(x1-fx)}" height="24" rx="5" fill="${c}" fill-opacity=".55"/>`;
   h+=T(fx,y-8,(from<.5?"⬇ "+L(lab,li):L(lab,li)+" ⬇"),{fs:13,c:BL,fw:800,a:from<.5?(li?"end":"start"):(li?"start":"end")});h+=T(260,y+48,L(res,li),{fs:14,c,fw:800})};
- row(100,0,R("she vowed at nightfall","נדרה בלילי שבת","זי האט גענדר׳ט ביי נאכט"),R("he may annul all night and all day","מפר בלילי שבת וביום השבת","ער קען מפר זיין די גאנצע נאכט און טאג"),G);
+ row(100,0,R("she vowed at nightfall","נדרה בלילי שבת","זי האט נודר געווען ביי נאכט"),R("he may annul all night and all day","מפר בלילי שבת וביום השבת","ער קען מפר זיין די גאנצע נאכט און טאג"),G);
  row(196,.93,R("she vowed just before dark","נדרה עם חשיכה","פונקט פאר נאכט"),R("he must annul before it gets dark","מפר עד שלא תחשך","ער מוז מפר זיין פאר עס ווערט נאכט"),RD);
  h+=T(260,290,L(R("Once dark falls and he didn't annul – he no longer can","חשכה ולא הפר – אינו יכול להפר","ווען עס ווערט נאכט און ער האט נישט מפר געווען – קען ער שוין נישט"),li),{fs:13,c:GR,fw:800});
  return SV(h,306)}
@@ -182,11 +182,11 @@ const map={
  "2-2":[R("Neder vs. oath","נדר ושבועה","נדר און שבועה"),nederShevuaSVG],
  "2-4":[R("Galil and Yehuda","גליל ויהודה","גליל און יהודה"),galilSVG],
  "3-1":[R("Four vows that were permitted","ארבעה נדרים שהתירו","פיר נדרים וואס מ׳האט מתיר געווען"),fourVowsSVG],
- "3-6":[R("Who is included","מי בכלל","ווער איז אריין"),seaSVG],
+ "3-6":[R("Who is included","מי בכלל","ווער איז אריינגערעכנט"),seaSVG],
  "3-8":[R("“The black-haired”","שחורי הראש","״די שווארץ-הארישע״"),blackHairSVG],
  "4-1":[R("Benefit vs. food","הנאה ומאכל","הנאה און עסן"),benefitFoodSVG],
  "4-7":[R("Through a storekeeper","על ידי החנוני","דורך דעם קרעמער"),storeSVG],
- "5-1":[R("A shared courtyard","חצר השותפין","א געמיינזאמער הויף"),courtSVG],
+ "5-1":[R("A shared courtyard","חצר השותפין","א שותפות׳דיגער הויף"),courtSVG],
  "7-5":[R("City, ibbur, techum","עיר, עיבור, תחום","שטאט, עיבור, תחום"),citySVG],
  "7-8":[R("Before and after Pesach","לפני הפסח ואחריו","פאר און נאך פסח"),pesachSVG],
  "8-1":[R("“This day / week / month / year”","היום, שבת זו, חודש זה, שנה זו","״היינט / די וואך / דער חודש / דאס יאר״"),thisSVG],
@@ -227,7 +227,7 @@ function cheremSVG(li){let h=TTL(R("“Cherem” – who becomes forbidden?","ח
   const a=X(130,li),b=X(390,li);h+=P(a,y+50,BL,null,li)+P(b,y+50,GD,null,li);
   h+=(r[1][0]?T(a+(li?-62:62),y+58,L(R("forbidden","אסור","אסור"),li),{fs:14,c:RD,fw:900}):T(a+(li?-62:62),y+58,L(R("permitted","מותר","מותר"),li),{fs:14,c:G,fw:900}));
   h+=(r[1][1]?T(b+(li?62:-62),y+58,L(R("forbidden","אסור","אסור"),li),{fs:14,c:RD,fw:900}):T(b+(li?62:-62),y+58,L(R("permitted","מותר","מותר"),li),{fs:14,c:G,fw:900}));});
- h+=T(260,374,L(R("The one made 'cherem' is forbidden to benefit from the other","מי שנעשה ״חרם״ – אסור ליהנות מחבירו","דער וואס איז געמאכט ׳חרם׳ – טאר נישט הנאה האבן פון יענעם"),li),{fs:13,c:BL,fw:800});
+ h+=T(260,374,L(R("The one the cherem is 'to' – is forbidden to benefit from the other","מי שהחרם עליו – אסור ליהנות מחבירו","אויף וועמען דער חרם איז – דער טאר נישט הנאה האבן פון יענעם"),li),{fs:13,c:BL,fw:800});
  return SV(h,388)}
 // 7:4 – house and upper floor
 function upperSVG(li){let h=TTL(R("Vowed from “the house” – what about the upper floor?","נדר מן הבית – מה בעלייה?","א נדר פון ׳דאס הויז׳ – וואס מיט דעם אויבערשטן שטאק?"),li);
@@ -249,16 +249,16 @@ function pesachUntilSVG(li){let h=TTL(R("“Until Pesach” – until when?","״
  h+=BOX(18,246,484,64,BL,.06,10)+T(260,268,L(R("“Until before Pesach”:","״עד לפני הפסח״:","׳ביז פאר פסח׳:"),li),{fs:14,c:BL,fw:900})+T(260,294,L(R("Rabbi Yose: until it ends ✓ · Rabbi Meir: until it arrives","רבי יוסי: עד שיצא ✓ · רבי מאיר: עד שיגיע","רבי יוסי: ביז עס גייט אוועק ✓ · רבי מאיר: ביז עס קומט"),li),{fs:13,c:BL,fw:700});
  return SV(h,324)}
 // 10:1 – father and husband
-function bothSVG(li){let h=TTL(R("An engaged naarah – father and husband annul together","נערה המאורסה – אביה ובעלה מפירין","א פארקנסטע נערה – דער טאטע און דער חתן מבטל זיין צוזאמען"),li);
- h+=T(X(150,li),74,L(R("father","אב","טאטע"),li),{fs:15,c:BL,fw:900})+T(X(270,li),74,L(R("husband (arus)","בעל (ארוס)","חתן (ארוס)"),li),{fs:15,c:GD,fw:900})+T(X(420,li),74,L(R("her vow","הנדר","דער נדר"),li),{fs:15,c:GR,fw:900});
+function bothSVG(li){let h=TTL(R("A naarah, an arusah – father and arus annul together","נערה המאורסה – אביה ובעלה מפירין","א נערה אן ארוסה – דער טאטע און דער ארוס זענען מפר צוזאמען"),li);
+ h+=T(X(150,li),74,L(R("father","אב","טאטע"),li),{fs:15,c:BL,fw:900})+T(X(270,li),74,L(R("husband (arus)","בעל (ארוס)","ארוס"),li),{fs:15,c:GD,fw:900})+T(X(420,li),74,L(R("her vow","הנדר","דער נדר"),li),{fs:15,c:GR,fw:900});
  const rows=[[1,1,1],[1,0,0],[0,1,0]];
  rows.forEach((r,i)=>{const y=86+i*72;h+=BOX(18,y,484,60,r[2]?G:RD,.05,10);
-  h+=(r[0]?T(X(150,li),y+38,L(R("annulled","הפר","מבטל"),li),{fs:14,c:G,fw:800}):T(X(150,li),y+38,L(R("didn't","לא הפר","נישט"),li),{fs:14,c:GR,fw:800}));
-  h+=(r[1]?T(X(270,li),y+38,L(R("annulled","הפר","מבטל"),li),{fs:14,c:G,fw:800}):T(X(270,li),y+38,L(R("didn't","לא הפר","נישט"),li),{fs:14,c:GR,fw:800}));
-  h+=DOC(X(392,li),y+30,.8,r[2]?G:RD)+T(X(450,li),y+38,L(r[2]?R("annulled","מופר","בטל"):R("stands","קיים","בלייבט"),li),{fs:15,c:r[2]?G:RD,fw:900});});
- h+=T(260,326,L(R("Only when both annul is the vow annulled","רק כשהפירו שניהם – מופר","נאר ווען ביידע זענען מבטל – איז עס בטל"),li),{fs:14,c:BL,fw:800});
+  h+=(r[0]?T(X(150,li),y+38,L(R("annulled","הפר","מפר"),li),{fs:14,c:G,fw:800}):T(X(150,li),y+38,L(R("didn't","לא הפר","נישט"),li),{fs:14,c:GR,fw:800}));
+  h+=(r[1]?T(X(270,li),y+38,L(R("annulled","הפר","מפר"),li),{fs:14,c:G,fw:800}):T(X(270,li),y+38,L(R("didn't","לא הפר","נישט"),li),{fs:14,c:GR,fw:800}));
+  h+=DOC(X(392,li),y+30,.8,r[2]?G:RD)+T(X(450,li),y+38,L(r[2]?R("annulled","מופר","מופר"):R("stands","קיים","בלייבט"),li),{fs:15,c:r[2]?G:RD,fw:900});});
+ h+=T(260,326,L(R("Only when both annul is the vow annulled","רק כשהפירו שניהם – מופר","נאר ווען ביידע זענען מפר – איז עס מופר"),li),{fs:14,c:BL,fw:800});
  return SV(h,342)}
-ADD({"5-4":[R("Who is cherem?","הריני עליך חרם","ווער איז חרם?"),cheremSVG],"7-4":[R("House and upper floor","בית ועלייה","הויז און אויבערשטער שטאק"),upperSVG],"8-2":[R("Until Pesach","עד הפסח","ביז פסח"),pesachUntilSVG],"10-1":[R("Both annul","שניהם מפירין","ביידע זענען מבטל"),bothSVG]},"nedarim");
+ADD({"5-4":[R("Who is cherem?","הריני עליך חרם","ווער איז חרם?"),cheremSVG],"7-4":[R("House and upper floor","בית ועלייה","הויז און אויבערשטער שטאק"),upperSVG],"8-2":[R("Until Pesach","עד הפסח","ביז פסח"),pesachUntilSVG],"10-1":[R("Both annul","שניהם מפירין","ביידע זענען מפר"),bothSVG]},"nedarim");
 })();
 
 // added Dec 21 (2) – more pictures
@@ -296,23 +296,23 @@ function shmitaSVG(li){let h=TTL(R("His friend's field – enter? eat the overha
  h+=BOX(18,312,484,44,G,.08,10)+T(260,339,L(R("In Shemitah the fruit is hefker – but the land is still his","בשביעית הפירות הפקר – אבל הקרקע לא","אין שמיטה זענען די פירות הפקר – אבער די ערד נישט"),li),{fs:14,c:G,fw:800});
  return SV(h,370)}
 // 10:2 – father or husband stronger
-function strongSVG(li){let h=TTL(R("Father or husband – who is stronger?","כח האב וכח הבעל","דער טאטע אדער דער חתן – ווער איז שטארקער?"),li);
- const rows=[[R("The father died","מת האב","דער טאטע איז נפטר געווארן"),[null,0],R("the husband cannot annul alone","אין הבעל מפר לבדו","דער חתן קען נישט אליין מבטל זיין")],
-             [R("The husband died","מת הבעל","דער חתן איז נפטר געווארן"),[1,null],R("the father annuls alone","האב מפר לבדו","דער טאטע איז אליין מבטל")],
-             [R("She became a bogeres","בגרה","זי איז געווארן א בוגרת"),[0,1],R("the husband annuls, the father does not","הבעל מפר, ולא האב","דער חתן איז מבטל, נישט דער טאטע")]];
- h+=T(X(310,li),70,L(R("father","אב","טאטע"),li),{fs:14,c:BL,fw:900})+T(X(420,li),70,L(R("husband","בעל","חתן"),li),{fs:14,c:GD,fw:900});
+function strongSVG(li){let h=TTL(R("Father or husband – who is stronger?","כח האב וכח הבעל","דער טאטע אדער דער ארוס – ווער איז שטארקער?"),li);
+ const rows=[[R("The father died","מת האב","דער טאטע איז נפטר געווארן"),[null,0],R("the husband cannot annul alone","אין הבעל מפר לבדו","דער ארוס קען נישט אליין מפר זיין")],
+             [R("The husband died","מת הבעל","דער ארוס איז נפטר געווארן"),[1,null],R("the father annuls alone","האב מפר לבדו","דער טאטע איז אליין מפר")],
+             [R("She became a bogeres","בגרה","זי איז געווארן א בוגרת"),[0,1],R("the husband annuls, the father does not","הבעל מפר, ולא האב","דער מאן איז מפר, נישט דער טאטע")]];
+ h+=T(X(310,li),70,L(R("father","אב","טאטע"),li),{fs:14,c:BL,fw:900})+T(X(420,li),70,L(R("husband","בעל","מאן"),li),{fs:14,c:GD,fw:900});
  rows.forEach((r,i)=>{const y=82+i*92;h+=BOX(18,y,484,80,GR,.04,12)+T(X(30,li),y+30,L(r[0],li),{fs:15,c:"#37474f",fw:900,a:li?"end":"start"})+T(X(30,li),y+58,L(r[2],li),{fs:fs(L(r[2],li),12,30),c:BL,fw:700,a:li?"end":"start"});
   [[X(310,li),BL],[X(420,li),GD]].forEach(([x,c],k)=>{const v=r[1][k];h+=v===null?T(x,y+46,"—",{fs:20,c:"#bbb"}):P(x,y+38,c,null,li)+(v?OK(x+(li?-26:26),y+60):NO(x+(li?-26:26),y+60))});});
  return SV(h,364)}
 // 11:9 – by the time of the vow
-function timeSVG(li){let h=TTL(R("Widow or divorcee – we go by the time of the vow","אלמנה וגרושה – לפי שעת הנדר","אלמנה און גרושה – לויט ווען זי האט געטאן דעם נדר"),li);
- const rows=[[R("vowed before marriage → then married","נדרה פנויה → ונישאת","געטאן פאר דער חתונה → דערנאך חתונה געהאט"),R("cannot annul","אינו יכול להפר","קען נישט מבטל זיין"),RD],
-             [R("vowed while married → widowed / divorced","נדרה תחת בעלה → נתאלמנה / נתגרשה","געטאן ווען חתונה געהאט → אלמנה / גרושה"),R("the vow was annulled – it stays annulled","הופר – מופר","מבטל געווען – בלייבט בטל"),G],
-             [R("divorced and remarried the same day","נתגרשה והחזירה בו ביום","גרושה און צוריק חתונה געהאט דעם זעלבן טאג"),R("cannot annul","אינו יכול להפר","קען נישט מבטל זיין"),RD]];
+function timeSVG(li){let h=TTL(R("Widow or divorcee – we go by the time of the vow","אלמנה וגרושה – לפי שעת הנדר","אלמנה און גרושה – לויט ווען זי האט געמאכט דעם נדר"),li);
+ const rows=[[R("vowed before marriage → then married","נדרה פנויה → ונישאת","נודר געווען פאר דער חתונה → דערנאך חתונה געהאט"),R("cannot annul","אינו יכול להפר","קען נישט מפר זיין"),RD],
+             [R("vowed while married → widowed / divorced","נדרה תחת בעלה → נתאלמנה / נתגרשה","נודר געווען ביים מאן → אלמנה / גרושה"),R("the vow was annulled – it stays annulled","הופר – מופר","מפר געווען – בלייבט מופר"),G],
+             [R("divorced and remarried the same day","נתגרשה והחזירה בו ביום","גרושה און צוריק חתונה געהאט דעם זעלבן טאג"),R("cannot annul","אינו יכול להפר","קען נישט מפר זיין"),RD]];
  rows.forEach((r,i)=>{const y=62+i*90;h+=BOX(18,y,484,78,r[2],.06,12)+DOC(X(52,li),y+38,.9,r[2])+T(X(84,li),y+32,L(r[0],li),{fs:fs(L(r[0],li),13,46),c:"#37474f",fw:800,a:li?"end":"start"})+T(X(84,li),y+60,L(r[1],li),{fs:14,c:r[2],fw:900,a:li?"end":"start"})});
- h+=BOX(18,338,484,44,BL,.07,10)+T(260,365,L(R("Once she was on her own for even a moment – no annulment","כיון שיצתה לרשות עצמה שעה אחת – אינו יכול להפר","ווי באלד זי איז געווען אויף איר אייגן אפילו א רגע – קען מען נישט מבטל זיין"),li),{fs:fs(L(R("Once she was on her own for even a moment – no annulment","כיון שיצתה לרשות עצמה שעה אחת – אינו יכול להפר","ווי באלד זי איז געווען אויף איר אייגן אפילו א רגע – קען מען נישט מבטל זיין"),li),13,64),c:BL,fw:800});
+ h+=BOX(18,338,484,44,BL,.07,10)+T(260,365,L(R("Once she was on her own for even a moment – no annulment","כיון שיצתה לרשות עצמה שעה אחת – אינו יכול להפר","ווי באלד זי איז געווען אויף איר אייגענע רשות אפילו א רגע – קען מען נישט מפר זיין"),li),{fs:fs(L(R("Once she was on her own for even a moment – no annulment","כיון שיצתה לרשות עצמה שעה אחת – אינו יכול להפר","ווי באלד זי איז געווען אויף איר אייגענע רשות אפילו א רגע – קען מען נישט מפר זיין"),li),13,64),c:BL,fw:800});
  return SV(h,396)}
-ADD({"4-5":[R("The field in Shemitah","השדה בשביעית","דאס פעלד אין שמיטה"),shmitaSVG],"10-2":[R("Father or husband","כח האב וכח הבעל","טאטע אדער חתן"),strongSVG],"11-9":[R("By the time of the vow","לפי שעת הנדר","לויט דער צייט פון נדר"),timeSVG]},"nedarim");
+ADD({"4-5":[R("The field in Shemitah","השדה בשביעית","דאס פעלד אין שמיטה"),shmitaSVG],"10-2":[R("Father or husband","כח האב וכח הבעל","טאטע אדער מאן"),strongSVG],"11-9":[R("By the time of the vow","לפי שעת הנדר","לויט דער צייט פון נדר"),timeSVG]},"nedarim");
 })();
 
 // added Dec 21 (3)
@@ -343,9 +343,9 @@ function summerSVG(li){let h=TTL(R("“Until summer”, “until the harvest” 
  const BASKET=(x,y)=>`<path d="M${x-28} ${y-6} L${x+28} ${y-6} L${x+20} ${y+22} L${x-20} ${y+22}Z" fill="#d7a86e" stroke="#8d6e63" stroke-width="2.5"/>${[-14,0,14].map(d=>`<circle cx="${x+d}" cy="${y-12}" r="8" fill="#7b1fa2" fill-opacity=".75"/>`).join("")}`;
  const MATS=(x,y)=>[0,1,2].map(k=>`<rect x="${x-30}" y="${y-14+k*10}" width="60" height="8" rx="3" fill="#bcaaa4" stroke="#5d4037" stroke-width="1.5"/>`).join("")+`<path d="M${x-36} ${y+22} Q${x} ${y+34} ${x+36} ${y+22}" fill="none" stroke="#5d4037" stroke-width="2"/>`;
  const WHEAT=(x,y)=>[-12,0,12].map(d=>`<line x1="${x+d}" y1="${y+24}" x2="${x+d*.6}" y2="${y-14}" stroke="#c9a227" stroke-width="3"/><ellipse cx="${x+d*.6}" cy="${y-20}" rx="5" ry="10" fill="#e6c04a" stroke="#b8860b"/>`).join("");
- const rows=[[R("“until summer”","״עד הקיץ״","׳ביז זומער׳"),R("until people bring figs in baskets","עד שיתחילו להכניס בכלכלות","ביז מ׳הייבט אן אריינברענגען פייגן אין קוישן"),BASKET],[R("“until summer passes”","״עד שיעבור הקיץ״","׳ביז דער זומער גייט אוועק׳"),R("until the drying mats are folded","עד שיקפלו המקצועות","ביז מ׳לייגט צוזאמען די דעקן וואס מ׳טריקנט אויף זיי פייגן"),MATS],[R("“until the harvest”","״עד הקציר״","׳ביז דער שניט׳"),R("until the wheat harvest begins","עד שיתחיל קציר החטים","ביז מ׳הייבט אן שניידן דעם ווייץ"),WHEAT]];
+ const rows=[[R("“until summer”","״עד הקיץ״","׳ביז זומער׳"),R("until people bring figs in baskets","עד שיתחילו להכניס בכלכלות","ביז מ׳הייבט אן אריינברענגען פייגן אין קערב"),BASKET],[R("“until summer passes”","״עד שיעבור הקיץ״","׳ביז דער זומער גייט אוועק׳"),R("until the drying mats are folded","עד שיקפלו המקצועות","ביז מ׳לייגט צוזאמען די מאטעס וואס מ׳טריקנט אויף זיי פייגן"),MATS],[R("“until the harvest”","״עד הקציר״","׳ביז דער שניט׳"),R("until the wheat harvest begins","עד שיתחיל קציר החטים","ביז מ׳הייבט אן שניידן דעם ווייץ"),WHEAT]];
  rows.forEach((r,i)=>{const y=58+i*86;h+=BOX(18,y,484,76,i==2?GD:BL,.05,12)+r[2](X(70,li),y+40)+T(X(124,li),y+32,L(r[0],li),{fs:15,c:BL,fw:900,a:li?"end":"start"})+T(X(124,li),y+58,L(r[1],li),{fs:fs(L(r[1],li),13,46),c:"#37474f",fw:700,a:li?"end":"start"})});
- h+=T(260,334,L(R("It depends on the place he vowed – mountain or valley","הכל לפי מקום שנדר – הר או בקעה","עס גייט לויטן ארט וואו ער האט געטאן דעם נדר – בארג אדער טאל"),li),{fs:13,c:GR,fw:800});
+ h+=T(260,334,L(R("It depends on the place he vowed – mountain or valley","הכל לפי מקום שנדר – הר או בקעה","עס גייט לויטן ארט וואו ער האט געמאכט דעם נדר – בארג אדער טאל"),li),{fs:13,c:GR,fw:800});
  return SV(h,348)}
 ADD({"8-4":[R("Summer and harvest","הקיץ והקציר","זומער און שניט"),summerSVG]},"nedarim");
 })();

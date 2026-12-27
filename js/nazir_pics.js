@@ -41,7 +41,7 @@ function thirtySVG(li){let h=TTL(R("How long is the nezirus?","כמה ימים �
  const rows=[[R("“I am a nazir”","הריני נזיר","״איך בין א נזיר״"),[[30,BL,"30"]],R("30 days","שלשים יום","30 טעג")],
   [R("“one big nezirus” / “to the end of the world”","אחת גדולה / עד סוף העולם","״איין גרויסע״ / ״ביז סוף וועלט״"),[[30,BL,"30"]],R("still 30 days","שלשים יום","אויך 30 טעג")],
   [R("“and one day” / “and an hour” / “one and a half”","ויום אחד / ושעה אחת / אחת ומחצה","״און איין טאג״ / ״און א שעה״ / ״אנדערהאלב״"),[[30,BL,"30"],[30,G,"30"]],R("two neziruyos – there is no nezirus under 30","נזיר שתים – אין נזירות פחות משלשים","צוויי נזירות – ס׳איז נישטא א נזירות קירצער ווי 30")],
-  [R("“30 days and one hour”","שלשים יום ושעה אחת","״30 טעג און א שעה״"),[[31,GD,"31"]],R("31 days – one doesn't count hours","ל״א יום – אין נוזרין לשעות","31 טעג – מ׳ציילט נישט קיין שעות")]];
+  [R("“30 days and one hour”","שלשים יום ושעה אחת","״30 טעג און א שעה״"),[[31,GD,"31"]],R("31 days – one doesn't count hours","ל״א יום – אין נוזרין לשעות","31 טעג – מ׳ציילט נישט קיין שעהן")]];
  rows.forEach((r,i)=>{const y=60+i*80;h+=T(260,y+12,L(r[0],li),{fs:fs(L(r[0],li),14,50),c:BL,fw:800});
   const tot=r[1].reduce((a,s)=>a+s[0],0);h+=TLB(li,y+22,r[1],40,440*tot/60);
   h+=T(260,y+68,L(r[2],li),{fs:13,c:GR,fw:800})});
@@ -59,7 +59,7 @@ function sonOrderSVG(li){let h=TTL(R("His own nezirus and his son's – which fi
 function hundredSVG(li){let h=TTL(R("“A nazir when I have a son – and a nazir 100 days”","הריני נזיר לכשיהיה לי בן, ונזיר מאה יום","״א נזיר ווען איך וועל האבן א זון, און א נזיר 100 טעג״"),li);
  const row=(y,before,lab,res,c)=>{h+=TLB(li,y,[[before,BL,""+before],[30,GD,L(R("son's","בנו","זונס"),li)],[100-before,BL,""+(100-before)]],40,440,28);
   h+=T(260,y+52,L(lab,li),{fs:13.5,c:BL,fw:800})+T(260,y+74,L(res,li),{fs:13.5,c,fw:900})};
- row(66,70,R("son born after 70 days → 30 left after the son's shaving","נולד בן ביום שבעים – נשארו שלשים","דער זון געבוירן נאך 70 טעג → 30 בלייבן"),R("loses nothing","לא הפסיד כלום","ער פארלירט גארנישט"),G);
+ row(66,70,R("son born after 70 days → 30 left after the son's shaving","נולד בן ביום שבעים – נשארו שלשים","דער זון געבוירן נאך 70 טעג ← 30 בלייבן"),R("loses nothing","לא הפסיד כלום","ער פארלירט גארנישט"),G);
  row(176,80,R("son born after 80 days → only 20 left","נולד ביום שמונים – נשארו עשרים","דער זון געבוירן נאך 80 טעג → נאר 20 בלייבן"),R("he loses the days beyond 70 – shavings must be 30 days apart","מפסיד מה שמנה יותר משבעים – אין תגלחת פחות משלשים","ער פארלירט די טעג איבער 70 – צווישן שערן מוזן זיין 30 טעג"),RD);
  return SV(h,272)}
 
@@ -98,7 +98,7 @@ function korbanosSVG(li){let h=TTL(R("A nazir's three korbanos at the end","קר
  h+=T(260,214,L(R("Over which does he shave?","על איזה מגלח?","איבער וועלכן שערט ער זיך?"),li),{fs:15,c:BL,fw:900});
  const b=X(24,li,230),c=X(266,li,230);
  h+=BOX(b,228,230,60,G,.08,10)+T(b+115,252,L(R("Rabbi Yehuda ✓","רבי יהודה ✓","רבי יהודה ✓"),li),{fs:14,c:G,fw:900})+T(b+115,274,L(R("over the shelamim","על השלמים","איבער די שלמים"),li),{fs:13.5,c:GR,fw:800});
- h+=BOX(c,228,230,60,RD,.08,10)+T(c+115,252,L(R("Rabbi Elazar","רבי אלעזר","רבי אלעזר"),li),{fs:14,c:RD,fw:900})+T(c+115,274,L(R("over the chatas – it comes first","על החטאת – שהיא קודמת","איבער דער חטאת – זי קומט ערשט"),li),{fs:13.5,c:GR,fw:800});
+ h+=BOX(c,228,230,60,RD,.08,10)+T(c+115,252,L(R("Rabbi Elazar","רבי אלעזר","רבי אלעזר"),li),{fs:14,c:RD,fw:900})+T(c+115,274,L(R("over the chatas – it comes first","על החטאת – שהיא קודמת","איבער דעם חטאת – ער קומט ערשט"),li),{fs:13.5,c:GR,fw:800});
  h+=T(260,312,L(R("Shaved over any one of the three – fulfilled","גילח על אחת משלשתן – יצא","געשוירן איבער איינעם פון די דריי – יוצא"),li),{fs:13,c:GD,fw:800});
  return SV(h,326)}
 
@@ -120,7 +120,7 @@ function gravesSVG(li){let h=TTL(R("He found bodies in a field – is it a cemet
  const g=(x,y)=>`<rect x="${x-14}" y="${y-7}" width="28" height="14" rx="7" fill="#8d6e63"/>`;
  const a=X(14,li,236),b=X(270,li,236);
  h+=BOX(a,58,236,190,G,.06)+g(a+80,130)+g(a+156,130)+T(a+118,96,L(R("one or two","אחד או שנים","איינס אדער צוויי"),li),{fs:15,c:G,fw:900});
- h+=T(a+118,186,L(R("take them out with their soil","נוטלן ואת תבוסתן","מ׳נעמט זיי ארויס מיט דער ערד"),li),{fs:13,c:GR,fw:800})+T(a+118,210,L(R("the field stays tahor","השדה טהורה","דער פעלד בלייבט טהור"),li),{fs:13,c:G,fw:800});
+ h+=T(a+118,186,L(R("take them out with their soil","נוטלן ואת תבוסתן","מ׳נעמט זיי ארויס מיט דער ערד"),li),{fs:13,c:GR,fw:800})+T(a+118,210,L(R("the field stays tahor","השדה טהורה","דאס פעלד בלייבט טהור"),li),{fs:13,c:G,fw:800});
  h+=BOX(b,58,236,190,RD,.06)+g(b+60,130)+g(b+118,130)+g(b+176,130)+T(b+118,96,L(R("three, 4–8 amos apart","שלשה, בין ד׳ לח׳ אמות","דריי, 4–8 אמות פונאנדער"),li),{fs:15,c:RD,fw:900});
  h+=LN(b+74,150,b+104,150,GR,1.5)+T(b+89,166,"4–8",{fs:11,c:GR});
  h+=T(b+118,192,L(R("a burial area","שכונת קברות","א בית הקברות"),li),{fs:13,c:RD,fw:900})+T(b+118,214,L(R("check 20 amos further","בודק הימנו ולהלן עשרים אמה","מ׳זוכט נאך 20 אמות ווייטער"),li),{fs:13,c:GR,fw:800});
@@ -237,7 +237,7 @@ function day30SVG(li){let h=TTL(R("“I am a nazir” – became tamei on day 30
  return SV(h,298)}
 // 3:4 – 100 days: tamei on day 100 or 101
 function day100SVG(li){let h=TTL(R("A nazir of 100 days became tamei – on day 100 or 101","נזיר מאה יום – נטמא ביום מאה או מאה ואחד","א נזיר 100 טעג – טמא געווארן דעם 100סטן אדער 101סטן טאג"),li);
- h+=STRIP(62,101,d=>d==100?RD:d==101?GD:BL,[1,50,100],li);
+ h+=STRIP(62,101,d=>d==100?RD:d==101?GD:BL,[1,50,101],li);
  h+=T(X(40+99*4.36+2,li),56,"100",{fs:10,c:RD,fw:900});
  const rows=[[R("tamei on day 100","נטמא ביום מאה","טמא דעם 100סטן"),R("everything ✓","סותר את הכל ✓","אלעס ✓"),R("only 30 days","שלשים יום","נאר 30 טעג")],[R("tamei on day 101","נטמא ביום מאה ואחד","טמא דעם 101סטן"),R("30 days ✓","סותר שלשים יום ✓","30 טעג ✓"),R("only 7 days","שבעה ימים","נאר 7 טעג")]];
  h+=T(X(290,li),124,L(R("Chachamim","חכמים","חכמים"),li),{fs:14,c:G,fw:900})+T(X(420,li),124,L(R("Rabbi Eliezer","רבי אליעזר","רבי אליעזר"),li),{fs:14,c:GR,fw:900});
@@ -276,7 +276,7 @@ function hairSVG(li){let h=TTL(R("A nazir and his hair – what may he do?","נ�
  const HAND=(x,y)=>`<path d="M${x-14} ${y+14} L${x-14} ${y-6} M${x-7} ${y+14} L${x-7} ${y-12} M${x} ${y+14} L${x} ${y-14} M${x+7} ${y+14} L${x+7} ${y-10}" stroke="#d7a86e" stroke-width="6" stroke-linecap="round"/>`;
  const items=[[HAND,R("scratch, separate","חופף ומפספס","קראצן, צעטיילן"),R("permitted ✓","מותר ✓","מותר ✓"),G],[COMB,R("comb it","סורק","קעמען"),R("forbidden – it pulls hair","אסור – מפני שמשיר","אסור – עס רייסט ארויס האר"),RD],[RAZOR,R("shaved (even by robbers)","גילחוהו לסטים","געשוירן (אפילו פון גזלנים)"),R("loses 30 days","סותר שלשים","פארלירט 30 טעג"),RD]];
  items.forEach((it,i)=>{const x=X(18+i*164,li,152);h+=BOX(x,56,152,200,it[3],.05,12)+it[0](x+76,112)+L(it[1],li).replace(/ \(/," |(").split("|").map((u,k)=>T(x+76,166+k*18,u,{fs:fs(u,13,22),c:"#37474f",fw:800})).join("")+L(it[2],li).split(" – ").map((u,k)=>T(x+76,212+k*18,u,{fs:fs(u,13,22),c:it[3],fw:900})).join("")});
- h+=T(260,282,L(R("Removing even one hair – he is liable","תלש אפילו שערה אחת – חייב","ארויסגעריסן אפילו איין הער – חייב"),li),{fs:13,c:BL,fw:800});
+ h+=T(260,282,L(R("Removing even one hair – he is liable","תלש אפילו שערה אחת – חייב","ארויסגעריסן אפילו איין האר – חייב"),li),{fs:13,c:BL,fw:800});
  return SV(h,296)}
 ADD({"6-3":[R("His hair","שערו","זיינע האר"),hairSVG]},"nazir");
 })();

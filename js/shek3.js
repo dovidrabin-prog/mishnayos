@@ -14,7 +14,7 @@ const ADDFIG=(map,mas="eruvin")=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.
 function basket(x,y,lab,col){return `<path d="M${x-62} ${y-30} L${x+62} ${y-30} L${x+48} ${y+40} L${x-48} ${y+40} Z" fill="#d7b98e" stroke="#8d6e63" stroke-width="3"/><path d="M${x-62} ${y-30} Q${x} ${y-62} ${x+62} ${y-30}" fill="#f2d16b" stroke="#b8860b" stroke-width="2"/>`+T(x,y+22,lab,{fs:30,c:col,fw:800})}
 function baskSVG(li){const W=520;let h="";const a=li?"end":"start";
  h+=T(W/2,34,L(R("Three baskets – for whom?","שלוש קופות – לשם מי?","דריי קערב – פאר וועמען?"),li),{fs:22,c:"#1d3e7a",fw:800});
- const r=[["א","Α",R("Eretz Yisrael","ארץ ישראל","ארץ ישראל"),R("then covered","ומחפה","דערנאך צודעקן"),"#2e7d32"],["ב","Β",R("Cities around it","הכרכים המוקפים לה","די שטעט ארום"),R("then covered","ומחפה","דערנאך צודעקן"),"#1d4e89"],["ג","Γ",R("Bavel, Madai, far lands","בבל, מדי, מדינות רחוקות","בבל, מדי, ווייטע לענדער"),R("not covered","אינו מחפה","נישט צודעקן"),"#c62828"]];
+ const r=[["א","א",R("Eretz Yisrael","ארץ ישראל","ארץ ישראל"),R("then covered","ומחפה","דערנאך צודעקן"),"#2e7d32"],["ב","ב",R("Cities around it","הכרכים המוקפים לה","די שטעט ארום"),R("then covered","ומחפה","דערנאך צודעקן"),"#1d4e89"],["ג","ג",R("Bavel, Madai, far lands","בבל, מדי, מדינות רחוקות","בבל, מדי, ווייטע לענדער"),R("not covered","אינו מחפה","נישט צודעקן"),"#c62828"]];
  r.forEach((q,i)=>{const y=110+i*120,bx=li?W-90:90,tx=li?W-175:175;
   h+=basket(bx,y,li?q[0]:q[1],q[4]);
   h+=T(tx,y-4,L(q[2],li),{fs:21,c:"#14213a",fw:800,a})+T(tx,y+28,L(q[3],li),{fs:18,c:q[4],fw:700,a});});

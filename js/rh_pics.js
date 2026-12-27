@@ -165,7 +165,7 @@ function damagedSVG(li){let h=TTL(R("A damaged shofar – kosher or pasul?","ש�
  return SV(h,310)}
 // 4:9 – the order of the blasts
 function blastsSVG(li){let h=TTL(R("The order of the blasts","סדר התקיעות","דער סדר פון די תקיעות"),li);
- const TEK=(x,y)=>`<rect x="${x-34}" y="${y-6}" width="68" height="12" rx="6" fill="${BL}"/>`;
+ const TEK=(x,y)=>`<rect x="${x-17}" y="${y-6}" width="34" height="12" rx="6" fill="${BL}"/>`;
  const TER=(x,y)=>[0,1,2].map(k=>`<rect x="${x-34+k*24}" y="${y-6}" width="20" height="12" rx="6" fill="${RD}"/>`).join("");
  for(let s=0;s<3;s++){const y=82+s*58;h+=T(X(40,li),y+5,String(s+1),{fs:16,c:GR,fw:900});[TEK,TER,TEK].forEach((f,k)=>h+=f(X(130+k*120,li),y));}
  h+=T(X(130,li),62,L(R("tekiah","תקיעה","תקיעה"),li),{fs:13,c:BL,fw:900})+T(X(250,li),62,L(R("teruah","תרועה","תרועה"),li),{fs:13,c:RD,fw:900})+T(X(370,li),62,L(R("tekiah","תקיעה","תקיעה"),li),{fs:13,c:BL,fw:900});
@@ -395,7 +395,7 @@ function knownSVG(li){let h=TTL(R("If beis din doesn't know the witness","אם �
 // 2:6 – checking the witnesses
 function checkSVG(li){let h=TTL(R("How beis din checks the witnesses","כיצד בודקין את העדים","ווי בית דין פרעגט אויס די עדים"),li);
  const sx=X(18,li,300);h+=`<rect x="${sx}" y="56" width="300" height="150" rx="10" fill="#1a237e" fill-opacity=".85"/><rect x="${sx}" y="176" width="300" height="30" fill="#5d4037" fill-opacity=".8"/>`;
- h+=SUN(X(120,li),186,16)+MOON(X(196,li),120,16,li)+`<circle cx="${X(80,li)}" cy="120" r="14" fill="none" stroke="#ef5350" stroke-width="2.5" stroke-dasharray="4 3"/>`+T(X(80,li),96,"✗",{fs:18,c:"#ef5350",fw:900});
+ h+=SUN(X(120,li),186,16)+MOON(X(196,li),120,16,li)+MOON(X(80,li),120,14,li)+T(X(80,li),96,"✗",{fs:18,c:"#ef5350",fw:900});
  h+=T(X(196,li),96,"?",{fs:16,c:"#fff",fw:900});
  const qx=X(332,li,170),a=li?"end":"start",q0=li?qx+170:qx;
  [R("dark side: to the sun or away?","לפני החמה או לאחר החמה?","טונקעלע זייט: צו די זון אדער אוועק?"),R("north or south?","לצפונה או לדרומה?","צפון אדער דרום?"),R("how high? which way leaning?","כמה היה גבוה? ולאין היה נוטה?","ווי הויך? וואוהין געבויגן?"),R("how wide?","וכמה היה רחב?","ווי ברייט?")].forEach((t,i)=>h+=T(q0,80+i*30,"• "+L(t,li),{fs:fs("• "+L(t,li),12,24),c:"#37474f",fw:800,a}));
