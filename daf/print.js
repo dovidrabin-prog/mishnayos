@@ -49,32 +49,28 @@ function vpages(D){for(const [s,im] of D.v){cur=amn(D.d,s);newPage();pg.classLis
 // the Gemara like a sefer: the biur runs on right after the words, and Rashi has its own column beside it. The two columns are made as wide
 // as each needs, so both end together. A block is {no, rtl, w:[[class, word, run]…]}
 const words=(o,c,x,run)=>{const go=(n,k)=>{for(const z of n.childNodes)if(z.nodeType===3)(z.textContent.match(/\S+\s*|\s+/g)||[]).forEach(v=>o.push([k,v.replace(/\s+/g," "),run]));else if(z.nodeType===1&&!z.classList.contains("n"))go(z,c==="rt"&&z.tagName==="B"?"rd":k)};go(x,c);const l=o[o.length-1];if(l&&!/ $/.test(l[1]))l[1]+=" "};
-function gdraw(b,a,z){const d=document.createElement("div");d.className="gp";d.dir=b.rtl?"rtl":"ltr";let e=null,k="";for(let i=a;i<z;i++){const [c,v,r]=b.w[i];if(c+r!==k){k=c+r;e=document.createElement("span");e.className=c;e.dir=c==="gb"||(c!=="gx"&&c!=="rx")||S.l!=="en"?"rtl":"ltr";e.textContent="";d.appendChild(e)}e.textContent+=v}[...d.children].forEach(x=>{if(/ $/.test(x.textContent)){x.textContent=x.textContent.replace(/ +$/,"");x.after(" ")}});if(b.no&&!a){const s=document.createElement("span");s.className="no";s.textContent=b.no;(d.firstChild&&d.firstChild.className==="gb"?d.firstChild:d).prepend(s)}return d}
+function gdraw(b,a,z){const d=document.createElement("div");d.className="gp";d.dir=b.rtl?"rtl":"ltr";let e=null,k="";for(let i=a;i<z;i++){const [c,v,r]=b.w[i];if(c+r!==k){k=c+r;e=document.createElement("span");e.className=c;e.dir=c==="gb"||(c!=="gx"&&c!=="rx")||S.l!=="en"?"rtl":"ltr";e.textContent="";d.appendChild(e)}e.textContent+=v}[...d.children].forEach(x=>{if(/ $/.test(x.textContent)){x.textContent=x.textContent.replace(/ +$/,"");x.after(" ")}});if(a?b.cont&&a===b.a:b.no){const s=document.createElement("span");s.className="no";s.textContent=(a?b.cont:b.no)+(b.cont?S.l==="en"?" cont.":" המשך":"");(d.firstChild&&d.firstChild.className==="gb"?d.firstChild:d).prepend(s)}return d}
 function gcol(cls,L,w,room){const c=document.createElement("div");c.className=cls;c.style.width=w+"px";mz().style.width=W+"px";mz().replaceChildren(c);const H=()=>c.getBoundingClientRect().height;let i=0;for(;i<L.length;i++){const b=L[i],a=b.a||0,e=gdraw(b,a,b.w.length);c.appendChild(e);if(H()<=room)continue;e.remove();let lo=a,hi=b.w.length;while(hi-lo>1){const m=(lo+hi)>>1,q=gdraw(b,a,m);c.appendChild(q);if(H()<=room)lo=m;else hi=m;q.remove()}
   // the Gemara is cut only before new words of Gemara, so the biur stays under its line
   if(b.w[0][0]==="gb"){let k=lo;while(k>a&&!(b.w[k][0]==="gb"&&b.w[k-1][2]!==b.w[k][2]))k--;if(k>a)lo=k;else if(c.children.length)lo=a}
   if(lo-a>=(c.children.length&&b.w[0][0]!=="gb"?10:1)){c.appendChild(gdraw(b,a,lo));return {c,rest:[{...b,a:lo},...L.slice(i+1)],h:H()}}return {c,rest:L.slice(i),h:H()}}return {c,rest:[],h:H()}}
-function gamud(G,R){const GP=30,HF=(W-GP)/2,hh=(c,L,w)=>gcol(c,L,w,1e6).h;let w=W;
- // the width of the two columns: the one that needs the least paper. When one of them ends first, the other goes on in two columns
- if(R.length&&G.length){const g2=hh("gg",G,HF),r2=hh("gr",R,HF);let best=1e9;for(let f=.4;f<.7;f+=.04){const a=Math.round((W-GP)*f),g=hh("gg",G,a),r=hh("gr",R,W-GP-a),m=Math.min(g,r),M=Math.max(g,r);const c=m+(M-m)*(g>r?g2/g:r2/r)/2;if(c<best-12){best=c;w=a}}}
- const add=(a,b,k)=>{const r=document.createElement("div");r.className="gs"+(k||"");r.appendChild(a.c);if(b)r.appendChild(b.c);inn.appendChild(r);if(b&&a.h&&b.h)squig(r,a.c,b.c);y+=Math.max(a.h,b?b.h:0)+6;sync()};let stuck=0;
- while(G.length||R.length){if(HT-y<90&&y>0){newPage();continue}const room=HT-y-14;
-  if(!G.length||!R.length){const g=G.length?1:0,cl=g?"gg":"gr",L=g?G:R,two=q=>{const a=gcol(cl,L,HF,q),b=gcol(cl,a.rest,HF,q);return [a,b]};let hi=room,z=two(hi);
-   if(!z[1].rest.length){let lo=20;for(let k=0;k<8;k++){const m=(lo+hi)/2,q=two(m);if(q[1].rest.length)lo=m;else{hi=m;z=q}}}
-   if(!z[0].h){if(stuck++)throw new Error("gemara");newPage();continue}stuck=0;add(z[0],z[1]);if(g)G=z[1].rest;else R=z[1].rest}
-  else{let a=gcol("gg",G,w,room),b=gcol("gr",R,W-GP-w,room);
-   // one of them ends early on this page: stop the other beside it, and let it go on below in two columns
-   const cap=h=>Math.min(room,Math.max(h+4,70));if(!b.rest.length&&a.h-b.h>110&&room-b.h>170)a=gcol("gg",G,w,cap(b.h));else if(!a.rest.length&&b.h-a.h>110&&room-a.h>170)b=gcol("gr",R,W-GP-w,cap(a.h));
-   if(!a.h&&!b.h){if(stuck++)throw new Error("gemara");newPage();continue}stuck=0;add(a,b);G=a.rest;R=b.rest}
-  if(G.length||R.length){if(!(HT-y>150))newPage()}}}
-function gpages(D){let n=0,G=[],R=[],h=null;const end=()=>{if(h)head(h,G.length?110:0);h=null;pg.querySelector(".hr").textContent=cur;if(G.length||R.length)gamud(G,R);G=[];R=[]};
- for(const e of D.g.querySelector("main").children){if(e.tagName==="H2"){end();h=document.createElement("div");h.className=n++?"h ab":"h";h.textContent=e.textContent.trim();continue}
+// one row: a piece of Gemara, and its own Rashi right beside it, both starting on one line. The columns have the same width on every page.
+// A row stays whole; only one that is longer than most of a page goes on, on the next page, with its number again
+const GGP=32,GW1=384,GW2=328; // together 744, the width of the page
+function grow(G,R,no){const w=GW1,w2=GW2;for(let k=0;k<40;k++){const room=HT-y-10,all=q=>[gcol("gg",G,w,q),gcol("gr",R,w2,q)];let [a,b]=all(1e6);const h=Math.max(a.h,b.h),used=[...inn.children].some(e=>!isH(e)&&e.className!=="band");
+  if(h>room){if(used&&(h<HT*.3||room<HT*.22)){newPage();continue}[a,b]=all(room);if(!a.h&&!b.h){if(!used)throw new Error("gemara");newPage();continue}}
+  const r=document.createElement("div");r.className="gs";a.c.style.width=w+"px";r.append(a.c,b.c);inn.appendChild(r);b.c.style.minHeight="1px";squig(r,a.c,b.c);y+=Math.max(a.h,b.h)+12;sync();
+  if(!a.rest.length&&!b.rest.length)return;G=a.rest.map((x,i)=>i||!x.a?x:{...x,cont:x.no});R=b.rest.map((x,i)=>i?x:{...x,cont:no,no:no});newPage()}throw new Error("gemara")}
+function gpages(D){let n=0,h=null,cr=null;const rows=[],put=()=>{if(cr)rows.push(cr);cr=null};
+ for(const e of D.g.querySelector("main").children){if(e.tagName==="H2"){put();h=document.createElement("div");h.className=n++?"h ab":"h";h.textContent=e.textContent.trim();rows.push({h});continue}
   if(!e.classList.contains("sg"))continue;const no=(e.querySelector(".n")||{}).textContent||"",g={no,rtl:S.l!=="en",w:[]},L=e.querySelectorAll(".bm .ln");
-  if(L.length){// short pieces share a line: their Gemara above, their biur under it
-   const bare=q=>q?q.textContent.replace(/[\u0591-\u05c7]/g,"").length:0;let A=[],X=[],na=0,nx=0,i=0;const put=()=>{g.w.push(...A,...X);A=[];X=[];na=nx=0;i++};
-   L.forEach(l=>{const b=l.querySelector("b"),x=[...l.children].find(c=>c.lang===S.l),p=bare(b),q=bare(x);if(A.length&&(na+p>54||nx+q>88))put();if(b)words(A,"gb",b,i);if(x){if(X.length)X.push(["gx","· ",i]);words(X,"gx",x,i)}na+=p;nx+=q});put()}else{const q=e.querySelector(".g");if(q)words(g.w,"gb",q,0)}
-  if(g.w.length)G.push(g);let first=no,r=null;const rr=e.querySelector(".r");if(rr)[...rr.children].forEach((c,i)=>{if(c.lang&&c.lang!==S.l)return;const bi=c.classList.contains("rb");if(!r||!bi||S.l==="en"){r={no:first,rtl:!(bi&&S.l==="en"),w:[]};first="";R.push(r)}words(r.w,bi?"rx":"rt",c,i)});R=R.filter(z=>z.w.length)}
- end()}
+  if(L.length){// very short pieces share a line: their Gemara above, their biur under it
+   const bare=q=>q?q.textContent.replace(/[\u0591-\u05c7]/g,"").length:0;let A=[],X=[],na=0,nx=0,i=0;const end=()=>{g.w.push(...A,...X);A=[];X=[];na=nx=0;i++};
+   L.forEach(l=>{const b=l.querySelector("b"),x=[...l.children].find(c=>c.lang===S.l),p=bare(b),q=bare(x);if(A.length&&(na+p>46||nx+q>64))end();if(b)words(A,"gb",b,i);if(x){if(X.length)X.push(["gx","· ",i]);words(X,"gx",x,i)}na+=p;nx+=q});end()}else{const q=e.querySelector(".g");if(q)words(g.w,"gb",q,0)}
+  const R=[];let first=no;const rr=e.querySelector(".r");if(rr)[...rr.children].forEach((c,i)=>{if(c.lang&&c.lang!==S.l)return;const bi=c.classList.contains("rb"),r={no:first,rtl:!(bi&&S.l==="en"),w:[]};words(r.w,bi?"rx":"rt",c,i);if(r.w.length){R.push(r);first=""}});
+  // a piece without Rashi stands under the one before it, beside the same Rashi
+  if(cr&&!R.length&&cr.R.length&&gcol("gg",cr.G,GW1,1e6).h+30<gcol("gr",cr.R,GW2,1e6).h){if(g.w.length)cr.G.push(g)}else{put();cr={G:g.w.length?[g]:[],R,no}}}
+ put();rows.forEach((x,i)=>{if(x.h){head(x.h,rows[i+1]&&!rows[i+1].h?200:0);return}grow(x.G,x.R,x.no)})}
 // ---- pages
 let B,pg,inn,y,pageNo,HT,cur;const W=744,GAP=30;
 function newPage(){const carry=[];if(inn)while(inn.lastChild&&/^(h|band|qh)( |$)/.test(inn.lastChild.className)){carry.unshift(inn.lastChild);inn.lastChild.remove()}pageNo++;pg=document.createElement("div");pg.className="pg";pg.innerHTML='<div class="hd"><span>'+t.ms+" "+name()+'</span><span class="hr"></span></div><div class="in"></div><div class="ft"><b>'+PN(pageNo)+'</b><br>'+t.by+'</div>';pg.querySelector(".hr").textContent=cur||"";B.appendChild(pg);inn=pg.querySelector(".in");y=0;HT=954;carry.forEach(e=>{const h=hOf(e,W);inn.appendChild(e);y+=h})}
@@ -99,10 +95,9 @@ function split(w,room,wd){const tb=w.querySelector("table");if(!tb||tb.rows.leng
  if(hOf(w,wd)>room||k<2){back.forEach(r=>r.__p.appendChild(r));return null}
  for(let i=1;i<=k;i++)cr[i].remove();const tt=c.querySelector(".tt");if(tt)tt.append(S.l==="en"?" (continued)":S.l==="he"?" (המשך)":" (המשך)");return [w,c]}
 const isH=e=>/^(h|qh)( |$)/.test(e.className),AMUD=/^(עמוד|Amud)\s/,AB=/^(עמוד ב|Amud Beis)/;
-// A run of blocks in two columns, first column down and then the second. The columns are not always the same width: of all the ways to cut the run
-// and to share the width, the one that needs the least height is taken, so both columns end together. What is still short is filled by the boxes themselves.
+// A run of blocks in two equal columns, first column down and then the second. The shorter column is filled by its boxes, so both end on one line.
 // more(): the next section, asked for when one column would stay much shorter than the other
-const WD=[.5,.46,.54,.42,.58,.38,.62,.34,.66],CW=W-GAP;
+const WD=[.5],CW=W-GAP;
 // the gold squiggle between two columns
 function squig(r,c1,c2){const o=r.getBoundingClientRect(),a=c1.getBoundingClientRect(),b=c2.getBoundingClientRect(),h=Math.round(Math.max(a.height,b.height)-7);if(h<30)return;const x=(Math.max(a.left,b.left)+Math.min(a.right,b.right))/2-o.left-6,n=Math.max(1,Math.round(h/22)),k=(h-2)/n/2;let d="M6 1";for(let i=0;i<n;i++)d+="q5 "+(k/2).toFixed(2)+" 0 "+k.toFixed(2)+"q-5 "+(k/2).toFixed(2)+" 0 "+k.toFixed(2);const s=document.createElement("div");s.className="sq";s.style.left=x.toFixed(1)+"px";s.innerHTML='<svg width="12" height="'+h+'" viewBox="0 0 12 '+h+'" fill="none" stroke="#c9971c" stroke-width="2" stroke-linecap="round" style="display:block"><path d="'+d+'"/></svg>';r.appendChild(s)}
 function sizes(items){const z=mz(),c=document.createElement("div"),o={};z.style.width=W+"px";z.replaceChildren(c);items.forEach(e=>c.appendChild(e));for(const f of [...WD,1]){const w=f===1?W:Math.round(CW*f);c.style.width=w+"px";o[f]=items.map(e=>{const t=e.querySelector("table,.mkc"),p=e.querySelector("svg"),q=e.getBoundingClientRect().height+(parseFloat(getComputedStyle(e).marginBottom)||0)+(parseFloat(getComputedStyle(e).marginTop)||0);return (t&&(t.scrollWidth>t.clientWidth+1||t.getBoundingClientRect().width>w+1||w<270))||(p&&w<300)?1e5:q})}items.forEach(e=>e.remove());return o}
@@ -121,7 +116,7 @@ function flow(items,more){let hs=sizes(items);while(items.length){let room=HT-y,
 function head(el,next){next=Math.min(next,HT*.6);const h=hOf(el,W);if(y+h+next>HT&&y>0)newPage();const e=el;inn.appendChild(e);y+=h;sync()}
 function daf(D,one){let at=0;cur=t.df+" "+lab(D.d);
  if(/v/.test(S.g)){if(inn&&!inn.children.length){pg.remove();pageNo--}inn=null;vpages(D);at=pageNo-D.v.length+1;if(S.g==="vo")return at;cur=t.df+" "+lab(D.d);inn=null;newPage()}
- if(/r/.test(S.g)){const b=document.createElement("div");b.className="band";b.dataset.d=D.d;b.dataset.g=b.dataset.ab=1;b.innerHTML='<b>'+(one||S.g==="ro"?t.ms+" "+esc(name())+" · ":"")+t.df+" "+lab(D.d)+'</b><p>'+t.gro.replace(/^\S+ /,"")+'</p>';head(b,150);at=pageNo;pg.querySelector(".hr").textContent=cur;gpages(D);if(S.g==="ro")return at}
+ if(/r/.test(S.g)){const b=document.createElement("div");b.className="band";b.dataset.d=D.d;b.dataset.g=b.dataset.ab=1;b.innerHTML='<b>'+(one||S.g==="ro"?t.ms+" "+esc(name())+" · ":"")+t.df+" "+lab(D.d)+'</b><p>'+t.gro.replace(/^\S+ /,"")+'</p>';head(b,150);at=pageNo;pg.querySelector(".hr").textContent=cur;gpages(D);if(S.g==="ro")return at;newPage()}
 const bd=document.createElement("div");bd.className="band";bd.dataset.d=D.d;if(D.sec.some(x=>AB.test(x.h)))bd.dataset.ab=1;bd.innerHTML='<b>'+(one?t.ms+" "+esc(name())+" · ":"")+t.df+" "+lab(D.d)+'</b>'+(D.p?'<p>'+esc(D.p)+'</p>':'');
  const need=x=>{const w=wrap(x.cloneNode(true),1),h=hOf(w,wide(x)?W:357),tb=x.querySelector&&x.querySelector('table');return tb&&tb.rows.length>4?Math.min(h,200):h};head(bd,40+(D.sec[0]?need(D.sec[0].b[0]):0));const start=pageNo;pg.querySelector(".hr").textContent=cur;let n=0;
  const U=[],mkh=(c,x)=>{const h=document.createElement("div");h.className=c;h.textContent=x;U.push({k:"h",e:h})};
