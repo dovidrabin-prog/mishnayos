@@ -538,7 +538,7 @@ function vesSVG(li){let h=TTL(R("Vessels found in Yerushalayim – tahor or tame
  return SV(h,262)}
 // 8:3 – a knife found
 function knifeSVG(li){let h=TTL(R("A knife found on Erev Pesach – may he slaughter right away?","סכין שנמצאת בארבעה עשר","מ׳האט געפונען א מעסער – מעג מען תיכף שעכטן דערמיט?"),li);
- const cols=[R("13 Nisan","בשלשה עשר","י״ג ניסן"),R("14 Nisan","בארבעה עשר","י״ד ניסן"),R("14 – Shabbos","ארבעה עשר שחל בשבת","י״ד – שבת"),R("15 Nisan","בחמשה עשר","ט״ו ניסן")];
+ const cols=[R("13 Nisan","י״ג ניסן","י״ג ניסן"),R("14 Nisan","י״ד ניסן","י״ד ניסן"),R("14 – Shabbos","י״ד שחל בשבת","י״ד – שבת"),R("15 Nisan","ט״ו ניסן","ט״ו ניסן")];
  const kn=[0,1,1,1],cl=[0,0,null,null];
  h+=KNIFE(X(60,li),102,.9)+CLEAVER(X(60,li),152,.9);
  cols.forEach((c,i)=>{const x=X(140+i*94,li,88);h+=T(x+44,72,L(c,li),{fs:12,c:"#37474f",fw:900});const cell=(y,v)=>`<rect x="${x}" y="${y}" width="88" height="40" rx="6" fill="${v===null?"#eceff1":v?G:GR}" fill-opacity="${v===null?1:.12}" stroke="${v===null?"#cfd8dc":v?G:GR}"/>`+T(x+44,y+25,v===null?"—":v?L(R("at once ✓","שוחט מיד ✓","גלייך ✓"),li):L(R("immerse","יטביל","טובלן"),li),{fs:12,c:v===null?"#b0bec5":v?G:GR,fw:900});h+=cell(82,kn[i])+cell(132,cl[i])});
