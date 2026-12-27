@@ -12,14 +12,14 @@ const DEF=`<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWid
 const ADDFIG=(map,mas="eruvin")=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig))x[Lg].s.push({fig:{t:a[0],svg:a[1]}});});});
 
 function bridgeSVG(li){const W=760;let h="";
- h+=T(W/2,24,L(R("'Pi tikra yored v'sosem' – the roof's edge closes like a wall","פי תקרה יורד וסותם","דער ראנד פונעם דאך ווערט ווי א וואנט"),li),{fs:15,c:"#1d3e7a",fw:800});
+ h+=T(W/2,24,L(R("'Pi tikra yored v'sosem' – the roof's edge closes like a wall","פי תקרה יורד וסותם","א צימער איבער דער גאס – מעג מען טראגן אונטער אים?"),li),{fs:15,c:"#1d3e7a",fw:800});
  h+=`<rect x="80" y="80" width="150" height="190" fill="#ffcc80" stroke="#e65100" stroke-width="2"/><rect x="530" y="80" width="150" height="190" fill="#ffcc80" stroke="#e65100" stroke-width="2"/>`;
- h+=`<rect x="230" y="80" width="300" height="70" fill="#a1887f" stroke="#5d4037" stroke-width="2"/>`+T(380,122,L(R("upper room","עלייה","אויבערשטער צימער"),li),{fs:14,c:"#fff"});
+ h+=`<rect x="230" y="80" width="300" height="70" fill="#a1887f" stroke="#5d4037" stroke-width="2"/>`+T(380,122,L(R("upper room","עלייה","א צימער אויבן"),li),{fs:14,c:"#fff"});
  h+=`<line x1="232" y1="152" x2="232" y2="270" stroke="#2e7d32" stroke-width="3" stroke-dasharray="6 5"/><line x1="528" y1="152" x2="528" y2="270" stroke="#2e7d32" stroke-width="3" stroke-dasharray="6 5"/>`;
  h+=`<rect x="232" y="240" width="296" height="30" fill="#bdbdbd" fill-opacity=".5"/>`+T(380,262,L(R("street below","רשות הרבים מתחת","די גאס אונטן"),li),{fs:13,c:"#555"});
  h+=T(380,200,L(R("Rabbi Yehuda: may carry here","רבי יהודה: מותר","רבי יהודה: מעג"),li),{fs:14,c:"#2e7d32"})+T(380,222,L(R("Chachamim: forbidden ✓","חכמים: אסור ✓","חכמים: אסור ✓"),li),{fs:13,c:"#c62828"});
  return `<svg viewBox="0 0 ${W} 285" xmlns="http://www.w3.org/2000/svg" style="direction:ltr">${h}</svg>`}
-ADDFIG({"9-4":[R("A room over the street","עלייה על גבי שני בתים","א צימער איבער דער גאס"),bridgeSVG]});
+ADDFIG({"9-4":[R("A room over the street","עלייה על גבי שני בתים","טראגן אונטער א צימער"),bridgeSVG]});
 
 try{const MM=window.MAS&&MAS.eruvin;if(MM)(window.PX.eruvin||[]).forEach(e=>{const i=MM.D.findIndex(x=>x.c===e.c&&x.m===e.m);if(i>=0&&MM.D[i]!==e)MM.D[i]=e});}catch(e){}
 })();

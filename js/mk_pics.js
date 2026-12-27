@@ -14,7 +14,7 @@ const SV=(W,H,h)=>`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/sv
 const MIR=(li,W,g)=>li?`<g transform="translate(${W},0) scale(-1,1)">${g}</g>`:g;
 // 1:1 – watering a thirsty field
 function kWater(li){const W=460,H=270;let h="",g="";const X=x=>li?W-x:x;
- h+=T(W/2,20,L(R("Chol HaMoed: watering a thirsty field so the crop isn't lost","חול המועד: משקין בית השלחין – שלא יפסיד","חול המועד: באוואסערן א דארשטיגע פעלד – עס זאל נישט פארלוירן ווערן"),li),{fs:12.5,c:NAVY,fw:800});
+ h+=T(W/2,20,L(R("Chol HaMoed: watering a thirsty field so the crop isn't lost","חול המועד: משקין בית השלחין – שלא יפסיד","א טרוקענע פעלד מעג מען באוואסערן חול המועד, עס זאל נישט קאליע ווערן"),li),{fs:12.5,c:NAVY,fw:800});
  g+=`<rect x="10" y="34" width="216" height="186" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2.5"/><rect x="234" y="34" width="216" height="186" rx="12" fill="#fdecea" stroke="${RED}" stroke-width="2.5"/>`;
  // left: spring flowing in a channel to the field
  g+=`<ellipse cx="50" cy="90" rx="24" ry="12" fill="#64b5f6"/><path d="M60 98 Q100 130 120 150 L190 150" stroke="#42a5f5" stroke-width="8" fill="none" stroke-linecap="round"/>`;
@@ -26,29 +26,29 @@ function kWater(li){const W=460,H=270;let h="",g="";const X=x=>li?W-x:x;
  for(let q=0;q<4;q++)g+=`<line x1="${370+q*14}" y1="${112}" x2="${366+q*14}" y2="${128}" stroke="#1e88e5" stroke-width="2.5"/>`;
  h+=MIR(li,W,g);
  h+=T(X(70),126,L(R("a spring","מעיין","א קוואל"),li),{fs:11,c:"#0d47a1",fw:800});
- h+=T(X(285),210,L(R("a deep well (kilon)","קילון","א טיפער ברונעם"),li),{fs:10.5,c:INK,fw:800})+T(X(390),210,L(R("rainwater pit","מי גשמים","רעגן-וואסער"),li),{fs:10.5,c:INK,fw:800});
- h+=T(X(118),240,L(R("from a spring – new or old ✓","ממעיין – בין חדש בין ישן ✓","פון א קוואל – נייע אדער אלטע ✓"),li),{fs:11.5,c:GRN,fw:800});
- h+=T(X(342),240,L(R("hard work to draw – not allowed ✗","טרחה יתירה – אסור ✗","שווערע ארבעט – אסור ✗"),li),{fs:11.5,c:RED,fw:800});
- h+=T(W/2,262,L(R("a field that depends on watering would be lost – so it is allowed","דבר האבד – התירו","א פעלד וואס דארף וואסער וואלט פארלוירן געגאנגען – דעריבער מותר"),li),{fs:10.5,c:"#555",fw:700});
+ h+=T(X(285),210,L(R("a deep well (kilon)","קילון","א טיפער גרוב"),li),{fs:10.5,c:INK,fw:800})+T(X(390),210,L(R("rainwater pit","מי גשמים","רעגן־וואסער"),li),{fs:10.5,c:INK,fw:800});
+ h+=T(X(118),240,L(R("from a spring – new or old ✓","ממעיין – בין חדש בין ישן ✓","פון א קוואל, ניי אדער אלט ✓"),li),{fs:11.5,c:GRN,fw:800});
+ h+=T(X(342),240,L(R("hard work to draw – not allowed ✗","טרחה יתירה – אסור ✗","אסור, ס׳איז צופיל ארבעט ✗"),li),{fs:11.5,c:RED,fw:800});
+ h+=T(W/2,262,L(R("a field that depends on watering would be lost – so it is allowed","דבר האבד – התירו","א פעלד וואס האט גענוג רעגן, באוואסערט מען נישט"),li),{fs:10.5,c:"#555",fw:700});
  return SV(W,H,h)}
 // 3:5 – mourning and Yom Tov
 function kMourn(li){const W=460,H=280;let h="",g="";const X=x=>li?W-x:x;
- h+=T(W/2,20,L(R("He buried his relative before Yom Tov – Yom Tov cancels the mourning","הקובר את מתו קודם לרגל – הרגל מבטל","ער האט באגראבן פאר יום טוב – יום טוב איז מבטל די אבילות"),li),{fs:12.5,c:NAVY,fw:800});
+ h+=T(W/2,20,L(R("He buried his relative before Yom Tov – Yom Tov cancels the mourning","הקובר את מתו קודם לרגל – הרגל מבטל","יום טוב מאכט בטל די אבילות וואס האט זיך אנגעהויבן פריער"),li),{fs:12.5,c:NAVY,fw:800});
  const row=(y,n)=>`<rect x="${20+n*42}" y="${y}" width="${(10-n)*42-4}" height="30" rx="6" fill="#fff3e0" stroke="${GOLD}" stroke-width="2"/>`;
  g+=row(56,3)+row(160,8);
  g+=`<rect x="20" y="56" width="${3*42-4}" height="30" rx="6" fill="#455a64" opacity=".85"/><rect x="20" y="160" width="${8*42-4}" height="30" rx="6" fill="#455a64" opacity=".85"/>`;
  h+=MIR(li,W,g);
  h+=T(X(20+1.5*42),76,L(R("3 days shiva","3 ימי שבעה","3 טעג שבעה"),li),{fs:10.5,c:"#fff",fw:800})+T(X(20+6.5*42-2),76,L(R("Yom Tov","רגל","יום טוב"),li),{fs:11,c:"#8a6d00",fw:800});
- h+=T(W/2,110,L(R("3 days before Yom Tov → the rest of shiva is cancelled","ג׳ ימים קודם לרגל – בטלה ממנו גזירת שבעה","3 טעג פאר יום טוב – דער רעשט פון שבעה ווערט בטל"),li),{fs:11.5,c:GRN,fw:800});
+ h+=T(W/2,110,L(R("3 days before Yom Tov – the rest of shiva is cancelled","ג׳ ימים קודם לרגל – בטלה ממנו גזירת שבעה","3 טעג פאר יום טוב: די שבעה ווערט בטל"),li),{fs:11.5,c:GRN,fw:800});
  h+=T(X(20+4*42),180,L(R("8 days of mourning","ח׳ ימים","8 טעג אבילות"),li),{fs:10.5,c:"#fff",fw:800})+T(X(20+9*42-2),180,L(R("Yom Tov","רגל","יום טוב"),li),{fs:11,c:"#8a6d00",fw:800});
- h+=T(W/2,214,L(R("8 days before Yom Tov → shloshim is cancelled too","ח׳ ימים קודם לרגל – בטלה גזירת שלשים","8 טעג פאר יום טוב – אויך שלושים ווערט בטל"),li),{fs:11.5,c:GRN,fw:800});
- h+=T(W/2,244,L(R("Shabbos counts and doesn't stop the mourning; Yom Tov stops it and doesn't count","שבת עולה ואינה מפסקת; רגלים מפסיקין ואינן עולין","שבת ציילט זיך און שטעלט נישט אפ; יום טוב שטעלט אפ און ציילט נישט"),li),{fs:10.5,c:INK,fw:700});
- h+=T(W/2,266,L(R("halacha: even one hour before Yom Tov cancels shiva","הלכה: אפילו שעה אחת קודם הרגל – בטלה שבעה","הלכה: אפילו איין שעה פאר יום טוב – ווערט שבעה בטל"),li),{fs:10.5,c:NAVY,fw:800});
+ h+=T(W/2,214,L(R("8 days before Yom Tov – shloshim is cancelled too","ח׳ ימים קודם לרגל – בטלה גזירת שלשים","8 טעג פאר יום טוב: אויך די שלושים ווערט בטל"),li),{fs:11.5,c:GRN,fw:800});
+ h+=T(W/2,244,L(R("Shabbos counts and doesn't stop the mourning; Yom Tov stops it and doesn't count","שבת עולה ואינה מפסקת; רגלים מפסיקין ואינן עולין","שבת ווערט גערעכנט אין די שבעה, אבער עס מאכט נישט בטל"),li),{fs:10.5,c:INK,fw:700});
+ h+=T(W/2,266,L(R("halacha: even one hour before Yom Tov cancels shiva","הלכה: אפילו שעה אחת קודם הרגל – בטלה שבעה","די הלכה איז אז אפילו איין שעה פאר יום טוב מאכט בטל די שבעה"),li),{fs:10.5,c:NAVY,fw:800});
  return SV(W,H,h)}
 
 // 3:1 – who may cut hair on Chol Hamoed
 function kHair(li){const W=460,H=300;let h="",g="";const X=x=>li?W-x:x;
- h+=T(W/2,20,L(R("Haircut on Chol Hamoed – only for one who couldn't before Yom Tov","מגלחין במועד – מי שלא היה יכול לגלח קודם","שערן זיך אויף חול המועד – נאר ווער ס׳האט נישט געקענט פאר יום טוב"),li),{fs:12,c:NAVY,fw:800});
+ h+=T(W/2,20,L(R("Haircut on Chol Hamoed – only for one who couldn't before Yom Tov","מגלחין במועד – מי שלא היה יכול לגלח קודם","חול המועד שערט זיך נאר ווער עס האט נישט געקענט פאר יום טוב"),li),{fs:12,c:NAVY,fw:800});
  const bx=(x,y)=>`<rect x="${x}" y="${y}" width="104" height="112" rx="10" fill="#e8f5e9" stroke="${GRN}" stroke-width="2.2"/>`;
  [12,124,236,348].forEach(x=>g+=bx(x,34));
  // overseas: ship
@@ -63,19 +63,19 @@ function kHair(li){const W=460,H=300;let h="",g="";const X=x=>li?W-x:x;
  g+=`<rect x="366" y="58" width="68" height="40" rx="4" fill="#f3e5c0" stroke="#8d6e63"/><path d="M362 60 L400 40 L438 60z" fill="#c0603a"/><circle cx="386" cy="112" r="7" fill="#f1c9a5"/><rect x="379" y="120" width="14" height="8" rx="3" fill="#263238"/><circle cx="414" cy="112" r="7" fill="#f1c9a5"/><rect x="407" y="120" width="14" height="8" rx="3" fill="#263238"/>`;
  h+=MIR(li,W,g);
  const lb=(x,a,b2)=>T(X(x),164,L(a,li),{fs:10.5,c:INK,fw:800})+T(X(x),180,L(b2,li),{fs:9.5,c:"#555",fw:700});
- h+=lb(64,R("back from overseas","הבא ממדינת הים","פון איבערן ים"),R("traveled for a need","יצא לצורך","געפארן פאר א צורך"));
- h+=lb(176,R("freed from captivity","מבית השביה","פון שביה"),R(" "," "," "));
+ h+=lb(64,R("back from overseas","הבא ממדינת הים","געקומען פון ים"),R("traveled for a need","יצא לצורך","נישט פון א שפאציר"));
+ h+=lb(176,R("freed from captivity","מבית השביה","ארויס פון שביה"),R(" "," "," "));
  h+=lb(288,R("out of prison","מבית האסורים","ארויס פון תפיסה"),R(" "," "," "));
- h+=lb(400,R("nidui lifted","מנודה שהתירו לו","נידוי אראפגענומען"),R("by the Chachamim","חכמים","דורך די חכמים"));
+ h+=lb(400,R("nidui lifted","מנודה שהתירו לו","א מנודה"),R("by the Chachamim","חכמים","מ׳האט אים מתיר געווען"));
  h+=`<rect x="12" y="200" width="436" height="56" rx="10" fill="#fdecea" stroke="${RED}" stroke-width="2.2"/>`;
- h+=T(W/2,222,L(R("✗ Everyone else may not – so no one waits for the Moed","✗ כל אדם – אסור, שלא יכנס לרגל כשהוא מנוול","✗ יעדער אנדערער טאר נישט – מ׳זאל נישט ווארטן ביזן מועד"),li),{fs:11,c:RED,fw:800});
- h+=T(W/2,242,L(R("and come into Yom Tov unkempt","",'און אריינקומען אין יום טוב נישט אפגעשוירן'),li),{fs:10,c:"#555",fw:700});
- h+=T(W/2,280,L(R("✓ These could not cut their hair before Yom Tov","✓ אלו – לא היה להם פנאי לגלח קודם","✓ די דאזיגע האבן נישט געקענט שערן פאר יום טוב"),li),{fs:11,c:GRN,fw:800});
+ h+=T(W/2,222,L(R("✗ Everyone else may not – so no one waits for the Moed","✗ כל אדם – אסור, שלא יכנס לרגל כשהוא מנוול","✗ אלע אנדערע טארן נישט, כדי מ׳זאל זיך שערן פאר יום טוב"),li),{fs:11,c:RED,fw:800});
+ h+=T(W/2,242,L(R("and come into Yom Tov unkempt","",'און נישט אריינגיין אין יום טוב מיט לאנגע האר'),li),{fs:10,c:"#555",fw:700});
+ h+=T(W/2,280,L(R("✓ These could not cut their hair before Yom Tov","✓ אלו – לא היה להם פנאי לגלח קודם","✓ אויך א נזיר, א מצורע, און ווער עס האט געהאט א נדר"),li),{fs:11,c:GRN,fw:800});
  return SV(W,H,h)}
 
 // 1:2 – public needs fixed on Chol Hamoed
 function kPublic(li){const W=460,H=280;let h="",g="";const X=x=>li?W-x:x;
- h+=T(W/2,20,L(R("On Chol Hamoed one may fix what the public needs","מתקנין צרכי הרבים במועד","אויף חול המועד מעג מען פאררעכטן וואס דער עולם דארף"),li),{fs:12,c:NAVY,fw:800});
+ h+=T(W/2,20,L(R("On Chol Hamoed one may fix what the public needs","מתקנין צרכי הרבים במועד","חול המועד מעג מען פאררעכטן וואס דער ציבור דארף"),li),{fs:12,c:NAVY,fw:800});
  [12,124,236,348].forEach(x=>g+=`<rect x="${x}" y="34" width="104" height="120" rx="10" fill="#e8f5e9" stroke="${GRN}" stroke-width="2.2"/>`);
  // water pool being cleaned
  g+=`<ellipse cx="64" cy="112" rx="40" ry="18" fill="#64b5f6" stroke="#5d4037" stroke-width="3"/><circle cx="50" cy="110" r="4" fill="#795548"/><circle cx="74" cy="116" r="3" fill="#795548"/><line x1="92" y1="60" x2="72" y2="104" stroke="#8d6e63" stroke-width="4"/><path d="M66 100 h14 l-3 10 h-8z" fill="#9e9e9e"/>`;
@@ -87,18 +87,18 @@ function kPublic(li){const W=460,H=280;let h="",g="";const X=x=>li?W-x:x;
  g+=`<rect x="360" y="126" width="80" height="10" fill="#a1887f"/><path d="M384 126 v-40 q16 -14 32 0 v40z" fill="#9e9e9e" stroke="#fff" stroke-width="5" stroke-dasharray="7 4"/>`;
  h+=MIR(li,W,g);
  const lb=(x,a,b2)=>T(X(x),174,L(a,li),{fs:10.5,c:INK,fw:800})+T(X(x),190,L(b2,li),{fs:9.5,c:"#555",fw:700});
- h+=lb(64,R("clean water pools","מתקנין מקוות המים","ריינמאכן וואסער-גריבער"),R("for everyone's use","של רבים","פאר יעדן"));
+ h+=lb(64,R("clean water pools","מתקנין מקוות המים","ריינמאכן וואסער-גריבער"),R("for everyone's use","של רבים","פונעם ציבור"));
  h+=lb(176,R("repair roads","מתקנין את הדרכים","פאררעכטן די וועגן"),R("and streets","והרחובות","און גאסן"));
  h+=lb(288,R("repair mikvaos","מתקנין המקוואות","פאררעכטן מקוואות"),R(" "," "," "));
- h+=lb(400,R("mark graves","מציינין את הקברות","צייכענען קברים"),R("with white lime","בסיד","מיט ווייסן קאלך"));
- h+=T(X(400),208,L(R("so kohanim keep away","שלא יטמאו","אז כהנים זאלן זיך היטן"),li),{fs:9.5,c:"#555",fw:700});
+ h+=lb(400,R("mark graves","מציינין את הקברות","צייכענען קברים"),R("with white lime","בסיד","מיט ווייסע קאלך"));
+ h+=T(X(400),208,L(R("so kohanim keep away","שלא יטמאו","כהנים זאלן וויסן"),li),{fs:9.5,c:"#555",fw:700});
  h+=`<rect x="12" y="222" width="436" height="44" rx="10" fill="#fff8e1" stroke="${GOLD}" stroke-width="2"/>`;
- h+=T(W/2,249,L(R("✓ Public needs are done on Chol Hamoed – everyone is free to help","✓ וכל צרכי הרבים – עושין במועד","✓ אלע צרכי רבים טוט מען אויף חול המועד"),li),{fs:11,c:GRN,fw:800});
+ h+=T(W/2,249,L(R("✓ Public needs are done on Chol Hamoed – everyone is free to help","✓ וכל צרכי הרבים – עושין במועד","✓ אלע צרכי רבים טוט מען חול המועד"),li),{fs:11,c:GRN,fw:800});
  return SV(W,H,h)}
 
 // 2:1 – olives already turned: load the first beam so they don't spoil
 function kOlive(li){const W=460,H=280;let h="",g="";const X=x=>li?W-x:x;
- h+=T(W/2,20,L(R("Olives turned before the Moed – they must not spoil","הפך את זיתיו – שלא יפסדו","די איילבערטן זענען שוין איבערגעקערט – זיי טארן נישט פארדארבן ווערן"),li),{fs:12,c:NAVY,fw:800});
+ h+=T(W/2,20,L(R("Olives turned before the Moed – they must not spoil","הפך את זיתיו – שלא יפסדו","די איילבערטן זענען שוין גרייט צו פרעסן, און ווערן קאליע אויב מ׳ווארט"),li),{fs:12,c:NAVY,fw:800});
  // step 1: pile of olives
  g+=`<rect x="12" y="34" width="140" height="150" rx="10" fill="#f3f5fa" stroke="#9aa8c4" stroke-width="2"/>`;
  g+=`<path d="M30 160 h104 l-8 -16 h-88z" fill="#8d6e63"/>`;
@@ -115,16 +115,16 @@ function kOlive(li){const W=460,H=280;let h="",g="";const X=x=>li?W-x:x;
  g+=`<path d="M392 150 q10 4 10 14" stroke="#c0a000" stroke-width="3" fill="none"/><path d="M394 164 h18 l-3 16 h-12z" fill="#d7ccc8" stroke="#8d6e63"/><ellipse cx="403" cy="164" rx="9" ry="3" fill="#f9a825"/>`;
  h+=MIR(li,W,g);
  h+=T(X(82),56,"1",{fs:16,c:NAVY,fw:900})+T(X(230),56,"2",{fs:16,c:RED,fw:900})+T(X(378),56,"3",{fs:16,c:NAVY,fw:900});
- h+=T(X(82),204,L(R("he turned his olives","הפך את זיתיו","ער האט זיי איבערגעקערט"),li),{fs:10,c:INK,fw:800});
+ h+=T(X(82),204,L(R("he turned his olives","הפך את זיתיו","ער האט זיי איבערגעדרייט"),li),{fs:10,c:INK,fw:800});
  h+=T(X(230),204,L(R("workers didn't come (or mourning)","פועלים הטעוהו (או אבל)","די ארבעטער זענען נישט געקומען"),li),{fs:9,c:INK,fw:800});
- h+=T(X(378),204,L(R("Rabbi Yehuda: only the first beam","ר׳ יהודה: קורה ראשונה","רבי יהודה: נאר דער ערשטער באלקן"),li),{fs:9.5,c:NAVY,fw:800});
- h+=T(W/2,232,L(R("…and leaves the rest until after the Moed – so the olives don't spoil","ומניח לאחר המועד – שלא יפסדו הזיתים","…און לאזט דאס איבריגע ביז נאכן מועד – זיי זאלן נישט פארדארבן ווערן"),li),{fs:10.5,c:"#555",fw:700});
- h+=T(W/2,256,L(R("✓ Rabbi Yose (halacha): he presses it all and seals the barrels as usual","✓ רבי יוסי (הלכה): זף וגומר וגף כדרכו","✓ רבי יוסי (הלכה): ער מעג אויספרעסן אלעס און פארמאכן די פעסער ווי געווענליך"),li),{fs:10,c:GRN,fw:800});
+ h+=T(X(378),204,L(R("Rabbi Yehuda: only the first beam","ר׳ יהודה: קורה ראשונה","רבי יהודה: ער פרעסט איין מאל"),li),{fs:9.5,c:NAVY,fw:800});
+ h+=T(W/2,232,L(R("…and leaves the rest until after the Moed – so the olives don't spoil","ומניח לאחר המועד – שלא יפסדו הזיתים","און די רעשט לאזט ער ביז נאכן מועד"),li),{fs:10.5,c:"#555",fw:700});
+ h+=T(W/2,256,L(R("✓ Rabbi Yose (halacha): he presses it all and seals the barrels as usual","✓ רבי יוסי (הלכה): זף וגומר וגף כדרכו","✓ די הלכה איז ווי רבי יוסי: ער פרעסט אויס אלעס און פארמאכט די פעסער"),li),{fs:10,c:GRN,fw:800});
  return SV(W,H,h)}
 
 // 1:4 – trapping moles and mice on Chol Hamoed
 function kMole(li){const W=460,H=270;let h="",g="";const X=x=>li?W-x:x;
- h+=T(W/2,20,L(R("Trapping moles and mice that ruin a field (Chol Hamoed)","צדין את האישות ואת העכברים","כאפן בלינדע ערד-חיות און מייז וואס צעשטערן א פעלד (חול המועד)"),li),{fs:12,c:NAVY,fw:800});
+ h+=T(W/2,20,L(R("Trapping moles and mice that ruin a field (Chol Hamoed)","צדין את האישות ואת העכברים","וויאזוי מעג מען חול המועד כאפן מייז וואס מאכן קאליע די פעלד?"),li),{fs:12,c:NAVY,fw:800});
  g+=`<rect x="12" y="34" width="210" height="150" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2.2"/><rect x="238" y="34" width="210" height="150" rx="12" fill="#fff8e1" stroke="${GOLD}" stroke-width="2.2"/>`;
  // orchard
  g+=`<rect x="22" y="128" width="190" height="18" fill="#a1887f"/>`;
@@ -136,15 +136,15 @@ function kMole(li){const W=460,H=270;let h="",g="";const X=x=>li?W-x:x;
  const mouse=(x,y)=>`<g transform="translate(${x},${y}) scale(1.7) translate(${-x},${-y})"><ellipse cx="${x}" cy="${y}" rx="11" ry="7" fill="#9e9e9e"/><circle cx="${x+10}" cy="${y-4}" r="4" fill="#9e9e9e"/><circle cx="${x+12}" cy="${y-5}" r="1.2" fill="#000"/><path d="M${x-11} ${y} q-10 2 -14 -4" stroke="#9e9e9e" stroke-width="2" fill="none"/></g>`;
  g+=`<ellipse cx="90" cy="148" rx="12" ry="5" fill="#3e2723"/>`+mouse(124,120)+`<ellipse cx="316" cy="148" rx="12" ry="5" fill="#3e2723"/>`+mouse(350,120);
  h+=MIR(li,W,g);
- h+=T(X(117),170,L(R("tree field","שדה האילן","א בוים-פעלד"),li),{fs:11,c:NAVY,fw:800})+T(X(343),170,L(R("grain field","שדה הלבן","א תבואה-פעלד"),li),{fs:11,c:"#8a6d00",fw:800});
+ h+=T(X(117),170,L(R("tree field","שדה האילן","א פעלד פון ביימער"),li),{fs:11,c:NAVY,fw:800})+T(X(343),170,L(R("grain field","שדה הלבן","א פעלד פון תבואה"),li),{fs:11,c:"#8a6d00",fw:800});
  h+=T(X(117),206,L(R("✓ Chachamim: the usual way","✓ חכמים: כדרכו","✓ חכמים: ווי געווענליך"),li),{fs:10.5,c:GRN,fw:800})+T(X(117),222,L(R("(the loss is bigger)","(הפסד מרובה)","(דער שאדן איז גרעסער)"),li),{fs:9.5,c:"#555",fw:700});
- h+=T(X(343),206,L(R("✓ only not the usual way","✓ שלא כדרכו","✓ נאר נישט ווי געווענליך"),li),{fs:10.5,c:"#8a6d00",fw:800})+T(X(343),222,L(R("(stick in a rod and wiggle it)","(נועץ שפוד ומקשקש)","(אריינשטעקן א שטעקן און שאקלען)"),li),{fs:9.5,c:"#555",fw:700});
- h+=T(W/2,254,L(R("Tanna Kamma: in both – only not the usual way","תנא קמא: בשתיהן – שלא כדרכו","תנא קמא: ביי ביידע – נאר נישט ווי געווענליך"),li),{fs:10,c:"#555",fw:700});
+ h+=T(X(343),206,L(R("✓ only not the usual way","✓ שלא כדרכו","✓ נאר נישט ווי געווענליך"),li),{fs:10.5,c:"#8a6d00",fw:800})+T(X(343),222,L(R("(stick in a rod and wiggle it)","(נועץ שפוד ומקשקש)","(מ׳שטעקט אריין א שטעקן און מ׳שאקלט)"),li),{fs:9.5,c:"#555",fw:700});
+ h+=T(W/2,254,L(R("Tanna Kamma: in both – only not the usual way","תנא קמא: בשתיהן – שלא כדרכו","דער ערשטער תנא: ביי ביידע נאר נישט ווי געווענליך"),li),{fs:10,c:"#555",fw:700});
  return SV(W,H,h)}
 
 // 1:3 – watering tree to tree on Chol Hamoed
 function kTrees(li){const W=460,H=270;let h="",g="";const X=x=>li?W-x:x;
- h+=T(W/2,20,L(R("Watering trees on Chol Hamoed (Rabbi Eliezer ben Yaakov)","מן האילן לאילן (רבי אליעזר בן יעקב)","וואסער פון בוים צו בוים (רבי אליעזר בן יעקב)"),li),{fs:12,c:NAVY,fw:800});
+ h+=T(W/2,20,L(R("Watering trees on Chol Hamoed (Rabbi Eliezer ben Yaakov)","מן האילן לאילן (רבי אליעזר בן יעקב)","א פעלד וואס האט גענוג רעגן: נאר די ביימער מעג מען באוואסערן"),li),{fs:12,c:NAVY,fw:800});
  g+=`<rect x="12" y="34" width="250" height="150" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2.2"/><rect x="274" y="34" width="174" height="150" rx="12" fill="#fdecea" stroke="${RED}" stroke-width="2.2"/>`;
  g+=`<rect x="22" y="140" width="230" height="14" fill="#a1887f"/>`;
  [60,200].forEach(x=>g+=`<rect x="${x-5}" y="96" width="10" height="46" fill="#6d4c41"/><circle cx="${x}" cy="84" r="24" fill="#66bb6a"/><ellipse cx="${x}" cy="146" rx="22" ry="5" fill="#4fc3f7"/>`);
@@ -152,16 +152,16 @@ function kTrees(li){const W=460,H=270;let h="",g="";const X=x=>li?W-x:x;
   g+=`<rect x="284" y="120" width="154" height="34" fill="#4fc3f7" opacity=".85"/><rect x="284" y="150" width="154" height="6" fill="#a1887f"/>`;
  for(let q=0;q<5;q++)g+=`<line x1="${300+q*30}" y1="120" x2="${300+q*30}" y2="98" stroke="#2e7d32" stroke-width="2.5"/>`;
  h+=MIR(li,W,g);
- h+=T(X(137),172,L(R("✓ lead the water from tree to tree","✓ מושכין מן האילן לאילן","✓ פירן דאס וואסער פון בוים צו בוים"),li),{fs:11,c:GRN,fw:800});
+ h+=T(X(137),172,L(R("✓ lead the water from tree to tree","✓ מושכין מן האילן לאילן","✓ וואסער פון בוים צו בוים"),li),{fs:11,c:GRN,fw:800});
  h+=T(X(361),76,"✗",{fs:26,c:RED,fw:900})+T(X(361),172,L(R("✗ not the whole field","✗ לא ישקה כל השדה","✗ נישט די גאנצע פעלד"),li),{fs:11,c:RED,fw:800});
- h+=T(W/2,208,L(R("Seeds not watered before the Moed – don't start now","זרעים שלא שתו לפני המועד – לא ישקם","זאמען וואס מ׳האט נישט געגאסן פארן מועד – נישט אנהייבן יעצט"),li),{fs:10.5,c:INK,fw:800});
+ h+=T(W/2,208,L(R("Seeds not watered before the Moed – don't start now","זרעים שלא שתו לפני המועד – לא ישקם","זאמען וואס האבן נישט געטרונקען פארן מועד, באוואסערט מען נישט"),li),{fs:10.5,c:INK,fw:800});
  h+=T(W/2,232,L(R("Chachamim permit both","וחכמים מתירין בזה ובזה","די חכמים זענען מתיר ביידע"),li),{fs:10,c:"#555",fw:700});
  h+=T(W/2,254,L(R("✓ Halacha like Rabbi Eliezer ben Yaakov","✓ הלכה כרבי אליעזר בן יעקב","✓ די הלכה איז ווי רבי אליעזר בן יעקב"),li),{fs:10.5,c:GRN,fw:800});
  return SV(W,H,h)}
 
 // 2:4 – moving things on Chol Hamoed
 function kMove(li){const W=460,H=270;let h="",g="";const X=x=>li?W-x:x;
- h+=T(W/2,20,L(R("Moving things on Chol Hamoed","מפנין מבית לבית?","אריבערטראגן זאכן חול המועד"),li),{fs:12.5,c:NAVY,fw:800});
+ h+=T(W/2,20,L(R("Moving things on Chol Hamoed","מפנין מבית לבית?","וואו מעג מען אריבערטראגן זאכן חול המועד?"),li),{fs:12.5,c:NAVY,fw:800});
  const house=(x,y,c)=>`<rect x="${x}" y="${y}" width="56" height="44" fill="${c}" stroke="#5d4037" stroke-width="1.6"/><path d="M${x-6} ${y} L${x+28} ${y-26} L${x+62} ${y}Z" fill="#a1887f" stroke="#5d4037" stroke-width="1.6"/><rect x="${x+21}" y="${y+18}" width="14" height="26" fill="#6d4c41"/>`;
  const box=(x,y)=>`<rect x="${x}" y="${y}" width="22" height="16" fill="#d7ccc8" stroke="#6d4c41" stroke-width="1.4"/><line x1="${x}" y1="${y+6}" x2="${x+22}" y2="${y+6}" stroke="#6d4c41"/>`;
  const arr=(x1,x2,y,c)=>`<path d="M${x1} ${y} L${x2} ${y}" stroke="${c}" stroke-width="3"/><path d="M${x2} ${y-6} L${x2+9} ${y} L${x2} ${y+6}Z" fill="${c}"/>`;
@@ -171,11 +171,11 @@ function kMove(li){const W=460,H=270;let h="",g="";const X=x=>li?W-x:x;
  g+=house(252,104,"#fff3e0")+house(380,104,"#fff3e0")+box(330,128)+arr(314,362,124,RED);
  g+=`<path d="M338 84 l18 18 M356 84 l-18 18" stroke="${RED}" stroke-width="4" stroke-linecap="round"/>`;
  h+=MIR(li,W,g);
- h+=T(X(117),62,L(R("same courtyard","באותה חצר","אין דעם זעלבן הויף"),li),{fs:10,c:"#5d4037",fw:800});
- h+=T(X(117),176,L(R("✓ within his courtyard","✓ בתוך חצירו","✓ אין זיין הויף"),li),{fs:11,c:GRN,fw:800});
+ h+=T(X(117),62,L(R("same courtyard","באותה חצר","איין הויף"),li),{fs:10,c:"#5d4037",fw:800});
+ h+=T(X(117),176,L(R("✓ within his courtyard","✓ בתוך חצירו","✓ אין זעלבן הויף"),li),{fs:11,c:GRN,fw:800});
  h+=T(X(343),176,L(R("✗ to a far house","✗ מבית לבית","✗ צו א ווייטן הויז"),li),{fs:11,c:RED,fw:800});
- h+=T(W/2,208,L(R("Buying a house, a slave or an animal – only for the Moed's needs","אין לוקחין בתים, עבדים ובהמה – אלא לצורך המועד","קויפן א הויז, א קנעכט אדער א בהמה – נאר פארן מועד"),li),{fs:10.5,c:INK,fw:800});
- h+=T(W/2,232,L(R("or if the seller has nothing to eat","או לצורך המוכר שאין לו מה יאכל","אדער ווען דער פארקויפער האט נישט וואס צו עסן"),li),{fs:10,c:"#555",fw:700});
+ h+=T(W/2,208,L(R("Buying a house, a slave or an animal – only for the Moed's needs","אין לוקחין בתים, עבדים ובהמה – אלא לצורך המועד","א הויז, עבדים אדער א בהמה קויפט מען נאר אויב מ׳דארף עס פארן מועד"),li),{fs:10.5,c:INK,fw:800});
+ h+=T(W/2,232,L(R("or if the seller has nothing to eat","או לצורך המוכר שאין לו מה יאכל","אדער אויב דער פארקויפער האט נישט וואס צו עסן"),li),{fs:10,c:"#555",fw:700});
  return SV(W,H,h)}
 
 // 3:3 – documents one may write on Chol Hamoed
@@ -197,7 +197,7 @@ function kDocs(li){const W=460,H=290;let h="";const X=x=>li?W-x:x;
 
 // 1:8 – sewing on Chol Hamoed: expert vs non-expert
 function kSew(li){const W=460,H=260;let h="",g="";const X=x=>li?W-x:x;
- h+=T(W/2,20,L(R("Sewing on Chol Hamoed","תופרין במועד","נייען חול המועד"),li),{fs:12.5,c:NAVY,fw:800});
+ h+=T(W/2,20,L(R("Sewing on Chol Hamoed","תופרין במועד","וויאזוי נייט מען חול המועד?"),li),{fs:12.5,c:NAVY,fw:800});
  g+=`<rect x="12" y="34" width="210" height="140" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2"/><rect x="238" y="34" width="210" height="140" rx="12" fill="#fff8e1" stroke="${GOLD}" stroke-width="2"/>`;
  g+=`<rect x="32" y="84" width="170" height="40" fill="#bbdefb" stroke="#64b5f6"/><rect x="258" y="84" width="170" height="40" fill="#bbdefb" stroke="#64b5f6"/>`;
  // ordinary (uneven) stitches of a non-expert
@@ -208,24 +208,24 @@ function kSew(li){const W=460,H=260;let h="",g="";const X=x=>li?W-x:x;
  h+=T(X(117),58,L(R("one who isn't an expert","ההדיוט","איינער וואס איז נישט קיין מומחה"),li),{fs:10.5,c:NAVY,fw:800});
  h+=T(X(343),58,L(R("an expert","האומן","א מומחה"),li),{fs:10.5,c:"#8a6d00",fw:800});
  h+=T(X(117),152,L(R("✓ sews his usual way","✓ תופר כדרכו","✓ נייט ווי געווענליך"),li),{fs:10.5,c:GRN,fw:800});
- h+=T(X(343),152,L(R("✓ only uneven stitches","✓ מכליב","✓ נאר אומגלייכע שטעך"),li),{fs:10.5,c:"#8a6d00",fw:800})+T(X(343),168,L(R("(like a dog's teeth)","(כשיני הכלב)","(ווי א הונט׳ס ציין)"),li),{fs:9,c:"#555",fw:700});
- h+=T(W/2,202,L(R("Beds: one may weave in new ropes ✓","מסרגין את המטות ✓","בעטן: מ׳מעג פלעכטן שטריק ✓"),li),{fs:10.5,c:INK,fw:800});
- h+=T(W/2,226,L(R("Rabbi Yose: only tighten old ones – the halacha is not like Rabbi Yose","רבי יוסי: מותחין – ואין הלכה כרבי יוסי","רבי יוסי: נאר צוציען די אלטע – די הלכה איז נישט ווי ער"),li),{fs:9.5,c:"#555",fw:700});
+ h+=T(X(343),152,L(R("✓ only uneven stitches","✓ מכליב","✓ נאר קרומע שטעך"),li),{fs:10.5,c:"#8a6d00",fw:800})+T(X(343),168,L(R("(like a dog's teeth)","(כשיני הכלב)","(ווי די ציין פון א הונט)"),li),{fs:9,c:"#555",fw:700});
+ h+=T(W/2,202,L(R("Beds: one may weave in new ropes ✓","מסרגין את המטות ✓","מ׳מעג פלעכטן די שטריק פון א בעט ✓"),li),{fs:10.5,c:INK,fw:800});
+ h+=T(W/2,226,L(R("Rabbi Yose: only tighten old ones – the halacha is not like Rabbi Yose","רבי יוסי: מותחין – ואין הלכה כרבי יוסי","רבי יוסי: מ׳מעג נאר אנציען לויזע שטריק. די הלכה איז נישט ווי ער"),li),{fs:9.5,c:"#555",fw:700});
  return SV(W,H,h)}
 
 // 2:2 – wine left in the pit when trouble came
 function kWinePit(li){const W=460,H=270;let h="",g="";const X=x=>li?W-x:x;
- h+=T(W/2,20,L(R("His wine was in the pit when trouble came (Chol Hamoed)","מי שהיה יינו בתוך הבור","זיין וויין איז געווען אין בור ווען א צרה איז געקומען"),li),{fs:11,c:NAVY,fw:800});
+ h+=T(W/2,20,L(R("His wine was in the pit when trouble came (Chol Hamoed)","מי שהיה יינו בתוך הבור","זיין וויין איז נאך אין גרוב, און ער איז געווארן אן אבל"),li),{fs:11,c:NAVY,fw:800});
  g+=`<rect x="12" y="34" width="210" height="160" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2"/><rect x="238" y="34" width="210" height="160" rx="12" fill="#f4f8fc" stroke="#90a4ae" stroke-width="2"/>`;
  const pit=(x)=>`<path d="M${x-50} 130 L${x-40} 170 L${x+40} 170 L${x+50} 130 Z" fill="#8d6e63" stroke="#5d4037" stroke-width="2"/><path d="M${x-44} 140 L${x-37} 166 L${x+37} 166 L${x+44} 140 Z" fill="#7b1f3a"/>`;
  const barrel=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="16" ry="6" fill="#a1887f"/><rect x="${x-16}" y="${y}" width="32" height="38" fill="#bcaaa4" stroke="#6d4c41" stroke-width="1.6"/><ellipse cx="${x}" cy="${y}" rx="16" ry="6" fill="#6d4c41"/>`;
  g+=pit(70)+barrel(160,88)+barrel(196,96)+`<path d="M98 126 Q130 80 146 92" fill="none" stroke="#7b1f3a" stroke-width="3"/>`;
  g+=pit(343)+[0,1,2,3,4].map(q=>`<rect x="${291+q*21}" y="122" width="19" height="8" fill="#d7a86e" stroke="#8d6e63"/>`).join("");
  h+=MIR(li,W,g);
- h+=T(X(117),58,L(R("Rabbi Yose ✓","רבי יוסי ✓","רבי יוסי ✓"),li),{fs:11,c:GRN,fw:800})+T(X(117),76,L(R("pour into barrels, finish and seal","זולף וגומר וגף כדרכו","אריינגיסן, ענדיגן און פארמאכן"),li),{fs:9.5,c:INK,fw:800});
+ h+=T(X(117),58,L(R("Rabbi Yose ✓","רבי יוסי ✓","רבי יוסי ✓"),li),{fs:11,c:GRN,fw:800})+T(X(117),76,L(R("pour into barrels, finish and seal","זולף וגומר וגף כדרכו","אפגיסן אין פעסער און פארמאכן"),li),{fs:9.5,c:INK,fw:800});
  h+=T(X(343),58,L(R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),li),{fs:11,c:NAVY,fw:800})+T(X(343),76,L(R("only cover the pit with boards","עושה לו לוחים","נאר צודעקן מיט ברעטער"),li),{fs:9.5,c:INK,fw:800});
- h+=T(W/2,214,L(R("Why at all? – so the wine won't spoil (a loss)","כדי שלא יחמיץ","פארוואס? – דער וויין זאל נישט ווערן זויער"),li),{fs:10.5,c:INK,fw:800});
- h+=T(W/2,240,L(R("Mourning, an accident, or the workers let him down","אבל, אונס, או שהטעוהו פועלים","אבילות, אן אונס, אדער די ארבעטער האבן אים אפגענארט"),li),{fs:9.5,c:"#555",fw:700});
+ h+=T(W/2,214,L(R("Why at all? – so the wine won't spoil (a loss)","כדי שלא יחמיץ","דער וויין זאל נישט ווערן זויער"),li),{fs:10.5,c:INK,fw:800});
+ h+=T(W/2,240,L(R("Mourning, an accident, or the workers let him down","אבל, אונס, או שהטעוהו פועלים","דאס זעלבע איז אויב די ארבעטער זענען נישט געקומען"),li),{fs:9.5,c:"#555",fw:700});
  return SV(W,H,h)}
 
 // 3:2 – who may wash clothes on Chol Hamoed
@@ -239,30 +239,30 @@ function kWash(li){const W=460,H=300;let h="",g="";const X=x=>li?W-x:x;
   [R("nidui or a vow – released on the Moed","מנודה שהתירוהו / נשאל לחכם והותר","א מנודה אדער א נדר – מתיר געווען אויפן מועד"),"✓"],
   [R("hand towels, barbers' cloths, bath towels","מטפחות הידים, הספרים והספג","הענט־טיכער, שערער׳ס טיכער, באד־טיכער"),"✓"],
   [R("those going up from tumah to taharah","העולים מטומאה לטהרה","די וואס ווערן טהור"),"✓"],
-  [R("linen clothes / one who has only one shirt","בגדי פשתן / מי שאין לו אלא חלוק אחד","ליינענע קליידער / ווער ס׳האט נאר איין העמד"),"✓"],
+  [R("linen clothes / one who has only one shirt","בגדי פלאקס / מי שאין לו אלא חלוק אחד","ליינענע קליידער / ווער ס׳האט נאר איין העמד"),"✓"],
   [R("everyone else","ושאר כל אדם","אלע אנדערע"),"✗"]];
  C.forEach((c,i)=>{const y=92+i*34;const ok=c[1]=="✓";h+=`<rect x="20" y="${y}" width="420" height="28" rx="7" fill="${ok?"#e8f5e9":"#fdecea"}" stroke="${ok?GRN:RED}" stroke-width="1.2"/>`+T(X(215),y+19,L(c[0],li),{fs:9.8,c:INK,fw:800})+T(X(420),y+20,c[1],{fs:15,c:ok?GRN:RED,fw:900});});
  return SV(W,H,h)}
 
 // 3:4 – writing on Chol Hamoed: sefarim and loan documents
 function kWrite(li){const W=460,H=270;let h="";const X=x=>li?W-x:x;
- h+=T(W/2,20,L(R("Writing on Chol Hamoed","אין כותבין במועד","שרייבן חול המועד"),li),{fs:12.5,c:NAVY,fw:800});
+ h+=T(W/2,20,L(R("Writing on Chol Hamoed","אין כותבין במועד","וואס שרייבט מען נישט חול המועד?"),li),{fs:12.5,c:NAVY,fw:800});
  const torah=(x,y)=>`<rect x="${x-20}" y="${y}" width="40" height="44" fill="#fff8e1" stroke="#8d6e63" stroke-width="1.6"/><rect x="${x-28}" y="${y-6}" width="9" height="56" rx="4" fill="#6d4c41"/><rect x="${x+19}" y="${y-6}" width="9" height="56" rx="4" fill="#6d4c41"/>`;
  const tef=(x,y)=>`<rect x="${x-16}" y="${y+6}" width="32" height="32" rx="2" fill="#212121"/><rect x="${x-22}" y="${y+36}" width="44" height="7" fill="#212121"/>`;
  const mez=(x,y)=>`<rect x="${x-7}" y="${y}" width="14" height="48" rx="4" fill="#bcaaa4" stroke="#6d4c41" stroke-width="1.5"/><text x="${x}" y="${y+18}" text-anchor="middle" font-size="11" font-weight="800" fill="#4e342e" font-family="Frank Ruhl Libre,serif">ש</text>`;
  h+=`<rect x="20" y="34" width="420" height="120" rx="12" fill="#fdecea" stroke="${RED}" stroke-width="1.8"/>`;
  [[X(100),torah,R("Sefer Torah","ספר תורה","ספר תורה")],[X(230),tef,R("tefillin","תפילין","תפילין")],[X(360),mez,R("mezuzah","מזוזה","מזוזה")]].forEach(([x,f,n])=>{h+=f(x,50)+T(x,120,L(n,li),{fs:10.5,c:INK,fw:800});});
- h+=T(W/2,144,L(R("✗ not written – not even one letter fixed","✗ אין כותבין, ואין מגיהין אפילו אות אחת","✗ מ׳שרייבט נישט – אפילו נישט פאררעכטן איין אות"),li),{fs:10,c:RED,fw:800});
+ h+=T(W/2,144,L(R("✗ not written – not even one letter fixed","✗ אין כותבין, ואין מגיהין אפילו אות אחת","✗ מ׳שרייבט נישט, און מ׳פאררעכט נישט אפילו איין אות"),li),{fs:10,c:RED,fw:800});
  h+=`<rect x="20" y="164" width="420" height="94" rx="12" fill="#f4f8fc" stroke="${NAVY}" stroke-width="1.4"/>`;
- h+=T(W/2,186,L(R("A loan document – normally not (write it after the Moed)","שטרי חוב – אין כותבין","א שטר חוב – געווענליך נישט (נאכן מועד)"),li),{fs:10.5,c:INK,fw:800});
- h+=T(W/2,210,L(R("✓ if the lender won't trust him without one","✓ אם אינו מאמינו","✓ אויב דער מלוה גלייבט אים נישט"),li),{fs:10.5,c:GRN,fw:800});
- h+=T(W/2,232,L(R("✓ or the scribe has nothing to eat","✓ או שאין לו מה יאכל","✓ אדער דער סופר האט נישט וואס צו עסן"),li),{fs:10.5,c:GRN,fw:800});
- h+=T(W/2,250,L(R("(Rabbi Yehuda: tefillin and mezuzos for himself – allowed)","(רבי יהודה: כותב אדם תפילין ומזוזות לעצמו)","(רבי יהודה: תפילין און מזוזות פאר זיך אליין – מעג מען)"),li),{fs:9,c:"#555",fw:700});
+ h+=T(W/2,186,L(R("A loan document – normally not (write it after the Moed)","שטרי חוב – אין כותבין","א שטר חוב שרייבט מען אויך נישט, נאר אין די צוויי פעלער:"),li),{fs:10.5,c:INK,fw:800});
+ h+=T(W/2,210,L(R("✓ if the lender won't trust him without one","✓ אם אינו מאמינו","✓ דער מלוה גלייבט אים נישט"),li),{fs:10.5,c:GRN,fw:800});
+ h+=T(W/2,232,L(R("✓ or the scribe has nothing to eat","✓ או שאין לו מה יאכל","✓ דער סופר האט נישט וואס צו עסן"),li),{fs:10.5,c:GRN,fw:800});
+ h+=T(W/2,250,L(R("(Rabbi Yehuda: tefillin and mezuzos for himself – allowed)","(רבי יהודה: כותב אדם תפילין ומזוזות לעצמו)","(רבי יהודה: תפילין און מזוזות פאר זיך אליין מעג מען)"),li),{fs:9,c:"#555",fw:700});
  return SV(W,H,h)}
 
 // 2:3 – bringing in produce and lifting flax
 function kFlax(li){const W=460,H=260;let h="",g="";const X=x=>li?W-x:x;
- h+=T(W/2,20,L(R("Work allowed on Chol Hamoed – to prevent a loss","מפני הפסד – מותר במועד","ארבעט וואס מ׳מעג חול המועד – כדי נישט צו פארלירן"),li),{fs:11,c:NAVY,fw:800});
+ h+=T(W/2,20,L(R("Work allowed on Chol Hamoed – to prevent a loss","מפני הפסד – מותר במועד","וואס מעג מען טון חול המועד, מ׳זאל נישט האבן קיין שאדן?"),li),{fs:11,c:NAVY,fw:800});
  g+=`<rect x="12" y="34" width="210" height="130" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2"/><rect x="238" y="34" width="210" height="130" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2"/>`;
  // sacks brought into a house
  g+=`<rect x="140" y="70" width="60" height="50" fill="#fff3e0" stroke="#8d6e63" stroke-width="1.6"/><path d="M134 70 L170 46 L206 70Z" fill="#a1887f"/><rect x="162" y="94" width="16" height="26" fill="#6d4c41"/>`;
@@ -272,16 +272,16 @@ function kFlax(li){const W=460,H=260;let h="",g="";const X=x=>li?W-x:x;
  for(let q=0;q<6;q++)g+=`<line x1="${300+q*12}" y1="66" x2="${304+q*12}" y2="100" stroke="#c0a060" stroke-width="3"/>`;
  g+=`<path d="M346 96 L346 62" stroke="${GRN}" stroke-width="3"/><path d="M340 64 L346 54 L352 64Z" fill="${GRN}"/>`;
  h+=MIR(li,W,g);
- h+=T(X(117),152,L(R("✓ bring produce in – because of thieves","✓ מכניס פירותיו מפני הגנבים","✓ אריינברענגען די פירות – צוליב גנבים"),li),{fs:9.5,c:GRN,fw:800});
+ h+=T(X(117),152,L(R("✓ bring produce in – because of thieves","✓ מכניס פירותיו מפני הגנבים","✓ אריינברענגען פירות, צוליב גנבים"),li),{fs:9.5,c:GRN,fw:800});
  h+=T(X(343),152,L(R("✓ lift flax out of the soak – so it won't spoil","✓ שולה פשתנו מן המשרה","✓ ארויסנעמען דעם פלאקס פון וואסער"),li),{fs:9.5,c:GRN,fw:800});
  h+=`<rect x="20" y="180" width="420" height="68" rx="12" fill="#fdecea" stroke="${RED}" stroke-width="1.6"/>`;
- h+=T(W/2,202,L(R("✗ But if he planned his work for the Moed on purpose","✗ ובלבד שלא יכוין מלאכתו במועד","✗ אבער אויב ער האט עס אפגעלייגט אויפן מועד בכוונה"),li),{fs:10,c:RED,fw:800});
- h+=T(W/2,226,L(R("– it must be lost (beis din makes it hefker)","– יאבדו","– מאכט בית דין עס הפקר"),li),{fs:10,c:INK,fw:700});
+ h+=T(W/2,202,L(R("✗ But if he planned his work for the Moed on purpose","✗ ובלבד שלא יכוין מלאכתו במועד","✗ אבער אויב ער האט בכוונה געווארט דערמיט אויפן מועד"),li),{fs:10,c:RED,fw:800});
+ h+=T(W/2,226,L(R("– it must be lost (beis din makes it hefker)","– יאבדו","מאכט עס בית דין הפקר"),li),{fs:10,c:INK,fw:700});
  return SV(W,H,h)}
 
 // 2:5 – covering drying figs; selling privately
 function kFigs(li){const W=460,H=260;let h="",g="";const X=x=>li?W-x:x;
- h+=T(W/2,20,L(R("Drying figs in the field – rain is coming","מחפין את הקציעות בקש","פייגן טריקענען זיך אין פעלד – ס׳קומט רעגן"),li),{fs:11.5,c:NAVY,fw:800});
+ h+=T(W/2,20,L(R("Drying figs in the field – rain is coming","מחפין את הקציעות בקש","פייגן ליגן אין פעלד צו טרוקענען, און עס קומט א רעגן"),li),{fs:11.5,c:NAVY,fw:800});
  g+=`<rect x="12" y="34" width="210" height="130" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2"/><rect x="238" y="34" width="210" height="130" rx="12" fill="#f4f8fc" stroke="#90a4ae" stroke-width="2"/>`;
  const fig=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="8" ry="7" fill="#6a1b9a" opacity=".85"/>`;
  for(let q=0;q<6;q++)g+=fig(50+q*24,124);
@@ -289,16 +289,16 @@ function kFigs(li){const W=460,H=260;let h="",g="";const X=x=>li?W-x:x;
  for(let q=0;q<4;q++)g+=`<line x1="${60+q*36}" y1="52" x2="${56+q*36}" y2="66" stroke="#1e88e5" stroke-width="2.4" stroke-linecap="round"/>`;
  for(let r=0;r<3;r++)for(let q=0;q<5-r;q++)g+=fig(296+q*18+r*9,128-r*12);
  h+=MIR(li,W,g);
- h+=T(X(117),152,L(R("Tanna Kamma: cover thinly with straw","תנא קמא: מחפין בקש","תנא קמא: צודעקן מיט שטרוי"),li),{fs:10,c:NAVY,fw:800});
- h+=T(X(343),58,L(R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),li),{fs:10.5,c:NAVY,fw:800})+T(X(343),152,L(R("may even pile them up thick","אף מעבין","מ׳מעג זיי אפילו אנהויפן"),li),{fs:10,c:INK,fw:800});
+ h+=T(X(117),152,L(R("Tanna Kamma: cover thinly with straw","תנא קמא: מחפין בקש","מ׳דעקט זיי צו מיט שטרוי"),li),{fs:10,c:NAVY,fw:800});
+ h+=T(X(343),58,L(R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),li),{fs:10.5,c:NAVY,fw:800})+T(X(343),152,L(R("may even pile them up thick","אף מעבין","מ׳לייגט זיי איינס אויפן אנדערן"),li),{fs:10,c:INK,fw:800});
  h+=`<rect x="20" y="178" width="420" height="70" rx="12" fill="#fff8e1" stroke="${GOLD}" stroke-width="1.4"/>`;
- h+=T(W/2,200,L(R("Sellers of produce, clothes and utensils – sell quietly, for the Moed's needs","מוכרי פירות כסות וכלים – מוכרין בצנעא לצורך המועד","פארקויפער פון פירות, קליידער און כלים – שטילערהייט, פארן מועד"),li),{fs:9.5,c:INK,fw:800});
- h+=T(W/2,226,L(R("hunters, grain-pounders and bean-grinders – quietly, for the Moed","הציידין והדשושות והגרוסות – בצנעא לצורך המועד","יעגער, די וואס שטויסן ווייץ און מאלן בעבלעך – שטילערהייט"),li),{fs:9.5,c:"#555",fw:700});
+ h+=T(W/2,200,L(R("Sellers of produce, clothes and utensils – sell quietly, for the Moed's needs","מוכרי פירות כסות וכלים – מוכרין בצנעא לצורך המועד","פירות, קליידער און כלים פארקויפט מען שטילערהייט, פארן מועד"),li),{fs:9.5,c:INK,fw:800});
+ h+=T(W/2,226,L(R("hunters, grain-pounders and bean-grinders – quietly, for the Moed","הציידין והדשושות והגרוסות – בצנעא לצורך המועד","אויך כאפן פיש און צעשטויסן ווייץ טוט מען שטילערהייט"),li),{fs:9.5,c:"#555",fw:700});
  return SV(W,H,h)}
 
 // 1:7 – no weddings on Chol Hamoed
 function kChuppah(li){const W=460,H=270;let h="",g="";const X=x=>li?W-x:x;
- h+=T(W/2,20,L(R("Don't mix one simcha with another","אין מערבין שמחה בשמחה","מ׳מישט נישט איין שמחה מיט א צווייטע"),li),{fs:12,c:NAVY,fw:800});
+ h+=T(W/2,20,L(R("Don't mix one simcha with another","אין מערבין שמחה בשמחה","מ׳האט נישט חתונה חול המועד, מ׳מישט נישט צוזאמען צוויי שמחות"),li),{fs:12,c:NAVY,fw:800});
  const ch=(x,col)=>`<line x1="${x-46}" y1="64" x2="${x-46}" y2="140" stroke="#8d6e63" stroke-width="4"/><line x1="${x+46}" y1="64" x2="${x+46}" y2="140" stroke="#8d6e63" stroke-width="4"/><path d="M${x-54} 64 q54 -26 108 0 z" fill="${col}" stroke="#5d4037" stroke-width="1.5"/><path d="M${x-50} 66 h100" stroke="${GOLD}" stroke-width="3"/>`;
  g+=`<rect x="12" y="32" width="210" height="160" rx="12" fill="#fdecea" stroke="${RED}" stroke-width="2"/><rect x="238" y="32" width="210" height="160" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2"/>`;
  g+=ch(117,"#e3f2fd")+`<path d="M80 72 l74 64 M154 72 l-74 64" stroke="${RED}" stroke-width="4"/>`;
@@ -307,15 +307,15 @@ function kChuppah(li){const W=460,H=270;let h="",g="";const X=x=>li?W-x:x;
  h+=T(X(117),162,L(R("✗ a chasuna on Chol Hamoed","✗ אין נושאין נשים במועד","✗ א חתונה אין חול המועד"),li),{fs:10.5,c:RED,fw:800});
  h+=T(X(117),180,L(R("not even an almanah or yibum","לא בתולות ולא אלמנות ולא מייבמין","אפילו נישט אן אלמנה אדער יבום"),li),{fs:9,c:INK,fw:700});
  h+=T(X(343),162,L(R("✓ after Yom Tov","✓ לאחר המועד","✓ נאך יום טוב"),li),{fs:10.5,c:GRN,fw:800});
- h+=T(X(343),180,L(R("the Yom Tov simcha stays whole","שמחת הרגל בפני עצמה","די שמחה פון יום טוב בלייבט גאנץ"),li),{fs:9,c:INK,fw:700});
+ h+=T(X(343),180,L(R("the Yom Tov simcha stays whole","שמחת הרגל בפני עצמה","יום טוב פריידט מען זיך מיטן יום טוב"),li),{fs:9,c:INK,fw:700});
  h+=`<rect x="20" y="204" width="420" height="54" rx="12" fill="#fff8e1" stroke="${GOLD}" stroke-width="1.4"/>`;
- h+=T(W/2,226,L(R("✓ he may remarry his own divorced wife – a smaller simcha","✓ אבל מחזיר הוא את גרושתו","✓ ער מעג צוריקנעמען זיין גרושה – א קלענערע שמחה"),li),{fs:9.5,c:GRN,fw:800});
- h+=T(W/2,246,L(R("“You shall rejoice in your Chag” – not in your wife","ושמחת בחגך – ולא באשתך","ושמחת בחגך – נישט מיט דיין ווייב"),li),{fs:9,c:"#555",fw:700});
+ h+=T(W/2,226,L(R("✓ he may remarry his own divorced wife – a smaller simcha","✓ אבל מחזיר הוא את גרושתו","✓ צוריקנעמען זיין גרושה מעג ער, ס׳איז א קלענערע שמחה"),li),{fs:9.5,c:GRN,fw:800});
+ h+=T(W/2,246,L(R("“You shall rejoice in your Chag” – not in your wife","ושמחת בחגך – ולא באשתך","״ושמחת בחגך״: מיטן יום טוב, נישט מיט א חתונה"),li),{fs:9,c:"#555",fw:700});
  return SV(W,H,h)}
 
 // 1:6 – graves and coffins on Chol Hamoed
 function kGrave(li){const W=460,H=250;let h="",g="";const X=x=>li?W-x:x;
- h+=T(W/2,20,L(R("Burial needs on Chol Hamoed","צרכי קבורה במועד","קבורה זאכן אין חול המועד"),li),{fs:12,c:NAVY,fw:800});
+ h+=T(W/2,20,L(R("Burial needs on Chol Hamoed","צרכי קבורה במועד","וואס מעג מען גרייטן חול המועד פאר א נפטר?"),li),{fs:12,c:NAVY,fw:800});
  g+=`<rect x="12" y="32" width="140" height="140" rx="12" fill="#fdecea" stroke="${RED}" stroke-width="2"/><rect x="160" y="32" width="140" height="140" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2"/><rect x="308" y="32" width="140" height="140" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2"/>`;
  // new grave being dug, with spade, crossed
  g+=`<path d="M30 120 h104" stroke="#8d6e63" stroke-width="4"/><rect x="52" y="120" width="60" height="22" fill="#5d4037"/><line x1="120" y1="70" x2="108" y2="118" stroke="#6d4c41" stroke-width="4"/><path d="M102 112 l14 4 l-4 12 l-14 -4z" fill="#9e9e9e"/><path d="M40 60 l84 70 M124 60 l-84 70" stroke="${RED}" stroke-width="3.5"/>`;
@@ -325,16 +325,16 @@ function kGrave(li){const W=460,H=250;let h="",g="";const X=x=>li?W-x:x;
  g+=`<rect x="328" y="88" width="100" height="34" rx="2" fill="#a1887f" stroke="#5d4037" stroke-width="2"/><rect x="324" y="78" width="108" height="12" rx="2" fill="#8d6e63" stroke="#5d4037" stroke-width="2"/><line x1="340" y1="100" x2="416" y2="100" stroke="#6d4c41" stroke-width="1"/><line x1="340" y1="110" x2="416" y2="110" stroke="#6d4c41" stroke-width="1"/>`;
  h+=MIR(li,W,g);
  h+=T(X(82),154,L(R("✗ dig a new grave","✗ אין חופרין קברות","✗ גראבן א נייעם קבר"),li),{fs:9.5,c:RED,fw:800});
- h+=T(X(230),154,L(R("✓ adjust an existing one","✓ מחנכין את הכוכין","✓ צופאסן אן אלטן"),li),{fs:9.5,c:GRN,fw:800});
- h+=T(X(378),154,L(R("✓ a coffin – when needed now","✓ ארון והמת בחצר","✓ אן ארון – ווען מ׳דארף יעצט"),li),{fs:9.5,c:GRN,fw:800});
+ h+=T(X(230),154,L(R("✓ adjust an existing one","✓ מחנכין את הכוכין","✓ גרעסער מאכן א קבר"),li),{fs:9.5,c:GRN,fw:800});
+ h+=T(X(378),154,L(R("✓ a coffin – when needed now","✓ ארון והמת בחצר","✓ אן ארון, ווען מ׳דארף"),li),{fs:9.5,c:GRN,fw:800});
  h+=`<rect x="20" y="186" width="420" height="52" rx="12" fill="#fff8e1" stroke="${GOLD}" stroke-width="1.4"/>`;
- h+=T(W/2,206,L(R("A new grave is for someone who will die later – that can wait","קברות – למת שימות אחר המועד","א נייער קבר איז פאר שפעטער – דאס קען ווארטן"),li),{fs:9.5,c:INK,fw:800});
- h+=T(W/2,226,L(R("A coffin while the niftar is in the courtyard – it's clear what it's for","ארון והמת בחצר – ניכר לכל","אן ארון ווען דער נפטר איז אין הויף – מ׳זעט פאר וואס"),li),{fs:9,c:"#555",fw:700});
+ h+=T(W/2,206,L(R("A new grave is for someone who will die later – that can wait","קברות – למת שימות אחר המועד","א נייער קבר איז פאר איינעם וואס לעבט נאך, דאס קען ווארטן"),li),{fs:9.5,c:INK,fw:800});
+ h+=T(W/2,226,L(R("A coffin while the niftar is in the courtyard – it's clear what it's for","ארון והמת בחצר – ניכר לכל","אן ארון מאכט מען ווען דער נפטר ליגט אין דעם הויף"),li),{fs:9,c:"#555",fw:700});
  return SV(W,H,h)}
 
 // 1:10 – fixing like a non-expert, not like a craftsman
 function kAmateur(li){const W=460,H=300;let h="",g="";const X=x=>li?W-x:x;
- h+=T(W/2,20,L(R("On Chol Hamoed: fix it like a non-expert – not like a craftsman","כהדיוט – ולא כאומן","אין חול המועד: ווי א פשוט׳ער מענטש – נישט ווי א בעל מלאכה"),li),{fs:11,c:NAVY,fw:800});
+ h+=T(W/2,20,L(R("On Chol Hamoed: fix it like a non-expert – not like a craftsman","כהדיוט – ולא כאומן","חול המועד פאררעכט מען ווי א פשוט׳ער מענטש, נישט ווי א בעל מלאכה"),li),{fs:11,c:NAVY,fw:800});
  g+=`<rect x="12" y="34" width="210" height="104" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2"/><rect x="238" y="34" width="210" height="104" rx="12" fill="#fdecea" stroke="${RED}" stroke-width="2"/>`;
  g+=`<rect x="12" y="146" width="210" height="104" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2"/><rect x="238" y="146" width="210" height="104" rx="12" fill="#fdecea" stroke="${RED}" stroke-width="2"/>`;
  // roof + crooked railing
@@ -347,15 +347,15 @@ function kAmateur(li){const W=460,H=300;let h="",g="";const X=x=>li?W-x:x;
  h+=MIR(li,W,g);
  h+=T(X(117),56,L(R("✓ a simple railing","✓ מעקה כהדיוט","✓ א פשוט׳ער מעקה"),li),{fs:10.5,c:GRN,fw:800});
  h+=T(X(343),56,L(R("✗ a craftsman's railing","✗ כאומן","✗ ווי א בעל מלאכה"),li),{fs:10.5,c:RED,fw:800});
- h+=T(X(117),168,L(R("✓ smooth a roof crack by hand or foot","✓ מעגילין ביד וברגל","✓ גלעטן מיט דער האנט אדער פוס"),li),{fs:9.5,c:GRN,fw:800});
- h+=T(X(343),168,L(R("✗ with a plasterer's trowel","✗ אבל לא במחלצים","✗ מיט א מייסטערס כלי"),li),{fs:9.5,c:RED,fw:800});
+ h+=T(X(117),168,L(R("✓ smooth a roof crack by hand or foot","✓ מעגילין ביד וברגל","✓ גלאט מאכן ליים מיט די האנט"),li),{fs:9.5,c:GRN,fw:800});
+ h+=T(X(343),168,L(R("✗ with a plasterer's trowel","✗ אבל לא במחלצים","✗ מיט א כלי פון א בעל מלאכה"),li),{fs:9.5,c:RED,fw:800});
  h+=`<rect x="20" y="258" width="420" height="34" rx="10" fill="#fff8e1" stroke="${GOLD}" stroke-width="1.4"/>`;
- h+=T(W/2,280,L(R("A broken hinge, lock or key – ✓ fix it, if he didn't plan it for the Moed","ציר וצינור וקורה ומנעול שנשתברו – מתקנן","צעבראכענער ציר, שלאס, שליסל – ✓ פאררעכטן, אויב ער האט נישט געווארט אויפן מועד"),li),{fs:9.5,c:INK,fw:800});
+ h+=T(W/2,280,L(R("A broken hinge, lock or key – ✓ fix it, if he didn't plan it for the Moed","ציר וצינור וקורה ומנעול שנשתברו – מתקנן","א צעבראכענעם שלאס מעג מען פאררעכטן ✓, אויב ער האט נישט געווארט אויפן מועד"),li),{fs:9.5,c:INK,fw:800});
  return SV(W,H,h)}
 
 // 1:9 – setting up an oven, stove and mill
 function kMill(li){const W=460,H=250;let h="",g="";const X=x=>li?W-x:x;
- h+=T(W/2,20,L(R("Needed for the Moed – you may set them up","מעמידין תנור וכירים וריחים במועד","מ׳דארף זיי אין מועד – מ׳מעג זיי אויפשטעלן"),li),{fs:11.5,c:NAVY,fw:800});
+ h+=T(W/2,20,L(R("Needed for the Moed – you may set them up","מעמידין תנור וכירים וריחים במועד","וואס מ׳דארף אין מועד צום עסן, מעג מען אויפשטעלן"),li),{fs:11.5,c:NAVY,fw:800});
  g+=`<rect x="12" y="32" width="436" height="132" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2"/>`;
  // oven (dome)
  g+=`<path d="M40 130 v-26 q0 -34 40 -34 q40 0 40 34 v26z" fill="#a1887f" stroke="#5d4037" stroke-width="2"/><path d="M66 130 v-18 q14 -14 28 0 v18z" fill="#3e2723"/><path d="M74 118 q6 -10 12 0" stroke="#ff7043" stroke-width="3" fill="none"/>`;
@@ -365,34 +365,34 @@ function kMill(li){const W=460,H=250;let h="",g="";const X=x=>li?W-x:x;
  g+=`<ellipse cx="378" cy="122" rx="46" ry="12" fill="#9e9e9e" stroke="#616161" stroke-width="2"/><rect x="332" y="106" width="92" height="16" fill="#bdbdbd"/><ellipse cx="378" cy="106" rx="46" ry="12" fill="#cfd8dc" stroke="#616161" stroke-width="2"/><circle cx="378" cy="106" r="5" fill="#616161"/><line x1="410" y1="102" x2="410" y2="80" stroke="#6d4c41" stroke-width="5" stroke-linecap="round"/>`;
  h+=MIR(li,W,g);
  h+=T(X(80),152,L(R("✓ oven","✓ תנור","✓ אויוון"),li),{fs:11,c:GRN,fw:800});
- h+=T(X(230),152,L(R("✓ stove","✓ כירים","✓ כירים"),li),{fs:11,c:GRN,fw:800});
+ h+=T(X(230),152,L(R("✓ stove","✓ כירה (צו קאכן)","✓ כירה (צו קאכן)"),li),{fs:11,c:GRN,fw:800});
  h+=T(X(378),152,L(R("✓ mill","✓ ריחים","✓ מיל"),li),{fs:11,c:GRN,fw:800});
  h+=`<rect x="20" y="176" width="420" height="62" rx="12" fill="#fff8e1" stroke="${GOLD}" stroke-width="1.4"/>`;
- h+=T(W/2,198,L(R("Rabbi Yehuda: don't chisel new grooves in smooth millstones","רבי יהודה: אין מכבשין את הריחים בתחלה","רבי יהודה: מ׳טאר נישט פון נייעם שארף מאכן די מיל-שטיינער"),li),{fs:9.5,c:INK,fw:800});
+ h+=T(W/2,198,L(R("Rabbi Yehuda: don't chisel new grooves in smooth millstones","רבי יהודה: אין מכבשין את הריחים בתחלה","רבי יהודה: גלאטע מילשטיינער טאר מען נישט אויסהאקן פון ניי"),li),{fs:9.5,c:INK,fw:800});
  h+=T(W/2,222,L(R("The halacha is not like Rabbi Yehuda","אין הלכה כרבי יהודה","די הלכה איז נישט ווי רבי יהודה"),li),{fs:9.5,c:GRN,fw:800});
  return SV(W,H,h)}
 
 // 3:6 – which days cancel mourning: like a Yom Tov or like Shabbos?
 function kCancel(li){const W=460,H=300;let h="",g="";const X=x=>li?W-x:x;
- h+=T(W/2,20,L(R("Does the day cancel the mourning – like a Yom Tov, or not, like Shabbos?","כרגלים או כשבת","איז עס מבטל די אבילות – ווי א יום טוב, אדער נישט, ווי שבת?"),li),{fs:10,c:NAVY,fw:800});
+ h+=T(W/2,20,L(R("Does the day cancel the mourning – like a Yom Tov, or not, like Shabbos?","כרגלים או כשבת","וועלכע טעג מאכן בטל די אבילות ווי א יום טוב?"),li),{fs:10,c:NAVY,fw:800});
  const cols=[118,226,334,410],rows=[R("Shavuos","עצרת","שבועות"),R("Rosh Hashanah","ראש השנה","ראש השנה"),R("Yom Kippur","יום הכפורים","יום כיפור")];
  g+=`<rect x="20" y="34" width="420" height="40" rx="6" fill="${NAVY}"/>`;
  for(let i=0;i<3;i++)g+=`<rect x="20" y="${78+i*36}" width="420" height="32" rx="6" fill="${i%2?"#f4f8fc":"#fff"}" stroke="#cfd8dc"/>`;
  g+=`<rect x="370" y="78" width="70" height="104" rx="6" fill="#e8f5e9" stroke="${GRN}" stroke-width="1.6"/>`;
  h+=MIR(li,W,g);
- const hd=[R("Rabbi Eliezer","רבי אליעזר","רבי אליעזר"),R("Rabban Gamliel","רבן גמליאל","רבן גמליאל"),R("Chachamim","חכמים","חכמים"),R("Halacha today","הלכה","הלכה היינט")];
+ const hd=[R("Rabbi Eliezer","רבי אליעזר","רבי אליעזר"),R("Rabban Gamliel","רבן גמליאל","רבן גמליאל"),R("Chachamim","חכמים","חכמים"),R("Halacha today","הלכה","היינט ✓")];
  hd.forEach((c,k)=>h+=T(X(cols[k]+(k==3?0:0)),59,L(c,li),{fs:k==3?8.5:9.5,c:"#fff",fw:800}));
  const YT=R("Yom Tov","כרגל","יום טוב"),SH=R("Shabbos","כשבת","שבת"),NO=R("—","—","—");
  const cell=[[SH,NO,YT,YT],[NO,YT,SH,YT],[NO,YT,SH,YT]];
  rows.forEach((r,i)=>{const y=78+i*36+21;h+=T(X(62),y,L(r,li),{fs:9.5,c:NAVY,fw:800});cell[i].forEach((c,k)=>h+=T(X(cols[k]),y,L(c,li),{fs:9.5,c:c===YT?GRN:(c===SH?RED:"#999"),fw:800}))});
  h+=`<rect x="20" y="196" width="420" height="94" rx="12" fill="#fff8e1" stroke="${GOLD}" stroke-width="1.4"/>`;
- h+=T(W/2,218,L(R("Like a Yom Tov: mourning that began before it is cut short","כרגל – מבטל את האבילות","ווי א יום טוב – עס איז מבטל די אבילות"),li),{fs:9.5,c:GRN,fw:800});
- h+=T(W/2,242,L(R("even one hour before it – cancels shiva","שעה אחת קודם – מבטלת שבעה","אפילו איין שעה פאר דעם – מבטל שבעה"),li),{fs:9.5,c:INK,fw:800});
- h+=T(W/2,264,L(R("seven days before it – cancels shloshim","שבעה קודם – מבטל שלשים","זיבן טעג פאר דעם – מבטל שלושים"),li),{fs:9.5,c:INK,fw:800});
- h+=T(W/2,282,L(R("Like Shabbos: counted in the days, but doesn't cancel","כשבת – עולה ואינו מפסיק","ווי שבת – עס ציילט זיך, אבער איז נישט מבטל"),li),{fs:9,c:RED,fw:700});
+ h+=T(W/2,218,L(R("Like a Yom Tov: mourning that began before it is cut short","כרגל – מבטל את האבילות","״יום טוב״ מיינט: עס מאכט בטל די אבילות"),li),{fs:9.5,c:GRN,fw:800});
+ h+=T(W/2,242,L(R("even one hour before it – cancels shiva","שעה אחת קודם – מבטלת שבעה","איין שעה פריער מאכט בטל שבעה"),li),{fs:9.5,c:INK,fw:800});
+ h+=T(W/2,264,L(R("seven days before it – cancels shloshim","שבעה קודם – מבטל שלשים","זיבן טעג פריער מאכט בטל שלושים"),li),{fs:9.5,c:INK,fw:800});
+ h+=T(W/2,282,L(R("Like Shabbos: counted in the days, but doesn't cancel","כשבת – עולה ואינו מפסיק","״שבת״ מיינט: עס ווערט גערעכנט, אבער מאכט נישט בטל"),li),{fs:9,c:RED,fw:700});
  return SV(W,H,h)}
 const ADDMORE=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig&&s.fig.k===a[2]))x[Lg].s.push({fig:{t:a[0],svg:a[1],k:a[2]}})})});
-ADDMORE({"1-1":[R("Watering a field","השקאת בית השלחין","באוואסערן א פעלד"),kWater,"mk11"],"3-6":[R("Shavuos, RH and YK","עצרת ראש השנה ויום הכפורים","שבועות, ראש השנה, יום כיפור"),kCancel,"mk36"],"3-5":[R("Yom Tov and mourning","רגל ואבילות","יום טוב און אבילות"),kMourn,"mk35"],"3-1":[R("Who may cut hair","מי מגלח במועד","ווער מעג זיך שערן"),kHair,"mk31"],"1-2":[R("Public needs","צרכי רבים","צרכי רבים"),kPublic,"mk12"],"2-1":[R("Olives in the press","זיתים בבית הבד","איילבערטן אין דער פרעס"),kOlive,"mk21"],"1-9":[R("Oven, stove and mill","תנור כירים וריחים","אויוון, כירים און מיל"),kMill,"mk19"],"1-10":[R("Like a non-expert","כהדיוט","ווי א פשוט׳ער מענטש"),kAmateur,"mk110"],"1-6":[R("Graves and coffins","קברות וארון","קברים און ארונות"),kGrave,"mk16"],"1-7":[R("No weddings on the Moed","אין נושאין נשים במועד","קיין חתונות אין חול המועד"),kChuppah,"mk17"],"2-5":[R("Drying figs","קציעות","טריקענע פייגן"),kFigs,"mk25"],"2-3":[R("Preventing a loss","מפני הפסד","כדי נישט צו פארלירן"),kFlax,"mk23"],"3-4":[R("Writing sefarim","אין כותבין ספרים","שרייבן ספרים"),kWrite,"mk34"],"3-2":[R("Washing clothes","מכבסין במועד","וואשן קליידער"),kWash,"mk32"],"2-2":[R("Wine in the pit","יינו בתוך הבור","וויין אין בור"),kWinePit,"mk22"],"1-8":[R("Sewing","תופרין","נייען"),kSew,"mk18"],"3-3":[R("What may be written","ואלו כותבין במועד","וואס מ׳מעג שרייבן"),kDocs,"mk33"],"2-4":[R("Moving and buying","מפנין ולוקחין","אריבערטראגן און קויפן"),kMove,"mk24"],"1-3":[R("Tree to tree","מן האילן לאילן","פון בוים צו בוים"),kTrees,"mk13"],"1-4":[R("Trapping moles and mice","צידת אישות ועכברים","כאפן בלינדע ערד-חיות און מייז"),kMole,"mk14"]},"moedkatan");
+ADDMORE({"1-1":[R("Watering a field","השקאת בית השלחין","באוואסערן א פעלד"),kWater,"mk11"],"3-6":[R("Shavuos, RH and YK","עצרת ראש השנה ויום הכפורים","שבועות, ראש השנה, יום כיפור"),kCancel,"mk36"],"3-5":[R("Yom Tov and mourning","רגל ואבילות","יום טוב און אבילות"),kMourn,"mk35"],"3-1":[R("Who may cut hair","מי מגלח במועד","ווער מעג זיך שערן"),kHair,"mk31"],"1-2":[R("Public needs","צרכי רבים","צרכי רבים"),kPublic,"mk12"],"2-1":[R("Olives in the press","זיתים בבית הבד","איילבערטן אין די פרעס"),kOlive,"mk21"],"1-9":[R("Oven, stove and mill","תנור כירים וריחים","אן אויוון, א כירה און א מיל"),kMill,"mk19"],"1-10":[R("Like a non-expert","כהדיוט","מאכן ווי א פשוט׳ער מענטש"),kAmateur,"mk110"],"1-6":[R("Graves and coffins","קברות וארון","קברים און ארונות"),kGrave,"mk16"],"1-7":[R("No weddings on the Moed","אין נושאין נשים במועד","קיין חתונות אין חול המועד"),kChuppah,"mk17"],"2-5":[R("Drying figs","קציעות","פייגן אין פעלד"),kFigs,"mk25"],"2-3":[R("Preventing a loss","מפני הפסד","מ׳זאל נישט האבן קיין שאדן"),kFlax,"mk23"],"3-4":[R("Writing sefarim","אין כותבין ספרים","שרייבן ספרים"),kWrite,"mk34"],"3-2":[R("Washing clothes","מכבסין במועד","וואשן קליידער"),kWash,"mk32"],"2-2":[R("Wine in the pit","יינו בתוך הבור","וויין אין א גרוב"),kWinePit,"mk22"],"1-8":[R("Sewing","תופרין","נייען"),kSew,"mk18"],"3-3":[R("What may be written","ואלו כותבין במועד","וואס מ׳מעג שרייבן"),kDocs,"mk33"],"2-4":[R("Moving and buying","מפנין ולוקחין","אריבערטראגן און קויפן"),kMove,"mk24"],"1-3":[R("Tree to tree","מן האילן לאילן","פון בוים צו בוים"),kTrees,"mk13"],"1-4":[R("Trapping moles and mice","צידת אישות ועכברים","כאפן מייז אין פעלד"),kMole,"mk14"]},"moedkatan");
 
 })();
 
@@ -409,7 +409,7 @@ const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",
 const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
 const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
 const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
-const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const fs=(s,base,max)=>s.length>max?Math.max(9,Math.round(base*max/s.length)):base;
 const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
 const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
 const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
@@ -420,17 +420,17 @@ const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4
 
 const ADD=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach((Lg,li)=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig))x[Lg].s.push({fig:{t:a[0],svg:a[1]}})})});
 // 3:9 – inui and kinah
-function inuiSVG(li){let h=TTL(R("Inui and kinah – what is the difference?","עינוי וקינה – מה ההבדל?","עינוי און קינה – וואס איז דער אונטערשייד?"),li);
+function inuiSVG(li){let h=TTL(R("Inui and kinah – what is the difference?","עינוי וקינה – מה ההבדל?","וואס איז דער חילוק צווישן אן עינוי און א קינה?"),li);
  const a=X(18,li,236),b=X(266,li,236);
  const bub=(x,y,c)=>`<path d="M${x-16} ${y-14} h32 a6 6 0 0 1 6 6 v14 a6 6 0 0 1 -6 6 h-20 l-8 8 v-8 h-4 a6 6 0 0 1 -6 -6 v-14 a6 6 0 0 1 6 -6z" fill="${c}" fill-opacity=".2" stroke="${c}" stroke-width="1.8"/>`;
  h+=BOX(a,56,236,190,BL,.06)+T(a+118,84,L(R("Inui","עינוי","עינוי"),li),{fs:19,c:BL,fw:900});
  [0,1,2,3].forEach(k=>{const x=a+44+k*50;h+=bub(x,116,BL)+P(x,166,BL,null,li)});
- h+=T(a+118,222,L(R("all together, at once","כולן עונות כאחת","אלע צוזאמען, אויף איינמאל"),li),{fs:14,c:BL,fw:800});
+ h+=T(a+118,222,L(R("all together, at once","כולן עונות כאחת","אלע קלאגן אינאיינעם"),li),{fs:14,c:BL,fw:800});
  h+=BOX(b,56,236,190,GD,.06)+T(b+118,84,L(R("Kinah","קינה","קינה"),li),{fs:19,c:"#5d4300",fw:900});
  h+=bub(b+44,116,GD)+P(b+44,166,GD,null,li);[1,2,3].forEach(k=>{const x=b+44+k*50;h+=P(x,166,GR,null,li)+bub(x,128,GR)});
- h+=T(b+118,222,L(R("one leads, all answer","אחת מדברת וכולן עונות","איינע זאגט, אלע ענטפערן נאך"),li),{fs:14,c:"#5d4300",fw:800});
+ h+=T(b+118,222,L(R("one leads, all answer","אחת מדברת וכולן עונות","איינע זאגט, אלע ענטפערן"),li),{fs:14,c:"#5d4300",fw:800});
  h+=BOX(18,260,484,84,G,.06,10)+T(260,286,L(R("Rosh Chodesh, Chanukah, Purim:","בראשי חדשים, בחנוכה ובפורים:","ראש חודש, חנוכה, פורים:"),li),{fs:14,c:G,fw:900});
- h+=T(260,310,L(R("inui and clapping ✓ · kinah ✗","מענות ומטפחות ✓ · לא מקוננות ✗","עינוי און פאטשן ✓ · קינה ✗"),li),{fs:14,c:G,fw:800})+T(260,332,L(R("after burial – neither","נקבר המת – לא מענות ולא מטפחות","נאך דער קבורה – גארנישט"),li),{fs:13,c:GR,fw:700});
+ h+=T(260,310,L(R("inui and clapping ✓ · kinah ✗","מענות ומטפחות ✓ · לא מקוננות ✗","עינוי און פאטשן ✓ · קינה ✗"),li),{fs:14,c:G,fw:800})+T(260,332,L(R("after burial – neither","נקבר המת – לא מענות ולא מטפחות","נאך די קבורה טוט מען קיינס נישט"),li),{fs:13,c:GR,fw:700});
  return SV(h,358)}
 ADD({"3-9":[R("Inui and kinah","עינוי וקינה","עינוי און קינה"),inuiSVG]},"moedkatan");
 })();
@@ -448,7 +448,7 @@ const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",
 const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
 const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
 const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
-const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const fs=(s,base,max)=>s.length>max?Math.max(9,Math.round(base*max/s.length)):base;
 const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
 const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
 const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
@@ -459,9 +459,9 @@ const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4
 
 const REPLT=(mas,key,title,t,fn)=>(window.PX[mas]||[]).forEach(x=>{if(x.c+"-"+x.m!==key)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const i=s.findIndex(v=>v&&v.fig&&v.fig.t&&(v.fig.t[0]===title||v.fig.t===title));if(i>=0)s[i]={fig:{t:t,svg:fn}}})});
 const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800});
-const ROW=(y,txt,li,c)=>BOX(18,y,484,30,c,.05,8)+TXT(260,y+20,txt,li,c,66,11);
-const PAIR=(y,t1,s1,c1,t2,s2,c2,li)=>{const a=X(18,li,236),b=X(266,li,236);return BOX(a,y,236,50,c1,.05,8)+TXT(a+118,y+20,t1,li,c1,30,11)+TXT(a+118,y+38,s1,li,"#37474f",32,11)+BOX(b,y,236,50,c2,.05,8)+TXT(b+118,y+20,t2,li,c2,30,11)+TXT(b+118,y+38,s2,li,"#37474f",32,11)};
-const LIST=(y,rows,li,c)=>{let h="";rows.forEach((r,i)=>{const yy=y+i*30;const cc=r[2]||c;h+=`<rect x="18" y="${yy}" width="484" height="28" rx="6" fill="${cc}" fill-opacity=".05" stroke="${cc}"/>`+TXT(X(140,li),yy+19,r[0],li,cc,30,11)+TXT(X(375,li),yy+19,r[1],li,"#37474f",32,11)});return h};
+const ROW=(y,txt,li,c)=>BOX(18,y,484,30,c,.05,8)+TXT(260,y+20,txt,li,c,64,13);
+const PAIR=(y,t1,s1,c1,t2,s2,c2,li)=>{const a=X(18,li,236),b=X(266,li,236);return BOX(a,y,236,50,c1,.05,8)+TXT(a+118,y+20,t1,li,c1,30,13)+TXT(a+118,y+38,s1,li,"#37474f",32,13)+BOX(b,y,236,50,c2,.05,8)+TXT(b+118,y+20,t2,li,c2,30,13)+TXT(b+118,y+38,s2,li,"#37474f",32,13)};
+const LIST=(y,rows,li,c)=>{let h="";rows.forEach((r,i)=>{const yy=y+i*30;const cc=r[2]||c;h+=`<rect x="18" y="${yy}" width="484" height="28" rx="6" fill="${cc}" fill-opacity=".05" stroke="${cc}"/>`+TXT(X(140,li),yy+19,r[0],li,cc,30,13)+TXT(X(375,li),yy+19,r[1],li,"#37474f",32,13)});return h};
 const CELLS=(y,items,li,c,per)=>{let h="";const w=(484-(per-1)*6)/per;items.forEach((t,i)=>{const r=Math.floor(i/per),k=i%per;const x=X(18+k*(w+6),li,w),yy=y+r*44;h+=BOX(x,yy,w,38,c,.06,8)+TXT(x+w/2,yy+24,t,li,"#37474f",w/7.2,11)});return h};
 const Q=(y,t,li)=>TXT(260,y,t,li,BL,60);
 const GRID=(y,W,rows,li)=>{let h="";rows.forEach((r,i)=>{let x=18;r.forEach((c,j)=>{const xx=li?520-x-W[j]:x;const isS=typeof c==="string";const col=isS?(c.indexOf("✓")>=0?G:c.indexOf("✗")>=0?RD:"#37474f"):(i==0?BL:j==0?GD:"#37474f");h+=`<rect x="${xx}" y="${y+i*30}" width="${W[j]}" height="30" fill="${i==0?"#e8eaf6":"#fff"}" stroke="#90a4ae"/>`+(isS?T(xx+W[j]/2,y+i*30+20,c,{fs:13,c:col,fw:800}):TXT(xx+W[j]/2,y+i*30+20,c,li,col,W[j]/6.8,11));x+=W[j]});});return h};
@@ -472,3 +472,13 @@ REPLT(M,"1-1","When work is allowed",R("Watering on Chol Hamoed","השקאה ב�
  h+=ROW(154,R("No little ditches dug around vines","ואין עושין עוגיות לגפנים","נישט גראבן קליינע גריבלעך ארום די וויינשטעק"),li,RD);
  return SV(h,196)});
 })();
+
+/* his new style */
+(function(){const P=window.PK;if(!P)return;Object.assign(P.I,{"mk_spring":["0 -6 120 100","<path d=\"M10 26 Q40 -2 74 14 Q104 8 112 30 L100 40 H20Z\" fill=\"#a7a29a\" stroke=\"#4e342e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M58 30 Q48 56 60 84 L84 84 Q70 56 74 30Z\" fill=\"#42a5f5\" stroke=\"#4e342e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M30 84 H112\" fill=\"none\" stroke=\"#42a5f5\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"mk_rain":["0 -6 120 100","<path d=\"M26 50 Q8 50 10 34 Q14 20 30 24 Q36 6 58 8 Q80 8 84 24 Q108 22 108 38 Q108 50 94 50Z\" fill=\"#b0bec5\" stroke=\"#546e7a\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 60 l-6 16 M52 60 l-6 16 M72 60 l-6 16 M92 60 l-6 16\" fill=\"none\" stroke=\"#1e88e5\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"mk_well":["0 -6 120 100","<path d=\"M22 52 V84 H98 V52Z\" fill=\"#b0a89a\" stroke=\"#4e342e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"60\" cy=\"52\" rx=\"38\" ry=\"9\" fill=\"#1e88e5\" stroke=\"#4e342e\" stroke-width=\"2.4\"/><path d=\"M26 50 V14 M94 50 V14 M20 14 H100\" fill=\"none\" stroke=\"#4e342e\" stroke-width=\"4.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M60 14 V36\" fill=\"none\" stroke=\"#4e342e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"52\" y=\"34\" width=\"16\" height=\"12\" rx=\"2\" fill=\"#8d6e63\" stroke=\"#4e342e\" stroke-width=\"2.4\"/>"],"mk_rings":["0 -6 120 100","<g transform=\"translate(0 0) scale(1)\"><path d=\"M20 88 Q50 70 30 50 Q14 30 50 26 Q90 22 80 50 Q74 72 104 76\" fill=\"none\" stroke=\"#3d6b1f\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M24 62 q-12 -4 -10 -14 q14 -2 16 10 q-2 5 -6 4\" fill=\"#7cb342\" stroke=\"#3d6b1f\" stroke-width=\"1.8\"/><path d=\"M40 40 q-12 -4 -10 -14 q14 -2 16 10 q-2 5 -6 4\" fill=\"#7cb342\" stroke=\"#3d6b1f\" stroke-width=\"1.8\"/><path d=\"M64 20 q-12 -4 -10 -14 q14 -2 16 10 q-2 5 -6 4\" fill=\"#7cb342\" stroke=\"#3d6b1f\" stroke-width=\"1.8\"/><path d=\"M88 40 q-12 -4 -10 -14 q14 -2 16 10 q-2 5 -6 4\" fill=\"#7cb342\" stroke=\"#3d6b1f\" stroke-width=\"1.8\"/><path d=\"M80 64 q-12 -4 -10 -14 q14 -2 16 10 q-2 5 -6 4\" fill=\"#7cb342\" stroke=\"#3d6b1f\" stroke-width=\"1.8\"/><path d=\"M100 80 q-12 -4 -10 -14 q14 -2 16 10 q-2 5 -6 4\" fill=\"#7cb342\" stroke=\"#3d6b1f\" stroke-width=\"1.8\"/></g><path d=\"M22 82 Q60 98 98 82\" fill=\"none\" stroke=\"#8d6e63\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M26 80 Q60 92 94 80\" fill=\"none\" stroke=\"#42a5f5\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"mk_look":["0 -6 120 100","<g transform=\"translate(-24 0) scale(0.6)\"><path d=\"M8 46 Q60 -4 112 46 Q60 96 8 46Z\" fill=\"#fff\" stroke=\"#4e342e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"60\" cy=\"46\" r=\"18\" fill=\"#5b8fc7\" stroke=\"#4e342e\" stroke-width=\"2.4\"/><circle cx=\"60\" cy=\"46\" r=\"8\" fill=\"#222\" stroke=\"#4e342e\" stroke-width=\"0\"/></g><g transform=\"translate(34 2) scale(0.85)\"><path d=\"M40 88 V60 L22 44 Q18 36 28 36 L42 46 V16 Q42 8 50 10 V38 V8 Q54 0 60 8 V38 V12 Q66 4 70 12 V42 V22 Q78 14 80 24 V62 Q78 76 72 88Z\" fill=\"#f1cfa8\" stroke=\"#4e342e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><circle cx=\"82\" cy=\"58\" r=\"6\" fill=\"#fff\" stroke=\"#9e9e9e\" stroke-width=\"2\"/>"],"mk_bones":["0 -6 120 100","<path d=\"M24 24 L92 70\" fill=\"none\" stroke=\"#4e342e\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M24 24 L92 70\" fill=\"none\" stroke=\"#fffaf0\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"20\" cy=\"28\" r=\"7\" fill=\"#fffaf0\" stroke=\"#4e342e\" stroke-width=\"2.4\"/><circle cx=\"28\" cy=\"18\" r=\"7\" fill=\"#fffaf0\" stroke=\"#4e342e\" stroke-width=\"2.4\"/><circle cx=\"96\" cy=\"64\" r=\"7\" fill=\"#fffaf0\" stroke=\"#4e342e\" stroke-width=\"2.4\"/><circle cx=\"88\" cy=\"76\" r=\"7\" fill=\"#fffaf0\" stroke=\"#4e342e\" stroke-width=\"2.4\"/>"],"mk_hesped":["0 -6 120 100","<g transform=\"translate(-22 4) scale(0.9)\"><path d=\"M36 90 V58 Q36 44 60 44 Q84 44 84 58 V90Z\" fill=\"#3d5a80\" stroke=\"#4e342e\" stroke-width=\"2.2\"/><circle cx=\"60\" cy=\"28\" r=\"14\" fill=\"#f1cfa8\" stroke=\"#4e342e\" stroke-width=\"2.2\"/><path d=\"M46 24 Q46 10 60 10 Q74 10 74 24Z\" fill=\"#222\" stroke=\"#4e342e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M40 24 H80\" fill=\"none\" stroke=\"#222\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M58 14 H112 V44 H78 L64 56 V44 H58Z\" fill=\"#fff\" stroke=\"#4e342e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M66 24 H104 M66 34 H94\" fill=\"none\" stroke=\"#6b6b6b\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"mk_boat":["0 -6 120 100","<path d=\"M8 56 H112 L94 80 H26Z\" fill=\"#a1744a\" stroke=\"#4e342e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M58 56 V6 L96 46 H58\" fill=\"#fbfaf5\" stroke=\"#4e342e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M4 86 q14 -8 28 0 t28 0 t28 0 t28 0\" fill=\"none\" stroke=\"#1e88e5\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"mk_freed":["0 -6 120 100","<g transform=\"translate(-22 4) scale(0.85)\"><rect x=\"22\" y=\"6\" width=\"76\" height=\"80\" rx=\"3\" fill=\"#e8e2d4\" stroke=\"#4e342e\" stroke-width=\"2.4\"/><g transform=\"translate(12 10) scale(0.8)\"><path d=\"M36 90 V58 Q36 44 60 44 Q84 44 84 58 V90Z\" fill=\"#7a5c3e\" stroke=\"#4e342e\" stroke-width=\"2.2\"/><circle cx=\"60\" cy=\"28\" r=\"14\" fill=\"#f1cfa8\" stroke=\"#4e342e\" stroke-width=\"2.2\"/><path d=\"M46 24 Q46 10 60 10 Q74 10 74 24Z\" fill=\"#222\" stroke=\"#4e342e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M40 24 H80\" fill=\"none\" stroke=\"#222\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M34 6 V86\" fill=\"none\" stroke=\"#546e7a\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M48 6 V86\" fill=\"none\" stroke=\"#546e7a\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M62 6 V86\" fill=\"none\" stroke=\"#546e7a\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M76 6 V86\" fill=\"none\" stroke=\"#546e7a\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M88 6 V86\" fill=\"none\" stroke=\"#546e7a\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(50 16) scale(0.75)\"><path d=\"M36 90 V58 Q36 44 60 44 Q84 44 84 58 V90Z\" fill=\"#3d5a80\" stroke=\"#4e342e\" stroke-width=\"2.2\"/><circle cx=\"60\" cy=\"28\" r=\"14\" fill=\"#f1cfa8\" stroke=\"#4e342e\" stroke-width=\"2.2\"/><path d=\"M46 24 Q46 10 60 10 Q74 10 74 24Z\" fill=\"#222\" stroke=\"#4e342e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M40 24 H80\" fill=\"none\" stroke=\"#222\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>"],"mk_untied":["0 -6 120 100","<g transform=\"translate(-14 4) scale(0.8)\"><rect x=\"22\" y=\"16\" width=\"76\" height=\"58\" rx=\"0\" fill=\"#fff7e0\" stroke=\"#4e342e\" stroke-width=\"2.4\"/><rect x=\"12\" y=\"8\" width=\"12\" height=\"74\" rx=\"4\" fill=\"#a1744a\" stroke=\"#4e342e\" stroke-width=\"2.4\"/><rect x=\"96\" y=\"8\" width=\"12\" height=\"74\" rx=\"4\" fill=\"#a1744a\" stroke=\"#4e342e\" stroke-width=\"2.4\"/><path d=\"M34 28 H86\" fill=\"none\" stroke=\"#6b6b6b\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M34 38 H86\" fill=\"none\" stroke=\"#6b6b6b\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M34 48 H86\" fill=\"none\" stroke=\"#6b6b6b\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M34 58 H86\" fill=\"none\" stroke=\"#6b6b6b\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M76 44 l12 16 l24 -34\" fill=\"none\" stroke=\"#2e7d32\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"mk_towels":["0 -6 120 100","<rect x=\"20\" y=\"10\" width=\"34\" height=\"66\" rx=\"3\" fill=\"#fff\" stroke=\"#4e342e\" stroke-width=\"2.4\"/><path d=\"M20 22 H54 M20 62 H54\" fill=\"none\" stroke=\"#1e88e5\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"66\" y=\"10\" width=\"34\" height=\"66\" rx=\"3\" fill=\"#fdf3d6\" stroke=\"#4e342e\" stroke-width=\"2.4\"/><path d=\"M66 22 H100 M66 62 H100\" fill=\"none\" stroke=\"#c62828\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"mk_mikveh":["0 -6 120 100","<path d=\"M8 30 H30 V44 H42 V58 H54 V84 H112 V30\" fill=\"#d3c29e\" stroke=\"#4e342e\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"55\" y=\"50\" width=\"56\" height=\"34\" rx=\"0\" fill=\"#64b5f6\" stroke=\"#4e342e\" stroke-width=\"0\"/><path d=\"M58 52 q7 -6 14 0 t14 0 t14 0 t10 0\" fill=\"none\" stroke=\"#1e88e5\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"mk_oneshirt":["0 -6 120 100","<g transform=\"translate(-10 6) scale(0.85)\"><path d=\"M40 10 L14 26 L24 46 L34 40 V84 H86 V40 L96 46 L106 26 L80 10 Q60 24 40 10Z\" fill=\"#90caf9\" stroke=\"#4e342e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><text x=\"102\" y=\"40\" font-size=\"44\" font-weight=\"900\" fill=\"#1565c0\" text-anchor=\"middle\" font-family=\"Heebo,'Noto Sans Hebrew',sans-serif\">1</text>"],"mk_d1":["0 -6 120 100","<path d=\"M30 2 H90 V88 H30Z\" fill=\"#fff7e0\" stroke=\"#4e342e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M40 60 H80 M40 70 H80 M40 80 H66\" fill=\"none\" stroke=\"#8d6e63\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"60\" cy=\"34\" r=\"12\" fill=\"none\" stroke=\"#d4a017\" stroke-width=\"5\"/><path d=\"M54 20 h12 l-6 -8Z\" fill=\"#d4a017\" stroke=\"#4e342e\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"mk_d2":["0 -6 120 100","<path d=\"M30 2 H90 V88 H30Z\" fill=\"#fff7e0\" stroke=\"#4e342e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M40 60 H80 M40 70 H80 M40 80 H66\" fill=\"none\" stroke=\"#8d6e63\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"60\" y=\"42\" font-size=\"30\" font-weight=\"900\" fill=\"#4e342e\" text-anchor=\"middle\" font-family=\"Heebo,'Noto Sans Hebrew',sans-serif\">גט</text>"],"mk_d3":["0 -6 120 100","<path d=\"M30 2 H90 V88 H30Z\" fill=\"#fff7e0\" stroke=\"#4e342e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M40 60 H80 M40 70 H80 M40 80 H66\" fill=\"none\" stroke=\"#8d6e63\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(34 10) scale(0.42)\"><circle cx=\"60\" cy=\"46\" r=\"34\" fill=\"#f4c842\" stroke=\"#8a6400\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"46\" r=\"25\" fill=\"none\" stroke=\"#8a6400\" stroke-width=\"2\"/></g>"],"mk_d4":["0 -6 120 100","<path d=\"M30 2 H90 V88 H30Z\" fill=\"#fff7e0\" stroke=\"#4e342e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M40 60 H80 M40 70 H80 M40 80 H66\" fill=\"none\" stroke=\"#8d6e63\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(34 8) scale(0.42)\"><path d=\"M14 36 L34 16 H106 L86 36Z\" fill=\"#d9b27a\" stroke=\"#4e342e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"36\" width=\"72\" height=\"48\" rx=\"2\" fill=\"#c4935a\" stroke=\"#4e342e\" stroke-width=\"2.4\"/><path d=\"M86 36 L106 16 V62 L86 84Z\" fill=\"#a97b46\" stroke=\"#4e342e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>"],"mk_d5":["0 -6 120 100","<path d=\"M30 2 H90 V88 H30Z\" fill=\"#fff7e0\" stroke=\"#4e342e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M40 60 H80 M40 70 H80 M40 80 H66\" fill=\"none\" stroke=\"#8d6e63\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"60\" y=\"42\" font-size=\"34\" font-weight=\"900\" fill=\"#1565c0\" text-anchor=\"middle\" font-family=\"Heebo,'Noto Sans Hebrew',sans-serif\">7</text>"],"mk_d6":["0 -6 120 100","<path d=\"M30 2 H90 V88 H30Z\" fill=\"#fff7e0\" stroke=\"#4e342e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M40 60 H80 M40 70 H80 M40 80 H66\" fill=\"none\" stroke=\"#8d6e63\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(34 6) scale(0.42)\"><g transform=\"translate(-28 14) scale(0.72)\"><path d=\"M36 90 V58 Q36 44 60 44 Q84 44 84 58 V90Z\" fill=\"#3d5a80\" stroke=\"#4e342e\" stroke-width=\"2.2\"/><circle cx=\"60\" cy=\"28\" r=\"14\" fill=\"#f1cfa8\" stroke=\"#4e342e\" stroke-width=\"2.2\"/><path d=\"M46 24 Q46 10 60 10 Q74 10 74 24Z\" fill=\"#222\" stroke=\"#4e342e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M40 24 H80\" fill=\"none\" stroke=\"#222\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(16 6) scale(0.78)\"><path d=\"M36 90 V58 Q36 44 60 44 Q84 44 84 58 V90Z\" fill=\"#7a5c3e\" stroke=\"#4e342e\" stroke-width=\"2.2\"/><circle cx=\"60\" cy=\"28\" r=\"14\" fill=\"#f1cfa8\" stroke=\"#4e342e\" stroke-width=\"2.2\"/><path d=\"M46 24 Q46 10 60 10 Q74 10 74 24Z\" fill=\"#222\" stroke=\"#4e342e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M40 24 H80\" fill=\"none\" stroke=\"#222\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(64 14) scale(0.72)\"><path d=\"M36 90 V58 Q36 44 60 44 Q84 44 84 58 V90Z\" fill=\"#3d5a80\" stroke=\"#4e342e\" stroke-width=\"2.2\"/><circle cx=\"60\" cy=\"28\" r=\"14\" fill=\"#f1cfa8\" stroke=\"#4e342e\" stroke-width=\"2.2\"/><path d=\"M46 24 Q46 10 60 10 Q74 10 74 24Z\" fill=\"#222\" stroke=\"#4e342e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M40 24 H80\" fill=\"none\" stroke=\"#222\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><rect x=\"4\" y=\"74\" width=\"112\" height=\"12\" rx=\"2\" fill=\"#a1744a\" stroke=\"#4e342e\" stroke-width=\"2.4\"/></g>"],"mk_krk":["0 -6 120 100","<path d=\"M34 10 L16 34 L30 42 L30 86 H60 L54 60 L62 40 L56 14Z\" fill=\"#ef9a9a\" stroke=\"#4e342e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M66 14 L60 40 L70 60 L66 86 H92 V42 L106 34 L88 10Z\" fill=\"#ef9a9a\" stroke=\"#4e342e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"mk_shoul":["0 -6 120 100","<circle cx=\"60\" cy=\"18\" r=\"14\" fill=\"#f1cfa8\" stroke=\"#4e342e\" stroke-width=\"2.4\"/><path d=\"M46 12 q14 -14 28 0\" fill=\"#1b1b1b\" stroke=\"#4e342e\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M34 84 V50 Q36 38 60 38 L84 38 V84Z\" fill=\"#546e7a\" stroke=\"#4e342e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M84 38 Q100 42 100 60 V84 H86 V60Z\" fill=\"#f1cfa8\" stroke=\"#4e342e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M60 38 L84 38 L84 52Z\" fill=\"#f1cfa8\" stroke=\"#4e342e\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"mk_meal":["0 -6 120 100","<g transform=\"translate(-6 14) scale(0.7)\"><path d=\"M14 70 Q8 24 60 24 Q112 24 106 70Z\" fill=\"#d7a86e\" stroke=\"#4e342e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M36 34 l8 16 M58 30 l8 16 M80 34 l8 16\" fill=\"none\" stroke=\"#4e342e\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(46 20) scale(0.65)\"><path d=\"M14 40 H106 L94 84 H26Z\" fill=\"#d1a257\" stroke=\"#4e342e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M26 40 Q60 -14 94 40\" fill=\"none\" stroke=\"#4e342e\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 54 H100 M24 68 H98 M40 40 L44 84 M60 40 V84 M80 40 L76 84\" fill=\"none\" stroke=\"#4e342e\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>"],"mk_shura":["0 -6 120 100","<g transform=\"translate(-12 26) scale(0.5)\"><path d=\"M36 90 V58 Q36 44 60 44 Q84 44 84 58 V90Z\" fill=\"#3d5a80\" stroke=\"#4e342e\" stroke-width=\"2.2\"/><circle cx=\"60\" cy=\"28\" r=\"14\" fill=\"#f1cfa8\" stroke=\"#4e342e\" stroke-width=\"2.2\"/><path d=\"M46 24 Q46 10 60 10 Q74 10 74 24Z\" fill=\"#222\" stroke=\"#4e342e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M40 24 H80\" fill=\"none\" stroke=\"#222\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(14 26) scale(0.5)\"><path d=\"M36 90 V58 Q36 44 60 44 Q84 44 84 58 V90Z\" fill=\"#7a5c3e\" stroke=\"#4e342e\" stroke-width=\"2.2\"/><circle cx=\"60\" cy=\"28\" r=\"14\" fill=\"#f1cfa8\" stroke=\"#4e342e\" stroke-width=\"2.2\"/><path d=\"M46 24 Q46 10 60 10 Q74 10 74 24Z\" fill=\"#222\" stroke=\"#4e342e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M40 24 H80\" fill=\"none\" stroke=\"#222\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(40 26) scale(0.5)\"><path d=\"M36 90 V58 Q36 44 60 44 Q84 44 84 58 V90Z\" fill=\"#3d5a80\" stroke=\"#4e342e\" stroke-width=\"2.2\"/><circle cx=\"60\" cy=\"28\" r=\"14\" fill=\"#f1cfa8\" stroke=\"#4e342e\" stroke-width=\"2.2\"/><path d=\"M46 24 Q46 10 60 10 Q74 10 74 24Z\" fill=\"#222\" stroke=\"#4e342e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M40 24 H80\" fill=\"none\" stroke=\"#222\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(66 26) scale(0.5)\"><path d=\"M36 90 V58 Q36 44 60 44 Q84 44 84 58 V90Z\" fill=\"#7a5c3e\" stroke=\"#4e342e\" stroke-width=\"2.2\"/><circle cx=\"60\" cy=\"28\" r=\"14\" fill=\"#f1cfa8\" stroke=\"#4e342e\" stroke-width=\"2.2\"/><path d=\"M46 24 Q46 10 60 10 Q74 10 74 24Z\" fill=\"#222\" stroke=\"#4e342e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M40 24 H80\" fill=\"none\" stroke=\"#222\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>"],"mk_cry":["0 -6 120 100","<g transform=\"translate(-20 8) scale(0.8)\"><path d=\"M30 90 Q32 52 60 50 Q88 52 90 90Z\" fill=\"#7d6a9e\" stroke=\"#4e342e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M42 52 Q36 10 60 10 Q84 10 78 52 Q60 62 42 52Z\" fill=\"#a99bc4\" stroke=\"#4e342e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(38 8) scale(0.8)\"><path d=\"M30 90 Q32 52 60 50 Q88 52 90 90Z\" fill=\"#7d6a9e\" stroke=\"#4e342e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M42 52 Q36 10 60 10 Q84 10 78 52 Q60 62 42 52Z\" fill=\"#a99bc4\" stroke=\"#4e342e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M60 2 q-7 11 0 16 q7 -5 0 -16Z M48 14 q-5 8 0 12 q5 -4 0 -12Z M72 14 q-5 8 0 12 q5 -4 0 -12Z\" fill=\"#42a5f5\" stroke=\"#1565c0\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"mk_clap":["0 -6 120 100","<g transform=\"translate(-12 4) scale(0.8)\"><path d=\"M40 88 V60 L22 44 Q18 36 28 36 L42 46 V16 Q42 8 50 10 V38 V8 Q54 0 60 8 V38 V12 Q66 4 70 12 V42 V22 Q78 14 80 24 V62 Q78 76 72 88Z\" fill=\"#f1cfa8\" stroke=\"#4e342e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(42 4) scale(0.8)\"><path d=\"M40 88 V60 L22 44 Q18 36 28 36 L42 46 V16 Q42 8 50 10 V38 V8 Q54 0 60 8 V38 V12 Q66 4 70 12 V42 V22 Q78 14 80 24 V62 Q78 76 72 88Z\" fill=\"#f1cfa8\" stroke=\"#4e342e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M58 4 V-4 M44 8 L38 0 M72 8 L78 0\" fill=\"none\" stroke=\"#d32f2f\" stroke-width=\"3.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"]});P.SET({
+"1-1":[["Where may one water a field on Chol HaMoed from?","מהיכן משקין שדה במועד?","פון וועלכן וואסער מעג מען באוואסערן א פעלד חול המועד?"],P.WL([["mk_spring","מעין",["a spring, new or old ✓","מעין ✓","א קוואל, ניי אדער אלט ✓"]],["mk_rain","מי גשמים",["rainwater ✗","אסור ✗","רעגן־וואסער ✗"]],["mk_well","מי קילון",["a deep pit, much work ✗","בור עמוק, טרחה ✗","א טיפער גרוב ✗"]],["mk_rings","עוגיות",["small pits around a vine ✗","סביב הגפן ✗","גריבלעך ארום א וויינשטאק ✗"]]],{bar:["Only a dry field, that it should not be ruined","בית השלחין, שלא יפסד","נאר א פעלד וואס ווערט קאליע אן וואסער"],c:"y"})],
+"1-5":[["Things that do or do not disturb the joy of Yom Tov","דברים שיש בהם שמחה או צער במועד","וואס טוט מען נישט חול המועד, ווייל עס שטערט די שמחה?"],P.WL([["mk_look","נגעים",["Chachamim ✓: a Kohen does not look","חכמים ✓: אין רואין","א כהן קוקט נישט א נגע"]],["mk_bones","מלקט עצמות",["his parents' bones: a pain to him","אבל הוא לו","ס׳איז אים א צער"]],["mk_hesped","לא יספידנו",["no eulogy for an old loss 30 days before","שלשים יום קודם לרגל","קיין הספד אויף א מת פון לאנג"]]],{bar:["The last one: already thirty days before Yom Tov","קודם לרגל שלשים יום","דאס לעצטע שוין דרייסיג טעג פאר יום טוב"],c:"y"})],
+"3-2":[["Who may wash clothes on Chol HaMoed?","מי מותר לכבס במועד?","ווער מעג וואשן קליידער חול המועד?"],P.WL([["mk_boat","ממדינת הים",["came from overseas","בא מן הדרך","געקומען פון איבערן ים"]],["mk_freed","מבית השביה",["came out of captivity or prison","ומבית האסורין","ארויס פון שביה אדער תפיסה"]],["mk_untied","נשאל לחכם",["a neder or nidui now released","הותר במועד","מ׳האט אים מתיר געווען"]],["mk_towels","מטפחות",["towels","הידים והספרים","האנטוכער"]],["mk_mikveh","עולין מטומאה",["whoever becomes tahor","לטהרה","ווער עס ווערט טהור"]],["mk_oneshirt","חלוק אחד",["has only one shirt","אין לו אלא אחד","ער האט נאר איין העמד"]]],{bar:["Everyone else may not ✗","ושאר כל אדם אסורין ✗","אלע אנדערע טארן נישט ✗"],c:"r"})],
+"3-3":[["What may be written on Chol HaMoed, to avoid a loss","אלו כותבין במועד","וואס מעג מען שרייבן חול המועד, כדי ס׳זאל נישט זיין קיין היזק?"],P.WL([["mk_d1","קדושי נשים",["so no one else comes first","שמא יקדמנו אחר","א צווייטער זאל נישט פארכאפן"]],["mk_d2","גיטין",["a get","גט","א גט"]],["mk_d3","שוברין",["a receipt","קבלה","א קבלה אויף באצאלט"]],["mk_d4","מתנה",["he may change his mind","שמא יחזור בו","ער קען חרטה האבן"]],["mk_d5","פרוזבול",["so shemittah won't cancel debts","שלא תשמט שביעית","שמיטה זאל נישט מבטל זיין"]],["mk_d6","גזרות בית דין",["rulings of beis din","פסקי דין","א פסק פון בית דין"]]])],
+"3-7":[["What is done for a mourner on Chol HaMoed?","אבל במועד","וואס טוט מען חול המועד ביי אן אבל?"],P.WL([["mk_krk","קורעין",["only the seven relatives tear","רק הקרובים","קריעה: נאר די זיבן קרובים"]],["mk_shoul","חולצין",["uncover the shoulder: only they","רק הקרובים","אויפדעקן דעם אקסל: נאר זיי"]],["mk_meal","מברין",["the first meal, on standing beds","על מטות זקופות","מ׳גיט אים די ערשטע סעודה"]],["mk_shura","עומדין בשורה",["people stand in a row and comfort","ומנחמין","מ׳שטייט אין א שורה און טרייסט"]]],{bar:["For a talmid chacham everyone tears","על חכם – הכל קורעין","אויף א תלמיד חכם רייסן אלע קריעה"],c:"y"})],
+"3-8":[["How one mourns a niftar on Chol HaMoed","הספד במועד","וואס מעג מען טון חול המועד ביי א לויה?"],P.TWO([["mk_cry","מענות",["crying together ✓","כולן כאחת ✓","קלאגן צוזאמען ✓"]],["mk_clap","לא מטפחות",["clapping the hands ✗","אסור ✗","פאטשן מיט די הענט ✗"]]])],
+},"moedkatan")})();

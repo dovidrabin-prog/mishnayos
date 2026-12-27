@@ -555,7 +555,7 @@ function b3(li){const d=li?-1:1;let h=TTL(R("The main thing, and what comes alon
  h+=TT(li,R("What did he think to eat tomorrow?","מה חשב לאכול למחר?","וואס האט ער געטראכט צו עסן מארגן?"),178,15.5);
  const row=(y,meat)=>{h+=BOX(18,y,484,112,meat?RD:OR,.05,12)+(meat?MEAT(X(70,li),y+76,1.1):LOAF(X(70,li),y+76,1.1))+TMR(X(70,li),y+14,li,88)+AR(X(118,li),y+60,X(146,li),y+60,GR)+GOAT(X(216,li),y+66,1.05)+LOAF(X(390,li),y+64,1.05)+TAG(X(216,li),y+76,130,meat?PIG:R("not piggul","אינה פיגול","נישט פיגול"),li,meat?RD:G)+TAG(X(390,li),y+76,130,PIG,li,RD)+(meat?AR(X(256,li),y+46,X(350,li),y+46,RD):AR(X(350,li),y+46,X(256,li),y+46,GR)+CX(X(303,li),y+53,24))};
  row(188,1);row(308,0);
- return SV(NOTE(h,li,430,R("The animal is the main thing: it pulls the bread. The bread does not pull the animal","הזבח עיקר ומושך את הלחם. הלחם טפל ואינו מושך את הזבח","די בהמה איז דער עיקר: זי ציט מיט דאס ברויט. דאס ברויט ציט נישט די בהמה"),PU),476)}
+ return SV(NOTE(h,li,430,R("The animal is the main thing: it pulls the bread. The bread does not pull the animal","הזבח עיקר ומושך את הלחם. הלחם טפל ואינו מושך את הזבח","די בהמה איז דער עיקר: זי ציט מיט דעם ברויט. דאס ברויט ציט נישט די בהמה"),PU),476)}
 const NSC=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})">`+FLASK(-18,0,.85)+MIN(24,0,.8,0)+`</g>`;
 function b4(li){const d=li?-1:1;let h=TTL(R("The animal and its nesachim","הזבח ונסכיו","די בהמה און אירע נסכים"),li);
  h+=BOX(18,46,484,82,BL,.05,12)+BULL(X(66,li),116,1,d)+T(X(122,li),102,"+",{fs:24,c:GR,fw:900})+NSC(X(186,li),114,.95)+TX(X(366,li),82,L(R("wine, and flour with oil,|already in a holy kli","יין, וסולת בלולה בשמן,|שכבר קדשו בכלי","וויין, און מעל מיט בוימל,|שוין אין א כלי שרת"),li),240,{fs:15.5,c:BL,fw:900});

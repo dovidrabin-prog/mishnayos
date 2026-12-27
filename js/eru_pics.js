@@ -105,12 +105,12 @@ ADDFIGM({"1-1":[[R("Fixing a mavoi","הכשר מבוי","א מבוי פאררע�
 "1-5":[[R("Viewing the korah","רואין","מ׳זעט די קורה ווי…"),li=>shPanels(li,R("How we view an imperfect korah","קורה – רואין אותה","ווי מ׳זעט א קורה"),[["🌾",R("of straw or reeds – as if metal","של קש ושל קנים – כאילו של מתכת","פון שטרוי – ווי פון מעטאל"),null],["〰️",R("crooked – as if straight","עקומה – כאילו פשוטה","קרום – ווי גלייך"),null],["⭕",R("round – as if square","עגולה – כאילו מרובעת","רונד – ווי פירעקיג"),null],["➗",R("circumference 3 tefachim = a tefach wide","היקפו ג׳ – רחבו טפח","ארום 3 טפחים = א טפח ברייט"),null]],4),"ep1_5_0"]],
 "1-6":[[R("The lechi","הלחיים","דער לחי"),li=>shPanels(li,R("A lechi – its size","שיעור לחי","די גרייס פון א לחי"),[["📏",R("10 tefachim high","גובהן עשרה טפחים","10 טפחים הויך"),"ok"],["🪵",R("Tanna Kamma: any width ✓","ת״ק: רחבן כל שהוא ✓","ת״ק: סיי וויפיל ברייט ✓"),"ok"],["✋",R("R' Yosi: 3 tefachim wide","ר׳ יוסי: רחבן שלשה","ר׳ יוסי: 3 טפחים ברייט"),null]],3),"ep1_6_0"]],
 "1-7":[[R("A lechi from anything","בכל עושין לחי","א לחי פון אלעס"),li=>shPanels(li,R("What may a lechi be made of?","במה עושין לחי?","פון וואס מאכט מען א לחי?"),[["🪨",R("anything – wood, stone","בכל עושין","פון אלעס – האלץ, שטיין"),"ok"],["🐄",R("a living animal: Tanna Kamma – valid ✓","בבעל חי: ת״ק – כשר ✓","א לעבעדיגע בהמה: ת״ק – כשר ✓"),"ok"],["🚫",R("R' Yosi: a living animal – no","ר׳ יוסי אוסר","ר׳ יוסי: ניין"),null]],3),"ep1_7_0"]],
-"1-8":[[R("A caravan's fence","שיירא שחנתה","א שיירא׳ס צוים"),li=>shPanels(li,R("A caravan camped in a valley – fenced with its gear","הקיפוה בכלי בהמה","א שיירא (גראפע) – ארומגעצוימט מיט זאכן"),[["📏",R("fence 10 tefachim high","גבוה י׳ טפחים","א צוים 10 טפחים הויך"),"ok"],["🧱",R("gaps no more than the built part","ובלבד שלא יהו פרצות יתירות על הבנין","לעכער נישט מער ווי דאס געבויטע"),"ok"],["🚪",R("a gap up to 10 amos – like a doorway","פרצה עד עשר אמות – כפתח","א לאך ביז 10 אמה – ווי א טיר"),"ok"],["❌",R("more than 10 amos – forbidden","יותר מכן – אסור","מער – אסור"),"no"]],4),"ep1_8_0"]],
-"1-9":[[R("Three ropes","שלשה חבלים","דריי שטריק"),li=>shPanels(li,R("Fencing with ropes","מקיפין בחבלים","ארומצוימען מיט שטריק"),[["➖",R("three ropes, one above the other","שלשה חבלים זה למעלה מזה","דריי שטריק, איינס איבער דעם אנדערן"),null],["🤏",R("less than 3 tefachim between – 'levud', as if closed","פחות משלשה – לבוד","ווייניגער ווי 3 טפחים – ׳לבוד׳"),"ok"],["📏",R("with their thickness – 10 tefachim in all","עובי החבלים – עד עשרה","מיט זייער דיקקייט – 10 טפחים"),"ok"]],3),"ep1_9_0"]],
-"1-10":[[R("Reeds · a military camp","קנים · מחנה","קנים · א מחנה"),li=>shPanels(li,R("Four leniencies in a military camp","ארבעה דברים פטרו במחנה","פיר קולות אין א מחנה"),[["🪵",R("wood may be taken from anywhere","מביאין עצים מכל מקום","האלץ פון אומעטום"),"ok"],["🙌",R("exempt from washing hands","פטורין מרחיצת ידים","פטור פון הענט וואשן"),"ok"],["🌾",R("exempt from demai","מדמאי","פטור פון דמאי"),"ok"],["🏕️",R("exempt from eruv (chatzeros)","ומלערב","פטור פון עירוב (חצרות)"),"ok"]],4),"ep1_10_0"]],
-"2-2":[[R("Closer or further","מקרבין ומרחיקין","נענטער אדער ווייטער"),li=>shPanels(li,R("How close or far may the pasim be?","פסי ביראות – כמה?","ווי נאענט אדער ווייט?"),[["🐄",R("closer – as long as a cow fits, head and most of its body","מקרבין – ובלבד שתהא פרה ראשה ורובה בפנים","נענטער – א קו מיט קאפ און רוב גוף"),"ok"],["↔️",R("further – as far as he wants, adding pasim","מרחיקין – ובלבד שירבה בפסין","ווייטער – וויפיל ער וויל, מיט מער פסים"),"ok"],["📏",R("no gap more than 13⅓ amos (Bartenura)","לא יותר מי״ג אמה ושליש (ברטנורא)","קיין לאך מער ווי 13⅓ אמה"),null]],3),"ep2_2_0"]],
-"2-3":[[R("How big an area","עד כמה","ווי גרויס"),li=>shPanels(li,R("Pasim around a well – how big?","עד כמה מותר בפסין?","ביז ווי גרויס מעג מען?"),[["📐",R("R' Yehuda: up to beis sa'sayim","ר׳ יהודה: עד בית סאתים","ר׳ יהודה: ביז בית סאתים"),null],["🐑",R("Chachamim: that limit is for a garden or karpef only","חכמים: לא אמרו בית סאתים אלא לגינה ולקרפף ✓","חכמים: נאר ביי א גארטן אדער קרפף"),null],["🏡",R("a pen or courtyard – even ten beis kor","דיר וסהר ומוקצה וחצר – אפילו עשרה בית כור","א שטאל אדער הויף – אפילו צען בית כור"),"ok"]],3),"ep2_3_0"]],
-"2-4":[[R("Which wells get pasim","לאיזו באר","וועלכער ברונעם"),li=>shPanels(li,R("Which wells get pasim?","לאיזו באר עושין פסין?","ביי וועלכע ברונעמס מאכט מען פסים?"),[["🚶",R("a public road through them – Chachamim: no need to move it ✓","דרך רה״ר מפסקתן – חכמים: אינו צריך ✓","א גאס גייט דורך – חכמים: נישט נויטיג ✓"),"ok"],["🪣",R("a public well – yes (halacha)","באר של רבים – עושין","א ציבור׳דיגער ברונעם – יא"),"ok"],["🪣",R("other wells – a 10-tefach fence","שאר – חגורה גבוהה י׳","אנדערע – א צוים 10 טפחים"),null]],3),"ep2_4_0"]],
+"1-8":[[R("A caravan's fence","שיירא שחנתה","א שיירא׳ס צוים"),li=>shPanels(li,R("A caravan camped in a valley – fenced with its gear","הקיפוה בכלי בהמה","א גרופע (קאראוואן) (גראפע) – ארומגעצוימט מיט זאכן"),[["📏",R("fence 10 tefachim high","גבוה י׳ טפחים","א צוים 10 טפחים הויך"),"ok"],["🧱",R("gaps no more than the built part","ובלבד שלא יהו פרצות יתירות על הבנין","לעכער נישט מער ווי דאס געבויטע"),"ok"],["🚪",R("a gap up to 10 amos – like a doorway","פרצה עד עשר אמות – כפתח","א לאך ביז 10 אמה – ווי א טיר"),"ok"],["❌",R("more than 10 amos – forbidden","יותר מכן – אסור","מער – אסור"),"no"]],4),"ep1_8_0"]],
+"1-9":[[R("Three ropes","שלשה חבלים","א צוים פון שטריק"),li=>shPanels(li,R("Fencing with ropes","מקיפין בחבלים","ארומצוימען מיט שטריק"),[["➖",R("three ropes, one above the other","שלשה חבלים זה למעלה מזה","דריי שטריק, איינס איבער דעם אנדערן"),null],["🤏",R("less than 3 tefachim between – 'levud', as if closed","פחות משלשה – לבוד","ווייניגער ווי 3 טפחים – ׳לבוד׳"),"ok"],["📏",R("with their thickness – 10 tefachim in all","עובי החבלים – עד עשרה","מיט זייער דיקקייט – 10 טפחים"),"ok"]],3),"ep1_9_0"]],
+"1-10":[[R("Reeds · a military camp","קנים · מחנה","קנים · א מחנה"),li=>shPanels(li,R("Four leniencies in a military camp","ארבעה דברים פטרו במחנה","פיר קולות אין א מחנה"),[["🪵",R("wood may be taken from anywhere","מביאין עצים מכל מקום","מ׳מעג נעמען האלץ פון אומעטום"),"ok"],["🙌",R("exempt from washing hands","פטורין מרחיצת ידים","פטור פון הענט וואשן"),"ok"],["🌾",R("exempt from demai","מדמאי","פטור פון דמאי"),"ok"],["🏕️",R("exempt from eruv (chatzeros)","ומלערב","פטור פון עירוב (חצרות)"),"ok"]],4),"ep1_10_0"]],
+"2-2":[[R("Closer or further","מקרבין ומרחיקין","ווי ווייט פונעם ברונעם"),li=>shPanels(li,R("How close or far may the pasim be?","פסי ביראות – כמה?","ווי נאענט אדער ווייט?"),[["🐄",R("closer – as long as a cow fits, head and most of its body","מקרבין – ובלבד שתהא פרה ראשה ורובה בפנים","נענטער – א קו מיט קאפ און רוב גוף"),"ok"],["↔️",R("further – as far as he wants, adding pasim","מרחיקין – ובלבד שירבה בפסין","ווייטער – וויפיל ער וויל, מיט מער פסים"),"ok"],["📏",R("no gap more than 13⅓ amos (Bartenura)","לא יותר מי״ג אמה ושליש (ברטנורא)","קיין לאך מער ווי 13⅓ אמה"),null]],3),"ep2_2_0"]],
+"2-3":[[R("How big an area","עד כמה","ווי גרויס מעג עס זיין"),li=>shPanels(li,R("Pasim around a well – how big?","עד כמה מותר בפסין?","ביז ווי גרויס מעג מען?"),[["📐",R("R' Yehuda: up to beis sa'sayim","ר׳ יהודה: עד בית סאתים","ר׳ יהודה: ביז בית סאתים"),null],["🐑",R("Chachamim: that limit is for a garden or karpef only","חכמים: לא אמרו בית סאתים אלא לגינה ולקרפף ✓","חכמים: נאר ביי א גארטן אדער קרפף"),null],["🏡",R("a pen or courtyard – even ten beis kor","דיר וסהר ומוקצה וחצר – אפילו עשרה בית כור","א שטאל אדער הויף – אפילו צען בית כור"),"ok"]],3),"ep2_3_0"]],
+"2-4":[[R("Which wells get pasim","לאיזו באר","וועלכער ברונעם"),li=>shPanels(li,R("Which wells get pasim?","לאיזו באר עושין פסין?","ביי וועלכע ברונעמער מאכט מען פסים?"),[["🚶",R("a public road through them – Chachamim: no need to move it ✓","דרך רה״ר מפסקתן – חכמים: אינו צריך ✓","א גאס גייט דורך – חכמים: נישט נויטיג ✓"),"ok"],["🪣",R("a public well – yes (halacha)","באר של רבים – עושין","א ציבור׳דיגער ברונעם – יא"),"ok"],["🪣",R("other wells – a 10-tefach fence","שאר – חגורה גבוהה י׳","אנדערע – א צוים 10 טפחים"),null]],3),"ep2_4_0"]],
 "2-5":[[R("A garden or karpef","גינה וקרפף","א גארטן אדער קרפף"),li=>shPanels(li,R("Carrying in a fenced garden","מטלטלין בתוכה?","טראגן אין א פארצוימטן גארטן"),[["🛖",R("R' Yehuda ben Bava: only with a hut or dwelling","ר׳ יהודה בן בבא: שומירה או בית דירה","ר׳ יהודה בן בבא: נאר מיט א שומר־הייזל"),null],["📐",R("R' Akiva: none needed – just the size ✓","ר׳ עקיבא: אפילו אין בה אחת מכל אלו ✓","ר׳ עקיבא: נאר די גרייס ✓"),"ok"],["▭",R("R' Yosi: even twice as long as wide ✓","ר׳ יוסי: אפילו ארכה פי שנים ✓","ר׳ יוסי: אפילו טאפל אזוי לאנג ✓"),"ok"]],3),"ep2_5_0"]],
 "2-6":[[R("Three things R' Ila'i heard","שלשה דברים","דריי זאכן"),li=>shPanels(li,R("R' Ila'i heard from R' Eliezer","אמר ר׳ אילעאי","ר׳ אילעאי האט געהערט"),[["📐",R("even a beis kor","אפילו כבית כור","אפילו א בית כור"),null],["🏠",R("one who forgot the eruv – his house forbidden to him","שכח ולא עירב – ביתו אסור לו","פארגעסן דעם עירוב – זיין הויז אסור"),null],["🌿",R("maror with akravanim","יוצאין בעקרבנין","מרור מיט עקרבנין"),null],["🚫",R("the halacha follows none of them (Bartenura)","אין הלכה כאחד מהן (ברטנורא)","די הלכה איז נישט ווי זיי"),"no"]],4),"ep2_6_0"]],
 "3-1":[[R("With what to make an eruv","בכל מערבין","מיט וואס מאכט מען אן עירוב"),li=>shPanels(li,R("Eruv – with any food, except…","בכל מערבין – חוץ מ…","מיט יעדע מאכל – אחוץ…"),[["🍞",R("any food ✓","בכל מערבין ✓","יעדע מאכל ✓"),"ok"],["💧",R("not water","חוץ מן המים","נישט וואסער"),"no"],["🧂",R("not salt","ומן המלח","נישט זאלץ"),"no"],["🍷",R("for a nazir – wine; for a Yisrael – teruma (fit for others)","לנזיר ביין, לישראל בתרומה","פאר א נזיר – וויין; פאר א ישראל – תרומה"),"ok"]],4),"ep3_1_0"]],
@@ -120,22 +120,22 @@ ADDFIGM({"1-1":[[R("Fixing a mavoi","הכשר מבוי","א מבוי פאררע�
 "3-5":[[R("A conditional eruv","מתנה על עירובו","א תנאי׳דיגער עירוב"),li=>shPanels(li,R("He may make a condition","מתנה אדם על עירובו","ער מעג מאכן א תנאי"),[["➡️",R("if they come from the east – my eruv is west","באו מן המזרח – עירובי למערב","קומען פון מזרח – מיין עירוב מערב"),null],["⬅️",R("from the west – east","מן המערב – למזרח","פון מערב – מזרח"),null],["🧑‍🏫",R("a chacham comes – I go to him","בא חכם – אלך אצלו","א חכם קומט – איך גיי צו אים"),null],["🏘️",R("none came – like my townsmen","לא באו – כבני עירי","קיינער – ווי מיינע שטאט־לייט"),null]],4),"ep3_5_0"]],
 "3-6":[[R("Shabbos next to Yom Tov","יו״ט הסמוך לשבת","שבת נעבן יו״ט"),li=>shPanels(li,R("Two eruvin for two days?","שני עירובין?","צוויי עירובין?"),[["2️⃣",R("R' Eliezer: two eruvin, two directions ✓ (two sanctities)","ר׳ אליעזר: שתי קדושות ✓","ר׳ אליעזר: צוויי עירובין ✓"),"ok"],["☝️",R("Chachamim: one direction for both days","חכמים: לרוח אחת","חכמים: איין ריכטונג"),null],["🍞",R("eaten on day one – works for day one only","נאכל בראשון – עירוב לראשון","אויפגעגעסן ערשטן טאג – נאר פאר דעם"),null]],3),"ep3_6_0"]],
 "3-7":[[R("The two days of Rosh Hashana","שני ימים של ר״ה","די צוויי טעג ראש השנה"),li=>shPanels(li,R("Two eruvin for Rosh Hashana?","שני עירובין בר״ה?","צוויי עירובין ראש השנה?"),[["2️⃣",R("R' Yehuda: yes – two eruvin","ר׳ יהודה: מערב שני עירובין","ר׳ יהודה: יא"),null],["☝️",R("Chachamim: no – one sanctity ✓","חכמים: קדושה אחת ✓","חכמים: ניין – איין קדושה ✓"),"ok"]],2),"ep3_7_0"]],
-"3-8":[[R("A condition on the first day","מתנה בראשון","א תנאי דעם ערשטן טאג"),li=>shPanels(li,R("R' Yehuda: a condition between the two days","ר׳ יהודה: מתנה","ר׳ יהודה: א תנאי"),[["🧺",R("a basket of untithed fruit – 'if today is weekday, let it be separated'","כלכלה של טבל – אם היום חול","א קויש טבל – ׳אויב היינט איז וואכנטאג…׳"),null],["🥚",R("an egg laid on day one – eaten on day two","ביצה שנולדה בראשון – תאכל בשני","אן איי געלייגט ערשטן טאג – עסן צווייטן"),null],["🚫",R("Chachamim disagreed","ולא הודו לו חכמים","די חכמים זענען נישט מודה"),"no"]],3),"ep3_8_0"]],
+"3-8":[[R("A condition on the first day","מתנה בראשון","א תנאי דעם ערשטן טאג"),li=>shPanels(li,R("R' Yehuda: a condition between the two days","ר׳ יהודה: מתנה","ר׳ יהודה: א תנאי"),[["🧺",R("a basket of untithed fruit – 'if today is weekday, let it be separated'","כלכלה של טבל – אם היום חול","א קארב טבל – ׳אויב היינט איז וואכנטאג…׳"),null],["🥚",R("an egg laid on day one – eaten on day two","ביצה שנולדה בראשון – תאכל בשני","אן איי געלייגט ערשטן טאג – עסן צווייטן"),null],["🚫",R("Chachamim disagreed","ולא הודו לו חכמים","די חכמים זענען נישט מודה"),"no"]],3),"ep3_8_0"]],
 "3-9":[[R("The prayer on Rosh Hashana","והחליצנו","דאס דאווענען ראש השנה"),li=>shPanels(li,R("What does he say on both days?","מה אומר?","וואס זאגט ער?"),[["⏳",R("R' Dosa: 'if today, if tomorrow'","ר׳ דוסא: אם היום אם מחר","ר׳ דוסא: ׳אויב היינט, אויב מארגן׳"),null],["📖",R("Chachamim: plainly, without a condition ✓","חכמים: בסתם ✓","חכמים: פשוט, אן א תנאי ✓"),"ok"]],2),"ep3_9_0"]],
 "4-1":[[R("Taken out by force","מי שהוציאוהו","ארויסגעפירט מיט כח"),li=>shPanels(li,R("Taken out of the techum against his will","הוציאוהו נכרים","ארויסגענומען קעגן זיין ווילן"),[["📍",R("outside – only 4 amos","אין לו אלא ד׳ אמות","אינדרויסן – נאר 4 אמות"),"no"],["↩️",R("brought back – as if he never left","החזירוהו – כאילו לא יצא","צוריקגעברענגט – ווי נישט ארויס"),"ok"],["🏘️",R("put in another walled city – RG: may walk all of it","נתנוהו בעיר אחרת – רבן גמליאל: מהלך את כולה","אין אן אנדער שטאט – ר״ג: גאנץ"),"ok"]],3),"ep4_1_0"]],
 "4-2":[[R("Rabban Gamliel's ship","מעשה בספינה","רבן גמליאל׳ס שיף"),li=>shPanels(li,R("They reached port after dark","לא נכנסו לנמל עד שחשכה","אנגעקומען נאך נאכט"),[["⛵",R("they arrived after dark","לא נכנסו עד שחשכה","אנגעקומען נאך נאכט"),null],["🔭",R("he measured 2,000 amos with a tube","היתה לו שפופרת","ער האט געמאסטן מיט א רער"),null],["✅",R("they were inside before dark – may go down","היינו בתוך התחום – ירדו","זיי זענען געווען אינעווייניג – מעג"),"ok"]],3),"ep4_2_0"]],
 "4-3":[[R("Went out with permission","יצא ברשות","ארויס מיט רשות"),li=>shPanels(li,R("He went out to testify or rescue – it was already done","יצא ברשות – נעשה מעשה","ארויס צו עדות׳ן אדער ראטעווען"),[["📍",R("2,000 amos from where he is","יש לו אלפים אמה לכל רוח","2,000 אמות פון זיין ארט"),"ok"],["🏠",R("if it reaches his home techum – he may go home","אם היה בתוך התחום – כאילו לא יצא","אויב עס דערגרייכט אהיים – מעג ער"),"ok"],["🛡️",R("rescuers may return home, even armed","כל היוצאים להציל חוזרין למקומן","ראטעווער מעגן צוריק, אפילו מיט וואפן"),"ok"]],3),"ep4_3_0"]],
 "4-4":[[R("Sat by the road","ישב בדרך","געזעסן ביים וועג"),li=>shPanels(li,R("He sat down; Shabbos came; a city is near","ישב ועמד – והיה סמוך לעיר","ער איז געזעסן; שבת; א שטאט נאענט"),[["🚫",R("R' Meir: didn't intend it – may not enter","ר׳ מאיר: לא יכנס","ר׳ מאיר: טאר נישט אריין"),"no"],["🏘️",R("R' Yehuda: may enter ✓ (R' Tarfon did)","ר׳ יהודה: יכנס ✓","ר׳ יהודה: מעג אריין ✓"),"ok"]],2),"ep4_4_0"]],
-"4-5":[[R("Slept on the road","ישן בדרך","געשלאפן אויפן וועג"),li=>shPanels(li,R("Slept through the start of Shabbos","ישן בדרך ולא ידע שחשכה","געשלאפן ביז שבת"),[["🧭",R("R' Yochanan ben Nuri: 2,000 amos each way ✓","ריב״נ: אלפים אמה לכל רוח ✓","ריב״נ: 2,000 אמות ✓"),"ok"],["📍",R("Chachamim: only 4 amos","חכמים: אין לו אלא ד׳ אמות","חכמים: נאר 4 אמות"),null]],2),"ep4_5_0"]],
+"4-5":[[R("Slept on the road","ישן בדרך","געשלאפן אויפן וועג"),li=>shPanels(li,R("Slept through the start of Shabbos","ישן בדרך ולא ידע שחשכה","געשלאפן ביז שבת"),[["🧭",R("R' Yochanan ben Nuri: 2,000 amos each way ✓","ריב״נ: אלפים אמה לכל רוח ✓","ריב״נ: 2,000 אמות ✓"),"ok"],["📍",R("Chachamim: only 4 amos","חכמים: אין לו אלא ד׳ אמות","חכמים: ער האט נאר 4 אמות"),null]],2),"ep4_5_0"]],
 "4-9":[[R("Eruv by foot","עירוב ברגליו","עירוב מיט די פיס"),li=>shPanels(li,R("Who makes an eruv by foot?","מי מערב ברגליו?","ווער מאכט עירוב מיט די פיס?"),[["🚶",R("R' Meir: only a poor man","ר׳ מאיר: עני","ר׳ מאיר: נאר אן ארעמאן"),null],["👥",R("R' Yehuda: rich and poor alike ✓","ר׳ יהודה: אחד עני ואחד עשיר ✓","ר׳ יהודה: ביידע ✓"),"ok"],["🍞",R("bread – only to make it easier for the rich","לא אמרו לערב בפת אלא להקל על העשיר","ברויט – נאר א גרינגקייט"),null]],3),"ep4_9_0"]],
-"4-10":[[R("Turned back","החזירו חבירו","צוריקגעדרייט"),li=>shPanels(li,R("He set out to make an eruv by foot; his friend turned him back","יצא לילך והחזירו חבירו","ער איז ארויס; זיין חבר האט אים צוריקגעדרייט"),[["✅",R("R' Yehuda: he may go there ✓","ר׳ יהודה: הוא מותר לילך ✓","ר׳ יהודה: ער מעג ✓"),"ok"],["🐫",R("R' Meir: 'donkey-camel driver' – stuck","ר׳ מאיר: חמר גמל","ר׳ מאיר: חמר גמל"),null]],2),"ep4_10_0"]],
+"4-10":[[R("Turned back","החזירו חבירו","געהייסן גיין צוריק"),li=>shPanels(li,R("He set out to make an eruv by foot; his friend turned him back","יצא לילך והחזירו חבירו","ער איז ארויס; זיין חבר האט אים צוריקגעדרייט"),[["✅",R("R' Yehuda: he may go there ✓","ר׳ יהודה: הוא מותר לילך ✓","ר׳ יהודה: ער מעג ✓"),"ok"],["🐫",R("R' Meir: 'donkey-camel driver' – stuck","ר׳ מאיר: חמר גמל","ר׳ מאיר: חמר גמל"),null]],2),"ep4_10_0"]],
 "4-11":[[R("Stepped outside the techum","יצא חוץ לתחום","ארויס פון תחום"),li=>shPanels(li,R("Stepped outside on purpose","היוצא חוץ לתחום","ארויס בכוונה"),[["🦶",R("even one amah – may not come back in","אפילו אמה אחת – לא יכנס","אפילו איין אמה – נישט צוריק"),"no"],["2️⃣",R("R' Eliezer: two amos – may come in (not the halacha)","ר׳ אליעזר: שתים – יכנס","ר׳ אליעזר: צוויי – יא"),null],["📍",R("R' Shimon: even 15 amos (not the halacha)","ר׳ שמעון: אפילו ט״ו אמות","ר׳ שמעון: אפילו 15"),null]],3),"ep4_11_0"]],
 "5-2":[[R("A karpef","קרפף","א קרפף"),li=>shPanels(li,R("Which cities get a karpef (70⅔ amos)?","לאיזו עיר נותנין קרפף?","וועלכע שטאט באקומט א קרפף?"),[["🏘️",R("R' Meir: every city","ר׳ מאיר: לכל עיר","ר׳ מאיר: יעדע שטאט"),null],["🏘️",R("Chachamim: only between two cities ✓","חכמים: בין שתי עיירות ✓","חכמים: נאר צווישן צוויי ✓"),"ok"],["🔗",R("within 141⅓ amos – joined into one","קרפף לזו וקרפף לזו – נעשות אחת","ביז 141⅓ אמה – איין שטאט"),"ok"]],3),"ep5_2_0"]],
 "5-5":[[R("Trusting the measurer","המודד","דער מעסטער"),li=>shPanels(li,R("Measuring the techum","מדידת תחום","מעסטן דעם תחום"),[["🧑",R("only an expert","אלא מן המומחה","נאר א מומחה"),null],["➕",R("more in one place – we follow the more","ריבה למקום אחד – שומעין למקום שריבה","מער אין איין ארט – מ׳גייט נאך מער"),"ok"],["🗣️",R("even a servant is believed","אפילו עבד – נאמנין","אפילו א קנעכט – גלייבט מען"),"ok"]],3),"ep5_5_0"]],
 "5-6":[[R("A city's eruv","עירוב לעיר","עירוב פאר א שטאט"),li=>shPanels(li,R("One eruv for a whole city?","מערבין את כולה?","איין עירוב פאר דער גאנצער שטאט?"),[["🏘️",R("private that became public – all of it","של יחיד ונעשית של רבים – מערבין את כולה","פון איינעם וואס איז געווארן פון רבים – גאנץ"),"ok"],["🏘️",R("public that became private – leave a part out","של רבים ונעשית של יחיד – מניח מקצת","פון רבים – לאזן א טייל"),"no"]],2),"ep5_6_0"]],
 "5-7":[[R("Home or eruv","ביתו ועירובו","הויז אדער עירוב"),li=>shPanels(li,R("Which is within 2,000 amos?","מה בתוך אלפים?","וואס איז אינערהאלב 2,000?"),[["🏠",R("home within, eruv further – goes home, not to the eruv","ביתו בתוך – לביתו ולא לעירובו","הויז אינעווייניג – אהיים"),null],["🍞",R("eruv within, home further – to the eruv, not home","עירובו בתוך – לעירובו ולא לביתו","עירוב אינעווייניג – צום עירוב"),null],["⚖️",R("eruv just outside the city – gains one side, loses the other","חוץ לעיבורה – מה שנשכר מפסיד","אויסער דער שטאט – געווינט און פארלירט"),null]],3),"ep5_7_0"]],
 "5-8":[[R("Big and small city","עיר גדולה וקטנה","גרויסע און קליינע שטאט"),li=>shPanels(li,R("His eruv lies inside a city","נתן עירובו בעיר","זיין עירוב אין א שטאט"),[["🏘️",R("Chachamim: all the city + 2,000 ✓","חכמים: מהלך את כולה וחוצה לה אלפים ✓","חכמים: די גאנצע שטאט + 2,000 ✓"),"ok"],["📍",R("R' Akiva: only 2,000 from the eruv","ר׳ עקיבא: מאלפים ממקום עירובו","ר׳ עקיבא: נאר 2,000"),null]],2),"ep5_8_0"]],
-"5-9":[[R("An eruv in a cave","עירוב במערה","עירוב אין א הייל"),li=>shPanels(li,R("His eruv is in a cave","נתן עירובו במערה","זיין עירוב אין א הייל"),[["🏠",R("people live in it – all of it + 2,000","יש בה דיורין – מהלך את כולה","מענטשן וואוינען – גאנץ + 2,000"),"ok"],["🕳️",R("empty – only 2,000 from the eruv","אין בה דיורין – אלפים ממקומו","ליידיג – נאר 2,000"),null]],2),"ep5_9_0"]],
+"5-9":[[R("An eruv in a cave","עירוב במערה","עירוב אין א מערה"),li=>shPanels(li,R("His eruv is in a cave","נתן עירובו במערה","זיין עירוב אין א מערה"),[["🏠",R("people live in it – all of it + 2,000","יש בה דיורין – מהלך את כולה","מענטשן וואוינען – גאנץ + 2,000"),"ok"],["🕳️",R("empty – only 2,000 from the eruv","אין בה דיורין – אלפים ממקומו","ליידיג – נאר 2,000"),null]],2),"ep5_9_0"]],
 "6-1":[[R("Living with a goy","הדר עם הנכרי","וואוינען מיט א גוי"),li=>shPanels(li,R("Does the goy forbid him?","הנכרי אוסר?","איז דער גוי אוסר?"),[["🔑",R("R' Meir: forbids – unless he rents his rights","ר׳ מאיר: אוסר עד שישכור","ר׳ מאיר: יא – סיידן ער דינגט"),null],["👤",R("R' Eliezer ben Yaakov: one Yid alone – not forbidden ✓","ראב״י: אינו אוסר עד שיהו שני ישראלים ✓","ראב״י: איין איד אליין – ניין ✓"),"ok"]],2),"ep6_1_0"]],
 "6-2":[[R("The Tzeduki in the mavoi","מעשה בצדוקי","דער צדוקי אין מבוי"),li=>shPanels(li,R("Rabban Gamliel's father: hurry!","מהרו","׳איילט זיך!׳"),[["📦",R("take your utensils out to the mavoi first","הוציאו את כל הכלים למבוי","טראגט ארויס אייערע כלים ערשט"),"ok"],["⚖️",R("halacha: a Yid who keeps no Shabbos in public – like a goy (Bartenura)","מחלל שבת בפרהסיא – כנכרי (ברטנורא)","א איד וואס איז מחלל שבת בפרהסיא – ווי א גוי"),null]],2),"ep6_2_0"]],
 "6-3":[[R("One forgot the eruv","אחד ששכח","איינער האט פארגעסן"),li=>shPanels(li,R("He forgot to join – and gave up his rights","שכח ולא עירב – ביטל רשותו","פארגעסן – און מבטל געווען"),[["🏠",R("his house – forbidden to all","ביתו – אסור","זיין הויז – אסור"),"no"],["🏘️",R("their houses – permitted to all","בתיהם – מותרין","זייערע הייזער – מותר"),"ok"],["🔄",R("they gave theirs to him – he permitted, they forbidden","נתנו לו רשותם – הוא מותר והן אסורין","זיי האבן אים געגעבן – ער מותר, זיי אסור"),null]],3),"ep6_3_0"]],
@@ -145,24 +145,24 @@ ADDFIGM({"1-1":[[R("Fixing a mavoi","הכשר מבוי","א מבוי פאררע�
 "6-7":[[R("Brothers who are partners","האחין השותפין","ברידער שותפים"),li=>shPanels(li,R("Eating at father's, sleeping at home","אוכלין על שלחן אביהן וישנים בבתיהן","עסן ביים טאטן, שלאפן אינדערהיים"),[["🍞",R("each must join the eruv","צריכין עירוב כל אחד","יעדער מוז זיך אנשליסן"),null],["🏠",R("the eruv comes to them – no need","עירוב אצלן – אין צריכין","דער עירוב איז ביי זיי – נישט נויטיג"),"ok"]],2),"ep6_7_0"]],
 "6-10":[[R("Inner and outer – one forgot","אחד ששכח","אינעווייניג און אינדרויסן"),li=>shPanels(li,R("One person forgot","אחד ששכח","איינער האט פארגעסן"),[["🚪",R("from the outer – inner ✓, outer ✗","מן החיצונה – הפנימית מותרת","פון אינדרויסן – אינעווייניג ✓"),null],["🏠",R("from the inner – both ✗","מן הפנימית – שתיהן אסורות","פון אינעווייניג – ביידע ✗"),"no"],["👤",R("each belonging to one person – no eruv needed","של יחידים – אין צריכין","יעדער איינער – נישט נויטיג"),"ok"]],3),"ep6_10_0"]],
 "7-1":[[R("A window between courtyards","חלון שבין שתי חצרות","א פענסטער צווישן הויפן"),li=>shPanels(li,R("A window between two courtyards","חלון שבין שתי חצרות","א פענסטער צווישן צוויי הויפן"),[["🪟",R("4×4 within 10 tefachim – one eruv or two","ד׳ על ד׳ בתוך י׳ – אחד או שנים","4×4 אונטער 10 – איינס אדער צוויי"),"ok"],["🔺",R("smaller, or above 10 – only two","פחות או למעלה מי׳ – שנים","קלענער אדער העכער – נאר צוויי"),"no"]],2),"ep7_1_0"]],
-"7-3":[[R("A ditch between courtyards","חריץ","א גראבן"),li=>shPanels(li,R("A ditch 10 deep, 4 wide","חריץ עמוק י׳ ורחב ד׳","א גראבן 10 טיף, 4 ברייט"),[["🌾",R("full of straw or hay – still two eruvin","מלא קש ותבן – שנים","פול מיט שטרוי – צוויי"),null],["🪨",R("full of earth or pebbles – one eruv","מלא עפר וצרורות – אחד","פול מיט ערד – איינס"),"ok"]],2),"ep7_3_0"]],
-"7-4":[[R("A plank over the ditch","נסר","א ברעט"),li=>shPanels(li,R("A plank across","נתן עליו נסר","א ברעט אריבער"),[["🪵",R("4 tefachim wide – like a doorway: one or two","רחב ד׳ – אחד או שנים","4 טפחים ברייט – ווי א טיר"),"ok"],["➖",R("narrower – only two","פחות – שנים","שמעלער – נאר צוויי"),"no"]],2),"ep7_4_0"]],
+"7-3":[[R("A ditch between courtyards","חריץ","א לאנגע שמאלע גרוב"),li=>shPanels(li,R("A ditch 10 deep, 4 wide","חריץ עמוק י׳ ורחב ד׳","א גראבן 10 טיף, 4 ברייט"),[["🌾",R("full of straw or hay – still two eruvin","מלא קש ותבן – שנים","פול מיט שטרוי – צוויי"),null],["🪨",R("full of earth or pebbles – one eruv","מלא עפר וצרורות – אחד","פול מיט ערד – איינס"),"ok"]],2),"ep7_3_0"]],
+"7-4":[[R("A plank over the ditch","נסר","א ברעט איבער א גרוב"),li=>shPanels(li,R("A plank across","נתן עליו נסר","א ברעט אריבער"),[["🪵",R("4 tefachim wide – like a doorway: one or two","רחב ד׳ – אחד או שנים","4 טפחים ברייט – ווי א טיר"),"ok"],["➖",R("narrower – only two","פחות – שנים","שמעלער – נאר צוויי"),"no"]],2),"ep7_4_0"]],
 "7-5":[[R("A haystack between courtyards","מתבן","א שטרוי־הויפן"),li=>shPanels(li,R("A haystack 10 tefachim high","מתבן גבוה י׳","א הויפן 10 טפחים"),[["🐄",R("each side may feed its animals from it","אלו מאכילין מכאן","יעדער מעג פיטערן"),"ok"],["🧺",R("but not carry hay over in a basket","ולא יטלטל בקופה","נאר נישט אריבערטראגן"),"no"],["⬇️",R("went down below 10 – one eruv","נתמעט מי׳ – אחד","אונטער 10 – איינס"),null]],3),"ep7_5_0"]],
 "7-6":[[R("Making a shituf","כיצד משתתפין","ווי מאכט מען א שיתוף"),li=>shPanels(li,R("He acquires it for them through…","מזכה להן על ידי…","ער איז מזכה דורך…"),[["🧑",R("a grown son or daughter, his wife","בנו ובתו הגדולים, אשתו","א גרויסער זון אדער טאכטער, זיין ווייב"),"ok"],["👶",R("not a young child – their hand is his","לא קטנים – ידן כידו","נישט א קליין קינד"),"no"]],2),"ep7_6_0"]],
 "7-7":[[R("Adding to the eruv","נתמעט האוכל","צולייגן"),li=>shPanels(li,R("The eruv food","האוכל","דאס עסן"),[["➕",R("got less – add, no need to tell them","נתמעט – מוסיף ואין צריך להודיע","ווייניגער – צולייגן, נישט זאגן"),"ok"],["👥",R("new residents – add and tell them","נתוספו – צריך להודיע","נייע לייט – זאגן"),null]],2),"ep7_7_0"]],
 "7-8":[[R("How much food","כמה הוא שיעורו","וויפיל עסן"),li=>shPanels(li,R("How much for the eruv?","כמה שיעורו?","וויפיל דארף מען?"),[["👥",R("many – two meals for all","מרובין – שתי סעודות לכולן","פיל – צוויי סעודות פאר אלע"),null],["🧑",R("few – a dried fig's worth each","מועטין – כגרוגרת לכל אחד","ווייניג – א פייג פאר יעדן"),null]],2),"ep7_8_0"]],
 "7-9":[[R("What remains of an eruv","שירי עירוב","דאס איבערגעבליבענע"),li=>shPanels(li,R("What remains – how much?","שירי עירוב – כמה?","דאס איבערגעבליבענע – וויפיל?"),[["🍞",R("Tanna Kamma: the full amount ✓","ת״ק: שיעור מלא ✓","ת״ק: דער גאנצער שיעור ✓"),"ok"],["🤏",R("R' Yosi: any amount","ר׳ יוסי: כל שהוא","ר׳ יוסי: סיי וויפיל"),null],["🧒",R("why eruv chatzeros? so children won't forget","שלא לשכח את התינוקות","אז די קינדער זאלן נישט פארגעסן"),null]],3),"ep7_9_0"]],
-"7-10":[[R("A whole loaf","ככר שלם","א גאנץ ברויט"),li=>shPanels(li,R("Eruv chatzeros – with bread (R' Yehoshua ✓)","ר׳ יהושע: ככר ✓","מיט ברויט (ר׳ יהושע ✓)"),[["🍞",R("a small whole loaf – good","ככר כאיסר והוא שלם – מערבין","א קליין גאנץ ברויט – יא"),"ok"],["🔪",R("a huge loaf, sliced – not good","מאפה סאה והיא פרוסה – אין מערבין","א ריזיג ברויט, צעשניטן – ניין"),"no"]],2),"ep7_10_0"]],
+"7-10":[[R("A whole loaf","ככר שלם","א גאנץ ברויט"),li=>shPanels(li,R("Eruv chatzeros – with bread (R' Yehoshua ✓)","ר׳ יהושע: ככר ✓","מיט ברויט (ר׳ יהושע ✓)"),[["🍞",R("a small whole loaf – good","ככר כאיסר והוא שלם – מערבין","א קליין גאנץ ברויט – יא"),"ok"],["🔪",R("a huge loaf, sliced – not good","מאפה סאה והיא פרוסה – אין מערבין","א גאר גרויס ברויט, צעשניטן – ניין"),"no"]],2),"ep7_10_0"]],
 "7-11":[[R("Buying an eruv","נותן מעה","קויפן אן עירוב"),li=>shPanels(li,R("Eruv for someone else","מערבין לאדם","אן עירוב פאר אן אנדערן"),[["🪙",R("a coin to the grocer – Chachamim: doesn't acquire","מעה לחנוני – לא זכו לו","א מטבע צום קרעמער – ניין"),null],["🧭",R("eruv techumin – only with his knowledge","תחומין – לדעתו","תחומין – נאר ווען ער ווייסט"),null],["🏘️",R("eruv chatzeros – even without it (a benefit)","חצרות – אף שלא לדעתו","חצרות – אפילו נישט וויסנדיג"),"ok"]],3),"ep7_11_0"]],
 "8-1":[[R("A shared eruv techumin","משתתפין בתחומין","א געמיינזאמער עירוב תחומין"),li=>shPanels(li,R("'For whoever goes to the wedding or the mourner'","לכל מי שילך לבית האבל או לבית המשתה","׳פאר ווער עס גייט צו א חתונה אדער אבל׳"),[["☀️",R("accepted before dark – permitted","קיבל מבעוד יום – מותר","מקבל פאר נאכט – מותר"),"ok"],["🌙",R("after dark – forbidden","משתחשך – אסור","נאך נאכט – אסור"),"no"]],2),"ep8_1_0"]],
 "8-2":[[R("How much food","כמה הוא שיעורו","וויפיל עסן"),li=>shPanels(li,R("Two meals – how much bread?","מזון שתי סעודות","צוויי סעודות – וויפיל?"),[["🍞",R("R' Yochanan ben Beroka: a pundyon loaf ✓","רבי יהודה בן בבא: ככר בפונדיון ✓","רבי יהודה בן בבא: א פונדיון ברויט ✓"),"ok"],["🥖",R("R' Shimon: ⅔ of a loaf (3 to a kav)","ר׳ שמעון: שתי ידות לככר","ר׳ שמעון: ⅔ פון א ברויט"),null]],2),"ep8_2_0"]],
-"8-3":[[R("Balcony and courtyard","גזוזטרא וחצר","באלקאן און הויף"),li=>shPanels(li,R("They forgot to make an eruv together","שכחו ולא עירבו","זיי האבן נישט געמאכט קיין עירוב"),[["⬆️",R("10 tefachim high and close – the balcony's","גבוה י׳ וסמוך – לגזוזטרא","10 טפחים און נאענט – צום באלקאן"),null],["⬇️",R("lower – both, so both forbidden","פחות – לשניהם, ושניהם אסורים","נידעריגער – צו ביידע, און ביידע אסור"),null]],2),"ep8_3_0"]],
-"8-4":[[R("Where to put an eruv","היכן מניחין","וואו לייגט מען"),li=>shPanels(li,R("Putting the eruv in…","הנותן עירובו ב…","לייגן דעם עירוב אין…"),[["🚪",R("a gatehouse, porch, balcony – not an eruv","בית שער, אכסדרה, מרפסת – אינו עירוב","א טויער־הייזל, אכסדרה – ניין"),"no"],["🏚️",R("a straw, cattle or woodshed – an eruv","בית התבן, הבקר, העצים – עירוב","א שטרוי־ אדער האלץ־שטאל – יא"),"ok"]],2),"ep8_4_0"]],
+"8-3":[[R("Balcony and courtyard","גזוזטרא וחצר","א באלקאן (אויפן צווייטן שטאק)"),li=>shPanels(li,R("They forgot to make an eruv together","שכחו ולא עירבו","זיי האבן נישט קיין עירוב צוזאמען"),[["⬆️",R("10 tefachim high and close – the balcony's","גבוה י׳ וסמוך – לגזוזטרא","10 טפחים און נאענט – צום באלקאן"),null],["⬇️",R("lower – both, so both forbidden","פחות – לשניהם, ושניהם אסורים","נידעריגער – צו ביידע, און ביידע אסור"),null]],2),"ep8_3_0"]],
+"8-4":[[R("Where to put an eruv","היכן מניחין","וואו לייגט מען"),li=>shPanels(li,R("Putting the eruv in…","הנותן עירובו ב…","לייגן דעם עירוב אין…"),[["🚪",R("a gatehouse, porch, balcony – not an eruv","בית שער, אכסדרה (א פארטש), מרפסת – אינו עירוב","א טויער־הייזל, אכסדרה (א פארטש) – ניין"),"no"],["🏚️",R("a straw, cattle or woodshed – an eruv","בית התבן, הבקר, העצים – עירוב","א שטרוי־ אדער האלץ־שטאל – יא"),"ok"]],2),"ep8_4_0"]],
 "8-5":[[R("Went away for Shabbos","המניח את ביתו","אוועק אויף שבת"),li=>shPanels(li,R("Does his empty house forbid?","ביתו אוסר?","איז זיין הויז אוסר?"),[["🧑",R("a goy – forbids (R' Yosi ✓)","נכרי – אוסר ✓","א גוי – יא ✓"),"no"],["🕍",R("a Yid – does not (R' Yosi ✓)","ישראל – אינו אוסר ✓","א איד – ניין ✓"),"ok"],["👧",R("at his daughter's in the same city – does not (R' Shimon ✓)","אצל בתו – אינו אוסר ✓","ביי זיין טאכטער – ניין ✓"),"ok"]],3),"ep8_5_0"]],
-"8-7":[[R("A channel through the courtyard","אמת המים","א וואסער־קאנאל"),li=>shPanels(li,R("Drawing from it on Shabbos","ממלאין ממנה?","שעפן דערפון אום שבת"),[["📏",R("Chachamim: a 10-tefach partition where it enters and leaves ✓","מחיצה בכניסה וביציאה ✓","א מחיצה ביים אריין און ארויס ✓"),"ok"],["🧱",R("R' Yehuda: the wall above is enough","ר׳ יהודה: כותל שעל גבה","ר׳ יהודה: די וואנט איבער איז גענוג"),null]],2),"ep8_7_0"]],
+"8-7":[[R("A channel through the courtyard","אמת המים","וואסער רינט דורכן הויף"),li=>shPanels(li,R("Drawing from it on Shabbos","ממלאין ממנה?","שעפן דערפון אום שבת"),[["📏",R("Chachamim: a 10-tefach partition where it enters and leaves ✓","מחיצה בכניסה וביציאה ✓","א מחיצה ביים אריין און ארויס ✓"),"ok"],["🧱",R("R' Yehuda: the wall above is enough","ר׳ יהודה: כותל שעל גבה","ר׳ יהודה: די וואנט איבער איז גענוג"),null]],2),"ep8_7_0"]],
 "8-8":[[R("A balcony over water","גזוזטרא שעל המים","א באלקאן איבער וואסער"),li=>shPanels(li,R("Drawing water from a balcony","ממלאין ממנה?","שעפן פון א באלקאן"),[["🧱",R("with a 10-tefach partition, above or below – yes","מחיצה גבוה י׳ – ממלאין","מיט א מחיצה – יא"),"ok"],["🏠",R("two balconies – made for the upper only: both forbidden","שתי גזוזטראות – שתיהן אסורות","צוויי באלקאנען – ביידע אסור"),"no"]],2),"ep8_8_0"]],
 "8-9":[[R("Pouring water out","שופכין מים","אויסגיסן וואסער"),li=>shPanels(li,R("A courtyard smaller than 4 amos","חצר פחותה מד׳ אמות","א הויף קלענער ווי 4 אמות"),[["🚫",R("may not pour – it runs into the street","אין שופכין","מ׳טאר נישט גיסן"),"no"],["🕳️",R("with a pit of two se'ah – may pour","עשו לה עוקה מחזקת סאתים – שופכין","מיט א גרוב פון 2 סאה – יא"),"ok"],["🔲",R("pit outside – must be covered","מבחוץ – צריך לקמור","אינדרויסן – צודעקן"),null]],3),"ep8_9_0"]],
-"8-10":[[R("A covered drain","ביב","א צוגעדעקטער קאנאל"),li=>shPanels(li,R("Pouring into a drain","שופכין לביב?","גיסן אין קאנאל"),[["🚫",R("not straight onto its mouth (Chachamim ✓)","לא ישפוך על פי הביב ✓","נישט גלייך אריין ✓"),"no"],["🏠",R("pour on the roof and let it run down ✓","שופך לגג והמים יורדין ✓","גיס אויפן דאך ✓"),"ok"]],2),"ep8_10_0"]],
+"8-10":[[R("A covered drain","ביב","א צוגעדעקטער קאנאל (סוער דריין)"),li=>shPanels(li,R("Pouring into a drain","שופכין לביב?","גיסן אין קאנאל"),[["🚫",R("not straight onto its mouth (Chachamim ✓)","לא ישפוך על פי הביב ✓","נישט גלייך אריין ✓"),"no"],["🏠",R("pour on the roof and let it run down ✓","שופך לגג והמים יורדין ✓","גיס אויפן דאך ✓"),"ok"]],2),"ep8_10_0"]],
 "8-11":[[R("Two upper floors","שתי דיוטאות","צוויי אויבערשטע"),li=>shPanels(li,R("Some made an ukah (pit), some did not","מקצתן עשו עוקה","טייל האבן געמאכט א גרוב"),[["🕳️",R("made one – may pour","עשו עוקה – מותרין","יא געמאכט – מעג"),"ok"],["🚫",R("didn't – may not","לא עשו – אסורין","נישט געמאכט – ניין"),"no"]],2),"ep8_11_0"]],
 "9-1":[[R("Roofs of a city","גגות העיר","די דעכער פון א שטאט"),li=>shPanels(li,R("Are all the roofs one domain?","כל גגות העיר רשות אחת?","זענען אלע דעכער איין רשות?"),[["🏘️",R("R' Meir: one domain (no 10-tefach step)","ר׳ מאיר: רשות אחת","ר׳ מאיר: איין רשות"),null],["🏠",R("Chachamim: each roof its own","חכמים: כל אחד רשות לעצמו","חכמים: יעדער באזונדער"),null],["🗝️",R("R' Shimon: roofs, courtyards, karpefs – one ✓","ר׳ שמעון: אחד גגות וחצרות וקרפפות ✓","ר׳ שמעון: איינס ✓"),"ok"]],3),"ep9_1_0"]],
 "9-2":[[R("Big and small","גדול וקטן","גרויס און קליין"),li=>shPanels(li,R("Breached open to each other","נפרצה","אויפגעבראכן"),[["⬛",R("the big one – permitted","גדולה – מותרת","דער גרויסער – מותר"),"ok"],["▪️",R("the small one – forbidden","קטנה – אסורה","דער קליינער – אסור"),"no"],["🚶",R("breached to the street – Chachamim: a karmelis ✓","נפרצה לרה״ר – כרמלית ✓","אפן צו דער גאס – כרמלית ✓"),null]],3),"ep9_2_0"]],
@@ -174,13 +174,13 @@ ADDFIGM({"1-1":[[R("Fixing a mavoi","הכשר מבוי","א מבוי פאררע�
 "10-6":[[R("Drinking across domains","לא ישתה","טרינקען פון אן אנדער רשות"),li=>shPanels(li,R("Drinking in another domain","ישתה ברה״ר?","טרינקען אין אן אנדער רשות"),[["🚫",R("not – unless his head and most of his body are there","אלא אם כן הכניס ראשו ורובו","ניין – סיידן קאפ און רוב גוף"),null],["🌧️",R("roof-gutter – catch only below 10 tefachim","צינור – למטה מי׳","א רינע – נאר אונטער 10"),null],["💧",R("a spout – drink any way","מזחילה – שותה כדרכו","א רער – סיי ווי"),"ok"]],3),"ep10_6_0"]],
 "10-7":[[R("A pit and a trash heap","בור ואשפה","א גרוב און א מיסט־הויפן"),li=>shPanels(li,R("10 tefachim high in the street","גבוה י׳ ברה״ר","10 טפחים הויך אין גאס"),[["🪣",R("a pit – may draw from a window above","בור – ממלאין ממנו","א גרוב – שעפן פון פענסטער"),"ok"],["🗑️",R("a trash heap – may pour onto it","אשפה – שופכין עליה","א מיסט־הויפן – גיסן"),"ok"]],2),"ep10_7_0"]],
 "10-8":[[R("Under a tree","אילן","אונטער א בוים"),li=>shPanels(li,R("A tree with low branches","אילן שהוא מיסך","א בוים מיט נידעריגע צווייגן"),[["🌳",R("branches within 3 tefachim of the ground – may carry under","אין נופו גבוה ג׳ – מטלטלין תחתיו","צווייגן נאענט – מעג טראגן"),"ok"],["🌱",R("roots 3 tefachim high – don't sit on them","שרשיו גבוהין ג׳ – לא ישב עליהן","ווארצלען 3 טפחים – נישט זיצן"),"no"],["🚪",R("closing with a mat or thorns – only if hinged","אין נועלין – אא״כ גבוהין","פארמאכן – נאר מיט א ציר"),null]],3),"ep10_8_0"]],
-"10-9":[[R("Opening a lock","לא יפתח","עפענען א שלאס"),li=>shPanels(li,R("Opening a lock in another domain","פותח ברה״ר","עפענען אין אן אנדער רשות"),[["🧱",R("R' Meir: only with a 10-tefach partition","ר׳ מאיר: אלא אם עשה מחיצה","ר׳ מאיר: נאר מיט א מחיצה"),null],["🔑",R("Chachamim: permitted – as in the Yerushalayim market ✓","חכמים: מותר ✓","חכמים: מותר ✓"),"ok"]],2),"ep10_9_0"]],
+"10-9":[[R("Opening a lock","לא יפתח","אויפשליסן א טיר"),li=>shPanels(li,R("Opening a lock in another domain","פותח ברה״ר","עפענען אין אן אנדער רשות"),[["🧱",R("R' Meir: only with a 10-tefach partition","ר׳ מאיר: אלא אם עשה מחיצה","ר׳ מאיר: נאר מיט א מחיצה"),null],["🔑",R("Chachamim: permitted – as in the Yerushalayim market ✓","חכמים: מותר ✓","חכמים: מותר ✓"),"ok"]],2),"ep10_9_0"]],
 "10-11":[[R("Bolts in the Mikdash","נגר","ריגלען אין מקדש"),li=>shPanels(li,R("Locking with a bolt","נועלין בנגר","פארשליסן מיט א ריגל"),[["🔗",R("a dragging (tied) bolt – Mikdash ✓, outside ✗","נגר הנגרר – במקדש ולא במדינה","א צוגעבונדענער – מקדש ✓"),null],["🪵",R("a loose bolt – R' Yehuda: Mikdash ✓","המונח – ר׳ יהודה: במקדש ✓","א לויזער – ר׳ יהודה: מקדש ✓"),null]],2),"ep10_11_0"]],
-"10-12":[[R("Door hinges","ציר","דער ציר פון א טיר"),li=>shPanels(li,R("Putting a hinge back","מחזירין ציר","צוריקשטעלן א ציר"),[["⬇️",R("lower – in the Mikdash, not outside","התחתון – במקדש ולא במדינה","דער אונטערשטער – נאר אין מקדש"),null],["⬆️",R("upper – forbidden in both","העליון – כאן וכאן אסור","דער אויבערשטער – ביידע אסור"),"no"]],2),"ep10_12_0"]],
-"10-13":[[R("In the Mikdash only","במקדש ולא במדינה","נאר אין מקדש"),li=>shPanels(li,R("Allowed in the Mikdash, not in the country","במקדש אבל לא במדינה","מקדש – יא; מדינה – ניין"),[["🩹",R("putting a bandage back","מחזירין רטיה","צוריקלייגן א פלאסטער"),"ok"],["🎶",R("tying a harp string","קושרין נימא","צובינדן א סטרונע"),"ok"],["✨",R("doing it the first time – forbidden in both","לכתחלה – כאן וכאן אסור","צום ערשטן מאל – אסור"),"no"]],3),"ep10_13_0"]],
+"10-12":[[R("Door hinges","ציר","דער ציר (הינדזש) פון א טיר"),li=>shPanels(li,R("Putting a hinge back","מחזירין ציר","צוריקשטעלן א ציר (הינדזש)"),[["⬇️",R("lower – in the Mikdash, not outside","התחתון – במקדש ולא במדינה","דער אונטערשטער – נאר אין מקדש"),null],["⬆️",R("upper – forbidden in both","העליון – כאן וכאן אסור","דער אויבערשטער – ביידע אסור"),"no"]],2),"ep10_12_0"]],
+"10-13":[[R("In the Mikdash only","במקדש ולא במדינה","מ׳מעג נאר אין מקדש"),li=>shPanels(li,R("Allowed in the Mikdash, not in the country","במקדש אבל לא במדינה","מקדש – יא; מדינה – ניין"),[["🩹",R("putting a bandage back","מחזירין רטיה","צוריקלייגן א באנדידזש"),"ok"],["🎶",R("tying a harp string","קושרין נימא","צובינדן א סטרונע פון א כלי שיר"),"ok"],["✨",R("doing it the first time – forbidden in both","לכתחלה – כאן וכאן אסור","צום ערשטן מאל – אסור"),"no"]],3),"ep10_13_0"]],
 "10-14":[[R("Kohanim in the Mikdash","בבית המקדש","כהנים אין מקדש"),li=>shPanels(li,R("Allowed in the Mikdash","מותר במקדש","מותר אין מקדש"),[["☝️",R("reed-grass around a hurt finger","כורך עליה גמי","גראז ארום א פינגער"),"ok"],["🧂",R("salt on the ramp so they won't slip","נותנין מלח על כבש","זאלץ אויפן כבש"),"ok"],["🪣",R("drawing with the wheel from Bor HaGolah","ממלאין מבור הגולה בגלגל","שעפן פון בור הגולה"),"ok"]],3),"ep10_14_0"]],
 "10-15":[[R("A sheretz in the Mikdash","שרץ שנמצא במקדש","א שרץ אין מקדש"),li=>shPanels(li,R("How is it taken out?","במה מוציאין?","ווי נעמט מען עס ארויס?"),[["🧵",R("R' Yochanan ben Beroka: with his belt","רבי יהודה בן בבא: בהמיינו","רבי יהודה בן בבא: מיט זיין גארטל"),null],["🥢",R("R' Yehuda: with wooden tongs ✓","ר׳ יהודה: בצבת של עץ ✓","ר׳ יהודה: מיט האלצערנע צווענג ✓"),"ok"],["🥣",R("elsewhere – cover it with a bowl (R' Akiva ✓)","כופין עליו פסכתר ✓","אנדערש – צודעקן ✓"),null]],3),"ep10_15_0"]],
-"10-10":[[R("A bolt with a knob","נגר שיש בראשו גלוסטרא","א ריגל מיט א קנויף"),li=>shPanels(li,R("May one lock with it on Shabbos?","נועלין בו?","מעג מען דערמיט פארשליסן?"),[["🚫",R("R' Eliezer: forbidden","ר׳ אליעזר: אוסר","ר׳ אליעזר: אסור"),null],["🔒",R("R' Yosi: permitted ✓","ר׳ יוסי: מתיר ✓","ר׳ יוסי: מותר ✓"),"ok"]],2),"ep10_10_0"]]},"eruvin");
+"10-10":[[R("A bolt with a knob","נגר שיש בראשו גלוסטרא","פארשליסן מיט א ריגל"),li=>shPanels(li,R("May one lock with it on Shabbos?","נועלין בו?","מעג מען דערמיט פארשליסן?"),[["🚫",R("R' Eliezer: forbidden","ר׳ אליעזר: אוסר","ר׳ אליעזר: אסור"),null],["🔒",R("R' Yosi: permitted ✓","ר׳ יוסי: מתיר ✓","ר׳ יוסי: מותר ✓"),"ok"]],2),"ep10_10_0"]]},"eruvin");
 })();
 
 // Dec 21 (a) – drawn replacements for emoji panels
@@ -196,7 +196,7 @@ const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",
 const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
 const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
 const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
-const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const fs=(s,base,max)=>s.length>max?Math.max(9,Math.round(base*max/s.length)):base;
 const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
 const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
 const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
@@ -216,41 +216,41 @@ const ENT=(cx,y,w,hgt,o)=>{o=o||{};let s=`<rect x="${cx-w/2-24}" y="${y}" width=
  return s};
 const BRICK=(x,y,w)=>`<rect x="${x-w/2}" y="${y}" width="${w}" height="9" fill="#ef8a62" stroke="#b2452a"/>`;
 // 1:1
-function e11(li){let h=TTL(R("Fixing an alley (mavoi) with a beam","מבוי שהוא גבוה למעלה מעשרים אמה","א מבוי מיט א קורה"),li);
- const it=[[ENT(0,0,90,96,{korah:4}),R("beam above 20 amos","גבוה מעשרים אמה","קורה העכער ווי 20 אמות"),R("must lower it","ימעט","מוז מען אראפלאזן"),RD],[ENT(0,0,90,96,{korah:40}),R("10 tefachim – 20 amos","בין 10 טפחים ל־20 אמה","10 טפחים – 20 אמות"),R("kosher","כשר","כשר"),G],[ENT(0,0,124,96,{korah:40}),R("wider than 10 amos","רחב מעשר אמות","ברייטער ווי 10 אמות"),R("must narrow it","ימעט","מוז מען פארשמעלערן"),RD],[ENT(0,0,124,96,{door:1}),R("with tzuras hapesach","יש לו צורת הפתח","מיט א צורת הפתח"),R("no need to narrow","אין צריך למעט","דארף נישט"),G]];
+function e11(li){let h=TTL(R("Fixing an alley (mavoi) with a beam","מבוי שהוא גבוה למעלה מעשרים אמה","א מבוי (א געסל) מיט א קורה"),li);
+ const it=[[ENT(0,0,90,96,{korah:4}),R("beam above 20 amos","גבוה מעשרים אמה","קורה העכער ווי 20 אמות"),R("must lower it","ימעט","דארף מען מאכן נידעריגער"),RD],[ENT(0,0,90,96,{korah:40}),R("10 tefachim – 20 amos","בין 10 טפחים ל־20 אמה","10 טפחים – 20 אמות"),R("kosher","כשר","כשר"),G],[ENT(0,0,124,96,{korah:40}),R("wider than 10 amos","רחב מעשר אמות","ברייטער ווי 10 אמות"),R("must narrow it","ימעט","דארף מען מאכן שמעלער"),RD],[ENT(0,0,124,96,{door:1}),R("with tzuras hapesach","יש לו צורת הפתח","מיט א צורת הפתח"),R("no need to narrow","אין צריך למעט","דארף מען נישט פאררעכטן"),G]];
  it.forEach((c,i)=>{const x=X(18+(i%2)*248,li,236),y=52+Math.floor(i/2)*92;h+=BOX(x,y,236,84,c[3],.05,10)+`<g transform="translate(${x+(li?186:50)},${y+14}) scale(.5)">${c[0]}</g>`+TXT(x+(li?76:160),y+36,c[1],li,"#37474f",20,11)+TXT(x+(li?76:160),y+60,c[2],li,c[3],20,11)});
- h+=TXT(260,250,R("Rabbi Yehuda: a beam above 20 amos – no need to lower it","רבי יהודה אומר: אינו צריך","רבי יהודה: א קורה העכער ווי 20 אמות – דארף נישט"),li,"#607d8b",64,11);
+ h+=TXT(260,250,R("Rabbi Yehuda: a beam above 20 amos – no need to lower it","רבי יהודה אומר: אינו צריך","רבי יהודה: א קורה העכער ווי 20 אמות דארף מען נישט פאררעכטן"),li,"#607d8b",64,11);
  return SV(h,262)}
 // 1:2
-function e12(li){let h=TTL(R("What makes an alley usable – lechi or korah?","הכשר מבוי","וואס מאכט כשר א מבוי – לחי אדער קורה?"),li);
- const it=[[ENT(0,0,90,90,{lechi:1}),R("a lechi (side post)","לחי","א לחי (זייט-שטאנג)")],[ENT(0,0,90,90,{korah:6}),R("a korah (beam)","קורה","א קורה")],[ENT(0,0,90,90,{korah:6,lechi:1}),R("both","לחי וקורה","ביידע")]];
+function e12(li){let h=TTL(R("What makes an alley usable – lechi or korah?","הכשר מבוי","וואס דארף מען אין א מבוי – א לחי אדער א קורה?"),li);
+ const it=[[ENT(0,0,90,90,{lechi:1}),R("a lechi (side post)","לחי","א לחי (שטאנג פון דער זייט)")],[ENT(0,0,90,90,{korah:6}),R("a korah (beam)","קורה","א קורה (באלקן אויבן)")],[ENT(0,0,90,90,{korah:6,lechi:1}),R("both","לחי וקורה","ביידע")]];
  it.forEach((c,i)=>{const x=X(18+i*164,li,156);h+=BOX(x,52,156,108,BL,.05,10)+`<g transform="translate(${x+78},62) scale(.7)">${c[0]}</g>`+TXT(x+78,148,c[1],li,"#37474f",22,11)});
- const rows=[[R("Beis Shammai: lechi AND korah","בית שמאי: לחי וקורה","בית שמאי: לחי און קורה"),GR],[R("Beis Hillel: lechi OR korah","בית הלל: לחי או קורה","בית הלל: לחי אדער קורה"),G],[R("Rabbi Eliezer: two lechis","רבי אליעזר: לחיין","רבי אליעזר: צוויי לחיים"),GR]];
+ const rows=[[R("Beis Shammai: lechi AND korah","בית שמאי: לחי וקורה","בית שמאי: מ׳דארף א לחי און א קורה"),GR],[R("Beis Hillel: lechi OR korah","בית הלל: לחי או קורה","בית הלל: איינס איז גענוג"),G],[R("Rabbi Eliezer: two lechis","רבי אליעזר: לחיין","רבי אליעזר: מ׳דארף צוויי לחיים"),GR]];
  rows.forEach((r,i)=>{const y=170+i*30;h+=BOX(18,y,484,26,r[1],.05,8)+TXT(260,y+18,r[0],li,r[1],64,11)});
- h+=TXT(260,278,R("Rabbi Yishmael's student: they argue only on 4–10 amos wide · Rabbi Akiva: on both","לא נחלקו אלא ברחב מארבע ועד עשר · רבי עקיבא: על זה ועל זה","דער תלמיד: נאר ביי 4–10 אמות · רבי עקיבא: אויף ביידע"),li,"#607d8b",66,11);
+ h+=TXT(260,278,R("Rabbi Yishmael's student: they argue only on 4–10 amos wide · Rabbi Akiva: on both","לא נחלקו אלא ברחב מארבע ועד עשר · רבי עקיבא: על זה ועל זה","דער תלמיד: זיי קריגן זיך ביי 4–10 אמות · רבי עקיבא: אויך ווייניגער"),li,"#607d8b",66,11);
  return SV(h,290)}
 // 1:3
-function e13(li){let h=TTL(R("How wide must the korah be?","הקורה שאמרו רחבה כדי לקבל אריח","ווי ברייט מוז די קורה זיין?"),li);
+function e13(li){let h=TTL(R("How wide must the korah be?","הקורה שאמרו רחבה כדי לקבל אריח","ווי ברייט דארף זיין די קורה?"),li);
  const cx=X(150,li);
  h+=`<rect x="${cx-100}" y="120" width="200" height="16" fill="#a1887f" stroke="#5d4037"/>`+BRICK(cx-20,110,60).replace('height="9"','height="10"')+`<rect x="${cx-50}" y="110" width="30" height="10" fill="#ef8a62" fill-opacity=".35" stroke="#b2452a" stroke-dasharray="3 2"/>`;
  h+=`<line x1="${cx-100}" y1="150" x2="${cx-100}" y2="144" stroke="#455a64"/>`+TXT(cx,160,R("the korah – one tefach wide","קורה רחבה טפח","די קורה – א טפח ברייט"),li,"#37474f",30,11);
- h+=TXT(X(390,li),92,R("an ariach = half a brick","אריח – חצי לבנה","אן אריח = א האלבער ציגל"),li,BR,30)+TXT(X(390,li),116,R("⁦1½⁩ × 3 tefachim","טפח ומחצה על שלשה טפחים","אנדערהאלב אויף דריי טפחים"),li,"#37474f",30,11);
- h+=BOX(18,180,484,44,G,.06,10)+TXT(260,200,R("A korah one tefach wide is enough ✓","דיה לקורה שתהא רחבה טפח","א קורה א טפח ברייט איז גענוג ✓"),li,G,64)+TXT(260,216,R("the brick lies along it; the rest is filled with clay","כדי לקבל אריח לארכו","דער ציגל ליגט די לענג; די רעשט פארפילט מען מיט ליים"),li,"#607d8b",64,11);
+ h+=TXT(X(390,li),92,R("an ariach = half a brick","אריח – חצי לבנה","אן אריח = א האלבער ציגל"),li,BR,30)+TXT(X(390,li),116,R("⁦1½⁩ × 3 tefachim","טפח ומחצה על שלשה טפחים","⁦1½⁩ טפחים ברייט, 3 טפחים לאנג"),li,"#37474f",30,11);
+ h+=BOX(18,180,484,44,G,.06,10)+TXT(260,200,R("A korah one tefach wide is enough ✓","דיה לקורה שתהא רחבה טפח","א קורה א טפח ברייט איז גענוג ✓"),li,G,64)+TXT(260,216,R("the brick lies along it; the rest is filled with clay","כדי לקבל אריח לארכו","דער האלבער טפח וואס פעלט לייגט מען צו מיט ליים"),li,"#607d8b",64,11);
  return SV(h,234)}
 // 1:4
-function e14(li){let h=TTL(R("Must the korah also be strong?","רחבה ובריאה כדי לקבל אריח","מוז די קורה אויך זיין שטארק?"),li);
+function e14(li){let h=TTL(R("Must the korah also be strong?","רחבה ובריאה כדי לקבל אריח","דארף די קורה אויך זיין שטארק?"),li);
  const a=X(18,li,236),b=X(266,li,236);
- h+=BOX(a,52,236,140,G,.06,12)+`<rect x="${a+48}" y="112" width="140" height="14" fill="#a1887f" stroke="#5d4037"/>`+BRICK(a+118,102,52)+TXT(a+118,76,R("Tanna Kamma ✓","תנא קמא ✓","תנא קמא ✓"),li,G,30)+TXT(a+118,154,R("wide AND strong enough","רחבה ובריאה","ברייט און שטארק גענוג"),li,"#37474f",30)+TXT(a+118,176,R("to hold the ariach","כדי לקבל אריח","צו האלטן דעם אריח"),li,"#607d8b",30,11);
- h+=BOX(b,52,236,140,GR,.05,12)+`<path d="M${b+48} 112 Q${b+118} 132 ${b+188} 112 v10 Q${b+118} 142 ${b+48} 122Z" fill="#d7ccc8" stroke="#8d6e63"/>`+TXT(b+118,76,R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),li,GR,30)+TXT(b+118,154,R("wide is enough","רחבה","ברייט איז גענוג"),li,"#37474f",30)+TXT(b+118,176,R("even if not strong","אף על פי שאינה בריאה","אפילו נישט שטארק"),li,"#607d8b",30,11);
+ h+=BOX(a,52,236,140,G,.06,12)+`<rect x="${a+48}" y="112" width="140" height="14" fill="#a1887f" stroke="#5d4037"/>`+BRICK(a+118,102,52)+TXT(a+118,76,R("Tanna Kamma ✓","תנא קמא ✓","תנא קמא ✓"),li,G,30)+TXT(a+118,154,R("wide AND strong enough","רחבה ובריאה","ברייט און אויך שטארק גענוג"),li,"#37474f",30)+TXT(a+118,176,R("to hold the ariach","כדי לקבל אריח","צו האלטן דעם אריח"),li,"#607d8b",30,11);
+ h+=BOX(b,52,236,140,GR,.05,12)+`<path d="M${b+48} 112 Q${b+118} 132 ${b+188} 112 v10 Q${b+118} 142 ${b+48} 122Z" fill="#d7ccc8" stroke="#8d6e63"/>`+TXT(b+118,76,R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),li,GR,30)+TXT(b+118,154,R("wide is enough","רחבה","ברייט איז גענוג"),li,"#37474f",30)+TXT(b+118,176,R("even if not strong","אף על פי שאינה בריאה","אפילו זי איז נישט שטארק"),li,"#607d8b",30,11);
  return SV(h,202)}
 // 1:5
 function e15(li){let h=TTL(R("We look at the korah as if…","רואין אותה כאילו","מ׳באטראכט די קורה ווי…"),li);
- const it=[[`<g>${[0,1,2,3,4].map(k=>`<line x1="-40" y1="${-8+k*4}" x2="40" y2="${-8+k*4}" stroke="#c49a3c" stroke-width="2"/>`).join("")}</g>`,R("of straw or reeds","של קש או של קנים","פון שטרוי אדער קנים"),R("→ as if of metal","כאילו היא של מתכת","ווי פון מעטאל")],[`<path d="M-40 0 Q-20 -14 0 0 T40 0" stroke="#8d6e63" stroke-width="7" fill="none"/>`,R("crooked","עקומה","קרום"),R("→ as if straight","כאילו היא פשוטה","ווי גלייך")],[`<circle cx="0" cy="0" r="12" fill="#a1887f" stroke="#5d4037"/><rect x="-12" y="-12" width="24" height="24" fill="none" stroke="${G}" stroke-dasharray="3 2"/>`,R("round","עגולה","קיילעכדיג"),R("→ as if square","כאילו היא מרובעת","ווי פירעקיג")]];
+ const it=[[`<g>${[0,1,2,3,4].map(k=>`<line x1="-40" y1="${-8+k*4}" x2="40" y2="${-8+k*4}" stroke="#c49a3c" stroke-width="2"/>`).join("")}</g>`,R("of straw or reeds","של קש או של קנים","א קורה פון שטרוי אדער קנים"),R("→ as if of metal","כאילו היא של מתכת","ווי זי איז פון מעטאל")],[`<path d="M-40 0 Q-20 -14 0 0 T40 0" stroke="#8d6e63" stroke-width="7" fill="none"/>`,R("crooked","עקומה","א קרומע קורה"),R("→ as if straight","כאילו היא פשוטה","ווי זי איז גלייך")],[`<circle cx="0" cy="0" r="12" fill="#a1887f" stroke="#5d4037"/><rect x="-12" y="-12" width="24" height="24" fill="none" stroke="${G}" stroke-dasharray="3 2"/>`,R("round","עגולה","א קיילעכדיגע קורה"),R("→ as if square","כאילו היא מרובעת","ווי זי איז פירעקיג")]];
  it.forEach((c,i)=>{const x=X(18+i*164,li,156);h+=BOX(x,52,156,110,BL,.05,10)+`<g transform="translate(${x+78},86)">${c[0]}</g>`+TXT(x+78,128,c[1],li,"#37474f",22,11)+TXT(x+78,150,c[2],li,BL,22,11)});
  h+=TXT(260,184,R("(Rabbi Yehuda's view on straw – not the halacha)","","(שטרוי – רבי יהודה׳ס שיטה – נישט די הלכה)"),li,"#607d8b",64,11);
- h+=BOX(18,196,484,40,G,.06,10)+TXT(260,221,R("A circumference of 3 tefachim → it is a tefach wide ✓","כל שיש בהקפו שלשה טפחים – יש בו רוחב טפח","א היקף פון 3 טפחים – איז ער א טפח ברייט ✓"),li,G,64);
+ h+=BOX(18,196,484,40,G,.06,10)+TXT(260,221,R("A circumference of 3 tefachim → it is a tefach wide ✓","כל שיש בהקפו שלשה טפחים – יש בו רוחב טפח","וואס איז 3 טפחים ארום און ארום, איז א טפח ברייט ✓"),li,G,64);
  return SV(h,246)}
-REPL({"1-1":[R("Fixing a mavoi","הכשר מבוי","א מבוי פאררעכטן"),e11],"1-2":[R("Lechi or korah","לחי וקורה","לחי אדער קורה"),e12],"1-3":[R("The ariach","אריח","דער אריח"),e13],"1-4":[R("Strong enough","בריאה","שטארק גענוג"),e14],"1-5":[R("As if","כאילו","ווי"),e15]},"eruvin");
+REPL({"1-1":[R("Fixing a mavoi","הכשר מבוי","א מבוי פאררעכטן"),e11],"1-2":[R("Lechi or korah","לחי וקורה","לחי אדער קורה"),e12],"1-3":[R("The ariach","אריח","ווי ברייט די קורה"),e13],"1-4":[R("Strong enough","בריאה","ווי שטארק די קורה"),e14],"1-5":[R("As if","כאילו","ווי מ׳באטראכט די קורה"),e15]},"eruvin");
 })();
 
 // Dec 21 (b) – drawn replacements for emoji panels
@@ -266,7 +266,7 @@ const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",
 const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
 const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
 const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
-const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const fs=(s,base,max)=>s.length>max?Math.max(9,Math.round(base*max/s.length)):base;
 const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
 const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
 const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
@@ -284,47 +284,47 @@ function e16(li){let h=TTL(R("The lechi – how big?","לחיין שאמרו","�
  const cx=X(130,li);h+=WALLS(cx,60,120,120)+`<rect x="${cx-60}" y="100" width="8" height="80" fill="#6d4c41"/><line x1="${cx-74}" y1="100" x2="${cx-74}" y2="180" stroke="${BL}" stroke-width="2"/><path d="M${cx-78} 104 l4 -6 l4 6 M${cx-78} 176 l4 6 l4 -6" stroke="${BL}" fill="none" stroke-width="2"/>`;
  h+=TXT(X(130,li),206,R("10 tefachim high","גבהן עשרה טפחים","10 טפחים הויך"),li,BL,20);
  const a=X(266,li,236);
- h+=BOX(a,60,236,60,G,.06,10)+TXT(a+118,84,R("Tanna Kamma ✓","תנא קמא ✓","תנא קמא ✓"),li,G,30)+TXT(a+118,106,R("any width or thickness","רחבן ועביין כל שהוא","סיי וויפיל ברייט אדער דיק"),li,"#37474f",30,11);
- h+=BOX(a,130,236,60,GR,.05,10)+TXT(a+118,154,R("Rabbi Yosi","רבי יוסי","רבי יוסי"),li,GR,30)+TXT(a+118,176,R("at least 3 tefachim wide","רחבן שלשה טפחים","כאטש 3 טפחים ברייט"),li,"#37474f",30,11);
+ h+=BOX(a,60,236,60,G,.06,10)+TXT(a+118,84,R("Tanna Kamma ✓","תנא קמא ✓","תנא קמא ✓"),li,G,30)+TXT(a+118,106,R("any width or thickness","רחבן ועביין כל שהוא","ווי ברייט און דיק מאכט נישט אויס"),li,"#37474f",30,11);
+ h+=BOX(a,130,236,60,GR,.05,10)+TXT(a+118,154,R("Rabbi Yosi","רבי יוסי","רבי יוסי"),li,GR,30)+TXT(a+118,176,R("at least 3 tefachim wide","רחבן שלשה טפחים","ער דארף זיין 3 טפחים ברייט"),li,"#37474f",30,11);
  return SV(h,218)}
 // 1:7
-function e17(li){let h=TTL(R("A living thing as a lechi?","בדבר שיש בו רוח חיים","א לעבעדיגע זאך אלס לחי?"),li);
- const cx=X(90,li);h+=WALLS(cx,60,96,70)+COW(cx-20,108)+TXT(cx,150,R("an animal as the lechi","בהמה כלחי","א בהמה אלס לחי"),li,"#37474f",22,11);
- const rows=[[R("Lechi","לחי","לחי"),R("Tanna Kamma ✓: kosher","תנא קמא ✓: עושין","תנא קמא ✓: כשר"),R("Rabbi Yosi: forbids","רבי יוסי אוסר","רבי יוסי: אסור")],[R("Grave-cover (golel)","גולל","גולל"),R("Tanna Kamma ✓: makes tamei","מטמא משום גולל","תנא קמא ✓: מטמא"),R("Rabbi Meir: tahor","רבי מאיר מטהר","רבי מאיר: טהור")],[R("A get written on it","גט","א גט"),R("Tanna Kamma ✓: kosher","כותבין עליו גטי נשים","תנא קמא ✓: כשר"),R("Rabbi Yosi HaGelili: invalid","רבי יוסי הגלילי פוסל","רבי יוסי הגלילי: פסול")]];
+function e17(li){let h=TTL(R("A living thing as a lechi?","בדבר שיש בו רוח חיים","קען מען ניצן א בהמה פאר א לחי?"),li);
+ const cx=X(90,li);h+=WALLS(cx,60,96,70)+COW(cx-20,108)+TXT(cx,150,R("an animal as the lechi","בהמה כלחי","א בהמה פאר א לחי"),li,"#37474f",22,11);
+ const rows=[[R("Lechi","לחי","לחי"),R("Tanna Kamma ✓: kosher","תנא קמא ✓: עושין","תנא קמא ✓: כשר"),R("Rabbi Yosi: forbids","רבי יוסי אוסר","רבי יוסי: אסור")],[R("Grave-cover (golel)","גולל (א דעקל פון א קבר)","גולל (א דעקל פון א קבר)"),R("Tanna Kamma ✓: makes tamei","מטמא משום גולל","תנא קמא ✓: מטמא"),R("Rabbi Meir: tahor","רבי מאיר מטהר","רבי מאיר: טהור")],[R("A get written on it","גט","א גט אויף א קו׳ס הארן"),R("Tanna Kamma ✓: kosher","כותבין עליו גטי נשים","תנא קמא ✓: כשר"),R("Rabbi Yosi HaGelili: invalid","רבי יוסי הגלילי פוסל","רבי יוסי הגלילי: פסול")]];
  const c1=X(166,li,150),c2=X(326,li,170);
  rows.forEach((r,i)=>{const y=168+i*36;h+=`<rect x="18" y="${y}" width="484" height="30" rx="6" fill="#fafafa" stroke="#cfd8dc"/>`+TXT(X(90,li),y+20,r[0],li,BL,20,11)+TXT(c1+75,y+20,r[1],li,G,24,11)+TXT(c2+85,y+20,r[2],li,GR,26,11)});
- h+=TXT(X(330,li),96,R("Three disputes about a living thing","שלש מחלוקות בדבר שיש בו רוח חיים","דריי מחלוקות וועגן א לעבעדיגע זאך"),li,"#37474f",34,11);
+ h+=TXT(X(330,li),96,R("Three disputes about a living thing","שלש מחלוקות בדבר שיש בו רוח חיים","דריי מחלוקות איבער א לעבעדיגע בהמה"),li,"#37474f",34,11);
  return SV(h,282)}
 // 1:8
-function e18(li){let h=TTL(R("A caravan's camp – a fence of gear","שיירא שחנתה בבקעה","א קאראוואן׳ס לאגער – א פלויט פון כלים"),li);
+function e18(li){let h=TTL(R("A caravan's camp – a fence of gear","שיירא שחנתה בבקעה","א גרופע (קאראוואן) מאכט ארום זיך א צוים פון זאטלען"),li);
  const cx=X(140,li);h+=`<rect x="${cx-100}" y="64" width="200" height="130" rx="6" fill="#fff8e1" stroke="none"/>`;
  const seg=[[cx-100,64,cx+100,64],[cx+100,64,cx+100,194],[cx+100,194,cx-100,194],[cx-100,194,cx-100,64]];
  seg.forEach(([a,b,c,d],k)=>{h+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#8d6e63" stroke-width="7" stroke-dasharray="${k==2?"40 26":"34 14"}"/>`});
- h+=`<path d="M${cx-10} 190 v-16 h20 v16" fill="none" stroke="${G}" stroke-width="2"/>`+TXT(cx,140,R("may carry inside","מטלטלין בתוכה","מ׳מעג טראגן"),li,G,20);
+ h+=`<path d="M${cx-10} 190 v-16 h20 v16" fill="none" stroke="${G}" stroke-width="2"/>`+TXT(cx,140,R("may carry inside","מטלטלין בתוכה","מ׳מעג טראגן אינעווייניג"),li,G,20);
  const a=X(266,li,236);
- h+=BOX(a,60,236,40,BL,.05,8)+TXT(a+118,85,R("fence 10 tefachim high","גדר גבוה עשרה טפחים","א פלויט 10 טפחים הויך"),li,BL,30);
- h+=BOX(a,106,236,52,G,.05,8)+TXT(a+118,126,R("gaps not more than the built part","לא יהיו פרצות יתרות על הבנין","לעכער נישט מער ווי דער געבוי"),li,"#37474f",32,11)+TXT(a+118,146,R("gap up to 10 amos – like a door","פרצה כעשר אמות – כפתח","יעדע לאך ביז 10 אמות – ווי א טיר"),li,G,32,11);
- h+=BOX(a,164,236,32,RD,.05,8)+TXT(a+118,185,R("a gap over 10 amos → forbidden","יתר מכאן – אסור","א לאך מער ווי 10 אמות → אסור"),li,RD,32,11);
+ h+=BOX(a,60,236,40,BL,.05,8)+TXT(a+118,85,R("fence 10 tefachim high","גדר גבוה עשרה טפחים","א צוים 10 טפחים הויך"),li,BL,30);
+ h+=BOX(a,106,236,52,G,.05,8)+TXT(a+118,126,R("gaps not more than the built part","לא יהיו פרצות יתרות על הבנין","נישט מער אפן ווי פארמאכט"),li,"#37474f",32,13)+TXT(a+118,146,R("gap up to 10 amos – like a door","פרצה כעשר אמות – כפתח","א לאך ביז 10 אמות – ווי א טיר"),li,G,32,11);
+ h+=BOX(a,164,236,32,RD,.05,8)+TXT(a+118,185,R("a gap over 10 amos → forbidden","יתר מכאן – אסור","א לאך מער ווי 10 אמות – אסור"),li,RD,32,11);
  return SV(h,210)}
 // 1:9
-function e19(li){let h=TTL(R("A wall of three ropes","מקיפין שלשה חבלים","א וואנט פון דריי שטריק"),li);
+function e19(li){let h=TTL(R("A wall of three ropes","מקיפין שלשה חבלים","א צוים פון דריי שטריק"),li);
  const x0=X(40,li,200);h+=`<line x1="${x0}" y1="190" x2="${x0+200}" y2="190" stroke="#8d6e63" stroke-width="2"/><rect x="${x0}" y="70" width="8" height="120" fill="#6d4c41"/><rect x="${x0+192}" y="70" width="8" height="120" fill="#6d4c41"/>`;
  [96,132,168].forEach(y=>h+=`<line x1="${x0+8}" y1="${y}" x2="${x0+192}" y2="${y}" stroke="#c49a3c" stroke-width="5"/>`);
  h+=`<line x1="${x0+40}" y1="136" x2="${x0+40}" y2="164" stroke="${RD}" stroke-width="2"/>`+TXT(x0+110,154,R("less than 3 tefachim","פחות משלשה טפחים","ווייניגער ווי 3 טפחים"),li,RD,22,11);
  const a=X(266,li,236);
- h+=BOX(a,64,236,56,BL,.05,10)+TXT(a+118,86,R("less than 3 tefachim apart","שלא יהא בין חבל לחבירו שלשה טפחים","ווייניגער ווי 3 טפחים צווישן"),li,"#37474f",32,11)+TXT(a+118,106,R("→ counts as closed (lavud)","לבוד","ווערט גערעכנט פארמאכט (לבוד)"),li,BL,32,11);
- h+=BOX(a,130,236,60,G,.06,10)+TXT(a+118,152,R("ropes + spaces reach 10 tefachim","שיהא הכל עשרה טפחים","שטריק און לעכער – 10 טפחים"),li,"#37474f",32,11)+TXT(a+118,174,R("→ a kosher wall ✓","מחיצה כשרה","א כשר׳ע מחיצה ✓"),li,G,32);
+ h+=BOX(a,64,236,56,BL,.05,10)+TXT(a+118,86,R("less than 3 tefachim apart","שלא יהא בין חבל לחבירו שלשה טפחים","ווייניגער ווי 3 טפחים אינצווישן"),li,"#37474f",32,13)+TXT(a+118,106,R("→ counts as closed (lavud)","לבוד","ווערט גערעכנט פארמאכט (לבוד)"),li,BL,32,11);
+ h+=BOX(a,130,236,60,G,.06,10)+TXT(a+118,152,R("ropes + spaces reach 10 tefachim","שיהא הכל עשרה טפחים","די שטריק מיט די לעכער: 10 טפחים"),li,"#37474f",32,13)+TXT(a+118,174,R("→ a kosher wall ✓","מחיצה כשרה","א כשר׳ע מחיצה ✓"),li,G,32);
  return SV(h,204)}
 // 1:10
-function e110(li){let h=TTL(R("A wall of reeds – and a military camp","מקיפין בקנים","א וואנט פון קנים – און א מיליטער לאגער"),li);
- const x0=X(30,li,170);h+=`<line x1="${x0}" y1="128" x2="${x0+170}" y2="128" stroke="#8d6e63" stroke-width="2"/>`+Array.from({length:9},(_,k)=>`<line x1="${x0+8+k*19}" y1="64" x2="${x0+8+k*19}" y2="128" stroke="#9ccc65" stroke-width="5"/>`).join("")+TXT(x0+85,146,R("upright reeds, < 3 tefachim apart","קנים – פחות משלשה טפחים","קנים – ווייניגער ווי 3 טפחים"),li,G,28,11);
+function e110(li){let h=TTL(R("A wall of reeds – and a military camp","מקיפין בקנים","א צוים פון קנים · א מחנה וואס גייט אין מלחמה"),li);
+ const x0=X(30,li,170);h+=`<line x1="${x0}" y1="128" x2="${x0+170}" y2="128" stroke="#8d6e63" stroke-width="2"/>`+Array.from({length:9},(_,k)=>`<line x1="${x0+8+k*19}" y1="64" x2="${x0+8+k*19}" y2="128" stroke="#9ccc65" stroke-width="5"/>`).join("")+TXT(x0+85,146,R("upright reeds, < 3 tefachim apart","קנים – פחות משלשה טפחים","צווישן קנים ווייניגער ווי 3 טפחים"),li,G,28,11);
  const a=X(220,li,282);
- h+=BOX(a,56,282,44,GR,.05,8)+TXT(a+141,74,R("Only for a caravan? Rabbi Yehuda: yes","בשיירא דברו – דברי רבי יהודה","נאר פאר א קאראוואן? רבי יהודה: יא"),li,GR,40,11)+TXT(a+141,92,R("Chachamim ✓: for everyone","חכמים ✓: לא דברו בשיירא אלא בהווה","חכמים ✓: פאר יעדן"),li,G,40,11);
- h+=BOX(a,106,282,44,GR,.05,8)+TXT(a+141,124,R("Rabbi Yosi bar Rabbi Yehuda: warp and weft","רבי יוסי בר רבי יהודה: של שתי ושל ערב","רבי יוסי בר רבי יהודה: שתי און ערב"),li,GR,40,11)+TXT(a+141,142,R("Chachamim ✓: one of the two is enough","חכמים ✓: אחד משני דברים","חכמים ✓: איינס פון די צוויי"),li,G,40,11);
- h+=BOX(18,166,484,72,BL,.05,10)+TXT(260,186,R("A military camp – four leniencies:","ארבעה דברים פטרו במחנה:","א מיליטער לאגער – פיר קולות:"),li,BL,64);
- [R("wood from anywhere","מביאין עצים מכל מקום","האלץ פון אומעטום"),R("no hand-washing","פטורים מרחיצת ידים","פטור פון נטילת ידים"),R("no demai","ומדמאי","פטור פון דמאי"),R("no eruv","ומלערב","פטור פון עירוב")].forEach((t,i)=>{const x=X(18+i*121,li,121);h+=TXT(x+60,216,t,li,"#37474f",18,11)});
+ h+=BOX(a,56,282,44,GR,.05,8)+TXT(a+141,74,R("Only for a caravan? Rabbi Yehuda: yes","בשיירא דברו – דברי רבי יהודה","רבי יהודה: נאר פאר א גרופע (קאראוואן)"),li,GR,40,11)+TXT(a+141,92,R("Chachamim ✓: for everyone","חכמים ✓: לא דברו בשיירא אלא בהווה","חכמים ✓: פאר יעדן"),li,G,40,11);
+ h+=BOX(a,106,282,44,GR,.05,8)+TXT(a+141,124,R("Rabbi Yosi bar Rabbi Yehuda: warp and weft","רבי יוסי בר רבי יהודה: של שתי ושל ערב","רבי יוסי בר רבי יהודה: סיי שתי סיי ערב"),li,GR,40,11)+TXT(a+141,142,R("Chachamim ✓: one of the two is enough","חכמים ✓: אחד משני דברים","חכמים ✓: איינס פון ביידע איז גענוג"),li,G,40,11);
+ h+=BOX(18,166,484,72,BL,.05,10)+TXT(260,186,R("A military camp – four leniencies:","ארבעה דברים פטרו במחנה:","א מחנה וואס גייט אין מלחמה – פיר קולות:"),li,BL,64);
+ [R("wood from anywhere","מביאין עצים מכל מקום","מ׳מעג נעמען האלץ פון אומעטום"),R("no hand-washing","פטורים מרחיצת ידים","פטור פון נטילת ידים"),R("no demai","ומדמאי","פטור פון דמאי"),R("no eruv","ומלערב","פטור פון עירובי חצרות")].forEach((t,i)=>{const x=X(18+i*121,li,121);h+=TXT(x+60,216,t,li,"#37474f",18,11)});
  return SV(h,248)}
-REPL({"1-6":[R("The lechi","הלחי","דער לחי"),e16],"1-7":[R("A living lechi","לחי חי","א לעבעדיגער לחי"),e17],"1-8":[R("A caravan","שיירא","א קאראוואן"),e18],"1-9":[R("Three ropes","שלשה חבלים","דריי שטריק"),e19],"1-10":[R("Reeds; a camp","קנים; מחנה","קנים; א לאגער"),e110]},"eruvin");
+REPL({"1-6":[R("The lechi","הלחי","דער לחי"),e16],"1-7":[R("A living lechi","לחי חי","א בהמה פאר א לחי"),e17],"1-8":[R("A caravan","שיירא","א גרופע (קאראוואן) אין פעלד"),e18],"1-9":[R("Three ropes","שלשה חבלים","א צוים פון שטריק"),e19],"1-10":[R("Reeds; a camp","קנים; מחנה","א צוים פון קנים; א מחנה"),e110]},"eruvin");
 })();
 
 // Dec 21 (c) – drawn replacements for emoji panels
@@ -340,7 +340,7 @@ const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",
 const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
 const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
 const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
-const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const fs=(s,base,max)=>s.length>max?Math.max(9,Math.round(base*max/s.length)):base;
 const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
 const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
 const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
@@ -357,47 +357,47 @@ const PASIM=(cx,cy,s,n)=>{let h=`<circle cx="${cx}" cy="${cy}" r="${Math.min(14,
  return h};
 const COWH=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="14" ry="8" fill="#bcaaa4" stroke="#5d4037"/><circle cx="${x+14}" cy="${y}" r="5" fill="#a1887f" stroke="#5d4037"/>`;
 // 2:2
-function e22(li){let h=TTL(R("Pasim around a well – closer or further","מותר להקריב לבאר","פסים ארום א ברונעם – נענטער אדער ווייטער"),li);
+function e22(li){let h=TTL(R("Pasim around a well – closer or further","מותר להקריב לבאר","שטעלן די פסים נענטער אדער ווייטער פונעם ברונעם"),li);
  const a=X(18,li,236),b=X(266,li,236);
- h+=BOX(a,52,236,170,BL,.05,12)+PASIM(a+118,120,64,0)+COWH(a+118,104)+TXT(a+118,182,R("closer: a cow's head and most","ראשה ורובה בפנים","נענטער: א קו׳ס קאפ און רוב"),li,"#37474f",32,11)+TXT(a+118,202,R("of its body must fit inside","ושותה","מוז אריינפאסן"),li,BL,32,11);
- h+=BOX(b,52,236,170,G,.05,12)+PASIM(b+118,120,120,1)+TXT(b+118,196,R("further: as far as he likes –","להרחיק כל שהוא","ווייטער: וויפיל ער וויל –"),li,"#37474f",32,11)+TXT(b+118,212,R("just add more pasim","ובלבד שירבה בפסין","נאר צולייגן פסים"),li,G,32,11);
+ h+=BOX(a,52,236,170,BL,.05,12)+PASIM(a+118,120,64,0)+COWH(a+118,104)+TXT(a+118,182,R("closer: a cow's head and most","ראשה ורובה בפנים","נענטער: א קו׳ס קאפ און רוב גוף"),li,"#37474f",32,13)+TXT(a+118,202,R("of its body must fit inside","ושותה","מוז אריינפאסן"),li,BL,32,11);
+ h+=BOX(b,52,236,170,G,.05,12)+PASIM(b+118,120,120,1)+TXT(b+118,196,R("further: as far as he likes –","להרחיק כל שהוא","ווייטער: וויפיל מ׳וויל –"),li,"#37474f",32,13)+TXT(b+118,212,R("just add more pasim","ובלבד שירבה בפסין","נאר מ׳לייגט צו פסים"),li,G,32,11);
  return SV(h,232)}
 // 2:3
-function e23(li){let h=TTL(R("Is a pasim enclosure limited in size?","עד בית סאתים","איז דא א גרעניץ ווי גרויס?"),li);
+function e23(li){let h=TTL(R("Is a pasim enclosure limited in size?","עד בית סאתים","ווי גרויס מעג זיין דער פלאץ אין די פסים?"),li);
  const a=X(18,li,236),b=X(266,li,236);
  h+=BOX(a,52,236,140,GR,.05,12)+TXT(a+118,76,R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),li,GR,30)+`<rect x="${a+88}" y="90" width="60" height="60" fill="#fff8e1" stroke="#8d6e63" stroke-width="2"/>`+TXT(a+118,172,R("only up to beis sa'sayim","עד בית סאתים","נאר ביז בית סאתים"),li,"#37474f",30,11);
- h+=BOX(b,52,236,140,G,.06,12)+TXT(b+118,76,R("Chachamim ✓","חכמים ✓","חכמים ✓"),li,G,30)+`<rect x="${b+40}" y="90" width="156" height="60" fill="#fff8e1" stroke="#8d6e63" stroke-width="2"/>`+TXT(b+118,124,R("even 10 beis kor","אפילו בית עשרה כורין","אפילו 10 בית כור"),li,"#37474f",30,11)+TXT(b+118,172,R("sa'sayim – only for a garden","בית סאתים – לגנה ולקרפף","בית סאתים – נאר פאר א גארטן אדער קרפף"),li,"#607d8b",32,11);
- h+=TXT(260,214,R("A pen, yard or courtyard – any size is allowed","דיר, סהר, מוקצה או חצר – מותר","א שטאל, הויף אדער חצר – סיי ווי גרויס"),li,G,64,11);
+ h+=BOX(b,52,236,140,G,.06,12)+TXT(b+118,76,R("Chachamim ✓","חכמים ✓","חכמים ✓"),li,G,30)+`<rect x="${b+40}" y="90" width="156" height="60" fill="#fff8e1" stroke="#8d6e63" stroke-width="2"/>`+TXT(b+118,124,R("even 10 beis kor","אפילו בית עשרה כורין","אפילו 10 בית כור"),li,"#37474f",30,11)+TXT(b+118,172,R("sa'sayim – only for a garden","בית סאתים – לגנה ולקרפף","בית סאתים – נאר ביי גארטן און קרפף"),li,"#607d8b",32,11);
+ h+=TXT(260,214,R("A pen, yard or courtyard – any size is allowed","דיר, סהר, מוקצה או חצר – מותר","א שטאל אדער א הויף מעג זיין סיי ווי גרויס"),li,G,64,11);
  h+=TXT(260,234,R("(beis sa'sayim = 5,000 square amos)","(בית סאתים = 5,000 אמה מרובעת)","(בית סאתים = 5,000 אמה מרובע)"),li,"#607d8b",64,11);
  return SV(h,246)}
 // 2:4
-function e24(li){let h=TTL(R("A public road through the pasim – and which wells?","אם היתה דרך הרבים מפסקתן","א רשות הרבים וועג דורך די פסים – און וועלכע ברונעמס?"),li);
+function e24(li){let h=TTL(R("A public road through the pasim – and which wells?","אם היתה דרך הרבים מפסקתן","א וועג פון רשות הרבים דורך די פסים · ביי וועלכע ברונעמער?"),li);
  const cx=X(90,li);h+=PASIM(cx,110,90,0)+`<rect x="${cx-60}" y="104" width="120" height="14" fill="#cfd8dc" fill-opacity=".8"/>`+TXT(cx,176,R("a road crosses it","דרך הרבים","א וועג גייט דורך"),li,"#37474f",20,11);
  const a=X(196,li,306);
- h+=BOX(a,52,306,34,GR,.05,8)+TXT(a+153,74,R("Rabbi Yehuda: the road must be moved aside","רבי יהודה: יסלקנה לצדדין","רבי יהודה: מ׳מוז אוועקרוקן דעם וועג"),li,GR,44,11);
+ h+=BOX(a,52,306,34,GR,.05,8)+TXT(a+153,74,R("Rabbi Yehuda: the road must be moved aside","רבי יהודה: יסלקנה לצדדין","רבי יהודה: מ׳דארף אוועקרוקן דעם וועג"),li,GR,44,11);
  h+=BOX(a,92,306,34,G,.06,8)+TXT(a+153,114,R("Chachamim ✓: not needed","חכמים ✓: אינו צריך","חכמים ✓: מ׳דארף נישט"),li,G,44,11);
- h+=TXT(260,208,R("Which wells get pasim?","לאיזה באר עושין פסין","ביי וועלכע ברונעמס מאכט מען פסים?"),li,"#37474f",40,13);
- h+=BOX(18,218,484,30,GR,.05,8)+TXT(260,238,R("Rabbi Akiva: public pits and wells, private wells – pasim; a private pit – a full wall","רבי עקיבא: בור ובאר הרבים ובאר היחיד – פסין; בור היחיד – מחיצה","רבי עקיבא: ציבור׳ס באר און בור, יחיד׳ס באר – פסים; יחיד׳ס בור – א מחיצה"),li,GR,68,11);
- h+=BOX(18,252,484,30,G,.06,8)+TXT(260,272,R("Rabbi Yehuda ben Bava ✓: pasim only for a public well","רבי יהודה בן בבא ✓: אלא לבאר הרבים בלבד","רבי יהודה בן בבא ✓: פסים נאר פאר א ציבור׳ס באר"),li,G,66,11);
+ h+=TXT(260,208,R("Which wells get pasim?","לאיזה ברונעם עושין פסין","ביי וועלכע ברונעמער מאכט מען פסים?"),li,"#37474f",40,13);
+ h+=BOX(18,218,484,30,GR,.05,8)+TXT(260,238,R("Rabbi Akiva: public pits and wells, private wells – pasim; a private pit – a full wall","רבי עקיבא: בור ובאר הרבים ובאר היחיד – פסין; בור היחיד – מחיצה","רבי עקיבא: יעדער ברונעם, און א ציבור׳ס בור – פסים; א יחיד׳ס בור – א וואנט"),li,GR,68,11);
+ h+=BOX(18,252,484,30,G,.06,8)+TXT(260,272,R("Rabbi Yehuda ben Bava ✓: pasim only for a public well","רבי יהודה בן בבא ✓: אלא לבאר הרבים בלבד","רבי יהודה בן בבא ✓: פסים נאר פאר א ציבור׳ס ברונעם"),li,G,66,11);
  return SV(h,292)}
 // 2:5
 function e25(li){let h=TTL(R("A fenced garden 70⅔ × 70⅔ amos","שבעים אמה ושירים על שבעים אמה ושירים","א פארצוימטער גארטן \u206670⅔\u2069 × \u206670⅔\u2069 אמות"),li);
- const cx=X(80,li);h+=`<rect x="${cx-50}" y="62" width="100" height="100" fill="#e8f5e9" stroke="#8d6e63" stroke-width="4"/>`+TXT(cx,180,R("fence 10 tefachim","גדר עשרה טפחים","א פלויט 10 טפחים"),li,"#37474f",18,11);
+ const cx=X(80,li);h+=`<rect x="${cx-50}" y="62" width="100" height="100" fill="#e8f5e9" stroke="#8d6e63" stroke-width="4"/>`+TXT(cx,180,R("fence 10 tefachim","גדר עשרה טפחים","א צוים 10 טפחים"),li,"#37474f",18,11);
  const a=X(150,li,352);
  h+=TXT(a+176,64,R("When may one carry there?","מתי מטלטלין בתוכה","ווען מעג מען דארט טראגן?"),li,"#37474f",40,13);
- [[R("Rabbi Yehuda ben Bava: a hut, a home, or near the city","רבי יהודה בן בבא: שומירה, בית דירה, או סמוכה לעיר","רבי יהודה בן בבא: א היטער-הייזל, א דירה, אדער נאענט צו דער שטאט"),GR],[R("Rabbi Yehuda: even just a pit, ditch or cave","רבי יהודה: אפילו בור, שיח ומערה","רבי יהודה: אפילו נאר א גרוב, א גראבן אדער א הייל"),GR],[R("Rabbi Akiva ✓: even with none of these – if it's the right size","רבי עקיבא: אפילו אין בה אחת מכל אלו ✓","רבי עקיבא ✓: אפילו קיינס – אויב ס׳איז די ריכטיגע גרייס"),GR]].forEach((r,i)=>{const y=74+i*32;h+=BOX(a,y,352,28,r[1],.05,6)+TXT(a+176,y+18,r[0],li,r[1],52,11)});
- h+=TXT(260,192,R("Must it be square?","האם צריך מרובע","מוז עס זיין פירעקיג?"),li,"#37474f",40,13);
+ [[R("Rabbi Yehuda ben Bava: a hut, a home, or near the city","רבי יהודה בן בבא: שומירה, בית דירה, או סמוכה לעיר","רבי יהודה בן בבא: נאר מיט א הייזל, א דירה, אדער נאענט צו שטאט"),GR],[R("Rabbi Yehuda: even just a pit, ditch or cave","רבי יהודה: אפילו בור, שיח ומערה","רבי יהודה: א בור, א גרוב אדער א מערה איז גענוג"),GR],[R("Rabbi Akiva ✓: even with none of these – if it's the right size","רבי עקיבא: אפילו אין בה אחת מכל אלו ✓","רבי עקיבא ✓: מ׳דארף נישט קיינס פון די, נאר די גרייס"),GR]].forEach((r,i)=>{const y=74+i*32;h+=BOX(a,y,352,28,r[1],.05,6)+TXT(a+176,y+18,r[0],li,r[1],52,11)});
+ h+=TXT(260,192,R("Must it be square?","האם צריך מרובע","דארף עס זיין אזוי לאנג ווי ברייט?"),li,"#37474f",40,13);
  const b1=X(18,li,236),b2=X(266,li,236);
- h+=BOX(b1,202,236,62,GR,.05,10)+`<rect x="${b1+20}" y="222" width="40" height="24" fill="#e8f5e9" stroke="#8d6e63"/>`+TXT(b1+148,226,R("Rabbi Eliezer","רבי אליעזר","רבי אליעזר"),li,GR,20,11)+TXT(b1+148,246,R("1 amah longer → no","יתר אמה – אסור","1 אמה לענגער – אסור"),li,"#37474f",22,11);
- h+=BOX(b2,202,236,62,G,.06,10)+`<rect x="${b2+16}" y="226" width="56" height="20" fill="#e8f5e9" stroke="#8d6e63"/>`+TXT(b2+150,226,R("Rabbi Yosi ✓","רבי יוסי ✓","רבי יוסי ✓"),li,G,20,11)+TXT(b2+150,246,R("twice as long → yes","פי שנים – מותר","טאפל לאנג – מותר"),li,"#37474f",22,11);
+ h+=BOX(b1,202,236,62,GR,.05,10)+`<rect x="${b1+20}" y="222" width="40" height="24" fill="#e8f5e9" stroke="#8d6e63"/>`+TXT(b1+148,226,R("Rabbi Eliezer","רבי אליעזר","רבי אליעזר"),li,GR,20,11)+TXT(b1+148,246,R("1 amah longer → no","יתר אמה – אסור","אפילו 1 אמה לענגער – אסור"),li,"#37474f",22,11);
+ h+=BOX(b2,202,236,62,G,.06,10)+`<rect x="${b2+16}" y="226" width="56" height="20" fill="#e8f5e9" stroke="#8d6e63"/>`+TXT(b2+150,226,R("Rabbi Yosi ✓","רבי יוסי ✓","רבי יוסי ✓"),li,G,20,11)+TXT(b2+150,246,R("twice as long → yes","פי שנים – מותר","צוויי מאל אזוי לאנג – מותר"),li,"#37474f",22,11);
  return SV(h,274)}
 // 2:6
 function e26(li){let h=TTL(R("Rabbi Ila'i heard three things from Rabbi Eliezer","אמר רבי אלעאי שמעתי מרבי אליעזר","רבי אלעאי האט געהערט דריי זאכן פון רבי אליעזר"),li);
- const rows=[[R("A garden – even a beis kor – one may carry in it","ואפילו היא כבית כור","א גארטן – אפילו א בית כור – מ׳מעג טראגן")],[R("Forgot the eruv: his house forbidden to him, permitted to the others","ששכח ולא ערב – ביתו אסור לו, אבל להם מותר","פארגעסן דעם עירוב: זיין הויז אסור פאר אים, מותר פאר זיי")],[R("Akravanim may be used for maror","יוצאין בעקרבנים בפסח","עקרבנים מעג מען ניצן פאר מרור")]];
+ const rows=[[R("A garden – even a beis kor – one may carry in it","ואפילו היא כבית כור","אפילו אין א קרפף ווי א בית כור מעג מען טראגן")],[R("Forgot the eruv: his house forbidden to him, permitted to the others","ששכח ולא ערב – ביתו אסור לו, אבל להם מותר","פארגעסן דעם עירוב: זיין הויז איז אסור פאר אים, מותר פאר זיי")],[R("Akravanim may be used for maror","יוצאין בעקרבנים בפסח","עקרבנים, א גרינצייג, טויג פאר מרור")]];
  rows.forEach((r,i)=>{const y=52+i*44;h+=BOX(18,y,484,38,BL,.05,8)+`<circle cx="${X(42,li)}" cy="${y+19}" r="11" fill="${BL}"/>`+T(X(42,li),y+24,String(i+1),{fs:13,c:"#fff",fw:900})+TXT(X(270,li),y+24,r[0],li,"#37474f",60,11)});
- h+=TXT(260,200,R("“I searched all his students for another who heard – and found none”","וחזרתי על כל תלמידיו ובקשתי לי חבר ולא מצאתי","״איך האב געזוכט נאך איינעם וואס האט געהערט – נישט געפונען״"),li,"#607d8b",66,11);
+ h+=TXT(260,200,R("“I searched all his students for another who heard – and found none”","וחזרתי על כל תלמידיו ובקשתי לי חבר ולא מצאתי","״איך האב געזוכט נאך איינעם וואס האט געהערט, און נישט געפונען״"),li,"#607d8b",66,11);
  return SV(h,212)}
-REPL({"2-2":[R("Closer or further","להקריב ולהרחיק","נענטער אדער ווייטער"),e22],"2-3":[R("How big","כמה גדול","ווי גרויס"),e23],"2-4":[R("A road; which wells","דרך; איזה באר","א וועג; וועלכע ברונעמס"),e24],"2-5":[R("A fenced garden","גינה מוקפת","א פארצוימטער גארטן"),e25],"2-6":[R("Rabbi Ila'i","רבי אלעאי","רבי אלעאי"),e26]},"eruvin");
+REPL({"2-2":[R("Closer or further","להקריב ולהרחיק","ווי ווייט פונעם ברונעם"),e22],"2-3":[R("How big","כמה גדול","ווי גרויס מעג עס זיין"),e23],"2-4":[R("A road; which wells","דרך; איזה באר","א וועג דורך די פסים"),e24],"2-5":[R("A fenced garden","גינה מוקפת","אן ארומגעצוימטער גארטן"),e25],"2-6":[R("Rabbi Ila'i","דריי זאכן פון רבי אלעאי","דריי זאכן פון רבי אלעאי"),e26]},"eruvin");
 })();
 
 // Dec 21 (d) – drawn replacements for emoji panels
@@ -413,7 +413,7 @@ const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",
 const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
 const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
 const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
-const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const fs=(s,base,max)=>s.length>max?Math.max(9,Math.round(base*max/s.length)):base;
 const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
 const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
 const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
@@ -430,49 +430,49 @@ const PP=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="6" fill="#ffe0b2" stroke="#8d6
 // 3:1
 function e31(li){let h=TTL(R("What may an eruv be made with?","בכל מערבין","מיט וואס מאכט מען אן עירוב?"),li);
  const a=X(18,li,236),b=X(266,li,236);
- h+=BOX(a,52,236,80,G,.05,10)+BREAD(a+60,92)+`<ellipse cx="${a+100}" cy="94" rx="10" ry="7" fill="#ffecb3" stroke="#8d6e63"/>`+TXT(a+170,90,R("any food","בכל מערבין","יעדער מאכל"),li,G,14)+OK(a+170,120);
+ h+=BOX(a,52,236,80,G,.05,10)+BREAD(a+60,92)+`<ellipse cx="${a+100}" cy="94" rx="10" ry="7" fill="#ffecb3" stroke="#8d6e63"/>`+TXT(a+170,90,R("any food","בכל מערבין","עירוב מיט א מאכל"),li,G,14)+OK(a+170,120);
  h+=BOX(b,52,236,80,RD,.05,10)+`<path d="M${b+42} 80 h20 l-3 26 h-14Z" fill="#e3f2fd" stroke="#64b5f6" stroke-width="2"/><rect x="${b+82}" y="84" width="16" height="22" rx="3" fill="#fff" stroke="#90a4ae"/>`+TXT(b+164,90,R("except water and salt","חוץ מן המים ומן המלח","אחוץ וואסער און זאלץ"),li,RD,20,11)+NO(b+164,120);
- h+=TXT(260,154,R("(the same two are excluded for maaser sheni money and a vow against “food”)","והכל ניקח בכסף מעשר חוץ מן המים ומן המלח, והנודר מן המזון","(די זעלבע צוויי – ביי מעשר שני געלט און א נדר פון ״עסן״)"),li,"#607d8b",66,11);
- h+=BOX(18,166,484,90,BL,.05,10)+TXT(260,186,R("Even food he himself may not eat – it is fit for others:","ראוי לאחרים","אפילו עסן וואס ער אליין טאר נישט – טויג פאר אנדערע:"),li,BL,66,11);
- [R("a nazir – with wine","מערבין לנזיר ביין","פאר א נזיר – מיט וויין"),R("a Yisrael – with terumah (Sumchos: only chullin)","ולישראל בתרומה; סומכוס: בחולין","פאר א ישראל – מיט תרומה (סומכוס: נאר חולין)"),R("a kohen – in a beis hapras (Rabbi Yehuda: even in a cemetery)","ולכהן בבית הפרס; רבי יהודה: אפילו בבית הקברות","פאר א כהן – אין א בית הפרס (רבי יהודה: אפילו אויפן בית עולם)")].forEach((t,i)=>h+=TXT(260,208+i*18,t,li,"#37474f",66,11));
+ h+=TXT(260,154,R("(the same two are excluded for maaser sheni money and a vow against “food”)","והכל ניקח בכסף מעשר חוץ מן המים ומן המלח, והנודר מן המזון","(אזוי אויך ביי מעשר שני געלט, און ביי א נדר פון מזון)"),li,"#607d8b",66,11);
+ h+=BOX(18,166,484,90,BL,.05,10)+TXT(260,186,R("Even food he himself may not eat – it is fit for others:","ראוי לאחרים","א מאכל וואס ער אליין טאר נישט עסן טויג, אויב אנדערע מעגן:"),li,BL,66,11);
+ [R("a nazir – with wine","מערבין לנזיר ביין","פאר א נזיר – מיט וויין"),R("a Yisrael – with terumah (Sumchos: only chullin)","ולישראל בתרומה; סומכוס: בחולין","פאר א ישראל – מיט תרומה (סומכוס: נאר מיט חולין)"),R("a kohen – in a beis hapras (Rabbi Yehuda: even in a cemetery)","ולכהן בבית הפרס; רבי יהודה: אפילו בבית הקברות","פאר א כהן – אין א בית הפרס (רבי יהודה: אויך אין בית הקברות)")].forEach((t,i)=>h+=TXT(260,208+i*18,t,li,"#37474f",66,11));
  return SV(h,266)}
 // 3:2
-function e32(li){let h=TTL(R("Which food – and who may bring it","מערבין בדמאי","וועלכע עסן – און ווער מעג עס ברענגען"),li);
+function e32(li){let h=TTL(R("Which food – and who may bring it","מערבין בדמאי","מיט וועלכע עסן מאכט מען אן עירוב, און ווער ברענגט עס?"),li);
  const a=X(18,li,236),b=X(266,li,236);
- h+=BOX(a,52,236,92,G,.05,10)+TXT(a+118,74,R("may be eaten → valid","ראוי לאכילה – מערבין","מ׳מעג עסן → כשר"),li,G,30)+TXT(a+118,98,R("demai, redeemed maaser sheni,","דמאי, מעשר שני שנפדה,","דמאי, אויסגעלייזטער מעשר שני,"),li,"#37474f",32,11)+TXT(a+118,116,R("tithed maaser rishon","מעשר ראשון שניטלה תרומתו","מעשר ראשון; כהנים: תרומה"),li,"#37474f",32,11);
- h+=BOX(b,52,236,92,RD,.05,10)+TXT(b+118,74,R("forbidden to eat → not valid","אסור באכילה – אין מערבין","טאר נישט עסן → נישט כשר"),li,RD,30)+TXT(b+118,98,R("tevel, unredeemed maaser sheni","טבל, מעשר שני שלא נפדה","טבל, נישט אויסגעלייזטער מעשר שני"),li,"#37474f",32,11)+TXT(b+118,116,R("untithed maaser rishon","מעשר ראשון שלא ניטלה תרומתו","מעשר ראשון אן תרומה"),li,"#37474f",32,11);
+ h+=BOX(a,52,236,92,G,.05,10)+TXT(a+118,74,R("may be eaten → valid","ראוי לאכילה – מערבין","מ׳מעג עס עסן – כשר"),li,G,30)+TXT(a+118,98,R("demai, redeemed maaser sheni,","דמאי, מעשר שני שנפדה,","דמאי, אויסגעלייזטע מעשר שני,"),li,"#37474f",32,13)+TXT(a+118,116,R("tithed maaser rishon","מעשר ראשון שניטלה תרומתו","מעשר ראשון; כהנים: תרומה"),li,"#37474f",32,13);
+ h+=BOX(b,52,236,92,RD,.05,10)+TXT(b+118,74,R("forbidden to eat → not valid","אסור באכילה – אין מערבין","מ׳טאר עס נישט עסן – נישט כשר"),li,RD,30)+TXT(b+118,98,R("tevel, unredeemed maaser sheni","טבל, מעשר שני שלא נפדה","טבל, מעשר שני נישט אויסגעלייזט"),li,"#37474f",32,13)+TXT(b+118,116,R("untithed maaser rishon","מעשר ראשון שלא ניטלה תרומתו","מעשר ראשון מיט די תרומה נאך דערין"),li,"#37474f",32,13);
  h+=TXT(260,166,R("Who brings it to the place?","ביד מי שולחין","ווער ברענגט עס אהין?"),li,"#37474f",40,13);
- h+=BOX(a,178,236,62,RD,.05,10)+TXT(a+118,200,R("sent with a deaf-mute, shoteh or child","ביד חרש, שוטה וקטן","געשיקט מיט א חרש, שוטה אדער קטן"),li,"#37474f",32,11)+TXT(a+118,222,R("→ no eruv","אינו ערוב","נישט קיין עירוב"),li,RD,30);
- h+=BOX(b,178,236,62,G,.05,10)+TXT(b+118,200,R("an adult takes it from them","אמר לאחר לקבלו ממנו","א גרויסער נעמט עס פון זיי"),li,"#37474f",32,11)+TXT(b+118,222,R("→ valid","הרי זה ערוב","כשר"),li,G,30);
+ h+=BOX(a,178,236,62,RD,.05,10)+TXT(a+118,200,R("sent with a deaf-mute, shoteh or child","ביד חרש, שוטה וקטן","מ׳שיקט מיט א חרש, שוטה אדער קטן"),li,"#37474f",32,13)+TXT(a+118,222,R("→ no eruv","אינו ערוב","נישט קיין עירוב"),li,RD,30);
+ h+=BOX(b,178,236,62,G,.05,10)+TXT(b+118,200,R("an adult takes it from them","אמר לאחר לקבלו ממנו","א כשר׳ער מענטש נעמט עס פון זיי"),li,"#37474f",32,13)+TXT(b+118,222,R("→ valid","הרי זה ערוב","כשר"),li,G,30);
  return SV(h,250)}
 // 3:3
-function e33(li){let h=TTL(R("Where was the eruv put?","נתנו באילן","וואו האט מען אוועקגעלייגט דעם עירוב?"),li);
- const it=[[TREE(0,0)+BREAD(18,-14),R("tree, above 10 tefachim","באילן למעלה מעשרה","אין א בוים, העכער 10 טפחים"),0],[TREE(0,0)+BREAD(18,40),R("below 10 tefachim","למטה מעשרה טפחים","נידעריגער ווי 10 טפחים"),1],[`<rect x="-16" y="-4" width="32" height="74" fill="#5d4037" fill-opacity=".25" stroke="#5d4037"/>`+BREAD(0,60),R("in a pit, even 100 amos deep","בבור – אפילו עמוק מאה אמה","אין א גרוב – אפילו 100 אמות טיף"),1],[`<rect x="-3" y="-20" width="6" height="90" fill="#8d6e63"/>`+BREAD(0,-24),R("atop a pole in the ground","בראש הקנה תלוש ונעוץ","אויף א שטעקן אריינגעשטעקט"),1]];
+function e33(li){let h=TTL(R("Where was the eruv put?","נתנו באילן","וואו מעג ליגן דער עירוב?"),li);
+ const it=[[TREE(0,0)+BREAD(18,-14),R("tree, above 10 tefachim","באילן למעלה מעשרה","אויף א בוים, העכער פון 10 טפחים"),0],[TREE(0,0)+BREAD(18,40),R("below 10 tefachim","למטה מעשרה טפחים","אויף א בוים, נידעריגער פון 10"),1],[`<rect x="-16" y="-4" width="32" height="74" fill="#5d4037" fill-opacity=".25" stroke="#5d4037"/>`+BREAD(0,60),R("in a pit, even 100 amos deep","בבור – אפילו עמוק מאה אמה","אין א בור, אפילו 100 אמות טיף"),1],[`<rect x="-3" y="-20" width="6" height="90" fill="#8d6e63"/>`+BREAD(0,-24),R("atop a pole in the ground","בראש הקנה תלוש ונעוץ","אויבן אויף א הויכער שטאנג"),1]];
  it.forEach((c,i)=>{const x=X(18+(i%2)*248,li,236),y=52+Math.floor(i/2)*82;h+=BOX(x,y,236,76,c[2]?G:RD,.05,10)+`<g transform="translate(${x+(li?196:40)},${y+30}) scale(.55)">${c[0]}</g>`+TXT(x+(li?96:140),y+34,c[1],li,"#37474f",22,11)+(c[2]?OK(x+(li?96:140),y+62):NO(x+(li?96:140),y+62))});
- h+=BOX(18,220,484,52,BL,.05,10)+TXT(260,240,R("In a locked cupboard and the key was lost → still valid","נתנו במגדל ואבד המפתח – הרי זה ערוב","אין א פארשלאסענעם שאנק, דער שליסל פארלוירן → כשר"),li,BL,66,11)+TXT(260,260,R("not sure the key is there: Tanna Kamma ✓ valid · Rabbi Eliezer: not","אינו יודע שהמפתח במקומו – רבי אליעזר: אינו ערוב","נישט זיכער: תנא קמא ✓ כשר · רבי אליעזר: נישט"),li,"#607d8b",66,11);
+ h+=BOX(18,220,484,52,BL,.05,10)+TXT(260,240,R("In a locked cupboard and the key was lost → still valid","נתנו במגדל ואבד המפתח – הרי זה ערוב","אין א פארשלאסענעם שאנק, און דער שליסל איז פארלוירן: כשר"),li,BL,66,11)+TXT(260,260,R("not sure the key is there: Tanna Kamma ✓ valid · Rabbi Eliezer: not","אינו יודע שהמפתח במקומו – רבי אליעזר: אינו ערוב","רבי אליעזר: נאר אויב ער ווייסט וואו דער שליסל איז"),li,"#607d8b",66,11);
  return SV(h,282)}
 // 3:4
-function e34(li){let h=TTL(R("The eruv was lost – before or after dark?","נתגלגל חוץ לתחום","דער עירוב איז פארלוירן געווארן – פאר אדער נאך נאכט?"),li);
- h+=TXT(260,70,R("rolled out of the techum, buried, burnt, or terumah became tamei","נתגלגל חוץ לתחום, נפל עליו גל, נשרף, או תרומה ונטמאת","ארויסגעקייקלט פונעם תחום, באגראבן, פארברענט, אדער תרומה טמא געווארן"),li,"#37474f",66,11);
- const tx=x=>li?520-x:x;h+=`<line x1="${tx(40)}" y1="104" x2="${tx(480)}" y2="104" stroke="#90a4ae" stroke-width="3"/><rect x="${li?520-300:220}" y="94" width="80" height="20" fill="#7986cb" fill-opacity=".4"/>`+TXT(tx(260),132,R("twilight – the eruv takes effect","בין השמשות – קונה עירוב","בין השמשות – דער עירוב ווערט חל"),li,"#3949ab",34,11);
+function e34(li){let h=TTL(R("The eruv was lost – before or after dark?","נתגלגל חוץ לתחום","דער עירוב איז פארלוירן געווארן – פאר נאכט אדער נאכדעם?"),li);
+ h+=TXT(260,70,R("rolled out of the techum, buried, burnt, or terumah became tamei","נתגלגל חוץ לתחום, נפל עליו גל, נשרף, או תרומה ונטמאת","ארויסגעקייקלט פון תחום, פארשאטן, פארברענט, אדער טמא׳נע תרומה"),li,"#37474f",66,11);
+ const tx=x=>li?520-x:x;h+=`<line x1="${tx(40)}" y1="104" x2="${tx(480)}" y2="104" stroke="#90a4ae" stroke-width="3"/><rect x="${li?520-300:220}" y="94" width="80" height="20" fill="#7986cb" fill-opacity=".4"/>`+TXT(tx(260),132,R("twilight – the eruv takes effect","בין השמשות – קונה עירוב","בין השמשות – דאן איז דער עירוב חל"),li,"#3949ab",34,11);
  h+=TXT(tx(120),92,R("before dark","מבעוד יום","פאר נאכט"),li,RD,14,11)+TXT(tx(410),92,R("after dark","משחשכה","נאך נאכט"),li,G,14,11);
  const a=X(18,li,236),b=X(266,li,236);
- h+=BOX(a,144,236,44,RD,.05,10)+TXT(a+118,170,R("lost before dark → no eruv","אינו ערוב","פאר נאכט → נישט קיין עירוב"),li,RD,32,11);
- h+=BOX(b,144,236,44,G,.05,10)+TXT(b+118,170,R("lost after dark → valid","הרי זה ערוב","נאך נאכט → כשר"),li,G,32,11);
- h+=TXT(260,208,R("In doubt?","אם ספק","א ספק?"),li,"#37474f",30,13);
- h+=BOX(a,218,236,52,GR,.05,10)+TXT(a+118,238,R("Rabbi Meir & Rabbi Yehuda:","רבי מאיר ורבי יהודה:","רבי מאיר און רבי יהודה:"),li,GR,32,11)+TXT(a+118,258,R("“chamar gamal” – pulled both ways","הרי זה חמר גמל","״חמר גמל״ – געצויגן צו ביידע זייטן"),li,"#37474f",32,11);
- h+=BOX(b,218,236,52,G,.06,10)+TXT(b+118,238,R("Rabbi Yosi & Rabbi Shimon ✓:","רבי יוסי ורבי שמעון ✓:","רבי יוסי און רבי שמעון ✓:"),li,G,32,11)+TXT(b+118,258,R("a doubtful eruv is valid","ספק ערוב כשר","א ספק עירוב איז כשר"),li,"#37474f",32,11);
+ h+=BOX(a,144,236,44,RD,.05,10)+TXT(a+118,170,R("lost before dark → no eruv","אינו ערוב","פאר נאכט – נישט קיין עירוב"),li,RD,32,11);
+ h+=BOX(b,144,236,44,G,.05,10)+TXT(b+118,170,R("lost after dark → valid","הרי זה ערוב","נאכן פינסטער ווערן – כשר"),li,G,32,11);
+ h+=TXT(260,208,R("In doubt?","אם ספק","א ספק ווען עס איז געשען?"),li,"#37474f",30,13);
+ h+=BOX(a,218,236,52,GR,.05,10)+TXT(a+118,238,R("Rabbi Meir & Rabbi Yehuda:","רבי מאיר ורבי יהודה:","רבי מאיר און רבי יהודה:"),li,GR,32,11)+TXT(a+118,258,R("“chamar gamal” – pulled both ways","הרי זה חמר גמל","״חמר גמל״ – געצויגן צו ביידע זייטן"),li,"#37474f",32,13);
+ h+=BOX(b,218,236,52,G,.06,10)+TXT(b+118,238,R("Rabbi Yosi & Rabbi Shimon ✓:","רבי יוסי ורבי שמעון ✓:","רבי יוסי און רבי שמעון ✓:"),li,G,32,11)+TXT(b+118,258,R("a doubtful eruv is valid","ספק ערוב כשר","א ספק עירוב איז כשר"),li,"#37474f",32,13);
  return SV(h,280)}
 // 3:5
-function e35(li){let h=TTL(R("Two eruvin – east and west – decide later","מתנה אדם על ערובו","צוויי עירובין – מזרח און מערב – באשליסן שפעטער"),li);
+function e35(li){let h=TTL(R("Two eruvin – east and west – decide later","מתנה אדם על ערובו","צוויי עירובין, איינס צו מזרח און איינס צו מערב, אויף א תנאי"),li);
  const cx=260;h+=`<rect x="${cx-30}" y="62" width="60" height="44" fill="#ffe082" stroke="#8d6e63"/>`+TXT(cx,124,R("his town","עירו","זיין שטאט"),li,"#5d4037",12,11);
  h+=`<line x1="${cx-40}" y1="84" x2="${cx-150}" y2="84" stroke="#90a4ae" stroke-width="2" stroke-dasharray="5 4"/><line x1="${cx+40}" y1="84" x2="${cx+150}" y2="84" stroke="#90a4ae" stroke-width="2" stroke-dasharray="5 4"/>`+`<path d="M${cx-178} 92 q0 -18 18 -18 q18 0 18 18Z" fill="#d7a86e" stroke="#8d6e63"/><path d="M${cx+142} 92 q0 -18 18 -18 q18 0 18 18Z" fill="#d7a86e" stroke="#8d6e63"/>`;
  h+=T(cx-160,112,L(li?R("east","מזרח","מזרח"):R("west","מערב","מערב"),li),{fs:12,c:BL,fw:800})+T(cx+160,112,L(li?R("west","מערב","מערב"):R("east","מזרח","מזרח"),li),{fs:12,c:BL,fw:800});
- const rows=[[R("Goyim come from the east → my eruv is west","באו גוים מן המזרח – ערובי למערב","גויים פון מזרח → מיין עירוב איז מערב"),RD],[R("A sage comes from the east → my eruv is east","בא חכם מן המזרח – ערובי למזרח","א חכם פון מזרח → מיין עירוב איז מזרח"),G],[R("Neither → I am like the people of my town","לא באו – הריני כבני עירי","קיינער נישט → איך בין ווי מיין שטאט"),BL]];
+ const rows=[[R("Goyim come from the east → my eruv is west","באו גוים מן המזרח – ערובי למערב","קומען גויים פון מזרח, איז מיין עירוב צו מערב"),RD],[R("A sage comes from the east → my eruv is east","בא חכם מן המזרח – ערובי למזרח","קומט א חכם פון מזרח, איז מיין עירוב צו מזרח"),G],[R("Neither → I am like the people of my town","לא באו – הריני כבני עירי","קומט קיינער נישט, בין איך ווי אלע אין שטאט"),BL]];
  rows.forEach((r,i)=>{const y=134+i*36;h+=BOX(18,y,484,30,r[1],.05,8)+TXT(260,y+20,r[0],li,r[1],66,11)});
- h+=TXT(260,260,R("Rabbi Yehuda: if one of the sages is his rebbi – he goes to his rebbi","רבי יהודה: אם היה אחד מהן רבו – הולך אצל רבו","רבי יהודה: אויב איינער פון זיי איז זיין רבי – גייט ער צו זיין רבי"),li,"#607d8b",66,11);
+ h+=TXT(260,260,R("Rabbi Yehuda: if one of the sages is his rebbi – he goes to his rebbi","רבי יהודה: אם היה אחד מהן רבו – הולך אצל רבו","רבי יהודה: קומען צוויי, און איינער איז זיין רבי, גייט ער צו אים"),li,"#607d8b",66,11);
  return SV(h,272)}
-REPL({"3-1":[R("Any food","בכל מערבין","יעדער מאכל"),e31],"3-2":[R("Which food; who brings it","איזה מאכל; ביד מי","וועלכע עסן; ווער"),e32],"3-3":[R("Where it was put","היכן נתנו","וואו"),e33],"3-4":[R("Before or after dark","מבעוד יום או משחשכה","פאר אדער נאך נאכט"),e34],"3-5":[R("Two eruvin","שני ערובין","צוויי עירובין"),e35]},"eruvin");
+REPL({"3-1":[R("Any food","בכל מערבין","עירוב מיט א מאכל"),e31],"3-2":[R("Which food; who brings it","איזה מאכל; ביד מי","וועלכע עסן און ווער ברענגט"),e32],"3-3":[R("Where it was put","היכן נתנו","וואו ליגט דער עירוב"),e33],"3-4":[R("Before or after dark","מבעוד יום או משחשכה","דער עירוב איז פארלוירן"),e34],"3-5":[R("Two eruvin","שני ערובין","צוויי עירובין"),e35]},"eruvin");
 })();
 
 // Dec 21 (e) – drawn replacements for emoji panels
@@ -488,7 +488,7 @@ const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",
 const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
 const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
 const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
-const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const fs=(s,base,max)=>s.length>max?Math.max(9,Math.round(base*max/s.length)):base;
 const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
 const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
 const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
@@ -502,29 +502,29 @@ const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800})
 const DAY=(x,y,t,c)=>`<rect x="${x-46}" y="${y}" width="92" height="30" rx="6" fill="${c}" fill-opacity=".14" stroke="${c}"/>`+T(x,y+20,t,{fs:12,c:c,fw:800});
 const BREAD=(x,y)=>`<path d="M${x-12} ${y+6} q0 -14 12 -14 q12 0 12 14Z" fill="#d7a86e" stroke="#8d6e63" stroke-width="2"/>`;
 // 3:6
-function e36(li){let h=TTL(R("Yom Tov next to Shabbos – two eruvin?","יום טוב הסמוך לשבת","יום טוב לעבן שבת – צוויי עירובין?"),li);
+function e36(li){let h=TTL(R("Yom Tov next to Shabbos – two eruvin?","יום טוב הסמוך לשבת","יום טוב נעבן שבת – מעג מען מאכן צוויי עירובין?"),li);
  const d1=X(170,li),d2=X(350,li);h+=DAY(d1,56,L(R("Day 1","יום ראשון","טאג 1"),li),GD)+DAY(d2,56,L(R("Day 2","יום שני","טאג 2"),li),BL);
- h+=BOX(18,96,484,52,G,.06,10)+TXT(260,116,R("Rabbi Eliezer ✓: two eruvin, two directions – they are two kedushos","רבי אליעזר ✓: שני ערובין לשתי רוחות – שתי קדושות","רבי אליעזר ✓: צוויי עירובין, צוויי זייטן – צוויי קדושות"),li,G,66,11)+TXT(260,136,R("east for day 1, west for day 2 (or the reverse)","ערובי הראשון למזרח והשני למערב","מזרח פאר טאג 1, מערב פאר טאג 2"),li,"#37474f",66,11);
- h+=BOX(18,154,484,52,GR,.05,10)+TXT(260,174,R("Chachamim: one direction for both days – or none at all","חכמים: מערב לרוח אחת או אינו מערב כל עיקר","חכמים: איין זייט פאר ביידע טעג – אדער גארנישט"),li,GR,66,11)+TXT(260,194,R("Day 1: bring it, wait for dark, take it back · Day 2: eat it after dark","מוליכו בראשון, מחשיך עליו ונוטלו; בשני מחשיך עליו ואוכלו","טאג 1: ברענגען, ווארטן ביז נאכט, צוריקנעמען · טאג 2: עסן נאך נאכט"),li,"#607d8b",68,11);
- h+=TXT(260,228,R("Eaten on day 1 → it works for day 1 only","נאכל בראשון – ערובו לראשון ואינו ערוב לשני","געגעסן טאג 1 → נאר פאר טאג 1"),li,RD,64,11);
+ h+=BOX(18,96,484,52,G,.06,10)+TXT(260,116,R("Rabbi Eliezer ✓: two eruvin, two directions – they are two kedushos","רבי אליעזר ✓: שני ערובין לשתי רוחות – שתי קדושות","רבי אליעזר ✓: מ׳מעג מאכן צוויי, ווייל עס זענען צוויי קדושות"),li,G,66,11)+TXT(260,136,R("east for day 1, west for day 2 (or the reverse)","ערובי הראשון למזרח והשני למערב","צו מזרח דעם ערשטן טאג, צו מערב דעם צווייטן"),li,"#37474f",66,11);
+ h+=BOX(18,154,484,52,GR,.05,10)+TXT(260,174,R("Chachamim: one direction for both days – or none at all","חכמים: מערב לרוח אחת או אינו מערב כל עיקר","חכמים: אדער איין זייט פאר ביידע טעג, אדער גארנישט"),li,GR,66,11)+TXT(260,194,R("Day 1: bring it, wait for dark, take it back · Day 2: eat it after dark","מוליכו בראשון, מחשיך עליו ונוטלו; בשני מחשיך עליו ואוכלו","טאג 1: ער ווארט ביז נאכט, און נעמט עס צוריק · טאג 2: ער עסט עס"),li,"#607d8b",68,11);
+ h+=TXT(260,228,R("Eaten on day 1 → it works for day 1 only","נאכל בראשון – ערובו לראשון ואינו ערוב לשני","אויפגעגעסן טאג 1 – עס העלפט נאר פאר טאג 1"),li,RD,64,11);
  return SV(h,240)}
 // 3:7
-function e37(li){let h=TTL(R("Rosh Hashana – two days out of doubt","ראש השנה שהיה ירא שמא תתעבר","ראש השנה – צוויי טעג צוליב א ספק"),li);
- const d1=X(170,li),d2=X(350,li);h+=DAY(d1,56,L(R("Day 1","יום ראשון","טאג 1"),li),GD)+DAY(d2,56,L(R("Day 2","יום שני","טאג 2"),li),GD)+TXT(260,108,R("(they feared Elul might be extended)","שמא יעברו את אלול","(זיי האבן מורא געהאט אז אלול ווערט מעובר)"),li,"#607d8b",64,11);
+function e37(li){let h=TTL(R("Rosh Hashana – two days out of doubt","ראש השנה שהיה ירא שמא תתעבר","ראש השנה – מעג מען מאכן צוויי עירובין?"),li);
+ const d1=X(170,li),d2=X(350,li);h+=DAY(d1,56,L(R("Day 1","יום ראשון","טאג 1"),li),GD)+DAY(d2,56,L(R("Day 2","יום שני","טאג 2"),li),GD)+TXT(260,108,R("(they feared Elul might be extended)","שמא יעברו את אלול","(מ׳האט מורא אז אלול איז מעובר, און עס וועט זיין צוויי טעג)"),li,"#607d8b",64,11);
  const a=X(18,li,236),b=X(266,li,236);
- h+=BOX(a,120,236,62,GR,.05,10)+TXT(a+118,142,R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),li,GR,30)+TXT(a+118,164,R("two eruvin – one for each day","מערב שני ערובין","צוויי עירובין – איינס פאר יעדן טאג"),li,"#37474f",32,11);
- h+=BOX(b,120,236,62,G,.06,10)+TXT(b+118,142,R("Chachamim ✓","חכמים ✓ – לא הודו לו","חכמים ✓"),li,G,30)+TXT(b+118,164,R("no – it is one kedusha","קדושה אחת היא","ניין – ס׳איז איין קדושה"),li,"#37474f",32,11);
+ h+=BOX(a,120,236,62,GR,.05,10)+TXT(a+118,142,R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),li,GR,30)+TXT(a+118,164,R("two eruvin – one for each day","מערב שני ערובין","ער מעג – איינס פאר יעדן טאג"),li,"#37474f",32,13);
+ h+=BOX(b,120,236,62,G,.06,10)+TXT(b+118,142,R("Chachamim ✓","חכמים ✓ – לא הודו לו","חכמים ✓"),li,G,30)+TXT(b+118,164,R("no – it is one kedusha","קדושה אחת היא","ניין – ביידע טעג זענען איין קדושה"),li,"#37474f",32,13);
  return SV(h,192)}
 // 3:8
-function e38(li){let h=TTL(R("Rabbi Yehuda: a condition on the basket and the egg","מתנה אדם על הכלכלה","רבי יהודה: א תנאי אויף דעם קארב און דעם איי"),li);
+function e38(li){let h=TTL(R("Rabbi Yehuda: a condition on the basket and the egg","מתנה אדם על הכלכלה","רבי יהודה: א תנאי אויף א קארב טבל פירות, און אן איי"),li);
  const BASK=(x,y)=>`<path d="M${x-24} ${y-6} h48 l-6 24 h-36Z" fill="#d7a86e" stroke="#8d6e63" stroke-width="2"/>`+[[-10,-12,"#e53935"],[2,-14,"#ffb300"],[13,-11,"#7cb342"]].map(([a,b,c])=>`<circle cx="${x+a}" cy="${y+b}" r="6" fill="${c}"/>`).join("");
  h+=BASK(X(70,li),86)+`<ellipse cx="${X(70,li)}" cy="148" rx="11" ry="14" fill="#fff8e1" stroke="#bcaaa4" stroke-width="2"/>`;
- h+=BOX(X(124,li,378),52,378,58,BL,.05,10)+TXT(X(313,li),72,R("Day 1: “if today is a weekday – let these be tithed;","אם היום חול – יהיו מתוקנים","טאג 1: ״אויב היינט איז וואכנטאג – זאל עס זיין מעושר;"),li,"#37474f",56,11)+TXT(X(313,li),92,R("if it is Yom Tov – my words mean nothing” → eats it on day 2","ואם קודש – אין בדבריי כלום; ואוכלה בשני","אויב יום טוב – זענען מיינע ווערטער גארנישט״ → עסט עס טאג 2"),li,"#37474f",56,11);
- h+=BOX(X(124,li,378),118,378,44,BL,.05,10)+TXT(X(313,li),145,R("An egg laid on day 1 – may be eaten on day 2","ביצה שנולדה בראשון תאכל בשני","אן איי געלייגט טאג 1 – מעג מען עסן טאג 2"),li,"#37474f",56,11);
+ h+=BOX(X(124,li,378),52,378,58,BL,.05,10)+TXT(X(313,li),72,R("Day 1: “if today is a weekday – let these be tithed;","אם היום חול – יהיו מתוקנים","טאג 1: ״אויב היינט איז וואכעדיג, זאל עס זיין תרומה;"),li,"#37474f",56,11)+TXT(X(313,li),92,R("if it is Yom Tov – my words mean nothing” → eats it on day 2","ואם קודש – אין בדבריי כלום; ואוכלה בשני","אויב יום טוב, זאג איך גארנישט״ – און ער עסט עס טאג 2"),li,"#37474f",56,11);
+ h+=BOX(X(124,li,378),118,378,44,BL,.05,10)+TXT(X(313,li),145,R("An egg laid on day 1 – may be eaten on day 2","ביצה שנולדה בראשון תאכל בשני","אן איי פון ערשטן טאג – מעג מען עסן דעם צווייטן"),li,"#37474f",56,11);
  h+=TXT(260,190,R("Chachamim did not agree – the two days are one kedusha","ולא הודו לו חכמים","די חכמים זענען נישט מודה – ביידע טעג זענען איין קדושה"),li,RD,64,11);
  return SV(h,202)}
 // 3:9
-function e39(li){let h=TTL(R("Rabbi Dosa: the chazzan's words on Rosh Hashana","החליצנו ה׳ אלקינו","רבי דוסא: דעם חזנ׳ס ווערטער ראש השנה"),li);
+function e39(li){let h=TTL(R("Rabbi Dosa: the chazzan's words on Rosh Hashana","החליצנו ה׳ אלקינו","רבי דוסא: וואס דער בעל תפילה זאגט ראש השנה"),li);
  h+=BOX(18,52,484,40,BL,.05,10)+TXT(260,77,R("“Strengthen us, Hashem our G-d, on this day of Rosh Chodesh…”","החליצנו ה׳ אלקינו את יום ראש חודש הזה","״החליצנו... את יום ראש חודש הזה...״"),li,BL,66,11);
  const d1=X(140,li),d2=X(380,li);
  h+=BOX(X(18,li,236),100,236,64,GD,.05,10)+TXT(d1,124,R("Day 1","יום ראשון","טאג 1"),li,GD,20)+TXT(d1,148,R("“…whether today or tomorrow”","אם היום אם למחר","״אם היום אם למחר״"),li,"#37474f",30,11);
@@ -532,16 +532,16 @@ function e39(li){let h=TTL(R("Rabbi Dosa: the chazzan's words on Rosh Hashana","
  h+=TXT(260,190,R("Chachamim did not agree","ולא הודו לו חכמים","די חכמים זענען נישט מודה"),li,RD,64);
  return SV(h,202)}
 // 4:1
-function e41(li){let h=TTL(R("Taken out of the techum against his will","מי שהוציאוהו גוים","ארויסגענומען פונעם תחום קעגן זיין ווילן"),li);
+function e41(li){let h=TTL(R("Taken out of the techum against his will","מי שהוציאוהו גוים","מ׳האט אים ארויסגעשלעפט פון תחום קעגן זיין ווילן"),li);
  const cx=X(90,li);h+=`<circle cx="${cx}" cy="110" r="52" fill="#e8f5e9" stroke="${G}" stroke-dasharray="5 4"/>`+TXT(cx,176,R("his techum","תחומו","זיין תחום"),li,G,14,11)+`<circle cx="${X(170,li)}" cy="110" r="9" fill="#ffe0b2" stroke="#8d6e63"/><rect x="${X(170,li)-12}" y="98" width="24" height="24" fill="none" stroke="${RD}" stroke-dasharray="3 2"/>`+TXT(X(170,li),140,R("4 amos","ד׳ אמות","4 אמות"),li,RD,8,11);
  const a=X(220,li,282);
- h+=BOX(a,52,282,34,RD,.05,8)+TXT(a+141,74,R("taken out → only 4 amos","הוציאוהו – אין לו אלא ארבע אמות","ארויסגענומען → נאר 4 אמות"),li,RD,40,11);
- h+=BOX(a,92,282,34,G,.05,8)+TXT(a+141,114,R("brought back → as if he never left","החזירוהו – כאילו לא יצא","צוריקגעברענגט → ווי ער וואלט נישט ארויס"),li,G,40,11);
- h+=TXT(260,206,R("Put in another walled city, a pen or a ship:","הוליכוהו לעיר אחרת, לדיר או לסהר:","אוועקגעשטעלט אין אן אנדער שטאט, א שטאל אדער א שיף:"),li,"#37474f",64,13);
- h+=BOX(18,216,484,28,G,.06,8)+TXT(260,235,R("Rabban Gamliel & Rabbi Elazar ben Azarya ✓: walks all of it","רבן גמליאל ורבי אלעזר בן עזריה ✓: מהלך את כולה","רבן גמליאל און רבי אלעזר בן עזריה ✓: גייט אומעטום"),li,G,66,11);
- h+=BOX(18,248,484,28,GR,.05,8)+TXT(260,267,R("Rabbi Yehoshua & Rabbi Akiva: only 4 amos (strict on themselves)","רבי יהושע ורבי עקיבא: ארבע אמות – רצו להחמיר על עצמן","רבי יהושע און רבי עקיבא: נאר 4 אמות (אויף דער שיף – זיך מחמיר)"),li,GR,68,11);
+ h+=BOX(a,52,282,34,RD,.05,8)+TXT(a+141,74,R("taken out → only 4 amos","הוציאוהו – אין לו אלא ארבע אמות","ארויסגעשלעפט: ער האט נאר 4 אמות"),li,RD,40,11);
+ h+=BOX(a,92,282,34,G,.05,8)+TXT(a+141,114,R("brought back → as if he never left","החזירוהו – כאילו לא יצא","צוריקגעברענגט: ווי ער וואלט קיינמאל נישט ארויס"),li,G,40,11);
+ h+=TXT(260,206,R("Put in another walled city, a pen or a ship:","הוליכוהו לעיר אחרת, לדיר או לסהר:","מ׳האט אים אוועקגעפירט אין אן אנדער שטאט, א שטאל אדער א שיף:"),li,"#37474f",64,13);
+ h+=BOX(18,216,484,28,G,.06,8)+TXT(260,235,R("Rabban Gamliel & Rabbi Elazar ben Azarya ✓: walks all of it","רבן גמליאל ורבי אלעזר בן עזריה ✓: מהלך את כולה","רבן גמליאל און רבי אלעזר בן עזריה ✓: ער מעג גיין איבעראל"),li,G,66,11);
+ h+=BOX(18,248,484,28,GR,.05,8)+TXT(260,267,R("Rabbi Yehoshua & Rabbi Akiva: only 4 amos (strict on themselves)","רבי יהושע ורבי עקיבא: ארבע אמות – רצו להחמיר על עצמן","רבי יהושע און רבי עקיבא: נאר 4 אמות (אויף דער שיף: א חומרא)"),li,GR,68,11);
  return SV(h,286)}
-REPL({"3-6":[R("Two kedushos","שתי קדושות","צוויי קדושות"),e36],"3-7":[R("Rosh Hashana","ראש השנה","ראש השנה"),e37],"3-8":[R("Basket and egg","כלכלה וביצה","קארב און איי"),e38],"3-9":[R("Rabbi Dosa","רבי דוסא","רבי דוסא"),e39],"4-1":[R("Taken out","הוציאוהו","ארויסגענומען"),e41]},"eruvin");
+REPL({"3-6":[R("Two kedushos","שתי קדושות","צוויי קדושות"),e36],"3-7":[R("Rosh Hashana","ראש השנה","ראש השנה"),e37],"3-8":[R("Basket and egg","כלכלה וביצה","א קארב פירות און אן איי"),e38],"3-9":[R("Rabbi Dosa","דאווענען ראש השנה","דאווענען ראש השנה"),e39],"4-1":[R("Taken out","הוציאוהו","ארויס פון תחום"),e41]},"eruvin");
 })();
 
 // Dec 21 (f) – drawn replacements for emoji panels
@@ -557,7 +557,7 @@ const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",
 const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
 const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
 const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
-const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const fs=(s,base,max)=>s.length>max?Math.max(9,Math.round(base*max/s.length)):base;
 const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
 const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
 const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
@@ -571,54 +571,54 @@ const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800})
 const PER=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="7" fill="#ffe0b2" stroke="#8d6e63"/><rect x="${x-8}" y="${y+8}" width="16" height="16" rx="4" fill="${c||"#fff"}" stroke="#90a4ae"/>`;
 const TOWN=(x,y)=>`<rect x="${x-26}" y="${y-18}" width="52" height="36" fill="#ffe082" stroke="#8d6e63"/><path d="M${x-26} ${y-18} l9 -8 l9 8 l9 -8 l8 8 l9 -8 l8 8" fill="#ffe082" stroke="#8d6e63"/>`;
 // 4:2
-function e42(li){let h=TTL(R("The ship reached port after dark","לא נכנסו לנמל עד שחשכה","די שיף איז אנגעקומען נאך נאכט"),li);
+function e42(li){let h=TTL(R("The ship reached port after dark","לא נכנסו לנמל עד שחשכה","די שיף איז אנגעקומען ווען עס איז שוין שבת"),li);
  const tx=x=>li?520-x:x;
  h+=`<path d="M60 120 q30 -8 60 0 q30 8 60 0 q30 -8 60 0 q30 8 60 0 q30 -8 60 0 q30 8 60 0" stroke="#29b6f6" stroke-width="3" fill="none"/>`;
  h+=`<path d="M${tx(150)-30} 104 h60 l-10 14 h-40Z" fill="#8d6e63"/><line x1="${tx(150)}" y1="104" x2="${tx(150)}" y2="76" stroke="#5d4037" stroke-width="2"/><path d="M${tx(150)} 78 l18 20 h-18Z" fill="#fff" stroke="#90a4ae"/>`;
  h+=`<line x1="${tx(166)}" y1="92" x2="${tx(330)}" y2="92" stroke="#455a64" stroke-width="2" stroke-dasharray="3 3"/>`+`<rect x="${tx(156)-(li?14:0)}" y="86" width="14" height="10" fill="#455a64"/>`;
- h+=`<rect x="${li?40:330}" y="80" width="150" height="40" fill="#cfd8dc" stroke="#607d8b"/>`+TXT(tx(405),104,R("port","נמל","פארט"),li,"#455a64",10,11);
- h+=TXT(tx(240),70,R("tube: sees exactly 2,000 amos","שפופרת – אלפים אמה","א רער: זעט פונקט 2000 אמות"),li,"#455a64",26,11);
+ h+=`<rect x="${li?40:330}" y="80" width="150" height="40" fill="#cfd8dc" stroke="#607d8b"/>`+TXT(tx(405),104,R("port","נמל","ברעג"),li,"#455a64",10,11);
+ h+=TXT(tx(240),70,R("tube: sees exactly 2,000 amos","שפופרת – אלפים אמה","דורכן רער זעט מען פונקט 2000 אמות"),li,"#455a64",26,11);
  h+=BOX(18,140,484,44,BL,.05,10)+TXT(260,160,R("“May we get off?” – Rabban Gamliel looked through the tube:","מה אנו לירד? – רבן גמליאל: כבר הייתי מסתכל","״מעגן מיר אראפגיין?״ – רבן גמליאל האט געקוקט דורכן רער:"),li,"#37474f",66,11);
  h+=BOX(18,190,484,36,G,.06,10)+TXT(260,213,R("“We were inside the techum before dark – you may get off” ✓","היינו בתוך התחום עד שלא חשכה – מותר אתם","״מיר זענען געווען אינעם תחום פאר נאכט – איר מעגט״ ✓"),li,G,66,11);
  return SV(h,236)}
 // 4:3
-function e43(li){let h=TTL(R("Went out with permission – and it was already done","מי שיצא ברשות","ארויס מיט רשות – און ס׳איז שוין געטון"),li);
+function e43(li){let h=TTL(R("Went out with permission – and it was already done","מי שיצא ברשות","ארויס פון תחום מיט רשות, און מ׳זאגט אים: ס׳איז שוין געטון"),li);
  const tx=x=>li?520-x:x;
- h+=`<circle cx="${tx(130)}" cy="114" r="56" fill="#e8f5e9" stroke="${G}" stroke-dasharray="5 4"/>`+TOWN(tx(130),114)+TXT(tx(130),184,R("his home techum","תחומו","זיין היים-תחום"),li,G,18,11);
- h+=`<circle cx="${tx(226)}" cy="114" r="70" fill="#e3f2fd" fill-opacity=".6" stroke="${BL}" stroke-dasharray="5 4"/>`+PER(tx(240),102)+TXT(tx(230),198,R("2,000 amos from where he is","אלפים אמה לכל רוח","2000 אמות פון וואו ער איז"),li,BL,26,11);
- const a=X(352,li,150);h+=BOX(a,60,150,128,G,.05,10)+TXT(a+75,82,R("the circles overlap","בתוך התחום","די קרייזן טרעפן זיך"),li,"#37474f",20,11)+TXT(a+75,106,R("→ may go home","כאילו לא יצא","מעג גיין אהיים"),li,G,20)+TXT(a+75,138,R("(a witness for","(עדי החודש,","(עדות החודש,"),li,"#607d8b",20,11)+TXT(a+75,156,R("the moon, a rescuer)","מצילין)","הצלה)"),li,"#607d8b",20,11);
+ h+=`<circle cx="${tx(130)}" cy="114" r="56" fill="#e8f5e9" stroke="${G}" stroke-dasharray="5 4"/>`+TOWN(tx(130),114)+TXT(tx(130),184,R("his home techum","תחומו","דער תחום פון זיין שטאט"),li,G,18,11);
+ h+=`<circle cx="${tx(226)}" cy="114" r="70" fill="#e3f2fd" fill-opacity=".6" stroke="${BL}" stroke-dasharray="5 4"/>`+PER(tx(240),102)+TXT(tx(230),198,R("2,000 amos from where he is","אלפים אמה לכל רוח","2000 אמות פון וואו ער שטייט"),li,BL,26,11);
+ const a=X(352,li,150);h+=BOX(a,60,150,128,G,.05,10)+TXT(a+75,82,R("the circles overlap","בתוך התחום","די צוויי תחומים קומען זיך צוזאמען"),li,"#37474f",20,11)+TXT(a+75,106,R("→ may go home","כאילו לא יצא","מעג גיין אהיים"),li,G,20)+TXT(a+75,138,R("(a witness for","(עדי החודש,","(עדות החודש,"),li,"#607d8b",20,11)+TXT(a+75,156,R("the moon, a rescuer)","מצילין)","הצלה)"),li,"#607d8b",20,11);
  h+=TXT(260,222,R("All who go out to rescue return to their place","כל היוצאים להציל חוזרין למקומן","אלע וואס גייען ראטעווען מעגן צוריקקומען"),li,G,64,11);
  return SV(h,234)}
 // 4:4
-function e44(li){let h=TTL(R("Sat on the road – turns out he's near a city","מי שישב בדרך","געזעסן אויפן וועג – ער איז נאענט צו א שטאט"),li);
+function e44(li){let h=TTL(R("Sat on the road – turns out he's near a city","מי שישב בדרך","ער איז געזעסן אויפן וועג, און ער איז נאענט צו א שטאט"),li);
  const tx=x=>li?520-x:x;h+=`<line x1="${tx(40)}" y1="120" x2="${tx(480)}" y2="120" stroke="#bcaaa4" stroke-width="10"/>`+PER(tx(120),96)+TOWN(tx(380),100)+`<circle cx="${tx(120)}" cy="110" r="0"/>`;
  h+=`<path d="M${tx(150)} 96 Q${tx(250)} 70 ${tx(340)} 92" stroke="#90a4ae" stroke-width="2" fill="none" stroke-dasharray="5 4"/>`+TXT(tx(250),66,R("within 2,000 amos","בתוך אלפים אמה","אינעם תחום"),li,"#607d8b",20,11);
- h+=TXT(260,150,R("Shabbos came; he didn't intend to stay there – may he go into the city?","לא היתה כוונתו לכך – יכנס?","שבת איז געקומען; ער האט עס נישט אינזינען געהאט – מעג ער אריין?"),li,"#37474f",66,11);
+ h+=TXT(260,150,R("Shabbos came; he didn't intend to stay there – may he go into the city?","לא היתה כוונתו לכך – יכנס?","ער האט נישט געוואוסט אז עס איז נאענט – מעג ער אריין אין שטאט?"),li,"#37474f",66,11);
  const a=X(18,li,236),b=X(266,li,236);
  h+=BOX(a,162,236,52,GR,.05,10)+TXT(a+118,184,R("Rabbi Meir","רבי מאיר","רבי מאיר"),li,GR,30)+TXT(a+118,204,R("may not enter","לא יכנס","טאר נישט אריין"),li,"#37474f",30,11);
  h+=BOX(b,162,236,52,G,.06,10)+TXT(b+118,184,R("Rabbi Yehuda ✓","רבי יהודה ✓","רבי יהודה ✓"),li,G,30)+TXT(b+118,204,R("may enter – Rabbi Tarfon did","יכנס – ונכנס רבי טרפון","מעג אריין – אזוי האט רבי טרפון געטון"),li,"#37474f",30,11);
  return SV(h,224)}
 // 4:5
-function e45(li){let h=TTL(R("Slept on the road through the start of Shabbos","מי שישן בדרך","געשלאפן אויפן וועג ווען שבת איז אריין"),li);
+function e45(li){let h=TTL(R("Slept on the road through the start of Shabbos","מי שישן בדרך","ער איז געשלאפן אויפן וועג ווען שבת איז אריין"),li);
  const tx=x=>li?520-x:x;
  h+=`<circle cx="${tx(110)}" cy="110" r="56" fill="#e3f2fd" stroke="${BL}" stroke-dasharray="5 4"/><rect x="${tx(110)-12}" y="98" width="24" height="24" fill="#fff3e0" stroke="${RD}"/>`+`<circle cx="${tx(110)}" cy="110" r="6" fill="#ffe0b2" stroke="#8d6e63"/>`;
  h+=TXT(tx(110),186,R("2,000 amos · or 4 amos","אלפים אמה · או ארבע אמות","2000 אמות · אדער 4 אמות"),li,"#37474f",24,11);
  const a=X(210,li,292);
- h+=BOX(a,56,292,30,G,.06,8)+TXT(a+146,76,R("Rabbi Yochanan ben Nuri ✓: 2,000 amos","רבי יוחנן בן נורי ✓: אלפים אמה לכל רוח","רבי יוחנן בן נורי ✓: 2000 אמות"),li,G,42,11);
- h+=BOX(a,92,292,30,GR,.05,8)+TXT(a+146,112,R("Chachamim: only 4 amos","חכמים: ארבע אמות","חכמים: נאר 4 אמות"),li,GR,42,11);
+ h+=BOX(a,56,292,30,G,.06,8)+TXT(a+146,76,R("Rabbi Yochanan ben Nuri ✓: 2,000 amos","רבי יוחנן בן נורי ✓: אלפים אמה לכל רוח","רבי יוחנן בן נורי ✓: ער האט 2000 אמות"),li,G,42,11);
+ h+=BOX(a,92,292,30,GR,.05,8)+TXT(a+146,112,R("Chachamim: only 4 amos","חכמים: ארבע אמות","חכמים: ער האט נאר 4 אמות"),li,GR,42,11);
  h+=TXT(a+146,146,R("Where are the 4 amos?","היכן ארבע אמות","וואו זענען די 4 אמות?"),li,"#37474f",30,13);
- h+=BOX(a,156,292,30,GR,.05,8)+TXT(a+146,176,R("Rabbi Eliezer: he is in the middle","רבי אליעזר: והוא באמצען","רבי אליעזר: ער שטייט אינמיטן"),li,GR,42,11);
- h+=BOX(a,192,292,30,GR,.05,8)+TXT(a+146,212,R("Rabbi Yehuda: any side he picks – then fixed","רבי יהודה: לאיזה רוח שירצה, ואם ברר – אינו חוזר","רבי יהודה: וועלכע זייט ער וויל – דערנאך נישט טוישן"),li,GR,42,11);
+ h+=BOX(a,156,292,30,GR,.05,8)+TXT(a+146,176,R("Rabbi Eliezer: he is in the middle","רבי אליעזר: והוא באמצען","רבי אליעזר: 2 אמות אויף יעדער זייט"),li,GR,42,11);
+ h+=BOX(a,192,292,30,GR,.05,8)+TXT(a+146,212,R("Rabbi Yehuda: any side he picks – then fixed","רבי יהודה: לאיזה רוח שירצה, ואם ברר – אינו חוזר","רבי יהודה: ער קלייבט א זייט, און קען נישט טוישן"),li,GR,42,11);
  return SV(h,232)}
 // 4:9
 function e49(li){let h=TTL(R("“A poor man makes his eruv with his feet”","העני מערב ברגליו","״אן ארעמאן מאכט עירוב מיט די פיס״"),li);
  const tx=x=>li?520-x:x;h+=TOWN(tx(70),100)+`<path d="M${tx(100)} 112 H${tx(300)}" stroke="#90a4ae" stroke-width="2" stroke-dasharray="5 4"/>`+PER(tx(320),92);
- h+=TXT(tx(200),96,R("walks to the spot","הולך למקום","גייט צום ארט"),li,"#607d8b",20,11)+TXT(tx(420),104,R("“my Shabbos place is here”","שביתתי במקום פלוני","״דא איז מיין שבת-ארט״"),li,BL,24,11);
+ h+=TXT(tx(200),96,R("walks to the spot","הולך למקום","ער גייט צום ארט"),li,"#607d8b",20,11)+TXT(tx(420),104,R("“my Shabbos place is here”","שביתתי במקום פלוני","״מיין שביתה איז דא״"),li,BL,24,11);
  const a=X(18,li,236),b=X(266,li,236);
- h+=BOX(a,140,236,62,GR,.05,10)+TXT(a+118,162,R("Rabbi Meir","רבי מאיר","רבי מאיר"),li,GR,30)+TXT(a+118,184,R("only a poor man by foot; rich – bread","אין לנו אלא עני","נאר אן ארעמאן מיט די פיס"),li,"#37474f",32,11);
- h+=BOX(b,140,236,62,G,.06,10)+TXT(b+118,162,R("Rabbi Yehuda ✓","רבי יהודה ✓","רבי יהודה ✓"),li,G,30)+TXT(b+118,184,R("rich or poor by foot; bread is easier","אחד עני ואחד עשיר","רייך אדער ארעם; ברויט איז גרינגער"),li,"#37474f",32,11);
+ h+=BOX(a,140,236,62,GR,.05,10)+TXT(a+118,162,R("Rabbi Meir","רבי מאיר","רבי מאיר"),li,GR,30)+TXT(a+118,184,R("only a poor man by foot; rich – bread","אין לנו אלא עני","נאר אן ארעמאן מעג מיט די פיס"),li,"#37474f",32,13);
+ h+=BOX(b,140,236,62,G,.06,10)+TXT(b+118,162,R("Rabbi Yehuda ✓","רבי יהודה ✓","רבי יהודה ✓"),li,G,30)+TXT(b+118,184,R("rich or poor by foot; bread is easier","אחד עני ואחד עשיר","אויך א נגיד; ברויט איז אים גרינגער"),li,"#37474f",32,13);
  return SV(h,212)}
-REPL({"4-2":[R("Rabban Gamliel's tube","השפופרת","רבן גמליאל׳ס רער"),e42],"4-3":[R("With permission","ברשות","מיט רשות"),e43],"4-4":[R("Near a city","סמוך לעיר","נאענט צו א שטאט"),e44],"4-5":[R("Slept on the road","ישן בדרך","געשלאפן אויפן וועג"),e45],"4-9":[R("By foot","ברגליו","מיט די פיס"),e49]},"eruvin");
+REPL({"4-2":[R("Rabban Gamliel's tube","השפופרת","רבן גמליאל׳ס רער"),e42],"4-3":[R("With permission","ברשות","ארויס פון תחום מיט רשות"),e43],"4-4":[R("Near a city","סמוך לעיר","נאענט צו א שטאט"),e44],"4-5":[R("Slept on the road","ישן בדרך","געשלאפן אויפן וועג"),e45],"4-9":[R("By foot","ברגליו","עירוב מיט די פיס"),e49]},"eruvin");
 })();
 
 // Dec 21 (g) – drawn replacements for emoji panels
@@ -634,7 +634,7 @@ const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",
 const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
 const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
 const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
-const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const fs=(s,base,max)=>s.length>max?Math.max(9,Math.round(base*max/s.length)):base;
 const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
 const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
 const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
@@ -648,49 +648,49 @@ const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800})
 const PER=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="7" fill="#ffe0b2" stroke="#8d6e63"/><rect x="${x-8}" y="${y+8}" width="16" height="16" rx="4" fill="${c||"#fff"}" stroke="#90a4ae"/>`;
 const TOWN=(x,y,w)=>{w=w||52;return `<rect x="${x-w/2}" y="${y-18}" width="${w}" height="36" fill="#ffe082" stroke="#8d6e63"/>`};
 // 4:10
-function e410(li){let h=TTL(R("Set out to make an eruv – and a friend turned him back","והחזירו חבירו","ארויס מאכן אן עירוב – א חבר האט אים צוריקגעדרייט"),li);
+function e410(li){let h=TTL(R("Set out to make an eruv – and a friend turned him back","והחזירו חבירו","געגאנגען מאכן אן עירוב, און א חבר האט אים געהייסן גיין צוריק"),li);
  const tx=x=>li?520-x:x;h+=TOWN(tx(70),100)+TOWN(tx(420),100)+TXT(tx(70),136,R("his town","עירו","זיין שטאט"),li,"#5d4037",14,11)+TXT(tx(420),136,R("the other town","עיר שמערבין בה","די אנדערע שטאט"),li,"#5d4037",18,11);
- h+=`<line x1="${tx(100)}" y1="100" x2="${tx(230)}" y2="100" stroke="#90a4ae" stroke-width="2" stroke-dasharray="5 4"/>`+PER(tx(240),86)+PER(tx(272),86,"#c8e6c9")+TXT(tx(256),72,R("“go back”","החזירו","״קער זיך אום״"),li,GR,14,11);
+ h+=`<line x1="${tx(100)}" y1="100" x2="${tx(230)}" y2="100" stroke="#90a4ae" stroke-width="2" stroke-dasharray="5 4"/>`+PER(tx(240),86)+PER(tx(272),86,"#c8e6c9")+TXT(tx(256),72,R("“go back”","החזירו","״גיי צוריק אהיים״"),li,GR,14,11);
  const a=X(18,li,236),b=X(266,li,236);
- h+=BOX(a,150,236,62,G,.06,10)+TXT(a+118,172,R("Rabbi Yehuda ✓","רבי יהודה ✓","רבי יהודה ✓"),li,G,30)+TXT(a+118,194,R("he may go; his townsmen may not","הוא מותר, וכל בני העיר אסורין","ער מעג; די שטאט-לייט נישט"),li,"#37474f",32,11);
- h+=BOX(b,150,236,62,GR,.05,10)+TXT(b+118,172,R("Rabbi Meir","רבי מאיר","רבי מאיר"),li,GR,30)+TXT(b+118,194,R("could have, didn't → “chamar gamal”","יכול לערב ולא ערב – חמר גמל","געקענט און נישט → ״חמר גמל״"),li,"#37474f",32,11);
+ h+=BOX(a,150,236,62,G,.06,10)+TXT(a+118,172,R("Rabbi Yehuda ✓","רבי יהודה ✓","רבי יהודה ✓"),li,G,30)+TXT(a+118,194,R("he may go; his townsmen may not","הוא מותר, וכל בני העיר אסורין","ער מעג; די פון שטאט נישט"),li,"#37474f",32,13);
+ h+=BOX(b,150,236,62,GR,.05,10)+TXT(b+118,172,R("Rabbi Meir","רבי מאיר","רבי מאיר"),li,GR,30)+TXT(b+118,194,R("could have, didn't → “chamar gamal”","יכול לערב ולא ערב – חמר גמל","ער איז א ״חמר גמל״ (צווישן ביידע)"),li,"#37474f",32,13);
  return SV(h,222)}
 // 4:11
-function e411(li){let h=TTL(R("Stepped outside the techum","מי שיצא חוץ לתחום","ארויסגעטרעטן פונעם תחום"),li);
+function e411(li){let h=TTL(R("Stepped outside the techum","מי שיצא חוץ לתחום","ער איז ארויס פון תחום"),li);
  const tx=x=>li?520-x:x;const ln=tx(200);
- h+=`<rect x="${li?ln:40}" y="70" width="${li?480-ln:ln-40}" height="60" fill="#e8f5e9"/><line x1="${ln}" y1="62" x2="${ln}" y2="138" stroke="${G}" stroke-width="3"/>`+TXT(tx(120),100,R("inside the techum","בתוך התחום","אינעם תחום"),li,G,20,11)+TXT(tx(300),56,R("outside","חוץ לתחום","דרויסן"),li,RD,12,11);
+ h+=`<rect x="${li?ln:40}" y="70" width="${li?480-ln:ln-40}" height="60" fill="#e8f5e9"/><line x1="${ln}" y1="62" x2="${ln}" y2="138" stroke="${G}" stroke-width="3"/>`+TXT(tx(120),100,R("inside the techum","בתוך התחום","אינעם תחום"),li,G,20,11)+TXT(tx(300),56,R("outside","חוץ לתחום","אינדרויסן"),li,RD,12,11);
  [[1,RD],[2,GD],[3,RD]].forEach(([n,c],i)=>{const x=tx(200+n*44);h+=PER(x,92,"#fff")+T(x,138,(li?"\u2066"+n+"\u2069":n)+" "+L(R("amah","אמה","אמה"),li),{fs:11,c:c,fw:800})});
- h+=BOX(18,152,484,28,RD,.05,8)+TXT(260,171,R("Tanna Kamma: out on purpose, even 1 amah → may not come back in","תנא קמא: אפילו אמה אחת – לא יכנס","תנא קמא: אפילו 1 אמה → טאר נישט צוריק"),li,RD,66,11);
- h+=BOX(18,184,484,28,GR,.05,8)+TXT(260,203,R("Rabbi Eliezer: 2 amos → may come in · 3 → not","רבי אליעזר: שתים – יכנס, שלש – לא יכנס","רבי אליעזר: 2 → מעג אריין · 3 → נישט"),li,GR,66,11);
- h+=BOX(18,216,484,40,BL,.05,8)+TXT(260,232,R("Was outside when Shabbos began → may not enter","החשיך חוץ לתחום – לא יכנס","געווען דרויסן ווען שבת איז אריין → טאר נישט"),li,BL,66,11)+TXT(260,248,R("Rabbi Shimon: up to 15 amos – surveyors mark a bit inside","רבי שמעון: אפילו חמש עשרה אמות – שאין המשוחות ממצין","רבי שמעון: ביז 15 אמות – די מעסטער צייכענען א ביסל אינעווייניג"),li,"#607d8b",66,11);
+ h+=BOX(18,152,484,28,RD,.05,8)+TXT(260,171,R("Tanna Kamma: out on purpose, even 1 amah → may not come back in","תנא קמא: אפילו אמה אחת – לא יכנס","תנא קמא: ארויס אפילו 1 אמה, טאר ער נישט צוריק אריין"),li,RD,66,11);
+ h+=BOX(18,184,484,28,GR,.05,8)+TXT(260,203,R("Rabbi Eliezer: 2 amos → may come in · 3 → not","רבי אליעזר: שתים – יכנס, שלש – לא יכנס","רבי אליעזר: 2 אמות מעג ער אריין, 3 נישט"),li,GR,66,11);
+ h+=BOX(18,216,484,40,BL,.05,8)+TXT(260,232,R("Was outside when Shabbos began → may not enter","החשיך חוץ לתחום – לא יכנס","געווען אינדרויסן ווען שבת איז אריין: ער טאר נישט אריין"),li,BL,66,11)+TXT(260,248,R("Rabbi Shimon: up to 15 amos – surveyors mark a bit inside","רבי שמעון: אפילו חמש עשרה אמות – שאין המשוחות ממצין","רבי שמעון: ביז 15 אמות – דער צייכן איז א ביסל אינעווייניג"),li,"#607d8b",66,11);
  return SV(h,266)}
 // 5:2
-function e52(li){let h=TTL(R("The karpef – 70⅔ extra amos around a city","נותנין קרפף לעיר","דער קרפף – \u206670⅔\u2069 עקסטרא אמות ארום א שטאט"),li);
+function e52(li){let h=TTL(R("The karpef – 70⅔ extra amos around a city","נותנין קרפף לעיר","דער קרפף – \u206670⅔\u2069 אמות צוגעלייגט ארום א שטאט"),li);
  const tx=x=>li?520-x:x;
  h+=`<rect x="${tx(150)-62}" y="62" width="124" height="96" fill="none" stroke="${BL}" stroke-dasharray="5 4"/>`+TOWN(tx(150),110,70)+TXT(tx(150),176,R("+70⅔ amos (karpef)","קרפף – שבעים אמה ושירים","+\u206670⅔\u2069 אמות (קרפף)"),li,BL,22,11);
  const a=X(266,li,236);
- h+=BOX(a,56,236,34,GR,.05,8)+TXT(a+118,77,R("Rabbi Meir: every city gets a karpef","רבי מאיר: נותנין קרפף לעיר","רבי מאיר: יעדע שטאט באקומט"),li,GR,32,11);
+ h+=BOX(a,56,236,34,GR,.05,8)+TXT(a+118,77,R("Rabbi Meir: every city gets a karpef","רבי מאיר: נותנין קרפף לעיר","רבי מאיר: יעדע שטאט באקומט א קרפף"),li,GR,32,11);
  h+=BOX(a,96,236,34,G,.06,8)+TXT(a+118,117,R("Chachamim ✓: only between two cities","חכמים ✓: בין שתי עירות","חכמים ✓: נאר צווישן צוויי שטעט"),li,G,32,11);
- h+=TOWN(tx(80),232,56)+TOWN(tx(260),232,56)+`<rect x="${li?520-230:110}" y="222" width="120" height="20" fill="${G}" fill-opacity=".15" stroke="${G}" stroke-dasharray="4 3"/>`+TXT(tx(170),266,R("up to 141⅓ amos apart → joined into one city","עד מאה ארבעים ואחת ושליש – כעיר אחת","ביז \u2066141⅓\u2069 אמות → איין שטאט"),li,G,40,11);
+ h+=TOWN(tx(80),232,56)+TOWN(tx(260),232,56)+`<rect x="${li?520-230:110}" y="222" width="120" height="20" fill="${G}" fill-opacity=".15" stroke="${G}" stroke-dasharray="4 3"/>`+TXT(tx(170),266,R("up to 141⅓ amos apart → joined into one city","עד מאה ארבעים ואחת ושליש – כעיר אחת","ביז \u2066141⅓\u2069 אמות: ווי איין שטאט"),li,G,40,11);
  return SV(h,278)}
 // 5:5
 function e55(li){let h=TTL(R("Who measures the techum – and whom do we believe?","אין מודדין אלא מן המומחה","ווער מעסט דעם תחום – און וועמען גלייבט מען?"),li);
  h+=BOX(18,52,484,36,BL,.05,8)+TXT(260,75,R("Only an expert measures the techum","אין מודדין אלא מן המומחה","נאר א מומחה מעסט"),li,BL,64);
- const rows=[[R("gave more in one place, less in another","ריבה למקום אחד ומיעט למקום אחר","מער אויף איין ארט, ווייניגער אויף אן אנדערן"),R("follow where he gave more","שומעין למקום שריבה","מ׳גייט נאך דעם מער")],[R("longer for one person, shorter for another","ריבה לאחד ומיעט לאחר","לענגער פאר איינעם, קירצער פאר אן אנדערן"),R("accept the longer","שומעין למרבה","מ׳נעמט דאס לענגערע")]];
+ const rows=[[R("gave more in one place, less in another","ריבה למקום אחד ומיעט למקום אחר","דער צייכן איז ווייטער אויף איין זייט"),R("follow where he gave more","שומעין למקום שריבה","מ׳גייט נאכן ווייטערן")],[R("longer for one person, shorter for another","ריבה לאחד ומיעט לאחר","איין מומחה האט געמאסטן מער ווי דער צווייטער"),R("accept the longer","שומעין למרבה","מ׳גייט נאך דעם וואס האט מער")]];
  rows.forEach((r,i)=>{const y=96+i*44;h+=BOX(18,y,484,38,G,.05,8)+TXT(X(170,li),y+24,r[0],li,"#37474f",40,11)+TXT(X(410,li),y+24,r[1],li,G,24,11)});
- h+=BOX(18,190,484,52,GD,.06,10)+TXT(260,210,R("Even a slave or maid is believed: “the techum ends here”","אפילו עבד אפילו שפחה נאמנין: עד כאן תחום שבת","אפילו אן עבד אדער א שפחה ווערט געגלייבט: ״ביז דא איז דער תחום״"),li,GD,66,11)+TXT(260,230,R("the techum rule was made to be lenient","שלא אמרו חכמים את הדבר להחמיר אלא להקל","ביי תחום זענען די חכמים מקיל"),li,"#607d8b",66,11);
+ h+=BOX(18,190,484,52,GD,.06,10)+TXT(260,210,R("Even a slave or maid is believed: “the techum ends here”","אפילו עבד אפילו שפחה נאמנין: עד כאן תחום שבת","אפילו אן עבד אדער א שפחה איז נאמן: ״ביז דא איז דער תחום״"),li,GD,66,11)+TXT(260,230,R("the techum rule was made to be lenient","שלא אמרו חכמים את הדבר להחמיר אלא להקל","ביי תחום זענען די חכמים מקיל"),li,"#607d8b",66,11);
  return SV(h,252)}
 // 5:6
-function e56(li){let h=TTL(R("A city of one owner, or a city of many","עיר של יחיד ונעשית של רבים","א שטאט פון איין בעלים, אדער פון פילע"),li);
+function e56(li){let h=TTL(R("A city of one owner, or a city of many","עיר של יחיד ונעשית של רבים","אן עירוב אין א שטאט פון א יחיד, אדער פון רבים"),li);
  const a=X(18,li,236),b=X(266,li,236);
- h+=BOX(a,52,236,100,G,.05,12)+TOWN(a+118,86,90)+TXT(a+118,124,R("one owner → became many","של יחיד ונעשית של רבים","פון איינעם → געווארן פון פילע"),li,"#37474f",32,11)+TXT(a+118,142,R("one eruv for all of it","מערבין את כולה","איין עירוב פאר אלעס"),li,G,30,11);
- h+=BOX(b,52,236,100,RD,.05,12)+TOWN(b+100,86,70)+`<rect x="${b+148}" y="72" width="30" height="28" fill="#fff" stroke="${RD}" stroke-dasharray="4 3"/>`+TXT(b+118,124,R("many → became one owner","של רבים ונעשית של יחיד","פון פילע → געווארן פון איינעם"),li,"#37474f",32,11)+TXT(b+118,142,R("must leave a part out","אין מערבין את כולה","מ׳מוז לאזן א טייל אינדרויסן"),li,RD,30,11);
+ h+=BOX(a,52,236,100,G,.05,12)+TOWN(a+118,86,90)+TXT(a+118,124,R("one owner → became many","של יחיד ונעשית של רבים","פון א יחיד, און געווארן פון רבים"),li,"#37474f",32,13)+TXT(a+118,142,R("one eruv for all of it","מערבין את כולה","איין עירוב פאר דער גאנצער שטאט"),li,G,30,11);
+ h+=BOX(b,52,236,100,RD,.05,12)+TOWN(b+100,86,70)+`<rect x="${b+148}" y="72" width="30" height="28" fill="#fff" stroke="${RD}" stroke-dasharray="4 3"/>`+TXT(b+118,124,R("many → became one owner","של רבים ונעשית של יחיד","פון רבים, אפילו געווארן פון א יחיד"),li,"#37474f",32,13)+TXT(b+118,142,R("must leave a part out","אין מערבין את כולה","מ׳לאזט איבער א טייל אן אן עירוב"),li,RD,30,11);
  h+=TXT(260,174,R("Why? So people won't forget that an eruv is needed","שלא ישכחו תורת עירוב","פארוואס? מ׳זאל נישט פארגעסן אז מ׳דארף אן עירוב"),li,"#607d8b",64,11);
  h+=TXT(260,198,R("How much is left out?","כמה מניחים","וויפיל לאזט מען?"),li,"#37474f",40,13);
- h+=BOX(a,208,236,44,GR,.05,10)+TXT(a+118,226,R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),li,GR,30,11)+TXT(a+118,244,R("like Ir Chadasha – 50 residents","כעיר חדשה – חמשים דיורים","ווי עיר חדשה – 50 איינוואוינער"),li,"#37474f",32,11);
- h+=BOX(b,208,236,44,GR,.05,10)+TXT(b+118,226,R("Rabbi Shimon","רבי שמעון","רבי שמעון"),li,GR,30,11)+TXT(b+118,244,R("three courtyards of two houses","שלש חצרות של שני בתים","דריי חצרות פון צוויי הייזער"),li,"#37474f",32,11);
+ h+=BOX(a,208,236,44,GR,.05,10)+TXT(a+118,226,R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),li,GR,30,11)+TXT(a+118,244,R("like Ir Chadasha – 50 residents","כעיר חדשה – חמשים דיורים","ווי די שטאט ״חדשה״, 50 וואוינער"),li,"#37474f",32,13);
+ h+=BOX(b,208,236,44,GR,.05,10)+TXT(b+118,226,R("Rabbi Shimon","רבי שמעון","רבי שמעון"),li,GR,30,11)+TXT(b+118,244,R("three courtyards of two houses","שלש חצרות של שני בתים","דריי הויפן, יעדער מיט צוויי הייזער"),li,"#37474f",32,13);
  return SV(h,262)}
-REPL({"4-10":[R("Turned back","החזירו","צוריקגעדרייט"),e410],"4-11":[R("Stepped out","יצא חוץ לתחום","ארויסגעטרעטן"),e411],"5-2":[R("The karpef","קרפף","דער קרפף"),e52],"5-5":[R("Measuring the techum","מדידת תחום","מעסטן דעם תחום"),e55],"5-6":[R("City of one or many","של יחיד או של רבים","פון איינעם אדער פון רבים"),e56]},"eruvin");
+REPL({"4-10":[R("Turned back","החזירו","געהייסן גיין צוריק"),e410],"4-11":[R("Stepped out","יצא חוץ לתחום","ארויס פון תחום"),e411],"5-2":[R("The karpef","קרפף","דער קרפף"),e52],"5-5":[R("Measuring the techum","מדידת תחום","מעסטן דעם תחום"),e55],"5-6":[R("City of one or many","של יחיד או של רבים","א שטאט פון א יחיד אדער רבים"),e56]},"eruvin");
 })();
 
 // Dec 21 (h) – drawn replacements for emoji panels
@@ -706,7 +706,7 @@ const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",
 const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
 const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
 const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
-const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const fs=(s,base,max)=>s.length>max?Math.max(9,Math.round(base*max/s.length)):base;
 const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
 const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
 const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
@@ -721,54 +721,54 @@ const PER=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="7" fill="#ffe0b2" stroke="#8d
 const TOWN=(x,y,w,hh)=>`<rect x="${x-w/2}" y="${y-(hh||36)/2}" width="${w}" height="${hh||36}" fill="#ffe082" stroke="#8d6e63"/>`;
 const BREAD=(x,y)=>`<path d="M${x-10} ${y+5} q0 -12 10 -12 q10 0 10 12Z" fill="#d7a86e" stroke="#8d6e63" stroke-width="2"/>`;
 const HOME=(x,y)=>`<path d="M${x-12} ${y+10} v-12 l12 -9 l12 9 v12Z" fill="#bbdefb" stroke="#1565c0" stroke-width="2"/>`;
-const ROW=(y,txt,li,c)=>BOX(18,y,484,30,c,.05,8)+TXT(260,y+20,txt,li,c,66,11);
+const ROW=(y,txt,li,c)=>BOX(18,y,484,30,c,.05,8)+TXT(260,y+20,txt,li,c,64,13);
 // 5:7
-function e57(li){let h=TTL(R("What is within 2,000 amos – home or eruv?","ביתו או עירובו – מה בתוך אלפים אמה?","וואס איז אין די 2000 אמות – די היים אדער דער עירוב?"),li);
+function e57(li){let h=TTL(R("What is within 2,000 amos – home or eruv?","ביתו או עירובו – מה בתוך אלפים אמה?","וואס איז אין די 2000 אמות – זיין הויז אדער דער עירוב?"),li);
  const tx=x=>li?520-x:x,LAB=(x,y,t,c)=>TXT(tx(x),y,t,li,c,12,11);
  const line=(y,near,far,nl,fl,nc,fc)=>{h+=PER(tx(440),y-34)+`<line x1="${tx(50)}" y1="${y}" x2="${tx(456)}" y2="${y}" stroke="#90a4ae" stroke-width="2"/>`+near(tx(240),y-12)+far(tx(80),y-12)+`<path d="M${tx(430)} ${y+10} H${tx(196)}" stroke="${G}" stroke-width="3"/><path d="M${tx(430)} ${y+5} v10 M${tx(196)} ${y+5} v10" stroke="${G}" stroke-width="3"/>`+TXT(tx(313),y+27,R("2,000 amos","אלפים אמה","אלפיים אמות"),li,G,16,11)+LAB(240,y-36,nl,nc)+LAB(80,y-36,fl,fc)+LAB(478,y-20,R("he","הוא","ער"),"#37474f")};
- const hm=R("home","ביתו","היים"),er=R("eruv","ערובו","עירוב");
- line(100,HOME,BREAD,hm,er,BL,GD);h+=ROW(136,R("Home within 2,000 amos, eruv further → he goes home; the eruv is useless","לביתו אלפים, ולערובו יותר – מותר לביתו ואסור לערובו","היים אין 2000, עירוב ווייטער → גייט אהיים; דער עירוב העלפט נישט"),li,BL);
- line(222,BREAD,HOME,er,hm,GD,BL);h+=ROW(258,R("Eruv within 2,000 amos, home further → he goes to the eruv, not home","לערובו אלפים, ולביתו יותר – אסור לביתו ומותר לערובו","עירוב אין 2000, היים ווייטער → צום עירוב, נישט אהיים"),li,GD);
- h+=ROW(296,R("Eruv inside the city's karpef → nothing changes","הנותן ערובו בעיבורה של עיר – לא עשה כלום","עירוב אין שטאט׳ס קרפף → גארנישט געטוישט"),li,GR);
- h+=ROW(330,R("Eruv even 1 amah outside → what he gains on one side he loses on the other","חוץ לתחום אפילו אמה – מה שנשכר הוא מפסיד","עירוב 1 אמה דרויסן → וואס ער געווינט, פארלירט ער"),li,RD);
+ const hm=R("home","ביתו","הויז"),er=R("eruv","ערובו","עירוב");
+ line(100,HOME,BREAD,hm,er,BL,GD);h+=ROW(136,R("Home within 2,000 amos, eruv further → he goes home; the eruv is useless","לביתו אלפים, ולערובו יותר – מותר לביתו ואסור לערובו","דאס הויז אין די 2000, דער עירוב ווייטער: נאר צום הויז"),li,BL);
+ line(222,BREAD,HOME,er,hm,GD,BL);h+=ROW(258,R("Eruv within 2,000 amos, home further → he goes to the eruv, not home","לערובו אלפים, ולביתו יותר – אסור לביתו ומותר לערובו","דער עירוב אין די 2000, דאס הויז ווייטער: נאר צום עירוב"),li,GD);
+ h+=ROW(296,R("Eruv inside the city's karpef → nothing changes","הנותן ערובו בעיבורה של עיר – לא עשה כלום","דער עירוב ליגט נאענט צו דער שטאט: ער האט גארנישט אויפגעטון"),li,GR);
+ h+=ROW(330,R("Eruv even 1 amah outside → what he gains on one side he loses on the other","חוץ לתחום אפילו אמה – מה שנשכר הוא מפסיד","דער עירוב ליגט ווייטער: וואס ער געווינט דא, פארלירט ער דארט"),li,RD);
  return SV(h,370)}
 // 5:8
-function e58(li){let h=TTL(R("An eruv inside a city – the whole city like 4 amos?","מהלך את כולה","אן עירוב אין א שטאט – די גאנצע שטאט ווי 4 אמות?"),li);
+function e58(li){let h=TTL(R("An eruv inside a city – the whole city like 4 amos?","מהלך את כולה","ער לייגט אן עירוב אין א שטאט – איז די גאנצע שטאט ווי 4 אמות?"),li);
  const tx=x=>li?520-x:x;h+=`<rect x="${li?520-400:120}" y="60" width="280" height="70" fill="#e3f2fd" fill-opacity=".5" stroke="${BL}" stroke-dasharray="5 4"/>`+TOWN(tx(260),95,100,50)+BREAD(tx(240),98);
- h+=TXT(tx(260),148,R("the whole city + 2,000 beyond","את כולה וחוצה לה אלפים אמה","די גאנצע שטאט + 2000 ווייטער"),li,BL,34,11);
- h+=ROW(162,R("Tanna Kamma ✓: the whole city counts like 4 amos","תנא קמא ✓: מהלך את כולה וחוצה לה אלפים","תנא קמא ✓: די גאנצע שטאט ווי 4 אמות"),li,G);
- h+=ROW(196,R("Rabbi Akiva: only 2,000 amos from the eruv's spot","רבי עקיבא: אין לו אלא ממקום ערובו אלפים אמה","רבי עקיבא: נאר 2000 פונעם עירוב"),li,GR);
- h+=TXT(260,250,R("Big-city people walk all of a small city – not the reverse","אנשי עיר גדולה מהלכין את כל עיר קטנה","די פון א גרויסער שטאט גייען איבער א קליינע – נישט פארקערט"),li,"#607d8b",66,11);
+ h+=TXT(tx(260),148,R("the whole city + 2,000 beyond","את כולה וחוצה לה אלפים אמה","די גאנצע שטאט, און נאך 2000 אמות"),li,BL,34,11);
+ h+=ROW(162,R("Tanna Kamma ✓: the whole city counts like 4 amos","תנא קמא ✓: מהלך את כולה וחוצה לה אלפים","תנא קמא ✓: די גאנצע שטאט איז ווי 4 אמות"),li,G);
+ h+=ROW(196,R("Rabbi Akiva: only 2,000 amos from the eruv's spot","רבי עקיבא: אין לו אלא ממקום ערובו אלפים אמה","רבי עקיבא: נאר 2000 אמות פונעם עירוב"),li,GR);
+ h+=TXT(260,250,R("Big-city people walk all of a small city – not the reverse","אנשי עיר גדולה מהלכין את כל עיר קטנה","די פון א גרויסער שטאט מעגן איבער א קליינער, נישט פארקערט"),li,"#607d8b",66,11);
  return SV(h,262)}
 // 5:9
-function e59(li){let h=TTL(R("An eruv in a cave","הנותן ערובו במערה","אן עירוב אין א הייל"),li);
+function e59(li){let h=TTL(R("An eruv in a cave","הנותן ערובו במערה","אן עירוב אין א מערה"),li);
  const CAVE=(x,y)=>`<path d="M${x-50} ${y+24} Q${x-50} ${y-26} ${x} ${y-26} Q${x+50} ${y-26} ${x+50} ${y+24}Z" fill="#a1887f" stroke="#5d4037" stroke-width="2"/><path d="M${x-26} ${y+24} Q${x-26} ${y-4} ${x} ${y-4} Q${x+26} ${y-4} ${x+26} ${y+24}Z" fill="#3e2723"/>`;
  const a=X(18,li,236),b=X(266,li,236);
- h+=BOX(a,52,236,120,G,.05,12)+CAVE(a+118,96)+PER(a+108,104,"#c8e6c9")+PER(a+128,104,"#c8e6c9")+TXT(a+118,146,R("people live in it","יש בה דיורין","מענטשן וואוינען דארט"),li,"#37474f",30,11)+TXT(a+118,164,R("like a city: all + 2,000","מהלך את כולה וחוצה לה אלפים","ווי א שטאט: אלעס + 2000"),li,G,30,11);
- h+=BOX(b,52,236,120,GR,.05,12)+CAVE(b+118,96)+BREAD(b+118,114)+TXT(b+118,146,R("empty cave","אין בה דיורין","א ליידיגע הייל"),li,"#37474f",30,11)+TXT(b+118,164,R("only 2,000 from the eruv","אלפים אמה ממקום ערובו","נאר 2000 פונעם עירוב"),li,GR,30,11);
- h+=TXT(260,194,R("So “inside” is easier than “on top”","נמצא קל תוכה מעל גבה","אזוי איז אינעווייניג גרינגער ווי אויבן"),li,BL,64);
- h+=ROW(206,R("2,000 that only end inside a cave → just the 2,000, not the whole cave","סוף מדתו כלה במערה – אלפים בלבד","2000 וואס ענדיגן זיך אין א הייל → נאר די 2000"),li,RD);
+ h+=BOX(a,52,236,120,G,.05,12)+CAVE(a+118,96)+PER(a+108,104,"#c8e6c9")+PER(a+128,104,"#c8e6c9")+TXT(a+118,146,R("people live in it","יש בה דיורין","מענטשן וואוינען דארט"),li,"#37474f",30,11)+TXT(a+118,164,R("like a city: all + 2,000","מהלך את כולה וחוצה לה אלפים","די גאנצע מערה, און נאך 2000"),li,G,30,11);
+ h+=BOX(b,52,236,120,GR,.05,12)+CAVE(b+118,96)+BREAD(b+118,114)+TXT(b+118,146,R("empty cave","אין בה דיורין","מ׳קען דארט נישט וואוינען"),li,"#37474f",30,11)+TXT(b+118,164,R("only 2,000 from the eruv","אלפים אמה ממקום ערובו","נאר 2000 אמות פונעם עירוב"),li,GR,30,11);
+ h+=TXT(260,194,R("So “inside” is easier than “on top”","נמצא קל תוכה מעל גבה","קומט אויס אז אינעווייניג איז גרינגער ווי אויבן"),li,BL,64);
+ h+=ROW(206,R("2,000 that only end inside a cave → just the 2,000, not the whole cave","סוף מדתו כלה במערה – אלפים בלבד","די 2000 ענדיגן זיך אין א מערה: ער גייט נאר ביז דארט"),li,RD);
  return SV(h,246)}
 // 6:1
-function e61(li){let h=TTL(R("Sharing a courtyard with a goy","הדר עם הנכרי בחצר","א חצר צוזאמען מיט א גוי"),li);
- const cx=X(110,li);h+=`<rect x="${cx-80}" y="60" width="160" height="96" fill="#f5f5f5" stroke="#8d6e63" stroke-width="3"/>`+HOME(cx-48,82)+HOME(cx+48,82)+TXT(cx-48,110,R("Yid","ישראל","איד"),li,BL,8,11)+TXT(cx+48,110,R("goy","נכרי","גוי"),li,GR,10,11)+TXT(cx,144,R("courtyard","חצר","חצר"),li,"#607d8b",10,11);
+function e61(li){let h=TTL(R("Sharing a courtyard with a goy","הדר עם הנכרי בחצר","ער וואוינט אין א הויף מיט א גוי"),li);
+ const cx=X(110,li);h+=`<rect x="${cx-80}" y="60" width="160" height="96" fill="#f5f5f5" stroke="#8d6e63" stroke-width="3"/>`+HOME(cx-48,82)+HOME(cx+48,82)+TXT(cx-48,110,R("Yid","ישראל","איד"),li,BL,8,11)+TXT(cx+48,110,R("goy","נכרי","גוי"),li,GR,10,11)+TXT(cx,144,R("courtyard","הויף","הויף"),li,"#607d8b",10,11);
  const a=X(220,li,282);
- h+=BOX(a,56,282,44,GR,.05,8)+TXT(a+141,74,R("Rabbi Meir","רבי מאיר","רבי מאיר"),li,GR,40,11)+TXT(a+141,92,R("the goy forbids him","הרי זה אוסר עליו","דער גוי איז אים אוסר"),li,"#37474f",40,11);
- h+=BOX(a,106,282,44,G,.06,8)+TXT(a+141,124,R("Rabbi Eliezer ben Yaakov ✓","רבי אליעזר בן יעקב ✓","רבי אליעזר בן יעקב ✓"),li,G,40,11)+TXT(a+141,142,R("one Yid alone is never forbidden","אינו אוסר עד שיהו שני ישראלים","איין איד אליין – קיינמאל נישט אסור"),li,"#37474f",40,11);
- h+=ROW(170,R("Two Yidden there → the goy forbids – they must rent his rights","שני ישראלים – אוסר, וצריכין לשכור ממנו","צוויי אידן → דער גוי איז אוסר – מ׳מוז דינגען זיין רשות"),li,BL);
+ h+=BOX(a,56,282,44,GR,.05,8)+TXT(a+141,74,R("Rabbi Meir","רבי מאיר","רבי מאיר"),li,GR,40,11)+TXT(a+141,92,R("the goy forbids him","הרי זה אוסר עליו","דער גוי אסר׳ט אויף אים"),li,"#37474f",40,11);
+ h+=BOX(a,106,282,44,G,.06,8)+TXT(a+141,124,R("Rabbi Eliezer ben Yaakov ✓","רבי אליעזר בן יעקב ✓","רבי אליעזר בן יעקב ✓"),li,G,40,11)+TXT(a+141,142,R("one Yid alone is never forbidden","אינו אוסר עד שיהו שני ישראלים","נאר ווען עס וואוינען דארט צוויי אידן"),li,"#37474f",40,11);
+ h+=ROW(170,R("Two Yidden there → the goy forbids – they must rent his rights","שני ישראלים – אוסר, וצריכין לשכור ממנו","צוויי אידן און א גוי: מ׳דארף דינגען פונעם גוי זיין רשות"),li,BL);
  return SV(h,212)}
 // 6:2
-function e62(li){let h=TTL(R("The Tzeduki in the mavoi in Yerushalayim","מעשה בצדוקי אחד","דער צדוקי אינעם מבוי אין ירושלים"),li);
+function e62(li){let h=TTL(R("The Tzeduki in the mavoi in Yerushalayim","מעשה בצדוקי אחד","א צדוקי האט געוואוינט אין א מבוי אין ירושלים"),li);
  const tx=x=>li?520-x:x;h+=`<rect x="${li?40:40}" y="70" width="440" height="40" fill="#eceff1" stroke="#90a4ae"/>`+TXT(260,94,R("the mavoi","המבוי","דער מבוי"),li,"#607d8b",20,11);
  [100,170,330,400].forEach((x,i)=>h+=HOME(tx(x),58).replace(i==3?"#bbdefb":"@@","#ffcdd2").replace(i==3?"#1565c0":"@@",RD));
  h+=TXT(tx(450),62,R("Tzeduki","צדוקי","צדוקי"),li,RD,12,11);
- h+=ROW(124,R("Rabban Gamliel's father: “Hurry – carry out before he does and forbids you!”","מהרו והוציאו... עד שלא יוציא ויאסר עליכם","רבן גמליאל׳ס טאטע: ״איילט זיך – טראגט ארויס פאר ער טוט עס!״"),li,BL);
+ h+=ROW(124,R("Rabban Gamliel's father: “Hurry – carry out before he does and forbids you!”","מהרו והוציאו... עד שלא יוציא ויאסר עליכם","רבן גמליאל׳ס טאטע: ״איילט זיך, טראגט ארויס איידער ער!״"),li,BL);
  const a=X(18,li,236),b=X(266,li,236);
- h+=BOX(a,162,236,50,GR,.05,8)+TXT(a+118,182,R("Rabban Gamliel's version","רבן גמליאל","רבן גמליאל׳ס לשון"),li,GR,30,11)+TXT(a+118,200,R("“take all the utensils out to the mavoi”","הוציאו את כל הכלים למבוי","״טראגט ארויס אלע כלים״"),li,"#37474f",32,11);
- h+=BOX(b,162,236,50,G,.06,8)+TXT(b+118,182,R("Rabbi Yehuda's version ✓","רבי יהודה בלשון אחר ✓","רבי יהודה׳ס לשון ✓"),li,G,30,11)+TXT(b+118,200,R("“do your needs before Shabbos”","עשו צרכיכם במבוי","״ענדיגט אייערע זאכן פאר שבת״"),li,"#37474f",32,11);
- h+=TXT(260,234,R("Once they used it first, his carrying could no longer forbid them","כיון שקדמו והוציאו – שוב אינו אוסר","ווען זיי האבן ערשט געניצט, קען ער שוין נישט אסור מאכן"),li,G,64,11);
+ h+=BOX(a,162,236,50,GR,.05,8)+TXT(a+118,182,R("Rabban Gamliel's version","רבן גמליאל","ווי רבן גמליאל זאגט עס איבער"),li,GR,30,11)+TXT(a+118,200,R("“take all the utensils out to the mavoi”","הוציאו את כל הכלים למבוי","״טראגט ארויס אלע כלים״"),li,"#37474f",32,13);
+ h+=BOX(b,162,236,50,G,.06,8)+TXT(b+118,182,R("Rabbi Yehuda's version ✓","רבי יהודה בלשון אחר ✓","ווי רבי יהודה זאגט עס איבער ✓"),li,G,30,11)+TXT(b+118,200,R("“do your needs before Shabbos”","עשו צרכיכם במבוי","״ענדיגט אייערע זאכן פאר שבת״"),li,"#37474f",32,13);
+ h+=TXT(260,234,R("Once they used it first, his carrying could no longer forbid them","כיון שקדמו והוציאו – שוב אינו אוסר","האבן זיי פריער ארויסגעטראגן, קען ער עס שוין נישט אסר׳ן"),li,G,64,11);
  return SV(h,246)}
-REPL({"5-7":[R("Home and eruv","בית וערוב","היים און עירוב"),e57],"5-8":[R("Inside a city","בתוך עיר","אין א שטאט"),e58],"5-9":[R("In a cave","במערה","אין א הייל"),e59],"6-1":[R("With a goy","עם הנכרי","מיט א גוי"),e61],"6-2":[R("The Tzeduki","הצדוקי","דער צדוקי"),e62]},"eruvin");
+REPL({"5-7":[R("Home and eruv","בית וערוב","צום הויז אדער צום עירוב"),e57],"5-8":[R("Inside a city","בתוך עיר","אין א שטאט"),e58],"5-9":[R("In a cave","במערה","אין א מערה"),e59],"6-1":[R("With a goy","עם הנכרי","מיט א גוי"),e61],"6-2":[R("The Tzeduki","הצדוקי","א צדוקי אין מבוי"),e62]},"eruvin");
 })();
 
 // Dec 21 (i) – drawn replacements for emoji panels
@@ -784,7 +784,7 @@ const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",
 const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
 const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
 const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
-const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const fs=(s,base,max)=>s.length>max?Math.max(9,Math.round(base*max/s.length)):base;
 const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
 const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
 const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
@@ -796,49 +796,49 @@ const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4
 const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
 const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800});
 const HOME=(x,y,c1,c2)=>`<path d="M${x-14} ${y+12} v-14 l14 -11 l14 11 v14Z" fill="${c1||"#bbdefb"}" stroke="${c2||"#1565c0"}" stroke-width="2"/>`;
-const ROW=(y,txt,li,c)=>BOX(18,y,484,30,c,.05,8)+TXT(260,y+20,txt,li,c,66,11);
-const PAIR=(y,t1,s1,c1,t2,s2,c2,li)=>{const a=X(18,li,236),b=X(266,li,236);return BOX(a,y,236,50,c1,.05,8)+TXT(a+118,y+20,t1,li,c1,30,11)+TXT(a+118,y+38,s1,li,"#37474f",32,11)+BOX(b,y,236,50,c2,.05,8)+TXT(b+118,y+20,t2,li,c2,30,11)+TXT(b+118,y+38,s2,li,"#37474f",32,11)};
+const ROW=(y,txt,li,c)=>BOX(18,y,484,30,c,.05,8)+TXT(260,y+20,txt,li,c,64,13);
+const PAIR=(y,t1,s1,c1,t2,s2,c2,li)=>{const a=X(18,li,236),b=X(266,li,236);return BOX(a,y,236,50,c1,.05,8)+TXT(a+118,y+20,t1,li,c1,30,13)+TXT(a+118,y+38,s1,li,"#37474f",32,13)+BOX(b,y,236,50,c2,.05,8)+TXT(b+118,y+20,t2,li,c2,30,13)+TXT(b+118,y+38,s2,li,"#37474f",32,13)};
 const YARD=(y,n,bad,li)=>{let h=`<rect x="110" y="${y}" width="300" height="70" fill="#f5f5f5" stroke="#8d6e63" stroke-width="3"/>`;for(let i=0;i<n;i++){const x=X(150+i*(220/(n-1)),li);h+=HOME(x,y+30,bad.includes(i)?"#ffcdd2":0,bad.includes(i)?RD:0)}return h};
 // 6:3
-function e63(li){let h=TTL(R("One neighbor forgot to join the eruv","ששכח אחד מהן ולא ערב","איין שכן האט פארגעסן צו מאכן עירוב"),li);
- h+=YARD(52,4,[3],li)+TXT(X(370,li),112,R("forgot","שכח","פארגעסן"),li,RD,10,11)+TXT(260,112,R("courtyard","חצר","חצר"),li,"#607d8b",10,11);
- h+=ROW(132,R("He gives up his rights → his house ✗, their houses ✓ – for all of them","ביתו אסור לו ולהם, ושלהם מותרין לו ולהם","ער גיט אוועק זיין רשות → זיין הויז ✗, זייערע ✓ – פאר אלע"),li,BL);
- h+=ROW(166,R("They give their rights to him → he ✓, they ✗","נתנו לו רשותן – הוא מותר והן אסורין","זיי געבן אים זייער רשות → ער ✓, זיי ✗"),li,GD);
- h+=ROW(200,R("Two forgot → they forbid each other","היו שנים – אוסרין זה על זה","צוויי האבן פארגעסן → זיי אסר׳ן איינער אויפן אנדערן"),li,RD);
- h+=TXT(260,250,R("One person can give or receive rights; two can give but not receive","אחד נותן רשות ונוטל רשות, שנים נותנים ואין נוטלין","איינער קען געבן אדער נעמען; צוויי קענען געבן, נישט נעמען"),li,"#607d8b",66,11);
+function e63(li){let h=TTL(R("One neighbor forgot to join the eruv","ששכח אחד מהן ולא ערב","איינער פון הויף האט פארגעסן צו מאכן אן עירוב"),li);
+ h+=YARD(52,4,[3],li)+TXT(X(370,li),112,R("forgot","שכח","האט פארגעסן"),li,RD,10,11)+TXT(260,112,R("courtyard","הויף","הויף"),li,"#607d8b",10,11);
+ h+=ROW(132,R("He gives up his rights → his house ✗, their houses ✓ – for all of them","ביתו אסור לו ולהם, ושלהם מותרין לו ולהם","ער גיט זיי זיין רשות: זיין הויז ✗, זייערע הייזער ✓ – פאר אלע"),li,BL);
+ h+=ROW(166,R("They give their rights to him → he ✓, they ✗","נתנו לו רשותן – הוא מותר והן אסורין","זיי געבן אים זייער רשות: ער מעג ✓, זיי נישט ✗"),li,GD);
+ h+=ROW(200,R("Two forgot → they forbid each other","היו שנים – אוסרין זה על זה","צוויי האבן פארגעסן: זיי אסר׳ן איינער אויפן אנדערן"),li,RD);
+ h+=TXT(260,250,R("One person can give or receive rights; two can give but not receive","אחד נותן רשות ונוטל רשות, שנים נותנים ואין נוטלין","איינער קען געבן רשות אדער נעמען; צוויי קענען נאר געבן"),li,"#607d8b",66,11);
  return SV(h,262)}
 // 6:4
-function e64(li){let h=TTL(R("Giving up rights – when, and what undoes it","מאימתי נותנין רשות","אוועקגעבן רשות – ווען, און וואס מאכט עס בטל"),li);
- h+=TXT(260,62,R("Until when may he give up his rights?","מאימתי נותנין רשות?","ביז ווען קען מען אוועקגעבן?"),li,BL,60);
- h+=PAIR(72,R("Beis Shammai","בית שמאי","בית שמאי"),R("only while it is still day","מבעוד יום","נאר ווען ס׳איז נאך טאג"),GR,R("Beis Hillel ✓","בית הלל ✓","בית הלל ✓"),R("even after dark, on Shabbos","משחשכה","אפילו נאכן פינסטער ווערן"),G,li);
- h+=TXT(260,146,R("He gave up his rights, then carried out from his house – does he forbid again?","נתן רשותו והוציא – מה דינו?","ער האט אוועקגעגעבן, און דערנאך ארויסגעטראגן – איז ער ווידער אוסר?"),li,BL,66,11);
- h+=PAIR(156,R("Rabbi Meir","רבי מאיר","רבי מאיר"),R("by mistake or on purpose → forbids","בין בשוגג בין במזיד – אוסר","סיי בשוגג סיי במזיד → אוסר"),GR,R("Rabbi Yehuda ✓","רבי יהודה ✓","רבי יהודה ✓"),R("only on purpose forbids","במזיד אוסר, בשוגג אינו אוסר","נאר במזיד איז אוסר"),G,li);
+function e64(li){let h=TTL(R("Giving up rights – when, and what undoes it","מאימתי נותנין רשות","מבטל זיין רשות – ביז ווען, און וואס מאכט עס קאליע?"),li);
+ h+=TXT(260,62,R("Until when may he give up his rights?","מאימתי נותנין רשות?","ביז ווען קען מען מבטל זיין רשות?"),li,BL,60);
+ h+=PAIR(72,R("Beis Shammai","בית שמאי","בית שמאי"),R("only while it is still day","מבעוד יום","נאר ביי טאג"),GR,R("Beis Hillel ✓","בית הלל ✓","בית הלל ✓"),R("even after dark, on Shabbos","משחשכה","אויך ביינאכט"),G,li);
+ h+=TXT(260,146,R("He gave up his rights, then carried out from his house – does he forbid again?","נתן רשותו והוציא – מה דינו?","ער האט מבטל געווען, און דערנאך ארויסגעטראגן – אסר׳ט ער ווידער?"),li,BL,66,11);
+ h+=PAIR(156,R("Rabbi Meir","רבי מאיר","רבי מאיר"),R("by mistake or on purpose → forbids","בין בשוגג בין במזיד – אוסר","סיי בשוגג סיי במזיד אסר׳ט ער"),GR,R("Rabbi Yehuda ✓","רבי יהודה ✓","רבי יהודה ✓"),R("only on purpose forbids","במזיד אוסר, בשוגג אינו אוסר","נאר במזיד אסר׳ט ער"),G,li);
  return SV(h,220)}
 // 6:5
-function e65(li){let h=TTL(R("Already partners in food with the neighbors","שהיה שותף לשכנים","שוין שותפים אין עסן מיט די שכנים"),li);
+function e65(li){let h=TTL(R("Already partners in food with the neighbors","שהיה שותף לשכנים","ער איז שוין א שותף אין עסן מיט זיינע שכנים"),li);
  const JAR=(x,y,c)=>`<path d="M${x-9} ${y-14} h18 v4 q8 4 8 14 v12 q0 6 -6 6 h-22 q-6 0 -6 -6 v-12 q0 -10 8 -14Z" fill="${c}" stroke="#5d4037" stroke-width="1.5"/>`;
  const WINE="#ad1457",OIL="#fbc02d";
  const a=X(18,li,236),b=X(266,li,236);
- h+=BOX(a,52,236,110,G,.05,12)+JAR(a+80,88,WINE)+JAR(a+156,88,WINE)+TXT(a+80,124,R("wine","יין","וויין"),li,WINE,8,11)+TXT(a+156,124,R("wine","יין","וויין"),li,WINE,8,11)+TXT(a+118,150,R("no eruv needed ✓","אינם צריכים לערב","מ׳דארף נישט קיין עירוב ✓"),li,G,30,11);
- h+=BOX(b,52,236,110,RD,.05,12)+JAR(b+80,88,WINE)+JAR(b+156,88,OIL)+TXT(b+80,124,R("wine","יין","וויין"),li,WINE,8,11)+TXT(b+156,124,R("oil","שמן","בוימל"),li,"#8d6e00",8,11)+TXT(b+118,150,R("eruv needed","צריכים לערב","מ׳דארף אן עירוב"),li,RD,30,11);
- h+=ROW(176,R("Rabbi Shimon: wine-wine or wine-oil – no eruv needed either way","רבי שמעון: אחד זה ואחד זה אינם צריכים לערב","רבי שמעון: סיי ווי דארף מען נישט קיין עירוב"),li,GR);
+ h+=BOX(a,52,236,110,G,.05,12)+JAR(a+80,88,WINE)+JAR(a+156,88,WINE)+TXT(a+80,124,R("wine","יין","וויין"),li,WINE,8,11)+TXT(a+156,124,R("wine","יין","וויין"),li,WINE,8,11)+TXT(a+118,150,R("no eruv needed ✓","אינם צריכים לערב","מ׳דארף נישט קיין שיתוף ✓"),li,G,30,11);
+ h+=BOX(b,52,236,110,RD,.05,12)+JAR(b+80,88,WINE)+JAR(b+156,88,OIL)+TXT(b+80,124,R("wine","יין","וויין"),li,WINE,8,11)+TXT(b+156,124,R("oil","שמן","בוימל"),li,"#8d6e00",8,11)+TXT(b+118,150,R("eruv needed","צריכים לערב","מ׳דארף א שיתוף"),li,RD,30,11);
+ h+=ROW(176,R("Rabbi Shimon: wine-wine or wine-oil – no eruv needed either way","רבי שמעון: אחד זה ואחד זה אינם צריכים לערב","רבי שמעון: אין ביידע פאלן דארף מען נישט"),li,GR);
  return SV(h,218)}
 // 6:6
-function e66(li){let h=TTL(R("Five groups in one big hall","חמש חבורות בטרקלין אחד","פינף חבורות אין איין גרויסן זאל"),li);
+function e66(li){let h=TTL(R("Five groups in one big hall","חמש חבורות בטרקלין אחד","פינף חבורות זענען שבת אין איין גרויסן זאל"),li);
  h+=`<rect x="110" y="52" width="300" height="70" fill="#fff8e1" stroke="#8d6e63" stroke-width="3"/>`;
  for(let i=0;i<5;i++){const x=150+i*55;h+=`<circle cx="${x}" cy="80" r="13" fill="#c5cae9" stroke="#3949ab"/>`+T(x,85,String(i+1),{fs:12,c:"#1a237e",fw:800})}
  h+=TXT(260,112,R("one hall","טרקלין אחד","איין זאל"),li,"#5d4037",20,11);
- h+=PAIR(134,R("Beis Shammai","בית שמאי","בית שמאי"),R("an eruv for each group","ערוב לכל חבורה וחבורה","אן עירוב פאר יעדער חבורה"),GR,R("Beis Hillel ✓","בית הלל ✓","בית הלל ✓"),R("one eruv for all","ערוב אחד לכולן","איין עירוב פאר אלע"),G,li);
- h+=ROW(196,R("All agree: some sleep in rooms or upstairs → an eruv for each group","ומודים: מקצתן בחדרים או בעליות – ערוב לכל חבורה","אלע מודה: טייל שלאפן אין חדרים אדער אויבן → אן עירוב פאר יעדער"),li,BL);
+ h+=PAIR(134,R("Beis Shammai","בית שמאי","בית שמאי"),R("an eruv for each group","ערוב לכל חבורה וחבורה","יעדע חבורה גיט צום עירוב"),GR,R("Beis Hillel ✓","בית הלל ✓","בית הלל ✓"),R("one eruv for all","ערוב אחד לכולן","איינער גיט פאר אלעמען"),G,li);
+ h+=ROW(196,R("All agree: some sleep in rooms or upstairs → an eruv for each group","ומודים: מקצתן בחדרים או בעליות – ערוב לכל חבורה","אלע מודה: אויב טייל זענען אין אנדערע צימערן, גיט יעדע חבורה"),li,BL);
  return SV(h,238)}
 // 6:7
-function e67(li){let h=TTL(R("Brothers at their father's table","האחין שהיו אוכלין על שלחן אביהם","ברידער ביים טאטנ׳ס טיש"),li);
+function e67(li){let h=TTL(R("Brothers at their father's table","האחין שהיו אוכלין על שלחן אביהם","ברידער וואס עסן ביים טאטן"),li);
  h+=HOME(X(110,li),80,"#ffe0b2","#8d6e63")+TXT(X(110,li),112,R("father's table","שלחן אביהם","טאטנ׳ס טיש"),li,"#5d4037",14,11);
  [250,320,390].forEach(x=>h+=HOME(X(x,li),80));h+=TXT(X(320,li),112,R("each sleeps in his own home","ישנים בבתיהם","יעדער שלאפט אין זיין הויז"),li,BL,30,11);
- h+=ROW(126,R("Usually each must join the eruv – one who forgot gives up his rights","צריכין ערוב לכל אחד ואחד; שכח – מבטל רשותו","געווענליך דארף יעדער – ווער ס׳האט פארגעסן גיט אוועק זיין רשות"),li,BL);
- h+=PAIR(166,R("No eruv needed if…","אינן צריכין לערב…","מ׳דארף נישט קיין עירוב ווען…"),R("the eruv is put in their father's house","ערוב בא אצלן","דער עירוב ליגט ביים טאטן"),G,R("No eruv needed if…","אינן צריכין לערב…","מ׳דארף נישט קיין עירוב ווען…"),R("no other residents share the courtyard","אין עמהן דיורין בחצר","קיין אנדערע וואוינען נישט אין חצר"),G,li);
+ h+=ROW(126,R("Usually each must join the eruv – one who forgot gives up his rights","צריכין ערוב לכל אחד ואחד; שכח – מבטל רשותו","יעדער גיט צום עירוב – ווער עס האט פארגעסן איז מבטל זיין רשות"),li,BL);
+ h+=PAIR(166,R("No eruv needed if…","אינן צריכין לערב…","מ׳דארף נישט קיין עירוב ווען…"),R("the eruv is put in their father's house","ערוב בא אצלן","דער עירוב ליגט ביים טאטן"),G,R("No eruv needed if…","אינן צריכין לערב…","מ׳דארף נישט קיין עירוב ווען…"),R("no other residents share the courtyard","אין עמהן דיורין בחצר","קיין אנדערע וואוינען נישט אין הויף"),G,li);
  return SV(h,230)}
-REPL({"6-3":[R("One forgot","שכח אחד","איינער פארגעסן"),e63],"6-4":[R("Giving up rights","ביטול רשות","אוועקגעבן רשות"),e64],"6-5":[R("Wine and oil","יין ושמן","וויין און בוימל"),e65],"6-6":[R("Five groups","חמש חבורות","פינף חבורות"),e66],"6-7":[R("Brothers","האחין","ברידער"),e67]},"eruvin");
+REPL({"6-3":[R("One forgot","שכח אחד","איינער פארגעסן"),e63],"6-4":[R("Giving up rights","ביטול רשות","מבטל זיין רשות"),e64],"6-5":[R("Wine and oil","יין ושמן","וויין און בוימל"),e65],"6-6":[R("Five groups","חמש חבורות","פינף חבורות"),e66],"6-7":[R("Brothers","האחין","ברידער אין איין הויף"),e67]},"eruvin");
 })();
 
 // Dec 21 (j) – drawn replacements for emoji panels
@@ -854,7 +854,7 @@ const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",
 const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
 const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
 const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
-const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const fs=(s,base,max)=>s.length>max?Math.max(9,Math.round(base*max/s.length)):base;
 const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
 const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
 const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
@@ -865,49 +865,49 @@ const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4
 
 const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
 const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800});
-const ROW=(y,txt,li,c)=>BOX(18,y,484,30,c,.05,8)+TXT(260,y+20,txt,li,c,66,11);
-const PAIR=(y,t1,s1,c1,t2,s2,c2,li)=>{const a=X(18,li,236),b=X(266,li,236);return BOX(a,y,236,50,c1,.05,8)+TXT(a+118,y+20,t1,li,c1,30,11)+TXT(a+118,y+38,s1,li,"#37474f",32,11)+BOX(b,y,236,50,c2,.05,8)+TXT(b+118,y+20,t2,li,c2,30,11)+TXT(b+118,y+38,s2,li,"#37474f",32,11)};
+const ROW=(y,txt,li,c)=>BOX(18,y,484,30,c,.05,8)+TXT(260,y+20,txt,li,c,64,13);
+const PAIR=(y,t1,s1,c1,t2,s2,c2,li)=>{const a=X(18,li,236),b=X(266,li,236);return BOX(a,y,236,50,c1,.05,8)+TXT(a+118,y+20,t1,li,c1,30,13)+TXT(a+118,y+38,s1,li,"#37474f",32,13)+BOX(b,y,236,50,c2,.05,8)+TXT(b+118,y+20,t2,li,c2,30,13)+TXT(b+118,y+38,s2,li,"#37474f",32,13)};
 const YD=(x,w,lab,li)=>`<rect x="${x}" y="58" width="${w}" height="74" fill="#f5f5f5" stroke="#8d6e63" stroke-width="3"/>`+TXT(x+w/2,100,lab,li,"#607d8b",w/9,11);
 const GROUND=(y)=>`<rect x="30" y="${y}" width="460" height="12" fill="#a1887f"/>`;
 const WALL=(x,y,hh)=>`<rect x="${x-7}" y="${y}" width="14" height="${hh}" fill="#90a4ae" stroke="#546e7a"/>`;
-const SIDE=(li)=>TXT(X(140,li),72,R("courtyard 1","חצר א","חצר 1"),li,"#607d8b",14,11)+TXT(X(380,li),72,R("courtyard 2","חצר ב","חצר 2"),li,"#607d8b",14,11);
+const SIDE=(li)=>TXT(X(140,li),72,R("courtyard 1","חצר א","הויף 1"),li,"#607d8b",14,11)+TXT(X(380,li),72,R("courtyard 2","חצר ב","הויף 2"),li,"#607d8b",14,11);
 // 6:10
-function e610(li){let h=TTL(R("An inner courtyard that goes out through an outer one","פנימית וחיצונה","אן אינעווייניגסטער הויף וואס גייט ארויס דורך אן אינדרויסנדיגן"),li);
+function e610(li){let h=TTL(R("An inner courtyard that goes out through an outer one","פנימית וחיצונה","צוויי הויפן, און איינער האט פארגעסן דעם עירוב"),li);
  const o=X(40,li,300),i=X(350,li,130);
  h+=YD(o,300,R("outer","חיצונה","אינדרויסנדיגער"),li)+YD(i,130,R("inner","פנימית","אינעווייניגסטער"),li);
  const dx=li?520-345:345;h+=`<rect x="${dx-6}" y="84" width="12" height="26" fill="#fff" stroke="#8d6e63"/>`;
- h+=PAIR(146,R("One from the outer forgot","שכח אחד מן החיצונה","איינער פונעם אינדרויסנדיגן"),R("inner ✓, outer ✗","הפנימית מותרת, החיצונה אסורה","אינעווייניגסטער ✓, אינדרויסנדיגער ✗"),GD,R("One from the inner forgot","שכח אחד מן הפנימית","איינער פונעם אינעווייניגסטן"),R("both ✗ – he walks through the outer","שתיהן אסורות","ביידע ✗ – ער גייט דורכן אינדרויסנדיגן"),RD,li);
- h+=ROW(206,R("One joint eruv for both, and anyone forgot → both ✗","נתנו ערובן במקום אחד ושכח אחד – שתיהן אסורות","איין עירוב פאר ביידע, און איינער פארגעסן → ביידע ✗"),li,RD);
- h+=ROW(240,R("Each courtyard has only one resident → no eruv needed ✓","היו של יחידים – אינן צריכין לערב","יעדער חצר האט נאר איין איינוואוינער → מ׳דארף נישט ✓"),li,G);
+ h+=PAIR(146,R("One from the outer forgot","שכח אחד מן החיצונה","פארגעסן פון אינדרויסנדיגן"),R("inner ✓, outer ✗","הפנימית מותרת, החיצונה אסורה","אינעווייניגסטער ✓ אינדרויסנדיגער ✗"),GD,R("One from the inner forgot","שכח אחד מן הפנימית","פארגעסן פון אינעווייניגסטן"),R("both ✗ – he walks through the outer","שתיהן אסורות","ביידע ✗ – ער גייט דארט דורך"),RD,li);
+ h+=ROW(206,R("One joint eruv for both, and anyone forgot → both ✗","נתנו ערובן במקום אחד ושכח אחד – שתיהן אסורות","איין עירוב פאר ביידע, און איינער האט פארגעסן: ביידע ✗"),li,RD);
+ h+=ROW(240,R("Each courtyard has only one resident → no eruv needed ✓","היו של יחידים – אינן צריכין לערב","אין יעדן הויף וואוינט נאר איינער: מ׳דארף נישט קיין עירוב ✓"),li,G);
  return SV(h,282)}
 // 7:1
-function e71(li){let h=TTL(R("A window between two courtyards","חלון שבין שתי חצרות","א פענסטער צווישן צוויי חצרות"),li);
+function e71(li){let h=TTL(R("A window between two courtyards","חלון שבין שתי חצרות","א פענסטער צווישן צוויי הויפן"),li);
  h+=SIDE(li)+GROUND(150)+WALL(260,60,90);
  h+=`<rect x="248" y="108" width="24" height="24" fill="#e3f2fd" stroke="${BL}" stroke-width="2"/>`;
  h+=`<line x1="${X(300,li)}" y1="132" x2="${X(300,li)}" y2="150" stroke="${GD}" stroke-width="2"/>`+TXT(X(345,li),146,R("within 10","בתוך עשרה","אונטער 10"),li,GD,10,11)+TXT(X(330,li),114,R("4×4","4×4","4×4"),li,BL,6,11);
- h+=PAIR(176,R("4×4 tefachim, within 10 of the ground","ארבעה על ארבעה, בתוך עשרה","4×4 טפחים, אונטער 10"),R("one eruv or two – their choice ✓","מערבין שנים, ואם רצו – אחד","איין אדער צוויי – ווי זיי ווילן ✓"),G,R("Smaller, or higher than 10","פחות מארבעה או למעלה מעשרה","קלענער, אדער העכער פון 10"),R("only two eruvin","מערבין שנים ואין מערבין אחד","נאר צוויי עירובין"),RD,li);
+ h+=PAIR(176,R("4×4 tefachim, within 10 of the ground","ארבעה על ארבעה, בתוך עשרה","4×4 טפחים, אונטער 10"),R("one eruv or two – their choice ✓","מערבין שנים, ואם רצו – אחד","איין עירוב אדער צוויי ✓"),G,R("Smaller, or higher than 10","פחות מארבעה או למעלה מעשרה","קלענער, אדער העכער ווי 10"),R("only two eruvin","מערבין שנים ואין מערבין אחד","נאר צוויי עירובין"),RD,li);
  return SV(h,240)}
 // 7:3
-function e73(li){let h=TTL(R("A ditch between two courtyards","חריץ שבין שתי חצרות","א גראבן צווישן צוויי חצרות"),li);
+function e73(li){let h=TTL(R("A ditch between two courtyards","חריץ שבין שתי חצרות","א גראבן (א לאנגע גרוב) צווישן צוויי הויפן"),li);
  h+=SIDE(li)+`<rect x="30" y="100" width="200" height="12" fill="#a1887f"/><rect x="290" y="100" width="200" height="12" fill="#a1887f"/><path d="M230 100 v70 h60 v-70" fill="#efebe9" stroke="#5d4037" stroke-width="2"/>`;
  h+=TXT(260,190,R("10 deep, 4 wide","עמוק עשרה, רחב ארבעה","10 טיף, 4 ברייט"),li,"#5d4037",30,11);
- h+=PAIR(200,R("Full of straw or hay","מלא קש או תבן","פול מיט שטרוי אדער היי"),R("still divides → two eruvin","מערבין שנים ואין מערבין אחד","טיילט נאך אלץ → צוויי עירובין"),GD,R("Full of earth or pebbles","מלא עפר או צרורות","פול מיט ערד אדער שטיינדלעך"),R("filled in → one eruv","מערבין אחד ואין מערבין שנים","אנגעפילט → איין עירוב"),G,li);
+ h+=PAIR(200,R("Full of straw or hay","מלא קש או תבן","פול מיט שטרוי אדער היי"),R("still divides → two eruvin","מערבין שנים ואין מערבין אחד","עס טיילט נאך אלץ: צוויי עירובין"),GD,R("Full of earth or pebbles","מלא עפר או צרורות","פול מיט ערד אדער שטיינדלעך"),R("filled in → one eruv","מערבין אחד ואין מערבין שנים","עס טיילט שוין נישט: איין עירוב"),G,li);
  return SV(h,264)}
 // 7:4
-function e74(li){let h=TTL(R("A plank over the ditch","נסר על החריץ","א ברעט איבערן גראבן"),li);
+function e74(li){let h=TTL(R("A plank over the ditch","נסר על החריץ","א ברעט איבערן גראבן (א לאנגע גרוב)"),li);
  h+=SIDE(li)+`<rect x="30" y="100" width="200" height="12" fill="#a1887f"/><rect x="290" y="100" width="200" height="12" fill="#a1887f"/><path d="M230 112 v58 h60 v-58" fill="#efebe9" stroke="#5d4037" stroke-width="2"/><rect x="214" y="92" width="92" height="8" fill="#d7a86e" stroke="#8d6e63"/>`;
  h+=TXT(260,86,R("plank","נסר","ברעט"),li,"#8d6e63",10,11);
- h+=TXT(260,190,R("Same for two balconies facing each other","וכן שתי גזזטראות זו כנגד זו","דאס זעלבע מיט צוויי באלקאנען אנטקעגן"),li,"#607d8b",60,11);
- h+=PAIR(200,R("Plank 4 tefachim wide","נסר רחב ארבעה טפחים","ברעט 4 טפחים ברייט"),R("like a doorway: one or two ✓","מערבין שנים, ואם רצו – אחד","ווי א טיר: איין אדער צוויי ✓"),G,R("Narrower","פחות מכאן","שמעלער"),R("only two eruvin","מערבין שנים ואין מערבין אחד","נאר צוויי עירובין"),RD,li);
+ h+=TXT(260,190,R("Same for two balconies facing each other","וכן שתי גזזטראות זו כנגד זו","דאס זעלבע מיט א ברעט צווישן צוויי באלקאנען"),li,"#607d8b",60,11);
+ h+=PAIR(200,R("Plank 4 tefachim wide","נסר רחב ארבעה טפחים","ברעט 4 טפחים ברייט"),R("like a doorway: one or two ✓","מערבין שנים, ואם רצו – אחד","ווי א טיר: איין עירוב אדער צוויי ✓"),G,R("Narrower","פחות מכאן","שמעלער"),R("only two eruvin","מערבין שנים ואין מערבין אחד","נאר צוויי עירובין"),RD,li);
  return SV(h,264)}
 // 7:5
-function e75(li){let h=TTL(R("A haystack between two courtyards","מתבן שבין שתי חצרות","א קופע היי צווישן צוויי חצרות"),li);
+function e75(li){let h=TTL(R("A haystack between two courtyards","מתבן שבין שתי חצרות","א בארג שטרוי צווישן צוויי הויפן"),li);
  h+=SIDE(li)+GROUND(150)+`<path d="M200 150 Q205 62 260 62 Q315 62 320 150Z" fill="#fff176" stroke="#c0a000" stroke-width="2"/>`;
  h+=`<line x1="${X(340,li)}" y1="62" x2="${X(340,li)}" y2="150" stroke="${BL}" stroke-width="2"/>`+TXT(X(376,li),110,R("10 tefachim","עשרה טפחים","10 טפחים"),li,BL,12,11);
- h+=ROW(170,R("10 tefachim high → a divider: two eruvin; each side may feed animals from it","גבוה עשרה – מערבין שנים; אלו מאכילין מכאן ואלו מכאן","10 טפחים הויך → א מחיצה: צוויי עירובין; יעדע זייט מעג פיטערן"),li,GD);
- h+=ROW(204,R("The hay went down below 10 → no divider: one eruv","נתמעט התבן מעשרה – מערבין אחד ואין מערבין שנים","דאס היי איז אראפ אונטער 10 – שוין נישט קיין מחיצה: איין עירוב"),li,G);
+ h+=ROW(170,R("10 tefachim high → a divider: two eruvin; each side may feed animals from it","גבוה עשרה – מערבין שנים; אלו מאכילין מכאן ואלו מכאן","10 טפחים הויך – א מחיצה: צוויי עירובין; בהמות מעגן דערפון עסן"),li,GD);
+ h+=ROW(204,R("The hay went down below 10 → no divider: one eruv","נתמעט התבן מעשרה – מערבין אחד ואין מערבין שנים","דאס היי איז שוין נידעריגער פון 10, נישט קיין מחיצה: איין עירוב"),li,G);
  return SV(h,246)}
-REPL({"6-10":[R("Inner and outer","פנימית וחיצונה","אינעווייניגסטער און אינדרויסנדיגער"),e610],"7-1":[R("A window","חלון","א פענסטער"),e71],"7-3":[R("A ditch","חריץ","א גראבן"),e73],"7-4":[R("A plank","נסר","א ברעט"),e74],"7-5":[R("A haystack","מתבן","א קופע היי"),e75]},"eruvin");
+REPL({"6-10":[R("Inner and outer","פנימית וחיצונה","ווער האט פארגעסן?"),e610],"7-1":[R("A window","חלון","א פענסטער"),e71],"7-3":[R("A ditch","חריץ","א לאנגע שמאלע גרוב"),e73],"7-4":[R("A plank","נסר","א ברעט איבער א גרוב"),e74],"7-5":[R("A haystack","מתבן","א בארג שטרוי"),e75]},"eruvin");
 })();
 
 // Dec 21 (k) – drawn replacements for emoji panels
@@ -923,7 +923,7 @@ const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",
 const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
 const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
 const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
-const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const fs=(s,base,max)=>s.length>max?Math.max(9,Math.round(base*max/s.length)):base;
 const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
 const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
 const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
@@ -934,54 +934,54 @@ const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4
 
 const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
 const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800});
-const ROW=(y,txt,li,c)=>BOX(18,y,484,30,c,.05,8)+TXT(260,y+20,txt,li,c,66,11);
-const PAIR=(y,t1,s1,c1,t2,s2,c2,li)=>{const a=X(18,li,236),b=X(266,li,236);return BOX(a,y,236,50,c1,.05,8)+TXT(a+118,y+20,t1,li,c1,30,11)+TXT(a+118,y+38,s1,li,"#37474f",32,11)+BOX(b,y,236,50,c2,.05,8)+TXT(b+118,y+20,t2,li,c2,30,11)+TXT(b+118,y+38,s2,li,"#37474f",32,11)};
+const ROW=(y,txt,li,c)=>BOX(18,y,484,30,c,.05,8)+TXT(260,y+20,txt,li,c,64,13);
+const PAIR=(y,t1,s1,c1,t2,s2,c2,li)=>{const a=X(18,li,236),b=X(266,li,236);return BOX(a,y,236,50,c1,.05,8)+TXT(a+118,y+20,t1,li,c1,30,13)+TXT(a+118,y+38,s1,li,"#37474f",32,13)+BOX(b,y,236,50,c2,.05,8)+TXT(b+118,y+20,t2,li,c2,30,13)+TXT(b+118,y+38,s2,li,"#37474f",32,13)};
 const BARREL=(x,y)=>`<path d="M${x-18} ${y-24} Q${x-24} ${y} ${x-18} ${y+24} H${x+18} Q${x+24} ${y} ${x+18} ${y-24}Z" fill="#c8a165" stroke="#6d4c41" stroke-width="2"/><line x1="${x-21}" y1="${y-10}" x2="${x+21}" y2="${y-10}" stroke="#6d4c41" stroke-width="2"/><line x1="${x-21}" y1="${y+10}" x2="${x+21}" y2="${y+10}" stroke="#6d4c41" stroke-width="2"/>`;
 const LOAF=(x,y,w,sl)=>`<path d="M${x-w/2} ${y+8} Q${x-w/2} ${y-12} ${x} ${y-12} Q${x+w/2} ${y-12} ${x+w/2} ${y+8}Z" fill="#d7a86e" stroke="#8d6e63" stroke-width="2"/>`+(sl?[...Array(4)].map((_,i)=>`<line x1="${x-w/2+w*(i+1)/5}" y1="${y-10}" x2="${x-w/2+w*(i+1)/5}" y2="${y+8}" stroke="#5d4037" stroke-width="2"/>`).join(""):"");
 const FIG=(x,y)=>`<circle cx="${x}" cy="${y}" r="6" fill="#8d6e63" stroke="#4e342e"/>`;
 // 7:6
-function e76(li){let h=TTL(R("Sharing the mavoi with one barrel","כיצד משתתפין במבוי","שותפות אינעם מבוי מיט איין פאס"),li);
- h+=BARREL(X(70,li),92)+TXT(X(70,li),134,R("“for everyone in the mavoi”","הרי זו לכל בני מבוי","״פאר אלע אינעם מבוי״"),li,"#5d4037",22,11);
- const a=X(150,li,350);h+=BOX(a,52,350,90,BL,.04,10)+TXT(a+175,72,R("Someone else lifts it for all of them","מזכה להן על ידי…","א צווייטער הייבט עס אויף פאר אלע"),li,BL,48,11);
- h+=TXT(a+175,96,R("✓ grown son or daughter · Hebrew servant · his wife","✓ בנו ובתו הגדולים · עבדו העברי · אשתו","✓ גרויסער זון/טאכטער · עבד עברי · זיין ווייב"),li,G,48,11);
- h+=TXT(a+175,122,R("✗ young children · Canaanite servants","✗ בנו ובתו הקטנים · עבדו הכנעני","✗ קליינע קינדער · עבדים כנענים"),li,RD,48,11);
- h+=ROW(156,R("Why not them? Their hand is like his own hand","מפני שידן כידו","פארוואס נישט? זייער האנט איז ווי זיין אייגענע האנט"),li,RD);
+function e76(li){let h=TTL(R("Sharing the mavoi with one barrel","כיצד משתתפין במבוי","א שיתוף אין מבוי מיט איין פאס"),li);
+ h+=BARREL(X(70,li),92)+TXT(X(70,li),134,R("“for everyone in the mavoi”","הרי זו לכל בני מבוי","״דאס איז פאר אלע פון מבוי״"),li,"#5d4037",22,11);
+ const a=X(150,li,350);h+=BOX(a,52,350,90,BL,.04,10)+TXT(a+175,72,R("Someone else lifts it for all of them","מזכה להן על ידי…","א צווייטער איז עס זוכה פאר אלע"),li,BL,48,11);
+ h+=TXT(a+175,96,R("✓ grown son or daughter · Hebrew servant · his wife","✓ בנו ובתו הגדולים · עבדו העברי · אשתו","✓ גרויסער זון, טאכטער · עבד עברי · זיין ווייב"),li,G,48,11);
+ h+=TXT(a+175,122,R("✗ young children · Canaanite servants","✗ בנו ובתו הקטנים · עבדו הכנעני","✗ זיינע קליינע קינדער · זיין עבד כנעני"),li,RD,48,11);
+ h+=ROW(156,R("Why not them? Their hand is like his own hand","מפני שידן כידו","פארוואס נישט? ווייל וואס זיי נעמען איז ווי ער אליין נעמט"),li,RD);
  return SV(h,198)}
 // 7:7
-function e77(li){let h=TTL(R("The shared food changed","נתמעט האכל · נתוספו עליהם","די שותפות־עסן האט זיך געטוישט"),li);
+function e77(li){let h=TTL(R("The shared food changed","נתמעט האכל · נתוספו עליהם","עס האט זיך געטוישט ביים שיתוף"),li);
  const a=X(18,li,236),b=X(266,li,236);
- h+=BOX(a,52,236,150,GD,.05,12)+BARREL(a+118,98)+`<rect x="${a+100}" y="110" width="36" height="12" fill="#fff8e1"/>`+TXT(a+118,146,R("The food got less","נתמעט האכל","דאס עסן איז ווייניגער געווארן"),li,GD,30,11)+TXT(a+118,166,R("add and re-acquire","מוסיף ומזכה","צולייגן און מזכה זיין"),li,"#37474f",30,11)+TXT(a+118,188,R("no need to tell them","ואין צריך להודיע","מ׳דארף נישט זאגן"),li,G,30,11);
+ h+=BOX(a,52,236,150,GD,.05,12)+BARREL(a+118,98)+`<rect x="${a+100}" y="110" width="36" height="12" fill="#fff8e1"/>`+TXT(a+118,146,R("The food got less","נתמעט האכל","דאס עסן איז ווייניגער געווארן"),li,GD,30,11)+TXT(a+118,166,R("add and re-acquire","מוסיף ומזכה","ער לייגט צו און איז מזכה"),li,"#37474f",30,11)+TXT(a+118,188,R("no need to tell them","ואין צריך להודיע","ער דארף זיי נישט זאגן"),li,G,30,11);
  h+=BOX(b,52,236,150,BL,.05,12);[0,1,2].forEach(i=>h+=`<circle cx="${b+82+i*36}" cy="90" r="9" fill="#ffe0b2" stroke="#8d6e63"/><rect x="${b+73+i*36}" y="101" width="18" height="18" rx="4" fill="${i==2?"#c8e6c9":"#fff"}" stroke="#90a4ae"/>`);
- h+=TXT(b+118,146,R("New neighbors moved in","נתוספו עליהם","נייע שכנים זענען צוגעקומען"),li,BL,30,11)+TXT(b+118,166,R("add and acquire for them","מוסיף ומזכה","צולייגן און מזכה זיין"),li,"#37474f",30,11)+TXT(b+118,188,R("and must tell them","וצריך להודיע","און מ׳מוז זיי זאגן"),li,RD,30,11);
+ h+=TXT(b+118,146,R("New neighbors moved in","נתוספו עליהם","נייע שכנים זענען צוגעקומען"),li,BL,30,11)+TXT(b+118,166,R("add and acquire for them","מוסיף ומזכה","ער לייגט צו און איז מזכה"),li,"#37474f",30,11)+TXT(b+118,188,R("and must tell them","וצריך להודיע","און ער מוז זיי זאגן"),li,RD,30,11);
  return SV(h,214)}
 // 7:8
-function e78(li){let h=TTL(R("How much food is needed?","כמה הוא שעורו","וויפיל עסן דארף מען?"),li);
+function e78(li){let h=TTL(R("How much food is needed?","כמה הוא שעורו","וויפיל עסן דארף מען פאר א שיתוף?"),li);
  const a=X(18,li,236),b=X(266,li,236);
- h+=BOX(a,52,236,130,BL,.05,12)+LOAF(a+90,96,56)+LOAF(a+150,96,56)+TXT(a+118,134,R("Many people","מרבין","אסאך מענטשן"),li,BL,30,11)+TXT(a+118,156,R("two meals' worth for all together","מזון שתי סעודות לכלם","צוויי סעודות פאר אלע צוזאמען"),li,"#37474f",32,11);
- h+=BOX(b,52,236,130,GD,.05,12);[0,1,2,3,4].forEach(i=>h+=FIG(b+70+i*24,96));h+=TXT(b+118,134,R("Few people","מעטין","ווייניג מענטשן"),li,GD,30,11)+TXT(b+118,156,R("a dried fig's worth for each","כגרוגרת לכל אחד ואחד","א גרוגרת פאר יעדן איינעם"),li,"#37474f",32,11);
- h+=ROW(194,R("Whichever amount is smaller is enough","השעור הפחות מספיק","וועלכער ס׳איז ווייניגער – גענוג"),li,G);
+ h+=BOX(a,52,236,130,BL,.05,12)+LOAF(a+90,96,56)+LOAF(a+150,96,56)+TXT(a+118,134,R("Many people","מרבין","אסאך מענטשן (18 אדער מער)"),li,BL,30,11)+TXT(a+118,156,R("two meals' worth for all together","מזון שתי סעודות לכלם","צוויי סעודות פאר אלע צוזאמען"),li,"#37474f",32,13);
+ h+=BOX(b,52,236,130,GD,.05,12);[0,1,2,3,4].forEach(i=>h+=FIG(b+70+i*24,96));h+=TXT(b+118,134,R("Few people","מעטין","ווייניג מענטשן"),li,GD,30,11)+TXT(b+118,156,R("a dried fig's worth for each","כגרוגרת לכל אחד ואחד","ווי א פייג פאר יעדן איינעם"),li,"#37474f",32,13);
+ h+=ROW(194,R("Whichever amount is smaller is enough","השעור הפחות מספיק","דער קלענערער שיעור איז גענוג"),li,G);
  return SV(h,236)}
 // 7:9
-function e79(li){let h=TTL(R("Leftovers of an eruv – and why we make it","שירי ערוב","וואס בלייבט פונעם עירוב – און פארוואס"),li);
- h+=PAIR(56,R("Tanna Kamma ✓","תנא קמא ✓","תנא קמא ✓"),R("leftovers also need the full amount","גם שירי ערוב צריכין שעור","אויך דאס וואס בלייבט דארף דעם שיעור"),G,R("Rabbi Yosi","רבי יוסי","רבי יוסי"),R("leftovers – any amount","בשירי ערוב – כל שהוא","וואס בלייבט – אביסל איז גענוג"),GR,li);
+function e79(li){let h=TTL(R("Leftovers of an eruv – and why we make it","שירי ערוב","דער עירוב איז ווייניגער געווארן – איז ער נאך גוט?"),li);
+ h+=PAIR(56,R("Tanna Kamma ✓","תנא קמא ✓","תנא קמא ✓"),R("leftovers also need the full amount","גם שירי ערוב צריכין שעור","עס דארף נאך האבן דעם שיעור"),G,R("Rabbi Yosi","רבי יוסי","רבי יוסי"),R("leftovers – any amount","בשירי ערוב – כל שהוא","סיי וויפיל איז גענוג"),GR,li);
  h+=`<circle cx="${X(80,li)}" cy="152" r="10" fill="#ffe0b2" stroke="#8d6e63"/><rect x="${X(80,li)-9}" y="163" width="18" height="16" rx="4" fill="#bbdefb" stroke="#90a4ae"/>`;
- h+=TXT(X(290,li),160,R("Why eruv in courtyards at all?","ולמה ערוב חצרות?","פארוואס בכלל עירוב אין חצרות?"),li,BL,44,11)+TXT(X(290,li),180,R("so the children won't forget the din","כדי שלא לשכח את התינוקות","כדי די קינדער זאלן נישט פארגעסן"),li,"#37474f",44,11);
+ h+=TXT(X(290,li),160,R("Why eruv in courtyards at all?","ולמה ערוב חצרות?","מ׳האט שוין א שיתוף – פארוואס נאך אן עירוב?"),li,BL,44,11)+TXT(X(290,li),180,R("so the children won't forget the din","כדי שלא לשכח את התינוקות","די קינדער זאלן נישט פארגעסן פון עירוב"),li,"#37474f",44,11);
  return SV(h,198)}
 // 7:10
-function e710(li){let h=TTL(R("What may an eruv be made from?","בכל מערבין","מיט וואס קען מען מאכן אן עירוב?"),li);
- h+=PAIR(54,R("Rabbi Eliezer","רבי אליעזר","רבי אליעזר"),R("even sliced bread is good","בכל מערבין – אף בפרוסה","אפילו צעשניטן ברויט איז גוט"),GR,R("Rabbi Yehoshua ✓","רבי יהושע ✓","רבי יהושע ✓"),R("only a whole loaf","ככר שלם הוא ערוב","נאר א גאנצער לאבן"),G,li);
+function e710(li){let h=TTL(R("What may an eruv be made from?","בכל מערבין","מיט וואס פאר א ברויט מאכט מען עירובי חצרות?"),li);
+ h+=PAIR(54,R("Rabbi Eliezer","רבי אליעזר","רבי אליעזר"),R("even sliced bread is good","בכל מערבין – אף בפרוסה","אפילו א שטיק פון א לאבן איז גוט"),GR,R("Rabbi Yehoshua ✓","רבי יהושע ✓","רבי יהושע ✓"),R("only a whole loaf","ככר שלם הוא ערוב","נאר א גאנץ ברויט"),G,li);
  const a=X(18,li,236),b=X(266,li,236);
- h+=BOX(a,118,236,96,RD,.05,12)+LOAF(a+118,154,120,1)+TXT(a+118,184,R("huge loaf, but sliced","מאפה סאה והיא פרוסה","א ריזיגער לאבן, אבער צעשניטן"),li,"#37474f",30,11)+TXT(a+118,204,R("not good ✗","אין מערבין בה ✗","נישט גוט ✗"),li,RD,30,11);
- h+=BOX(b,118,236,96,G,.05,12)+LOAF(b+118,154,36)+TXT(b+118,184,R("tiny loaf, but whole","ככר באיסר והוא שלם","א קליין לעבעלע, אבער גאנץ"),li,"#37474f",30,11)+TXT(b+118,204,R("good ✓","מערבין בו ✓","גוט ✓"),li,G,30,11);
+ h+=BOX(a,118,236,96,RD,.05,12)+LOAF(a+118,154,120,1)+TXT(a+118,184,R("huge loaf, but sliced","מאפה סאה והיא פרוסה","א גרויס ברויט, אבער אנגעשניטן"),li,"#37474f",30,11)+TXT(a+118,204,R("not good ✗","אין מערבין בה ✗","נישט גוט ✗"),li,RD,30,11);
+ h+=BOX(b,118,236,96,G,.05,12)+LOAF(b+118,154,36)+TXT(b+118,184,R("tiny loaf, but whole","ככר באיסר והוא שלם","א קליין ברויט, אבער גאנץ"),li,"#37474f",30,11)+TXT(b+118,204,R("good ✓","מערבין בו ✓","גוט ✓"),li,G,30,11);
  return SV(h,226)}
 // 7:11
-function e711(li){let h=TTL(R("Paying the grocer to make an eruv for him","נותן מעה לחנוני","באצאלן דעם קרעמער אז ער זאל מאכן אן עירוב"),li);
- h+=PAIR(54,R("Rabbi Eliezer","רבי אליעזר","רבי אליעזר"),R("his coin acquires the eruv for him","זכו לו מעותיו","זיין מטבע קויפט אים דעם עירוב"),GR,R("Chachamim","חכמים","חכמים"),R("the coin alone doesn't acquire","לא זכו לו מעותיו","די מטבע אליין קויפט נישט"),G,li);
- h+=ROW(114,R("All agree: with any other person, his coins do acquire it","ומודים בשאר כל אדם שזכו לו מעותיו","אלע מודה: ביי יעדן אנדערן – יא"),li,BL);
- h+=TXT(260,166,R("Rabbi Yehuda ✓: does it need his knowledge?","רבי יהודה ✓: האם צריך מדעתו?","רבי יהודה ✓: דארף מען זיין וויסן?"),li,BL,60,11);
- h+=PAIR(176,R("Eruv techumin","ערובי תחומין","עירובי תחומין"),R("only if he knows – it may harm him","רק מדעתו – חוב הוא לו","נאר אז ער ווייסט – ס׳קען שאטן"),GD,R("Eruv chatzeros","ערובי חצרות","עירובי חצרות"),R("even without – it only helps him ✓","אף שלא לדעתו – זכות הוא לו ✓","אפילו אן – ס׳העלפט אים נאר ✓"),G,li);
+function e711(li){let h=TTL(R("Paying the grocer to make an eruv for him","נותן מעה לחנוני","געבן א מטבע צום קרעמער, צו האבן א חלק אין עירוב"),li);
+ h+=PAIR(54,R("Rabbi Eliezer","רבי אליעזר","רבי אליעזר"),R("his coin acquires the eruv for him","זכו לו מעותיו","ער האט שוין א חלק אין עירוב"),GR,R("Chachamim","חכמים","חכמים"),R("the coin alone doesn't acquire","לא זכו לו מעותיו","זיין געלט איז נישט זוכה פאר אים"),G,li);
+ h+=ROW(114,R("All agree: with any other person, his coins do acquire it","ומודים בשאר כל אדם שזכו לו מעותיו","אלע זענען מודה: ביי יעדן אנדערן איז ער יא זוכה"),li,BL);
+ h+=TXT(260,166,R("Rabbi Yehuda ✓: does it need his knowledge?","רבי יהודה ✓: האם צריך מדעתו?","רבי יהודה ✓: דארף ער וויסן דערפון?"),li,BL,60,11);
+ h+=PAIR(176,R("Eruv techumin","ערובי תחומין","עירובי תחומין"),R("only if he knows – it may harm him","רק מדעתו – חוב הוא לו","נאר מיט זיין וויסן; ס׳קען שאטן"),GD,R("Eruv chatzeros","ערובי חצרות","עירובי חצרות"),R("even without – it only helps him ✓","אף שלא לדעתו – זכות הוא לו ✓","אויך אן זיין וויסן – ס׳העלפט אים ✓"),G,li);
  return SV(h,240)}
-REPL({"7-6":[R("One barrel for all","חבית לכל בני מבוי","איין פאס פאר אלע"),e76],"7-7":[R("Less food, new neighbors","נתמעט · נתוספו","ווייניגער עסן, נייע שכנים"),e77],"7-8":[R("How much","כמה שעורו","וויפיל"),e78],"7-9":[R("Leftovers","שירי ערוב","וואס בלייבט"),e79],"7-10":[R("A whole loaf","ככר שלם","א גאנצער לאבן"),e710],"7-11":[R("Paying the grocer","מעה לחנוני","באצאלן דעם קרעמער"),e711]},"eruvin");
+REPL({"7-6":[R("One barrel for all","חבית לכל בני מבוי","איין פאס פאר אלע"),e76],"7-7":[R("Less food, new neighbors","נתמעט · נתוספו","דאס עסן פון שיתוף"),e77],"7-8":[R("How much","כמה שעורו","וויפיל עסן פאר א שיתוף"),e78],"7-9":[R("Leftovers","שירי ערוב","אויב עס איז ווייניגער געווארן"),e79],"7-10":[R("A whole loaf","ככר שלם","א גאנץ ברויט"),e710],"7-11":[R("Paying the grocer","מעה לחנוני","געבן א מטבע צום קרעמער"),e711]},"eruvin");
 })();
 
 // Dec 21 (l) – drawn replacements for emoji panels
@@ -997,7 +997,7 @@ const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",
 const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
 const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
 const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
-const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const fs=(s,base,max)=>s.length>max?Math.max(9,Math.round(base*max/s.length)):base;
 const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
 const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
 const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
@@ -1008,58 +1008,58 @@ const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4
 
 const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
 const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800});
-const ROW=(y,txt,li,c)=>BOX(18,y,484,30,c,.05,8)+TXT(260,y+20,txt,li,c,66,11);
-const PAIR=(y,t1,s1,c1,t2,s2,c2,li)=>{const a=X(18,li,236),b=X(266,li,236);return BOX(a,y,236,50,c1,.05,8)+TXT(a+118,y+20,t1,li,c1,30,11)+TXT(a+118,y+38,s1,li,"#37474f",32,11)+BOX(b,y,236,50,c2,.05,8)+TXT(b+118,y+20,t2,li,c2,30,11)+TXT(b+118,y+38,s2,li,"#37474f",32,11)};
+const ROW=(y,txt,li,c)=>BOX(18,y,484,30,c,.05,8)+TXT(260,y+20,txt,li,c,64,13);
+const PAIR=(y,t1,s1,c1,t2,s2,c2,li)=>{const a=X(18,li,236),b=X(266,li,236);return BOX(a,y,236,50,c1,.05,8)+TXT(a+118,y+20,t1,li,c1,30,13)+TXT(a+118,y+38,s1,li,"#37474f",32,13)+BOX(b,y,236,50,c2,.05,8)+TXT(b+118,y+20,t2,li,c2,30,13)+TXT(b+118,y+38,s2,li,"#37474f",32,13)};
 const BARREL=(x,y)=>`<path d="M${x-18} ${y-24} Q${x-24} ${y} ${x-18} ${y+24} H${x+18} Q${x+24} ${y} ${x+18} ${y-24}Z" fill="#c8a165" stroke="#6d4c41" stroke-width="2"/><line x1="${x-21}" y1="${y-10}" x2="${x+21}" y2="${y-10}" stroke="#6d4c41" stroke-width="2"/><line x1="${x-21}" y1="${y+10}" x2="${x+21}" y2="${y+10}" stroke="#6d4c41" stroke-width="2"/>`;
 const SUN=(x,y)=>`<circle cx="${x}" cy="${y}" r="12" fill="#ffca28" stroke="#f57f17"/>`;
 const MOON=(x,y)=>`<circle cx="${x}" cy="${y}" r="12" fill="#fff59d"/><circle cx="${x-6}" cy="${y-3}" r="11" fill="#37474f"/>`;
 const WATER=(x,y,w,hh)=>`<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="#90caf9" stroke="#1e88e5"/>`;
 // 8:1
-function e81(li){let h=TTL(R("A shared eruv techumin for the whole town","כיצד משתתפין בתחומין","א שותפות־עירוב תחומין פאר דער גאנצער שטאט"),li);
- h+=BARREL(X(70,li),94)+TXT(X(70,li),136,R("“for all of my town”","הרי זה לכל בני עירי","״פאר אלע פון מיין שטאט״"),li,"#5d4037",20,11);
- const a=X(150,li,350);h+=BOX(a,56,350,84,BL,.04,10)+TXT(a+175,80,R("for whoever must go to a mourner or to a simcha","לכל מי שילך לבית האבל או לבית המשתה","פאר ווער ס׳דארף גיין צו אן אבל אדער צו א שמחה"),li,BL,48,11)+TXT(a+175,108,R("he may rely on it – if he decided in time","יכול לסמוך עליו – אם קבל בזמן","ער מעג זיך פארלאזן – אויב ער האט באשלאסן בזמן"),li,"#37474f",48,11);
+function e81(li){let h=TTL(R("A shared eruv techumin for the whole town","כיצד משתתפין בתחומין","איינער מאכט עירובי תחומין פאר א גאנצער שטאט"),li);
+ h+=BARREL(X(70,li),94)+TXT(X(70,li),136,R("“for all of my town”","הרי זה לכל בני עירי","״דאס איז פאר אלע פון שטאט״"),li,"#5d4037",20,11);
+ const a=X(150,li,350);h+=BOX(a,56,350,84,BL,.04,10)+TXT(a+175,80,R("for whoever must go to a mourner or to a simcha","לכל מי שילך לבית האבל או לבית המשתה","פאר ווער עס וועט גיין צו אן אבל אדער צו א חתונה"),li,BL,48,11)+TXT(a+175,108,R("he may rely on it – if he decided in time","יכול לסמוך עליו – אם קבל בזמן","ער מעג, אויב ער האט עס אנגענומען ביי טאג"),li,"#37474f",48,11);
  const p=X(18,li,236),q=X(266,li,236);
- h+=BOX(p,154,236,64,G,.05,10)+SUN(p+36,186)+TXT(p+138,180,R("decided while still day","קבל עליו מבעוד יום","באשלאסן ווען ס׳איז נאך טאג"),li,"#37474f",24,11)+TXT(p+138,202,R("may go ✓","מותר ✓","מעג גיין ✓"),li,G,24,11);
- h+=BOX(q,154,236,64,RD,.05,10)+MOON(q+36,186)+TXT(q+138,180,R("decided after dark","משתחשך","באשלאסן נאכן פינסטער ווערן"),li,"#37474f",24,11)+TXT(q+138,202,R("forbidden ✗","אסור ✗","אסור ✗"),li,RD,24,11);
+ h+=BOX(p,154,236,64,G,.05,10)+SUN(p+36,186)+TXT(p+138,180,R("decided while still day","קבל עליו מבעוד יום","אנגענומען ביי טאג"),li,"#37474f",24,11)+TXT(p+138,202,R("may go ✓","מותר ✓","מעג גיין ✓"),li,G,24,11);
+ h+=BOX(q,154,236,64,RD,.05,10)+MOON(q+36,186)+TXT(q+138,180,R("decided after dark","משתחשך","אנגענומען נאכן פינסטער ווערן"),li,"#37474f",24,11)+TXT(q+138,202,R("forbidden ✗","אסור ✗","אסור ✗"),li,RD,24,11);
  return SV(h,232)}
 // 8:2
 function e82(li){let h=TTL(R("How much is two meals?","כמה הוא שעורו","וויפיל איז צוויי סעודות?"),li);
- h+=PAIR(52,R("Rabbi Meir","רבי מאיר","רבי מאיר"),R("weekday-size meals","מזונו לחול ולא לשבת","סעודות ווי וואכעדיג"),GR,R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),R("Shabbos-size meals","לשבת ולא לחול","סעודות ווי שבת"),GR,li);
+ h+=PAIR(52,R("Rabbi Meir","רבי מאיר","רבי מאיר"),R("weekday-size meals","מזונו לחול ולא לשבת","וואכעדיגע סעודות"),GR,R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),R("Shabbos-size meals","לשבת ולא לחול","שבת׳דיגע סעודות"),GR,li);
  h+=TXT(260,124,R("Both mean to be lenient – each thinks his is the smaller","וזה וזה מתכונין להקל","ביידע ווילן מקיל זיין – יעדער מיינט זיינס איז קלענער"),li,"#607d8b",66,11);
  h+=TXT(260,150,R("How much bread is that?","כמה הוא בפת?","וויפיל ברויט איז דאס?"),li,BL,60);
- h+=PAIR(160,R("Rabbi Yochanan ben Beroka ✓","רבי יוחנן בן ברוקה ✓","רבי יוחנן בן ברוקה ✓"),R("a loaf bought for a pundyon","ככר בפונדיון","א לאבן פאר א פונדיון"),G,R("Rabbi Shimon","רבי שמעון","רבי שמעון"),R("two-thirds of a loaf","שתי ידות לככר","צוויי דריטל פון א לאבן"),GR,li);
- h+=TXT(260,234,R("Half that loaf: a house with tzaraas · a quarter: makes the body unfit","חציה לבית המנוגע, וחצי חציה לפסול את הגויה","א העלפט: א הויז מיט צרעת · א פערטל: פסול׳ט דעם גוף"),li,"#607d8b",66,11);
+ h+=PAIR(160,R("Rabbi Yochanan ben Beroka ✓","רבי יוחנן בן ברוקה ✓","רבי יוחנן בן ברוקה ✓"),R("a loaf bought for a pundyon","ככר בפונדיון","א ברויט פאר א פונדיון (א מטבע)"),G,R("Rabbi Shimon","רבי שמעון","רבי שמעון"),R("two-thirds of a loaf","שתי ידות לככר","צוויי דריטל פון א ברויט"),GR,li);
+ h+=TXT(260,234,R("Half that loaf: a house with tzaraas · a quarter: makes the body unfit","חציה לבית המנוגע, וחצי חציה לפסול את הגויה","האלב ברויט: ביי א הויז מיט צרעת · א פערטל: צו פסל׳ן דעם גוף"),li,"#607d8b",66,11);
  return SV(h,246)}
 // 8:4
 function e84(li){let h=TTL(R("Where may the eruv be put?","הנותן ערובו בבית שער","וואו מעג מען לייגן דעם עירוב?"),li);
  const a=X(18,li,236),b=X(266,li,236);
  h+=BOX(a,52,236,120,RD,.05,12)+`<rect x="${a+88}" y="70" width="60" height="44" fill="#eceff1" stroke="#90a4ae" stroke-width="2"/><rect x="${a+106}" y="86" width="24" height="28" fill="#fff" stroke="#90a4ae"/>`;
- h+=TXT(a+118,134,R("gatehouse · porch · balcony","בית שער · אכסדרה · מרפסת","טויער־הייזל · אכסדרה · באלקאן"),li,"#37474f",32,11)+TXT(a+118,156,R("not a home – eruv ✗","אינו ערוב; הדר שם אינו אוסר","נישט קיין וואוינונג: עירוב ✗"),li,RD,32,11);
+ h+=TXT(a+118,134,R("gatehouse · porch · balcony","בית שער · אכסדרה (א פארטש) · מרפסת","הייזל ביים טויער · פארטש · באלקאן"),li,"#37474f",32,13)+TXT(a+118,156,R("not a home – eruv ✗","אינו ערוב; הדר שם אינו אוסר","נישט קיין עירוב ✗"),li,RD,32,11);
  h+=BOX(b,52,236,120,G,.05,12)+`<path d="M${b+84} 114 v-30 l34 -18 l34 18 v30Z" fill="#ffe0b2" stroke="#8d6e63" stroke-width="2"/>`+[0,1,2].map(i=>`<rect x="${b+96+i*14}" y="96" width="10" height="18" fill="#a1887f"/>`).join("");
- h+=TXT(b+118,134,R("straw · cattle · wood · storeroom","בית התבן · הבקר · העצים · האוצרות","שטרוי · בהמות · האלץ · שפייכלער"),li,"#37474f",32,11)+TXT(b+118,156,R("eruv ✓, a dweller forbids","הרי זה ערוב; הדר שם אוסר","עירוב ✓; דער וואס וואוינט דארט איז אוסר"),li,G,32,11);
- h+=ROW(184,R("Rabbi Yehuda ✓: owner keeps his things there → the dweller doesn't forbid","רבי יהודה ✓: יש שם תפיסת יד של בעל הבית – אינו אוסר","רבי יהודה ✓: דער בעל הבית האלט דארט זאכן → ער איז נישט אוסר"),li,G);
+ h+=TXT(b+118,134,R("straw · cattle · wood · storeroom","בית התבן · הבקר · העצים · האוצרות","שטאל · שפייכלער"),li,"#37474f",32,13)+TXT(b+118,156,R("eruv ✓, a dweller forbids","הרי זה ערוב; הדר שם אוסר","עירוב ✓; ווער עס וואוינט דארט אסר׳ט"),li,G,32,11);
+ h+=ROW(184,R("Rabbi Yehuda ✓: owner keeps his things there → the dweller doesn't forbid","רבי יהודה ✓: יש שם תפיסת יד של בעל הבית – אינו אוסר","רבי יהודה ✓: האלט דער בעל הבית דארט זאכן, אסר׳ט ער נישט"),li,G);
  return SV(h,226)}
 // 8:5
-function e85(li){let h=TTL(R("He left his house for Shabbos – does it still forbid?","המניח ביתו והלך לשבות","ער האט איבערגעלאזט זיין הויז אויף שבת – איז עס אוסר?"),li);
+function e85(li){let h=TTL(R("He left his house for Shabbos – does it still forbid?","המניח ביתו והלך לשבות","ער איז אוועק פון שטאט אויף שבת – אסר׳ט ער נאך?"),li);
  const cx=X(70,li);h+=`<path d="M${cx-30} 112 v-30 l30 -22 l30 22 v30Z" fill="#eceff1" stroke="#90a4ae" stroke-width="2"/><rect x="${cx-9}" y="90" width="18" height="22" fill="#cfd8dc" stroke="#90a4ae"/>`+TXT(cx,132,R("empty house","בית ריק","ליידיג הויז"),li,"#607d8b",14,11);
- const rows=[[R("Rabbi Meir","רבי מאיר","רבי מאיר"),R("forbids – Yid or goy","אחד נכרי ואחד ישראל – אוסר","אוסר – סיי א איד סיי א גוי"),GR],[R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),R("does not forbid","אינו אוסר","נישט אוסר"),GR],[R("Rabbi Yosi ✓","רבי יוסי ✓","רבי יוסי ✓"),R("goy forbids, Yid doesn't","נכרי אוסר, ישראל אינו אוסר","א גוי יא, א איד נישט"),G],[R("Rabbi Shimon ✓","רבי שמעון ✓","רבי שמעון ✓"),R("even at his daughter's in town – doesn't","אפילו אצל בתו באותה העיר – אינו אוסר","אפילו ביי זיין טאכטער אין שטאט – נישט"),G]];
+ const rows=[[R("Rabbi Meir","רבי מאיר","רבי מאיר"),R("forbids – Yid or goy","אחד נכרי ואחד ישראל – אוסר","ער אסר׳ט, סיי א איד סיי א גוי"),GR],[R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),R("does not forbid","אינו אוסר","ער אסר׳ט נישט"),GR],[R("Rabbi Yosi ✓","רבי יוסי ✓","רבי יוסי ✓"),R("goy forbids, Yid doesn't","נכרי אוסר, ישראל אינו אוסר","א גוי אסר׳ט, א איד נישט"),G],[R("Rabbi Shimon ✓","רבי שמעון ✓","רבי שמעון ✓"),R("even at his daughter's in town – doesn't","אפילו אצל בתו באותה העיר – אינו אוסר","אפילו ביי זיין טאכטער אין שטאט אסר׳ט ער נישט"),G]];
  const a=X(130,li,372);rows.forEach((r,i)=>{const y=52+i*42;h+=BOX(a,y,372,36,r[2],.05,8)+TXT(X(195,li),y+23,r[0],li,r[2],15,11)+TXT(X(375,li),y+23,r[1],li,"#37474f",34,11)});
  return SV(h,226)}
 // 8:7
-function e87(li){let h=TTL(R("A water channel through the courtyard","אמת המים שעוברת בחצר","א וואסער־קאנאל דורכן חצר"),li);
+function e87(li){let h=TTL(R("A water channel through the courtyard","אמת המים שעוברת בחצר","א וואסער־קאנאל וואס רינט דורך א הויף"),li);
  h+=`<rect x="130" y="56" width="260" height="96" fill="#f5f5f5" stroke="#8d6e63" stroke-width="3"/>`+WATER(30,92,460,22);
- h+=`<rect x="126" y="80" width="8" height="40" fill="${G}"/><rect x="386" y="80" width="8" height="40" fill="${G}"/>`+TXT(260,72,R("courtyard","חצר","חצר"),li,"#607d8b",10,11)+TXT(260,140,R("partitions at both ends","מחיצה גבוהה עשרה בכניסה וביציאה","מחיצה פון 10 ביים אריין און ארויס"),li,G,40,11);
- h+=PAIR(166,R("Chachamim ✓","חכמים ✓","חכמים ✓"),R("needs a partition at both ends","צריך מחיצה בכניסה וביציאה","מ׳דארף א מחיצה ביי ביידע עקן"),G,R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),R("the wall above it is enough","כותל שעל גבה – מחיצה","די וואנט אויבן איז גענוג"),GR,li);
- h+=TXT(260,240,R("The channel of Avel: allowed only because it was too small","אמה של אבל – מפני שלא היה בה כשיעור","דער קאנאל פון אבל: נאר ווייל ער איז געווען צו קליין"),li,"#607d8b",66,11);
+ h+=`<rect x="126" y="80" width="8" height="40" fill="${G}"/><rect x="386" y="80" width="8" height="40" fill="${G}"/>`+TXT(260,72,R("courtyard","הויף","הויף"),li,"#607d8b",10,11)+TXT(260,140,R("partitions at both ends","מחיצה גבוהה עשרה בכניסה וביציאה","א מחיצה פון 10 ביי ביידע זייטן"),li,G,40,11);
+ h+=PAIR(166,R("Chachamim ✓","חכמים ✓","חכמים ✓"),R("needs a partition at both ends","צריך מחיצה בכניסה וביציאה","מ׳דארף א מחיצה פון ביידע זייטן"),G,R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),R("the wall above it is enough","כותל שעל גבה – מחיצה","די וואנט פון הויף איז גענוג"),GR,li);
+ h+=TXT(260,240,R("The channel of Avel: allowed only because it was too small","אמה של אבל – מפני שלא היה בה כשיעור","אין דער שטאט אבל האט מען געמעגט – דער קאנאל איז געווען קליין"),li,"#607d8b",66,11);
  return SV(h,252)}
 // 8:8
-function e88(li){let h=TTL(R("Drawing water from a balcony over the water","גזוזטרא שלמעלה מן המים","וואסער ציען פון א באלקאן איבערן וואסער"),li);
+function e88(li){let h=TTL(R("Drawing water from a balcony over the water","גזוזטרא שלמעלה מן המים","שעפן וואסער פון א באלקאן איבערן וואסער"),li);
  const bx=X(60,li,200);h+=WATER(30,170,460,28)+`<rect x="${bx}" y="62" width="${li?200:200}" height="10" fill="#8d6e63"/><rect x="${bx}" y="112" width="200" height="10" fill="#8d6e63"/>`;
  const wx=li?bx+200:bx-14;h+=`<rect x="${wx}" y="40" width="14" height="130" fill="#bcaaa4" stroke="#8d6e63"/>`;const ex=li?bx:bx+200;h+=`<rect x="${li?ex-8:ex}" y="72" width="8" height="40" fill="${G}"/>`;
- h+=TXT(bx+100,96,R("upper – has a partition","עליונה – יש לה מחיצה","אויבערשטער – האט א מחיצה"),li,G,24,11)+TXT(bx+100,146,R("lower – none","תחתונה – אין לה","אונטערשטער – נישט"),li,RD,24,11);
- const a=X(280,li,222);h+=BOX(a,56,222,104,BL,.05,10)+TXT(a+111,80,R("Need a 10-tefach partition","צריך מחיצה עשרה טפחים","מ׳דארף א מחיצה פון 10"),li,BL,28,11)+TXT(a+111,102,R("above or below","בין מלמעלה בין מלמטה","אויבן אדער אונטן"),li,"#37474f",28,11)+TXT(a+111,130,R("Only the upper has it →","עשו לעליונה בלבד –","נאר דער אויבערשטער –"),li,"#37474f",28,11)+TXT(a+111,150,R("both ✗ until they make an eruv","שתיהן אסורות עד שיערבו","ביידע ✗ ביז מ׳מאכט אן עירוב"),li,RD,28,11);
+ h+=TXT(bx+100,96,R("upper – has a partition","עליונה – יש לה מחיצה","דער אויבערשטער האט א מחיצה"),li,G,24,11)+TXT(bx+100,146,R("lower – none","תחתונה – אין לה","דער אונטערשטער האט נישט"),li,RD,24,11);
+ const a=X(280,li,222);h+=BOX(a,56,222,104,BL,.05,10)+TXT(a+111,80,R("Need a 10-tefach partition","צריך מחיצה עשרה טפחים","מ׳דארף א מחיצה פון 10"),li,BL,28,11)+TXT(a+111,102,R("above or below","בין מלמעלה בין מלמטה","אויבן אדער אונטן"),li,"#37474f",28,11)+TXT(a+111,130,R("Only the upper has it →","עשו לעליונה בלבד –","נאר דער אויבערשטער האט:"),li,"#37474f",28,11)+TXT(a+111,150,R("both ✗ until they make an eruv","שתיהן אסורות עד שיערבו","ביידע ✗ ביז מ׳מאכט אן עירוב"),li,RD,28,11);
  return SV(h,210)}
-REPL({"8-1":[R("For the whole town","לכל בני עירי","פאר דער גאנצער שטאט"),e81],"8-2":[R("Two meals","שתי סעודות","צוויי סעודות"),e82],"8-4":[R("Where to put it","היכן מניחין","וואו מ׳לייגט"),e84],"8-5":[R("An empty house","בית ריק","א ליידיג הויז"),e85],"8-7":[R("A water channel","אמת המים","א וואסער־קאנאל"),e87],"8-8":[R("A balcony over water","גזוזטרא","א באלקאן איבערן וואסער"),e88]},"eruvin");
+REPL({"8-1":[R("For the whole town","לכל בני עירי","עירוב פאר א גאנצער שטאט"),e81],"8-2":[R("Two meals","שתי סעודות","צוויי סעודות"),e82],"8-4":[R("Where to put it","היכן מניחין","וואו לייגט מען דעם עירוב"),e84],"8-5":[R("An empty house","בית ריק","א ליידיג הויז"),e85],"8-7":[R("A water channel","אמת המים","וואסער רינט דורכן הויף"),e87],"8-8":[R("A balcony over water","גזוזטרא","א באלקאן איבערן וואסער"),e88]},"eruvin");
 })();
 
 // Dec 21 (m) – drawn replacements for emoji panels
@@ -1075,7 +1075,7 @@ const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",
 const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
 const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
 const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
-const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const fs=(s,base,max)=>s.length>max?Math.max(9,Math.round(base*max/s.length)):base;
 const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
 const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
 const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
@@ -1086,54 +1086,54 @@ const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4
 
 const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
 const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800});
-const ROW=(y,txt,li,c)=>BOX(18,y,484,30,c,.05,8)+TXT(260,y+20,txt,li,c,66,11);
-const PAIR=(y,t1,s1,c1,t2,s2,c2,li)=>{const a=X(18,li,236),b=X(266,li,236);return BOX(a,y,236,50,c1,.05,8)+TXT(a+118,y+20,t1,li,c1,30,11)+TXT(a+118,y+38,s1,li,"#37474f",32,11)+BOX(b,y,236,50,c2,.05,8)+TXT(b+118,y+20,t2,li,c2,30,11)+TXT(b+118,y+38,s2,li,"#37474f",32,11)};
+const ROW=(y,txt,li,c)=>BOX(18,y,484,30,c,.05,8)+TXT(260,y+20,txt,li,c,64,13);
+const PAIR=(y,t1,s1,c1,t2,s2,c2,li)=>{const a=X(18,li,236),b=X(266,li,236);return BOX(a,y,236,50,c1,.05,8)+TXT(a+118,y+20,t1,li,c1,30,13)+TXT(a+118,y+38,s1,li,"#37474f",32,13)+BOX(b,y,236,50,c2,.05,8)+TXT(b+118,y+20,t2,li,c2,30,13)+TXT(b+118,y+38,s2,li,"#37474f",32,13)};
 const PIT2=(x,y,cov)=>`<path d="M${x-26} ${y} v26 q0 8 8 8 h36 q8 0 8 -8 v-26" fill="#90caf9" stroke="#5d4037" stroke-width="2"/>`+(cov?`<rect x="${x-32}" y="${y-6}" width="64" height="8" fill="#8d6e63"/>`:"");
 const DRIP=(x,y)=>`<path d="M${x} ${y} q-5 8 0 12 q5 -4 0 -12Z" fill="#42a5f5"/>`;
 // 8:9
-function e89(li){let h=TTL(R("A tiny courtyard and dirty water","חצר פחותה מארבע אמות","א קליינער חצר און שמוציג וואסער"),li);
+function e89(li){let h=TTL(R("A tiny courtyard and dirty water","חצר פחותה מארבע אמות","אויסגיסן וואסער אין א קליינעם הויף"),li);
  const cx=X(130,li);h+=`<rect x="${cx-90}" y="56" width="180" height="60" fill="#f5f5f5" stroke="#8d6e63" stroke-width="3"/>`+TXT(cx,80,R("under 4×4 amos","פחות מד׳ אמות","ווייניגער פון 4 אמות"),li,"#5d4037",20,11)+DRIP(cx-20,92)+DRIP(cx+20,92);
- h+=TXT(cx,134,R("it runs out to the street","יוצאין לרשות הרבים","ס׳לויפט ארויס אין גאס"),li,RD,24,11);
- const a=X(266,li,236);h+=BOX(a,52,236,96,G,.05,10)+PIT2(a+118,84,0)+TXT(a+118,136,R("Fix: a pit holding 2 se'ah","עוקה מחזקת סאתים","תיקון: א גרוב וואס האלט 2 סאה"),li,G,30,11);
- h+=PAIR(164,R("Pit inside the courtyard","עוקה מבפנים","די גרוב אינעווייניג"),R("no cover needed","אין צריך לקמור","מ׳דארף נישט צודעקן"),G,R("Pit outside, in the street","עוקה מבחוץ","די גרוב אינדרויסן, אין גאס"),R("must be covered","צריך לקמור","מ׳מוז צודעקן"),GD,li);
+ h+=TXT(cx,134,R("it runs out to the street","יוצאין לרשות הרבים","עס רינט ארויס אין גאס"),li,RD,24,11);
+ const a=X(266,li,236);h+=BOX(a,52,236,96,G,.05,10)+PIT2(a+118,84,0)+TXT(a+118,136,R("Fix: a pit holding 2 se'ah","עוקה מחזקת סאתים","מ׳מאכט א גריבל וואס האלט 2 סאה"),li,G,30,11);
+ h+=PAIR(164,R("Pit inside the courtyard","עוקה מבפנים","דאס גריבל אינעווייניג"),R("no cover needed","אין צריך לקמור","מ׳דארף עס נישט צודעקן"),G,R("Pit outside, in the street","עוקה מבחוץ","דאס גריבל אינדרויסן, אין גאס"),R("must be covered","צריך לקמור","מ׳דארף עס צודעקן"),GD,li);
  return SV(h,228)}
 // 8:10
-function e810(li){let h=TTL(R("Pouring into a covered drain","ביב שהוא קמור","גיסן אין א צוגעדעקטן קאנאל"),li);
- h+=PAIR(52,R("Rabbi Eliezer ben Yaakov","רבי אליעזר בן יעקב","רבי אליעזר בן יעקב"),R("covered 4 amos – may pour straight in","קמור ד׳ אמות – שופכין לתוכו","צוגעדעקט 4 אמות – מעג גלייך גיסן"),GR,R("Chachamim ✓","חכמים ✓","חכמים ✓"),R("not straight in – even from a big yard","לא ישפוך על פי הביב","נישט גלייך אריין – אפילו פון א גרויסן הויף"),G,li);
- const x1=X(150,li),x2=X(370,li);h+=`<rect x="${Math.min(x1,x2)-70}" y="132" width="${Math.abs(x2-x1)+140}" height="14" fill="#90a4ae"/>`+`<rect x="${x1-50}" y="118" width="100" height="14" fill="#bcaaa4"/>`+DRIP(x1,104)+TXT(x1,170,R("pour on the roof…","שופך על הגג…","גיסן אויפן דאך…"),li,G,20,11)+TXT(x2,170,R("…it runs down to the drain ✓","…והמים יורדין לביב ✓","…און עס לויפט אראפ אין קאנאל ✓"),li,G,26,11);
- h+=ROW(186,R("A courtyard and its porch together make up the 4 amos","החצר והאכסדרה מצטרפין לארבע אמות","דער חצר מיטן גאניק צוזאמען מאכן די 4 אמות"),li,BL);
+function e810(li){let h=TTL(R("Pouring into a covered drain","ביב שהוא קמור","גיסן וואסער אין א צוגעדעקטן קאנאל (סוער דריין)"),li);
+ h+=PAIR(52,R("Rabbi Eliezer ben Yaakov","רבי אליעזר בן יעקב","רבי אליעזר בן יעקב"),R("covered 4 amos – may pour straight in","קמור ד׳ אמות – שופכין לתוכו","צוגעדעקט 4 אמות, מעג מען גיסן"),GR,R("Chachamim ✓","חכמים ✓","חכמים ✓"),R("not straight in – even from a big yard","לא ישפוך על פי הביב","נישט גלייך אין קאנאל אריין"),G,li);
+ const x1=X(150,li),x2=X(370,li);h+=`<rect x="${Math.min(x1,x2)-70}" y="132" width="${Math.abs(x2-x1)+140}" height="14" fill="#90a4ae"/>`+`<rect x="${x1-50}" y="118" width="100" height="14" fill="#bcaaa4"/>`+DRIP(x1,104)+TXT(x1,170,R("pour on the roof…","שופך על הגג…","מ׳גיסט אויפן דאך…"),li,G,20,11)+TXT(x2,170,R("…it runs down to the drain ✓","…והמים יורדין לביב ✓","…און עס רינט אראפ אין קאנאל ✓"),li,G,26,11);
+ h+=ROW(186,R("A courtyard and its porch together make up the 4 amos","החצר והאכסדרה מצטרפין לארבע אמות","דער הויף און די אכסדרה (א פארטש) ווערן צוזאמגערעכנט צו 4 אמות"),li,BL);
  return SV(h,228)}
 // 8:11
-function e811(li){let h=TTL(R("Two upper apartments facing each other","שתי דיוטאות זו כנגד זו","צוויי אויבערשטע וואוינונגען אנטקעגן"),li);
+function e811(li){let h=TTL(R("Two upper apartments facing each other","שתי דיוטאות זו כנגד זו","צוויי אויבערשטע וואוינונגען איבער א קליינעם הויף"),li);
  const a=X(30,li,150),b=X(340,li,150);
  h+=`<rect x="${a}" y="56" width="150" height="80" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/><rect x="${b}" y="56" width="150" height="80" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/><rect x="180" y="126" width="160" height="10" fill="#eceff1" stroke="#90a4ae"/>`;
- h+=PIT2(a+75,100,0)+TXT(a+75,154,R("made a pit – may pour ✓","עשו עוקה – מותרין ✓","געמאכט א גרוב – מעג ✓"),li,G,20,11);
- h+=DRIP(b+75,96)+TXT(b+75,154,R("no pit – may not ✗","לא עשו – אסורין ✗","נישט געמאכט – אסור ✗"),li,RD,20,11);
- h+=TXT(260,110,R("small space between","בינתיים","קליין פלאץ צווישן"),li,"#607d8b",14,11);
+ h+=PIT2(a+75,100,0)+TXT(a+75,154,R("made a pit – may pour ✓","עשו עוקה – מותרין ✓","געמאכט א גריבל – מעג אויסגיסן ✓"),li,G,20,11);
+ h+=DRIP(b+75,96)+TXT(b+75,154,R("no pit – may not ✗","לא עשו – אסורין ✗","נישט געמאכט – טאר נישט ✗"),li,RD,20,11);
+ h+=TXT(260,110,R("small space between","בינתיים","א קליינער הויף"),li,"#607d8b",14,11);
  return SV(h,170)}
 // 9:1
-function e91(li){let h=TTL(R("All the roofs of the city","כל גגות העיר","אלע דעכער פון דער שטאט"),li);
+function e91(li){let h=TTL(R("All the roofs of the city","כל גגות העיר","טראגן פון איין דאך צום אנדערן"),li);
  [[60,80],[130,80],[200,64],[270,80],[340,80],[410,80]].forEach(([x,y],i)=>{const xx=li?520-x-60:x;h+=`<rect x="${xx}" y="${y}" width="60" height="${130-y}" fill="${i==2?"#ffcdd2":"#ffe0b2"}" stroke="#8d6e63"/><rect x="${xx-3}" y="${y-5}" width="66" height="6" fill="#8d6e63"/>`});
- h+=TXT(X(230,li),58,R("10 higher","גבוה עשרה","10 העכער"),li,RD,10,11);
- const rows=[[R("Rabbi Meir","רבי מאיר","רבי מאיר"),R("one domain – unless one is 10 higher or lower","רשות אחת – ובלבד שלא יהא גבוה או נמוך עשרה","איין רשות – חוץ ווען 10 העכער אדער נידעריגער"),GR],[R("Chachamim","חכמים","חכמים"),R("each roof is its own domain","כל אחד רשות בפני עצמו","יעדער דאך – א רשות פאר זיך"),GR],[R("Rabbi Shimon ✓","רבי שמעון ✓","רבי שמעון ✓"),R("roofs, yards, karpefs – one, for things there at nightfall","גגות, חצרות, קרפיפות – רשות אחת לכלים ששבתו לתוכן","דעכער, הויפן, קרפיפות – איינס, פאר כלים וואס זענען דארט ביי שבת"),G]];
+ h+=TXT(X(230,li),58,R("10 higher","גבוה עשרה","10 טפחים העכער"),li,RD,10,11);
+ const rows=[[R("Rabbi Meir","רבי מאיר","רבי מאיר"),R("one domain – unless one is 10 higher or lower","רשות אחת – ובלבד שלא יהא גבוה או נמוך עשרה","איין רשות, אויב נישט 10 טפחים העכער"),GR],[R("Chachamim","חכמים","חכמים"),R("each roof is its own domain","כל אחד רשות בפני עצמו","יעדער דאך – א רשות פאר זיך"),GR],[R("Rabbi Shimon ✓","רבי שמעון ✓","רבי שמעון ✓"),R("roofs, yards, karpefs – one, for things there at nightfall","גגות, חצרות, קרפיפות – רשות אחת לכלים ששבתו לתוכן","דעכער, הויפן, קרפיפות – איין רשות פאר כלים פון דארט"),G]];
  rows.forEach((r,i)=>{const y=146+i*36;h+=BOX(18,y,484,30,r[2],.05,8)+TXT(X(80,li),y+20,r[0],li,r[2],14,11)+TXT(X(300,li),y+20,r[1],li,"#37474f",50,11)});
- h+=TXT(260,268,R("Things that were in the house at nightfall – not allowed","ולא לכלים ששבתו בתוך הבית","כלים וואס זענען געווען אין הויז – נישט"),li,RD,66,11);
+ h+=TXT(260,268,R("Things that were in the house at nightfall – not allowed","ולא לכלים ששבתו בתוך הבית","נישט פאר כלים וואס זענען געווען אין הויז"),li,RD,66,11);
  return SV(h,280)}
 // 9:2
-function e92(li){let h=TTL(R("A big courtyard broken open into a small one","חצר גדולה שנפרצה לקטנה","א גרויסער חצר צעבראכן אין א קליינעם"),li);
+function e92(li){let h=TTL(R("A big courtyard broken open into a small one","חצר גדולה שנפרצה לקטנה","א גרויסער הויף איז אויפגעבראכן צו א קליינעם"),li);
  const bx=X(40,li,260),sx=X(300,li,140);h+=`<rect x="${bx}" y="54" width="260" height="96" fill="#e8f5e9" stroke="#8d6e63" stroke-width="3"/><rect x="${sx}" y="78" width="140" height="48" fill="#ffebee" stroke="#8d6e63" stroke-width="3"/>`;
  const gx=li?sx+140:sx;h+=`<line x1="${gx}" y1="80" x2="${gx}" y2="124" stroke="#fff" stroke-width="6"/>`;
- h+=TXT(bx+130,100,R("big – permitted ✓","גדולה – מותרת ✓","גרויסער – מותר ✓"),li,G,24,11)+TXT(bx+130,120,R("the gap is like its doorway","כפתחה של גדולה","די אפענונג ווי א טיר"),li,"#37474f",24,11)+TXT(sx+70,106,R("small – forbidden ✗","קטנה – אסורה ✗","קליינער – אסור ✗"),li,RD,14,11);
- h+=TXT(260,174,R("A courtyard broken open to the street:","חצר שנפרצה לרשות הרבים:","א הויף צעבראכן צו דער גאס:"),li,BL,60);
- h+=PAIR(184,R("Rabbi Eliezer","רבי אליעזר","רבי אליעזר"),R("it is now public – liable","כרשות הרבים – חייב","איז יעצט רשות הרבים – חייב"),GR,R("Chachamim ✓","חכמים ✓","חכמים ✓"),R("a karmelis – exempt (still forbidden)","ככרמלית – פטור אבל אסור","א כרמלית – פטור (אבער אסור)"),G,li);
+ h+=TXT(bx+130,100,R("big – permitted ✓","גדולה – מותרת ✓","דער גרויסער – מותר ✓"),li,G,24,11)+TXT(bx+130,120,R("the gap is like its doorway","כפתחה של גדולה","די אפענונג ווי א טיר"),li,"#37474f",24,11)+TXT(sx+70,106,R("small – forbidden ✗","קטנה – אסורה ✗","דער קליינער – אסור ✗"),li,RD,14,11);
+ h+=TXT(260,174,R("A courtyard broken open to the street:","חצר שנפרצה לרשות הרבים:","א הויף איז אויפגעבראכן צו דער גאס:"),li,BL,60);
+ h+=PAIR(184,R("Rabbi Eliezer","רבי אליעזר","רבי אליעזר"),R("it is now public – liable","כרשות הרבים – חייב","עס איז רשות הרבים – חייב"),GR,R("Chachamim ✓","חכמים ✓","חכמים ✓"),R("a karmelis – exempt (still forbidden)","ככרמלית – פטור אבל אסור","ווי א כרמלית – פטור, אבער אסור"),G,li);
  return SV(h,248)}
 // 9:3
 function e93(li){let h=TTL(R("Walls fell on Shabbos itself","נפרצה בשבת","די ווענט זענען אראפגעפאלן אום שבת"),li);
- const cx=X(110,li);const mx=li?-1:1;h+=`<rect x="${cx-70}" y="60" width="140" height="80" fill="#f5f5f5"/><path d="M${cx+mx*28} 60 H${cx-mx*70} V140 H${cx+mx*70} V96" fill="none" stroke="#8d6e63" stroke-width="5"/><path d="M${cx+mx*34} 60 H${cx+mx*70} V92" fill="none" stroke="${RD}" stroke-width="2.5" stroke-dasharray="4 5"/>`+[[46,72],[58,66],[62,80]].map(q=>`<rect x="${cx+mx*q[0]-4}" y="${q[1]-3}" width="8" height="6" fill="#bcaaa4" stroke="#8d6e63"/>`).join("")+TXT(cx-mx*8,118,R("broken at a corner","נפרצה בקרן זוית","אפגעבראכן א ווינקל"),li,RD,18,11);
- const a=X(220,li,282);h+=BOX(a,56,282,84,BL,.04,10)+TXT(a+141,80,R("also: a mavoi that lost its lechi or korah","וכן מבוי שניטלו קורותיו או לחייו","אויך: א מבוי וואס האט פארלוירן לחי אדער קורה"),li,BL,38,11)+TXT(a+141,104,R("from next Shabbos on – forbidden","לעתיד לבא – אסורין","פון קומענדיגן שבת – אסור"),li,RD,38,11)+TXT(a+141,126,R("and for this Shabbos?","ולאותה שבת?","און פאר דעם שבת?"),li,"#37474f",38,11);
- h+=PAIR(156,R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),R("this Shabbos still permitted","מותרין באותה שבת","דעם שבת נאך מותר"),GR,R("Rabbi Yosi ✓","רבי יוסי ✓","רבי יוסי ✓"),R("forbidden later → forbidden now","אסורין לעתיד – אסורין לאותה שבת","אסור שפעטער → אסור יעצט"),G,li);
+ const cx=X(110,li);const mx=li?-1:1;h+=`<rect x="${cx-70}" y="60" width="140" height="80" fill="#f5f5f5"/><path d="M${cx+mx*28} 60 H${cx-mx*70} V140 H${cx+mx*70} V96" fill="none" stroke="#8d6e63" stroke-width="5"/><path d="M${cx+mx*34} 60 H${cx+mx*70} V92" fill="none" stroke="${RD}" stroke-width="2.5" stroke-dasharray="4 5"/>`+[[46,72],[58,66],[62,80]].map(q=>`<rect x="${cx+mx*q[0]-4}" y="${q[1]-3}" width="8" height="6" fill="#bcaaa4" stroke="#8d6e63"/>`).join("")+TXT(cx-mx*8,118,R("broken at a corner","נפרצה בקרן זוית","א ווינקל איז אויפגעבראכן"),li,RD,18,11);
+ const a=X(220,li,282);h+=BOX(a,56,282,84,BL,.04,10)+TXT(a+141,80,R("also: a mavoi that lost its lechi or korah","וכן מבוי שניטלו קורותיו או לחייו","אזוי אויך א מבוי, אויב די לחי אדער קורה פאלט"),li,BL,38,11)+TXT(a+141,104,R("from next Shabbos on – forbidden","לעתיד לבא – אסורין","פון קומענדיגן שבת איז אסור"),li,RD,38,11)+TXT(a+141,126,R("and for this Shabbos?","ולאותה שבת?","און יענעם שבת אליין?"),li,"#37474f",38,11);
+ h+=PAIR(156,R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),R("this Shabbos still permitted","מותרין באותה שבת","יענעם שבת איז נאך מותר"),GR,R("Rabbi Yosi ✓","רבי יוסי ✓","רבי יוסי ✓"),R("forbidden later → forbidden now","אסורין לעתיד – אסורין לאותה שבת","דערנאך אסור – אויך יענעם שבת אסור"),G,li);
  return SV(h,218)}
-REPL({"8-9":[R("A tiny courtyard","חצר קטנה","א קליינער חצר"),e89],"8-10":[R("A covered drain","ביב קמור","א צוגעדעקטער קאנאל"),e810],"8-11":[R("Two apartments","שתי דיוטאות","צוויי וואוינונגען"),e811],"9-1":[R("The roofs","גגות העיר","די דעכער"),e91],"9-2":[R("Broken open","שנפרצה","צעבראכן"),e92],"9-3":[R("Fell on Shabbos","נפרצה בשבת","געפאלן אום שבת"),e93]},"eruvin");
+REPL({"8-9":[R("A tiny courtyard","חצר קטנה","א קליינער הויף"),e89],"8-10":[R("A covered drain","ביב קמור","א צוגעדעקטער קאנאל (סוער דריין)"),e810],"8-11":[R("Two apartments","שתי דיוטאות","צוויי וואוינונגען, איין הויף"),e811],"9-1":[R("The roofs","גגות העיר","טראגן אויף די דעכער"),e91],"9-2":[R("Broken open","שנפרצה","די וואנט איז אויפגעבראכן"),e92],"9-3":[R("Fell on Shabbos","נפרצה בשבת","די וואנט פאלט אום שבת"),e93]},"eruvin");
 })();
 
 // Dec 21 (n) – drawn replacements for emoji panels
@@ -1149,7 +1149,7 @@ const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",
 const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
 const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
 const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
-const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const fs=(s,base,max)=>s.length>max?Math.max(9,Math.round(base*max/s.length)):base;
 const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
 const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
 const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
@@ -1160,58 +1160,58 @@ const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4
 
 const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
 const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800});
-const ROW=(y,txt,li,c)=>BOX(18,y,484,30,c,.05,8)+TXT(260,y+20,txt,li,c,66,11);
-const PAIR=(y,t1,s1,c1,t2,s2,c2,li)=>{const a=X(18,li,236),b=X(266,li,236);return BOX(a,y,236,50,c1,.05,8)+TXT(a+118,y+20,t1,li,c1,30,11)+TXT(a+118,y+38,s1,li,"#37474f",32,11)+BOX(b,y,236,50,c2,.05,8)+TXT(b+118,y+20,t2,li,c2,30,11)+TXT(b+118,y+38,s2,li,"#37474f",32,11)};
+const ROW=(y,txt,li,c)=>BOX(18,y,484,30,c,.05,8)+TXT(260,y+20,txt,li,c,64,13);
+const PAIR=(y,t1,s1,c1,t2,s2,c2,li)=>{const a=X(18,li,236),b=X(266,li,236);return BOX(a,y,236,50,c1,.05,8)+TXT(a+118,y+20,t1,li,c1,30,13)+TXT(a+118,y+38,s1,li,"#37474f",32,13)+BOX(b,y,236,50,c2,.05,8)+TXT(b+118,y+20,t2,li,c2,30,13)+TXT(b+118,y+38,s2,li,"#37474f",32,13)};
 const TEF=(x,y)=>`<rect x="${x-11}" y="${y-11}" width="22" height="22" fill="#212121" stroke="#000"/><rect x="${x-15}" y="${y+11}" width="30" height="5" fill="#212121"/><path d="M${x+15} ${y+14} q16 4 12 22" fill="none" stroke="#212121" stroke-width="3"/>`;
 const PER=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="7" fill="#ffe0b2" stroke="#8d6e63"/><rect x="${x-8}" y="${y+8}" width="16" height="16" rx="4" fill="${c||"#fff"}" stroke="#90a4ae"/>`;
 const DOM=(li)=>{const a=X(30,li,200),b=X(290,li,200);return `<rect x="${a}" y="56" width="200" height="80" fill="#e3f2fd" stroke="${BL}" stroke-width="2"/><rect x="${b}" y="56" width="200" height="80" fill="#fff3e0" stroke="${GD}" stroke-width="2"/>`+TXT(a+100,74,R("private domain","רשות היחיד","רשות היחיד"),li,BL,20,11)+TXT(b+100,74,R("public domain","רשות הרבים","רשות הרבים"),li,GD,20,11)};
 // 10:1
 function e101(li){let h=TTL(R("Tefillin found lying in a field on Shabbos","המוצא תפילין","תפילין געפונען אין פעלד אום שבת"),li);
- [120,170,220].forEach(x=>h+=TEF(X(x,li),82));h+=TXT(X(170,li),126,R("don't leave them disgraced","שלא יהיו מבוזין","נישט לאזן ליגן אין בזיון"),li,"#37474f",24,11);
- const a=X(290,li,212);h+=BOX(a,54,212,84,BL,.05,10)+TXT(a+106,76,R("Old ones: wear them in","ישנות – מכניסן","אלטע: אריינטראגן אנגעטאן"),li,BL,26,11)+TXT(a+106,98,R("one pair at a time ✓","זוג זוג ✓","איין פאר יעדעס מאל ✓"),li,G,26,11)+TXT(a+106,120,R("Rabban Gamliel: two pairs","רבן גמליאל: שנים שנים","רבן גמליאל: צוויי פאר"),li,GR,26,11);
- h+=ROW(150,R("New ones – exempt: maybe they aren't real tefillin","חדשות – פטור","נייע – פטור: אפשר זענען עס נישט קיין תפילין"),li,GR);
- h+=PAIR(190,R("A big heap of them","מצאן צבתים או כריכות","א גרויסער הויפן"),R("guard them until dark, then bring","מחשיך עליהן ומביאן","היטן ביז נאכט, דערנאך ברענגען"),BL,R("In danger","בסכנה","ביי סכנה"),R("cover them and go","מכסן והולך לו","צודעקן און אוועקגיין"),RD,li);
+ [120,170,220].forEach(x=>h+=TEF(X(x,li),82));h+=TXT(X(170,li),126,R("don't leave them disgraced","שלא יהיו מבוזין","מ׳לאזט זיי נישט ליגן אין א בזיון"),li,"#37474f",24,11);
+ const a=X(290,li,212);h+=BOX(a,54,212,84,BL,.05,10)+TXT(a+106,76,R("Old ones: wear them in","ישנות – מכניסן","אלטע: מ׳ברענגט זיי אריין אנגעטון"),li,BL,26,11)+TXT(a+106,98,R("one pair at a time ✓","זוג זוג ✓","איין פאר יעדעס מאל ✓"),li,G,26,11)+TXT(a+106,120,R("Rabban Gamliel: two pairs","רבן גמליאל: שנים שנים","רבן גמליאל: צוויי פאר"),li,GR,26,11);
+ h+=ROW(150,R("New ones – exempt: maybe they aren't real tefillin","חדשות – פטור","נייע – פטור: אפשר זענען זיי נישט קיין תפילין"),li,GR);
+ h+=PAIR(190,R("A big heap of them","מצאן צבתים או כריכות","עס זענען דא אסאך"),R("guard them until dark, then bring","מחשיך עליהן ומביאן","ער ווארט ביז נאכט און ברענגט זיי"),BL,R("In danger","בסכנה","אין א צייט פון סכנה"),R("cover them and go","מכסן והולך לו","ער דעקט זיי צו און גייט אוועק"),RD,li);
  return SV(h,252)}
 // 10:2
 function e102(li){let h=TTL(R("Handing on, person to person","נותנן לחברו וחברו לחברו","איבערגעבן פון איינעם צום צווייטן"),li);
- [0,1,2,3,4].forEach(i=>{const x=X(70+i*95,li);h+=PER(x,70,"#c8e6c9");if(i<4)h+=`<line x1="${x+(li?-14:14)}" y1="84" x2="${X(70+(i+1)*95,li)-(li?-14:14)}" y2="84" stroke="${G}" stroke-width="2" stroke-dasharray="4 3"/>`+TXT((x+X(70+(i+1)*95,li))/2,78,R("< 4 amos","פחות מד׳","< 4 אמות"),li,G,8,11)});
- h+=ROW(108,R("Rabbi Shimon ✓: tefillin or a baby born in the field – even a hundred people","רבי שמעון ✓: וכן בנו – אפילו מאה","רבי שמעון ✓: תפילין אדער א קינד געבוירן אין פעלד – אפילו הונדערט"),li,G);
- h+=TXT(260,164,R("An ownerless barrel – even past the techum?","חבית של הפקר – אפילו חוץ לתחום?","א הפקר פאס – אפילו ווייטער פונעם תחום?"),li,BL,60);
- h+=PAIR(174,R("Rabbi Yehuda ✓","רבי יהודה ✓","רבי יהודה ✓"),R("yes – ownerless things have no techum","הפקר אין לו שביתה","יא – הפקר האט נישט קיין תחום"),G,R("Chachamim","חכמים","חכמים"),R("no further than its owner may walk","לא תהלך יותר מרגלי בעליה","נישט ווייטער ווי דער בעל הבית מעג גיין"),GR,li);
+ [0,1,2,3,4].forEach(i=>{const x=X(70+i*95,li);h+=PER(x,70,"#c8e6c9");if(i<4)h+=`<line x1="${x+(li?-14:14)}" y1="84" x2="${X(70+(i+1)*95,li)-(li?-14:14)}" y2="84" stroke="${G}" stroke-width="2" stroke-dasharray="4 3"/>`+TXT((x+X(70+(i+1)*95,li))/2,78,R("< 4 amos","פחות מד׳","ווייניגער פון 4"),li,G,8,11)});
+ h+=ROW(108,R("Rabbi Shimon ✓: tefillin or a baby born in the field – even a hundred people","רבי שמעון ✓: וכן בנו – אפילו מאה","רבי שמעון ✓: אזוי ברענגט מען תפילין אדער א קינד, אפילו דורך הונדערט"),li,G);
+ h+=TXT(260,164,R("An ownerless barrel – even past the techum?","חבית של הפקר – אפילו חוץ לתחום?","א פאס פון הפקר – אויך אויסערן תחום?"),li,BL,60);
+ h+=PAIR(174,R("Rabbi Yehuda ✓","רבי יהודה ✓","רבי יהודה ✓"),R("yes – ownerless things have no techum","הפקר אין לו שביתה","יא – הפקר האט נישט קיין תחום"),G,R("Chachamim","חכמים","חכמים"),R("no further than its owner may walk","לא תהלך יותר מרגלי בעליה","נאר 2000 אמות פון זיין פלאץ"),GR,li);
  return SV(h,236)}
 // 10:4
-function e104(li){let h=TTL(R("Standing in one domain, moving things in the other","עומד ברשות היחיד ומטלטל ברשות הרבים","שטיין אין איין רשות, רירן אין דער אנדערער"),li);
- h+=DOM(li);const a=X(30,li,200),b=X(290,li,200);h+=PER(a+170,96,"#bbdefb")+`<rect x="${b+20}" y="100" width="20" height="16" fill="#a1887f"/><line x1="${b+42}" y1="108" x2="${b+120}" y2="108" stroke="${G}" stroke-width="2"/>`+TXT(b+90,130,R("under 4 amos ✓","פחות מד׳ אמות ✓","אונטער 4 אמות ✓"),li,G,16,11);
- h+=ROW(150,R("Allowed – as long as nothing crosses from one domain to the other","מותר – ובלבד שלא יוציא מרשות לרשות","מותר – אבי מ׳טראגט נישט פון איין רשות אין דער אנדערער"),li,G);
- h+=ROW(186,R("A ledge outside the window: may put things on it and take from it","זיז שלפני חלון – נותנין עליו ונוטלין ממנו","א שטיקל פארן פענסטער: מ׳מעג אויפלייגן און אראפנעמען"),li,BL);
+function e104(li){let h=TTL(R("Standing in one domain, moving things in the other","עומד ברשות היחיד ומטלטל ברשות הרבים","שטיין אין איין רשות און רירן זאכן אין א צווייטן"),li);
+ h+=DOM(li);const a=X(30,li,200),b=X(290,li,200);h+=PER(a+170,96,"#bbdefb")+`<rect x="${b+20}" y="100" width="20" height="16" fill="#a1887f"/><line x1="${b+42}" y1="108" x2="${b+120}" y2="108" stroke="${G}" stroke-width="2"/>`+TXT(b+90,130,R("under 4 amos ✓","פחות מד׳ אמות ✓","ווייניגער פון 4 אמות ✓"),li,G,16,11);
+ h+=ROW(150,R("Allowed – as long as nothing crosses from one domain to the other","מותר – ובלבד שלא יוציא מרשות לרשות","מ׳מעג, אבי מ׳טראגט נישט פון איין רשות אין צווייטן"),li,G);
+ h+=ROW(186,R("A ledge outside the window: may put things on it and take from it","זיז שלפני חלון – נותנין עליו ונוטלין ממנו","א ברעטל פאר א פענסטער: מ׳מעג ארויפלייגן און אראפנעמען"),li,BL);
  return SV(h,228)}
 // 10:5
-function e105(li){let h=TTL(R("What leaves his body counts as carrying","כהוצאה","וואס גייט ארויס פונעם גוף – ווי ארויסטראגן"),li);
+function e105(li){let h=TTL(R("What leaves his body counts as carrying","כהוצאה","וואס גייט ארויס פונעם גוף איז ווי ארויסטראגן"),li);
  h+=DOM(li);h+=`<line x1="${X(236,li)}" y1="106" x2="${X(284,li)}" y2="106" stroke="${RD}" stroke-width="3"/>`+TXT(260,98,"✗",li,RD,2,16);
- h+=TXT(X(130,li),112,R("standing here…","עומד כאן…","שטייט דא…"),li,"#37474f",16,11)+TXT(X(390,li),112,R("…not into there","…לא לשם","…נישט אהין"),li,"#37474f",16,11);
- h+=ROW(150,R("Not from one domain into the other – nor spitting","לא מרשות לרשות – וכן לא ירוק","נישט פון איין רשות אין דער אנדערער – אויך נישט שפייען"),li,RD);
- h+=ROW(186,R("Rabbi Yehuda: once gathered in his mouth – not 4 amos (not the halacha)","רבי יהודה: משנתלש רוקו – לא יהלך ד׳ אמות (אין הלכה כמותו)","רבי יהודה: שוין אין מויל – נישט 4 אמות (נישט די הלכה)"),li,GR);
+ h+=TXT(X(130,li),112,R("standing here…","עומד כאן…","ער שטייט דא…"),li,"#37474f",16,11)+TXT(X(390,li),112,R("…not into there","…לא לשם","…טאר נישט אהין"),li,"#37474f",16,11);
+ h+=ROW(150,R("Not from one domain into the other – nor spitting","לא מרשות לרשות – וכן לא ירוק","מ׳טאר נישט מטיל מים זיין אדער שפייען אין א צווייטן רשות"),li,RD);
+ h+=ROW(186,R("Rabbi Yehuda: once gathered in his mouth – not 4 amos (not the halacha)","רבי יהודה: משנתלש רוקו – לא יהלך ד׳ אמות (אין הלכה כמותו)","רבי יהודה: מיט שפייעכץ אין מויל נישט גיין 4 אמות (נישט הלכה)"),li,GR);
  return SV(h,228)}
 // 10:6
-function e106(li){let h=TTL(R("Drinking across domains","ישתה ברשות הרבים","טרינקען פון אן אנדערער רשות"),li);
+function e106(li){let h=TTL(R("Drinking across domains","ישתה ברשות הרבים","טרינקען וואסער פון א צווייטן רשות"),li);
  [[18,0],[266,1]].forEach(([x0,ok])=>{const x=X(x0,li,236),f=u=>x+(li?236-u:u),c=ok?G:RD;
   h+=`<rect x="${li?x+118:x}" y="56" width="118" height="92" fill="#e3f2fd" stroke="${BL}" stroke-width="1.5"/><rect x="${li?x:x+118}" y="56" width="118" height="92" fill="#fff3e0" stroke="${GD}" stroke-width="1.5"/>`+TXT(f(59),72,R("private","רשות היחיד","רשות היחיד"),li,BL,14,11)+TXT(f(177),72,R("public","רשות הרבים","רשות הרבים"),li,GD,14,11);
   h+=`<path d="M${f(192)} 118 h${li?-26:26} l${li?4:-4} 24 h${li?18:-18}Z" fill="#90caf9" stroke="#1e88e5" stroke-width="2"/>`;
   if(ok)h+=`<line x1="${f(98)}" y1="142" x2="${f(122)}" y2="120" stroke="#5d4037" stroke-width="7" stroke-linecap="round"/><line x1="${f(122)}" y1="120" x2="${f(160)}" y2="102" stroke="#42a5f5" stroke-width="14" stroke-linecap="round"/><circle cx="${f(176)}" cy="100" r="10" fill="#ffe0b2" stroke="#8d6e63" stroke-width="2"/>`;
   else h+=`<line x1="${f(62)}" y1="118" x2="${f(62)}" y2="142" stroke="#5d4037" stroke-width="7" stroke-linecap="round"/><line x1="${f(62)}" y1="100" x2="${f(62)}" y2="118" stroke="#42a5f5" stroke-width="14" stroke-linecap="round"/><circle cx="${f(62)}" cy="86" r="9" fill="#ffe0b2" stroke="#8d6e63" stroke-width="2"/><path d="M${f(74)} 92 Q${f(140)} 74 ${f(200)} 112" fill="none" stroke="${RD}" stroke-width="2.5" stroke-dasharray="6 5"/>`;
-  h+=TXT(x+118,164,ok?R("head and most of his body are there ✓","ראשו ורובו שם ✓","קאפ און רוב גוף זענען דארט ✓"):R("he stands here and drinks there ✗","עומד כאן ושותה שם ✗","ער שטייט דא און טרינקט דארט ✗"),li,c,36,12)});
- h+=PAIR(178,R("Roof-gutter","מזחלה","דאך־רינע"),R("catch only below 10 tefachim","למטה מעשרה טפחים","נאר אונטער 10 טפחים"),GD,R("Spout","צינור","רער"),R("drink any way","מכל מקום שותה","מ׳מעג טרינקען אויף יעדן אופן"),G,li);
+  h+=TXT(x+118,164,ok?R("head and most of his body are there ✓","ראשו ורובו שם ✓","דער קאפ מיט רוב גוף איז דארט ✓"):R("he stands here and drinks there ✗","עומד כאן ושותה שם ✗","ער שטייט דא און טרינקט דארט ✗"),li,c,36,12)});
+ h+=PAIR(178,R("Roof-gutter","מזחלה","א דאך־רינע (גאטער)"),R("catch only below 10 tefachim","למטה מעשרה טפחים","מ׳מעג נאר אונטער 10 טפחים"),GD,R("Spout","צינור","א רער"),R("drink any way","מכל מקום שותה","מ׳מעג טרינקען אויף יעדן אופן"),G,li);
  return SV(h,240)}
 // 10:7
-function e107(li){let h=TTL(R("A 10-tefach pit or heap in the street","בור ואשפה ברשות הרבים","א גרוב אדער הויפן פון 10 אין גאס"),li);
+function e107(li){let h=TTL(R("A 10-tefach pit or heap in the street","בור ואשפה ברשות הרבים","א בור אדער א הויפן מיסט אין גאס, 10 טפחים הויך"),li);
  h+=`<rect x="20" y="150" width="480" height="10" fill="#bcaaa4"/>`;
  const a=X(60,li,180),b=X(300,li,180);
- h+=`<rect x="${a+20}" y="56" width="40" height="94" fill="#eceff1" stroke="#90a4ae"/><rect x="${a+56}" y="80" width="8" height="18" fill="#90caf9"/><rect x="${a+90}" y="110" width="60" height="40" fill="#d7ccc8" stroke="#5d4037" stroke-width="2"/><rect x="${a+98}" y="118" width="44" height="26" fill="#90caf9"/>`+TXT(a+120,104,R("rim 10 high","חוליה עשרה","ראנד 10 הויך"),li,"#5d4037",12,11);
- h+=`<rect x="${b+20}" y="56" width="40" height="94" fill="#eceff1" stroke="#90a4ae"/><rect x="${b+56}" y="80" width="8" height="18" fill="#90caf9"/><path d="M${b+80} 150 Q${b+120} 96 ${b+160} 150Z" fill="#a1887f" stroke="#5d4037"/>`+TXT(b+120,104,R("heap 10 high","אשפה עשרה","הויפן 10 הויך"),li,"#5d4037",12,11);
- h+=TXT(a+90,180,R("draw water from the window above ✓","ממלאין מחלון שעל גביו ✓","שעפן פונעם פענסטער אויבן ✓"),li,G,26,11)+TXT(b+90,180,R("pour water onto it from the window ✓","שופכין לתוכה מים ✓","גיסן וואסער דערויף ✓"),li,G,26,11);
- h+=ROW(196,R("10 tefachim high makes it a private domain of its own","גבוה עשרה – רשות היחיד בפני עצמה","10 טפחים הויך – א רשות היחיד פאר זיך"),li,BL);
+ h+=`<rect x="${a+20}" y="56" width="40" height="94" fill="#eceff1" stroke="#90a4ae"/><rect x="${a+56}" y="80" width="8" height="18" fill="#90caf9"/><rect x="${a+90}" y="110" width="60" height="40" fill="#d7ccc8" stroke="#5d4037" stroke-width="2"/><rect x="${a+98}" y="118" width="44" height="26" fill="#90caf9"/>`+TXT(a+120,104,R("rim 10 high","חוליה עשרה","דער ראנד 10 הויך"),li,"#5d4037",12,11);
+ h+=`<rect x="${b+20}" y="56" width="40" height="94" fill="#eceff1" stroke="#90a4ae"/><rect x="${b+56}" y="80" width="8" height="18" fill="#90caf9"/><path d="M${b+80} 150 Q${b+120} 96 ${b+160} 150Z" fill="#a1887f" stroke="#5d4037"/>`+TXT(b+120,104,R("heap 10 high","אשפה עשרה","הויפן מיסט 10 הויך"),li,"#5d4037",12,11);
+ h+=TXT(a+90,180,R("draw water from the window above ✓","ממלאין מחלון שעל גביו ✓","מ׳מעג שעפן פון א פענסטער אויבן ✓"),li,G,26,11)+TXT(b+90,180,R("pour water onto it from the window ✓","שופכין לתוכה מים ✓","מ׳מעג אויסגיסן וואסער דערויף ✓"),li,G,26,11);
+ h+=ROW(196,R("10 tefachim high makes it a private domain of its own","גבוה עשרה – רשות היחיד בפני עצמה","עס איז 10 טפחים הויך, איז עס א רשות היחיד פאר זיך"),li,BL);
  return SV(h,238)}
-REPL({"10-1":[R("Tefillin in a field","המוצא תפילין","תפילין אין פעלד"),e101],"10-2":[R("Person to person","מיד ליד","פון האנט צו האנט"),e102],"10-4":[R("Across domains","מרשות לרשות","פון רשות צו רשות"),e104],"10-5":[R("Like carrying","כהוצאה","ווי ארויסטראגן"),e105],"10-6":[R("Drinking","השתיה","טרינקען"),e106],"10-7":[R("Pit and heap","בור ואשפה","גרוב און הויפן"),e107]},"eruvin");
+REPL({"10-1":[R("Tefillin in a field","המוצא תפילין","תפילין אין פעלד"),e101],"10-2":[R("Person to person","מיד ליד","פון האנט צו האנט"),e102],"10-4":[R("Across domains","מרשות לרשות","פון רשות צו רשות"),e104],"10-5":[R("Like carrying","כהוצאה","שפייען פון רשות צו רשות"),e105],"10-6":[R("Drinking","השתיה","טרינקען פון רשות צו רשות"),e106],"10-7":[R("Pit and heap","בור ואשפה","א בור און א הויפן מיסט"),e107]},"eruvin");
 })();
 
 // Dec 21 (o) – drawn replacements for emoji panels
@@ -1227,7 +1227,7 @@ const G="#2e7d32",RD="#c62828",BL="#1d3e7a",GD="#b8860b",GR="#555",BR="#8d6e63",
 const X=(x,li,w=0)=>li?520-x-w:x;               // mirror for he/yi
 const AR=(x1,y1,x2,y2,c="#555")=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
 const LN=(x1,y1,x2,y2,c="#888",w=2.5,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
-const fs=(s,base,max)=>s.length>max?Math.max(12,Math.round(base*max/s.length)):base;
+const fs=(s,base,max)=>s.length>max?Math.max(9,Math.round(base*max/s.length)):base;
 const DOC=(x,y,s=1,c=GD)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fffbe9" stroke="${c}" stroke-width="2.2"/><line x1="-8" y1="-8" x2="8" y2="-8" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="-1" x2="8" y2="-1" stroke="${c}" stroke-width="1.6"/><line x1="-8" y1="6" x2="4" y2="6" stroke="${c}" stroke-width="1.6"/></g>`;
 const OK=(x,y)=>T(x,y,"✓",{fs:24,c:G,fw:900}), NO=(x,y)=>T(x,y,"✗",{fs:24,c:RD,fw:900});
 const P=(x,y,c,lab,li,sz=15)=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><path d="M${x-9} ${y+10} Q${x} ${y-2} ${x+9} ${y+10}" fill="${c}"/>`+(lab?T(x,y+34,L(lab,li),{fs:sz,c}):"");
@@ -1238,59 +1238,336 @@ const LEAF=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 14 L0 -4 M0 4
 
 const REPL=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f={fig:{t:a[0],svg:a[1]}};const i=s.findIndex(v=>v&&v.fig);if(i>=0)s[i]=f;else s.push(f)})});
 const TXT=(x,y,r,li,c,mx,b)=>T(x,y,L(r,li),{fs:fs(L(r,li),b||12,mx),c:c,fw:800});
-const ROW=(y,txt,li,c)=>BOX(18,y,484,30,c,.05,8)+TXT(260,y+20,txt,li,c,66,11);
-const PAIR=(y,t1,s1,c1,t2,s2,c2,li)=>{const a=X(18,li,236),b=X(266,li,236);return BOX(a,y,236,50,c1,.05,8)+TXT(a+118,y+20,t1,li,c1,30,11)+TXT(a+118,y+38,s1,li,"#37474f",32,11)+BOX(b,y,236,50,c2,.05,8)+TXT(b+118,y+20,t2,li,c2,30,11)+TXT(b+118,y+38,s2,li,"#37474f",32,11)};
+const ROW=(y,txt,li,c)=>BOX(18,y,484,30,c,.05,8)+TXT(260,y+20,txt,li,c,64,13);
+const PAIR=(y,t1,s1,c1,t2,s2,c2,li)=>{const a=X(18,li,236),b=X(266,li,236);return BOX(a,y,236,50,c1,.05,8)+TXT(a+118,y+20,t1,li,c1,30,13)+TXT(a+118,y+38,s1,li,"#37474f",32,13)+BOX(b,y,236,50,c2,.05,8)+TXT(b+118,y+20,t2,li,c2,30,13)+TXT(b+118,y+38,s2,li,"#37474f",32,13)};
 const DOOR=(x,y,c)=>`<rect x="${x-22}" y="${y-34}" width="44" height="68" fill="${c||"#d7a86e"}" stroke="#6d4c41" stroke-width="2"/><circle cx="${x+12}" cy="${y}" r="3" fill="#4e342e"/>`;
 const BOLT=(x,y,knob)=>`<rect x="${x-30}" y="${y-4}" width="60" height="8" rx="3" fill="#78909c" stroke="#455a64"/>`+(knob?`<circle cx="${x-34}" cy="${y}" r="7" fill="#455a64"/>`:"");
 const GRID=(y,rows,li)=>{let h="";const W=[224,130,130];rows.forEach((r,i)=>{let x=18;r.forEach((c,j)=>{const xx=li?520-x-W[j]:x;h+=`<rect x="${xx}" y="${y+i*30}" width="${W[j]}" height="30" fill="${i==0?"#e8eaf6":"#fff"}" stroke="#90a4ae"/>`+TXT(xx+W[j]/2,y+i*30+20,c[0],li,c[1]||"#37474f",W[j]/6.6,11);x+=W[j]});});return h};
 // 10:8
-function e108(li){let h=TTL(R("A tree whose branches reach the ground","אילן שהוא מסך על הארץ","א בוים וואס די צווייגן גייען ביז דער ערד"),li);
- const cx=X(130,li);h+=`<rect x="${cx-6}" y="60" width="12" height="70" fill="#6d4c41"/><path d="M${cx-90} 128 Q${cx} 20 ${cx+90} 128" fill="#a5d6a7" fill-opacity=".7" stroke="#2e7d32" stroke-width="2"/><rect x="${cx-100}" y="130" width="200" height="6" fill="#a1887f"/>`+TXT(cx,154,R("branches under 3 tefachim from the ground","נופו פחות משלשה טפחים","צווייגן אונטער 3 טפחים פון דער ערד"),li,G,26,11);
- const a=X(270,li,232);h+=BOX(a,56,232,50,G,.05,8)+TXT(a+116,76,R("they are like walls","כמחיצה","זיי זענען ווי ווענט"),li,G,28,11)+TXT(a+116,94,R("may carry underneath ✓","מטלטלין תחתיו ✓","מ׳מעג טראגן אונטער ✓"),li,"#37474f",28,11);
- h+=BOX(a,112,232,50,RD,.05,8)+TXT(a+116,132,R("roots 3 tefachim high","שרשיו גבוהין שלשה","ווארצלען 3 טפחים הויך"),li,RD,28,11)+TXT(a+116,150,R("don't sit on them ✗","לא ישב עליהן ✗","נישט זיצן דערויף ✗"),li,"#37474f",28,11);
- h+=ROW(172,R("Loose door, thorns, mats close a gap only if off the ground","אין נועלין בהן – אלא אם כן גבוהים מן הארץ","פארמאכן מיט א לויזע טיר, דערנער אדער מאטעס – נאר ווען זיי הענגען איבער דער ערד"),li,BL);
+function e108(li){let h=TTL(R("A tree whose branches reach the ground","אילן שהוא מסך על הארץ","א בוים וואס זיינע צווייגן הענגען אראפ צו דער ערד"),li);
+ const cx=X(130,li);h+=`<rect x="${cx-6}" y="60" width="12" height="70" fill="#6d4c41"/><path d="M${cx-90} 128 Q${cx} 20 ${cx+90} 128" fill="#a5d6a7" fill-opacity=".7" stroke="#2e7d32" stroke-width="2"/><rect x="${cx-100}" y="130" width="200" height="6" fill="#a1887f"/>`+TXT(cx,154,R("branches under 3 tefachim from the ground","נופו פחות משלשה טפחים","ווייניגער פון 3 טפחים פון דער ערד"),li,G,26,11);
+ const a=X(270,li,232);h+=BOX(a,56,232,50,G,.05,8)+TXT(a+116,76,R("they are like walls","כמחיצה","די צווייגן זענען ווי ווענט"),li,G,28,11)+TXT(a+116,94,R("may carry underneath ✓","מטלטלין תחתיו ✓","מ׳מעג טראגן אונטער אים ✓"),li,"#37474f",28,11);
+ h+=BOX(a,112,232,50,RD,.05,8)+TXT(a+116,132,R("roots 3 tefachim high","שרשיו גבוהין שלשה","ווארצלען 3 טפחים הויך"),li,RD,28,11)+TXT(a+116,150,R("don't sit on them ✗","לא ישב עליהן ✗","מ׳טאר נישט זיצן דערויף ✗"),li,"#37474f",28,11);
+ h+=ROW(172,R("Loose door, thorns, mats close a gap only if off the ground","אין נועלין בהן – אלא אם כן גבוהים מן הארץ","מיט א לויזע טיר, דערנער אדער געפלאכטענע דעקעס פארמאכט מען נאר אויב זיי הענגען איבער דער ערד"),li,BL);
  return SV(h,214)}
 // 10:9
-function e109(li){let h=TTL(R("Opening a lock in the other domain","ויפתח ברשות הרבים","עפענען א שלאס אין דער אנדערער רשות"),li);
- h+=DOOR(X(260,li),96)+`<rect x="${X(140,li)-60}" y="64" width="120" height="66" fill="#e3f2fd" stroke="${BL}"/><rect x="${X(380,li)-60}" y="64" width="120" height="66" fill="#fff3e0" stroke="${GD}"/>`+TXT(X(140,li),102,R("stands here","עומד כאן","שטייט דא"),li,BL,14,11)+TXT(X(380,li),102,R("lock is there","המנעול שם","דער שלאס דארט"),li,GD,14,11);
+function e109(li){let h=TTL(R("Opening a lock in the other domain","ויפתח ברשות הרבים","שטיין אין איין רשות און אויפשליסן אין א צווייטן"),li);
+ h+=DOOR(X(260,li),96)+`<rect x="${X(140,li)-60}" y="64" width="120" height="66" fill="#e3f2fd" stroke="${BL}"/><rect x="${X(380,li)-60}" y="64" width="120" height="66" fill="#fff3e0" stroke="${GD}"/>`+TXT(X(140,li),102,R("stands here","עומד כאן","ער שטייט דא"),li,BL,14,11)+TXT(X(380,li),102,R("lock is there","המנעול שם","דער שלאס איז דארט"),li,GD,14,11);
  h+=PAIR(146,R("Rabbi Meir","רבי מאיר","רבי מאיר"),R("only with a 10-tefach partition","אלא אם כן עשה מחיצה עשרה","נאר מיט א מחיצה פון 10"),GR,R("Chachamim ✓","חכמים ✓","חכמים ✓"),R("allowed – as in the Yerushalayim market","מעשה בשוק של פטמין","מותר – ווי אינעם מארק אין ירושלים"),G,li);
- h+=TXT(260,222,R("Which market? The butchers' – Rabbi Yosi: the wool-sellers'","שוק של פטמין – רבי יוסי: של צמרים","וועלכער מארק? פון די קצבים – רבי יוסי: דער וואל־מארק"),li,"#607d8b",66,11);
+ h+=TXT(260,222,R("Which market? The butchers' – Rabbi Yosi: the wool-sellers'","שוק של פטמין – רבי יוסי: של צמרים","וועלכער מארק? פון די קצבים. רבי יוסי: דער מארק פון וואל"),li,"#607d8b",66,11);
  return SV(h,234)}
 // 10:10
-function e1010(li){let h=TTL(R("A loose bolt with a knob on top","נגר שיש בראשו גלוסטרא","א לויזער ריגל מיט א קנויף אויבן"),li);
+function e1010(li){let h=TTL(R("A loose bolt with a knob on top","נגר שיש בראשו גלוסטרא","א לויזער ריגל מיט א דיקן קאפ – מעג מען פארשליסן?"),li);
  h+=DOOR(X(90,li),94)+BOLT(X(170,li),94,1)+TXT(X(170,li),126,R("bolt with a knob","נגר עם גלוסטרא","ריגל מיט א קנויף"),li,"#455a64",18,11);
- const a=X(250,li,252);h+=BOX(a,56,252,76,BL,.04,10)+TXT(a+126,80,R("Same story in Teverya –","אותו מעשה בטבריא –","די זעלבע מעשה אין טבריה –"),li,BL,32,11)+TXT(a+126,102,R("each remembers it the other way!","כל אחד זוכר להיפך!","יעדער געדענקט פארקערט!"),li,"#37474f",32,11)+TXT(a+126,122,R("(Rabban Gamliel and the elders)","רבן גמליאל והזקנים","(רבן גמליאל מיט די זקנים)"),li,"#607d8b",32,11);
- h+=PAIR(146,R("Rabbi Eliezer","רבי אליעזר","רבי אליעזר"),R("forbidden","אוסר","אסור"),GR,R("Rabbi Yosi ✓","רבי יוסי ✓","רבי יוסי ✓"),R("permitted","מתיר","מותר"),G,li);
+ const a=X(250,li,252);h+=BOX(a,56,252,76,BL,.04,10)+TXT(a+126,80,R("Same story in Teverya –","אותו מעשה בטבריא –","א מעשה אין טבריה –"),li,BL,32,11)+TXT(a+126,102,R("each remembers it the other way!","כל אחד זוכר להיפך!","יעדער דערציילט עס אנדערש"),li,"#37474f",32,13)+TXT(a+126,122,R("(Rabban Gamliel and the elders)","רבן גמליאל והזקנים","(רבן גמליאל מיט די זקנים)"),li,"#607d8b",32,11);
+ h+=PAIR(146,R("Rabbi Eliezer","רבי אליעזר","רבי אליעזר"),R("forbidden","אוסר","מ׳טאר נישט"),GR,R("Rabbi Yosi ✓","רבי יוסי ✓","רבי יוסי ✓"),R("permitted","מתיר","מ׳מעג"),G,li);
  return SV(h,208)}
 // 10:11
-function e1011(li){let h=TTL(R("Bolts in the Mikdash and outside","במקדש ובמדינה","ריגלען אין מקדש און אינדרויסן"),li);
- h+=GRID(54,[[R("","",""),],[R("tied, dragging bolt","נגר הנגרר","צוגעבונדענער ריגל")],[R("loose bolt","המונח","לויזער ריגל")]].map((r,i)=>i==0?[[R("","",""),BL],[R("Mikdash","מקדש","מקדש"),BL],[R("outside","מדינה","אינדרויסן"),BL]]:i==1?[[r[0]],[R("✓","✓","✓"),G],[R("✗","✗","✗"),RD]]:[[r[0]],[R("✗","✗","✗"),RD],[R("✗","✗","✗"),RD]]),li);
- h+=ROW(154,R("Tanna Kamma: in the Mikdash a tied bolt ✓, a loose one still ✗","תנא קמא: אין שבות במקדש – אבל המונח אסור","תנא קמא: קיין שבות אינעם מקדש – אבער א לויזער איז אסור"),li,GR);
- h+=ROW(190,R("Rabbi Yehuda ✓: loose – allowed in the Mikdash; tied – even outside","רבי יהודה ✓: המונח מותר במקדש, והנגרר במדינה ✓","רבי יהודה ✓: לויזער – מותר אינעם מקדש; צוגעבונדענער – אפילו אינדרויסן"),li,G);
+function e1011(li){let h=TTL(R("Bolts in the Mikdash and outside","במקדש ובמדינה","פארשליסן מיט א ריגל (באלט) אין מקדש און אינדרויסן"),li);
+ h+=GRID(54,[[R("","",""),],[R("tied, dragging bolt","נגר הנגרר","א צוגעבונדענער ריגל")],[R("loose bolt","המונח","א לויזער ריגל")]].map((r,i)=>i==0?[[R("","",""),BL],[R("Mikdash","מקדש","מקדש"),BL],[R("outside","מדינה","אינדרויסן"),BL]]:i==1?[[r[0]],[R("✓","✓","✓"),G],[R("✗","✗","✗"),RD]]:[[r[0]],[R("✗","✗","✗"),RD],[R("✗","✗","✗"),RD]]),li);
+ h+=ROW(154,R("Tanna Kamma: in the Mikdash a tied bolt ✓, a loose one still ✗","תנא קמא: אין שבות במקדש – אבל המונח אסור","תנא קמא: א צוגעבונדענער מעג מען אין מקדש, א לויזער בכלל נישט"),li,GR);
+ h+=ROW(190,R("Rabbi Yehuda ✓: loose – allowed in the Mikdash; tied – even outside","רבי יהודה ✓: המונח מותר במקדש, והנגרר במדינה ✓","רבי יהודה ✓: א לויזער מעג מען אין מקדש, א צוגעבונדענער אויך אינדרויסן"),li,G);
  return SV(h,232)}
 // 10:13
-function e1013(li){let h=TTL(R("In the Mikdash – only a rabbinic rule is set aside","מחזירין רטיה במקדש","אינעם מקדש – נאר א דרבנן ווערט דוחה"),li);
+function e1013(li){let h=TTL(R("In the Mikdash – only a rabbinic rule is set aside","מחזירין רטיה במקדש","אין מקדש האט מען מתיר געווען נאר אן איסור דרבנן"),li);
  h+=GRID(54,[[[R("","",""),BL],[R("Mikdash","מקדש","מקדש"),BL],[R("outside","מדינה","אינדרויסן"),BL]],
-  [[R("putting a bandage back","מחזירין רטיה","צוריקלייגן א פלאסטער")],[R("✓","✓","✓"),G],[R("✗","✗","✗"),RD]],
-  [[R("tying a harp string back","קושרין נימא","צובינדן א סטרונע")],[R("✓","✓","✓"),G],[R("✗","✗","✗"),RD]],
-  [[R("removing a wart by hand","חותכין יבלת ביד","א יבלת – מיט דער האנט")],[R("✓","✓","✓"),G],[R("✗","✗","✗"),RD]]],li);
- h+=ROW(184,R("The first time, or with a tool – forbidden in both","בתחלה, או בכלי – כאן וכאן אסור","דאס ערשטע מאל, אדער מיט א כלי – ביידע אסור"),li,RD);
+  [[R("putting a bandage back","מחזירין רטיה","צוריקלייגן א באנדידזש")],[R("✓","✓","✓"),G],[R("✗","✗","✗"),RD]],
+  [[R("tying a harp string back","קושרין נימא","צובינדן א סטרונע פון א כלי שיר")],[R("✓","✓","✓"),G],[R("✗","✗","✗"),RD]],
+  [[R("removing a wart by hand","חותכין יבלת ביד","א יבלת (א ווארצל) – מיט דער האנט")],[R("✓","✓","✓"),G],[R("✗","✗","✗"),RD]]],li);
+ h+=ROW(184,R("The first time, or with a tool – forbidden in both","בתחלה, או בכלי – כאן וכאן אסור","צום ערשטן מאל, אדער מיט א כלי – אסור דא און דארט"),li,RD);
  return SV(h,226)}
 // 10:14
 function e1014(li){let h=TTL(R("More Mikdash leniencies","כהן שלקה באצבעו","נאך קולות אינעם מקדש"),li);
- h+=PAIR(54,R("Reed-grass on a kohen's hurt finger","כורך עליה גמי","גמי ארום א כהנ׳ס פינגער"),R("Mikdash ✓, outside ✗","במקדש ✓, במדינה ✗","מקדש ✓, אינדרויסן ✗"),G,R("To draw out blood","להוציא דם","ארויסציען בלוט"),R("both ✗ – it is healing","כאן וכאן אסור","ביידע ✗ – ס׳איז רפואה"),RD,li);
- h+=ROW(116,R("Salt sprinkled on the ramp so no one slips ✓","בוזקין מלח על גבי כבש שלא יחליקו ✓","מ׳שיט זאלץ אויפן כבש כדי מ׳זאל נישט אויסגליטשן ✓"),li,G);
+ h+=PAIR(54,R("Reed-grass on a kohen's hurt finger","כורך עליה גמי","גמי (א גראז) ארום א כהנ׳ס פינגער"),R("Mikdash ✓, outside ✗","במקדש ✓, במדינה ✗","מקדש ✓, אינדרויסן ✗"),G,R("To draw out blood","להוציא דם","ארויסציען בלוט"),R("both ✗ – it is healing","כאן וכאן אסור","אסור דא און דארט ✗"),RD,li);
+ h+=ROW(116,R("Salt sprinkled on the ramp so no one slips ✓","בוזקין מלח על גבי כבש שלא יחליקו ✓","מ׳שיט זאלץ אויפן כבש, די כהנים זאלן זיך נישט אויסגליטשן ✓"),li,G);
  const a=X(18,li,236),b=X(266,li,236);
  const WH=(x)=>`<circle cx="${x}" cy="176" r="16" fill="none" stroke="#6d4c41" stroke-width="3"/><line x1="${x-16}" y1="176" x2="${x+16}" y2="176" stroke="#6d4c41" stroke-width="2"/><line x1="${x}" y1="160" x2="${x}" y2="192" stroke="#6d4c41" stroke-width="2"/>`;
- h+=BOX(a,154,236,62,G,.05,10)+WH(a+36)+TXT(a+140,178,R("Bor HaGolah, Bor HaGadol","בור הגולה ובור הגדול","בור הגולה, בור הגדול"),li,"#37474f",24,11)+TXT(a+140,200,R("wheel on Shabbos ✓","בגלגל בשבת ✓","מיטן ראד אום שבת ✓"),li,G,24,11);
- h+=BOX(b,154,236,62,GD,.05,10)+WH(b+36)+TXT(b+140,178,R("Be'er HaKar","באר הקר","באר הקר"),li,"#37474f",24,11)+TXT(b+140,200,R("only on Yom Tov","ביום טוב בלבד","נאר יום טוב"),li,GD,24,11);
+ h+=BOX(a,154,236,62,G,.05,10)+WH(a+36)+TXT(a+140,178,R("Bor HaGolah, Bor HaGadol","בור הגולה ובור הגדול","בור הגולה, בור הגדול"),li,"#37474f",24,11)+TXT(a+140,200,R("wheel on Shabbos ✓","בגלגל בשבת ✓","מ׳שעפט מיט א ראד אום שבת ✓"),li,G,24,11);
+ h+=BOX(b,154,236,62,GD,.05,10)+WH(b+36)+TXT(b+140,178,R("Be'er HaKar","באר הקר","באר הקר"),li,"#37474f",24,11)+TXT(b+140,200,R("only on Yom Tov","ביום טוב בלבד","מ׳שעפט מיט א ראד נאר יום טוב"),li,GD,24,11);
  return SV(h,228)}
 // 10:15
 function e1015(li){let h=TTL(R("A sheretz found in the Mikdash on Shabbos","שרץ שנמצא במקדש","א שרץ געפונען אינעם מקדש אום שבת"),li);
- h+=TXT(260,62,R("How to take it out?","במה מוציאין?","מיט וואס ארויסנעמען?"),li,BL,60);
- h+=PAIR(70,R("Rabbi Yochanan ben Beroka","רבי יוחנן בן ברוקה","רבי יוחנן בן ברוקה"),R("with his belt – remove the tumah fast","בהמיינו – שלא לשהות","מיט זיין גארטל – שנעל ארויס"),GR,R("Rabbi Yehuda ✓","רבי יהודה ✓","רבי יהודה ✓"),R("wooden tongs – don't spread tumah","בצבת של עץ – שלא לרבות","מיט א הילצערנע צוואנג – נישט מערן"),G,li);
- h+=TXT(260,142,R("From where?","מהיכן מוציאין?","פון וואו?"),li,BL,60);
- h+=PAIR(150,R("Rabbi Shimon ben Nanas","רבי שמעון בן ננס","רבי שמעון בן ננס"),R("Heichal, Ulam, up to the mizbe'ach","ההיכל, האולם, ובין האולם למזבח","היכל, אולם, ביז דעם מזבח"),GR,R("Rabbi Akiva ✓","רבי עקיבא ✓","רבי עקיבא ✓"),R("only where it's kares; elsewhere cover it","מקום שחייבין כרת; ושאר – כופין עליו","נאר וואו ס׳איז כרת; אנדערש – צודעקן"),G,li);
+ h+=TXT(260,62,R("How to take it out?","במה מוציאין?","מיט וואס נעמט מען אים ארויס?"),li,BL,60);
+ h+=PAIR(70,R("Rabbi Yochanan ben Beroka","רבי יוחנן בן ברוקה","רבי יוחנן בן ברוקה"),R("with his belt – remove the tumah fast","בהמיינו – שלא לשהות","מיט זיין גארטל, עס זאל נישט בלייבן"),GR,R("Rabbi Yehuda ✓","רבי יהודה ✓","רבי יהודה ✓"),R("wooden tongs – don't spread tumah","בצבת של עץ – שלא לרבות","מיט א הילצערנע צוואנג"),G,li);
+ h+=TXT(260,142,R("From where?","מהיכן מוציאין?","פון וואו נעמט מען אים ארויס?"),li,BL,60);
+ h+=PAIR(150,R("Rabbi Shimon ben Nanas","רבי שמעון בן ננס","רבי שמעון בן ננס"),R("Heichal, Ulam, up to the mizbe'ach","ההיכל, האולם, ובין האולם למזבח","נאר פון היכל, אולם, און ביזן מזבח"),GR,R("Rabbi Akiva ✓","רבי עקיבא ✓","רבי עקיבא ✓"),R("only where it's kares; elsewhere cover it","מקום שחייבין כרת; ושאר – כופין עליו","פון גאנץ עזרה; אנדערשוואו צודעקן"),G,li);
  return SV(h,212)}
-REPL({"10-8":[R("A low tree","אילן מסך","א נידעריגער בוים"),e108],"10-9":[R("Opening a lock","ויפתח","עפענען א שלאס"),e109],"10-10":[R("A bolt with a knob","נגר וגלוסטרא","א ריגל מיט א קנויף"),e1010],"10-11":[R("Mikdash and outside","מקדש ומדינה","מקדש און אינדרויסן"),e1011],"10-13":[R("Mikdash leniencies","אין שבות במקדש","קולות אינעם מקדש"),e1013],"10-14":[R("More leniencies","עוד במקדש","נאך קולות"),e1014],"10-15":[R("A sheretz in the Mikdash","שרץ במקדש","א שרץ אינעם מקדש"),e1015]},"eruvin");
+REPL({"10-8":[R("A low tree","אילן מסך","אונטער א בוים"),e108],"10-9":[R("Opening a lock","ויפתח","אויפשליסן א טיר"),e109],"10-10":[R("A bolt with a knob","נגר וגלוסטרא","פארשליסן מיט א ריגל"),e1010],"10-11":[R("Mikdash and outside","מקדש ומדינה","מקדש און אינדרויסן"),e1011],"10-13":[R("Mikdash leniencies","אין שבות במקדש","קולות אינעם מקדש"),e1013],"10-14":[R("More leniencies","עוד במקדש","נאך קולות"),e1014],"10-15":[R("A sheretz in the Mikdash","שרץ במקדש","א שרץ אינעם מקדש"),e1015]},"eruvin");
+})();
+
+/* his new style – all perakim */
+(function(){const P=window.PK;if(!P)return;const PRE="er_",MAS="eruvin";
+/* his new style, all perakim – drawing helpers */
+const S0="#4e342e",L=P.L,T=P.T,WD=(s,f)=>{let w=0;for(const c of String(s))w+=/[\u0591-\u05c7]/.test(c)?0:/[ .,:·'׳יוןl i]/.test(c)?.31:/[שמאטםס]/.test(c)?.68:.56;return w*f};
+const p=(d,f,s,w)=>`<path d="${d}" fill="${f||"none"}" stroke="${s||S0}" stroke-width="${w||2.5}" stroke-linecap="round" stroke-linejoin="round"/>`,l=(d,s,w)=>p(d,"none",s,w),r=(x,y,w,h,f,q,s)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q||0}" fill="${f||"none"}" stroke="${s||S0}" stroke-width="2.2"/>`,c=(x,y,q,f,s,w)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${f||"none"}" stroke="${s||S0}" stroke-width="${w||2}"/>`,e=(x,y,a,b,f,s,w)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f||"none"}" stroke="${s||S0}" stroke-width="${w||2.2}"/>`,g=(x,y,k,b,o)=>`<g transform="translate(${x} ${y})${o?` rotate(${o})`:""} scale(${k})">${b}</g>`,tx=(x,y,s,f,q)=>`<text x="${x}" y="${y}" font-size="${f||24}" font-weight="800" text-anchor="middle" fill="${q||S0}" font-family="Heebo,'Noto Sans Hebrew',sans-serif">${s}</text>`;
+const RD="#d32f2f",fire=(x,y,k)=>g(x,y,k||1,p("M0 0C-18 -4 -15 -22 -5 -33C-4 -23 3 -24 1 -40C17 -28 19 -4 0 0Z","#fb8c00","#e65100",1.5)+p("M0 -2C-8 -5 -7 -14 0 -21C7 -14 8 -5 0 -2Z","#ffe082","#ffe082",.5)),lamp=(x,y,k,on)=>g(x,y,k||1,p("M-34 -16Q-30 4 -8 4H12Q30 4 34 -14L46 -20Q48 -26 40 -26H-28Q-36 -26 -34 -16Z","#c58752")+e(-4,-26,18,4,"#e2b23a")+(on===0?"":fire(43,-24,.62))),pot=(x,y,k,q)=>g(x,y,k||1,p("M-28 -40H28L24 0H-24Z",q||"#607d8b","#37474f")+r(-32,-46,64,7,"#455a64",3,"#37474f")+c(0,-50,4,"#455a64","#37474f")),bowl=(x,y,k,q)=>g(x,y,k||1,p("M-34 -20H34Q30 4 12 4H-12Q-30 4 -34 -20Z",q||"#d9c2a0")),steam=(x,y,k)=>g(x,y,k||1,l("M-14 0q-6 -8 0 -16t0 -16M4 0q-6 -8 0 -16t0 -16M22 0q-6 -8 0 -16t0 -16","#90a4ae",3)),sun=(x,y,k)=>g(x,y,k||1,c(0,0,14,"#ffc107","#f9a825")+l("M0 -20v-8M0 20v8M-20 0h-8M20 0h8M-14 -14l-6 -6M14 -14l6 -6M-14 14l-6 6M14 14l6 6","#f9a825",3)),moon=(x,y,k)=>g(x,y,k||1,p("M6 -18A19 19 0 1 0 16 12A15 15 0 1 1 6 -18Z","#ffe082","#f9a825",2)),coal=(x,y,n)=>Array.from({length:n||4},(_,i)=>c(x+i*13,y,6.5,i%2?"#e64a19":"#ff8f00","#6d2c12",1.5)).join(""),barrel=(x,y,k,q)=>g(x,y,k||1,p("M-26 -74Q-38 -37 -26 0H26Q38 -37 26 -74Z",q||"#b07a4a")+e(0,-74,26,6,"#8d5f38")+l("M-31 -54H31M-31 -20H31","#5d4037",4)),jug=(x,y,k,q)=>g(x,y,k||1,p("M-10 -66H10V-52Q28 -42 26 -20Q24 0 0 0Q-24 0 -26 -20Q-28 -42 -10 -52Z",q||"#c98a5b")+l("M12 -60Q34 -58 26 -30")),bask=(x,y,k)=>g(x,y,k||1,p("M-34 -34H34L26 0H-26Z","#d8a95f")+l("M-30 -22H30M-28 -11H28M-18 -34L-14 0M0 -34V0M18 -34L14 0","#8d6230",2)+l("M-30 -34Q0 -78 30 -34","#8d6230",4)),apples=(x,y,n)=>Array.from({length:n||4},(_,i)=>c(x+i*13,y-(i%2)*5,8,i%2?"#c0392b":"#7cb342","#5d2a1a",1.5)).join(""),bread=(x,y,k)=>g(x,y,k||1,p("M-34 0Q-44 -26 0 -28Q44 -26 34 0Z","#d99a4e")+l("M-16 -20l6 10M0 -22l6 10M16 -20l6 10","#8a5a22",2.5)),coin=(x,y,k)=>g(x,y,k||1,c(0,0,12,"#e6b93a","#8a6400")+c(0,0,7,"none","#8a6400",1.5));
+/* people: feet at (x,y); a = where the hands reach; no face */
+const man=(x,y,k,o)=>{o=o||{};const q=o.c||"#2f3e4e",k2=o.leg||"#1f2933";return g(x,y,k||1,(o.sit?"":l("M-7 -32V-3H-13M7 -32V-3H13",k2,8))+p(o.sit?"M-16 -78Q0 -86 16 -78L20 0H-20Z":"M-15 -78Q0 -86 15 -78L18 -28H-18Z",q,"#1c252e",1.5)+c(0,-95,12.5,"#f1c9a5","#c79a72",1.5)+(o.goy?p("M-13 -96Q-13 -110 0 -110Q13 -110 13 -96Q0 -102 -13 -96Z","#8d5a2b","#8d5a2b",1):p("M-12.5 -97A12.5 12.5 0 0 1 12.5 -97Z","#111","#111",1))+(o.a||[[-22,-40],[22,-40]]).map(h=>l(`M${h[0]<0?-13:13} -72Q${(h[0]+(h[0]<0?-13:13))/2+(h[0]<0?-6:6)} ${(h[1]-72)/2+8} ${h[0]} ${h[1]}`,q,8)+c(h[0],h[1],4.6,"#f1c9a5","#c79a72",1)).join(""))},lady=(x,y,k,o)=>{o=o||{};const q=o.c||"#6d5a8a";return g(x,y,k||1,p("M-15 -78Q0 -86 15 -78L26 0H-26Z",q,"#43375a",1.5)+p("M-14 -78Q-18 -112 0 -112Q18 -112 14 -78Q0 -72 -14 -78Z",o.k||"#a08fc0","#43375a",1.5)+(o.a||[]).map(h=>l(`M${h[0]<0?-13:13} -68L${h[0]} ${h[1]}`,q,8)+c(h[0],h[1],4.4,"#f1c9a5","#c79a72",1)).join(""))};
+/* animals look to the right, feet at (x,y) */
+const bst=(x,y,k,o)=>{o=o||{};const q=o.q||"#b98a5a",hx=58,hy=-76;return g(x,y,k||1,l("M-34 -36V-2M-22 -34V-2M22 -34V-2M34 -36V-2",o.lg||q,8)+l("M-34 -36V-2M-22 -34V-2M22 -34V-2M34 -36V-2","rgba(0,0,0,.18)",8)+(o.fat?e(-46,-40,12,16,q):l("M-44 -56Q-58 -46 -54 -26",S0,4))+(o.wool?p("M-46 -48q-6 -14 8 -20q4 -14 18 -8q10 -12 22 -2q14 -8 22 4q16 2 16 18q6 16 -10 20q-8 12 -22 4q-12 10 -24 0q-14 6 -20 -4q-12 0 -10 -12Z",o.wool,S0,2):e(0,-50,47,22,q))+p(`M30 -58L${hx-12} ${hy-8}L${hx} ${hy+14}L42 -40Z`,q,q,2)+(o.ram?p(`M${hx-4} ${hy-10}q-20 -6 -18 10q4 12 14 4`,"none","#8d6e4a",6):"")+(o.goat?l(`M${hx-6} ${hy-12}q-8 -16 -18 -16M${hx+1} ${hy-12}q-4 -16 -12 -20`,"#6d5a42",5):"")+(o.cow?l(`M${hx-8} ${hy-10}q-8 -8 -4 -16M${hx+6} ${hy-12}q8 -6 6 -14`,"#8d7a5a",5):"")+(o.deer?l(`M${hx-6} ${hy-10}q-4 -18 -14 -24M${hx-10} ${hy-24}q8 -4 8 -14M${hx+2} ${hy-10}q4 -18 14 -22M${hx+7} ${hy-24}q-4 -6 0 -14`,"#6d4c2f",4):"")+(o.ass?p(`M${hx-6} ${hy-8}q-14 -20 -8 -30q12 8 14 28Z`,q):p(`M${hx-10} ${hy-6}q-14 -2 -14 6q8 6 16 2Z`,q,S0,2))+p(`M${hx-14} ${hy-8}Q${hx} ${hy-20} ${hx+12} ${hy-4}L${hx+26} ${hy+12}Q${hx+22} ${hy+22} ${hx+10} ${hy+18}L${hx-8} ${hy+10}Z`,q)+c(hx+3,hy-2,2.4,"#222","#222",1)+(o.goat?l(`M${hx+12} ${hy+19}v10`,"#6d5a42",4):"")+(o.x||""))},hen=(x,y,k,q)=>g(x,y,k||1,l("M-4 -12V0M6 -12V0","#d98a1f",3)+p("M-32 -44Q-24 -30 -8 -34Q10 -40 14 -54Q24 -60 28 -48Q26 -14 0 -12Q-26 -12 -32 -44Z",q||"#c98a5b")+p("M28 -50l8 3l-8 3Z","#f9a825","#c77800",1)+p("M16 -58q0 -8 5 -4q4 -6 6 2",RD,RD,1.5)+c(22,-51,1.8,"#222")),fish=(x,y,k)=>g(x,y,k||1,p("M-34 0Q-8 -24 24 0Q-8 24 -34 0ZM22 0L42 -14V14Z","#90a4ae")+c(-20,-3,2.4,"#222")+l("M-8 -10Q-2 0 -8 10M4 -9Q9 0 4 9","#546e7a",2));
+const house=(x,y,k,q)=>g(x,y,k||1,r(-40,-60,80,60,q||"#f6e7c1")+p("M-50 -58L0 -96L50 -58Z","#c4603c")),grd=(x,y,w,q)=>l(`M${x} ${y}H${x+w}`,q||"#a1887f",4),vine="",bar=(q,en,he,yi)=>({bar:[en,he,yi],c:q}),W=(en,he,yi)=>[en,he,yi],book=(x,y,k,q)=>g(x,y,k||1,r(-18,-46,36,46,q||"#6d3b2a",3)+r(-12,-38,24,8,"#e6b93a",1,"#b88a1a")),tr=g;
+const I=o=>{for(const k in o)P.I[PRE+k]=typeof o[k]==="string"?["-4 -4 208 148",o[k]]:o[k]};
+/* cells: [drawing, mishna word, meaning, 1 may / 0 may not, verdict] ; rows of 1-4 cells or a bar */
+const wrap=(s,f,m)=>{const o=[];let a="";String(s).split(" ").forEach(w=>{const n=a?a+" "+w:w;if(a&&WD(n,f)>m){o.push(a);a=w}else a=n});if(a)o.push(a);return o};
+const V=rows=>li=>{let y=4,b="";const R=li>0,GN="#2e7d32",RE="#c62828";rows.forEach(rw=>{if(rw.bar){const m=P.WL([rw])(li).replace(/^<svg[^>]*>|<\/svg>$/g,"");b+=`<g transform="translate(0 ${y-7})">${m}</g>`;y+=48;return}
+ const n=rw.length,w=n===1?300:(500-(n-1)*10)/n,ih=[0,126,122,98,78][n],fs=n>3?16.5:18.5;
+ const prep=rw.map(q=>{let f=fs,a=q[2]?L(q[2],li):"";if(li==1&&a===L(q[1],1))a="";let ls=a?wrap(a,f,w-14):[];while(ls.length>2&&f>15.5){f-=.5;ls=wrap(a,f,w-14)}const v=q[4]?wrap(L(q[4],li),fs,w-12):[];return{ls,f,v}}),ml=Math.max(...prep.map(q=>q.ls.length)),mv=Math.max(...prep.map(q=>q.v.length)),hw=rw.some(q=>q[1]),mk=rw.some(q=>q[3]===0||q[3]===1)&&n>2?20:0,H=10+mk+ih+(hw?32:6)+ml*22+mv*23+(mv?4:0)+8;
+ rw.forEach((q,i)=>{const k=R?n-1-i:i,x=(n===1?110:10)+k*(w+10),A=q[3]===1,B=q[3]===0;let yy=y+10+mk+ih;b+=`<rect x="${x}" y="${y}" width="${w}" height="${H}" rx="12" fill="${A?"#eef7ee":B?"#fdf0f0":"#faf7ef"}"/>`+P.IC(P.I[PRE+q[0]]?PRE+q[0]:q[0],x+(n===2&&(A||B)?30:12),y+8+mk,w-(n===2&&(A||B)?60:24),ih)+(A||B?T(x+(R?w-20:20),y+32,A?"✓":"✗",{fs:28,fw:900,c:A?GN:RE}):"");if(hw){yy+=24;if(q[1])b+=T(x+w/2,yy,L(q[1],li),{fs:n>3?18:22,fw:900,c:"#8a4b00",max:w-12});yy+=2}prep[i].ls.forEach(s=>{yy+=21;b+=T(x+w/2,yy,s,{fs:prep[i].f,max:w-8})});if(prep[i].v.length)yy+=4;prep[i].v.forEach(s=>{yy+=22;b+=T(x+w/2,yy,s,{fs,fw:800,c:A?GN:B?RE:"#1d4f91",max:w-8})})});y+=H+9});
+ return `<svg viewBox="0 0 520 ${y}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:540px;display:block;margin:0 auto">${b}</svg>`};
+/* replace picture number n (0 = first) of a mishna */
+const SETN=(k,n,t,f)=>(window.PX&&PX[MAS]||[]).forEach(x=>{if(x.c+"-"+x.m!==k)return;["en","he","yi"].forEach(z=>{const s=x[z]&&x[z].s;if(!s)return;let q=-1;for(let i=0;i<s.length;i++)if(s[i]&&s[i].fig&&++q===n){s[i]={fig:{t,svg:f}};return}})});
+const TT=(k,n,t)=>(window.PX&&PX[MAS]||[]).forEach(x=>{if(x.c+"-"+x.m!==k)return;["en","he","yi"].forEach(z=>{const s=x[z]&&x[z].s;if(!s)return;let q=-1;for(let i=0;i<s.length;i++)if(s[i]&&s[i].fig&&++q===n){s[i]={fig:Object.assign({},s[i].fig,{t})};return}})});
+const BS=(en,he,yi)=>bar("y","Beis Shammai: "+en,"בית שמאי: "+he,"בית שמאי: "+yi),BH=(en,he,yi)=>bar("g","Beis Hillel ✓: "+en,"בית הלל ✓: "+he,"בית הלל ✓: "+yi),CH=(en,he,yi)=>bar("g","Chachamim ✓: "+en,"חכמים ✓: "+he,"חכמים ✓: "+yi);
+const hand=(x,y,k,o,s)=>g(x,y,k||1,p("M-44 -10H-8L8 -18Q16 -18 14 -10L10 -6H34Q40 -5 38 1H40Q44 6 38 9Q40 15 33 16Q34 22 26 22H-6L-14 16H-44Z","#f1c9a5","#c79a72")+r(-60,-14,18,34,s||"#2f3e4e",3,"#1c252e"),o),leaf=(x,y,k,q,o)=>g(x,y,k||1,p("M0 0Q-14 -16 0 -34Q14 -16 0 0Z",q||"#7cb342","#4f7a1f",2),o),egg=(x,y,k)=>e(x,y,20*(k||1),25*(k||1),"#fff8e1","#a1887f"),kos=(x,y,k,q,h)=>g(x,y,k||1,p("M-24 -70H24Q24 -34 5 -30V-8H20V0H-20V-8H-5V-30Q-24 -34 -24 -70Z","#eceff1","#607d8b")+p(`M-22 ${h||-60}H22Q18 -36 4 -34H-4Q-18 -36 -22 ${h||-60}Z`,q,q,.5)),brick=(x,y,w,h)=>r(x,y,w||44,h||22,"#c4603c",2,"#7a3a20"),tree=(x,y,k)=>g(x,y,k||1,r(-7,-60,14,60,"#8d5a2b",2)+c(0,-88,38,"#7cb342","#4f7a1f",2.5)),cal=(x,y,s,k)=>g(x,y,k||1,r(-26,-30,52,54,"#fff",5)+r(-26,-30,52,14,RD,4)+tx(0,16,s,30)),bad=(x,y,k)=>g(x,y,k||1,l("M-14 -14L14 14M14 -14L-14 14","#c62828",7)),ok=(x,y,k)=>g(x,y,k||1,l("M-14 0L-4 12L16 -14","#2e7d32",7)),fence=(x,y,w)=>Array.from({length:Math.round(w/14)+1},(_,i)=>l(`M${x+i*14} ${y}v-46`,"#8d6e63",5)).join("")+l(`M${x} ${y-14}h${w}M${x} ${y-34}h${w}`,"#8d6e63",4),ent=(b)=>r(4,20,52,116,"#c9b79c",1,"#8d7a5a")+r(144,20,52,116,"#c9b79c",1,"#8d7a5a")+grd(4,138,192)+(b||""),gt=(x,y,k)=>bst(x,y,k,{q:"#a1887f",goat:1}),baby=(x,y,k)=>g(x,y,k||1,p("M-46 -4Q-50 -34 -10 -36Q44 -34 48 -10Q44 8 0 8Q-40 8 -46 -4Z","#e3f2fd","#64b5f6")+l("M-14 -36Q-4 -14 -14 8M14 -35Q24 -14 14 6","#64b5f6",3)+c(-34,-18,15,"#f1c9a5","#c79a72")),apple=apples,pitw=(x,y,k)=>g(x,y,k||1,p("M-34 -26V0Q0 12 34 0V-26Z","#cfd8dc","#607d8b")+e(0,-26,34,10,"#64b5f6","#607d8b",3));
+I({
+ariach:p("M10 78H190V108H10Z","#8d6e63","#4e342e")+brick(74,44,52,34)+l("M74 34H126M74 28v12M126 28v12",RD,4),
+kortef:p("M10 78H190V108H10Z","#8d6e63","#4e342e")+brick(74,44,52,34)+p("M60 78V56H74V78ZM126 78V56H140V78Z","#bdbdbd",RD,3)+l("M10 122H190M10 116v12M190 116v12","#8d6e63",2),
+bstrong:p("M10 74H190V112H10Z","#8d6e63","#4e342e")+brick(44,48,50,26)+brick(106,48,50,26),
+bweak:p("M10 66Q100 110 190 66V78Q100 126 10 78Z","#bcaaa4","#6d4c41"),
+bbent:p("M10 90Q50 40 100 76T190 60V80Q150 96 100 98T10 110Z","#8d6e63","#4e342e")+`<path d="M10 74H190M10 100H190" stroke="${RD}" stroke-width="3" stroke-dasharray="7 6"/>`,
+bround:c(100,74,40,"#8d6e63","#4e342e",3)+c(100,74,26,"none","#5d4037",2)+c(100,74,12,"none","#5d4037",2)+`<path d="M56 30H144V118H56Z" fill="none" stroke="${RD}" stroke-width="3.5" stroke-dasharray="7 6"/>`,
+bstraw:Array.from({length:7},(_,i)=>l(`M12 ${58+i*7}L188 ${54+i*7}`,"#d9b44a",5)).join("")+l("M50 50V108M150 48V106","#8d6230",5),
+lchi:ent(gt(92,136,.72)+l("M60 40V136",RD,6)),
+golel:p("M10 130V80Q100 40 190 80V130Z","#cfd8dc","#607d8b")+r(74,92,52,38,"#424242",2)+gt(92,72,.62),
+gethorn:p("M30 124Q20 40 120 16Q150 10 170 26Q100 40 84 124Z","#efe0c4","#8d7a5a",3)+l("M46 96L84 82M50 78L90 64M58 60L104 48","#111",4),
+saddles:[20,64,108,152].map(x=>p(`M${x} 126q-6 -40 18 -46q24 6 18 46Z`,"#b0703c")+l(`M${x+4} 96h28`,"#6d3b1a",3)).join("")+man(100,70,.6)+grd(6,128,190),
+gap10:fence(6,110,56)+fence(138,110,56)+l("M66 124H134M66 116v16M134 116v16","#2e7d32",4)+tx(100,94,"10",28,"#2e7d32"),
+gap11:fence(4,110,28)+fence(166,110,28)+l("M36 124H162M36 116v16M162 116v16",RD,4)+tx(100,94,"10 +",28,RD),
+reeds:Array.from({length:12},(_,i)=>l(`M${14+i*15.6} 132V18`,"#9ccc65",7)+l(`M${10+i*15.6} 60h8M${10+i*15.6} 96h8`,"#558b2f",2)).join("")+grd(4,134,192),
+ropes:l("M16 8V136M184 8V136","#8d5a2b",12)+l("M16 36H184M16 72H184M16 108H184","#c9a227",9),
+wood:[0,1,2,3].map(i=>l(`M30 ${124-i*18}H170`,"#8d5a2b",14)).join("")+c(30,124,5,"#e0b97f")+c(30,88,5,"#e0b97f"),
+wash:hand(96,104,1.1,0)+g(140,30,.9,p("M-20 -20H20V16Q0 26 -20 16Z","#90a4ae","#455a64"),40)+l("M116 44Q104 60 106 84","#42a5f5",8),
+dmai:bask(100,136,1.4)+apples(80,86,4)+tx(100,124,"?",36,RD),
+chometz:e(62,74,48,48,"#f3dca8","#a9793a")+[[42,54],[72,48],[88,74],[54,82],[76,100],[36,86]].map(a=>c(a[0],a[1],4,"#b98a4a","#8d6230",1)).join("")+house(154,126,.62)+house(154,62,.62),
+rabwell:c(100,72,24,"#64b5f6","#1e88e5",3)+l("M20 44V10H54M146 10H180V44M180 100V134H146M54 134H20V100","#6d4c41",11)+man(60,120,.42)+man(142,116,.42)+man(100,132,.42),
+yachpit:c(100,72,22,"#64b5f6","#1e88e5",3)+r(24,10,152,124,"none",2,"#6d4c41").replace('stroke-width="2.2"','stroke-width="11"'),
+shomera:r(6,20,188,114,"#dcedc8",4,"#8d6e63")+tree(44,110,.6)+tree(82,110,.6)+house(146,116,.75),
+gpit:r(6,20,188,114,"#dcedc8",4,"#8d6e63")+tree(44,110,.6)+tree(82,110,.6)+pitw(146,110,1),
+gempty:r(6,20,188,114,"#dcedc8",4,"#8d6e63")+tree(44,110,.6)+tree(82,110,.6)+tree(150,110,.6),
+karpef:r(6,14,188,122,"#dcedc8",2,"#8d6e63")+man(100,116,.7)+l("M20 126H180M20 120v12M180 120v12",RD,3),
+bitul:house(56,130,.9)+bad(56,104,1)+man(112,138,.8)+house(160,130,.6)+ok(160,118,.7),
+bitter:[40,64,88,112].map(y=>leaf(98,y+14,1.3,"#9ccc65",-64)+leaf(102,y+14,1.3,"#9ccc65",64)).join("")+l("M100 136V20","#558b2f",6)+leaf(100,30,1.2,"#9ccc65")
+});
+P.SET({
+"1-3":[W("How wide must the beam of an alley be?","הקורה שאמרו – רחבה כדי לקבל אריח","ווי ברייט דארף זיין די קורה פון א געסל?"),V([[["ariach","אריח",W("wide enough for half a brick, ⁦1½⁩ tefachim","חצי לבנה, טפח ומחצה","צו האלטן א האלבער ציגל, אנדערהאלבן טפח")],["kortef","דיה לקורה טפח",W("one tefach is enough, clay fills the rest","ומשלים בטיט","איין טפח איז גענוג, דאס איבעריגע איז ליים"),1]]])],
+"1-4":[W("Must the beam also be strong?","רחבה כדי לקבל אריח, ובריאה כדי לקבל אריח","דארף די קורה אויך זיין שטארק?"),V([[["bstrong","רחבה ובריאה",W("wide and strong","","ברייט און שטארק"),,W("Tanna Kamma ✓","תנא קמא ✓","תנא קמא ✓")],["bweak","רחבה, אינה בריאה",W("wide, but not strong","","ברייט, אבער נישט שטארק"),,W("Rabbi Yehuda: also good","רבי יהודה: כשרה","רבי יהודה: אויך כשר")]]])],
+"1-5":[W("How does one look at a beam that is not straight?","עקומה רואין אותה כאלו היא פשוטה, עגולה כאלו היא מרובעת","ווי באטראכט מען א קורה וואס איז נישט גלייך?"),V([[["bbent","עקומה",W("bent: as if straight","כאילו פשוטה","א קרומע: ווי זי איז גלייך"),1],["bround","עגולה",W("round: as if square","כאילו מרובעת","א רונדיגע: ווי זי איז פירעקיג"),1]],[["bstraw","של קש",W("straw: Rabbi Yehuda – as if metal","רבי יהודה: כאילו של מתכת","פון שטרוי: רבי יהודה – ווי פון מעטאל")]],bar("g","Three tefachim around is one tefach wide ✓","כל שיש בהקיפו שלשה טפחים יש בו רוחב טפח","דריי טפחים ארום און ארום איז א טפח ברייט ✓")])],
+"1-7":[W("May a live animal be used for these?","בכל עושין לחיים, אפילו בדבר שיש בו רוח חיים","קען מען ניצן א לעבעדיגע בהמה פאר די זאכן?"),V([[["lchi","לחי",W("the side post of an alley","עמוד המבוי","דער שטאנג פון א געסל")],["golel","גולל",W("the cover of a grave","כיסוי הקבר","דער דעקל פון א קבר")],["gethorn","גט על הקרן",W("a get written on a cow's horn","גט על קרן פרה","א גט אויף א קו׳ס הארן")]],bar("g","Tanna Kamma ✓: yes in all","תנא קמא ✓: כן בכולם","תנא קמא ✓: ביי אלע יא")])],
+"1-8":[W("A caravan makes a fence of saddles and may carry inside","שיירא שחנתה בבקעה והקיפוה בכלי בהמה מטלטלין בתוכה","א גרופע (קאראוואן) מאכט א צוים פון זאטלען, און מעג טראגן אינעווייניג"),V([[["saddles","כלי בהמה",W("saddles, ten tefachim high","אוכפים, גבוה י׳ טפחים","זאטלען, צען טפחים הויך"),1]],[["gap10","פרצה עד עשר אמות",W("a gap up to ten amos","כפתח","א לאך ביז צען אמות"),1],["gap11","יותר מכאן",W("a bigger gap","","א גרעסערע לאך"),0]]])],
+"1-10":[W("A fence of reeds, and four leniencies in an army camp","מקיפין בקנים. ארבעה דברים פטרו במחנה","א צוים פון קנים, און פיר קולות אין א מחנה וואס גייט אין מלחמה"),V([[["reeds","מקיפין בקנים",W("less than three tefachim between reeds","פחות משלשה טפחים בין קנה לקנה","ווייניגער ווי דריי טפחים צווישן די קנים"),1]],bar("g","Four things allowed in an army camp ✓","ארבעה דברים פטרו במחנה ✓","פיר זאכן איז מען פטור אין א מחנה ✓"),[["wood","עצים",W("take wood anywhere","מכל מקום","נעמען האלץ פון אומעטום")],["wash","רחיצת ידים",W("washing hands","","וואשן די הענט")],["dmai","דמאי",W("maybe not tithed","ספק מעושר","ספק מעשר")],["chometz","לערב",W("eruv of yards","עירובי חצירות","עירובי חצרות")]]])],
+"2-4":[W("Boards are put only around a public well","אין עושין פסים אלא לבאר הרבים בלבד","פסים שטעלט מען נאר ארום א ברונעם פון א ציבור"),V([[["rabwell","באר הרבים",W("a public well: boards","פסים","א ציבור׳ס ברונעם: פסים"),1],["yachpit","בור · באר היחיד",W("any other: a full fence","צריך מחיצה","די אנדערע: א גאנצער צוים"),0]],bar("g","So says Rabbi Yehuda ben Bava ✓","כרבי יהודה בן בבא ✓","אזוי זאגט רבי יהודה בן בבא ✓"),bar("y","Rabbi Akiva: also around a public pit","רבי עקיבא: גם לבור הרבים","רבי עקיבא: אויך ארום א ציבור׳ס בור")])],
+"2-5":[W("When may one carry in a fenced garden?","הגינה והקרפף – מטלטלין בתוכה","ווען מעג מען טראגן אין אן ארומגעצוימטן גארטן?"),V([[["shomera",W("R. Yehuda ben Bava","רבי יהודה בן בבא","ר׳ יהודה בן בבא"),W("only with a watchman's hut","רק עם שומירה","נאר מיט א הייזל פון א וועכטער")],["gpit",W("Rabbi Yehuda","רבי יהודה","רבי יהודה"),W("a pit is enough","די בבור","א בור איז גענוג")],["gempty",W("Rabbi Akiva ✓","רבי עקיבא ✓","רבי עקיבא ✓"),W("nothing is needed","אין צריך כלום","מ׳דארף גארנישט")]],bar("y","Up to a beis sasayim","עד בית סאתים","ביז א בית סאתים"),bar("g","Rabbi Yosi ✓: even twice as long as wide","רבי יוסי ✓: אפילו ארכה כשנים ברחבה","רבי יוסי ✓: אפילו צוויי מאל אזוי לאנג ווי ברייט")])],
+"2-6":[W("Three things Rabbi Ilai heard from Rabbi Eliezer","אמר רבי אלעאי שמעתי מרבי אליעזר","דריי זאכן האט רבי אלעאי געהערט פון רבי אליעזר"),V([[["karpef","בית כור",W("carrying in a very big fenced field","קרפף גדול","טראגן אין א גרויסן ארומגעצוימטן פלאץ")],["bitul","שכח ולא עירב",W("he forgot the eruv: his house is forbidden to him only","ביתו אסור לו ומותר להם","פארגעסן דעם עירוב: זיין הויז איז אסור נאר פאר אים")],["bitter","עקרבנים",W("a bitter herb, good for maror","ירק מר, למרור","א ביטערע גרינצייג, גוט פאר מרור")]],bar("y","The halacha is not like these","אין הלכה כן","די הלכה איז נישט אזוי")])]
+},MAS);
+TT("1-1",0,W("When does the entrance of an alley need fixing?","מבוי שהוא גבוה למעלה מעשרים אמה ימעט, ואם יש לו צורת הפתח אינו צריך","ווען דארף מען פאררעכטן דעם אריינגאנג פון א געסל?"));
+TT("1-2",0,W("What does an alley need, a post or a beam?","הכשר מבוי – לחי וקורה, או לחי או קורה","וואס דארף א געסל האבן: א לחי אדער א קורה?"));
+TT("1-6",0,W("How big must the side post be?","לחיים שאמרו – גבהן עשרה טפחים","ווי גרויס דארף זיין א לחי?"));
+TT("1-9",0,W("Three ropes one above the other are a fence","מקיפין שלשה חבלים זה למעלה מזה","דריי שטריק איינס העכער׳ן אנדערן זענען א צוים"));
+TT("2-1",0,W("Corner boards around a well, to draw water on Shabbos","עושין פסין לביראות – ארבעה דיומדין נראין כשמונה","ווינקל־ברעטער ארום א ברונעם, צו שעפן וואסער אום שבת"));
+TT("2-2",0,W("How near and how far may the boards be?","מותר להקריב לבאר, ומותר להרחיק כל שהוא","ווי נאענט און ווי ווייט מעגן שטיין די פסים?"));
+TT("2-3",0,W("How big may the place inside the boards be?","עד בית סאתים – או אפילו בית עשרת כורים","ווי גרויס מעג זיין דער פלאץ צווישן די פסים?"));
+const loaf=(x,y,k)=>bread(x,y,k),path=(d,s)=>`<path d="${d}" fill="none" stroke="${s||"#1e88e5"}" stroke-width="4.5" stroke-dasharray="8 7" stroke-linecap="round"/>`,town=(x,y,k)=>g(x,y,k||1,house(-34,0,.5,"#ffe0b2")+house(34,0,.5,"#ffe0b2")+house(0,4,.62));
+I({
+allf:bread(50,60,.9)+egg(116,44,.9)+fish(156,46,.7)+apples(30,110,4)+l("M120 100q14 -20 40 -6M116 116q20 -20 50 -4","#7cb342",7)+c(100,120,10,"#c0392b"),
+watsalt:kos(56,136,1.35,"#64b5f6",-56)+p("M116 62H176L186 136H106Z","#fff","#78909c")+tx(146,112,"⁘",44,"#78909c"),
+nazir:man(50,138,1.1)+kos(140,136,1.35,"#8e244d",-56),
+yteru:man(50,138,1.1)+bask(140,134,1.1)+apples(122,94,4)+tx(140,124,"ת",26,RD),
+teruc:bask(100,136,1.4)+apples(80,86,4)+tx(100,124,"ת",34,RD),
+msp:bask(66,136,1.15)+apples(48,94,4)+coin(144,120,1.3)+coin(168,120,1.3)+coin(156,100,1.3),
+tvl:bask(100,136,1.4)+apples(80,86,4)+bad(100,116,1),
+kidsend:man(60,138,.8,{c:"#1e88e5",a:[[-20,-40],[34,-56]]})+bread(112,98,.6)+path("M130 112H186"),
+messen:man(50,138,1.05,{a:[[-20,-40],[34,-56]]})+man(150,138,1.05,{c:"#6d4c41",a:[[-30,-56],[20,-40]]})+bread(100,86,.6),
+treehi:tree(70,136,1.2)+bread(74,26,.6)+l("M130 136V56M122 136h16M122 56h16",RD,4)+tx(162,104,"10",28,RD)+grd(4,138,192),
+treelo:l("M70 136V60","#8d5a2b",16)+c(70,34,38,"#7cb342","#4f7a1f",2.5)+l("M70 104H108","#8d5a2b",8)+bread(104,100,.6)+l("M140 136V44M132 136h16M132 44h16","#2e7d32",4)+tx(170,98,"10",28,"#2e7d32")+grd(4,138,192),
+deeppit:p("M4 20H70L78 138H122L130 20H196V142H4Z","#a98258")+bread(100,136,.5),
+pole:l("M100 138V40","#c9a227",11)+r(80,32,40,8,"#8d5a2b",2)+bread(100,32,.8)+grd(20,138,160),
+burnday:sun(154,34,1.1)+fire(74,136,1.9)+bread(74,96,.8),
+burnnight:moon(154,34,1.2)+fire(74,136,1.9)+bread(74,96,.8),
+twodir:town(100,120,.9)+bread(24,116,.5)+bread(176,116,.5)+path("M70 90Q50 66 26 92")+path("M130 90Q150 66 174 92",RD)+cal(44,38,"1",.8)+cal(156,38,"2",.8),
+onedir:town(130,120,.9)+bread(24,116,.5)+path("M100 86Q64 56 28 92")+cal(44,34,"1",.75)+cal(92,34,"2",.75),
+basket:bask(100,136,1.6)+apples(66,80,3)+apples(106,76,3),
+eggd:egg(100,80,2),
+day1:cal(100,76,"1",2),day2:cal(100,76,"2",2),
+expert:man(40,138,1.05,{a:[[-20,-40],[28,-62]]})+man(166,138,1.05,{a:[[-28,-62],[20,-40]]})+l("M69 72H138","#c9a227",6)+grd(4,139,192),
+twosign:town(40,128,.7)+l("M118 136V96M176 136V96","#8d5a2b",6)+r(104,72,28,24,"#fff3c4",2)+r(162,72,28,24,"#c8e6c9",2)+ok(176,84,.6)+path("M66 130H172","#2e7d32")+grd(4,138,192),
+eved:man(70,138,1.1,{goy:1,c:"#8d6e63",a:[[-20,-40],[34,-64]]})+l("M150 136V84","#8d5a2b",7)+r(118,58,64,28,"#fff3c4",2)+tx(150,80,"תחום",20),
+cityy:town(56,100,.8)+town(140,100,.8)+bread(100,136,.7)+r(4,10,192,128,"none",10,"#2e7d32").replace('2.2','4'),
+cityr:town(52,100,.8)+bread(52,136,.6)+r(4,10,124,128,"none",10,"#2e7d32").replace('2.2','4')+house(166,104,.6)+r(138,40,56,72,"none",6,RD).replace('2.2','4')
+});
+const PY=W("exempt","פטור","פטור");
+P.SET({
+"3-1":[W("An eruv is made with every food except water and salt","בכל מערבין ומשתתפין, חוץ מן המים ומן המלח","אן עירוב מאכט מען מיט יעדן מאכל, אחוץ וואסער און זאלץ"),V([[["allf","בכל",W("any food","כל מאכל","יעדער מאכל"),1],["watsalt","מים ומלח",W("water, salt","","וואסער, זאלץ"),0]],bar("g","Also food that he himself may not eat ✓","אף במאכל שאסור לו לעצמו ✓","אויך מיט עסן וואס ער אליין טאר נישט ✓"),[["nazir","נזיר ביין",W("wine for a nazir","","וויין פאר א נזיר"),1],["yteru","ישראל בתרומה",W("terumah for a Yisrael","","תרומה פאר א ישראל"),1]]])],
+"3-2":[W("With what food is an eruv made, and who brings it?","מערבין בדמאי, אבל לא בטבל; השולח עירובו ביד חרש שוטה וקטן","מיט וועלכע עסן מאכט מען אן עירוב, און ווער ברענגט עס?"),V([[["dmai","דמאי",W("maybe not tithed","ספק מעושר","ספק מעשר"),1],["msp","מעשר שני שנפדה",W("redeemed","","אויסגעלייזט מיט געלט"),1],["tvl","טבל",W("not tithed","לא מעושר","נישט געגעבן מעשר"),0]],[["kidsend","חרש שוטה וקטן",W("sent with a child","ביד קטן","געשיקט מיט א קינד"),0],["messen","אמר לאחר לקבלו",W("a proper person takes it from him","אדם כשר מקבל ממנו","א כשר׳ער מענטש נעמט עס פון אים"),1]]])],
+"3-3":[W("Where may the eruv lie?","נתנו באילן למעלה מעשרה טפחים, נתנו בבור, נתנו בראש הקנה","וואו מעג דער עירוב ליגן?"),V([[["treehi","למעלה מעשרה",W("in a tree above ten tefachim","באילן","אויף א בוים, העכער ווי צען טפחים"),0],["treelo","למטה מעשרה",W("in a tree below ten","באילן","אויף א בוים, נידעריגער ווי צען"),1]],[["deeppit","בבור",W("in a pit, even a deep one","אפילו עמוק מאה אמה","אין א בור, אפילו א טיפער"),1],["pole","בראש הקנה",W("on top of a pole","תלוש ונעוץ","אויבן אויף א שטאנג"),1]],bar("g","In a locked closet and the key is lost: good ✓","במגדל ואבד המפתח: הרי זה עירוב ✓","אין א פארשלאסענע שאנק, און דער שליסל איז פארלוירן: כשר ✓")])],
+"3-4":[W("The eruv was burnt or lost: before night or after?","נתגלגל או נשרף – מבעוד יום אינו עירוב, משחשכה הרי זה עירוב","דער עירוב איז פארברענט אדער פארלוירן: פאר נאכט אדער נאכדעם?"),V([[["burnday","מבעוד יום",W("while still day","לפני שבת","נאך ביי טאג"),0,W("no eruv","אינו עירוב","נישט קיין עירוב")],["burnnight","משחשכה",W("after dark","אחר כניסת שבת","נאכן פינסטער ווערן"),1,W("it is an eruv","הרי זה עירוב","עס איז אן עירוב")]],bar("g","In doubt – Rabbi Yosi and Rabbi Shimon ✓: good","ספק – רבי יוסי ורבי שמעון ✓: כשר","א ספק – רבי יוסי און רבי שמעון ✓: כשר")])],
+"3-6":[W("Yom Tov next to Shabbos: two eruvin in two directions?","יום טוב הסמוך לשבת – מערב אדם שני עירובין","יום טוב נעבן שבת: מעג מען מאכן צוויי עירובין?"),V([[["twodir",W("Rabbi Eliezer ✓","רבי אליעזר ✓","רבי אליעזר ✓"),W("each day its own direction","שתי קדושות","יעדן טאג אן אנדער זייט")],["onedir",W("Chachamim","חכמים","חכמים"),W("one direction for both days","לרוח אחת לשני הימים","איין זייט פאר ביידע טעג")]]])],
+"3-7":[W("Rosh Hashana: two eruvin in two directions?","ראש השנה – מערב אדם שני עירובין","ראש השנה: מעג מען מאכן צוויי עירובין?"),V([[["twodir",W("Rabbi Yehuda","רבי יהודה","רבי יהודה"),W("each day its own direction","לכל יום עירוב","יעדן טאג אן אנדער זייט")],["onedir",W("Chachamim ✓","חכמים ✓","חכמים ✓"),W("one long day, one eruv","קדושה אחת, עירוב אחד","איין לאנגע קדושה, איין עירוב")]]])],
+"3-8":[W("Rabbi Yehuda: what may one do on Rosh Hashana because of a doubt?","מתנה אדם על הכלכלה ביום טוב ראשון ואוכלה בשני","ראש השנה מיט א תנאי, לויט רבי יהודה"),V([[["basket","כלכלה",W("terumah with a condition, eats on day 2","מפריש בתנאי ואוכל בשני","פירות: תרומה אויף א תנאי, און עסן דעם צווייטן טאג")],["eggd","ביצה",W("laid on day 1, eaten on day 2","נולדה בראשון, תאכל בשני","אן איי פון ערשטן טאג: עסן דעם צווייטן")]],bar("g","Chachamim ✓: no – both days are one kedusha","חכמים ✓: לא – קדושה אחת","חכמים ✓: ניין, ביידע טעג זענען איין קדושה")])],
+"3-9":[W("Rabbi Dosa: Rosh Chodesh in the prayer of Rosh Hashana","רבי דוסא בן הרכינס – העובר לפני התיבה ביום טוב של ראש השנה","רבי דוסא: וואס זאגט דער בעל תפילה ראש השנה וועגן ראש חודש?"),V([[["day1","יום ראשון",W("“whether today or tomorrow”","אם היום אם למחר","״אם היום אם למחר״")],["day2","יום שני",W("“whether today or yesterday”","אם היום אם אמש","״אם היום אם אמש״")]],CH("one does not say it","לא הודו לו","מ׳זאגט עס נישט")])],
+"5-5":[W("Whom does one believe about the techum?","אין מודדין אלא מן המומחה, ואפילו עבד ושפחה נאמנין","וועמען גלייבט מען וועגן דעם תחום?"),V([[["expert","מומחה",W("only an expert measures","רק הוא מודד","נאר א מומחה מעסט")],["twosign","ריבה ומיעט",W("two measures: the farther one","הולכים אחר המרבה","צוויי צייכנס: מ׳גייט נאכן ווייטערן")],["eved","עבד ושפחה",W("believed about where it ends","נאמנים","מ׳גלייבט זיי וואו עס ענדיגט זיך"),1]]])],
+"5-6":[W("One eruv for a whole city?","עיר של יחיד ונעשית של רבים מערבין את כולה, עיר של רבים אין מערבין את כולה","קען מען מאכן איין עירוב פאר א גאנצע שטאט?"),V([[["cityy","של יחיד",W("belonged to one man","","געווען פון איין מענטש"),,W("one eruv for all","עירוב לכולה","איין עירוב פאר אלע")],["cityr","של רבים",W("belonged to many","","געווען פון רבים"),,W("a part is left out","משיירין חוצה לה","מ׳לאזט איבער א טייל")]]])]
+},MAS);
+TT("3-5",0,W("Two eruvin with a condition","מתנה אדם על עירובו – מן המזרח עירובי למערב","צוויי עירובין אויף א תנאי: וועלכער זאל גילטן?"));
+TT("4-1",0,W("He was taken out of the techum against his will","מי שהוציאוהו נכרים או רוח רעה אין לו אלא ארבע אמות","מ׳האט אים ארויסגעשלעפט פון תחום קעגן זיין ווילן"));
+TT("4-2",0,W("Rabban Gamliel measured the shore through a tube","פעם אחת לא נכנסו לנמל – שהייתי מסתכל","רבן גמליאל האט געקוקט דורך א רער צי די שיף איז שוין אין תחום"));
+TT("4-3",0,W("He left the techum with permission, for a mitzvah","מי שיצא ברשות – יש לו אלפים אמה לכל רוח","ער איז ארויס פון תחום מיט רשות, פאר א מצוה"));
+TT("4-4",0,W("He sat on the road and did not know a city is near","מי שישב בדרך ועמד וראה והרי הוא סמוך לעיר","ער איז געזעסן אויפן וועג, און נישט געוואוסט אז א שטאט איז נאענט"));
+TT("4-5",0,W("He slept on the road when Shabbos came in","מי שישן בדרך ולא ידע שחשכה","ער איז געשלאפן אויפן וועג ווען עס איז געווארן שבת"));
+TT("4-6",0,W("Three people whose four amos overlap","היו שלשה והאמצעי מובלע ביניהן","דריי מענטשן, און דער מיטלסטער איז נאענט צו ביידע"));
+TT("4-7",0,W("He makes his place by a tree halfway home","שביתתי בעיקרו – מהלך ארבעת אלפים אמה","ער זאגט ״מיין שביתה איז ביים בוים״, און גייט פיר טויזנט אמות"));
+TT("4-8",0,W("Is the techum around him round or square?","עגולות או מרובעות – כדי שיהא נשכר לזויות","איז דער תחום ארום אים רונד אדער פירעקיג?"));
+TT("4-9",0,W("One may make an eruv by walking there","העני מערב ברגליו","מ׳קען מאכן אן עירוב מיט די פיס, אן ברויט"));
+TT("4-10",0,W("He went to make an eruv and a friend sent him home","מי שיצא לילך בעיר שמערבין בה והחזירו חברו","ער איז געגאנגען מאכן אן עירוב, און א חבר האט אים געהייסן צוריקגיין"));
+TT("4-11",0,W("He went out of the techum, even one amah","מי שיצא חוץ לתחום אפילו אמה אחת לא יכנס","ער איז ארויס פון תחום, אפילו נאר איין אמה"));
+TT("5-1",0,W("The city is made square before measuring","כיצד מעברין את הערים – עושין אותה כמין טבלא מרובעת","פאר מ׳מעסט דעם תחום מאכט מען די שטאט פירעקיג"));
+TT("5-2",0,W("An empty strip around a city or between two cities","נותנין קרפף לעיר – לא אמרו אלא בין שתי עיירות","א ליידיגער פלאץ ארום א שטאט, אדער נאר צווישן צוויי שטעט?"));
+TT("5-3",0,W("When are three villages like one city?","שלשה כפרים המשולשין – עשה אמצעי את שלשתן להיות אחד","ווען זענען דריי דערפער ווי איין שטאט?"));
+TT("5-4",0,W("A valley is measured straight across","היה מודד והגיע לגיא או לגדר מבליעו","א טאל מעסט מען גלייך אריבער, מיט א שטריק פון 50 אמות"));
+TT("5-7",0,W("The house or the eruv: which one may he reach?","לביתו אלפים אמה ולעירובו יותר מכאן, מותר לביתו","וואו מעג ער גיין: צום הויז אדער צום עירוב?"));
+TT("5-8",0,W("Is a whole city counted as four amos?","אנשי עיר גדולה מהלכין את כל עיר קטנה, הנותן את עירובו בעיר","ווערט א גאנצע שטאט גערעכנט ווי נאר פיר אמות?"));
+TT("5-9",0,W("An eruv in a cave: can people live there?","הנותן את עירובו במערה – אם יש בה דיורין","אן עירוב אין א מערה: קען מען דארט וואוינען?"));
+const mk=(v,x,y,k)=>v===1?ok(x,y,k||1):v===0?bad(x,y,k||1):"",yard=(x,w,v,h)=>r(x,34,w,92,"#eef3d8",3,"#8d6e63").replace("2.2","4")+house(x+w/2-(h===2?20:0),84,.34,h?"#ffcdd2":undefined)+(h===2?house(x+w/2+20,84,.34):"")+mk(v,x+w/2,106,.9),two=(a,b,m)=>yard(4,86,a)+yard(110,86,b)+(m||""),inner=(a,b)=>`<g>${r(60,4,80,60,"#eef3d8",2,"#8d6e63").replace("2.2","4")}${house(82,50,.36)}${mk(a,118,36,.9)}${r(20,68,160,54,"#fff3e0",2,"#8d6e63").replace("2.2","4")}${house(56,112,.36)}${mk(b,130,96,.9)}${l("M88 66H112","#eef3d8",8)}${l("M88 124H112","#fff",8)}${path("M100 40V132","#1e88e5")}</g>`,sun2=(x,y)=>sun(x,y,1),bal=(x,y,k)=>g(x,y,k||1,r(-30,-8,60,8,"#8d6e63")+l("M-26 -8V-30M-9 -8V-30M9 -8V-30M26 -8V-30M-30 -30H30","#6d4c41",4)),wat=(y)=>p(`M4 ${y}q12 -10 24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0V142H4Z`,"#64b5f6","#1e88e5"),bucket=(x,y,k)=>g(x,y,k||1,p("M-12 -18H12L9 0H-9Z","#b0835a")+l("M-12 -18Q0 -32 12 -18","#6d4c41",3)),goyh=(x,y,k)=>house(x,y,k,"#ffcdd2");
+I({
+goy1:goyh(50,120,.75)+house(150,120,.75)+man(150,138,.45)+man(50,138,.45,{goy:1,c:"#8d6e63"})+l("M6 138H194M6 138V60M194 138V60","#8d6e63",5),
+goy2:goyh(36,120,.6)+house(100,120,.6)+house(164,120,.6)+man(100,138,.42)+man(164,138,.42)+man(36,138,.42,{goy:1,c:"#8d6e63"})+l("M4 138H196M4 138V60M196 138V60","#8d6e63",5),
+gaveh:goyh(44,126,.8)+bad(44,104,1.1)+house(116,126,.62)+ok(116,110,.9)+house(168,126,.62)+ok(168,110,.9),
+gavehim:goyh(44,126,.8)+ok(44,104,1.1)+house(116,126,.62)+bad(116,110,.9)+house(168,126,.62)+bad(168,110,.9),
+bday:sun(100,34,1.4)+house(60,136,.7)+man(130,138,.75,{a:[[-20,-40],[26,-60]]}),
+bnight:moon(100,34,1.5)+house(60,136,.7)+man(130,138,.75,{a:[[-20,-40],[26,-60]]}),
+in10:inner(1,0),in00:inner(0,0),in11:inner(1,1),
+winlow:r(4,14,192,122,"#e6d3b0",1)+r(74,70,46,46,"#90caf9",0,"#2e7d32").replace("2.2","5")+tx(97,100,"4×4",18,"#2e7d32")+l("M150 136V34M142 34h16","#2e7d32",4)+tx(172,92,"10",24,"#2e7d32"),
+winhigh:r(4,14,192,122,"#e6d3b0",1)+r(76,18,40,14,"#90caf9",0,RD).replace("2.2","4")+l("M150 136V34M142 34h16",RD,4)+tx(172,92,"10",24,RD)+r(36,92,18,18,"#90caf9",0,RD).replace("2.2","4"),
+wallfull:man(28,138,.8)+man(172,138,.8,{c:"#6d4c41"})+r(80,24,40,112,"#c9b79c",1,"#6d4c41")+l("M80 52H120M80 80H120M80 108H120M100 24V52M90 52V80M110 80V108","#8d7a5a",2.5)+grd(4,138,192),
+wall10:r(4,30,62,106,"#c9b79c",1,"#6d4c41")+r(134,30,62,106,"#c9b79c",1,"#6d4c41")+l("M70 120H130M70 112v16M130 112v16","#2e7d32",4)+tx(100,96,"10",28,"#2e7d32"),
+wall11:r(4,30,30,106,"#c9b79c",1,"#6d4c41")+r(166,30,30,106,"#c9b79c",1,"#6d4c41")+l("M38 120H162M38 112v16M162 112v16","#1d4f91",4)+tx(100,96,"10 +",28,"#1d4f91"),
+tstraw:p("M4 40H66V126H134V40H196V142H4Z","#a98258")+l("M72 124L96 92M80 124L112 90M94 124L126 92M108 124L130 104M70 104L92 84M88 96L118 80","#d9b44a",5),
+tearth:p("M4 40H66V126H134V40H196V142H4Z","#a98258")+p("M66 42H134V126H66Z","#8d6e4a","#6d4c2f")+[[80,60],[104,72],[122,56],[86,90],[112,100],[78,112],[122,116]].map(a=>c(a[0],a[1],6,"#bdbdbd","#757575",1.5)).join(""),
+plank4:p("M4 60H66V130H134V60H196V142H4Z","#a98258")+r(44,46,112,13,"#d8a95f",1,"#2e7d32").replace("2.2","4")+man(100,46,.42)+tx(100,92,"4",30,"#2e7d32"),
+plank3:p("M4 60H66V130H134V60H196V142H4Z","#a98258")+r(50,54,100,5,"#d8a95f",1,RD).replace("2.2","3")+tx(100,92,"3",30,RD),
+hay10:p("M44 136Q50 24 100 20Q150 24 156 136Z","#e8cf7a","#b8922e")+l("M64 110l22 -14M84 70l24 8M106 100l24 -12M96 44l16 8","#b8922e",4)+l("M176 136V20M168 20h16",RD,4)+tx(24,86,"10",26,RD)+grd(4,138,192),
+hay5:p("M40 136Q56 84 100 82Q146 84 160 136Z","#e8cf7a","#b8922e")+l("M64 122l22 -14M96 98l24 8M116 124l24 -12","#b8922e",4)+`<path d="M44 82Q50 24 100 20Q150 24 156 82" fill="none" stroke="#b8922e" stroke-width="3" stroke-dasharray="6 6"/>`+grd(4,138,192),
+barrelall:barrel(100,138,1.5),
+zochok:man(50,138,1.05,{a:[[-20,-40],[30,-58]]})+man(150,138,1.05,{c:"#6d4c41",a:[[-34,-58],[20,-40]]})+barrel(100,102,.5),
+zochkid:man(50,138,1.05,{a:[[-20,-40],[30,-50]]})+man(150,138,.62,{c:"#1e88e5",a:[[-34,-76],[20,-40]]})+barrel(102,106,.5),
+less:barrel(70,138,1.4)+p("M34 104H106L100 136H40Z","#e2b23a","#a87f12",1)+l("M150 50V104M136 92l14 14l14 -14",RD,5),
+morepl:[34,72,110].map(x=>man(x,138,.8)).join("")+[150,180].map(x=>man(x,138,.8,{c:"#2e7d32"})).join("")+l("M165 10V38M151 24H179","#2e7d32",6),
+many2:[[26,60],[58,60],[90,60],[122,60],[154,60]].map((a,i)=>man(a[0]+10,62,.5,{c:i%2?"#6d4c41":"#2f3e4e"})).join("")+bread(66,120,.9)+bread(136,120,.9),
+few1:[50,100,150].map(x=>man(x,84,.7)+c(x,118,10,"#7b3f5c","#4a2236",2)+l(`M${x} 108v-6`,"#4a2236",3)).join(""),
+eful:barrel(100,138,1.5)+bread(100,30,.8),
+elow:barrel(100,138,1.5,"#d7c2a8")+p("M62 118H138L134 136H66Z","#e2b23a","#a87f12",1),
+cutloaf:p("M10 116Q0 50 100 46Q160 48 170 80L150 96L172 116Z","#d99a4e")+l("M40 72l12 22M74 62l12 22M108 60l12 22","#8a5a22",4),
+wholel:bread(100,110,1.1),
+shopk:man(50,138,1.1,{a:[[-20,-40],[30,-60]]})+coin(92,66,1.1)+r(116,86,78,50,"#c98a5b",2)+man(156,86,.72,{c:"#f5f5f5"})+bread(136,86,.4)+bread(178,86,.4),
+friend:man(50,138,1.1,{a:[[-20,-40],[34,-60]]})+man(150,138,1.1,{c:"#6d4c41",a:[[-34,-60],[20,-40]]})+coin(100,70,1.2),
+avel:house(100,136,1.2)+man(100,138,.62,{sit:1})+l("M150 60q12 -10 24 0","#90a4ae",3),
+mishte:kos(60,136,1.2,"#8e244d",-56)+l("M112 40V136M184 40V136","#8d5a2b",6)+p("M104 44Q148 20 192 44V60Q180 52 170 60T148 60T126 60T104 60Z","#fff","#c9a227",3),
+accday:sun(100,30,1.3)+man(60,138,.95,{a:[[-20,-40],[30,-50]]})+bread(116,116,.8),
+accnight:moon(100,30,1.4)+man(60,138,.95,{a:[[-20,-40],[30,-50]]})+bread(116,116,.8),
+pund:bread(76,120,1.2)+coin(156,96,1.7),
+loaf23:p("M20 110Q10 70 100 66Q146 68 140 76L130 110Z","#d99a4e")+`<path d="M140 74Q190 78 180 110H136Z" fill="none" stroke="#8a5a22" stroke-width="3" stroke-dasharray="6 5"/>`+l("M48 78l8 16M76 72l8 16M104 72l8 16","#8a5a22",3),
+hinear:bal(150,60,1.2)+l("M190 10V136","#6d4c41",10)+r(80,64,34,72,"#90a4ae",2,"#2e7d32").replace("2.2","4")+l("M60 136V64M52 64h16","#2e7d32",4)+tx(34,108,"10",26,"#2e7d32")+grd(4,138,192),
+lonear:bal(150,60,1.2)+l("M190 10V136","#6d4c41",10)+r(80,106,34,30,"#90a4ae",2,RD).replace("2.2","4")+man(40,138,.7)+man(150,52,.5)+grd(4,138,192),
+gateh:r(20,30,160,106,"#e6d3b0",1)+p("M66 136V76Q66 50 100 50Q134 50 134 76V136Z","#6d4c41")+r(140,84,34,52,"#c4603c",1),
+porch:p("M10 50L100 10L190 50Z","#c4603c")+l("M30 52V136M76 52V136M124 52V136M170 52V136","#8d6e63",9)+grd(4,138,192),
+balc:r(120,6,76,130,"#e6d3b0",1)+bal(94,80,1.5)+man(94,70,.5)+grd(4,138,192),
+hayb:house(100,136,1.4)+l("M66 134L90 104M80 134L106 100M100 134L124 104M118 134L136 112","#d9b44a",6),
+cowb:house(100,136,1.4)+bst(98,134,.62,{q:"#fafafa",cow:1}),
+otzar:house(100,136,1.4)+[76,100,124].map(x=>p(`M${x-11} 134Q${x-14} 104 ${x} 100Q${x+14} 104 ${x+11} 134Z`,"#d7c29a")).join(""),
+goyaway:goyh(76,136,1.1)+l("M66 136V104H86V136","#6d4c41",4)+man(166,138,.8,{goy:1,c:"#8d6e63"})+path("M126 128H146","#90a4ae"),
+jewaway:house(76,136,1.1)+l("M66 136V104H86V136","#6d4c41",4)+man(166,138,.8)+path("M126 128H146","#90a4ae"),
+canalok:r(30,14,140,122,"#eef3d8",2,"#8d6e63").replace("2.2","5")+p("M0 56H200V96H0Z","#64b5f6","#1e88e5")+l("M30 48V104M170 48V104","#2e7d32",11)+bucket(100,84,1.2),
+canalno:r(30,14,140,122,"#eef3d8",2,"#8d6e63").replace("2.2","5")+p("M0 56H200V96H0Z","#64b5f6","#1e88e5")+bucket(100,84,1.2),
+balmech:l("M190 6V120","#6d4c41",10)+bal(140,62,1.3)+l("M100 64V96M180 64V96M100 96H180","#2e7d32",6)+l("M140 62V122","#8d6e63",3)+bucket(140,132,1)+wat(118),
+balno:l("M190 6V120","#6d4c41",10)+bal(140,62,1.3)+l("M140 62V122","#8d6e63",3)+bucket(140,132,1)+wat(118),
+smally:r(30,40,140,66,"#eef3d8",2,"#8d6e63").replace("2.2","5")+man(66,94,.55,{a:[[-20,-40],[30,-50]]})+p("M88 66l24 8l-6 16l-20 -6Z","#90a4ae")+l("M110 86Q134 92 150 120M112 90Q124 100 130 124","#42a5f5",7)+p("M110 122H190V138H110Z","#90caf9","#42a5f5"),
+uka:r(30,20,140,62,"#eef3d8",2,"#8d6e63").replace("2.2","5")+man(66,76,.55,{a:[[-20,-40],[30,-50]]})+p("M88 48l24 8l-6 16l-20 -6Z","#90a4ae")+l("M110 68Q122 72 124 90","#42a5f5",7)+p("M100 88H156V136H100Z","#64b5f6",RD,4),
+biv0:r(4,86,192,50,"#a98258",0)+r(4,104,192,22,"#64b5f6",0,"#5d4037")+r(80,80,40,26,"#64b5f6",0,"#5d4037")+p("M66 20l38 12l-10 26l-32 -10Z","#90a4ae")+l("M98 50Q104 64 100 100","#42a5f5",8),
+biv1:r(4,86,192,50,"#a98258",0)+r(4,104,192,22,"#64b5f6",0,"#5d4037")+r(120,80,40,26,"#64b5f6",0,"#5d4037")+p("M14 60L90 50V66L14 76Z","#c4603c")+p("M20 6l38 12l-10 26l-32 -10Z","#90a4ae")+l("M50 36Q56 44 54 54M58 58L96 58Q130 60 138 100","#42a5f5",7),
+upyes:house(70,136,1.1)+p("M126 96H190V136H126Z","#64b5f6",RD,4)+l("M96 60Q140 50 150 92","#42a5f5",7),
+upno:house(70,136,1.1)+l("M96 60Q140 50 150 132","#42a5f5",7)+p("M120 130H196V138H120Z","#90caf9","#42a5f5"),
+cornerb:l("M20 60V130H180V20H90","#8d6e63",12)+brick(16,28,26,14)+brick(48,14,26,14)+brick(40,40,24,13)+`<path d="M20 50V20H78" fill="none" stroke="${RD}" stroke-width="4" stroke-dasharray="7 6"/>`,
+mavb:r(4,26,54,110,"#c9b79c",1,"#8d7a5a")+r(142,26,54,110,"#c9b79c",1,"#8d7a5a")+l("M62 122L140 104","#8d6e63",12)+`<path d="M58 40H142" stroke="${RD}" stroke-width="4" stroke-dasharray="7 6"/>`+grd(4,138,192)
+});
+const ONE=W("one eruv or two","עירוב אחד או שנים","איין עירוב, אדער צוויי"),TW=W("only two eruvin","רק שני עירובין","נאר צוויי עירובין"),SG=W("only one eruv","רק עירוב אחד","נאר איין עירוב");
+P.SET({
+"6-1":[W("A Jew lives in a yard with a non-Jew","הדר עם הנכרי בחצר – אינו אוסר עד שיהו שני ישראלים","אידן וואוינען אין איין הויף מיט א גוי"),V([[["goy1","ישראל אחד",W("one Jew: may carry","מותר","איין איד: מ׳מעג טראגן"),1],["goy2","שני ישראלים",W("two Jews: must rent the non-Jew's reshus","שוכרים רשות מהנכרי","צוויי אידן: מ׳דארף דינגען דעם גוי׳ס רשות"),0]],bar("g","So says Rabbi Eliezer ben Yaakov ✓","כרבי אליעזר בן יעקב ✓","אזוי זאגט רבי אליעזר בן יעקב ✓"),bar("y","Rabbi Meir: even with one Jew it is forbidden","רבי מאיר: אוסר אף בישראל אחד","רבי מאיר: אסור אפילו מיט איין איד")])],
+"6-3":[W("One man forgot to make the eruv, and gives up his reshus","אנשי חצר ששכח אחד מהן ולא עירב – נתנו לו רשותן","איינער (רויט) האט פארגעסן דעם עירוב, און מ׳גיט אוועק א רשות"),V([[["gaveh","ביטל להם רשותו",W("he gave to them","נתן להם","ער האט געגעבן פאר זיי")],["gavehim","נתנו לו רשותן",W("they gave to him","הם נתנו לו","זיי האבן געגעבן פאר אים")]],bar("y","✓ one may carry from this house, ✗ one may not","✓ מותר להוציא מבית זה, ✗ אסור","✓ פון דעם הויז מעג מען טראגן, ✗ מ׳טאר נישט"),bar("r","Two forgot: they forbid each other","שנים ששכחו: אוסרין זה על זה","צוויי האבן פארגעסן: איינער אסר׳ט אויפן אנדערן")])],
+"6-4":[W("Until when may he give up his reshus?","מאימתי נותנין רשות","ביז ווען קען ער אוועקגעבן זיין רשות?"),V([[["bday",W("Beis Shammai","בית שמאי","בית שמאי"),W("only while it is day","מבעוד יום","נאר ביי טאג")],["bnight",W("Beis Hillel ✓","בית הלל ✓","בית הלל ✓"),W("also after dark","אף משחשכה","אויך נאכן פינסטער ווערן")]],bar("y","He then carried out by mistake – Rabbi Meir: he forbids","הוציא בשוגג – רבי מאיר: אוסר","ער האט דערנאך ארויסגעטראגן בשוגג – רבי מאיר: אסור"),bar("g","Rabbi Yehuda ✓: only if on purpose","רבי יהודה ✓: רק במזיד","רבי יהודה ✓: נאר אויב במזיד")])],
+"6-9":[W("The people of the inner yard walk through the outer yard","שתי חצרות זו לפנים מזו – עירבה הפנימית ולא עירבה החיצונה","די פון אינעווייניגסטן הויף גייען דורך דעם אינדרויסנדיגן"),V([[["in10","עירבה הפנימית",W("only the inner made an eruv","","נאר דער אינעווייניגסטער האט אן עירוב")],["in00","עירבה החיצונה",W("only the outer made one","","נאר דער אינדרויסנדיגער האט")],["in11","זו לעצמה וזו לעצמה",W("each made its own","","יעדער האט זיין אייגענעם")]],bar("y","✓ one may carry there, ✗ one may not","✓ מותר לטלטל, ✗ אסור","✓ דארט מעג מען טראגן, ✗ מ׳טאר נישט"),bar("y","Rabbi Akiva: the outer is always forbidden","רבי עקיבא: החיצונה אסורה","רבי עקיבא: דער אינדרויסנדיגער איז אלעמאל אסור")])],
+"6-10":[W("Two yards: one person forgot the eruv","שכח אחד מן החיצונה ולא עירב – הפנימית מותרת והחיצונה אסורה","צוויי הויפן, און איינער האט פארגעסן דעם עירוב"),V([[["in10","מן החיצונה",W("someone of the outer forgot","","איינער פון אינדרויסן האט פארגעסן")],["in00","מן הפנימית",W("someone of the inner forgot","","איינער פון אינעווייניג האט פארגעסן")],["in11","של יחידים",W("one man in each: no eruv needed","אין צריכין לערב","אין יעדן וואוינט נאר איינער: מ׳דארף נישט")]],bar("y","✓ one may carry there, ✗ one may not","✓ מותר לטלטל, ✗ אסור","✓ דארט מעג מען טראגן, ✗ מ׳טאר נישט")])],
+"7-1":[W("A window between two yards","חלון שבין שתי חצרות, ארבעה על ארבעה בתוך עשרה","א פענסטער צווישן צוויי הויפן"),V([[["winlow","בתוך עשרה",W("4×4 tefachim, lower than ten","ארבעה על ארבעה","4×4 טפחים, נידעריגער ווי צען"),,ONE],["winhigh","פחות או למעלה מעשרה",W("smaller, or higher","","קלענער, אדער העכער"),,TW]]])],
+"7-2":[W("A wall between two yards","כותל שבין שתי חצרות גבוה עשרה ורחב ארבעה","א וואנט צווישן צוויי הויפן"),V([[["wallfull","כותל",W("ten tefachim high","גבוה עשרה","צען טפחים הויך"),,TW],["wall10","נפרץ עד עשר אמות",W("a gap up to ten amos","כפתח","א לאך ביז צען אמות"),,ONE],["wall11","יותר מכאן",W("a bigger gap","","א גרעסערע לאך"),,SG]]])],
+"7-3":[W("A ditch between two yards","חריץ שבין שתי חצרות עמוק עשרה ורחב ארבעה","א גראבן צווישן צוויי הויפן"),V([[["tstraw","מלא קש או תבן",W("full of straw","","פול מיט שטרוי"),,TW],["tearth","מלא עפר או צרורות",W("full of earth or pebbles","","פול מיט ערד אדער שטיינדלעך"),,SG]]])],
+"7-4":[W("A board over the ditch","נתן עליו נסר שהוא רחב ארבעה טפחים","א ברעט איבערן גראבן"),V([[["plank4","רחב ארבעה",W("four tefachim wide","","פיר טפחים ברייט"),,ONE],["plank3","פחות מכאן",W("narrower","","שמעלער"),,TW]]])],
+"7-5":[W("A pile of straw between two yards","מתבן שבין שתי חצרות גבוה עשרה טפחים","א בארג שטרוי צווישן צוויי הויפן"),V([[["hay10","גבוה עשרה",W("ten tefachim high","","צען טפחים הויך"),,TW],["hay5","נתמעט מעשרה",W("became lower than ten","","געווארן נידעריגער ווי צען"),,SG]],bar("g","Animals of both sides may eat from it ✓","אלו ואלו מאכילין לבהמתם ✓","די בהמות פון ביידע זייטן מעגן דערפון עסן ✓")])],
+"7-6":[W("Who may receive the barrel for the people of the alley?","כיצד משתתפין במבוי – מניח את החבית ומזכה להן","ווער קען זוכה זיין די פאס עסן פאר אלע פון געסל?"),V([[["zochok","בנו ובתו הגדולים",W("grown children, his wife, an eved Ivri","אשתו, עבדו העברי","גרויסע קינדער, זיין ווייב, אן עבד עברי"),1],["zochkid","בנו ובתו הקטנים",W("small children, an eved Kena'ani","עבדו הכנעני","קליינע קינדער, אן עבד כנעני"),0]],bar("y","He says: this is for all the people of the alley","הרי זו לכל בני המבוי","ער זאגט: דאס איז פאר אלע מענטשן פון געסל")])],
+"7-7":[W("Adding food to the shituf","נתמעט האוכל מוסיף ומזכה, נתוספו עליהן","צולייגן עסן צום שיתוף"),V([[["less","נתמעט האוכל",W("the food became less","","דאס עסן איז ווייניגער געווארן"),,W("no need to tell them","אין צריך להודיע","מ׳דארף זיי נישט זאגן")],["morepl","נתוספו עליהן",W("new people came","דיורים חדשים","נייע שכנים זענען געקומען"),,W("he must tell them","צריך להודיע","ער מוז זיי זאגן")]]])],
+"7-8":[W("How much food does a shituf need?","כמה הוא שיעורו – בזמן שהן מרובין, בזמן שהן מועטין","וויפיל עסן דארף זיין אין א שיתוף?"),V([[["many2","מרובין",W("many people (18): two meals for all together","שתי סעודות לכולם","אסאך מענטשן (18): צוויי סעודות פאר אלע צוזאמען")],["few1","מועטין",W("few: a dried fig for each","כגרוגרת לכל אחד","ווייניג: א געטריקנטע פייג פאר יעדן")]]])],
+"7-9":[W("The food of the eruv became less","במה דברים אמורים בתחילת עירוב, אבל בשירי עירוב כל שהוא","דאס עסן פון עירוב איז ווייניגער געווארן: איז עס נאך גוט?"),V([[["eful","תחילת עירוב",W("at the start: the full measure","כשיעור","ביים אנהייב: א פולער שיעור")],["elow","שירי עירוב",W("what is left – Rabbi Yosi: any amount","רבי יוסי: כל שהוא","וואס איז געבליבן – רבי יוסי: סיי וויפיל")]],bar("g","Tanna Kamma ✓: always the full measure","תנא קמא ✓: תמיד כשיעור","תנא קמא ✓: אלעמאל א פולער שיעור")])],
+"7-10":[W("An eruv of yards is made with a whole bread","רבי יהושע אומר ככר הוא עירוב – אפילו מאפה סאה והיא פרוסה אין מערבין בה","עירובי חצרות מאכט מען מיט א גאנץ ברויט"),V([[["cutloaf","פרוסה",W("a big bread, but cut","גדולה וחתוכה","א גרויס ברויט, אבער אנגעשניטן"),0],["wholel","ככר שלם",W("a small bread, but whole","קטן ושלם","א קליין ברויט, אבער גאנץ"),1]],bar("y","Rabbi Eliezer: a piece is also good","רבי אליעזר: אף בפרוסה","רבי אליעזר: א שטיק איז אויך גוט")])],
+"7-11":[W("He gives a coin to have a share in the eruv","נותן אדם מעה לחנוני ולנחתום כדי שיזכה לו עירוב","ער גיט א מטבע צו האבן א חלק אין עירוב"),V([[["shopk","חנוני · נחתום",W("to a grocer or baker: Chachamim – not good","חכמים: לא זכו לו מעותיו","א קרעמער אדער בעקער: חכמים – נישט גוט"),0],["friend","שאר כל אדם",W("to any other person","זכו לו מעותיו","יעדער אנדערער מענטש"),1]],bar("y","Rabbi Eliezer: also with a grocer it is good","רבי אליעזר: אף בחנוני","רבי אליעזר: אויך ביי א קרעמער גוט")])],
+"8-1":[W("One man makes an eruv techumin for a whole city","כיצד משתתפין בתחומין – לכל מי שילך לבית האבל או לבית המשתה","איינער מאכט עירובי תחומין פאר א גאנצע שטאט"),V([[["avel","בית האבל",W("to visit a mourner","","צו גיין צו אן אבל")],["mishte","בית המשתה",W("to a wedding","","צו גיין צו א חתונה")]],bar("y","When did he decide to use it?","מתי קיבל עליו?","ווען האט ער עס אנגענומען?"),[["accday","מבעוד יום",W("while still day","","נאך ביי טאג"),1],["accnight","משתחשך",W("after dark","","נאכן פינסטער ווערן"),0]]])],
+"8-2":[W("How much bread is two meals for an eruv techumin?","כמה הוא שיעורו – מזון שתי סעודות לכל אחד","וויפיל ברויט איז צוויי סעודות, פאר אן עירוב תחומין?"),V([[["pund",W("R. Yochanan ben Beroka ✓","רבי יוחנן בן ברוקה ✓","רבי יוחנן בן ברוקה ✓"),W("a bread sold for a pundyon","ככר בפונדיון","א ברויט פאר א פונדיון (א מטבע)")],["loaf23",W("Rabbi Shimon","רבי שמעון","רבי שמעון"),W("two thirds of a bread","שתי ידות לככר","צוויי דריטל פון א ברויט")]],bar("y","Rabbi Meir: weekday meals · Rabbi Yehuda: Shabbos meals","רבי מאיר: סעודות חול · רבי יהודה: סעודות שבת","רבי מאיר: וואכעדיגע סעודות · רבי יהודה: שבת׳דיגע")])],
+"8-3":[W("Yard and balcony people forgot to make an eruv together","אנשי חצר ואנשי מרפסת ששכחו ולא עירבו","די פון הויף און די פון באלקאן האבן נישט קיין עירוב צוזאמען"),V([[["hinear","גבוה עשרה",W("ten high: belongs to the balcony","למרפסת","צען טפחים הויך: געהערט צום באלקאן")],["lonear","פחות מכאן",W("lower: belongs to both, and both may not","לחצר, ואסור לשניהם","נידעריגער: פון ביידע, און ביידע טארן נישט"),0]]])],
+"8-4":[W("Where must the eruv of yards lie?","הנותן את עירובו בבית שער, אכסדרה ומרפסת אינו עירוב","וואו לייגט מען דעם עירוב פון א הויף?"),V([bar("r","No eruv ✗","אינו עירוב ✗","נישט קיין עירוב ✗"),[["gateh","בית שער",W("a gate house","חדר השומר בשער","א הייזל ביים טויער")],["porch","אכסדרה",W("an open porch","","א פארטש")],["balc","מרפסת",W("a balcony","","א באלקאן")]],bar("g","A good eruv ✓","הרי זה עירוב ✓","א גוטער עירוב ✓"),[["hayb","בית התבן",W("a straw barn","","א שטאל פון שטרוי")],["cowb","בית הבקר",W("a cow barn","","א שטאל פון קי")],["otzar","בית האוצרות",W("a storehouse","","א שפייכלער")]]])],
+"8-5":[W("One neighbor went away for Shabbos: does he still forbid?","המניח את ביתו והלך לשבות בעיר אחרת","א שכן איז אוועק אויף שבת: אסר׳ט ער נאך דעם הויף?"),V([[["goyaway","נכרי",W("a non-Jew: he may come back","שמא יבא","א גוי: ער קען צוריקקומען"),0],["jewaway","ישראל",W("a Jew: he will not come back","אינו בא","א איד: ער קומט נישט צוריק"),1]],bar("g","So says Rabbi Yosi ✓","כרבי יוסי ✓","אזוי זאגט רבי יוסי ✓"),bar("y","Rabbi Meir: both forbid · Rabbi Yehuda: neither","רבי מאיר: שניהם אוסרין · רבי יהודה: אינן אוסרין","רבי מאיר: ביידע אסר׳ן · רבי יהודה: קיינער נישט")])],
+"8-7":[W("Drawing water from a canal that runs through a yard","אמת המים שהיא עוברת בחצר אין ממלאין הימנה אלא אם עשו לה מחיצה","שעפן וואסער פון א קאנאל וואס רינט דורך א הויף"),V([[["canalok","מחיצה עשרה",W("a partition where it enters and leaves","בכניסה וביציאה","א מחיצה ביים אריינגאנג און ארויסגאנג"),1],["canalno","בלא מחיצה",W("no partition","","אן א מחיצה"),0]],bar("y","Rabbi Yehuda: the wall above it is enough","רבי יהודה: כותל שעל גבה תידון כמחיצה","רבי יהודה: די וואנט איבער אים איז גענוג")])],
+"8-8":[W("Drawing water from a balcony over water","גזוזטרא שהיא למעלה מן המים אין ממלאין הימנה אלא אם עשו לה מחיצה","שעפן וואסער פון א באלקאן איבער א וואסער"),V([[["balmech","מחיצה עשרה",W("with a partition of ten tefachim","למעלה או למטה","מיט א מחיצה פון צען טפחים"),1],["balno","בלא מחיצה",W("no partition","","אן א מחיצה"),0]],bar("y","Two balconies, only the upper has one: both may not without an eruv","שתי גזוזטראות, עשו לעליונה: שתיהן אסורות עד שיערבו","צוויי באלקאנען, איין מחיצה: ביידע אסור ביז אן עירוב")])],
+"8-9":[W("Pouring out water in a yard smaller than four amos","חצר שהיא פחותה מארבע אמות אין שופכין בתוכה מים אלא אם עשו לה עוקה","אויסגיסן וואסער אין א הויף קלענער ווי פיר אמות"),V([[["smally","בלא עוקה",W("the water runs to the street","המים יוצאים לרחוב","דאס וואסער רינט ארויס אין גאס"),0],["uka","עוקה",W("a pit that holds two se'ah","מחזקת סאתים","א גריבל וואס האלט צוויי סאה"),1]]])],
+"8-10":[W("Pouring water into a covered sewer","ביב שהוא קמור ארבע אמות ברשות הרבים – שופכין לתוכו מים","גיסן וואסער אין א צוגעדעקטן קאנאל (סוער דריין)"),V([[["biv0","לתוך הביב",W("straight into the sewer","","גלייך אין קאנאל אריין"),0],["biv1","על הגג",W("on the roof, and it runs down","והן יורדין לביב","אויפן דאך, און עס רינט אראפ"),1]],bar("g","So say the Chachamim ✓","כחכמים ✓","אזוי זאגן די חכמים ✓"),bar("y","Rabbi Eliezer ben Yaakov: also straight in","רבי אליעזר בן יעקב: אף לתוכו","רבי אליעזר בן יעקב: אויך גלייך אריין")])],
+"8-11":[W("Two upper apartments over one small yard","שתי דיוטאות זו כנגד זו, מקצתן עשו עוקה","צוויי אויבערשטע וואוינונגען איבער א קליינעם הויף"),V([[["upyes","עשו עוקה",W("they made a pit","","זיי האבן געמאכט א גריבל"),1],["upno","לא עשו עוקה",W("they did not","","זיי האבן נישט געמאכט"),0]]])],
+"9-3":[W("A wall fell on Shabbos","חצר שנפרצה, וכן מבוי שנטלו קורותיו או לחייו","א וואנט איז געפאלן אום שבת"),V([[["cornerb","חצר שנפרצה",W("a corner of a yard broke","בקרן זוית","א ווינקל פון א הויף איז צעבראכן")],["mavb","מבוי שנטלה קורתו",W("the beam of an alley fell","","די קורה פון א געסל איז אראפגעפאלן")]],bar("y","Rabbi Yehuda: that Shabbos is still allowed","רבי יהודה: מותרין לאותו שבת","רבי יהודה: יענעם שבת מעג מען נאך"),bar("g","Rabbi Yosi ✓: forbidden right away","רבי יוסי ✓: אסורין מיד","רבי יוסי ✓: אסור גלייך")])]
+},MAS);
+TT("6-2",0,W("A Tzeduki lived with them in one alley","מעשה בצדוקי אחד שהיה דר עמנו במבוי בירושלים","א צדוקי האט געוואוינט אין זייער געסל אין ירושלים"));
+TT("6-5",0,W("A partner in wine: is that already a shituf?","בעל הבית שהיה שותף לשכנים, לזה ביין ולזה ביין","ער איז א שותף מיט די שכנים אין וויין: איז דאס שוין א שיתוף?"));
+TT("6-6",0,W("Five groups eat in one hall","חמש חבורות ששבתו בטרקלין אחד","פינף חבורות עסן שבת אין איין גרויסן זאל"));
+TT("6-7",0,W("Brothers eat by their father and sleep in their own houses","האחין שהיו אוכלין על שלחן אביהם וישנים בבתיהם","ברידער עסן ביים טאטן און שלאפן אין זייערע אייגענע הייזער"));
+TT("6-8",0,W("An eruv for each yard, a shituf for the alley","חמש חצרות פתוחות זו לזו ופתוחות למבוי","אן עירוב פאר יעדן הויף, און א שיתוף פאר דער געסל"));
+TT("8-6",0,W("A water pit between two yards","בור שבין שתי חצרות אין ממלאין ממנו אלא אם כן עשו לו מחיצה","א בור וואסער צווישן צוויי הויפן דארף א מחיצה"));
+TT("9-1",0,W("Carrying from roof to roof","כל גגות העיר רשות אחת","מעג מען טראגן פון איין דאך צום אנדערן?"));
+TT("9-2",0,W("A big yard broke open into a small one","חצר גדולה שנפרצה לקטנה, גדולה מותרת וקטנה אסורה","א גרויסער הויף האט זיך אויפגעבראכן צו א קליינעם"));
+TT("9-4",0,W("Carrying under a room that goes over the street","הבונה עלייה על גבי שני בתים, וכן גשרים המפולשים","מעג מען טראגן אונטער א צימער וואס גייט איבער די גאס?"));
+const tef=(x,y,k)=>g(x,y,k||1,r(-24,-40,48,36,"#111",2,"#000")+r(-34,-6,68,8,"#111",1,"#000")+l("M34 -2Q60 4 46 24M-34 -2Q-56 6 -44 24","#111",5)),door=(x,b)=>r(x,10,74,126,"#c98a5b",2)+l(`M${x+37} 10V136`,"#a5693c",2)+(b||""),mikd=(x,y,k)=>g(x,y,k||1,p("M-50 0V-64H-30V-84H30V-64H50V0Z","#fff8e1","#b8860b")+r(-12,-46,24,46,"#e6b93a",2,"#8a6400")+l("M-30 -84h60M-50 -64h20M30 -64h20","#e6b93a",5));
+I({
+oldt:man(100,138,1.2)+g(100,16,.42,tef(0,10,1))+l("M78 66L72 78","#111",7)+c(74,66,4,"#111"),
+newt:tef(100,112,1.4)+tx(100,34,"חדש",26,"#1d4f91"),
+manyt:moon(160,28,1.1)+man(40,138,.95)+[[90,120],[136,120],[112,86]].map(a=>tef(a[0],a[1],.55)).join(""),
+dangt:p("M20 138Q60 78 110 76Q160 80 186 138Z","#a5d6a7","#558b2f")+tef(104,132,.7)+p("M52 104Q100 60 158 104L170 124Q104 92 40 124Z","#90caf9","#1e88e5"),
+passt:[24,74,124,174].map((x,i)=>man(x,138,.85,{c:i%2?"#6d4c41":"#2f3e4e",a:[[-20,-52],[20,-52]]})).join("")+tef(100,92,.4),
+passb:[24,100,176].map((x,i)=>man(x,138,.85,{c:i%2?"#6d4c41":"#2f3e4e",a:[[-20,-56],[20,-56]]})).join("")+baby(62,96,.5),
+passj:[24,100,176].map((x,i)=>man(x,138,.85,{c:i%2?"#6d4c41":"#2f3e4e",a:[[-20,-56],[20,-56]]})).join("")+barrel(62,112,.55),
+bolthead:door(30)+l("M20 74H150","#78909c",12)+c(162,74,17,"#90a4ae",RD,4),
+bolttied:door(20)+l("M100 40Q140 50 124 84",RD,5)+l("M84 128L150 84","#78909c",12)+grd(4,139,192),
+boltloose:door(20)+l("M112 128H184","#78909c",12)+grd(4,139,192),
+pivlow:door(60)+c(64,132,9,"#78909c",RD,4)+c(64,14,7,"#78909c")+l("M36 132H52M44 124l10 8l-10 8",RD,4),
+pivup:door(60)+c(64,14,9,"#78909c",RD,4)+c(64,132,7,"#78909c")+l("M36 14H52M44 6l10 8l-10 8",RD,4),
+bandage:p("M10 60H120Q168 60 188 76V110Q160 100 120 102H10Z","#f1c9a5","#c79a72",3)+g(90,82,1.1,r(-30,-20,60,40,"#fff",6,RD)+r(-12,-12,24,24,"#ef9a9a",3,"#ef9a9a")),
+harp:p("M40 130Q20 30 90 14Q160 20 168 130Z","none","#8d5a2b",11)+[64,84,124,144].map(x=>l(`M${x} 36V126`,"#c9a227",3)).join("")+l("M104 24V66q-10 8 0 14M104 126V88q10 -6 0 -12",RD,4),
+wart:bst(90,136,1.05,{q:"#efe6d2",wool:"#fff",x:c(0,-74,7,"#ef9a9a",RD,3)})+hand(142,34,.8,150),
+gemif:p("M24 130V92Q24 78 50 78H90V34Q90 18 104 18Q118 18 118 34V84L150 90Q164 94 160 112L152 134Z","#f1c9a5","#c79a72",3)+l("M88 40H120M88 48H120M88 56H120","#7cb342",6),
+saltr:p("M6 136L190 40V136Z","#cfd8dc","#607d8b")+[[60,106],[84,94],[108,82],[132,68],[156,56],[96,88],[120,74]].map(a=>c(a[0],a[1]-4,4,"#fff","#78909c",1.5)).join("")+man(150,58,.5,{c:"#fff"}),
+wheel:c(100,34,26,"none","#8d5a2b",7)+l("M100 8V60M74 34H126M82 16L118 52M118 16L82 52","#8d5a2b",3.5)+l("M126 34V96","#c9a227",4)+g(126,116,1,p("M-12 -18H12L9 0H-9Z","#b0835a"))+p("M50 100V136H156V100","none","#607d8b",8)+p("M56 118H150V134H56Z","#64b5f6","#1e88e5",1),
+belt:man(70,138,1.15,{c:"#fff",a:[[-20,-40],[34,-50]]})+l("M52 78Q70 84 88 78",RD,6)+l("M110 82Q140 90 150 112",RD,6)+p("M136 120Q150 104 176 114Q186 120 176 124H140Z","#8d9a4a","#5f6b2a"),
+tongs:man(50,138,1.15,{c:"#fff",a:[[-20,-40],[34,-60]]})+l("M90 70L150 108M90 78L138 124","#8d5a2b",7)+p("M136 128Q150 108 180 118Q190 124 180 130H140Z","#8d9a4a","#5f6b2a"),
+keyr:door(20,c(80,80,6,"#111"))+man(160,138,1.05,{a:[[-52,-54],[20,-40]]})+l("M106 82H88","#e6b93a",6),
+lintel:door(60,c(120,80,6,"#111"))+r(66,-2,62,10,"#8d6e63")+l("M84 -8h26","#e6b93a",6)+c(80,-8,6,"none","#e6b93a",4)
+});
+const MK1=W("only in the Mikdash ✓","רק במקדש ✓","נאר אין מקדש ✓"),MK0=W("forbidden in both","כאן וכאן אסור","דא און דארט אסור");
+P.SET({
+"10-1":[W("He finds tefillin in a field on Shabbos","המוצא תפילין מכניסן זוג זוג","ער געפינט תפילין אין פעלד אום שבת"),V([[["oldt","ישנות",W("used: he wears them in, one pair at a time","לובש ומכניס זוג זוג","אלטע: ער טוט זיי אן, איין פאר יעדעס מאל"),1],["newt","חדשות",W("new: he need not","פטור","נייע: ער איז פטור"),,W("exempt","פטור","פטור")]],[["manyt","צבתים",W("very many: he waits there until night","מחשיך עליהן ומביאן","זייער אסאך: ער ווארט דארט ביז נאכט")],["dangt","ובסכנה",W("in danger: he covers them and goes","מכסן והולך לו","אין א סכנה: ער דעקט זיי צו און גייט")]]])],
+"10-2":[W("From hand to hand, each less than four amos","נותנן לחברו וחברו לחברו, וכן בנו, אפילו מאה","פון האנט צו האנט, יעדער ווייניגער ווי פיר אמות"),V([[["passt","תפילין",W("tefillin, up to the first yard","עד שמגיע לחצר החיצונה","תפילין, ביזן ערשטן הויף"),1]],[["passb","בנו",W("a baby born in a field","נולד בשדה","א קינד געבוירן אין פעלד"),1],["passj","חבית",W("an ownerless barrel – Rabbi Yehuda ✓","של הפקר – רבי יהודה ✓","א פאס פון הפקר – רבי יהודה ✓"),1]]])],
+"10-9":[W("Standing in one reshus and opening a lock in another","לא יעמוד אדם ברשות היחיד ויפתח ברשות הרבים","שטיין אין איין רשות און אויפשליסן א טיר אין א צווייטן"),V([[["keyr",W("Rabbi Meir","רבי מאיר","רבי מאיר"),W("only with a partition of ten tefachim","רק במחיצה עשרה","נאר מיט א מחיצה פון צען טפחים")],["lintel",W("Chachamim ✓","חכמים ✓","חכמים ✓"),W("allowed, as in Yerushalayim: the key lay above the door","כבשוק של פטמים, המפתח בחלון","מ׳מעג, ווי אין ירושלים: דער שליסל איז געלעגן איבער דער טיר")]]])],
+"10-10":[W("A bolt with a thick head","נגר שיש בראשו גלוסטרא","א ריגל (באלט) מיט א דיקן קאפ"),V([[["bolthead","גלוסטרא",W("a thick round head","ראש עבה","א דיקער רונדיגער קאפ")]],bar("y","Rabbi Eliezer: one may not lock with it","רבי אליעזר אוסר","רבי אליעזר: מ׳טאר דערמיט נישט פארשליסן"),bar("g","Rabbi Yosi ✓: one may","רבי יוסי ✓ מתיר","רבי יוסי ✓: מ׳מעג")])],
+"10-11":[W("Locking a door with a bolt on Shabbos","נגר הנגרר נועלין בו במקדש אבל לא במדינה","פארשליסן א טיר מיט א ריגל (באלט) אום שבת"),V([[["bolttied","נגר הנגרר",W("tied to the door, it drags","קשור ונגרר","צוגעבונדן צו דער טיר"),,W("Rabbi Yehuda ✓: everywhere","רבי יהודה ✓: אף במדינה","רבי יהודה ✓: אומעטום")],["boltloose","המונח",W("not tied","אינו קשור","נישט צוגעבונדן"),,W("Rabbi Yehuda ✓: only in the Mikdash","רבי יהודה ✓: במקדש","רבי יהודה ✓: נאר אין מקדש")]],bar("y","Tanna Kamma: tied – only Mikdash; loose – never","תנא קמא: נגרר – רק במקדש, מונח – אסור","תנא קמא: צוגעבונדן – נאר מקדש, לויז – אסור")])],
+"10-12":[W("The hinge of a door came out","מחזירין ציר התחתון במקדש אבל לא במדינה, והעליון כאן וכאן אסור","דער ציר (הינדזש) פון א טיר איז ארויס"),V([[["pivlow","ציר התחתון",W("the lower one","","דער אונטערשטער"),,MK1],["pivup","ציר העליון",W("the upper one","","דער אויבערשטער"),,MK0]],bar("y","Rabbi Yehuda: upper in Mikdash, lower everywhere","רבי יהודה: עליון במקדש, תחתון אף במדינה","רבי יהודה: אויבערשטער אין מקדש, אונטערשטער אומעטום")])],
+"10-13":[W("In the Mikdash these small repairs are allowed","מחזירין רטיה במקדש, קושרין נימא במקדש, חותכין יבלת במקדש","די קליינע תיקונים מעג מען נאר אין מקדש"),V([[["bandage","רטיה",W("putting back a bandage","תחבושת","צוריקלייגן א באנדידזש"),,MK1],["harp","נימא",W("tying a torn string","מיתר כלי שיר","צובינדן א צעריסענע סטרונע"),,MK1],["wart","יבלת",W("taking off a wart by hand","מן הקרבן, ביד","אראפנעמען א ווארצל מיט דער האנט"),,MK1]],bar("r","The first time, or with a tool: forbidden everywhere","בתחילה או בכלי: כאן וכאן אסור","צום ערשטן מאל, אדער מיט א כלי: אומעטום אסור")])],
+"10-14":[W("More that is allowed in the Mikdash on Shabbos","כהן שלקה באצבעו כורך עליה גמי, בוזקין מלח, וממלאין בגלגל","נאך זאכן וואס מ׳מעג אין מקדש אום שבת"),V([[["gemif","גמי",W("soft grass around a hurt finger","על אצבע שלקתה","ווייך גראז ארום א פארוואונדעטן פינגער"),1],["saltr","מלח על הכבש",W("salt, so they do not slip","שלא יחליקו","זאלץ, זיי זאלן זיך נישט אויסגליטשן"),1],["wheel","גלגל",W("drawing water with a wheel","לשאוב מים","שעפן וואסער מיט א ראד"),1]]])],
+"10-15":[W("A dead sheretz was found in the Mikdash on Shabbos","שרץ שנמצא במקדש כהן מוציאו בהמיינו, או בצבת של עץ","מ׳האט געפונען א שרץ אין מקדש אום שבת"),V([[["belt",W("Rabbi Yochanan ben Beroka","רבי יוחנן בן ברוקה","רבי יוחנן בן ברוקה"),W("right away, with his belt","בהמיינו, שלא לשהות","גלייך, מיט זיין גארטל")],["tongs",W("Rabbi Yehuda ✓","רבי יהודה ✓","רבי יהודה ✓"),W("with wooden tongs","בצבת של עץ","מיט א הילצערנע צוואנג")]],bar("g","Rabbi Akiva ✓: from the whole Azarah","רבי עקיבא ✓: מכל העזרה","רבי עקיבא ✓: פון דער גאנצער עזרה"),bar("y","Rabbi Shimon ben Nanas: only up to the mizbe'ach","רבי שמעון בן ננס: עד המזבח","רבי שמעון בן ננס: נאר ביזן מזבח")])]
+},MAS);
+TT("10-3",0,W("The sefer rolled out of his hand from the roof","היה קורא בראש הגג ונתגלגל הספר מידו","א ספר האט זיך אראפגעקייקלט פון דאך"));
+TT("10-4",0,W("Standing in one reshus and moving things in another","עומד אדם ברשות היחיד ומטלטל ברשות הרבים, זיז שלפני חלון","שטיין אין איין רשות און רירן זאכן אין א צווייטן"));
+TT("10-5",0,W("One may not stand in one reshus and spit into another","לא יעמוד אדם ברשות היחיד וירוק ברשות הרבים","מ׳טאר נישט שטיין אין איין רשות און שפייען אין א צווייטן"));
+TT("10-6",0,W("One may not stand in one reshus and drink in another","לא יעמוד אדם ברשות היחיד וישתה ברשות הרבים אלא אם כן הכניס ראשו ורובו","מ׳טאר נישט שטיין אין איין רשות און טרינקען אין א צווייטן"));
+TT("10-7",0,W("From a window one may use a high pit or heap in the street","בור ברשות הרבים וחוליתו גבוהה עשרה טפחים, אשפה ברשות הרבים","א הויכער בור אדער מיסט־הויפן אין גאס: מ׳מעג אים ניצן פון א פענסטער"));
+TT("10-8",0,W("A tree whose branches hang down like walls","אילן שהוא מיסך על הארץ, אין נופו גבוה שלשה טפחים","א בוים וואס זיינע צווייגן הענגען אראפ ווי ווענט"));
 })();
