@@ -55,7 +55,7 @@ add("sukkah",1,3,1,["A sheet over or under the sechach","סדין מעל או מ
  ["A sheet is not sechach – it blocks the real sechach","סדין אינו סכך – הוא מפריע לסכך האמיתי","א ליילעך איז נישט קיין סכך – עס שטערט דעם אמת׳ן סכך"],
  {pics:[["sk_sheet_over",["Sheet on top because of the sun","סדין מעליה מפני החמה","א ליילעך אויבן צוליב דער זון"],"p"],
         ["sk_sheet_under",["Sheet underneath so leaves won't fall","סדין תחתיה מפני הנשר","א ליילעך אונטן אז די בלעטער זאלן נישט פאלן"],"p"],
-        ["sk_bed_flat",["Sheet on four bed poles – a flat roof (kinof)","על גבי הקינוף – ארבעה עמודים, גג שטוח","אויף פיר שטאנגען איבער׳ן בעט – א גלייכער דאך (קינוף)"],"p"],
+        ["sk_bed_flat",["Sheet on four bed poles – a flat roof (kinof)","על גבי הקינוף – ארבעה עמודים, גג שטוח","אויף פיר שטאנגען איבערן בעט – א גלייכער דאך (קינוף)"],"p"],
         ["sk_bed_slope",["Sheet over two bed poles with a stick – sloping (niklitin)","על גבי נקליטי המטה – שני עמודים, משופע","אויף צוויי שטאנגען מיט א שטעקן – משופע (נקליטין)"],"k"]]},
  ["A sloping sheet has no roof, so it's not a 'tent' inside the sukkah","סדין משופע אין לו גג – ולכן אינו אוהל בתוך הסוכה","א שיפוע׳דיגע ליילעך האט נישט קיין דאך – דעריבער איז עס נישט קיין אוהל"]]);
 
@@ -77,11 +77,11 @@ add("sukkah",1,6,2,["Boards for sechach","סיכוך בנסרים","ברעטער
         ["sk_oneboard",["One board 4 tefachim wide – kosher, but don't sleep under it","נסר רחב 4 טפחים – כשרה, ובלבד שלא יישן תחתיו","איין ברעט 4 טפחים ברייט – כשר, נאר מ׳זאל נישט שלאפן דערונטער"],"k"]]}]);
 
 add("sukkah",1,7,3,["A ceiling of boards with no plaster","תקרה שאין עליה מעזיבה","א סטעליע פון ברעטער אן טינק"],[
- ["A ceiling of nailed boards is like a house roof. How do you fix it?","תקרה של נסרים מסומרים היא כמו גג של בית. איך מתקנים?","א סטעליע פון צוגענאגלטע ברעטער איז ווי א דאך פון א הויז. ווי פארריכט מען עס?"],
+ ["A ceiling of nailed boards is like a house roof. How do you fix it?","תקרה של נסרים מסומרים היא כמו גג של בית. איך מתקנים?","א סטעליע פון צוגענאגלטע ברעטער איז ווי א דאך פון א הויז. ווי פאררעכט מען עס?"],
  {pics:[["sk_ceiling",["Closed ceiling of boards","תקרה סגורה של נסרים","א פארמאכטע סטעליע פון ברעטער"],"p"],
         ["sk_loosened",["Loosen them (shake them loose)","מפקפק – מזיז אותם","מפקפק – אויפרירן זיי"],"m"],
         ["sk_removed",["Take out every other board","נוטל אחת מבינתיים","ארויסנעמען יעדע צווייטע ברעט"],"m"]]},
- ["How is such a ceiling fixed?","כיצד מתקנים תקרה כזו?","ווי פארריכט מען אזא סטעליע?"],
+ ["How is such a ceiling fixed?","כיצד מתקנים תקרה כזו?","ווי פאררעכט מען אזא סטעליע?"],
  {b:[["Rabbi Yehuda says Beis Shammai: loosen AND remove; Beis Hillel: loosen OR remove ✓","רבי יהודה אומר: בית שמאי – מפקפק ונוטל; בית הלל – מפקפק או נוטל ✓","רבי יהודה זאגט: בית שמאי – אויפרירן און ארויסנעמען; בית הלל – אויפרירן אדער ארויסנעמען ✓"],["Rabbi Meir: only removing helps, not loosening","רבי מאיר: נוטל אחת מבינתיים ואינו מפקפק","רבי מאיר: נאר ארויסנעמען, נישט אויפרירן"]]}]);
 
 add("sukkah",1,8,2,["Metal spits, bed boards, and a haystack","שפודים, ארוכות המטה, וגדיש","שפיזן, בעט־ברעטער, און א הויפן תבואה"],[

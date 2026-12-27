@@ -9,7 +9,7 @@ function mgDays(li){const W=460,H=268;let h="";
  const days=[["11","י״א"],["12","י״ב"],["13","י״ג"],["14","י״ד"],["15","ט״ו"]];
  const rows=[[R("Villages","כפרים","דערפער"),"#2e7d32",[0,1,2,3],3],[R("Large towns","עיירות גדולות","גרויסע שטעט"),"#1d4e89",[1,3],3],[R("Walled cities","מוקפין חומה","מויער-שטעט"),"#6a1b9a",[3,4],4]];
  const x0=li?20:140,cw=58,lx=li?W-12:12,la=li?"end":"start";
- h+=T(W/2,24,L(R("Days the Megillah may be read – Adar","הימים שקורין בהם את המגילה – אדר","די טעג וואס מ׳לייענט די מגילה – אדר"),li),{fs:16,c:NAVY,fw:800});
+ h+=T(W/2,24,L(R("Days the Megillah may be read – Adar","הימים שקורין בהם את המגילה – אדר","די טעג וואס מ׳ליינט די מגילה – אדר"),li),{fs:16,c:NAVY,fw:800});
  days.forEach((d,i)=>{const cx=li?x0+(4-i)*cw+cw/2+120-120:x0+i*cw+cw/2;const X=li?20+ (4-i)*cw+cw/2:140+i*cw+cw/2;h+=BOX(X-24,38,48,28,NAVY,NAVY,6)+T(X,58,li?d[1]:d[0],{fs:15,c:GOLD,fw:800});});
  rows.forEach((r,j)=>{const y=96+j*50;h+=T(lx,y+20,L(r[0],li),{fs:14,c:INK,fw:800,a:la});
   days.forEach((d,i)=>{const X=li?20+(4-i)*cw+cw/2:140+i*cw+cw/2;const on=r[2].includes(i),main=i===r[3];
@@ -29,7 +29,7 @@ function mgWeek(li){const W=480,H=360;let h="";
  rows.forEach((r,j)=>{const y=42+j*44;
   h+=BOX(X(0)+2,y,cw-4,38,"#eef2fa",NAVY,7)+T(X(0)+cw/2,y+25,DN[r[0]][li],{fs:13.5,c:NAVY,fw:800});
   [r[1],r[2],r[3]].forEach((c,i)=>{const e=c[2];h+=BOX(X(i+1)+2,y,cw-4,38,e?"#fff7e0":"#fff",C[i],7)+T(X(i+1)+cw/2,y+25,DN[c[0]][li]+" "+DT[c[1]][li],{fs:12.5,c:C[i],fw:800});});});
- h+=T(W/2,H+10,L(R("yellow = read earlier (day of gathering / Shabbos)","צהוב = מקדימין","געל = פריער געלייענט"),li),{fs:12,c:"#8a6d00",fw:800});
+ h+=T(W/2,H+10,L(R("yellow = read earlier (day of gathering / Shabbos)","צהוב = מקדימין","געל = פריער געליינט"),li),{fs:12,c:"#8a6d00",fw:800});
   return MW(W,H+20,h,480)}
 /* 1:3 – earlier / later */
 function mgEarly(li){const W=460,H=200;let h="";
@@ -65,7 +65,7 @@ function mgParshiyos(li){const W=480,H=200;let h="";
  return MW(W,H,h,480)}
 /* 4:1-2 number of olim */
 function mgOlim(li){const W=480,H=270;let h="";
- const s=[[3,R("Monday · Thursday · Shabbos Minchah","שני · חמישי · שבת מנחה","מאנטיק · דאנערשטיק · שבת מנחה")],[4,R("Rosh Chodesh · Chol HaMoed","ר״ח · חוה״מ","ר״ח · חוה״מ")],[5,R("Yom Tov","יום טוב","יום טוב")],[6,R("Yom Kippur","יום הכיפורים","יום כיפור")],[7,R("Shabbos","שבת","שבת")]];
+ const s=[[3,R("Monday · Thursday · Shabbos Minchah","שני · חמישי · שבת מנחה","מאנטיק · דאנערשטאג · שבת מנחה")],[4,R("Rosh Chodesh · Chol HaMoed","ר״ח · חוה״מ","ר״ח · חוה״מ")],[5,R("Yom Tov","יום טוב","יום טוב")],[6,R("Yom Kippur","יום הכיפורים","יום כיפור")],[7,R("Shabbos","שבת","שבת")]];
  s.forEach((x,i)=>{const bw=84,x0=li?W-10-(i+1)*bw-i*6:10+i*(bw+6),hh=40+x[0]*22,y=220-hh;
   h+=BOX(x0,y,bw,hh,i===4?"#6a1b9a":NAVY,i===4?"#6a1b9a":NAVY,8)+T(x0+bw/2,y+34,String(x[0]),{fs:26,c:GOLD,fw:800});
   const parts=L(x[1],li).split(" · ");parts.forEach((p,k)=>h+=T(x0+bw/2,236+k*16,p,{fs:11.5,c:INK,fw:800}));});
@@ -117,7 +117,7 @@ ADDFIGM({"1-2":[[R("Four times of judgment","בארבעה פרקים העולם 
 "2-9":[[R("R' Yehoshua obeys","רבי יהושע","רבי יהושע פאלגט"),li=>shPanels(li,R("Beis din's dates are the festivals","אשר תקראו אתם","בית דין באשטימט"),[["🦯",R("came with his staff and money","במקלו ובמעותיו","מיט שטעקן און געלט"),"ok"],["📖",R("“asher tikre'u osam”","אשר תקראו אתם","״אשר תקראו אתם״"),null],["🤝",R("“my rebbe and my talmid”","רבי ותלמידי","״מיין רבי און מיין תלמיד״"),"ok"]],3),"pp2_9_0"]],
 "3-1":[[R("Beis din saw it","ראוהו בית דין","בית דין האט געזען"),li=>shPanels(li,R("Who testifies?","מי מעיד","ווער זאגט עדות?"),[["🌗",R("no time for “Mekudash” before dark – a full month","לא הספיקו – מעובר","קיין צייט – א פולער חודש"),null],["👥",R("two testify before the others","יעמדו שנים ויעידו","צוויי זאגן עדות"),"ok"],["🚫",R("a single judge is not trusted alone","אין היחיד נאמן","איינער אליין – נישט"),"no"]],3),"pp3_1_0"]],
 "3-2":[[R("Which shofar is kosher?","איזה שופר כשר","וועלכער שופר?"),li=>shPanels(li,R("All except a cow's ✓","כולם חוץ משל פרה ✓","אלע חוץ פון א קו ✓"),[["🐏",R("ram – kosher","של איל – כשר","ווידער – כשר"),"ok"],["🐐",R("ibex – kosher","של יעל – כשר","יעל – כשר"),"ok"],["🐄",R("cow – pasul (a “keren”)","של פרה – פסול","קו – פסול"),"no"]],3),"pp3_2_0"]],
-"3-3":[[R("The shofar in the Mikdash","שופר במקדש","שופר אין מקדש"),li=>shPanels(li,R("On Rosh Hashana","בראש השנה","ראש השנה"),[["🐐",R("an ibex horn, straight","של יעל פשוט","יעל, גלייך"),null],["🥇",R("its mouth covered with gold","פיו מצופה זהב","דאס מויל באצויגן מיט גאלד"),null],["🎺",R("trumpets at the sides – the shofar longer","חצוצרות מן הצדדין – שופר מאריך","טרומייטן – שופר לענגער"),"ok"]],3),"pp3_3_0"]],
+"3-3":[[R("The shofar in the Mikdash","שופר במקדש","שופר אין מקדש"),li=>shPanels(li,R("On Rosh Hashana","בראש השנה","ראש השנה"),[["🐐",R("an ibex horn, straight","של יעל פשוט","יעל, גלייך"),null],["🥇",R("its mouth covered with gold","פיו מצופה זהב","דאס מויל איבערגעצויגן מיט גאלד"),null],["🎺",R("trumpets at the sides – the shofar longer","חצוצרות מן הצדדין – שופר מאריך","טרומייטן – שופר לענגער"),"ok"]],3),"pp3_3_0"]],
 "3-4":[[R("The shofar of fast days","שופר של תעניות","שופר פון תעניות"),li=>shPanels(li,R("Different from Rosh Hashana","שלא כר״ה","אנדערש פון ר״ה"),[["🐏",R("rams', bent","של זכרים כפופים","ווידער, געבויגן"),null],["🥈",R("covered with silver","מצופה כסף","מיט זילבער"),null],["🎺",R("trumpets in the middle – the trumpets longer","חצוצרות באמצע – מאריכות","טרומייטן אינמיטן"),"ok"]],3),"pp3_4_0"]],
 "3-5":[[R("Yovel and Rosh Hashana","יובל וראש השנה","יובל און ר״ה"),li=>shPanels(li,R("Halacha (Bartenura)","הלכה (ברטנורא)","הלכה"),[["📯",R("equal for blowing and brachos","שוה לתקיעה ולברכות","גלייך פאר בלאזן און ברכות"),null],["🐏",R("both – a bent rams' horn","שניהם בשל זכרים כפופים","ביידע – א געבויגענער ווידער-הארן"),"ok"]],2),"pp3_5_0"]],
 "3-6":[[R("A damaged shofar","שופר פגום","א צעבראכענער שופר"),li=>shPanels(li,R("Kosher or pasul?","כשר או פסול","כשר אדער פסול?"),[["📯",R("cracked and glued – pasul","נסדק לאורכו ודבקו – פסול","צעשפאלטן און געקלעבט – פסול"),"no"],["🕳️",R("a plugged hole that changes the sound – pasul","ניקב וסתמו ומעכב – פסול","א לאך וואס שטערט דעם קול – פסול"),"no"],["✅",R("doesn't change the sound – kosher","סתמו במינו, רובו שלם ואינו מעכב – כשר","פארמאכט מיטן זעלבן מין, רוב איז גאנץ, און עס שטערט נישט – כשר"),"ok"]],3),"pp3_6_0"]],
@@ -468,7 +468,7 @@ function yerSVG(li){let h=TTL(R("Shofar on Shabbos: Yerushalayim vs. Yavneh","י
  h+=BOX(a,56,236,190,GD,.05,12)+T(ca,80,L(R("Yerushalayim","ירושלים","ירושלים"),li),{fs:17,c:GD,fw:900})+`<circle cx="${ca}" cy="150" r="58" fill="${GD}" fill-opacity=".08" stroke="${GD}" stroke-dasharray="5 4"/><rect x="${ca-24}" y="134" width="48" height="32" fill="${GD}" fill-opacity=".3" stroke="${GD}"/>`+[[-44,-30],[44,-30],[-40,34],[40,34]].map(([dx,dy])=>`<rect x="${ca+dx-9}" y="${150+dy-8}" width="18" height="16" fill="#fff" stroke="${G}"/>`).join("")+OK(ca,240-6);
   h+=BOX(b,56,236,190,BL,.05,12)+T(cb,80,L(R("Yavneh","יבנה","יבנה"),li),{fs:17,c:BL,fw:900})+`<rect x="${cb-24}" y="134" width="48" height="32" fill="${BL}" fill-opacity=".3" stroke="${BL}"/>`+[[-60,-30],[60,-30],[-56,34],[56,34]].map(([dx,dy])=>`<rect x="${cb+dx-9}" y="${150+dy-8}" width="18" height="16" fill="#fff" stroke="${RD}"/>`).join("");
  h+=T(260,268,L(R("Yerushalayim: also every town around it","ירושלים: גם כל עיר שסביבה","ירושלים: אויך יעדע שטאט ארום"),li),{fs:15,c:GD,fw:800});
- h+=T(260,290,L(R("that sees, hears, is near and can come","שהיא רואה ושומעת וקרובה ויכולה לבוא","וואס זעט, הערט, איז נאנט און קען קומען"),li),{fs:14,c:GD,fw:800});
+ h+=T(260,290,L(R("that sees, hears, is near and can come","שהיא רואה ושומעת וקרובה ויכולה לבוא","וואס זעט, הערט, איז נאענט און קען קומען"),li),{fs:14,c:GD,fw:800});
  h+=T(260,318,L(R("Yavneh: only in the beis din itself","ביבנה – בבית דין בלבד","יבנה: נאר אינעם בית דין אליין"),li),{fs:15,c:BL,fw:800});
  return SV(h,330)}
 // 4:3 – lulav seven days
