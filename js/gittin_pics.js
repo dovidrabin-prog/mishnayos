@@ -110,13 +110,17 @@ function nearSVG(li){let h=TTL(R("Thrown in a public place","זרקו ברשות
 
 // 8:3 – the roof
 function roofSVG(li){let h=TTL(R("Thrown up to the roof, or down from it","זריקה לגג או מן הגג","ארויף צום דאך, אדער אראפ פון דאך"),li);
- const pan=(x0,up)=>{h+=`<rect x="${x0+40}" y="130" width="150" height="170" fill="${BR}" fill-opacity=".10" stroke="${BR}" stroke-width="2.5"/>`+LN(x0+30,130,x0+200,130,BR,4);
-  h+=`<rect x="${x0+40}" y="104" width="150" height="26" fill="${G}" fill-opacity=".12" stroke="${G}" stroke-width="1.5" stroke-dasharray="4 3"/>`;
-  if(up){h+=T(x0+115,96,L(R("Wife – on the roof","האשה – על הגג","די פרוי – אויפ׳ן דאך"),li),{fs:15,c:G,fw:800})+AR(x0+18,300,x0+96,124,BL)+T(x0+22,296,L(R("Husband","הבעל","דער מאן"),li),{fs:13,c:BL,a:"start"})+DOC(x0+108,118,.55)+T(x0+115,324,L(R("reached the roof's air – divorced","הגיע לאויר הגג – מגורשת","אנגעקומען אין דאך׳ס לופט – געגט"),li),{fs:fs(L(R("reached the roof's air – divorced","הגיע לאויר הגג – מגורשת","אנגעקומען אין דאך׳ס לופט – געגט"),li),14,24),c:G})}
-  else{h+=T(x0+115,96,L(R("Husband – on the roof","הבעל – על הגג","דער מאן – אויפ׳ן דאך"),li),{fs:15,c:BL,fw:800})+AR(x0+150,122,x0+218,240,BL)+DOC(x0+212,232,.55)+T(x0+206,270,L(R("Wife","האשה","די פרוי"),li),{fs:14,c:G,fw:800})+T(x0+115,324,L(R("left the roof – divorced (even if burned)","יצא מן הגג – מגורשת (אף נשרף)","ארויס פון דאך – געגט (אפילו פארברענט)"),li),{fs:fs(L(R("left the roof – divorced (even if burned)","יצא מן הגג – מגורשת (אף נשרף)","ארויס פון דאך – געגט (אפילו פארברענט)"),li),14,24),c:G})}};
+ const PERS=(x,y,c)=>`<circle cx="${x}" cy="${y-30}" r="8" fill="#ffe0bd" stroke="${c}" stroke-width="2"/><path d="M${x-10} ${y} L${x-7} ${y-20} H${x+7} L${x+10} ${y}Z" fill="${c}"/>`;
+ const cap=(x,y,t,b,m,c)=>T(x,y,L(t,li),{fs:fs(L(t,li),b,m),c,fw:800});
+ const W=R("Wife","האשה","די פרוי"),H=R("Husband","הבעל","דער מאן"),YES=[R("within 3 tefachim of the roof","בתוך ג׳ טפחים לגג","אינערהאלב 3 טפחים פון דאך"),R("it left the roof and entered her area","יצא מרשות הגג ונכנס לרשותה","ארויס פון דאך און אריין אין איר ארט")],DV=R("divorced","מגורשת","געגט");
+ const pan=(x0,up)=>{const hx=up?x0+84:x0+10,w=152;
+  h+=`<rect x="${hx}" y="138" width="${w}" height="160" fill="${BR}" fill-opacity=".13" stroke="${BR}" stroke-width="2.5"/>`+LN(hx-8,138,hx+w+8,138,BR,5)+LN(x0,298,x0+246,298,"#9e9e9e",3);
+  if(up){h+=`<rect x="${hx}" y="114" width="${w}" height="22" fill="${G}" fill-opacity=".16" stroke="${G}" stroke-width="1.6" stroke-dasharray="4 3"/>`+PERS(hx+126,135,G)+T(hx+126,86,L(W,li),{fs:15,c:G,fw:800})+PERS(x0+28,296,BL)+T(x0+34,316,L(H,li),{fs:15,c:BL,fw:800})+AR(x0+36,262,hx+36,138,BL)+DOC(hx+44,124,.6)}
+  else{h+=PERS(hx+40,135,BL)+T(hx+40,86,L(H,li),{fs:15,c:BL,fw:800})+AR(hx+58,116,hx+w+26,212,BL)+DOC(hx+w+34,226,.6)+PERS(hx+w+62,296,G)+T(hx+w+56,316,L(W,li),{fs:15,c:G,fw:800})}
+  h+=cap(x0+123,342,YES[up?0:1],14,30,"#14213a")+T(x0+123,364,"✓ "+L(DV,li),{fs:17,c:G,fw:800})};
  pan(X(10,li,250),1);pan(X(270,li,250),0);
- h+=T(260,352,L(R("Dashed strip: within 3 tefachim of the roof – like the roof itself","פס מקווקו: פחות מג׳ טפחים – כלבוד","געשטריכלטער פאס: אונטער 3 טפחים – ווי דער דאך אליין"),li),{fs:13,c:GR});
- return SV(h,366)}
+ h+=T(260,392,L(R("Even if it was then erased or burned","אפילו נמחק או נשרף אחר כך","אפילו עס האט זיך דערנאך אויסגעמעקט אדער פארברענט"),li),{fs:14,c:GR});
+ return SV(h,404)}
 
 // 9:6 – two gittin side by side; Hebrew right→left, Greek left→right (physical layout – not mirrored)
 function sideSVG(li){let h=TTL(R("Two gittin side by side","שני גיטין זה בצד זה","צוויי גיטין נעבן אנאנדער"),li);

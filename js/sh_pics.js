@@ -484,7 +484,7 @@ function s95(li){let h=TTL(R("Wood, spices, dyes – how much?","עצים כדי
  return SV(h,228)}
 // 9:6
 function s96(li){let h=TTL(R("Saved even in tiny amounts → any amount","כל שהוא","געהאלטן אפילו א ביסל ← וויפיל ס׳איז"),li);
- h+=LIST(52,[[R("pepper, tar","פלפלת, עטרן","פעפער, עטרן"),R("for medicine","לרפואה","פאר א רפואה")],[R("spices and metals","מיני בשמים ומיני מתכות","געווירץ און מעטאלן"),R("valuable even a little","חשובין","א ביסל איז אויך חשוב")],[R("stones of the Mizbeach; worn sefarim","מאבני המזבח, ומקקי ספרים","שטיינער פונעם מזבח; צעריסענע ספרים"),R("saved for geniza","גונזין אותן","געהאלטן פאר גניזה")]],li,BL);
+ h+=LIST(52,[[R("pepper, tar","פלפלת, עטרן","פעפער, עטרן"),R("for medicine","לרפואה","פאר א רפואה")],[R("spices and metals","מיני בשמים ומיני מתכות","געווירץ און מעטאלן"),R("valuable even a little","חשובין","א ביסל איז אויך חשוב")],[R("Mizbeach stones, worn sefarim","מאבני המזבח, ומקקי ספרים","מזבח-שטיינער, צעריסענע ספרים"),R("saved for geniza","גונזין אותן","געהאלטן פאר גניזה")]],li,BL);
  h+=Q(156,R("Items of avodah zarah – any amount?","משמשי עבודה זרה – בכל שהוא?","כלים פון עבודה זרה – וויפיל ס׳איז?"),li);
  h+=PAIR(166,R("Tanna Kamma ✓","תנא קמא ✓","תנא קמא ✓"),R("no","לא","ניין"),G,R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),R("yes – “let nothing of the cherem stick”","ולא ידבק בידך מאומה מן החרם","יא – ״ולא ידבק בידך מאומה״"),GR,li);
  return SV(h,228)}

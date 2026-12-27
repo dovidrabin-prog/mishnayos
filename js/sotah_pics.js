@@ -224,18 +224,31 @@ function ladderSVG(li){let h=TTL(R("Rabbi Pinchas ben Yair's ladder","סולם �
  h+=T(260,bot+58,L(R("…and techiyas hameisim comes through Eliyahu, remembered for good","…ותחיית המתים בא על ידי אליהו זכור לטוב","…און תחיית המתים קומט דורך אליהו זכור לטוב"),li),{fs:13,c:GD,fw:800});
  return SV(h,bot+76)}
 
-// 3:2 – the order of her mincha
-function minchaSVG(li){let h=TTL(R("The order of her mincha","סדר מנחתה","דער סדר פון איר מנחה"),li);
- const st=[[R("waving","תנופה","תנופה"),"↔"],[R("bringing near","הגשה","הגשה"),"→"],[R("a handful","קמיצה","קמיצה"),"✋"],[R("burning","הקטרה","הקטרה"),"🔥"],[R("kohanim eat","כהנים אוכלים","כהנים עסן"),"🍞"]];
- st.forEach((x,i)=>{const w=92,gap=(480-5*w)/4,bx=X(20+i*(w+gap),li,w),lab=L(x[0],li);
-  h+=BOX(bx,62,w,112,BL,.08)+T(bx+w/2,104,x[1],{fs:26})+T(bx+w/2,146,lab,{fs:Math.min(14,Math.floor((w-8)/(lab.length*0.55))),c:"#14213a",fw:800});
-  if(i<4){const a=li?bx-1:bx+w+1,b=li?bx-gap+3:bx+w+gap-3;h+=AR(a,118,b,118,GD)}});
- h+=T(260,214,L(R("Which comes first – the drinking or the mincha?","מה קודם – השתיה או המנחה?","וואס קומט ערשט – דאס טרינקען אדער די מנחה?"),li),{fs:15,c:BL,fw:800});
- const A=X(20,li,230),B=X(270,li,230);
- h+=BOX(A,232,230,74,G,.14)+T(A+115,262,L(R("Tanna Kamma ✓","תנא קמא ✓","תנא קמא ✓"),li),{fs:16,c:G,fw:800})+T(A+115,288,L(R("she drinks first","השתיה קודמת","זי טרינקט ערשט"),li),{fs:14,c:"#14213a",fw:600});
- h+=BOX(B,232,230,74,GR,.06)+T(B+115,262,L(R("Rabbi Shimon","רבי שמעון","רבי שמעון"),li),{fs:16,c:BL,fw:800})+T(B+115,288,L(R("the mincha first","המנחה קודמת","די מנחה ערשט"),li),{fs:14,c:"#14213a",fw:600});
- h+=T(260,334,L(R("Done the other way – still valid","עשה שלא כסדר – כשר","פארקערט געטון – אויך כשר"),li),{fs:14,c:GR,fw:600});
- return SV(h,350)}
+// 3:2 – the order: drinking, then her mincha
+function orderSVG(li){let h=TTL(R("First she drinks, then her mincha","משקה, ואחר כך מקריב את מנחתה","ערשט טרינקט זי, דערנאך די מנחה"),li);
+ const d=li?-1:1,SK="#e8b98a",FL=(x,y,s)=>`<path d="M${x-16*s} ${y} Q${x-11*s} ${y-17*s} ${x} ${y-17*s} Q${x+11*s} ${y-17*s} ${x+16*s} ${y}Z" fill="#fff8e1" stroke="#a1887f" stroke-width="1.6"/>`;
+ const VES=(x,y)=>FL(x,y,1)+`<path d="M${x-20} ${y} H${x+20} L${x+13} ${y+18} H${x-13}Z" fill="#cfd8dc" stroke="#546e7a" stroke-width="2"/>`;
+ // 1 – drinking
+ const dx=X(20,li,480);h+=BOX(dx,52,480,66,G,.12)+T(X(48,li),94,"①",{fs:26,c:G,fw:800});
+ const cx=X(110,li);h+=`<path d="M${cx-22} 66 H${cx+22} L${cx+15} 106 H${cx-15}Z" fill="${BR}" fill-opacity=".45" stroke="${BR}" stroke-width="2.4"/><path d="M${cx-19} 74 H${cx+19} L${cx+17} 84 H${cx-17}Z" fill="#4fa3e0"/>`;
+ h+=T(X(310,li),92,L(R("She drinks the water","שותה את המים","זי טרינקט די וואסער"),li),{fs:18,c:G,fw:800});
+ h+=AR(260,121,260,139,GD);
+ // 2 – the mincha in four steps
+ h+=BOX(20,144,480,178,BL,.05)+T(260,168,L(R("② Then her mincha","② ואחר כך מנחתה","② דערנאך איר מנחה"),li),{fs:17,c:BL,fw:800});
+ const st=[[R("tenufah","תנופה","תנופה"),R("waves it","מניף","אהין און צוריק")],[R("hagashah","הגשה","הגשה"),R("SW corner","דרומית־מערבית","דרום-מערב עק")],[R("kemitzah","קמיצה","קמיצה"),R("takes a handful","מלוא קומצו","נעמט א הויפן")],[R("burning","הקטרה","הקטרה"),R("on the mizbeach","על המזבח","אויפן מזבח")]];
+ st.forEach((x,i)=>{const w=104,g=14,bx=X(31+i*(w+g),li,w),c=bx+w/2;h+=BOX(bx,180,w,130,"#ffffff",.9,10).replace(/stroke="#ffffff"/,`stroke="${BL}"`);
+  if(i==0)h+=VES(c,228)+AR(c-24,232,c-42,232,GD)+AR(c+24,232,c+42,232,GD)+AR(c,208,c,190,GD)+AR(c,249,c,266,GD);
+  if(i==1)h+=`<rect x="${c-27}" y="194" width="54" height="54" fill="#d7ccc8" stroke="${BR}" stroke-width="2.4"/><circle cx="${c-25}" cy="246" r="9" fill="${RD}" fill-opacity=".85"/>`+T(c+2,263,L(R("south","דרום","דרום"),li),{fs:11.5,c:GR})+T(c-39,218,L(R("W","מע׳","מע׳"),li),{fs:11.5,c:GR});
+  if(i==2)h+=VES(c,240)+`<path d="M${c-13} 208 q-3 -14 13 -14 q16 0 13 14 q-3 9 -13 9 q-10 0 -13 -9Z" fill="${SK}" stroke="#8d5524" stroke-width="1.8"/><path d="M${c-6} 197 v11 M${c} 196 v12 M${c+6} 197 v11" stroke="#8d5524" stroke-width="1.3"/>`;
+  if(i==3)h+=`<rect x="${c-26}" y="230" width="52" height="26" fill="#d7ccc8" stroke="${BR}" stroke-width="2.4"/><path d="M${c} 192 q17 17 11 30 q-3 8 -11 8 q-9 0 -11 -8 q-2 -8 5 -14 q1 6 5 6 q-3 -11 1 -22Z" fill="#ff7043" stroke="#e64a19" stroke-width="1.6"/>`;
+  h+=T(c,284,L(x[0],li),{fs:15,c:BL,fw:800})+T(c,302,L(x[1],li),{fs:fs(L(x[1],li),12.5,17),c:"#14213a",fw:600});
+  if(i<3){const a=li?bx-1:bx+w+1,b=li?bx-g+1:bx+w+g-1;h+=AR(a,220,b,220,GD)}});
+ h+=T(260,344,L(R("The rest is eaten by the kohanim","והשאר נאכל לכהנים","די רעשט עסן די כהנים"),li),{fs:15,c:"#14213a",fw:700});
+ const A=X(20,li,234),B=X(266,li,234);
+ h+=BOX(A,358,234,58,G,.14)+T(A+117,382,L(R("Tanna Kamma ✓","תנא קמא ✓","תנא קמא ✓"),li),{fs:16,c:G,fw:800})+T(A+117,404,L(R("drinking, then the mincha","השתיה, ואחר כך המנחה","ערשט טרינקען, דערנאך די מנחה"),li),{fs:13.5,c:"#14213a",fw:600});
+ h+=BOX(B,358,234,58,GR,.06)+T(B+117,382,L(R("Rabbi Shimon","רבי שמעון","רבי שמעון"),li),{fs:16,c:BL,fw:800})+T(B+117,404,L(R("the mincha, then drinking","המנחה, ואחר כך השתיה","ערשט די מנחה, דערנאך טרינקען"),li),{fs:13.5,c:"#14213a",fw:600});
+ h+=T(260,438,L(R("Rabbi Shimon agrees: if she already drank first, it is kosher","ומודה רבי שמעון: אם השקה ואחר כך הקריב, כשרה","רבי שמעון איז מודה: האט זי שוין ערשט געטרונקען, איז עס כשר"),li),{fs:14,c:GR,fw:600});
+ return SV(h,452)}
 
 // 3:4 – a merit holds back
 function meritSVG(li){let h=TTL(R("A merit can hold it back","יש זכות תולה","א זכות קען אפהאלטן"),li);
@@ -307,7 +320,7 @@ const map={
  "2-4":[R("The scroll","המגילה","די מגילה"),scrollSVG],
  "1-1":[R("Warning and seclusion","קינוי וסתירה","ווארענען און אליין-זיין"),warnSVG],
  "2-2":[R("The water and the dust","המים והעפר","די וואסער און די ערד"),waterSVG],
- "3-2":[R("Her mincha","מנחת סוטה","איר מנחה"),minchaSVG],
+ "3-2":[R("The order","סדר העבודה","דער סדר"),orderSVG],
  "3-4":[R("A merit holds back","זכות תולה","א זכות האלט אפ"),meritSVG],
  "4-2":[R("Who caused it","מי גרם","ווער איז גורם"),causeSVG],
  "5-2":[R("A sheini – a shlishi?","שני – שלישי?","א שני – א שלישי?"),chainSVG],
