@@ -14,7 +14,7 @@ const SV=(W,H,h)=>`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/sv
 const MIR=(li,W,g)=>li?`<g transform="translate(${W},0) scale(-1,1)">${g}</g>`:g;
 // 1:1 – watering a thirsty field
 function kWater(li){const W=460,H=270;let h="",g="";const X=x=>li?W-x:x;
- h+=T(W/2,20,L(R("Chol HaMoed: watering a thirsty field so the crop isn't lost","חול המועד: משקין בית השלחין – שלא יפסיד","חול המועד: באוואסערן א דורשטיגע פעלד – עס זאל נישט פארלוירן ווערן"),li),{fs:12.5,c:NAVY,fw:800});
+ h+=T(W/2,20,L(R("Chol HaMoed: watering a thirsty field so the crop isn't lost","חול המועד: משקין בית השלחין – שלא יפסיד","חול המועד: באוואסערן א דארשטיגע פעלד – עס זאל נישט פארלוירן ווערן"),li),{fs:12.5,c:NAVY,fw:800});
  g+=`<rect x="10" y="34" width="216" height="186" rx="12" fill="#e8f5e9" stroke="${GRN}" stroke-width="2.5"/><rect x="234" y="34" width="216" height="186" rx="12" fill="#fdecea" stroke="${RED}" stroke-width="2.5"/>`;
  // left: spring flowing in a channel to the field
  g+=`<ellipse cx="50" cy="90" rx="24" ry="12" fill="#64b5f6"/><path d="M60 98 Q100 130 120 150 L190 150" stroke="#42a5f5" stroke-width="8" fill="none" stroke-linecap="round"/>`;
@@ -63,19 +63,19 @@ function kHair(li){const W=460,H=300;let h="",g="";const X=x=>li?W-x:x;
  g+=`<rect x="366" y="58" width="68" height="40" rx="4" fill="#f3e5c0" stroke="#8d6e63"/><path d="M362 60 L400 40 L438 60z" fill="#c0603a"/><circle cx="386" cy="112" r="7" fill="#f1c9a5"/><rect x="379" y="120" width="14" height="8" rx="3" fill="#263238"/><circle cx="414" cy="112" r="7" fill="#f1c9a5"/><rect x="407" y="120" width="14" height="8" rx="3" fill="#263238"/>`;
  h+=MIR(li,W,g);
  const lb=(x,a,b2)=>T(X(x),164,L(a,li),{fs:10.5,c:INK,fw:800})+T(X(x),180,L(b2,li),{fs:9.5,c:"#555",fw:700});
- h+=lb(64,R("back from overseas","הבא ממדינת הים","פון איבער׳ן ים"),R("traveled for a need","יצא לצורך","געפארן פאר א צורך"));
+ h+=lb(64,R("back from overseas","הבא ממדינת הים","פון איבערן ים"),R("traveled for a need","יצא לצורך","געפארן פאר א צורך"));
  h+=lb(176,R("freed from captivity","מבית השביה","פון שביה"),R(" "," "," "));
  h+=lb(288,R("out of prison","מבית האסורים","ארויס פון תפיסה"),R(" "," "," "));
  h+=lb(400,R("nidui lifted","מנודה שהתירו לו","נידוי אראפגענומען"),R("by the Chachamim","חכמים","דורך די חכמים"));
  h+=`<rect x="12" y="200" width="436" height="56" rx="10" fill="#fdecea" stroke="${RED}" stroke-width="2.2"/>`;
- h+=T(W/2,222,L(R("✗ Everyone else may not – so no one waits for the Moed","✗ כל אדם – אסור, שלא יכנס לרגל כשהוא מנוול","✗ יעדער אנדערער טאר נישט – מ׳זאל נישט ווארטן ביז׳ן מועד"),li),{fs:11,c:RED,fw:800});
+ h+=T(W/2,222,L(R("✗ Everyone else may not – so no one waits for the Moed","✗ כל אדם – אסור, שלא יכנס לרגל כשהוא מנוול","✗ יעדער אנדערער טאר נישט – מ׳זאל נישט ווארטן ביזן מועד"),li),{fs:11,c:RED,fw:800});
  h+=T(W/2,242,L(R("and come into Yom Tov unkempt","",'און אריינקומען אין יום טוב נישט אפגעשוירן'),li),{fs:10,c:"#555",fw:700});
  h+=T(W/2,280,L(R("✓ These could not cut their hair before Yom Tov","✓ אלו – לא היה להם פנאי לגלח קודם","✓ די דאזיגע האבן נישט געקענט שערן פאר יום טוב"),li),{fs:11,c:GRN,fw:800});
  return SV(W,H,h)}
 
 // 1:2 – public needs fixed on Chol Hamoed
 function kPublic(li){const W=460,H=280;let h="",g="";const X=x=>li?W-x:x;
- h+=T(W/2,20,L(R("On Chol Hamoed one may fix what the public needs","מתקנין צרכי הרבים במועד","אויף חול המועד מעג מען פארריכטן וואס דער עולם דארף"),li),{fs:12,c:NAVY,fw:800});
+ h+=T(W/2,20,L(R("On Chol Hamoed one may fix what the public needs","מתקנין צרכי הרבים במועד","אויף חול המועד מעג מען פאררעכטן וואס דער עולם דארף"),li),{fs:12,c:NAVY,fw:800});
  [12,124,236,348].forEach(x=>g+=`<rect x="${x}" y="34" width="104" height="120" rx="10" fill="#e8f5e9" stroke="${GRN}" stroke-width="2.2"/>`);
  // water pool being cleaned
  g+=`<ellipse cx="64" cy="112" rx="40" ry="18" fill="#64b5f6" stroke="#5d4037" stroke-width="3"/><circle cx="50" cy="110" r="4" fill="#795548"/><circle cx="74" cy="116" r="3" fill="#795548"/><line x1="92" y1="60" x2="72" y2="104" stroke="#8d6e63" stroke-width="4"/><path d="M66 100 h14 l-3 10 h-8z" fill="#9e9e9e"/>`;
@@ -88,8 +88,8 @@ function kPublic(li){const W=460,H=280;let h="",g="";const X=x=>li?W-x:x;
  h+=MIR(li,W,g);
  const lb=(x,a,b2)=>T(X(x),174,L(a,li),{fs:10.5,c:INK,fw:800})+T(X(x),190,L(b2,li),{fs:9.5,c:"#555",fw:700});
  h+=lb(64,R("clean water pools","מתקנין מקוות המים","ריינמאכן וואסער-גריבער"),R("for everyone's use","של רבים","פאר יעדן"));
- h+=lb(176,R("repair roads","מתקנין את הדרכים","פארריכטן די וועגן"),R("and streets","והרחובות","און גאסן"));
- h+=lb(288,R("repair mikvaos","מתקנין המקוואות","פארריכטן מקוואות"),R(" "," "," "));
+ h+=lb(176,R("repair roads","מתקנין את הדרכים","פאררעכטן די וועגן"),R("and streets","והרחובות","און גאסן"));
+ h+=lb(288,R("repair mikvaos","מתקנין המקוואות","פאררעכטן מקוואות"),R(" "," "," "));
  h+=lb(400,R("mark graves","מציינין את הקברות","צייכענען קברים"),R("with white lime","בסיד","מיט ווייסן קאלך"));
  h+=T(X(400),208,L(R("so kohanim keep away","שלא יטמאו","אז כהנים זאלן זיך היטן"),li),{fs:9.5,c:"#555",fw:700});
  h+=`<rect x="12" y="222" width="436" height="44" rx="10" fill="#fff8e1" stroke="${GOLD}" stroke-width="2"/>`;
@@ -98,7 +98,7 @@ function kPublic(li){const W=460,H=280;let h="",g="";const X=x=>li?W-x:x;
 
 // 2:1 – olives already turned: load the first beam so they don't spoil
 function kOlive(li){const W=460,H=280;let h="",g="";const X=x=>li?W-x:x;
- h+=T(W/2,20,L(R("Olives turned before the Moed – they must not spoil","הפך את זיתיו – שלא יפסדו","די איילבירטן זענען שוין איבערגעקערט – זיי טארן נישט פארדארבן ווערן"),li),{fs:12,c:NAVY,fw:800});
+ h+=T(W/2,20,L(R("Olives turned before the Moed – they must not spoil","הפך את זיתיו – שלא יפסדו","די איילבערטן זענען שוין איבערגעקערט – זיי טארן נישט פארדארבן ווערן"),li),{fs:12,c:NAVY,fw:800});
  // step 1: pile of olives
  g+=`<rect x="12" y="34" width="140" height="150" rx="10" fill="#f3f5fa" stroke="#9aa8c4" stroke-width="2"/>`;
  g+=`<path d="M30 160 h104 l-8 -16 h-88z" fill="#8d6e63"/>`;
@@ -118,7 +118,7 @@ function kOlive(li){const W=460,H=280;let h="",g="";const X=x=>li?W-x:x;
  h+=T(X(82),204,L(R("he turned his olives","הפך את זיתיו","ער האט זיי איבערגעקערט"),li),{fs:10,c:INK,fw:800});
  h+=T(X(230),204,L(R("workers didn't come (or mourning)","פועלים הטעוהו (או אבל)","די ארבעטער זענען נישט געקומען"),li),{fs:9,c:INK,fw:800});
  h+=T(X(378),204,L(R("Rabbi Yehuda: only the first beam","ר׳ יהודה: קורה ראשונה","רבי יהודה: נאר דער ערשטער באלקן"),li),{fs:9.5,c:NAVY,fw:800});
- h+=T(W/2,232,L(R("…and leaves the rest until after the Moed – so the olives don't spoil","ומניח לאחר המועד – שלא יפסדו הזיתים","…און לאזט דאס איבריגע ביז נאכ׳ן מועד – זיי זאלן נישט פארדארבן ווערן"),li),{fs:10.5,c:"#555",fw:700});
+ h+=T(W/2,232,L(R("…and leaves the rest until after the Moed – so the olives don't spoil","ומניח לאחר המועד – שלא יפסדו הזיתים","…און לאזט דאס איבריגע ביז נאכן מועד – זיי זאלן נישט פארדארבן ווערן"),li),{fs:10.5,c:"#555",fw:700});
  h+=T(W/2,256,L(R("✓ Rabbi Yose (halacha): he presses it all and seals the barrels as usual","✓ רבי יוסי (הלכה): זף וגומר וגף כדרכו","✓ רבי יוסי (הלכה): ער מעג אויספרעסן אלעס און פארמאכן די פעסער ווי געווענליך"),li),{fs:10,c:GRN,fw:800});
  return SV(W,H,h)}
 
@@ -154,7 +154,7 @@ function kTrees(li){const W=460,H=270;let h="",g="";const X=x=>li?W-x:x;
  h+=MIR(li,W,g);
  h+=T(X(137),172,L(R("✓ lead the water from tree to tree","✓ מושכין מן האילן לאילן","✓ פירן דאס וואסער פון בוים צו בוים"),li),{fs:11,c:GRN,fw:800});
  h+=T(X(361),76,"✗",{fs:26,c:RED,fw:900})+T(X(361),172,L(R("✗ not the whole field","✗ לא ישקה כל השדה","✗ נישט די גאנצע פעלד"),li),{fs:11,c:RED,fw:800});
- h+=T(W/2,208,L(R("Seeds not watered before the Moed – don't start now","זרעים שלא שתו לפני המועד – לא ישקם","זאמען וואס מ׳האט נישט געגאסן פאר׳ן מועד – נישט אנהייבן יעצט"),li),{fs:10.5,c:INK,fw:800});
+ h+=T(W/2,208,L(R("Seeds not watered before the Moed – don't start now","זרעים שלא שתו לפני המועד – לא ישקם","זאמען וואס מ׳האט נישט געגאסן פארן מועד – נישט אנהייבן יעצט"),li),{fs:10.5,c:INK,fw:800});
  h+=T(W/2,232,L(R("Chachamim permit both","וחכמים מתירין בזה ובזה","די חכמים זענען מתיר ביידע"),li),{fs:10,c:"#555",fw:700});
  h+=T(W/2,254,L(R("✓ Halacha like Rabbi Eliezer ben Yaakov","✓ הלכה כרבי אליעזר בן יעקב","✓ די הלכה איז ווי רבי אליעזר בן יעקב"),li),{fs:10.5,c:GRN,fw:800});
  return SV(W,H,h)}
@@ -174,7 +174,7 @@ function kMove(li){const W=460,H=270;let h="",g="";const X=x=>li?W-x:x;
  h+=T(X(117),62,L(R("same courtyard","באותה חצר","אין דעם זעלבן הויף"),li),{fs:10,c:"#5d4037",fw:800});
  h+=T(X(117),176,L(R("✓ within his courtyard","✓ בתוך חצירו","✓ אין זיין הויף"),li),{fs:11,c:GRN,fw:800});
  h+=T(X(343),176,L(R("✗ to a far house","✗ מבית לבית","✗ צו א ווייטן הויז"),li),{fs:11,c:RED,fw:800});
- h+=T(W/2,208,L(R("Buying a house, a slave or an animal – only for the Moed's needs","אין לוקחין בתים, עבדים ובהמה – אלא לצורך המועד","קויפן א הויז, א קנעכט אדער א בהמה – נאר פאר׳ן מועד"),li),{fs:10.5,c:INK,fw:800});
+ h+=T(W/2,208,L(R("Buying a house, a slave or an animal – only for the Moed's needs","אין לוקחין בתים, עבדים ובהמה – אלא לצורך המועד","קויפן א הויז, א קנעכט אדער א בהמה – נאר פארן מועד"),li),{fs:10.5,c:INK,fw:800});
  h+=T(W/2,232,L(R("or if the seller has nothing to eat","או לצורך המוכר שאין לו מה יאכל","אדער ווען דער פארקויפער האט נישט וואס צו עסן"),li),{fs:10,c:"#555",fw:700});
  return SV(W,H,h)}
 
@@ -235,8 +235,8 @@ function kWash(li){const W=460,H=300;let h="",g="";const X=x=>li?W-x:x;
  const shirt=(x,c)=>`<path d="M${x-14} 46 l-10 8 l6 8 l6 -4 v22 h24 v-22 l6 4 l6 -8 l-10 -8 q-10 6 -20 0z" fill="${c}" stroke="#607d8b" stroke-width="1.2"/>`;
  [70,150,230,310,390].forEach((x,i)=>g+=shirt(x,["#e3f2fd","#fff","#e8f5e9","#fff3e0","#fce4ec"][i]));
  h+=MIR(li,W,g);
- const C=[[R("came from overseas / captivity / prison","בא ממדינת הים, מבית השביה, מבית האסורים","געקומען פון איבער׳ן ים / פון שביה / תפיסה"),"✓"],
-  [R("nidui or a vow – released on the Moed","מנודה שהתירוהו / נשאל לחכם והותר","א מנודה אדער א נדר – מתיר געווען אויפ׳ן מועד"),"✓"],
+ const C=[[R("came from overseas / captivity / prison","בא ממדינת הים, מבית השביה, מבית האסורים","געקומען פון איבערן ים / פון שביה / תפיסה"),"✓"],
+  [R("nidui or a vow – released on the Moed","מנודה שהתירוהו / נשאל לחכם והותר","א מנודה אדער א נדר – מתיר געווען אויפן מועד"),"✓"],
   [R("hand towels, barbers' cloths, bath towels","מטפחות הידים, הספרים והספג","הענט־טיכער, שערער׳ס טיכער, באד־טיכער"),"✓"],
   [R("those going up from tumah to taharah","העולים מטומאה לטהרה","די וואס ווערן טהור"),"✓"],
   [R("linen clothes / one who has only one shirt","בגדי פשתן / מי שאין לו אלא חלוק אחד","ליינענע קליידער / ווער ס׳האט נאר איין העמד"),"✓"],
@@ -252,9 +252,9 @@ function kWrite(li){const W=460,H=270;let h="";const X=x=>li?W-x:x;
  const mez=(x,y)=>`<rect x="${x-7}" y="${y}" width="14" height="48" rx="4" fill="#bcaaa4" stroke="#6d4c41" stroke-width="1.5"/><text x="${x}" y="${y+18}" text-anchor="middle" font-size="11" font-weight="800" fill="#4e342e" font-family="Frank Ruhl Libre,serif">ש</text>`;
  h+=`<rect x="20" y="34" width="420" height="120" rx="12" fill="#fdecea" stroke="${RED}" stroke-width="1.8"/>`;
  [[X(100),torah,R("Sefer Torah","ספר תורה","ספר תורה")],[X(230),tef,R("tefillin","תפילין","תפילין")],[X(360),mez,R("mezuzah","מזוזה","מזוזה")]].forEach(([x,f,n])=>{h+=f(x,50)+T(x,120,L(n,li),{fs:10.5,c:INK,fw:800});});
- h+=T(W/2,144,L(R("✗ not written – not even one letter fixed","✗ אין כותבין, ואין מגיהין אפילו אות אחת","✗ מ׳שרייבט נישט – אפילו נישט פארריכטן איין אות"),li),{fs:10,c:RED,fw:800});
+ h+=T(W/2,144,L(R("✗ not written – not even one letter fixed","✗ אין כותבין, ואין מגיהין אפילו אות אחת","✗ מ׳שרייבט נישט – אפילו נישט פאררעכטן איין אות"),li),{fs:10,c:RED,fw:800});
  h+=`<rect x="20" y="164" width="420" height="94" rx="12" fill="#f4f8fc" stroke="${NAVY}" stroke-width="1.4"/>`;
- h+=T(W/2,186,L(R("A loan document – normally not (write it after the Moed)","שטרי חוב – אין כותבין","א שטר חוב – געווענליך נישט (נאך׳ן מועד)"),li),{fs:10.5,c:INK,fw:800});
+ h+=T(W/2,186,L(R("A loan document – normally not (write it after the Moed)","שטרי חוב – אין כותבין","א שטר חוב – געווענליך נישט (נאכן מועד)"),li),{fs:10.5,c:INK,fw:800});
  h+=T(W/2,210,L(R("✓ if the lender won't trust him without one","✓ אם אינו מאמינו","✓ אויב דער מלוה גלייבט אים נישט"),li),{fs:10.5,c:GRN,fw:800});
  h+=T(W/2,232,L(R("✓ or the scribe has nothing to eat","✓ או שאין לו מה יאכל","✓ אדער דער סופר האט נישט וואס צו עסן"),li),{fs:10.5,c:GRN,fw:800});
  h+=T(W/2,250,L(R("(Rabbi Yehuda: tefillin and mezuzos for himself – allowed)","(רבי יהודה: כותב אדם תפילין ומזוזות לעצמו)","(רבי יהודה: תפילין און מזוזות פאר זיך אליין – מעג מען)"),li),{fs:9,c:"#555",fw:700});
@@ -275,7 +275,7 @@ function kFlax(li){const W=460,H=260;let h="",g="";const X=x=>li?W-x:x;
  h+=T(X(117),152,L(R("✓ bring produce in – because of thieves","✓ מכניס פירותיו מפני הגנבים","✓ אריינברענגען די פירות – צוליב גנבים"),li),{fs:9.5,c:GRN,fw:800});
  h+=T(X(343),152,L(R("✓ lift flax out of the soak – so it won't spoil","✓ שולה פשתנו מן המשרה","✓ ארויסנעמען דעם פלאקס פון וואסער"),li),{fs:9.5,c:GRN,fw:800});
  h+=`<rect x="20" y="180" width="420" height="68" rx="12" fill="#fdecea" stroke="${RED}" stroke-width="1.6"/>`;
- h+=T(W/2,202,L(R("✗ But if he planned his work for the Moed on purpose","✗ ובלבד שלא יכוין מלאכתו במועד","✗ אבער אויב ער האט עס אפגעלייגט אויפ׳ן מועד בכוונה"),li),{fs:10,c:RED,fw:800});
+ h+=T(W/2,202,L(R("✗ But if he planned his work for the Moed on purpose","✗ ובלבד שלא יכוין מלאכתו במועד","✗ אבער אויב ער האט עס אפגעלייגט אויפן מועד בכוונה"),li),{fs:10,c:RED,fw:800});
  h+=T(W/2,226,L(R("– it must be lost (beis din makes it hefker)","– יאבדו","– מאכט בית דין עס הפקר"),li),{fs:10,c:INK,fw:700});
  return SV(W,H,h)}
 
@@ -292,7 +292,7 @@ function kFigs(li){const W=460,H=260;let h="",g="";const X=x=>li?W-x:x;
  h+=T(X(117),152,L(R("Tanna Kamma: cover thinly with straw","תנא קמא: מחפין בקש","תנא קמא: צודעקן מיט שטרוי"),li),{fs:10,c:NAVY,fw:800});
  h+=T(X(343),58,L(R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),li),{fs:10.5,c:NAVY,fw:800})+T(X(343),152,L(R("may even pile them up thick","אף מעבין","מ׳מעג זיי אפילו אנהויפן"),li),{fs:10,c:INK,fw:800});
  h+=`<rect x="20" y="178" width="420" height="70" rx="12" fill="#fff8e1" stroke="${GOLD}" stroke-width="1.4"/>`;
- h+=T(W/2,200,L(R("Sellers of produce, clothes and utensils – sell quietly, for the Moed's needs","מוכרי פירות כסות וכלים – מוכרין בצנעא לצורך המועד","פארקויפער פון פירות, קליידער און כלים – שטילערהייט, פאר׳ן מועד"),li),{fs:9.5,c:INK,fw:800});
+ h+=T(W/2,200,L(R("Sellers of produce, clothes and utensils – sell quietly, for the Moed's needs","מוכרי פירות כסות וכלים – מוכרין בצנעא לצורך המועד","פארקויפער פון פירות, קליידער און כלים – שטילערהייט, פארן מועד"),li),{fs:9.5,c:INK,fw:800});
  h+=T(W/2,226,L(R("hunters, grain-pounders and bean-grinders – quietly, for the Moed","הציידין והדשושות והגרוסות – בצנעא לצורך המועד","יעגער, די וואס שטויסן ווייץ און מאלן בעבלעך – שטילערהייט"),li),{fs:9.5,c:"#555",fw:700});
  return SV(W,H,h)}
 
@@ -350,7 +350,7 @@ function kAmateur(li){const W=460,H=300;let h="",g="";const X=x=>li?W-x:x;
  h+=T(X(117),168,L(R("✓ smooth a roof crack by hand or foot","✓ מעגילין ביד וברגל","✓ גלעטן מיט דער האנט אדער פוס"),li),{fs:9.5,c:GRN,fw:800});
  h+=T(X(343),168,L(R("✗ with a plasterer's trowel","✗ אבל לא במחלצים","✗ מיט א מייסטערס כלי"),li),{fs:9.5,c:RED,fw:800});
  h+=`<rect x="20" y="258" width="420" height="34" rx="10" fill="#fff8e1" stroke="${GOLD}" stroke-width="1.4"/>`;
- h+=T(W/2,280,L(R("A broken hinge, lock or key – ✓ fix it, if he didn't plan it for the Moed","ציר וצינור וקורה ומנעול שנשתברו – מתקנן","צעבראכענער ציר, שלאס, שליסל – ✓ פארריכטן, אויב ער האט נישט געווארט אויפ׳ן מועד"),li),{fs:9.5,c:INK,fw:800});
+ h+=T(W/2,280,L(R("A broken hinge, lock or key – ✓ fix it, if he didn't plan it for the Moed","ציר וצינור וקורה ומנעול שנשתברו – מתקנן","צעבראכענער ציר, שלאס, שליסל – ✓ פאררעכטן, אויב ער האט נישט געווארט אויפן מועד"),li),{fs:9.5,c:INK,fw:800});
  return SV(W,H,h)}
 
 // 1:9 – setting up an oven, stove and mill
@@ -392,7 +392,7 @@ function kCancel(li){const W=460,H=300;let h="",g="";const X=x=>li?W-x:x;
  h+=T(W/2,282,L(R("Like Shabbos: counted in the days, but doesn't cancel","כשבת – עולה ואינו מפסיק","ווי שבת – עס ציילט זיך, אבער איז נישט מבטל"),li),{fs:9,c:RED,fw:700});
  return SV(W,H,h)}
 const ADDMORE=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];if(!a)return;["en","he","yi"].forEach(Lg=>{if(x[Lg]&&x[Lg].s&&!x[Lg].s.some(s=>s&&s.fig&&s.fig.k===a[2]))x[Lg].s.push({fig:{t:a[0],svg:a[1],k:a[2]}})})});
-ADDMORE({"1-1":[R("Watering a field","השקאת בית השלחין","באוואסערן א פעלד"),kWater,"mk11"],"3-6":[R("Shavuos, RH and YK","עצרת ראש השנה ויום הכפורים","שבועות, ראש השנה, יום כיפור"),kCancel,"mk36"],"3-5":[R("Yom Tov and mourning","רגל ואבילות","יום טוב און אבילות"),kMourn,"mk35"],"3-1":[R("Who may cut hair","מי מגלח במועד","ווער מעג זיך שערן"),kHair,"mk31"],"1-2":[R("Public needs","צרכי רבים","צרכי רבים"),kPublic,"mk12"],"2-1":[R("Olives in the press","זיתים בבית הבד","איילבירטן אין דער פרעס"),kOlive,"mk21"],"1-9":[R("Oven, stove and mill","תנור כירים וריחים","אויוון, כירים און מיל"),kMill,"mk19"],"1-10":[R("Like a non-expert","כהדיוט","ווי א פשוט׳ער מענטש"),kAmateur,"mk110"],"1-6":[R("Graves and coffins","קברות וארון","קברים און ארונות"),kGrave,"mk16"],"1-7":[R("No weddings on the Moed","אין נושאין נשים במועד","קיין חתונות אין חול המועד"),kChuppah,"mk17"],"2-5":[R("Drying figs","קציעות","טריקענע פייגן"),kFigs,"mk25"],"2-3":[R("Preventing a loss","מפני הפסד","כדי נישט צו פארלירן"),kFlax,"mk23"],"3-4":[R("Writing sefarim","אין כותבין ספרים","שרייבן ספרים"),kWrite,"mk34"],"3-2":[R("Washing clothes","מכבסין במועד","וואשן קליידער"),kWash,"mk32"],"2-2":[R("Wine in the pit","יינו בתוך הבור","וויין אין בור"),kWinePit,"mk22"],"1-8":[R("Sewing","תופרין","נייען"),kSew,"mk18"],"3-3":[R("What may be written","ואלו כותבין במועד","וואס מ׳מעג שרייבן"),kDocs,"mk33"],"2-4":[R("Moving and buying","מפנין ולוקחין","אריבערטראגן און קויפן"),kMove,"mk24"],"1-3":[R("Tree to tree","מן האילן לאילן","פון בוים צו בוים"),kTrees,"mk13"],"1-4":[R("Trapping moles and mice","צידת אישות ועכברים","כאפן בלינדע ערד-חיות און מייז"),kMole,"mk14"]},"moedkatan");
+ADDMORE({"1-1":[R("Watering a field","השקאת בית השלחין","באוואסערן א פעלד"),kWater,"mk11"],"3-6":[R("Shavuos, RH and YK","עצרת ראש השנה ויום הכפורים","שבועות, ראש השנה, יום כיפור"),kCancel,"mk36"],"3-5":[R("Yom Tov and mourning","רגל ואבילות","יום טוב און אבילות"),kMourn,"mk35"],"3-1":[R("Who may cut hair","מי מגלח במועד","ווער מעג זיך שערן"),kHair,"mk31"],"1-2":[R("Public needs","צרכי רבים","צרכי רבים"),kPublic,"mk12"],"2-1":[R("Olives in the press","זיתים בבית הבד","איילבערטן אין דער פרעס"),kOlive,"mk21"],"1-9":[R("Oven, stove and mill","תנור כירים וריחים","אויוון, כירים און מיל"),kMill,"mk19"],"1-10":[R("Like a non-expert","כהדיוט","ווי א פשוט׳ער מענטש"),kAmateur,"mk110"],"1-6":[R("Graves and coffins","קברות וארון","קברים און ארונות"),kGrave,"mk16"],"1-7":[R("No weddings on the Moed","אין נושאין נשים במועד","קיין חתונות אין חול המועד"),kChuppah,"mk17"],"2-5":[R("Drying figs","קציעות","טריקענע פייגן"),kFigs,"mk25"],"2-3":[R("Preventing a loss","מפני הפסד","כדי נישט צו פארלירן"),kFlax,"mk23"],"3-4":[R("Writing sefarim","אין כותבין ספרים","שרייבן ספרים"),kWrite,"mk34"],"3-2":[R("Washing clothes","מכבסין במועד","וואשן קליידער"),kWash,"mk32"],"2-2":[R("Wine in the pit","יינו בתוך הבור","וויין אין בור"),kWinePit,"mk22"],"1-8":[R("Sewing","תופרין","נייען"),kSew,"mk18"],"3-3":[R("What may be written","ואלו כותבין במועד","וואס מ׳מעג שרייבן"),kDocs,"mk33"],"2-4":[R("Moving and buying","מפנין ולוקחין","אריבערטראגן און קויפן"),kMove,"mk24"],"1-3":[R("Tree to tree","מן האילן לאילן","פון בוים צו בוים"),kTrees,"mk13"],"1-4":[R("Trapping moles and mice","צידת אישות ועכברים","כאפן בלינדע ערד-חיות און מייז"),kMole,"mk14"]},"moedkatan");
 
 })();
 
@@ -467,7 +467,7 @@ const Q=(y,t,li)=>TXT(260,y,t,li,BL,60);
 const GRID=(y,W,rows,li)=>{let h="";rows.forEach((r,i)=>{let x=18;r.forEach((c,j)=>{const xx=li?520-x-W[j]:x;const isS=typeof c==="string";const col=isS?(c.indexOf("✓")>=0?G:c.indexOf("✗")>=0?RD:"#37474f"):(i==0?BL:j==0?GD:"#37474f");h+=`<rect x="${xx}" y="${y+i*30}" width="${W[j]}" height="30" fill="${i==0?"#e8eaf6":"#fff"}" stroke="#90a4ae"/>`+(isS?T(xx+W[j]/2,y+i*30+20,c,{fs:13,c:col,fw:800}):TXT(xx+W[j]/2,y+i*30+20,c,li,col,W[j]/6.8,11));x+=W[j]});});return h};
 const M="moedkatan";
 REPLT(M,"1-1","When work is allowed",R("Watering on Chol Hamoed","השקאה במועד","באוואסערן חול המועד"),li=>{let h=TTL(R("Watering a field on Chol Hamoed","משקין בית השלחין","באוואסערן א פעלד חול המועד"),li);
- h+=ROW(52,R("A thirsty field may be watered – to prevent a loss","משקין בית השלחין במועד","א דורשטיגע פעלד מעג מען באוואסערן – עס זאל נישט פארדארבן ווערן"),li,G);
+ h+=ROW(52,R("A thirsty field may be watered – to prevent a loss","משקין בית השלחין במועד","א דארשטיגע פעלד מעג מען באוואסערן – עס זאל נישט פארדארבן ווערן"),li,G);
  h+=PAIR(92,R("From a spring, new or old","ממעין שיצא בתחילה","פון א קוואל, ניי אדער אלט"),R("permitted ✓","מותר ✓","מותר ✓"),G,R("Rainwater or a deep pit","ממי הגשמים וממי הקילון","רעגן־וואסער אדער א טיפער גרוב"),R("forbidden – too much work ✗","אסור – טרחא יתירה ✗","אסור – צופיל ארבעט ✗"),RD,li);
  h+=ROW(154,R("No little ditches dug around vines","ואין עושין עוגיות לגפנים","נישט גראבן קליינע גריבלעך ארום די וויינשטעק"),li,RD);
  return SV(h,196)});

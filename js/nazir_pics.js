@@ -77,7 +77,7 @@ function twoNezSVG(li){let h=TTL(R("Two neziruyos – when does he shave?","שת
 function heleniSVG(li){let h=TTL(R("Queen Heleni – 21 years of nezirus","הילני המלכה – עשרים ואחת שנה","די מלכה הילני – 21 יאר נזירות"),li);
  h+=TLB(li,92,[[7,"#9e9e9e",L(R("7 – abroad","7 – בחו״ל","7 – אין חוץ לארץ"),li)],[7,BL,L(R("7 – in Eretz Yisroel","7 – בארץ","7 – אין ארץ ישראל"),li)],[7,GD,L(R("7 more","עוד 7","נאך 7"),li)]],30,460,34);
  h+=T(X(30+460*14/21,li),80,"⚠️",{fs:16})+T(X(30+460*14/21,li),66,L(R("became tamei","נטמאת","געווארן טמא"),li),{fs:12.5,c:RD,fw:900});
- h+=T(260,160,L(R("Beis Hillel: nezirus abroad doesn't count – start again in the Land","בית הלל: נזירות בחוץ לארץ אינה עולה – נזיר בתחילה","בית הלל: נזירות אין חוץ לארץ ציילט נישט – פון אנפאנג אין ארץ ישראל"),li),{fs:13,c:BL,fw:800});
+ h+=T(260,160,L(R("Beis Hillel: nezirus abroad doesn't count – start again in the Land","בית הלל: נזירות בחוץ לארץ אינה עולה – נזיר בתחילה","בית הלל: נזירות אין חוץ לארץ ציילט נישט – פון אנהייב אין ארץ ישראל"),li),{fs:13,c:BL,fw:800});
  h+=T(260,186,L(R("Tamei on the last day – everything is cancelled, 7 more","נטמאה בסוף – סותר הכל","טמא אויפן לעצטן טאג – אלעס בטל, נאך 7"),li),{fs:13,c:RD,fw:800});
  h+=T(260,212,L(R("Rabbi Yehuda: only 14 years – tumah on the last day cancels just 30 days","רבי יהודה: ארבע עשרה שנה – אינו סותר אלא שלשים","רבי יהודה: נאר 14 יאר – טומאה אויפן לעצטן טאג מאכט בטל נאר 30 טעג"),li),{fs:12.5,c:GR});
  return SV(h,228)}

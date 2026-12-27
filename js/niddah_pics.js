@@ -304,7 +304,7 @@ const MIN=(x,y,s=1,lev=0)=>_g(x,y,s,`<path d="M-24 -20q6 -20 24 -20t24 20Z" fill
 const STK=(x,y,s=1,k="#d7a86e")=>_g(x,y,s,[0,1,2,3,4,5].map(i=>`<rect x="-19" y="${-9-i*9}" width="38" height="9" rx="4" fill="${k}" stroke="#6d4c1d" stroke-width="1.8"/>`).join(""));
 // palm of a hand with flour: m = ok | more | less | stone
 const HKM=(x,y,s,m,d=1)=>_g(x,y,s,`<g transform="scale(${d},1)">`+({ok:`<path d="M-19 -8q4 -24 19 -24t21 20Z" fill="#fffde7" stroke="#a1887f" stroke-width="2"/>`,stone:`<path d="M-19 -8q4 -24 19 -24t21 20Z" fill="#fffde7" stroke="#a1887f" stroke-width="2"/><path d="M-7 -21l5 -8l9 2l3 7Z" fill="#607d8b" stroke="#263238" stroke-width="1.6"/>`,more:`<path d="M-22 -16q8 -34 24 -34t26 34Z" fill="#fffde7" stroke="#a1887f" stroke-width="2"/><g fill="#fff3c4" stroke="#a1887f" stroke-width="1.4"><circle cx="34" cy="-8" r="3"/><circle cx="38" cy="0" r="2.500"/><circle cx="-26" cy="4" r="3"/><circle cx="29" cy="4" r="2.500"/></g>`,less:`<path d="M12 -10q4 -14 13 -13q8 2 9 8Z" fill="#fffde7" stroke="#a1887f" stroke-width="2"/>`}[m])+`<path d="M-46 -10h20q6 -8 12 -7h26q14 0 20 -5q6 1 3 7q-6 12 -22 16h-24q-10 0 -16 -5h-19Z" fill="#ffe0b2" stroke="#8d6e63" stroke-width="2.4"/><path d="M4 -4q12 0 20 -7M2 1q12 1 21 -6" stroke="#8d6e63" stroke-width="1.6" fill="none"/></g>`);
-const TIME=R("wrong time","חוץ לזמנו","פאלטשע צייט"),PLC=R("wrong place","חוץ למקומו","פאלטש ארט"),QUI=R("quiet","בשתיקה","שטיל"),OTH=R("other minchah","שלא לשמן","אן אנדערע מנחה");
+const TIME=R("wrong time","חוץ לזמנו","פאלשע צייט"),PLC=R("wrong place","חוץ למקומו","פאלש ארט"),QUI=R("quiet","בשתיקה","שטיל"),OTH=R("other minchah","שלא לשמן","אן אנדערע מנחה");
 const PIG=R("piggul","פיגול","פיגול"),PSL=R("pasul","פסול","פסול"),KSH=R("kosher","כשר","כשר"),MRO=R("tomorrow","למחר","מארגן");
 // small round thought: "tomorrow" near a thing
 const TMR=(c,y,li,w=80)=>`<rect x="${c-w/2}" y="${y}" width="${w}" height="25" rx="11" fill="#fff" stroke="${RD}" stroke-width="2" stroke-dasharray="5 3"/>`+TX(c,y+17.5,L(MRO,li),w-8,{fs:13.5,c:RD,fw:900});
@@ -2232,7 +2232,7 @@ function g4(li){const d=li?-1:1;let h=TTL(R("Who is each one of them?","איזו
 function g5(li){const d=li?-1:1;let h=TTL(R("Three times of 30 days passed","עברו עליה שלוש עונות","דריי עונות זענען אריבער"),li);
  h=PNL(h,li,48,84,[[c=>{const x=q=>c+q*d;return [0,1,2].map(i=>`<path d="M${x(-120+i*70)-30} 72h60v26h-60Z" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.700"/>`+T(x(-120+i*70),91,"30",{fs:17,c:BL,fw:800})).join("")+T(x(76),92,"=",{fs:20,c:GR,fw:900})+T(x(124),94,"90",{fs:24,c:G,fw:900})},["90 days, and she did not see","תשעים יום ולא ראתה","ניינציג טעג, און זי האט נישט געזען"],BL]]);
  h+=TT(li,R("Whom do the 90 days help?","למי הם מועילים?","וועמען העלפן זיי?"),156,14.5);
- h=MP(h,li,166,112,[[R("Tanna Kamma","תנא קמא","תנא קמא"),c=>F4N(c,240,3,d,1),R("near her old age","סמוך לזקנתה","נאנט צו איר עלטער"),0,1],[R("Rabbi Eliezer","רבי אליעזר","רבי אליעזר"),c=>WN1(c-20,240,1,"#4db6ac")+WN1(c+20,240,1),R("any woman","כל אשה","יעדע פרוי"),0],[R("Rabbi Yose","רבי יוסי","רבי יוסי"),c=>F4N(c-20*d,240,1,d,1)+F4N(c+20*d,240,2,d,1),R("they need it too","אף הן צריכות","אויך זיי דארפן עס"),0]]);return SV(h,294)}
+ h=MP(h,li,166,112,[[R("Tanna Kamma","תנא קמא","תנא קמא"),c=>F4N(c,240,3,d,1),R("near her old age","סמוך לזקנתה","נאענט צו איר עלטער"),0,1],[R("Rabbi Eliezer","רבי אליעזר","רבי אליעזר"),c=>WN1(c-20,240,1,"#4db6ac")+WN1(c+20,240,1),R("any woman","כל אשה","יעדע פרוי"),0],[R("Rabbi Yose","רבי יוסי","רבי יוסי"),c=>F4N(c-20*d,240,1,d,1)+F4N(c+20*d,240,2,d,1),R("they need it too","אף הן צריכות","אויך זיי דארפן עס"),0]]);return SV(h,294)}
 function g6(li){const d=li?-1:1;let h=TTL(R("The first time and the second time","ראייה ראשונה ושנייה","דאס ערשטע און דאס צווייטע מאל"),li);
  h+=TB11(li,48,[R("first time","ראשונה","דאס ערשטע"),R("second time","שנייה","דאס צווייטע")],[[R("it came|by itself","באה|מעצמה","פון זיך|אליין"),[R("her hour|is enough","דיה|שעתה","גענוג|איר שעה"),G],[R("24 hours|before","מעת|לעת","א מעת לעת|אויף צוריק"),RD]],[R("the first came|through an ones","הראשונה|מאונס","דאס ערשטע|דורך אן אונס"),[R("her hour|is enough","דיה|שעתה","גענוג|איר שעה"),G],[R("her hour|is enough","דיה|שעתה","גענוג|איר שעה"),G]]],{w0:170,rh:54});
  h+=TT(li,R("What is an ones?","מהו אונס?","וואס איז אן אונס?"),212,14.5);
@@ -2514,7 +2514,7 @@ function g1(li){let h=TTL(R("Fresh, or dried out?","לח, או יבש?","נאס,
  [R("flow of a zav, phlegm, spit","זוב, ניע, רוק","זיבה, שליים, שפייעכץ"),[R("tamei","טמא","טמא"),RD],[R("tahor","טהור","טהור"),G]],
  [R("sheretz, neveilah, zera","שרץ, נבלה, שכבת זרע","שרץ, נבלה, שכבת זרע"),[R("tamei","טמא","טמא"),RD],[R("tahor","טהור","טהור"),G]]],{w0:220,rh:38});
  h+=TT(li,R("What is called dry?","מהו יבש?","וואס הייסט טרוקן?"),254,14.5);
- h=PNL(h,li,264,94,[[c=>TUBW7(c,326,.9),["a full day in lukewarm water","מעת לעת בפושרים","א מעת לעת, לעבליכע וואסער"],BL],[c=>YN6(c,316,1),["soft again: it is called wet","חזר לכמות שהיה: לח","ווידער ווייך: עס הייסט נאס"],RD],[c=>YN6(c,316,0),["not soft: dry, tahor","לא חזר: יבש, טהור","נישט ווייך: טרוקן, טהור"],G]]);
+ h=PNL(h,li,264,94,[[c=>TUBW7(c,326,.9),["a full day in lukewarm water","מעת לעת בפושרים","א מעת לעת, לעבלעכע וואסער"],BL],[c=>YN6(c,316,1),["soft again: it is called wet","חזר לכמות שהיה: לח","ווידער ווייך: עס הייסט נאס"],RD],[c=>YN6(c,316,0),["not soft: dry, tahor","לא חזר: יבש, טהור","נישט ווייך: טרוקן, טהור"],G]]);
  h=NOTE(h,li,366,R("Dry flesh of a dead person: Rabbi Yose says tahor, Tanna Kamma ✓ tamei","בשר המת שיבש: רבי יוסי מטהר, תנא קמא ✓ מטמא","טרוקן פלייש פון א מת: רבי יוסי טהור, תנא קמא ✓ טמא"),GR);return SV(h,410)}
 function g2(li){const d=li?-1:1;let h=TTL(R("Found now. How far back is it tamei?","נמצא עתה. עד מתי למפרע?","יעצט געפונען. ביז ווי ווייט צוריק?"),li);
  const row=(y,a,b,f)=>{let s=DAYB3(li,40,y,[[150,"#c8e6c9",R("before: tahor","קודם: טהור","פריער: טהור")],[290,"#ffcdd2",a]]);const x1=X(190,li),x2=X(462,li);return s+f(x1,x2,y)+NL(x1,y+48,b,li,G,170)+NL(x2,y+48,R("found","נמצא","געפונען"),li,RD,90)};
@@ -2598,16 +2598,16 @@ function g1(li){let h=TTL(R("Blood found in the water","נמצא דם במים",
 function g2(li){const d=li?-1:1;let h=TTL(R("One vessel for both","ספל אחד לשניהם","איין כלי פאר ביידע"),li);
  h=PNL(h,li,48,84,[[c=>MANF(c-80*d,108,BL,.95)+VES9(c,106)+WN1(c+80*d,108,.95),["whose blood is it?","של מי הדם?","וועמענס דם איז עס?"],OR]]);
  h=MP(h,li,140,100,[[R("Rabbi Yose","רבי יוסי","רבי יוסי"),c=>TX(c,184,L(R("1. his or hers?","1. שלו או שלה?","1. זיינס אדער אירס?"),li),220,{fs:14,c:GR,fw:900})+TX(c,206,L(R("2. source or wound?","2. מקור או מכה?","2. מקור אדער וואונד?"),li),220,{fs:14,c:GR,fw:900}),R("two doubts: tahor","שני ספקות: טהורה","צוויי ספיקות: טהור"),0,1],[R("Rabbi Shimon","רבי שמעון","רבי שמעון"),c=>WN1(c,214,.8,"#c62828"),R("blood is from the woman: tamei","דמים מן האישה: טמאה","דם איז פון די פרוי: טמא"),0]]);return SV(h,244)}
-function g3(li){const d=li?-1:1;let h=TTL(R("A stain on what others used too","כתם במה שהשתמשו גם אחרות","א כתם אויף וואס אנדערע האבן אויך גענוצט"),li);
+function g3(li){const d=li?-1:1;let h=TTL(R("A stain on what others used too","כתם במה שהשתמשו גם אחרות","א כתם אויף וואס אנדערע האבן אויך געניצט"),li);
  const W3=(c,y,k)=>[-1,0,1].map(i=>WN1(c+i*32,y,.62,k[i+1])).join(""),re="#c62828",gr="#43a047";
  h=PNL(h,li,48,96,[[c=>KTN6(c,108,.55)+`<circle cx="${c}" cy="96" r="4" fill="${RD}"/>`+WN1(c-56*d,116,.8,gr)+WN1(c+56*d,116,.8,re),["she lent it to a niddah: tahor","השאילה לנידה: טהורה","געבארגט צו א נדה: זי איז טהור"],G],[c=>KTN6(c,80,.4)+`<circle cx="${c}" cy="70" r="4" fill="${RD}"/>`+W3(c,117,[re,re,re]),["three tahor women: all tamei","שלוש טהורות: כולן טמאות","דריי טהור׳ע: אלע טמא"],RD]]);
  h=PNL(h,li,152,104,[[c=>W3(c,212,[re,re,re])+BNCH9(c,232,116,"#c98f5a","#5d3a1a"),["a wooden bench: all tamei","ספסל עץ: כולן טמאות","א הילצערנער באנק: טמא"],RD],[c=>W3(c,212,[gr,gr,gr])+BNCH9(c,232,116,"#cfd8dc","#546e7a"),["stone: tahor (Rabbi Nechemyah ✓)","אבן: טהורות (רבי נחמיה ✓)","שטיין: טהור (רבי נחמיה ✓)"],G]]);return SV(h,260)}
-function g4(li){let h=TTL(R("Three slept close together","שלוש ישנו צמודות","דריי האבן געשלאפן נאנט"),li);
+function g4(li){let h=TTL(R("Three slept close together","שלוש ישנו צמודות","דריי האבן געשלאפן נאענט"),li);
  h=PNL(h,li,48,96,[[c=>BD9(li,c,112,2,[1,1,1]),["blood under one: all tamei","דם תחת אחת: כולן טמאות","דם אונטער איינע: אלע טמא"],RD],[c=>BD9(li,c,112,2,[1,0,0]),["one found blood on herself: only she","אחת מצאה בעצמה: רק היא","איינע געפונען ביי זיך: נאר זי"],G]]);
  h+=TB11(li,154,[R("the din","הדין","דער דין")],[
  [R("one is pregnant","אחת מעוברת","איינע איז טראגעדיג"),[R("she is tahor, the others tamei","היא טהורה, האחרות טמאות","זי טהור, די אנדערע טמא"),G]],
  [R("all pregnant, or all nursing","כולן מעוברות, או מניקות","אלע טראגעדיג, אדער זייגן"),[R("all tamei","כולן טמאות","אלע טמא"),RD]]],{w0:220,rh:38});return SV(h,270)}
-function g5(li){let h=TTL(R("Not close together: under whom is the blood?","לא היו צמודות: תחת מי הדם?","נישט נאנט: אונטער וועמען איז דער דם?"),li);
+function g5(li){let h=TTL(R("Not close together: under whom is the blood?","לא היו צמודות: תחת מי הדם?","נישט נאענט: אונטער וועמען איז דער דם?"),li);
  h=PNL(h,li,48,88,[[c=>BD9(li,c,108,1,[1,1,1]),["the middle one: all tamei","האמצעית: כולן טמאות","די מיטלסטע: אלע טמא"],RD],[c=>BD9(li,c,108,2,[0,1,1]),["at an end: the far one is tahor","בקצה: הרחוקה טהורה","ביים עק: די ווייטע איז טהור"],G]]);
  h+=TB11(li,144,[R("who is tamei?","מי טמאה?","ווער איז טמא?")],[
  [R("one checked: tahor","אחת בדקה: טהורה","איינע בודק געווען: טהור"),[R("the other two","שתי האחרות","די אנדערע צוויי"),RD]],
@@ -2623,7 +2623,7 @@ function g6(li){let h=TTL(R("Blood or dye? Seven things on the stain","דם או
  h+=BOX(18,48,484,78,BL,.03,12)+ROW7N(li,96);
  const K=(c,k,r)=>KTN6(c,206,.95)+(k?`<circle cx="${c}" cy="186" r="${r}" fill="${k}"/>`:"");
  h=PNL(h,li,136,100,[[c=>K(c,"#c62828",7),["it stayed: dye, tahor","לא עבר: צבע, טהור","געבליבן: פארב, טהור"],G],[c=>K(c,"#efb4ae",7),["paler: blood, tamei","דיהה: דם, טמא","בלאסער: דם, טמא"],RD],[c=>K(c,0),["it went out: blood, tamei","עבר: דם, טמא","אראפ: דם, טמא"],RD]]);
- h=NOTE(h,li,244,R("If it was blood: now put the garment in a mikveh again","אם דם היה: עתה צריך להטביל שוב","אז עס איז געווען דם: טובל׳ט מען יעצט נאכאמאל"),BL);return SV(h,288)}
+ h=NOTE(h,li,244,R("If it was blood: now put the garment in a mikveh again","אם דם היה: עתה צריך להטביל שוב","אז עס איז געווען דם: טובלט מען יעצט נאכאמאל"),BL);return SV(h,288)}
 function g7(li){let h=TTL(R("How the check is done","סדר הבדיקה","וויאזוי מ׳מאכט די בדיקה"),li);
  h+=TB11(li,48,[R("what is it?","מהו?","וואס איז עס?")],[
  [R("tasteless spit","רוק תפל","רוק תפל"),[R("of one who ate nothing since evening","של מי שלא טעם מבערב","פון איינעם וואס האט נישט געגעסן"),BL]],
@@ -2654,7 +2654,7 @@ function g11(li){let h=TTL(R("Like vines","כגפנים","ווי וויינשט�
  h=PNL(h,li,48,88,[[c=>VINE9(c,114,"#c62828",3),["red wine","יינה אדום","רויטער וויין"],RD],[c=>VINE9(c,114,"#311b3f",3),["black wine","יינה שחור","שווארצער וויין"],"#4a148c"]]);
  h=PNL(h,li,144,88,[[c=>VINE9(c,210,"#7b1fa2",6),["much","מרובה","אסאך"],"#6a1b9a"],[c=>VINE9(c,210,"#7b1fa2",1),["little","מועט","ווייניג"],"#6a1b9a"],[c=>VINE9(c,210,"#7b1fa2",0),["none: dorkati","אין בה: דורקטי","גארנישט: דורקטי"],GR]]);
  h=NOTE(h,li,240,R("Not all women are the same in their blood","לא כל הנשים שוות בדמיהן","נישט אלע פרויען זענען די זעלבע"),BL);return SV(h,284)}
-ADDB({"9-1":[R("Sitting or standing","יושבת או עומדת","זיצן, שטיין"),g1],"9-2":[R("Whose blood?","של מי הדם?","וועמענס דם?"),g2],"9-3":[R("Others used it too","אחרות השתמשו בו","אנדערע אויך"),g3],"9-4":[R("Close together","צמודות","נאנט צוזאמען"),g4],"9-5":[R("Under whom?","תחת מי?","אונטער וועמען?"),g5],"9-6":[R("Blood or dye?","דם או צבע?","דם אדער פארב?"),g6],"9-7":[R("The check","הבדיקה","די בדיקה"),g7],"9-8":[R("Signs of the body","סימני הגוף","סימנים פון גוף"),g8],"9-9":[R("Sunrise","עם הנץ","ביים הנץ"),g9],"9-10":[R("The new day","היום החדש","דער נייער טאג"),g10],"9-11":[R("Like vines","כגפנים","ווי וויינשטאקן"),g11]},"niddah");
+ADDB({"9-1":[R("Sitting or standing","יושבת או עומדת","זיצן, שטיין"),g1],"9-2":[R("Whose blood?","של מי הדם?","וועמענס דם?"),g2],"9-3":[R("Others used it too","אחרות השתמשו בו","אנדערע אויך"),g3],"9-4":[R("Close together","צמודות","נאענט צוזאמען"),g4],"9-5":[R("Under whom?","תחת מי?","אונטער וועמען?"),g5],"9-6":[R("Blood or dye?","דם או צבע?","דם אדער פארב?"),g6],"9-7":[R("The check","הבדיקה","די בדיקה"),g7],"9-8":[R("Signs of the body","סימני הגוף","סימנים פון גוף"),g8],"9-9":[R("Sunrise","עם הנץ","ביים הנץ"),g9],"9-10":[R("The new day","היום החדש","דער נייער טאג"),g10],"9-11":[R("Like vines","כגפנים","ווי וויינשטאקן"),g11]},"niddah");
 
 })();
 (function(){
@@ -2693,7 +2693,7 @@ function g5(li){let h=TTL(R("A revi'is of blood after death","רביעית דם 
  h+=TB11(li,116,[R("as a stain","משום כתם","ווי א כתם"),R("in a tent","באוהל","באוהל")],[
  [R("Tanna Kamma ✓","תנא קמא ✓","תנא קמא ✓"),[R("tamei","טמא","טמא"),RD],[R("tamei","טמא","טמא"),RD]],
  [R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),[R("no","לא","ניין"),G],[R("tamei","טמא","טמא"),RD]]],{w0:200,rh:36});
- h+=TT(li,R("She sat on the birth chair and died","ישבה על משבר ומתה","געזעצן אויפן געבורט שטול און געשטארבן"),238,14.5);
+ h+=TT(li,R("She sat on the birth chair and died","ישבה על משבר ומתה","געזעסן אויפן געבורט שטול און געשטארבן"),238,14.5);
  h+=TB11(li,248,[R("as a stain","משום כתם","ווי א כתם"),R("in a tent","באוהל","באוהל")],[
  [R("Tanna Kamma ✓","תנא קמא ✓","תנא קמא ✓"),[R("tamei","טמא","טמא"),RD],[R("tamei","טמא","טמא"),RD]],
  [R("Rabbi Yehuda","רבי יהודה","רבי יהודה"),[R("tamei","טמא","טמא"),RD],[R("tamei","טמא","טמא"),RD]],
@@ -2706,7 +2706,7 @@ function g6(li){const d=li?-1:1;let h=TTL(R("Water to wash the Pesach","מים �
  [R("Beis Shammai","בית שמאי","בית שמאי"),[R("a tamei meis","טמא מת","א טמא מת"),RD],[R("she may not","אסורה","זי טאר נישט"),RD]]],{w0:130,rh:42});return SV(h,294)}
 function g7(li){let h=TTL(R("In these days: what may she do?","בימים אלו: מה מותר לה?","אין די טעג: וואס מעג זי?"),li);
  const DG=(x,y,w)=>`<ellipse cx="${x}" cy="${y-10}" rx="${w}" ry="10" fill="#f3e0b5" stroke="#b08a4a" stroke-width="1.800"/>`;
- h=PNL(h,li,48,86,[[c=>DG(c-20,108,20)+DG(c+32,108,8)+T(c+12,104,"✂",{fs:16,c:GR}),["1. she cuts it off","1. קוצה","1. זי שנייט אפ"],BL],[c=>DG(c-24,108,20)+KLI10(c+22,108)+DG(c+22,100,7),["2. she puts it near","2. מקיפה","2. לייגט עס נאנט"],BL],[c=>DG(c-24,108,20)+KLI10(c+22,108)+HSC(c+22,86,7),["3. she names it challah","3. קוראה לה שם","3. רופט עס אן חלה"],G]]);
+ h=PNL(h,li,48,86,[[c=>DG(c-20,108,20)+DG(c+32,108,8)+T(c+12,104,"✂",{fs:16,c:GR}),["1. she cuts it off","1. קוצה","1. זי שנייט אפ"],BL],[c=>DG(c-24,108,20)+KLI10(c+22,108)+DG(c+22,100,7),["2. she puts it near","2. מקיפה","2. לייגט עס נאענט"],BL],[c=>DG(c-24,108,20)+KLI10(c+22,108)+HSC(c+22,86,7),["3. she names it challah","3. קוראה לה שם","3. רופט עס אן חלה"],G]]);
  h+=TB11(li,142,[R("the din","הדין","דער דין")],[
  [R("maaser sheni","מעשר שני","מעשר שני"),[R("she may eat it","אוכלת","זי מעג עסן"),G]],
  [R("her spit fell on terumah","רוקה נפל על תרומה","איר שפייעכץ אויף תרומה"),[R("tahor","טהור","טהור"),G]]],{w0:260,rh:34});
