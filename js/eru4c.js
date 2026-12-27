@@ -10,13 +10,13 @@ function overlapSVG(li){const W=760;let h="";const cols=["#1e88e5","#43a047","#e
  h+=T(W/2,24,L(R("Each person's 4 amos – the middle one overlaps both","ארבע אמות של כל אחד – האמצעי נוגע בשניהם","יעדנס ד׳ אמות – דער מיטלסטער רירט אן ביידע"),li),{fs:16,c:"#1d3e7a",fw:800});
  xs.forEach((x,i)=>{h+=`<rect x="${x-S/2}" y="45" width="${S}" height="${S}" rx="6" fill="${cols[i]}" fill-opacity=".13" stroke="${cols[i]}" stroke-width="2.5"/>`+man(x,155,cols[i])});
  h+=`<rect x="280" y="45" width="50" height="${S}" fill="#7e57c2" fill-opacity=".25"/><rect x="430" y="45" width="50" height="${S}" fill="#7e57c2" fill-opacity=".25"/>`;
- h+=T(305,262,L(R("shared","משותף","געמיינזאם"),li),{fs:13,c:"#5e35b1"})+T(455,262,L(R("shared","משותף","געמיינזאם"),li),{fs:13,c:"#5e35b1"});
+ h+=T(305,262,L(R("shared","משותף","פון ביידע"),li),{fs:13,c:"#5e35b1"})+T(455,262,L(R("shared","משותף","פון ביידע"),li),{fs:13,c:"#5e35b1"});
  h+=T(230,290,L(R("A","א","א"),li),{fs:16,c:cols[0]})+T(380,290,L(R("B (middle)","ב (אמצעי)","ב (מיטלסטער)"),li),{fs:16,c:cols[1]})+T(530,290,L(R("C","ג","ג"),li),{fs:16,c:cols[2]});
  h+=T(W/2,320,L(R("A ↔ B ✓   B ↔ C ✓   A ↔ C ✗ (their amos don't touch)","א ↔ ב ✓   ב ↔ ג ✓   א ↔ ג ✗ (אין אמותיהם נוגעות)","א ↔ ב ✓   ב ↔ ג ✓   א ↔ ג ✗ (זייערע אמות רירן זיך נישט)"),li),{fs:15,fw:800});
  return `<svg viewBox="0 0 ${W} 336" xmlns="http://www.w3.org/2000/svg" style="direction:ltr">${h}</svg>`}
 // 4:7 – he stands, the tree, his home: 2,000 + 2,000
 function treeSVG(li){const W=760;let h="";const rtl=li>0,X=v=>rtl?W-v:v,y=120;
- h+=T(W/2,24,L(R("'My residence at the base of the tree'","״שביתתי בעיקרו״","״מיין שביתה ביים וואָרצל פונעם בוים״"),li),{fs:16,c:"#1d3e7a",fw:800});
+ h+=T(W/2,24,L(R("'My residence at the base of the tree'","״שביתתי בעיקרו״","״מיין שביתה ביים שטאם פונעם בוים״"),li),{fs:16,c:"#1d3e7a",fw:800});
  h+=`<line x1="${X(80)}" y1="${y}" x2="${X(680)}" y2="${y}" stroke="#90a4ae" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/>`;
  h+=man(X(80),y,"#1e88e5")+T(X(80),y+36,L(R("Where he stands","מקום רגליו","וואו ער שטייט"),li),{fs:13});
  const tx=X(380);h+=`<rect x="${tx-5}" y="${y-30}" width="10" height="30" fill="#795548"/><circle cx="${tx}" cy="${y-48}" r="26" fill="#43a047"/>`+T(tx,y+36,L(R("The tree","האילן","דער בוים"),li),{fs:13});
@@ -33,7 +33,7 @@ function sqSVG(li){const W=760;let h="";const cx1=220,cx2=540,cy=170,r=110;
  h+=`<circle cx="${cx2}" cy="${cy}" r="${r}" fill="none" stroke="#1e88e5" stroke-width="1.5" stroke-dasharray="5 5"/>`;
  h+=`<line x1="${cx2}" y1="${cy}" x2="${cx2+r}" y2="${cy-r}" stroke="#e65100" stroke-width="2"/>`+T(cx2+r+8,cy-r-8,L(R("corner: more than 2,000","בזווית: יותר מאלפיים","אין ווינקל: מער ווי אלפיים"),li),{fs:13,c:"#e65100",a:"start"});
  h+=T(cx1,cy+r+28,L(R("Rabbi Chanina ben Antignos: round","רבי חנינא בן אנטיגנוס: עגולות","רבי חנינא בן אנטיגנוס: רונד"),li),{fs:14});
- h+=T(cx2,cy+r+28,L(R("Chachamim: square ✓ – he gains the corners","חכמים: מרובעות ✓ – נשכר לזוויות","חכמים: פירעקיג ✓ – ער פארדינט די עקן"),li),{fs:14,c:"#2e7d32"});
+ h+=T(cx2,cy+r+28,L(R("Chachamim: square ✓ – he gains the corners","חכמים: מרובעות ✓ – נשכר לזוויות","חכמים: פירעקיג ✓ – ער געווינט די עקן"),li),{fs:14,c:"#2e7d32"});
  return `<svg viewBox="0 0 ${W} 330" xmlns="http://www.w3.org/2000/svg" style="direction:ltr">${h}</svg>`}
 const ADD={"4-6":[{fig:{t:R("Who may share with whom","מי מותר עם מי","ווער מעג מיט וועמען"),svg:overlapSVG}}],
  "4-7":[{fig:{t:R("4,000 amos by way of the tree","ארבעת אלפים אמה דרך האילן","4,000 אמה דורך דעם בוים"),svg:treeSVG}}],

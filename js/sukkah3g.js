@@ -91,10 +91,10 @@ const G={
   ["ge_mold",R("Grown in a mold – not its natural shape","גדל בדפוס – שלא כבריתו","געוואקסן אין א פארעם"),P],
   ["ge_twin",R("Twin (tiyom) – two joined","תיום – שנים מחוברים","א צווילינג – צוויי צוזאמגעוואקסן"),P]]],
  7:[R("📖 From the Gemara (31b, 34b): esrog sizes","📖 מן הגמרא (לא:, לד:): שיעור האתרוג","📖 פון דער גמרא: די גרויס פונעם אתרוג"),[
-  ["ge_nut",R("R' Meir: smallest – like a walnut","ר׳ מאיר: כאגוז","ר׳ מאיר: ווי א נוס"),M],
-  ["ge_egg",R("R' Yehuda: smallest – like an egg (halacha)","ר׳ יהודה: כביצה (וכן הלכה)","ר׳ יהודה: ווי אן איי (אזוי איז די הלכה)"),K],
-  ["ge_two1",R("R' Yehuda: biggest – two fit in one hand","ר׳ יהודה: כדי שיאחז שנים בידו אחת","ר׳ יהודה: צוויי אין איין האנט"),M],
-  ["ge_big2",R("R' Yosi: even one held in both hands","ר׳ יוסי: אפילו אחד בשתי ידיו","ר׳ יוסי: אפילו איינער אין ביידע הענט"),K]]]
+  ["ge_nut",R("Rabbi Meir: smallest – like a walnut","רבי מאיר: כאגוז","רבי מאיר: ווי א נוס"),M],
+  ["ge_egg",R("Rabbi Yehuda: smallest – like an egg (halacha)","רבי יהודה: כביצה (וכן הלכה)","רבי יהודה: ווי אן איי (אזוי איז די הלכה)"),K],
+  ["ge_two1",R("Rabbi Yehuda: biggest – two fit in one hand","רבי יהודה: כדי שיאחז שנים בידו אחת","רבי יהודה: צוויי אין איין האנט"),M],
+  ["ge_big2",R("Rabbi Yosi: even one held in both hands","רבי יוסי: אפילו אחד בשתי ידיו","רבי יוסי: אפילו איינער אין ביידע הענט"),K]]]
 };
 const LI={en:0,he:1,yi:2};
 (window.PX.sukkah||[]).forEach(x=>{if(x.c!==3||!G[x.m])return;const[h,pics]=G[x.m];
