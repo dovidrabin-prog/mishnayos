@@ -17,7 +17,7 @@ Do not change the layout unless he asks. Raise `print.js?v=` in `print.html` wit
 
 **The summaries (Daf Bites)**
 7. The same two equal columns on every page, and they start on a new page after the Gemara. Only a wide table or picture takes the full width.
-8. No large blanks. Nothing is cut off, and nothing runs into the page number.
+8. A box is never taller than its words: no empty space inside a box (Dec 27, evening); what is left over goes between the boxes. No large blanks. Nothing is cut off, and nothing runs into the page number.
 9. The questions stand next to each other in one row, at the end.
 
 **Every page**
@@ -40,5 +40,9 @@ Do not change the layout unless he asks. Raise `print.js?v=` in `print.html` wit
 - Every limud opens where it was left, also when going back and forth (`js/menu.js`).
 - All settings work from every page, also "learn without internet", and closing one returns to the same place.
 - The bottom bar: היינט, משניות, לימודים, פרעג רבי משנה, איינשטעלונגען.
+- A choice of fonts in the settings of every page (`js/menu.js`, files `js/font-*.js`): one for the words of the Mishna and Gemara, one for the biur and everything else. Pictures keep their own letters.
+- A 💬 button on every page (`js/menu.js`, `js/fb.js`).
+- The pictures of a mishna stand right under it, never after the next mishna has started (also in print).
+- Two leshonos with two shitos: one chart of four boxes, the shitos across and the leshonos down.
 - Reb Mishna (`js/ask.js`) works on the device only, with no outside service and no tokens.
 - `js/html2canvas.min.js` is always loaded with `?v=1` (phones kept an old "not found" for the address without it).
