@@ -17,14 +17,16 @@ self.addEventListener("fetch",e=>{
     e.respondWith(caches.match(req).then(h=>h||fetch(req).then(r=>r.ok?r:fetch(req.url,{cache:"reload"})).then(r=>put(req,r))));return}
   // Pages: a saved copy opens at once, and the newest is fetched behind it (it is there at the next opening; the page shows a button when it changed).
   // Only a page asked for with "refresh" (reload, or ?r=) and files that are not pages go to the network first, with 1.2s at most when a saved copy exists.
-  const page=req.mode==="navigate"&&req.cache!=="reload"&&req.cache!=="no-cache"&&!u.searchParams.has("r");
+  // The PDF page always comes new (its layout changes); the saved copy only when there is no internet.
+  const fresh=/\/daf\/print(\.html|\.js)?$/.test(u.pathname);
+  const page=req.mode==="navigate"&&req.cache!=="reload"&&req.cache!=="no-cache"&&!u.searchParams.has("r")&&!fresh;
   const net=fetch(req).then(r=>{if(r.ok&&!r.redirected&&page)news(req,r.clone(),e.resultingClientId||e.clientId);return put(req,r)});
   e.waitUntil(net.catch(()=>{}));
   e.respondWith(new Promise(res=>{let done=false;
     const saved=()=>caches.match(req).then(h=>h||caches.match(req,{ignoreSearch:true}));
     // the main page may stand in only for a page, and only when there is no internet – never for a script or a slow page
     const fall=()=>saved().then(h=>h||(req.mode==="navigate"?caches.match("index.html"):undefined));
-    const t=setTimeout(()=>saved().then(h=>{if(h&&!done){done=true;res(h)}}),page?0:1200);
+    const t=setTimeout(()=>saved().then(h=>{if(h&&!done){done=true;res(h)}}),fresh?9000:page?0:1200);
     net.then(r=>{if(!done){done=true;clearTimeout(t);res(r)}}).catch(()=>fall().then(h=>{if(!done){done=true;clearTimeout(t);res(h||Response.error())}}));
   }));
 });
