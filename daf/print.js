@@ -92,7 +92,7 @@ function split(w,room,wd){const tb=w.querySelector("table");if(!tb||tb.rows.leng
  if(hOf(w,wd)>room||k<2){back.forEach(r=>r.__p.appendChild(r));return null}
  for(let i=1;i<=k;i++)cr[i].remove();const tt=c.querySelector(".tt");if(tt)tt.append(S.l==="en"?" (continued)":S.l==="he"?" (המשך)":" (המשך)");return [w,c]}
 const isH=e=>/^(h|qh)( |$)/.test(e.className),AMUD=/^(עמוד|Amud)\s/,AB=/^(עמוד ב|Amud Beis)/;
-// A run of blocks in two equal columns, first column down and then the second. The shorter column is filled by its boxes, so both end on one line.
+// A run of blocks in two equal columns, first column down and then the second. A box is never made taller than its words (the owner, Dec 27); the shorter column only gets a little more air between its boxes.
 // more(): the next section, asked for when one column would stay much shorter than the other
 const WD=[.5],CW=W-GAP;
 // the gold squiggle between two columns
@@ -106,9 +106,9 @@ function flow(items,more){let hs=sizes(items);while(items.length){let room=HT-y,
   if(n===items.length&&more&&p.gap>90){const z=more();if(z){items=items.concat(z);hs=sizes(items);continue}}
   const r=document.createElement("div");r.className="row";const now=items.slice(0,n);items=items.slice(n);Object.keys(hs).forEach(f=>{hs[f]=hs[f].slice(n)});
   if(p.f===1){r.className="row one";now.forEach(e=>r.appendChild(e))}else{const c=[now.slice(0,p.k),now.slice(p.k)].map((L,i)=>{const d=document.createElement("div");d.className="col";d.style.width=Math.round(CW*(i?1-p.f:p.f))+"px";L.forEach(e=>d.appendChild(e));r.appendChild(d);return [d,L,i?p.b:p.a]});const sh=c[0][2]<c[1][2]?c[0]:c[1],G=sh[1].filter(e=>!isH(e)&&!e.classList.contains("qq"));
-   // the shorter column: its boxes become a little taller, so both end on one line
-   if(G.length&&p.gap>3){const add=Math.min(p.gap/G.length,42);G.forEach(e=>{const x=[...e.children].find(q=>/(^| )(box|mk|tw|pic)( |$)/.test(q.getAttribute("class")||""));if(!x)return;const h=x.getBoundingClientRect().height;e.classList.add("gw");e.dataset.add=add})}}
-  inn.appendChild(r);r.querySelectorAll(".gw").forEach(e=>{const x=[...e.children].find(q=>/(^| )(box|mk|tw|pic)( |$)/.test(q.getAttribute("class")||"")),h=x.getBoundingClientRect().height+ +e.dataset.add,t=x.classList.contains("tw")&&x.querySelector("table");if(t)t.style.height=(t.getBoundingClientRect().height+ +e.dataset.add)+"px";else x.style.minHeight=h+"px"});
+   // no empty space inside a box: what is left over goes between the boxes, at most 12px each
+   if(G.length>1&&p.gap>3){const add=Math.min(p.gap/(G.length-1),12);G.slice(1).forEach(e=>{e.style.marginTop=(parseFloat(getComputedStyle(e).marginTop)||0)+add+"px"})}}
+  inn.appendChild(r);
   if(p.f!==1)squig(r,r.children[0],r.children[1]);y+=Math.min(p.h,HT-y);sync()}}
 function head(el,next){next=Math.min(next,HT*.6);const h=hOf(el,W);if(y+h+next>HT&&y>0)newPage();const e=el;inn.appendChild(e);y+=h;sync()}
 function daf(D,one){let at=0;cur=t.df+" "+lab(D.d);
