@@ -1,6 +1,12 @@
 // Daf Bites as a PDF: one daf (share) or a whole masechta (print / save). print.html?m=beitzah&d=5&l=yi&v=f   d=all → whole masechta. Source: dafpdf/print.js
 (function(){
 const LOGO='<svg viewBox="0 0 512 512" aria-hidden="true"><path d="M96 150 L256 190 L256 400 L96 360z" fill="#faf6ee"/><path d="M416 150 L256 190 L256 400 L416 360z" fill="#fff3d8"/><rect x="252" y="188" width="8" height="212" fill="#9a7a2a"/><line x1="120" y1="185" x2="236" y2="215" stroke="#1d3e7a" stroke-width="7"/><line x1="276" y1="215" x2="392" y2="185" stroke="#e8731f" stroke-width="7"/><line x1="120" y1="215" x2="236" y2="245" stroke="#1d3e7a" stroke-width="7"/><line x1="276" y1="245" x2="392" y2="215" stroke="#e8731f" stroke-width="7"/><line x1="120" y1="245" x2="236" y2="275" stroke="#1d3e7a" stroke-width="7"/><line x1="276" y1="275" x2="392" y2="245" stroke="#e8731f" stroke-width="7"/><line x1="120" y1="275" x2="236" y2="305" stroke="#1d3e7a" stroke-width="7"/><line x1="276" y1="305" x2="392" y2="275" stroke="#e8731f" stroke-width="7"/><line x1="120" y1="305" x2="236" y2="335" stroke="#1d3e7a" stroke-width="7"/><line x1="276" y1="335" x2="392" y2="305" stroke="#e8731f" stroke-width="7"/><path d="M226 420 h60 l-30 50z" fill="#2e9e57"/></svg>';
+// the letters chosen in the settings (js/menu.js) also in the PDF; without a choice nothing changes
+let mf=null;function myFonts(){return mf||(mf=Promise.race([Promise.all([[1,"Heebo"],[2,"Frank Ruhl Libre"]].map(async([n,fam])=>{try{const f=localStorage.getItem("mm-font"+n)||"";if(!/^(heebo|assistant|rubik|sans|alef|varela|plex|miriam|david|tinos|serif|frank|bona)$/.test(f)||f===(n===1?"heebo":"frank"))return;
+ await new Promise((ok,no)=>{if(window.MMFONT&&MMFONT[f])return ok();const c=document.createElement("script");c.src="../js/font-"+f+".js?v=1";c.onload=ok;c.onerror=no;document.head.appendChild(c)});
+ const u=x=>{const b=atob(x),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a.buffer},o=[];
+ for(const [w,h,l] of MMFONT[f]){const [a,z]=w.split(" ").map(Number),H=u(h),L=u(l);for(let k=Math.ceil(a/100)*100;k<=z;k+=100)o.push(new FontFace(fam,H,{weight:String(k),unicodeRange:"U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F"}),new FontFace(fam,L,{weight:String(k),unicodeRange:"U+0000-024F,U+02BB-02DC,U+2000-200B,U+2011-206F,U+2074,U+20AC,U+2122,U+2191-2193,U+2212,U+2215,U+FEFF,U+FFFD"}))}
+ await Promise.all(o.map(x=>x.load()));o.forEach(x=>document.fonts.add(x))}catch(e){}})),new Promise(z=>setTimeout(z,8000))]))}
 const P=new URLSearchParams(location.search),A=window.DAFALL||{},$=s=>document.querySelector(s);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 const S={m:A[P.get("m")]?P.get("m"):Object.keys(A)[0],d:P.get("d")||"all",l:/^(yi|he|en)$/.test(P.get("l"))?P.get("l"):"yi",v:P.get("v")==="s"?"s":"f",q:P.get("q")!=="0",a:P.get("a")||"",b:P.get("b")||"",g:/^(r|v|ro|vo)$/.test(P.get("g"))?P.get("g"):""};
@@ -134,6 +140,7 @@ async function start(){const me=++run;PDF=null;bar();msg(t.ld);B=$("#book");B.re
   const T0=Date.now();for(let k=0;k<3&&bad.length&&Date.now()-T0<60000;k++){const B2=bad;bad=[];await new Promise(z=>setTimeout(z,2000*(k+1)));for(const [d,n] of B2){if(Date.now()-T0>60000){bad.push([d,n,"too slow"]);continue}await one(d,n,1).catch(e=>{console.error(e);bad.push([d,n,e.why])});if(me!==run)return;show();await new Promise(z=>setTimeout(z,300))}}
   R.sort((a,b)=>a.di-b.di);bad.sort((a,b)=>a[1]-b[1]);
   if(!R.length){const e=new Error("no daf");e.why=bad[0]&&bad[0][2];throw e};
+  await myFonts();
   await Promise.race([document.fonts.ready.then(()=>Promise.all(["800 14px Heebo","400 14px Heebo",'400 14px "Noto Rashi Hebrew"','900 20px "Frank Ruhl Libre"'].map(f=>document.fonts.load(f,"אבג abc")))),new Promise(z=>setTimeout(z,4000))]).catch(()=>{});
   if(me!==run)return;
   urls.forEach(u=>URL.revokeObjectURL(u));urls=[];if(/v/.test(S.g))for(let i=0;i<R.length;i++){msg(t.vl+"… "+(i+1)+" / "+R.length);try{R[i].v=await vilna(R[i].d)}catch(e){console.error(e);if(me===run){msg(t.ve);window.READY=-1}return}if(me!==run)return}
