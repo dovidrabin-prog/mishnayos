@@ -1795,6 +1795,22 @@ S.sk3=(o,li)=>{let h=bg3(o);
  if(o.rain){h+=`<rect x="0" y="0" width="280" height="222" fill="#4a5a6a" opacity=".25"/>`;for(let x=6;x<280;x+=12)h+=`<line x1="${x}" y1="${(x*7)%60}" x2="${x-8}" y2="${(x*7)%60+22}" stroke="#2f6db0" stroke-width="1.6" opacity=".8"/>`;}
  if(o.lb)(o.lb||[]).forEach(l=>{h+=`<rect x="${l[0]-l[2][li].length*3.4-6}" y="${l[1]-13}" width="${l[2][li].length*6.8+12}" height="18" rx="5" fill="#fff" opacity=".85"/>`+txt(l[0],l[1],l[2][li],{c:l[3]||"#334",fs:12});});
  return h;};
+// Sukkah 2:7 – he sits INSIDE the sukkah (head and most of the body); only the table is inside the house next to it
+S.skt=(o,li)=>{let h=bg3({});const B=172;
+ // the house, cut open so one sees inside
+ h+=`<rect x="${B}" y="62" width="100" height="144" fill="#efe3c8" stroke="#8d7a58" stroke-width="2"/><rect x="${B}" y="188" width="100" height="18" fill="#c9a878"/><path d="M${B-6} 64 L${B+50} 26 L${B+106} 64z" fill="#c4583b" stroke="#8a3a24"/><rect x="${B+66}" y="82" width="22" height="26" fill="#bfe0f2" stroke="#7a6a52" stroke-width="2"/><line x1="${B+77}" y1="82" x2="${B+77}" y2="108" stroke="#7a6a52" stroke-width="1.5"/>`;
+ // the sukkah, its open side towards the door of the house
+ h+=box3(12,B,66,206,{sech:"palm",walls:3}).h;
+ h+=`<polygon points="${B-26},84 ${B+1},68 ${B+1},206 ${B-26},186" fill="#efe3c8"/><polygon points="${B-26},186 ${B+1},206 ${B+34},206 ${B+16},186" fill="#c9a878"/><path d="M${B-1} 206 V68" stroke="#c62828" stroke-width="2.4" stroke-dasharray="6 4"/>`;
+ // chair and man, facing the house
+ h+=`<path d="M104 128 V200 M104 170 H140 M138 170 V200" stroke="#6b4423" stroke-width="5" fill="none" stroke-linecap="round"/>`
+  +`<path d="M112 168 Q108 134 120 124 Q134 120 138 136 L140 168z" fill="#22262e"/><path d="M116 166 H162 V200 H172" stroke="#14171c" stroke-width="12" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`
+  +`<circle cx="130" cy="108" r="13" fill="#f3c9a0"/><path d="M121 114 Q126 136 140 132 Q146 122 143 111 Q136 119 121 114z" fill="#5a3b22"/><path d="M112 100 H150 V96 H143 L141 82 H120 L118 96 H112z" fill="#111"/><circle cx="137" cy="105" r="1.6" fill="#222"/>`
+  +`<path d="M128 140 L158 150 L196 146" stroke="#2c323d" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="199" cy="145" r="5" fill="#f3c9a0"/>`;
+ // the table – all of it in the house
+ h+=`<rect x="${B+22}" y="156" width="68" height="7" rx="2" fill="#8a5a2b"/><rect x="${B+27}" y="163" width="5" height="38" fill="#6b4423"/><rect x="${B+80}" y="163" width="5" height="38" fill="#6b4423"/><ellipse cx="${B+44}" cy="152" rx="13" ry="7" fill="#c98a3c" stroke="#8a5a20"/><path d="M${B+37} 149 l4 5 M${B+44} 147 l3 6 M${B+51} 149 l2 4" stroke="#8a5a20"/><path d="M${B+66} 140 h12 l-2 9 h-3 v5 h4 v2 h-10 v-2 h4 v-5 h-3z" fill="#c9ced6" stroke="#6c7380"/>`;
+ const lab=(x,y,t,c)=>`<rect x="${x-t.length*4.2-7}" y="${y-14}" width="${t.length*8.4+14}" height="20" rx="6" fill="#fff" stroke="${c}"/>`+txt(x,y+1,t,{c,fs:14});
+ return h+lab(80,34,[" sukkah "," סוכה "," סוכה "][li].trim(),"#2d6e39")+lab(B+50,57,["house","בית","שטוב"][li],"#8a3a24");};
 const DEF=`<defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#c62828"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#2d6e39"/></marker></defs>`;
 const VC={good:"#2e7d32",fix:"#c62828",k:"#2e7d32",ok:"#2e7d32",patur:"#2e7d32",p:"#c62828",no:"#c62828",chiyuv:"#c62828",m:"#e08a00"};
 window.PIC=window.PIC||{};
@@ -1919,7 +1935,7 @@ const _oldMinim=S.minim;S.minim=(o,li)=>{
 window.PICS_S=S;window.PICS_txt=txt;
 window.drawPic=function(id,cap,v,li){const p=PIC[id];if(!p)return"";
  const body=S[p.s](p,li).replace(/font-size="(\d+(?:\.\d+)?)"/g,(m,n)=>+n<13.5?'font-size="13.5" font-weight="700"':m);
- const vb=v?`<div class="pv" style="background:${VC[v]||"#555"}">${esc(lw(v,li))}</div>`:"";
+ const vb=v?`<div class="pv" style="background:${VC[v.c||v]||"#555"}">${esc(v.t?v.t[li]:lw(v,li))}</div>`:"";
  return `<figure class="pic">${vb}<svg viewBox="0 0 280 222" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(cap||"")}">${DEF}<rect x="0" y="${G}" width="280" height="22" fill="#d9c7a3"/>${body}</svg>${cap?`<figcaption>${esc(cap)}</figcaption>`:""}</figure>`;};
 window.picsHTML=function(st,li){return '<div class="pics">'+st.pics.map(p=>drawPic(p[0],Array.isArray(p[1])?p[1][li]:p[1],p[2],li)).join("")+'</div>'};
 })();
@@ -2118,7 +2134,7 @@ Object.assign(window.PIC=window.PIC||{},{
  s2_meal:{s:"emo",house:[30,110],it:[["🍲",85,172,36],["🍞",125,172,30]],lb:[[200,60,R("a real meal outside","סעודה קבועה בחוץ","א ריכטיגע סעודה אינדרויסן")]]},
  s2_lessegg:{s:"emo",it:[["🥚",100,150,50],["🍞",175,150,30],["🍽️",140,196,26]],lb:[[140,40,R("less than an egg – with a napkin","פחות מכביצה – במפה","ווייניגער ווי אן איי – מיט א טישטוך")]]},
  s2_first:{s:"emo",sk:1,it:[["🌙",235,40,30],["🍞",135,190,34]],lb:[[135,112,R("first night","ליל יום טוב ראשון","די ערשטע נאכט"),"#5b3596"]]},
- s2_table:{s:"sk3",guy:180,table:1,house:1,x1:60,x2:200},
+ s2_table:{s:"skt"},
  s2_women:{s:"emo",it:[["👤",80,170,56],["🧔",140,170,56],["🧒",200,176,46]],lb:[[140,40,R("women · slaves · children","נשים · עבדים · קטנים","פרויען · קנעכט · קינדער")]]},
  s2_bigkid:{s:"sk3",guy:140,house:1},
  s2_baby:{s:"emo",it:[["🛏️",140,190,74],["👶",140,150,30]],lb:[[140,52,R("sechach over the bed","סכך על גבי המטה","סכך איבער דער בעט"),"#2d6e39"]],st:"leaves"},
@@ -2143,10 +2159,10 @@ add(2,2,1,R("Bed legs, messy and thick sechach","כרעי המטה, מדובלל
  {b:[R("Tanna Kamma: kosher ✓","תנא קמא: כשרה ✓","תנא קמא: כשר ✓"),R("Rabbi Yehuda: if it can't stand by itself – pasul (a sukkah must be permanent)","רבי יהודה: אם אינה עומדת בפני עצמה – פסולה","רבי יהודה: אויב זי שטייט נישט אליין – פסול")]}]);
 add(2,3,1,R("On a wagon, ship, tree or camel","בראש העגלה, הספינה, האילן והגמל","אויף א וואגן, שיף, בוים אדער קעמל"),[
  R("Kosher – if it can stand a normal land wind","כשרה – אם עומדת ברוח מצויה של יבשה","כשר – אויב זי האלט אויס א געווענליכן ווינט"),
- {pics:[["s2_wagon",R("Wagon – kosher, may go up on Yom Tov","עגלה – כשרה ועולין ביום טוב","וואגן – כשר, מ׳מעג ארויף יום טוב"),"k"],
-  ["s2_ship",R("Ship – kosher, may go up on Yom Tov","ספינה – כשרה ועולין ביום טוב","שיף – כשר, מ׳מעג ארויף יום טוב"),"k"],
-  ["s2_tree",R("Tree – kosher, but not on Yom Tov","אילן – כשרה, ואין עולין ביום טוב","בוים – כשר, אבער נישט יום טוב"),"k"],
-  ["s2_camel",R("Camel – kosher, but not on Yom Tov","גמל – כשרה, ואין עולין ביום טוב","קעמל – כשר, אבער נישט יום טוב"),"k"]]},
+ {pics:[["s2_wagon",R("On a wagon","בראש העגלה","אויף א וואגן"),{c:"k",t:R("kosher · may go up on Yom Tov","כשרה · עולין ביום טוב","כשר · מ׳מעג ארויף יום טוב")}],
+  ["s2_ship",R("On a ship","בראש הספינה","אויף א שיף"),{c:"k",t:R("kosher · may go up on Yom Tov","כשרה · עולין ביום טוב","כשר · מ׳מעג ארויף יום טוב")}],
+  ["s2_tree",R("In a tree","בראש האילן","אויף א בוים"),{c:"m",t:R("kosher · may NOT go up on Yom Tov","כשרה · אין עולין ביום טוב","כשר · אבער מ׳טאר נישט ארויף יום טוב")}],
+  ["s2_camel",R("On a camel","על גבי גמל","אויף א קעמל"),{c:"m",t:R("kosher · may NOT go up on Yom Tov","כשרה · אין עולין ביום טוב","כשר · אבער מ׳טאר נישט ארויף יום טוב")}]]},
  R("Why not on Yom Tov? The Chachamim forbade using a tree on Yom Tov – lest he break a branch","למה לא ביום טוב? גזרו שלא להשתמש באילן – שמא יתלוש","פארוואס נישט יום טוב? די חכמים האבן אסור געמאכט זיך צו באניצן מיט א בוים – טאמער ברעכט ער א צווייג"),
  {h:R("The rule","זה הכלל","דער כלל"),li:[R("If you took the tree away and it would still stand – kosher, and may go up on Yom Tov","כל שנטל האילן ויכולה לעמוד בפני עצמה – כשרה ועולין לה ביום טוב","אויב מ׳נעמט אוועק דעם בוים און זי שטייט – כשר, און מ׳מעג ארויף יום טוב"),R("If it leans on the tree – kosher, but not on Yom Tov","אם נסמכת על האילן – כשרה, ואין עולין ביום טוב","אויב זי שטיצט זיך אויפן בוים – כשר, אבער נישט יום טוב")]}]);
 add(2,4,1,R("Trees as walls · who is exempt","אילנות דפנות · מי פטור","ביימער פאר ווענט · ווער איז פטור"),[
@@ -2417,7 +2433,7 @@ Object.assign(window.PIC=window.PIC||{},{
  g2_ship:{s:"sk3",on:"ship",sea:1},
  g2_wagon:{s:"sk3",on:"wagon"},
  g2_camel:{s:"sk3",on:"camel",desert:1},
- g2_table:{s:"sk3",walls:3,house:1,tbl:236,guy:200,note:R("table in the house","שולחנו בבית","טיש אין שטוב")},
+ g2_table:{s:"skt"},
  g2_rain:{s:"emo",sk:1,rain:1,it:[["🍲",140,190,40]],lb:[[140,96,R("Rain spoils the soup → go inside","תסרח המקפה – נכנס","רעגן פארדארבט די זופ – גייט אריין")]]},
  g2_shamai:{s:"emo",house:[60,160],it:[["🌿",140,78,40],["👶",140,178,40]],lb:[[140,30,R("Shammai opened the roof over the baby","פיחת את המעזיבה וסיכך על גבי המטה","שמאי האט אויפגעמאכט דעם דאך איבערן קינד")]]},
  g4_aravos:{s:"mik",k:"aravos"},g4_hill:{s:"mik",k:"hill"},g4_gate:{s:"mik",k:"gate"},g4_bowls:{s:"mik",k:"bowls"},g4_lul:{s:"mik",k:"lul"}

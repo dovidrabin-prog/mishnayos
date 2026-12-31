@@ -17,7 +17,7 @@ Object.assign(window.PIC=window.PIC||{},{
  s2_meal:{s:"emo",house:[30,110],it:[["🍲",85,172,36],["🍞",125,172,30]],lb:[[200,60,R("a real meal outside","סעודה קבועה בחוץ","א ריכטיגע סעודה אינדרויסן")]]},
  s2_lessegg:{s:"emo",it:[["🥚",100,150,50],["🍞",175,150,30],["🍽️",140,196,26]],lb:[[140,40,R("less than an egg – with a napkin","פחות מכביצה – במפה","ווייניגער ווי אן איי – מיט א טישטוך")]]},
  s2_first:{s:"emo",sk:1,it:[["🌙",235,40,30],["🍞",135,190,34]],lb:[[135,112,R("first night","ליל יום טוב ראשון","די ערשטע נאכט"),"#5b3596"]]},
- s2_table:{s:"sk3",guy:180,table:1,house:1,x1:60,x2:200},
+ s2_table:{s:"skt"},
  s2_women:{s:"emo",it:[["👤",80,170,56],["🧔",140,170,56],["🧒",200,176,46]],lb:[[140,40,R("women · slaves · children","נשים · עבדים · קטנים","פרויען · קנעכט · קינדער")]]},
  s2_bigkid:{s:"sk3",guy:140,house:1},
  s2_baby:{s:"emo",it:[["🛏️",140,190,74],["👶",140,150,30]],lb:[[140,52,R("sechach over the bed","סכך על גבי המטה","סכך איבער דער בעט"),"#2d6e39"]],st:"leaves"},
@@ -42,10 +42,10 @@ add(2,2,1,R("Bed legs, messy and thick sechach","כרעי המטה, מדובלל
  {b:[R("Tanna Kamma: kosher ✓","תנא קמא: כשרה ✓","תנא קמא: כשר ✓"),R("Rabbi Yehuda: if it can't stand by itself – pasul (a sukkah must be permanent)","רבי יהודה: אם אינה עומדת בפני עצמה – פסולה","רבי יהודה: אויב זי שטייט נישט אליין – פסול")]}]);
 add(2,3,1,R("On a wagon, ship, tree or camel","בראש העגלה, הספינה, האילן והגמל","אויף א וואגן, שיף, בוים אדער קעמל"),[
  R("Kosher – if it can stand a normal land wind","כשרה – אם עומדת ברוח מצויה של יבשה","כשר – אויב זי האלט אויס א געווענליכן ווינט"),
- {pics:[["s2_wagon",R("Wagon – kosher, may go up on Yom Tov","עגלה – כשרה ועולין ביום טוב","וואגן – כשר, מ׳מעג ארויף יום טוב"),"k"],
-  ["s2_ship",R("Ship – kosher, may go up on Yom Tov","ספינה – כשרה ועולין ביום טוב","שיף – כשר, מ׳מעג ארויף יום טוב"),"k"],
-  ["s2_tree",R("Tree – kosher, but not on Yom Tov","אילן – כשרה, ואין עולין ביום טוב","בוים – כשר, אבער נישט יום טוב"),"k"],
-  ["s2_camel",R("Camel – kosher, but not on Yom Tov","גמל – כשרה, ואין עולין ביום טוב","קעמל – כשר, אבער נישט יום טוב"),"k"]]},
+ {pics:[["s2_wagon",R("On a wagon","בראש העגלה","אויף א וואגן"),{c:"k",t:R("kosher · may go up on Yom Tov","כשרה · עולין ביום טוב","כשר · מ׳מעג ארויף יום טוב")}],
+  ["s2_ship",R("On a ship","בראש הספינה","אויף א שיף"),{c:"k",t:R("kosher · may go up on Yom Tov","כשרה · עולין ביום טוב","כשר · מ׳מעג ארויף יום טוב")}],
+  ["s2_tree",R("In a tree","בראש האילן","אויף א בוים"),{c:"m",t:R("kosher · may NOT go up on Yom Tov","כשרה · אין עולין ביום טוב","כשר · אבער מ׳טאר נישט ארויף יום טוב")}],
+  ["s2_camel",R("On a camel","על גבי גמל","אויף א קעמל"),{c:"m",t:R("kosher · may NOT go up on Yom Tov","כשרה · אין עולין ביום טוב","כשר · אבער מ׳טאר נישט ארויף יום טוב")}]]},
  R("Why not on Yom Tov? The Chachamim forbade using a tree on Yom Tov – lest he break a branch","למה לא ביום טוב? גזרו שלא להשתמש באילן – שמא יתלוש","פארוואס נישט יום טוב? די חכמים האבן אסור געמאכט זיך צו באניצן מיט א בוים – טאמער ברעכט ער א צווייג"),
  {h:R("The rule","זה הכלל","דער כלל"),li:[R("If you took the tree away and it would still stand – kosher, and may go up on Yom Tov","כל שנטל האילן ויכולה לעמוד בפני עצמה – כשרה ועולין לה ביום טוב","אויב מ׳נעמט אוועק דעם בוים און זי שטייט – כשר, און מ׳מעג ארויף יום טוב"),R("If it leans on the tree – kosher, but not on Yom Tov","אם נסמכת על האילן – כשרה, ואין עולין ביום טוב","אויב זי שטיצט זיך אויפן בוים – כשר, אבער נישט יום טוב")]}]);
 add(2,4,1,R("Trees as walls · who is exempt","אילנות דפנות · מי פטור","ביימער פאר ווענט · ווער איז פטור"),[

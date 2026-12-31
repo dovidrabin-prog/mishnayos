@@ -251,6 +251,22 @@ S.sk3=(o,li)=>{let h=bg3(o);
  if(o.rain){h+=`<rect x="0" y="0" width="280" height="222" fill="#4a5a6a" opacity=".25"/>`;for(let x=6;x<280;x+=12)h+=`<line x1="${x}" y1="${(x*7)%60}" x2="${x-8}" y2="${(x*7)%60+22}" stroke="#2f6db0" stroke-width="1.6" opacity=".8"/>`;}
  if(o.lb)(o.lb||[]).forEach(l=>{h+=`<rect x="${l[0]-l[2][li].length*3.4-6}" y="${l[1]-13}" width="${l[2][li].length*6.8+12}" height="18" rx="5" fill="#fff" opacity=".85"/>`+txt(l[0],l[1],l[2][li],{c:l[3]||"#334",fs:12});});
  return h;};
+// Sukkah 2:7 – he sits INSIDE the sukkah (head and most of the body); only the table is inside the house next to it
+S.skt=(o,li)=>{let h=bg3({});const B=172;
+ // the house, cut open so one sees inside
+ h+=`<rect x="${B}" y="62" width="100" height="144" fill="#efe3c8" stroke="#8d7a58" stroke-width="2"/><rect x="${B}" y="188" width="100" height="18" fill="#c9a878"/><path d="M${B-6} 64 L${B+50} 26 L${B+106} 64z" fill="#c4583b" stroke="#8a3a24"/><rect x="${B+66}" y="82" width="22" height="26" fill="#bfe0f2" stroke="#7a6a52" stroke-width="2"/><line x1="${B+77}" y1="82" x2="${B+77}" y2="108" stroke="#7a6a52" stroke-width="1.5"/>`;
+ // the sukkah, its open side towards the door of the house
+ h+=box3(12,B,66,206,{sech:"palm",walls:3}).h;
+ h+=`<polygon points="${B-26},84 ${B+1},68 ${B+1},206 ${B-26},186" fill="#efe3c8"/><polygon points="${B-26},186 ${B+1},206 ${B+34},206 ${B+16},186" fill="#c9a878"/><path d="M${B-1} 206 V68" stroke="#c62828" stroke-width="2.4" stroke-dasharray="6 4"/>`;
+ // chair and man, facing the house
+ h+=`<path d="M104 128 V200 M104 170 H140 M138 170 V200" stroke="#6b4423" stroke-width="5" fill="none" stroke-linecap="round"/>`
+  +`<path d="M112 168 Q108 134 120 124 Q134 120 138 136 L140 168z" fill="#22262e"/><path d="M116 166 H162 V200 H172" stroke="#14171c" stroke-width="12" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`
+  +`<circle cx="130" cy="108" r="13" fill="#f3c9a0"/><path d="M121 114 Q126 136 140 132 Q146 122 143 111 Q136 119 121 114z" fill="#5a3b22"/><path d="M112 100 H150 V96 H143 L141 82 H120 L118 96 H112z" fill="#111"/><circle cx="137" cy="105" r="1.6" fill="#222"/>`
+  +`<path d="M128 140 L158 150 L196 146" stroke="#2c323d" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="199" cy="145" r="5" fill="#f3c9a0"/>`;
+ // the table – all of it in the house
+ h+=`<rect x="${B+22}" y="156" width="68" height="7" rx="2" fill="#8a5a2b"/><rect x="${B+27}" y="163" width="5" height="38" fill="#6b4423"/><rect x="${B+80}" y="163" width="5" height="38" fill="#6b4423"/><ellipse cx="${B+44}" cy="152" rx="13" ry="7" fill="#c98a3c" stroke="#8a5a20"/><path d="M${B+37} 149 l4 5 M${B+44} 147 l3 6 M${B+51} 149 l2 4" stroke="#8a5a20"/><path d="M${B+66} 140 h12 l-2 9 h-3 v5 h4 v2 h-10 v-2 h4 v-5 h-3z" fill="#c9ced6" stroke="#6c7380"/>`;
+ const lab=(x,y,t,c)=>`<rect x="${x-t.length*4.2-7}" y="${y-14}" width="${t.length*8.4+14}" height="20" rx="6" fill="#fff" stroke="${c}"/>`+txt(x,y+1,t,{c,fs:14});
+ return h+lab(80,34,[" sukkah "," סוכה "," סוכה "][li].trim(),"#2d6e39")+lab(B+50,57,["house","בית","שטוב"][li],"#8a3a24");};
 const DEF=`<defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#c62828"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#2d6e39"/></marker></defs>`;
 const VC={good:"#2e7d32",fix:"#c62828",k:"#2e7d32",ok:"#2e7d32",patur:"#2e7d32",p:"#c62828",no:"#c62828",chiyuv:"#c62828",m:"#e08a00"};
 window.PIC=window.PIC||{};
@@ -375,7 +391,7 @@ const _oldMinim=S.minim;S.minim=(o,li)=>{
 window.PICS_S=S;window.PICS_txt=txt;
 window.drawPic=function(id,cap,v,li){const p=PIC[id];if(!p)return"";
  const body=S[p.s](p,li).replace(/font-size="(\d+(?:\.\d+)?)"/g,(m,n)=>+n<13.5?'font-size="13.5" font-weight="700"':m);
- const vb=v?`<div class="pv" style="background:${VC[v]||"#555"}">${esc(lw(v,li))}</div>`:"";
+ const vb=v?`<div class="pv" style="background:${VC[v.c||v]||"#555"}">${esc(v.t?v.t[li]:lw(v,li))}</div>`:"";
  return `<figure class="pic">${vb}<svg viewBox="0 0 280 222" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(cap||"")}">${DEF}<rect x="0" y="${G}" width="280" height="22" fill="#d9c7a3"/>${body}</svg>${cap?`<figcaption>${esc(cap)}</figcaption>`:""}</figure>`;};
 window.picsHTML=function(st,li){return '<div class="pics">'+st.pics.map(p=>drawPic(p[0],Array.isArray(p[1])?p[1][li]:p[1],p[2],li)).join("")+'</div>'};
 })();
