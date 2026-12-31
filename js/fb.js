@@ -17,6 +17,7 @@ const T={
  ok:{yi:"✅ א דאנק! מיר האבן באקומען אייער הערה.",he:"✅ תודה! ההערה התקבלה.",en:"✅ Thank you! We got your message."},
  err:{yi:"⚠️ עס איז נישט געגאנגען. פרובירט נאכאמאל.",he:"⚠️ השליחה נכשלה. נסו שוב.",en:"⚠️ Could not send. Please try again."},
  empty:{yi:"ביטע שרייבט א הערה",he:"נא לכתוב הערה",en:"Please write a message"},
+ ansT:{yi:"אן ענטפער אויף אייער הערה",he:"תשובה להערה שלכם",en:"An answer to your comment"},ansQ:{yi:"איר האט געשריבן:",he:"כתבתם:",en:"You wrote:"},ansN:{yi:"דער ענטפער וועט קומען דא, אין די אפליקאציע, אויף דעם זעלבן טעלעפאן אדער קאמפיוטער.",he:"התשובה תופיע כאן באפליקציה, באותו טלפון או מחשב.",en:"The answer will show here in the app, on this same phone or computer."},
  about:{yi:"וועגן",he:"לגבי",en:"About"},
  mic:{yi:"🎤 רעדן אנשטאט שרייבן",he:"🎤 הקלדה בקול",en:"🎤 Speak instead of typing"},micOn:{yi:"⏹️ שטעלן – איך הער…",he:"⏹️ עצור – מקשיב…",en:"⏹️ Stop – listening…"},
  rec:{yi:"🎙️ רעקארדירן א קורצע מעסעדזש",he:"🎙️ הקלטת הודעה קצרה",en:"🎙️ Record a short message"},recOn:{yi:"⏹️ ענדיגן",he:"⏹️ סיום",en:"⏹️ Stop"},recDel:{yi:"🗑️ אויסמעקן",he:"🗑️ מחיקה",en:"🗑️ Delete"},
@@ -104,10 +105,23 @@ function open(ab,card){about=typeof ab==="string"?ab:"";shot=null;const d=dlg(),
 async function send(){const b=document.getElementById("fbBox"),m=b.querySelector("#fbMsg"),btn=b.querySelector("#fbSend");const msg=b.querySelector("#fbText").value.trim();
  if(!msg&&!aud){m.textContent=t("empty");return}stopAll();
  const n=b.querySelector("#fbName").value.trim(),c=b.querySelector("#fbCon").value.trim();try{localStorage.setItem("mish-fb",JSON.stringify({n,c}))}catch(e){}
- const body={kind:b.querySelector("#fbKind").value,message:msg,name:n||null,contact:c||null,page:(location.pathname+location.search+" | "+aboutText(b)).slice(0,300),lang:lg().slice(0,5),ua:navigator.userAgent.slice(0,300),shot:shot,audio:aud};
+ const body={kind:b.querySelector("#fbKind").value,message:msg,name:n||null,contact:c||null,page:(location.pathname+location.search+" | "+aboutText(b)).slice(0,300),lang:lg().slice(0,5),ua:navigator.userAgent.slice(0,300),shot:shot,audio:aud,ticket:newTicket()};
  btn.disabled=true;m.textContent=t("sending");
  try{const r=await fetch(URL,{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(body)});
-  if(!r.ok)throw new Error(r.status);m.textContent=t("ok");setTimeout(close,1800)}catch(e){m.textContent=t("err");btn.disabled=false}}
+  if(!r.ok)throw new Error(r.status);keepTicket(body.ticket);m.textContent=t("ok")+" "+t("ansN");setTimeout(close,3200)}catch(e){m.textContent=t("err");btn.disabled=false}}
+// answers inside the app: every comment gets a secret ticket that stays on this device; only an answer that the owner approved comes back for it
+const TK="mm-tix",tix=()=>{try{const a=JSON.parse(localStorage.getItem(TK)||"[]");return Array.isArray(a)?a:[]}catch(e){return []}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+function newTicket(){try{const a=new Uint8Array(16);crypto.getRandomValues(a);return [...a].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return null}}
+function keepTicket(k){if(k)put(TK,[k,...tix()].slice(0,50))}
+let ANS=[];const seen=()=>{try{return JSON.parse(localStorage.getItem("mm-tix-seen")||"[]")}catch(e){return []}};
+async function answers(){const k=tix();if(!k.length||window.top!==window)return;let c={};try{c=JSON.parse(localStorage.getItem("mm-tix-a")||"{}")}catch(e){}
+ if(!c.at||Date.now()-c.at>3600e3){try{const r=await fetch(URL.replace("mm_feedback","rpc/mm_replies_get"),{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify({p_tickets:k})});if(r.ok){c={at:Date.now(),a:await r.json()};put("mm-tix-a",c)}}catch(e){}}
+ ANS=c.a||[];const n=ANS.filter(x=>!seen().includes(x.id));if(n.length)pill(n.length)}
+function pill(n){if(document.getElementById("fbAns"))return;const b=document.createElement("button");b.id="fbAns";b.type="button";b.dir=lg()==="en"?"ltr":"rtl";b.textContent="💬 "+t("ansT")+(n>1?" ("+n+")":"");b.style.cssText="position:fixed;z-index:99998;left:50%;transform:translateX(-50%);bottom:calc(66px + env(safe-area-inset-bottom));background:#1d3e7a;color:#ffd770;border:2px solid #c9971c;border-radius:24px;padding:12px 20px;font:800 17px Heebo,Arial,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3);max-width:92vw";b.onclick=()=>{b.remove();showAns()};document.body.appendChild(b)}
+function showAns(){let d=document.getElementById("fbDlg");if(!d){d=document.createElement("div");d.id="fbDlg";document.body.appendChild(d)}d.innerHTML="";d.dir=lg()==="en"?"ltr":"rtl";const b=document.createElement("div");b.id="fbBox";b.setAttribute("role","dialog");const h=document.createElement("h3");h.textContent="💬 "+t("ansT");b.appendChild(h);
+ ANS.forEach(x=>{const c=document.createElement("div");c.style.cssText="border:1.5px solid #cbb98d;border-radius:12px;background:#fff;padding:12px;margin:0 0 10px;font-weight:500;font-size:16px;line-height:1.5;white-space:pre-wrap";const q=document.createElement("div");q.style.cssText="color:#6a6250;font-size:15px;margin:0 0 8px";q.textContent=t("ansQ")+" "+(x.q||"🎙️");const a=document.createElement("div");a.dir="auto";a.textContent=x.a;c.append(q,a);b.appendChild(c)});
+ const r=document.createElement("div");r.className="fbRow";const z=document.createElement("button");z.id="fbCan";z.textContent=t("cancel");z.onclick=()=>{d.classList.remove("on");d.remove()};r.appendChild(z);b.appendChild(r);d.appendChild(b);d.classList.add("on");put("mm-tix-seen",ANS.map(x=>x.id))}
+window.fbAnswers=showAns;setTimeout(answers,4000);
 window.openFeedback=open;window.fbAutoShot=autoShot;
 // ⚙️ panel button
 function panel(){const sp=document.getElementById("setp")||document.getElementById("dsetp");if(!sp)return;let o=document.getElementById("fbOpen");if(!o){o=document.createElement("button");o.id="fbOpen";o.onclick=()=>{document.body.classList.remove("set-open","dset-open");open(hasDir()?"":document.title)};sp.appendChild(o)}
