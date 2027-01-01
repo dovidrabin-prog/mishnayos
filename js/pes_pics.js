@@ -586,7 +586,44 @@ function galSVG(li){let h=TTL(R("Work on Tisha B'Av and on Erev Pesach","מלא�
  h+=BOX(18,216,484,28,GR,.05,8)+TXT(260,235,R("Beis Shammai: forbidden","בית שמאי אוסרין","בית שמאי: אסור"),li,GR,64);
  h+=BOX(18,250,484,28,G,.06,8)+TXT(260,269,R("Beis Hillel ✓: allowed until sunrise","בית הלל ✓: מתירין עד הנץ החמה","בית הלל ✓: מ׳מעג ביז הנץ החמה"),li,G,64);
  return SV(h,288)}
-REPL({"4-1":[R("Work on Erev Pesach","מלאכה בערב פסח","ארבעט ערב פסח"),custSVG],"4-2":[R("Shemitta fruits","פירות שביעית","פירות פון שביעית"),shvSVG],"4-3":[R("Selling animals","מכירת בהמה","פארקויפן בהמות"),anSVG],"4-4":[R("By custom","לפי המנהג","לויט מנהג"),lampSVG],"4-5":[R("Yehuda and Galil","יהודה וגליל","יהודה און גליל"),galSVG]},"pesachim");
+// Jan 1 – one point per picture: 4:2 = two pictures, 4:5 = three pictures
+const REPLM=(map,mas)=>(window.PX[mas]||[]).forEach(x=>{const A=map[x.c+"-"+x.m];if(!A)return;["en","he","yi"].forEach(Lg=>{const s=x[Lg]&&x[Lg].s;if(!s)return;const f=A.map(a=>({fig:{t:a[0],svg:a[1]}}));const i=s.findIndex(v=>v&&v.fig);if(i>=0)s.splice(i,1,...f);else s.push(...f)})});
+const PLOT=(x,y,full)=>`<rect x="${x}" y="${y}" width="190" height="62" rx="8" fill="${full?"#dcedc8":"#d7ccc8"}" stroke="${full?"#2e7d32":"#8d6e63"}" stroke-width="2.5"/>`+[32,74,116,158].map(d=>full?`<path d="M${x+d} ${y+52} v-20" stroke="#2e7d32" stroke-width="4"/><circle cx="${x+d-7}" cy="${y+26}" r="7" fill="#ef5350"/><circle cx="${x+d+7}" cy="${y+22}" r="7" fill="#ef5350"/><circle cx="${x+d}" cy="${y+13}" r="7" fill="#e53935"/>`:`<path d="M${x+d} ${y+52} v-12" stroke="#8d6e63" stroke-width="4"/>`).join("");
+function shvA(li){let h=TTL(R("Shemitta fruits taken from place to place","המוליך פירות שביעית ממקום למקום","מ׳האט געברענגט שמיטה פירות פון איין פלאץ צום צווייטן"),li);
+ const a=X(20,li,190),b=X(310,li,190);
+ h+=TXT(a+95,72,R("שכלו","שכלו","שכלו"),li,"#6d4c41",30,18)+TXT(a+95,94,R("none left in the field","אין יותר בשדה","שוין נישטא אין פעלד"),li,"#37474f",30,14)+PLOT(a,104,0);
+ h+=TXT(b+95,72,R("שלא כלו","שלא כלו","שלא כלו"),li,G,30,18)+TXT(b+95,94,R("still in the field","עדיין יש בשדה","נאך דא אין פעלד"),li,"#37474f",30,14)+PLOT(b,104,1);
+ h+=`<path d="M226 122 L294 122 M294 122 l-11 -7 M294 122 l-11 7 M226 148 L294 148 M226 148 l11 -7 M226 148 l11 7" stroke="#455a64" stroke-width="3.5" fill="none"/>`;
+ h+=BOX(18,186,484,50,RD,.06,10)+TXT(260,206,R("From here to there or from there to here:","מכאן לשם או משם לכאן:","פון דא אהין, אדער פון דארט אהער:"),li,"#37474f",60,14)+TXT(260,227,R("חייב לבער – he must clear the fruits out of his house","חייב לבער","חייב לבער – ער מוז די פירות ארויסנעמען פון שטוב"),li,RD,60,15);
+ return SV(h,246)}
+function shvB(li){let h=TTL(R("Three kinds pickled in one barrel; two are gone from the field","שלושה מינים כבושים בחבית אחת, ושניים כלו","דריי מינים אין איין פאס; צוויי זענען שוין נישטא אין פעלד"),li);
+ h+=`<path d="M150 62 h220 q22 44 0 92 h-220 q-22 -48 0 -92Z" fill="#efdcc3" stroke="#6d4c41" stroke-width="4"/><path d="M143 78 h234 M143 138 h234" stroke="#8d6e63" stroke-width="5"/>`;
+ [0,1,2].forEach(i=>{const cx=X(185+i*75,li),c=["#a1887f","#ba68c8","#43a047"][i];h+=[[-14,96],[12,92],[0,108],[-12,120],[14,118]].map(d=>`<ellipse cx="${cx+d[0]}" cy="${d[1]}" rx="11" ry="8" fill="${c}" stroke="#5d4037" stroke-width="1.5"/>`).join("");
+  h+=TXT(cx,174,i<2?R("gone ✗","כלה ✗","נישטא ✗"):R("still there ✓","לא כלה ✓","נאך דא ✓"),li,i<2?RD:G,16,14)});
+ h+=BOX(18,188,484,34,GR,.05,8)+TXT(260,210,R("Tanna Kamma: he may eat from all three","תנא קמא: אוכל מכולם","תנא קמא: ער מעג עסן פון אלע דריי"),li,GR,60,14);
+ h+=BOX(18,230,484,34,G,.06,8)+TXT(260,252,R("Rabbi Yehuda ✓: only from the kind that is still there","רבי יהודה ✓: רק מן המין שלא כלה","רבי יהודה ✓: נאר פון דעם מין וואס איז נאך דא"),li,G,60,14);
+ return SV(h,272)}
+const SEFER=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 -18 q-22 -10 -44 0 v40 q22 -10 44 0 q22 -10 44 0 v-40 q-22 -10 -44 0Z" fill="#fffdf5" stroke="#6d4c41" stroke-width="3"/><path d="M0 -18 v40 M-34 -6 h24 M-34 4 h24 M10 -6 h24 M10 4 h24" stroke="#8d6e63" stroke-width="2.5"/></g>`;
+const HMR=(x,y)=>`<g transform="translate(${x},${y}) rotate(-35)"><rect x="-4" y="-10" width="8" height="42" rx="3" fill="#a1887f" stroke="#5d4037"/><rect x="-20" y="-24" width="40" height="17" rx="4" fill="#607d8b" stroke="#37474f"/></g>`;
+function tbA(li){let h=TTL(R("May one work on Tisha B'Av?","מלאכה בתשעה באב","מעג מען ארבעטן תשעה באב?"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,52,236,132,GD,.06,12)+HMR(a+118,92)+TXT(a+118,144,R("Everyone","כל אדם","יעדער מענטש"),li,GD,28,16)+TXT(a+118,168,R("by the custom of the place","לפי מנהג המקום","לויטן מנהג פון פלאץ"),li,"#37474f",28,14);
+ h+=BOX(b,52,236,132,RD,.06,12)+SEFER(b+118,92)+TXT(b+118,144,R("Talmidei chachamim","תלמידי חכמים","תלמידי חכמים"),li,RD,28,16)+TXT(b+118,168,R("in no place ✗","בטלים בכל מקום ✗","אין ערגעץ נישט ✗"),li,"#37474f",28,14);
+ h+=BOX(18,194,484,34,BL,.05,8)+TXT(260,216,R("Rabban Shimon ben Gamliel: let everyone act like a talmid chacham","רבן שמעון בן גמליאל: לעולם יעשה אדם עצמו תלמיד חכם","רבן שמעון בן גמליאל: יעדער מעג זיך פירן ווי א תלמיד חכם"),li,BL,62,14);
+ return SV(h,238)}
+function tbB(li){let h=TTL(R("May one work on Erev Pesach?","מלאכה בערב פסח","מעג מען ארבעטן ערב פסח?"),li);
+ const a=X(18,li,236),b=X(266,li,236);
+ h+=BOX(a,52,236,132,G,.06,12)+HMR(a+118,92)+TXT(a+118,144,R("In Yehuda","ביהודה","אין יהודה"),li,G,28,17)+TXT(a+118,168,R("work until midday ✓","עושין עד חצות ✓","מ׳ארבעט ביז חצות ✓"),li,"#37474f",28,14);
+ h+=BOX(b,52,236,132,RD,.06,12)+HMR(b+118,92)+`<path d="M${b+86} 62 L${b+150} 122 M${b+150} 62 L${b+86} 122" stroke="#c62828" stroke-width="6"/>`+TXT(b+118,144,R("In the Galil","בגליל","אין גליל"),li,RD,28,17)+TXT(b+118,168,R("no work at all ✗","לא היו עושין כל עיקר ✗","מ׳ארבעט גארנישט ✗"),li,"#37474f",28,14);
+ return SV(h,194)}
+function tbC(li){let h=TTL(R("In the Galil: the night before Erev Pesach","בגליל: הלילה שלפני ערב פסח","אין גליל: די נאכט פאר ערב פסח"),li);
+ h+=`<rect x="18" y="50" width="484" height="62" rx="12" fill="#1a237e"/><path d="M${X(262,li)} 62 a20 20 0 1 0 14 34 a16 16 0 1 1 -14 -34Z" fill="#ffd770"/>`+[[60,70],[120,92],[190,68],[340,90],[400,68],[460,94]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="3" fill="#fff"/>`).join("");
+ h+=BOX(18,122,484,36,GR,.05,8)+TXT(260,145,R("Beis Shammai: one may not work ✗","בית שמאי אוסרין ✗","בית שמאי: מ׳טאר נישט ארבעטן ✗"),li,GR,60,15);
+ h+=BOX(18,166,484,36,G,.06,8)+TXT(260,189,R("Beis Hillel ✓: one may, until sunrise","בית הלל ✓: מתירין עד הנץ החמה","בית הלל ✓: מ׳מעג, ביז די זון גייט אויף"),li,G,60,15);
+ return SV(h,210)}
+REPL({"4-1":[R("Work on Erev Pesach","מלאכה בערב פסח","ארבעט ערב פסח"),custSVG],"4-3":[R("Selling animals","מכירת בהמה","פארקויפן בהמות"),anSVG],"4-4":[R("By custom","לפי המנהג","לויט מנהג"),lampSVG]},"pesachim");
+REPLM({"4-2":[[R("Shemitta fruits from place to place","פירות שביעית ממקום למקום","שמיטה פירות פון איין פלאץ צום צווייטן"),shvA],[R("Three kinds in one barrel","שלושה מינים בחבית אחת","דריי מינים אין איין פאס"),shvB]],
+"4-5":[[R("Work on Tisha B'Av","מלאכה בתשעה באב","ארבעט תשעה באב"),tbA],[R("Erev Pesach in Yehuda and in the Galil","ערב פסח ביהודה ובגליל","ערב פסח אין יהודה און אין גליל"),tbB],[R("The night, in the Galil","הלילה בגליל","די נאכט, אין גליל"),tbC]]},"pesachim");
 })();
 
 // Dec 21 (f) – drawn replacements
