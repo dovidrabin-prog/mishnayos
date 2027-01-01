@@ -4,7 +4,7 @@
 const P=window.PIC;
 Object.assign(P,{
  sk_tall:{s:"sk3",h:"tall",house:1}, sk_low:{s:"sk3",h:"low",house:1}, sk_2w:{s:"sk3",walls:2,house:1,guy:140}, sk_3w:{s:"sk3",walls:3,house:1,guy:140},
- sk_sun:{s:"sk3",sech:"sparse",sun:1,house:1}, sk_good:{s:"sk3",dim:1,house:1,guy:140},
+ sk_sun:{s:"sk3",pc:[7,.3]}, sk_shade:{s:"sk3",pc:[7,.84],dim:1,guy:140}, sk_good:{s:"sk3",dim:1,house:1,guy:140},
  sk_old:{s:"sk3",cal:"30+",house:1}, sk_chag:{s:"sk3",cal:"🌿",house:1},
  sk_tree:{s:"sk3",tree:1,treebg:0,house:1}, sk_upper:{s:"sk3",upper:1,y1:96,house:1},
  sk_sheet_over:{s:"sk3",sheet:"over",house:1}, sk_sheet_under:{s:"sk3",sheet:"under",house:1},
@@ -35,7 +35,7 @@ add("sukkah",1,1,1,["How a sukkah must look","איך צריכה להיראות �
         ["sk_low",["Lower than 10 tefachim","נמוכה מעשרה טפחים","נידעריגער פון צען טפחים"],"p"],
         ["sk_2w",["Only 2 walls","רק שתי דפנות","נאר צוויי ווענט"],"p"],
         ["sk_sun",["More sun than shade","חמתה מרובה מצלתה","מער זון ווי שאטן"],"p"],
-        ["sk_good",["10 tefachim to 20 amos, 3 walls, more shade","בין 10 טפחים ל־20 אמה, 3 דפנות, צל מרובה","פון 10 טפחים ביז 20 אמות, 3 ווענט, מער שאטן"],"k"]]},
+        ["sk_shade",["10 tefachim to 20 amos, 3 walls, more shade","בין 10 טפחים ל־20 אמה, 3 דפנות, צל מרובה","פון 10 טפחים ביז 20 אמות, 3 ווענט, מער שאטן"],"k"]]},
  ["Is a sukkah taller than 20 amos kosher?","סוכה גבוהה למעלה מעשרים אמה – כשרה?","א סוכה העכער פון 20 אמות – כשר?"],
  {b:[["Tanna Kamma: pasul ✓","תנא קמא: פסולה ✓","תנא קמא: פסול ✓"],["Rabbi Yehuda: kosher","רבי יהודה: מכשיר","רבי יהודה: כשר"]]},
  ["What about an old sukkah – built more than 30 days before Sukkos?","ומה עם סוכה ישנה – שנבנתה יותר מ־30 יום לפני החג?","און וואס איז מיט אן אלטע סוכה – געבויט מער ווי 30 טעג פאר סוכות?"],
