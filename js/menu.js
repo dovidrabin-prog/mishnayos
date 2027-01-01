@@ -155,12 +155,13 @@ const face=async(fam,f)=>{const L=await fget1(f),u=x=>{const b=atob(x),a=new Uin
 const PICS={};
 // the pesukim go along when the face has the taamim; the second button there keeps its own letters
 function pask(f){let c=document.getElementById("mmps");if(!c){c=document.createElement("style");c.id="mmps";document.head.appendChild(c)}c.textContent=["sans","serif","tinos"].includes(f)?'.tx .x,.tx .vv,.tl button.ft:not(.ft3){font-family:"Frank Ruhl Libre",MMP,serif}':""}
-async function fapply(n,first){const f=fget(n),df=(n===1?FF1:FF2)[0];if(n===2&&!DAF&&!MAIN)pask(f);if(first&&f===df)return;
+async function fapply(n,first){const f=fget(n),df=(n===1?FF1:FF2)[0];if(n===2&&!DAF&&!MAIN)pask(f);
+ // the page is on the screen already (a slow line): no change of letters in front of the reader; next time they are here
+ if(first)try{await fget1(f);if(window.MMSHOWN)return}catch(e){return}
  try{if(f!==df&&!PICS[n]){PICS[n]=1;const nm=FAM[n].split(" ")[0]+"Pic";await face(nm,df);const c=document.createElement("style"),q=FAM[n].split(" ")[0];c.textContent='svg text[font-family*="'+q+'"],svg [font-family*="'+q+'"] text:not([font-family]),svg [style*="'+q+'"]{font-family:'+nm+'!important}'+(n===1?'svg text:not([font-family]):not([style*="font"]):not([class]),svg:not([font-family]){font-family:'+nm+'}':"");document.head.appendChild(c)}
   const o=await face(FAM[n],f);FON[n].forEach(x=>document.fonts.delete(x));FON[n]=o;dispatchEvent(new Event("resize"))}catch(e){}}
-if(window.FontFace&&document.fonts){fapply(1,1);fapply(2,1);
- // Google's letters did not come (a filter, no internet): the same ones from here
- setTimeout(()=>{[1,2].forEach(n=>{if(!FON[n].length&&![...document.fonts].some(x=>x.family.replace(/["']/g,"")===FAM[n]&&x.status==="loaded"))face(FAM[n],(n===1?FF1:FF2)[0]).then(o=>{if(FON[n].length)o.forEach(x=>document.fonts.delete(x));else FON[n]=o}).catch(()=>{})})},3000)}
+// the letters always come from here, before the page is shown (early.js waits for MMFW): a filter that blocks Google's letters made every page jump after 3 seconds (Jan 1, 2027)
+if(window.FontFace&&document.fonts){window.MMFW=1;Promise.all([fapply(1,1),fapply(2,1)]).then(()=>{window.MMFW=0})}
 function fonts(){const x=t(),en=lg()==="en",SM={1:{yi:"אום שבת טאר מען נישט טראגן",he:"בשבת אסור לטלטל",en:"On Shabbos one may not carry"}[lg()],2:"מֵאֵימָתַי קוֹרִין אֶת שְׁמַע"};
  const g=(n,ttl)=>'<h3 style="font:800 17px Heebo,Arial,sans-serif;color:#1d3e7a;margin:14px 2px 8px">'+E(ttl)+'</h3><div class="mrw" role="radiogroup" aria-label="'+E(ttl)+'">'+(n===1?FF1:FF2).map((f,i)=>{const on=fget(n)===f;return '<button type="button" class="rl" role="radio" aria-checked="'+on+'" data-fn="'+n+f+'" style="'+(on?"background:#eef4ff!important;":"")+'"><b dir="'+(n===2||!en?"rtl":"ltr")+'" style="font-family:MMs'+f+','+(n===1?"Heebo":"serif")+'!important;font-weight:'+(n===1?500:700)+';font-size:'+(n===1?18:21)+'px">'+E(SM[n])+'</b><span dir="ltr">'+(on?"✓ ":"")+(i?FNM[f]:E(x.fd))+"</span></button>"}).join("")+"</div>";
  sheet("s",x.fn,g(2,x.f2)+g(1,x.f1),1);FF1.forEach(f=>{if(!PICS["s"+f]){PICS["s"+f]=1;face("MMs"+f,f).catch(()=>{PICS["s"+f]=0})}})}
@@ -214,12 +215,16 @@ function psave(){if(!pk||pq)return;const m=$("main");if(!m)return;const sc=box()
  if(y<120||y>H-40)delete A[pk];else{const T=topY(),p=[];let e=m;for(let i=0;i<8;i++){const k=kids(e),n=k.findIndex(z=>{const r=z.getBoundingClientRect();return r.height>0&&r.bottom>T&&still(z)});if(n<0)break;p.push(n);e=k[n];if(e.getBoundingClientRect().height<160)break}
   A[pk]={p,o:Math.round(e.getBoundingClientRect().top-T),y:Math.round(y),t:Date.now()}}
  const K=Object.keys(A);if(K.length>120)K.sort((a,b)=>A[a].t-A[b].t).slice(0,K.length-120).forEach(k=>delete A[k]);PL.s("mm-place",A)}
+// a refresh: exactly the same place again, also at the end of a page and on pages that otherwise open at the top
+const RL="mm-rl",rurl=()=>location.pathname+location.search;let r1=1;
+function rsave(){const sc=box();try{sessionStorage.setItem(RL,JSON.stringify({u:rurl(),y:Math.round(sc?sc.scrollTop:scrollY)}))}catch(e){}}
+function rget(){if(!r1)return null;r1=0;try{const n=performance.getEntriesByType("navigation")[0],R=JSON.parse(sessionStorage.getItem(RL)||"null");if(n&&n.type==="reload"&&R&&R.u===rurl()&&R.y>0)return {p:[],o:0,y:R.y}}catch(e){}return null}
 function pback(){const k=pkey();pk=k;const s=SEC();if(s){const L=PL.g("mm-last",{});L[s]={u:location.pathname.replace(/^.*?\/(daf\/[^/]*|[^/]*)$/,"$1")+location.search,d:tdy()};PL.s("mm-last",L)}
- const A=k&&!location.hash&&PL.g("mm-place",{})[k];if(!A)return;const me=++pt;pq=1;window.MMPLACE=1;const t0=Date.now();let ok=0;const end=()=>{if(me!==pt)return;pq=0;window.MMPLACE=0};
- const step=()=>{if(me!==pt||!pq)return;const m=$("main");if(m&&!m.querySelector(".ld")){let e=m;for(const n of A.p){const z=kids(e)[n];if(!z)break;e=z}const sc=box(),dy=e===m?A.y-(sc?sc.scrollTop:scrollY):e.getBoundingClientRect().top-topY()-A.o;if(Math.abs(dy)>1){(sc||window).scrollBy({top:dy,behavior:"instant"});ok=0}else if(++ok>5)window.MMPLACE=0;
+ const R=rget(),A=R||k&&!location.hash&&PL.g("mm-place",{})[k];if(!A)return;const me=++pt;pq=1;window.MMPLACE=1;const t0=Date.now();let ok=0;const end=()=>{if(me!==pt)return;pq=0;window.MMPLACE=0};
+ const step=()=>{if(me!==pt||!pq)return;const m=$("main");if(m&&!m.querySelector(".ld")){let e=m;for(const n of A.p){const z=kids(e)[n];if(!z)break;e=z}const sc=box(),dy=e===m?Math.min(A.y,Math.max(0,sc?sc.scrollHeight-sc.clientHeight:document.documentElement.scrollHeight-innerHeight))-(sc?sc.scrollTop:scrollY):e.getBoundingClientRect().top-topY()-A.o;if(Math.abs(dy)>1){(sc||window).scrollBy({top:dy,behavior:"instant"});ok=0}else if(++ok>5)window.MMPLACE=0;
    if(ok>5&&Date.now()-t0>1300)return end()}if(Date.now()-t0>4000)return end();requestAnimationFrame(step)};
  step();["touchstart","wheel","keydown","mousedown"].forEach(v=>addEventListener(v,end,{once:true,passive:true,capture:true}))}
-function pstart(){if(MAIN)return;try{history.scrollRestoration="manual"}catch(e){}let q=0;const on=()=>{clearTimeout(q);q=setTimeout(psave,200)};addEventListener("scroll",on,{passive:true,capture:true});addEventListener("pagehide",psave);document.addEventListener("visibilitychange",()=>{if(document.hidden)psave()});
+function pstart(){if(MAIN)return;try{history.scrollRestoration="manual"}catch(e){}let q=0;const on=()=>{clearTimeout(q);q=setTimeout(psave,200)};addEventListener("scroll",on,{passive:true,capture:true});addEventListener("pagehide",()=>{psave();rsave()});document.addEventListener("visibilitychange",()=>{if(document.hidden)psave()});
  const o=history.replaceState;history.replaceState=function(){const r=o.apply(this,arguments);if(pkey()!==pk){clearTimeout(q);pback()}return r};pback()}
 // from a page of a limud to a part of the settings that lives with the mishnayos – and back to the same place
 let ret=null;const okRet=u=>/^(daf\/)?[\w.-]*(\?[\w=&%.-]*)?$/.test(u||"")?u:null;
