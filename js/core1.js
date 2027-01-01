@@ -1707,20 +1707,17 @@ S.minim=(o,li)=>{let h="";const dry=o.dry,col=dry?"#b08a4a":"#3e7d3a";
  return h;};
 // ---------- 3-D style sukkah scenes ----------
 const SKY=`<defs><linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fc8ef"/><stop offset="1" stop-color="#e3f0fb"/></linearGradient><linearGradient id="wood3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c8955a"/><stop offset=".5" stop-color="#d9a96b"/><stop offset="1" stop-color="#b98348"/></linearGradient><linearGradient id="woodD" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c6a35"/><stop offset="1" stop-color="#b47c43"/></linearGradient><linearGradient id="sea3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b8fc7"/><stop offset="1" stop-color="#2d5e94"/></linearGradient></defs>`;
-// the land goes on past both sides (-110 to 390): the book shows a wider piece of it when two pictures stand in a line
-const bg3=(o)=>{let h=SKY+`<rect x="-110" y="0" width="500" height="222" fill="url(#sky3)"/>`;
+const bg3=(o)=>{let h=SKY+`<rect x="0" y="0" width="280" height="222" fill="url(#sky3)"/>`;
  h+=`<ellipse cx="60" cy="28" rx="26" ry="8" fill="#fff" opacity=".85"/><ellipse cx="80" cy="24" rx="18" ry="7" fill="#fff" opacity=".85"/><ellipse cx="210" cy="36" rx="22" ry="7" fill="#fff" opacity=".7"/>`;
- h+=`<path d="M-110 114 L-60 100 L0 118 L40 104 L80 114 L130 100 L180 112 L230 98 L280 110 L335 97 L390 112 V130 H-110z" fill="#a9b7c9" opacity=".7"/>`;
- if(o.sea)return h+`<rect x="-110" y="122" width="500" height="100" fill="url(#sea3)"/>`+[140,160,180,200].map((y,i)=>`<path d="M${10+i*20} ${y} q10 -4 20 0 t20 0 M${-90+i*12} ${y+4} q10 -4 20 0 t20 0 M${310+i*10} ${y+3} q10 -4 20 0 t20 0 M${150-i*15} ${y+6} q10 -4 20 0 t20 0" stroke="#cfe3f7" stroke-width="1.4" fill="none" opacity=".7"/>`).join("");
- if(o.desert)return h+`<rect x="-110" y="122" width="500" height="100" fill="#c9a26b"/>`+[150,175,200].map(y=>`<path d="M-110 ${y} q62 -8 125 0 t125 0 t125 0 t125 0" stroke="#b08a55" fill="none"/>`).join("");
- h+=`<rect x="-110" y="122" width="500" height="100" fill="#7fb35a"/><ellipse cx="140" cy="206" rx="118" ry="13" fill="#6fa34c" opacity=".55"/>`;
+ h+=`<path d="M0 118 L40 104 L80 114 L130 100 L180 112 L230 98 L280 110 V130 H0z" fill="#a9b7c9" opacity=".7"/>`;
+ if(o.sea)return h+`<rect x="0" y="122" width="280" height="100" fill="url(#sea3)"/>`+[140,160,180,200].map((y,i)=>`<path d="M${10+i*20} ${y} q10 -4 20 0 t20 0 M${150-i*15} ${y+6} q10 -4 20 0 t20 0" stroke="#cfe3f7" stroke-width="1.4" fill="none" opacity=".7"/>`).join("");
+ if(o.desert)return h+`<rect x="0" y="122" width="280" height="100" fill="#c9a26b"/>`+[150,175,200].map(y=>`<path d="M0 ${y} q70 -8 140 0 t140 0" stroke="#b08a55" fill="none"/>`).join("");
+ h+=`<rect x="0" y="122" width="280" height="100" fill="#7fb35a"/><path d="M60 222 L120 128 H230 L280 160 V222z" fill="#e7e3dc"/>`;
  return h;};
 const tree3=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-5 0 Q-3 -40 -10 -70 L4 -70 Q2 -40 6 0z" fill="#6d4a2b"/><circle cx="-18" cy="-78" r="20" fill="#5f9e3f"/><circle cx="8" cy="-90" r="24" fill="#6db04a"/><circle cx="20" cy="-70" r="18" fill="#57943a"/><circle cx="-4" cy="-62" r="14" fill="#4f8a35"/></g>`;
 const house3=(x,w=60)=>{let h=`<rect x="${x}" y="54" width="${w}" height="${172-54}" fill="#d8cdb8" stroke="#a89a82"/>`;
  for(let y=60;y<172;y+=10)for(let i=0;i<w;i+=16)h+=`<rect x="${x+i+((y/10)%2?8:0)}" y="${y}" width="14" height="8" fill="none" stroke="#b9ab92" stroke-width=".6"/>`;
  h+=`<rect x="${x+10}" y="70" width="14" height="18" fill="#3e4a57" stroke="#7a6a52" stroke-width="2"/><rect x="${x+34}" y="70" width="14" height="18" fill="#3e4a57" stroke="#7a6a52" stroke-width="2"/><path d="M${x-4} 56 L${x+w/2} 34 L${x+w+4} 56z" fill="#c4583b"/>`;return h;};
-// only a stone wall (a sukkah that leans on a wall)
-const wall3=(x,w)=>{let h=`<rect x="${x}" y="46" width="${w}" height="160" fill="#d8cdb8" stroke="#a89a82"/>`;for(let y=46,i=0;y<206;y+=10,i++)for(let a=x+(i%2?-8:0);a<x+w;a+=16){const l=Math.max(x,a),q=Math.min(x+w,a+16);h+=`<rect x="${l}" y="${y}" width="${q-l}" height="10" fill="none" stroke="#b9ab92" stroke-width=".7"/>`;}return h;};
 const frond=(x,y,len,ang,c="#3f8d3a")=>{const r=ang*Math.PI/180,ex=x+Math.cos(r)*len,ey=y+Math.sin(r)*len;let h=`<line x1="${x}" y1="${y}" x2="${ex}" y2="${ey}" stroke="#6b8f2a" stroke-width="1.6"/>`;
  for(let t=.12;t<1;t+=.09){const px=x+(ex-x)*t,py=y+(ey-y)*t;h+=`<line x1="${px}" y1="${py}" x2="${px+Math.cos(r-1.1)*9}" y2="${py+Math.sin(r-1.1)*9}" stroke="${c}" stroke-width="1.8"/><line x1="${px}" y1="${py}" x2="${px+Math.cos(r+1.1)*9}" y2="${py+Math.sin(r+1.1)*9}" stroke="${c}" stroke-width="1.8"/>`;}return h;};
 // box sukkah: front opening x1..x2, top y1, floor y2; back is shrunk. o.sech: palm|dublel|thick|slats|none ; o.walls 2|3 ; o.poles (iron spits frame)
@@ -1751,23 +1748,11 @@ const box3=(x1,x2,y1,y2,o={})=>{const cx=(x1+x2)/2,k=.66,bx1=cx-(cx-x1)*k,bx2=cx
   if(st==="thick")h+=`<rect x="${x1-6}" y="${y1-14}" width="${x2-x1+12}" height="16" fill="#3f8d3a" opacity=".55"/>`;}
  if(st==="oneboard")h+=plank(.35,.62,"#8f5c2e");
  return {h,bx1,bx2,by1,by2,T};};
-// a height beside the sukkah, its words on a light plate next to the arrow
-const vlab=(x,y1,y2,L,c="#c62828")=>{const w=Math.max(...L.map(t=>t.length))*7+6,cx=Math.max(w/2+2,x-6-w/2),y=Math.max(y1+14,(y1+y2)/2);return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${c}" stroke-width="1.8" marker-start="url(#${c==="#c62828"?"ah":"ahg"})" marker-end="url(#${c==="#c62828"?"ah":"ahg"})"/><rect x="${cx-w/2}" y="${y-17}" width="${w}" height="36" rx="5" fill="#fff" opacity=".92"/>`+L.map((t,i)=>txt(cx,y-3+i*15.5,t,{c,fs:13.5})).join("");};
-const half=t=>{const a=t.split(" ");return [a.slice(0,-2).join(" "),a.slice(-2).join(" ")]};
-// sun and shade: the sukkah seen straight from the front, the sun above it. Every piece of sechach throws its own shade, exactly as wide as itself
-const sun3=(o,li)=>{const a=96,b=256,y1=72,y2=194,n=o.pc[0],k=o.pc[1],W=b-a,P=[];for(let i=0;i<n;i++){const c=a+W*(i+.5)/n,w=W/n*k;P.push([c-w/2,c+w/2]);}
- let h=`<rect x="${a}" y="${y1}" width="${W}" height="${y2-y1}" fill="url(#wood3)"/>`;for(let x=a+12;x<b;x+=12)h+=`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="#a87a45" stroke-width=".6"/>`;
- h+=`<rect x="${a}" y="${y1}" width="${W}" height="${y2-y1}" fill="#fff176" opacity=".72"/><rect x="${a}" y="${y2}" width="${W}" height="15" fill="#ffe14a"/>`;
- P.forEach(p=>{h+=`<rect x="${p[0]}" y="${y1}" width="${p[1]-p[0]}" height="${y2-y1}" fill="#4a4250" opacity=".62"/><rect x="${p[0]}" y="${y2}" width="${p[1]-p[0]}" height="15" fill="#3d3a3c"/>`;});
- h+=`<rect x="${a-8}" y="${y1-6}" width="8" height="${y2-y1+21}" fill="#9c6a35" stroke="#6b4423"/><rect x="${b}" y="${y1-6}" width="8" height="${y2-y1+21}" fill="#9c6a35" stroke="#6b4423"/>`;
- const m=Math.round(W/8);for(let i=0;i<m;i++){const x=a+W*(i+.5)/m,hit=P.some(p=>x>p[0]-1&&x<p[1]+1);h+=`<line x1="${x}" y1="42" x2="${x}" y2="${hit?y1-13:y2-2}" stroke="#f09a00" stroke-width="1.5"/>`+(hit?"":`<path d="M${x-3} ${y2-7} L${x} ${y2-1} L${x+3} ${y2-7}z" fill="#f09a00"/>`);}
- P.forEach(p=>{const w=p[1]-p[0];h+=`<rect x="${p[0]}" y="${y1-12}" width="${w}" height="12" rx="3" fill="#3f8d3a" stroke="#24601f"/>`;for(let x=p[0]+3;x<p[1]-2;x+=4)h+=`<path d="M${x} ${y1-2} L${x+2} ${y1-10}" stroke="#9ed17f" stroke-width="1.2"/>`;});
- const sx=(a+b)/2;h+=`<circle cx="${sx}" cy="22" r="13" fill="#ffcf33" stroke="#e6a800" stroke-width="1.5"/>`;for(let i=0;i<12;i++){const t=i*Math.PI/6;h+=`<line x1="${sx+Math.cos(t)*16}" y1="${22+Math.sin(t)*16}" x2="${sx+Math.cos(t)*20}" y2="${22+Math.sin(t)*20}" stroke="#e6a800" stroke-width="2"/>`;}
- if(o.guy)h+=guy3(sx,208,1);if(o.dim)h+=vlab(80,y1,209,["10 "+lw("tf",li)+" –","20 "+lw("am",li)],"#2d6e39");return h;};
 const x1w=o=>(o.x1||70)+2;
 const guy3=(x,y,s=1,sleep)=>sleep?`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-22" y="-8" width="40" height="10" rx="5" fill="#2b3a4a"/><circle cx="22" cy="-4" r="6" fill="#f3c9a0"/><path d="M17 -8 h10 v-3 h-10z" fill="#111"/></g>`:`<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-46" r="7" fill="#f3c9a0"/><path d="M-8 -52 h16 v-5 h-16z" fill="#111"/><rect x="-9" y="-39" width="18" height="26" rx="5" fill="#222"/><rect x="-7" y="-13" width="5" height="13" fill="#111"/><rect x="2" y="-13" width="5" height="13" fill="#111"/></g>`;
 S.sk3=(o,li)=>{let h=bg3(o);
- if(o.pc)return h+sun3(o,li);
+ if(o.treebg!==0&&!o.sea&&!o.desert)h+=tree3(34,176,.9);
+ if(o.house)h+=house3(214,62);
  if(o.on==="ship"){h+=`<path d="M40 150 L240 150 L222 182 L58 182z" fill="#f4f4f2" stroke="#666"/><path d="M58 182 L222 182 L214 192 L66 192z" fill="#5b2e1e"/><rect x="80" y="126" width="80" height="24" fill="#e9e9e6" stroke="#888"/><rect x="92" y="112" width="40" height="14" fill="#e9e9e6" stroke="#888"/><line x1="200" y1="150" x2="200" y2="96" stroke="#777" stroke-width="2"/>`;h+=box3(168,214,112,150,{sech:"palm",floor:"#d9d4c9"}).h;return h;}
  if(o.on==="tree"){h+=`<path d="M128 214 Q132 150 118 110 L150 110 Q138 150 150 214z" fill="#6d4a2b"/><path d="M122 118 Q92 96 70 70 M146 116 Q178 92 210 82 M140 112 Q150 80 170 60" stroke="#6d4a2b" stroke-width="9" fill="none" stroke-linecap="round"/>`;
   h+=box3(104,168,66,112,{sech:"palm",floor:"#b98348"}).h;for(let y=120;y<212;y+=12)h+=`<line x1="${158}" y1="${y}" x2="${176}" y2="${y}" stroke="#4a3220" stroke-width="2"/>`;h+=`<line x1="158" y1="114" x2="158" y2="214" stroke="#4a3220" stroke-width="2.5"/><line x1="176" y1="114" x2="176" y2="214" stroke="#4a3220" stroke-width="2.5"/>`;return h;}
@@ -1775,10 +1760,10 @@ S.sk3=(o,li)=>{let h=bg3(o);
  if(o.on==="wagon"){h+=box3(120,206,80,160,{sech:"palm",floor:"#b98348"}).h;h+=`<rect x="110" y="158" width="104" height="12" fill="#8a5a2b"/><circle cx="130" cy="180" r="16" fill="none" stroke="#5c3b1e" stroke-width="4"/><circle cx="196" cy="180" r="16" fill="none" stroke="#5c3b1e" stroke-width="4"/><line x1="110" y1="166" x2="80" y2="166" stroke="#5c3b1e" stroke-width="3"/>`;
   h+=`<g fill="#7a3f22"><ellipse cx="58" cy="160" rx="30" ry="14"/><path d="M30 150 Q20 130 28 118 L38 120 Q36 136 44 150z"/><rect x="38" y="168" width="6" height="34"/><rect x="72" y="168" width="6" height="34"/></g>`;return h;}
  if(o.hay){h+=`<path d="M50 206 Q46 120 100 92 Q140 74 180 92 Q234 120 230 206z" fill="#d9b860" stroke="#a78a2b"/>`;for(let i=0;i<120;i++){const x=56+(i*37%170),y=100+(i*53%104);h+=`<line x1="${x}" y1="${y}" x2="${x+8}" y2="${y-4+(i%5)}" stroke="#b8963d" stroke-width="1.4"/>`;}h+=`<path d="M96 206 V146 Q140 118 184 146 V206z" fill="#3b3020"/>`+vdim(140,140,204,"10 "+lw("tf",li),"#fff");return h;}
- if(o.cone){h+=`<polygon points="70,206 140,46 210,206" fill="#3f8d3a" opacity=".35"/>`;for(let i=0;i<9;i++){h+=frond(78+i*8,198-i*17,40,-118);h+=frond(202-i*8,198-i*17,40,-62);}h+=`<line x1="70" y1="206" x2="140" y2="46" stroke="#8a6a3b" stroke-width="4"/><line x1="210" y1="206" x2="140" y2="46" stroke="#8a6a3b" stroke-width="4"/>`;return h+guy3(140,204,.9);}
- if(o.lean){h+=wall3(20,74);h+=`<polygon points="94,60 94,206 220,206" fill="#3f8d3a" opacity=".3"/>`;for(let i=0;i<10;i++)h+=frond(98+i*12,66+i*14,40,-150+i*2);h+=`<line x1="94" y1="60" x2="220" y2="206" stroke="#8a6a3b" stroke-width="4"/>`;return h+guy3(124,204,.9);}
+ if(o.cone){if(o.house)h+=house3(214,62);h+=`<polygon points="70,206 140,46 210,206" fill="#3f8d3a" opacity=".35"/>`;for(let i=0;i<9;i++){h+=frond(78+i*8,198-i*17,40,-118);h+=frond(202-i*8,198-i*17,40,-62);}h+=`<line x1="70" y1="206" x2="140" y2="46" stroke="#8a6a3b" stroke-width="4"/><line x1="210" y1="206" x2="140" y2="46" stroke="#8a6a3b" stroke-width="4"/>`;return h+guy3(140,204,.9);}
+ if(o.lean){h+=house3(20,74);h+=`<polygon points="94,60 94,206 220,206" fill="#3f8d3a" opacity=".3"/>`;for(let i=0;i<10;i++)h+=frond(98+i*12,66+i*14,40,-150+i*2);h+=`<line x1="94" y1="60" x2="220" y2="206" stroke="#8a6a3b" stroke-width="4"/>`;return h+guy3(124,204,.9);}
  const tall=o.h==="tall",low=o.h==="low";
- const r=box3(o.x1||(tall?96:low?106:o.dim?92:70),o.x2||(tall?184:low?230:o.dim?226:210),o.y1||(tall?14:low?156:70),o.y2||206,{sech:o.sech,walls:o.walls,poles:o.poles,lift:o.lift});h+=r.h;
+ const r=box3(o.x1||(tall?96:70),o.x2||(tall?184:210),o.y1||(tall?14:low?156:70),o.y2||206,{sech:o.sech,walls:o.walls,poles:o.poles,lift:o.lift});h+=r.h;
  if(o.ruler){const n=o.ruler,top=o.y1||(tall?14:70),X=(o.x2||(tall?184:210))+6,st=(206-top)/n;for(let i=0;i<n;i++){const y=206-st*(i+1);h+=`<rect x="${X}" y="${y}" width="11" height="${st}" fill="${i>=(o.rulerHi||99)?"#fde9a8":"#fff"}" stroke="#2c3e7a" stroke-width=".6"/>`;if(st>7||i%2)h+=`<text x="${X+5.5}" y="${y+st/2+2.5}" font-size="${Math.min(7,st-1)}" text-anchor="middle" fill="#2c3e7a">${i+1}</text>`;}if(o.rulerLbl)h+=txt(X+6,top-6,o.rulerLbl[li],{c:"#2c3e7a",fs:9});}
  if(o.fill==="straw"){h+=`<path d="M${(o.x1||96)+4} 206 L${(o.x1||96)+4} ${206-o.fillH} Q140 ${200-o.fillH} ${(o.x2||184)-4} ${206-o.fillH} L${(o.x2||184)-4} 206z" fill="#d9b860" stroke="#a78a2b"/>`;for(let i=0;i<40;i++){const x=(o.x1||96)+8+(i*37%((o.x2||184)-(o.x1||96)-16)),y=206-(i*23%o.fillH);h+=`<line x1="${x}" y1="${y}" x2="${x+7}" y2="${y-3}" stroke="#b8963d"/>`;}}
  if(o.fill==="pillows"){for(let i=0;i<6;i++){h+=`<ellipse cx="${(o.x1||96)+16+(i%3)*28}" cy="${200-Math.floor(i/3)*14}" rx="15" ry="8" fill="${["#e8d27a","#d9c06a","#f0dc90"][i%3]}" stroke="#a78a2b"/>`;}}
@@ -1790,11 +1775,12 @@ S.sk3=(o,li)=>{let h=bg3(o);
  if(o.diners)for(let i=0;i<(o.diners);i++)h+=guy3(112+i*14,204,.55);
  if(o.tbl)h+=`<rect x="${o.tbl-20}" y="176" width="40" height="5" fill="#8a5a2b"/><rect x="${o.tbl-18}" y="181" width="3" height="24" fill="#6b4423"/><rect x="${o.tbl+15}" y="181" width="3" height="24" fill="#6b4423"/>`;
  if(o.note)h+=`<rect x="6" y="4" width="${o.note[li].length*6.2+14}" height="18" rx="5" fill="#fff" opacity=".9"/>`+txt(13+o.note[li].length*3.1,17,o.note[li],{c:"#334",fs:11});
- if(tall)h+=vlab(84,14,206,half(lw("gt20",li)));if(low)h+=vlab(98,156,206,half(lw("lt10",li)))+guy3(254,206,.9);
- if(o.dim)h+=vlab(82,70,206,["10 "+lw("tf",li)+" –","20 "+lw("am",li)],"#2d6e39");
+ if(tall)h+=vdim(60,14,206,lw("gt20",li));if(low)h+=vdim(50,156,206,lw("lt10",li))+guy3(250,206,.9);
+ if(o.dim)h+=vdim(48,70,206,"10 "+lw("tf",li)+" – 20 "+lw("am",li),"#2d6e39");
  if(o.lift)h+=vdim(226,206-o.lift,206,"3 "+lw("tf",li));
  if(o.gap){const a=r.T(0,0),b=r.T(o.gap,0),c=r.T(o.gap,1),d=r.T(0,1);h+=`<polygon points="${a} ${b} ${c} ${d}" fill="url(#sky3)" stroke="#c62828" stroke-dasharray="4 3"/>`+hdim(a[0],b[0],a[1]-8,"3 "+lw("tf",li));}
  if(o.roof){const a=r.T(0,0),b=r.T(o.roof,0),c=r.T(o.roof,1),d=r.T(0,1),e=r.T(1-o.roof,0),f=r.T(1,0),g=r.T(1,1),k2=r.T(1-o.roof,1);h+=`<polygon points="${a} ${b} ${c} ${d}" fill="#6c7380" stroke="#444"/><polygon points="${e} ${f} ${g} ${k2}" fill="#6c7380" stroke="#444"/>`+hdim(a[0],b[0],a[1]-8,o.roofLbl?o.roofLbl[li]:"4 "+lw("am",li));}
+ if(o.sun)h+=`<circle cx="34" cy="30" r="14" fill="#ffcf33" stroke="#e6a800"/><polygon points="44,38 120,206 170,206" fill="#ffe680" opacity=".45"/>`;
  if(o.cal)h+=`<rect x="226" y="140" width="44" height="40" rx="4" fill="#fff" stroke="#888"/><rect x="226" y="140" width="44" height="11" rx="3" fill="#c62828"/>`+txt(248,170,o.cal,{fs:12,c:"#333"});
  if(o.tree)h+=`<path d="M250 206 Q246 130 236 80" stroke="#6d4a2b" stroke-width="12" fill="none"/><ellipse cx="150" cy="46" rx="120" ry="30" fill="#4f8a35" opacity=".92"/><ellipse cx="200" cy="34" rx="60" ry="20" fill="#5f9e3f"/>`;
  if(o.upper){const r2=box3(84,196,10,66,{sech:"palm",floor:"#b98348"});h+=r2.h;if(o.upLbl)h+=txt(140,46,o.upLbl[li],{c:"#2d6e39",fs:11});if(o.lowLbl)h+=txt(140,132,o.lowLbl[li],{c:"#c62828",fs:11});}
@@ -1806,7 +1792,7 @@ S.sk3=(o,li)=>{let h=bg3(o);
   if(o.under)h+=guy3(140,196,1,1);if(o.bed==="tall")h+=vdim(194,bt,200,"10 "+lw("tf",li));}
  if(o.guy)h+=guy3(o.guy,204,1);
  if(o.table)h+=`<rect x="226" y="176" width="34" height="5" fill="#8a5a2b"/><rect x="228" y="181" width="3" height="20" fill="#6b4423"/><rect x="255" y="181" width="3" height="20" fill="#6b4423"/>`+txt(243,168,"🍽️",{fs:14});
- if(o.rain){h+=`<rect x="-110" y="0" width="500" height="222" fill="#4a5a6a" opacity=".25"/>`;for(let x=-102;x<390;x+=12)h+=`<line x1="${x}" y1="${((x+120)*7)%60}" x2="${x-8}" y2="${((x+120)*7)%60+22}" stroke="#2f6db0" stroke-width="1.6" opacity=".8"/>`;}
+ if(o.rain){h+=`<rect x="0" y="0" width="280" height="222" fill="#4a5a6a" opacity=".25"/>`;for(let x=6;x<280;x+=12)h+=`<line x1="${x}" y1="${(x*7)%60}" x2="${x-8}" y2="${(x*7)%60+22}" stroke="#2f6db0" stroke-width="1.6" opacity=".8"/>`;}
  if(o.lb)(o.lb||[]).forEach(l=>{h+=`<rect x="${l[0]-l[2][li].length*3.4-6}" y="${l[1]-13}" width="${l[2][li].length*6.8+12}" height="18" rx="5" fill="#fff" opacity=".85"/>`+txt(l[0],l[1],l[2][li],{c:l[3]||"#334",fs:12});});
  return h;};
 // Sukkah 2:7 – he sits INSIDE the sukkah (head and most of the body); only the table is inside the house next to it
@@ -1984,7 +1970,7 @@ PK.SET=(map,mas)=>(window.PX&&PX[mas]||[]).forEach(x=>{const a=map[x.c+"-"+x.m];
 const P=window.PIC;
 Object.assign(P,{
  sk_tall:{s:"sk3",h:"tall",house:1}, sk_low:{s:"sk3",h:"low",house:1}, sk_2w:{s:"sk3",walls:2,house:1,guy:140}, sk_3w:{s:"sk3",walls:3,house:1,guy:140},
- sk_sun:{s:"sk3",pc:[7,.3]}, sk_shade:{s:"sk3",pc:[7,.84],dim:1,guy:140}, sk_good:{s:"sk3",dim:1,house:1,guy:140},
+ sk_sun:{s:"sk3",sech:"sparse",sun:1,house:1}, sk_good:{s:"sk3",dim:1,house:1,guy:140},
  sk_old:{s:"sk3",cal:"30+",house:1}, sk_chag:{s:"sk3",cal:"🌿",house:1},
  sk_tree:{s:"sk3",tree:1,treebg:0,house:1}, sk_upper:{s:"sk3",upper:1,y1:96,house:1},
  sk_sheet_over:{s:"sk3",sheet:"over",house:1}, sk_sheet_under:{s:"sk3",sheet:"under",house:1},
@@ -2015,7 +2001,7 @@ add("sukkah",1,1,1,["How a sukkah must look","איך צריכה להיראות �
         ["sk_low",["Lower than 10 tefachim","נמוכה מעשרה טפחים","נידעריגער פון צען טפחים"],"p"],
         ["sk_2w",["Only 2 walls","רק שתי דפנות","נאר צוויי ווענט"],"p"],
         ["sk_sun",["More sun than shade","חמתה מרובה מצלתה","מער זון ווי שאטן"],"p"],
-        ["sk_shade",["10 tefachim to 20 amos, 3 walls, more shade","בין 10 טפחים ל־20 אמה, 3 דפנות, צל מרובה","פון 10 טפחים ביז 20 אמות, 3 ווענט, מער שאטן"],"k"]]},
+        ["sk_good",["10 tefachim to 20 amos, 3 walls, more shade","בין 10 טפחים ל־20 אמה, 3 דפנות, צל מרובה","פון 10 טפחים ביז 20 אמות, 3 ווענט, מער שאטן"],"k"]]},
  ["Is a sukkah taller than 20 amos kosher?","סוכה גבוהה למעלה מעשרים אמה – כשרה?","א סוכה העכער פון 20 אמות – כשר?"],
  {b:[["Tanna Kamma: pasul ✓","תנא קמא: פסולה ✓","תנא קמא: פסול ✓"],["Rabbi Yehuda: kosher","רבי יהודה: מכשיר","רבי יהודה: כשר"]]},
  ["What about an old sukkah – built more than 30 days before Sukkos?","ומה עם סוכה ישנה – שנבנתה יותר מ־30 יום לפני החג?","און וואס איז מיט אן אלטע סוכה – געבויט מער ווי 30 טעג פאר סוכות?"],
